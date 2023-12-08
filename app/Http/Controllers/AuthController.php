@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use ApiResponse;
+use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
