@@ -1,0 +1,57 @@
+import {defineStore} from "pinia";
+import {computed, ref} from "vue";
+
+export const useAuthStore = defineStore('useAuthStore', () => {
+
+    const fetched = ref(false);
+    const authenticated = ref(false);
+    const user = ref({
+        name: '',
+        email: '',
+        email_verified_at: null,
+    });
+
+    const isAuthenticated = computed(() => {
+        return authenticated.value;
+    });
+
+    const isFetched = computed(() => {
+        return fetched.value;
+    });
+
+    const isVerified = computed(() => {
+        return user.value.email_verified_at !== null;
+    })
+
+    const fetchUser = () => {
+        fetched.value = true;
+        axios
+            .get('/api/user')
+            .then((res) => {
+                user.value = res.data;
+                authenticated.value = true;
+            })
+            .catch((err) => {
+                console.log(err)
+            });
+    }
+
+    const deAuthenticateUser = () => {
+        authenticated.value = false;
+        fetched.value = false;
+        user.value = {
+            name: '',
+            email: '',
+            email_verified_at: null
+        };
+    }
+
+    return {
+        user,
+        fetchUser,
+        isAuthenticated,
+        isFetched,
+        isVerified,
+        deAuthenticateUser
+    }
+})
