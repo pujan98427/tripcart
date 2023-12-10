@@ -4,14 +4,19 @@ import SiteBranding from "@/components/SiteBranding.vue";
 import Card from "@/components/auth/Card.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import {onMounted, ref} from "vue";
+import ValidationError from "@/components/ValidationError.vue";
+import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
+import {onMounted, reactive, ref} from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useAuthStore} from "@/store/useAuthStore";
 import {useRouter} from "vue-router";
 import useAuthHelper from '@/composables/useAuthHelper';
+import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
+import useVuelidate from "@vuelidate/core";
+import {email, minLength} from "@vuelidate/validators";
 
 const authStore = useAuthStore();
-const { redirectIfAuthenticated }  = useAuthHelper();
+const {redirectIfAuthenticated} = useAuthHelper();
 const router = useRouter();
 
 interface credentialInterface {
@@ -21,7 +26,7 @@ interface credentialInterface {
     password_confirmation: string;
 }
 
-const credentials = ref<credentialInterface>({
+const credentials = reactive<credentialInterface>({
     name: "",
     email: "",
     password: "",
@@ -29,45 +34,53 @@ const credentials = ref<credentialInterface>({
 });
 
 interface errorMessageInterface {
-    name: string;
-    email: string;
-    password: string;
+    name: [];
+    email: [];
+    password: [];
 }
 
 const errorMessage = ref<errorMessageInterface>({
-    name: "",
-    email: "",
-    password: "",
+    name: [],
+    email: [],
+    password: [],
 });
 
-const registerSubmit = (): Promise<void> => {
-    axios
-        .get('/sanctum/csrf-cookie')
-        .then((response: AxiosResponse) => {
-            axios
-                .post('/register', credentials.value)
-                .then((res: AxiosResponse) => {
-                    router.push({name: 'verify-email'})
-                    // router.push({name: 'dashboard'})
-                    // authStore.fetchUser();
-                })
-                .catch((err: AxiosError) => {
-                    if (err.response?.status === 422) {
-                        errorMessage.value.name = err.response.data.errors.name[0];
-                        errorMessage.value.email = err.response.data.errors.email[0];
-                        errorMessage.value.password = err.response.data.errors.password[0];
-                    }
-                })
-        })
-        .catch((error: AxiosError) => {
-            console.log(error)
-        })
+const rules = {
+    name: {required$: requiredWithCustomMessage('name'), minLength: minLength(2),},
+    email : {required$: requiredWithCustomMessage('email'), email},
+    password: {required$: requiredWithCustomMessage('password')},
+    password_confirmation: {required$: requiredWithCustomMessage('password_confirmation')},
+};
+
+const v$ = useVuelidate(rules, credentials);
+
+const registerSubmit = async (): Promise<void> => {
+    const isValid = await v$.value.$validate();
+
+    if (isValid) {
+        axios
+            .get('/sanctum/csrf-cookie')
+            .then((response: AxiosResponse) => {
+                axios
+                    .post('/register', credentials)
+                    .then((res: AxiosResponse) => {
+                        router.push({name: 'verify-email'})
+                    })
+                    .catch((err: AxiosError) => {
+                        if (err.response?.status === 422) {
+                            errorMessage.value = err.response.data.errors;
+                        }
+                    })
+            })
+            .catch((error: AxiosError) => {
+                console.log(error)
+            });
+    }
 }
 
 onMounted(() => {
     setTimeout(redirectIfAuthenticated, 500);
 });
-
 </script>
 
 <template>
@@ -77,20 +90,23 @@ onMounted(() => {
             <form class="login-form" @submit.prevent="registerSubmit">
                 <div class="login-form__item mb-4">
                     <Input type="text" placeholder="Full Name" v-model="credentials.name"/>
-                    <div class="mt-4 text-red-500" role="alert" v-if="errorMessage.name">{{ errorMessage.name }}</div>
+                    <ValidationError :errors="errorMessage.name"/>
+                    <ValidationErrorVue :property="v$.name"/>
                 </div>
                 <div class="login-form__item mb-4">
                     <Input type="email" placeholder="Email address" v-model="credentials.email"/>
-                    <div class="mt-4 text-red-500" role="alert" v-if="errorMessage.email">{{ errorMessage.email }}</div>
+                    <ValidationError :errors="errorMessage.email"/>
+                    <ValidationErrorVue :property="v$.email"/>
                 </div>
                 <div class="login-form__item mb-6">
                     <Input type="password" placeholder="Password" v-model="credentials.password"/>
-                    <div class="mt-4 text-red-500" role="alert" v-if="errorMessage.password">{{ errorMessage.password }}</div>
+                    <ValidationError :errors="errorMessage.password"/>
+                    <ValidationErrorVue :property="v$.password"/>
                 </div>
-
                 <div class="login-form__item mb-6">
                     <Input type="password" placeholder="Confirm Password" v-model="credentials.password_confirmation"/>
-                    <div class="mt-4 text-red-500" role="alert" v-if="errorMessage.password_confirmation">{{ errorMessage.password_confirmation }}</div>
+                    <ValidationError :errors="errorMessage.password_confirmation"/>
+                    <ValidationErrorVue :property="v$.password_confirmation"/>
                 </div>
                 <div class="login-form__item">
                     <Button

@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Response;
+
 use Illuminate\Http\JsonResponse;
 
 class ApiResponse
@@ -41,7 +43,7 @@ class ApiResponse
     /**
      * Generate a JSON response with no content.
      *
-     * @param int $statusCode The HTTP status code of the response.
+     * @param  int  $statusCode  The HTTP status code of the response.
      * @return JsonResponse
      */
     public static function noContent(int $statusCode = 204): JsonResponse
