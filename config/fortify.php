@@ -116,7 +116,7 @@ return [
     */
 
     'limiters' => [
-        'login' => 50,
+        'login' => 5,
         'two-factor' => 'two-factor',
     ],
 
