@@ -28,8 +28,8 @@ interface credentialInterface {
 }
 
 interface errorMessageInterface {
-    email: [];
-    password: [];
+    email: Array<string>;
+    password: Array<string>;
 }
 
 const credentials = reactive<credentialInterface>({
