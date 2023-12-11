@@ -1,4 +1,4 @@
-<script setup >
+<script setup lang="ts">
 import Avatar from "./Avatar.vue";
 import SiteBranding from "@/components/SiteBranding.vue";
 </script>

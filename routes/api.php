@@ -10,16 +10,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    $user = $request->user();
-
-    return [
-        'name' => $user->name,
-        'email' => $user->email,
-        'email_verified_at' => $user->email_verified_at
-    ];
-});
-
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'authUser']);
     Route::post('/auth/password-change', [AuthController::class, 'changePassword']);
 });

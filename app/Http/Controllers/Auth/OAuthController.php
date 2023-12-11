@@ -1,0 +1,119 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use Str;
+use App\Models\User;
+use Illuminate\Http\Request;
+use App\Models\OAuthProvider;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Contracts\User as SocialiteUser;
+
+class OAuthController extends Controller
+{
+    public function __construct()
+    {
+        config([
+            'services.google.redirect' => route('google.callback'),
+        ]);
+    }
+    public function toGoogle()
+    {
+        return response()->json([
+            'url' => Socialite::driver('google')->stateless()->redirect()->getTargetUrl()
+        ], 200);
+    }
+
+
+    public function fromGoogle()
+    {
+        $user = Socialite::driver('google')->stateless()->user();
+
+        try {
+            $newUserInstance = $this->findUpdateOrCreateUser($user, 'google');
+        } catch (\Exception $e) {
+            Log::warning("Socialite user create error: " . $e->getMessage());
+            return view('oauth.reject');
+        }
+
+        Auth::loginUsingId($newUserInstance->id);
+
+        return view('oauth.resolve', [
+            'email' => $newUserInstance->email,
+        ]);
+    }
+    /**
+     * It search for existing user.
+     * If found then updates the credentials.
+     * If not found then creates the user.
+     *
+     * @param SocialiteUser $user
+     * @param string $provider
+     * @return \App\Models\User
+     */
+    private function findUpdateOrCreateUser(SocialiteUser $user, string $provider)
+    {
+        $authProvider = OAuthProvider::whereProvider($provider)
+            ->whereProviderUserId($user->getId())
+            ->first();
+
+        if ($authProvider) {
+            $authProvider->update([
+                'access_token' => $user->token,
+                'refresh_token' => $user->refreshToken
+            ]);
+
+            return $authProvider->user;
+        }
+
+        $persistedUser = User::whereEmail($user->getEmail())->first();
+        if ($persistedUser) {
+            $persistedUser->authProviders()->create([
+                'provider' => $provider,
+                'provider_user_id' => $user->getId(),
+                'access_token' => $user->token,
+                'refresh_token' => $user->refreshToken
+            ]);
+
+            return $persistedUser;
+        }
+
+        return $this->createUser($user, $provider);
+    }
+
+    /**
+     * It created new user
+     *
+     * @param SocialiteUser $user
+     * @param string $provider
+     * @return \App\Models\User
+     */
+    private function createUser(SocialiteUser $user, string $provider)
+    {
+        $userNames = collect(explode(' ', $user->getName()));
+
+        $exceptLastName = $userNames->except($userNames->keys()->last());
+
+        $currentUser = User::create([
+            'first_name' => $exceptLastName->implode(' '),
+            'last_name' => $userNames->last(),
+            'avatar' => $user->getAvatar(),
+            'slug' => (new User)->getSlug($user->getName()),
+            'email' => $user->getEmail(),
+            'email_verified_at' => now(),
+            'password' => Hash::make(Str::random(14)),
+        ]);
+
+        $currentUser->authProviders()->create([
+            'provider' => $provider,
+            'provider_user_id' => $user->getId(),
+            'access_token' => $user->token,
+            'refresh_token' => $user->refreshToken
+        ]);
+        return $currentUser;
+    }
+}
