@@ -14,7 +14,20 @@ class Trip extends Model
 {
     use HasFactory, SoftDeletes, Sluggable;
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'name',
+        'slug',
+        'duration_type',
+        'duration_value',
+        'starting_date_time',
+        'age_range',
+        'has_cut_off',
+        'cut_off_date_time',
+        'description',
+        'user_id',
+        'trip_destination_id',
+        'trip_activity_id',
+    ];
 
     public function user(): BelongsTo
     {
@@ -33,6 +46,16 @@ class Trip extends Model
 
     public function map(): HasOne
     {
-        return $this->hasOne(Map::class);
+        return $this->hasOne(TripMap::class);
+    }
+
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(TripFaq::class);
+    }
+
+    public function extra_service(): HasOne
+    {
+        return $this->hasOne(TripExtraServices::class);
     }
 }

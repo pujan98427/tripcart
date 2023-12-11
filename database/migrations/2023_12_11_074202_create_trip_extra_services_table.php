@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('maps', function (Blueprint $table) {
+        Schema::create('trip_extra_services', function (Blueprint $table) {
             $table->id();
-            $table->text('iframe')->nullable();
-            $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();
+            $table->longText('services');
+            $table->foreignId('trip_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('maps');
+        Schema::dropIfExists('trip_extra_services');
     }
 };

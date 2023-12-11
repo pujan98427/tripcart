@@ -11,8 +11,18 @@ class TripItinerary extends Model
 {
     use HasFactory, Sluggable;
 
-    protected $guarded = ['id'];
     protected $table = 'trip_itineraries';
+
+    protected $fillable = [
+        'title',
+        'slug',
+        'day',
+        'meals',
+        'duration',
+        'accommodation',
+        'description',
+        'trip_id',
+    ];
 
     public function trip(): BelongsTo
     {
