@@ -22,6 +22,9 @@ return new class extends Migration {
             $table->boolean('has_cut_off')->default(false);
             $table->dateTime('cut_off_date_time')->nullable();
             $table->longText('description')->nullable();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('trip_destination_id')->constrained('trip_destinations')->onDelete('cascade');
+            $table->foreignId('trip_activity_id')->constrained('trip_activities')->onDelete('cascade');
             $table->softDeletes();
             $table->timestamps();
         });
