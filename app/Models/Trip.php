@@ -35,4 +35,9 @@ class Trip extends Model
     {
         return $this->hasOne(Map::class);
     }
+
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(Faq::class);
+    }
 }
