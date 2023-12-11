@@ -7,16 +7,16 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          100: '#F3FAFA',
-          150: '#E9F5F5',
-          200: '#D1ECEC',
-          300: '#8ED1D1',
-          400: '#1DA4A4',
-          500: '#1A9393',
-          600: '#147272',
-          700: '#0E5252',
-          800: '#0B4141',
-          900: '#052020',
+          100: '#EFF8F2',
+          150: '#CFEBD9',
+          200: '#CFEBD9',
+          300: '#BFE4CC',
+          400: '#AFDDBF',
+          500: '#A0D7B2',
+          600: '#90D0A5',
+          700: '#80C999',
+          800: '#70C38C',
+          900: '#60BC7F',
         },
         base: {
           100: '#93A1B0',
@@ -68,19 +68,6 @@ module.exports = {
         135: 'clamp(40px, calc(3.125rem + ((1vw - 7.68px) * 7.3785)), 135px)',
         207: 'clamp(100px, calc(5rem + ((1vw - 7.68px) * 14.1741)), 207px)'
       },
-      maxWidth: {
-        540: '540px'
-      },
-      margin: {
-        18: '18px',
-        24: '24px',
-        26: '26px',
-        46: 'clamp(35px, calc(2.1875rem + ((1vw - 7.68px) * 1.2277)), 46px)',
-      },
-      borderRadius: {
-        8: '8px',
-        10: '10px',
-      },
       boxShadow: {
         1: '0px 1px 2px rgba(16, 24, 40, 0.05)',
         2: '0px 4px 10px rgba(0,0,0,0.1)',
@@ -97,9 +84,7 @@ module.exports = {
 
 
       },
-      dropShadow: {
-        '1': '0px 0px 10px rgba(0, 0, 0, 0.1)'
-      },
+      
       screens: {
         'tablet-md': '992px',
         'tablet-lg': '1200px',

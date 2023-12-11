@@ -438,13 +438,11 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-light
-        rounded-10;
+        @apply bg-light rounded-e-md;
     }
 
     &::-webkit-scrollbar-thumb {
-        @apply bg-dark
-        rounded-10;
+        @apply bg-dark rounded-e-md;
     }
 }
 .small-v-scroll {
@@ -454,12 +452,12 @@ button[disabled] {
 
     &::-webkit-scrollbar-track {
         @apply bg-light
-        rounded-10;
+        rounded-e-md;
     }
 
     &::-webkit-scrollbar-thumb {
         @apply bg-dark
-        rounded-10;
+        rounded-e-md;
     }
 }
 
@@ -571,7 +569,7 @@ br {
 
 //color picker
 .color-picker--wrapper {
-    @apply p-2.5 rounded-8 bg-[#fff] shadow-2 z-10 absolute   border border-dark;
+    @apply p-2.5 rounded-lg bg-[#fff] shadow-2 z-10 absolute   border border-dark;
     .hu-color-picker {
         @apply p-0 rounded-none shadow-none;
         &.light {
