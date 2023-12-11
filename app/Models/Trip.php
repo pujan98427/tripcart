@@ -30,4 +30,9 @@ class Trip extends Model
     {
         return $this->hasOne(TripIncludeExclude::class);
     }
+
+    public function map(): HasOne
+    {
+        return $this->hasOne(Map::class);
+    }
 }
