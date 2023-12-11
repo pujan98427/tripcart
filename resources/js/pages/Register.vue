@@ -26,18 +26,18 @@ interface credentialInterface {
     password_confirmation: string;
 }
 
+interface errorMessageInterface {
+    name: [];
+    email: [];
+    password: [];
+}
+
 const credentials = reactive<credentialInterface>({
     name: "",
     email: "",
     password: "",
     password_confirmation: "",
 });
-
-interface errorMessageInterface {
-    name: [];
-    email: [];
-    password: [];
-}
 
 const errorMessage = ref<errorMessageInterface>({
     name: [],
