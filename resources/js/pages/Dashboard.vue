@@ -12,11 +12,10 @@ import Layout from "@/layouts/Layout.vue";
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
-                       <h1>Dashboard</h1>
+                        <h1>Dashboard</h1>
                     </div>
                 </div>
             </section>
         </main>
     </Layout>
 </template>
-
