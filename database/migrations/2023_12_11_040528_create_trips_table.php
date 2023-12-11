@@ -22,6 +22,7 @@ return new class extends Migration {
             $table->boolean('has_cut_off')->default(false);
             $table->dateTime('cut_off_date_time')->nullable();
             $table->longText('description')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
