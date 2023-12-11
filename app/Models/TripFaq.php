@@ -12,7 +12,8 @@ class TripFaq extends Model
     protected $guarded = ['id'];
 
     protected $fillable = [
-        'iframe',
+        'title',
+        'description',
         'trip_id'
     ];
 }
