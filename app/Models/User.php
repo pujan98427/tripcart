@@ -49,4 +49,14 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Trip::class);
     }
+
+    public function destinations(): HasMany
+    {
+        return $this->hasMany(TripDestination::class);
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(TripActivity::class);
+    }
 }
