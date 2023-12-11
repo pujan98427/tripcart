@@ -10,4 +10,9 @@ class TripMap extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+
+    protected $fillable = [
+        'iframe',
+        'trip_id'
+    ];
 }

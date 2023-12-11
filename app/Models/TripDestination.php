@@ -13,6 +13,13 @@ class TripDestination extends Model
 
     protected $guarded = ['id'];
 
+    protected $fillable = [
+        'name',
+        'slug',
+        'is_active',
+        'user_id'
+    ];
+
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);
