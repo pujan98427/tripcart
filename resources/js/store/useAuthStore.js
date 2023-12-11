@@ -36,6 +36,22 @@ export const useAuthStore = defineStore('useAuthStore', () => {
             });
     }
 
+    const getUser = ()=>{
+        return new Promise((resolve, reject) => {
+            axios
+                .get("/api/user")
+                .then((data) => {
+                    user.value = data.data;
+                    resolve(user);
+                })
+                .catch((error) => {
+                    reject(error);
+                })
+                .finally(() => {
+                });
+        });
+    }
+
     const deAuthenticateUser = () => {
         authenticated.value = false;
         fetched.value = false;

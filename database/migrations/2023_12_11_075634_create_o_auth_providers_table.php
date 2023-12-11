@@ -13,14 +13,12 @@ return new class extends Migration
     {
         Schema::create('o_auth_providers', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('provider');
             $table->string('provider_user_id')->index()->comment('Like user\' google id.');
             $table->text('access_token')->nullable();
             $table->string('refresh_token')->nullable();
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
