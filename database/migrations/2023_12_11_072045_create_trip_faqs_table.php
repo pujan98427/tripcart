@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('faqs', function (Blueprint $table) {
+        Schema::create('trip_faqs', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->text('description');

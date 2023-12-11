@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('maps', function (Blueprint $table) {
+        Schema::create('trip_maps', function (Blueprint $table) {
             $table->id();
             $table->text('iframe')->nullable();
             $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();

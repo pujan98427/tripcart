@@ -33,11 +33,11 @@ class Trip extends Model
 
     public function map(): HasOne
     {
-        return $this->hasOne(Map::class);
+        return $this->hasOne(TripMap::class);
     }
 
     public function faqs(): HasMany
     {
-        return $this->hasMany(Faq::class);
+        return $this->hasMany(TripFaq::class);
     }
 }
