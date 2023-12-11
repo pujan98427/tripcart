@@ -2,7 +2,6 @@
 module.exports = {
   content: [
     "resources/**/*.{vue,blade.php,js}",
-    'node_modules/preline/dist/*.js',
   ],
   theme: {
     extend: {
@@ -110,7 +109,6 @@ module.exports = {
     },
   },
   plugins: [
-    require('preline/plugin'),
     require('@tailwindcss/line-clamp'),
     require('@mertasan/tailwindcss-variables')
   ],
