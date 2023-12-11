@@ -56,6 +56,6 @@ class Trip extends Model
 
     public function extra_service(): HasOne
     {
-        return $this->hasOne(TripExtraServices::class);
+        return $this->hasOne(TripExtraService::class);
     }
 }

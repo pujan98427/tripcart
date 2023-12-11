@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\TripExtraServices;
+use App\Models\TripExtraService;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
-class TripExtraServicesFactory extends Factory
+class TripExtraServiceFactory extends Factory
 {
-    protected $model = TripExtraServices::class;
+    protected $model = TripExtraService::class;
 
     public function definition(): array
     {

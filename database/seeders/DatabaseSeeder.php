@@ -6,7 +6,7 @@ namespace Database\Seeders;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
-use App\Models\TripExtraServices;
+use App\Models\TripExtraService;
 use App\Models\TripFaq;
 use App\Models\TripIncludeExclude;
 use App\Models\TripItinerary;
@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
         TripActivity::factory()->count(10)->create();
         TripDestination::factory()->count(10)->create();
         Trip::factory()->count(20)->create();
-        TripExtraServices::factory()->count(10)->create();
+        TripExtraService::factory()->count(10)->create();
         TripFaq::factory()->count(20)->create();
         TripIncludeExclude::factory()->count(10)->create();
         TripItinerary::factory()->count(10)->create();
