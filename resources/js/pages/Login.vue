@@ -6,7 +6,7 @@ import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
-import {onMounted, reactive, ref} from "vue";
+import {onBeforeUnmount, onMounted, reactive, ref} from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useAuthStore} from "@/store/useAuthStore";
 import {useRouter} from "vue-router";
@@ -14,8 +14,6 @@ import useAuthHelper from '@/composables/useAuthHelper';
 import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
 import {email} from "@vuelidate/validators";
 import useVuelidate from "@vuelidate/core";
-import SocialButton from "@/components/auth/SocialButton.vue";
-import GoogleSvg from "@/svgs/GoogleSvg.vue";
 
 const {redirectIfAuthenticated} = useAuthHelper();
 
@@ -28,8 +26,8 @@ interface credentialInterface {
 }
 
 interface errorMessageInterface {
-    email: [];
-    password: [];
+    email: Array<string>;
+    password: Array<string>;
 }
 
 const credentials = reactive<credentialInterface>({
@@ -77,7 +75,46 @@ const loginSubmit = async (): Promise<void> => {
 
 onMounted(() => {
     setTimeout(redirectIfAuthenticated, 500);
+    window.addEventListener("message", apprehendOAuthSignal, false);
 });
+onBeforeUnmount(() => {
+    window.addEventListener("message", apprehendOAuthSignal);
+});
+let popupWindow = false;
+const authLogin = (provider) => {
+    if (popupWindow) {
+        popupWindow.close();
+    }
+    popupWindow = loginWindow();
+    axios
+        .get("/sanctum/csrf-cookie")
+        .then((response) => {
+            axios
+                .get(`/api/v1/oauth/${provider}`)
+                .then((response) => {
+                    popupWindow.location.href = response.data.url;
+                })
+                .catch((error) => {
+                    console.log(error.response);
+                });
+        })
+        .catch((error) => {
+            console.log(error.response);
+        });
+};
+const apprehendOAuthSignal = (event) => {
+    if (event.origin !== window.origin || !event.data.coachEmail) {
+        return false;
+    }
+    authStore
+        .getUser()
+        .then((user) => {
+            router.push({ name: "dashboard" });
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+};
 </script>
 
 <template>
@@ -106,7 +143,7 @@ onMounted(() => {
                         Log In
                     </Button>
                 </div>
-
+                <SocialButton @clicked="authLogin('google')">Gooooogle</SocialButton>
             </form>
             <div class="mt-5">Create a new account?
                 <router-link :to="{name: 'register'}">Register</router-link>

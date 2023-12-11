@@ -27,9 +27,9 @@ interface credentialInterface {
 }
 
 interface errorMessageInterface {
-    name: [];
-    email: [];
-    password: [];
+    name: Array<string>;
+    email: Array<string>;
+    password: Array<string>;
 }
 
 const credentials = reactive<credentialInterface>({
@@ -49,7 +49,7 @@ const rules = {
     name: {required$: requiredWithCustomMessage('name'), minLength: minLength(2),},
     email : {required$: requiredWithCustomMessage('email'), email},
     password: {required$: requiredWithCustomMessage('password')},
-    password_confirmation: {required$: requiredWithCustomMessage('password_confirmation')},
+    password_confirmation: {required$: requiredWithCustomMessage('password confirmation')},
 };
 
 const v$ = useVuelidate(rules, credentials);
@@ -105,6 +105,8 @@ onMounted(() => {
                 </div>
                 <div class="login-form__item mb-6">
                     <Input type="password" placeholder="Confirm Password" v-model="credentials.password_confirmation"/>
+                    <ValidationError :errors="errorMessage.password_confirmation"/>
+                    <ValidationErrorVue :property="v$.password_confirmation"/>
                 </div>
                 <div class="login-form__item">
                     <Button

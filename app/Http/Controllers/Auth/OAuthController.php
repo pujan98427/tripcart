@@ -94,15 +94,17 @@ class OAuthController extends Controller
      */
     private function createUser(SocialiteUser $user, string $provider)
     {
-        $userNames = collect(explode(' ', $user->getName()));
+        //Will use later as first name and last name
+        // $userNames = collect(explode(' ', $user->getName()));
 
-        $exceptLastName = $userNames->except($userNames->keys()->last());
+        // $exceptLastName = $userNames->except($userNames->keys()->last());
 
         $currentUser = User::create([
-            'first_name' => $exceptLastName->implode(' '),
-            'last_name' => $userNames->last(),
+            'name'=>$user->getName(),
+            // 'first_name' => $exceptLastName->implode(' '),
+            // 'last_name' => $userNames->last(),
             'avatar' => $user->getAvatar(),
-            'slug' => (new User)->getSlug($user->getName()),
+            // 'slug' => (new User)->getSlug($user->getName()),
             'email' => $user->getEmail(),
             'email_verified_at' => now(),
             'password' => Hash::make(Str::random(14)),
