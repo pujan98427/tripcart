@@ -105,8 +105,6 @@ onMounted(() => {
                 </div>
                 <div class="login-form__item mb-6">
                     <Input type="password" placeholder="Confirm Password" v-model="credentials.password_confirmation"/>
-                    <ValidationError :errors="errorMessage.password_confirmation"/>
-                    <ValidationErrorVue :property="v$.password_confirmation"/>
                 </div>
                 <div class="login-form__item">
                     <Button
