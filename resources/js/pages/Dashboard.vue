@@ -21,4 +21,3 @@ import Layout from "@/layouts/Layout.vue";
         </main>
     </Layout>
 </template>
-
