@@ -40,4 +40,9 @@ class Trip extends Model
     {
         return $this->hasMany(TripFaq::class);
     }
+
+    public function extra_service(): HasOne
+    {
+        return $this->hasOne(TripExtraServices::class);
+    }
 }
