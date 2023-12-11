@@ -16,6 +16,21 @@ class Trip extends Model
 
     protected $guarded = ['id'];
 
+    protected $fillable = [
+        'name',
+        'slug',
+        'duration_type',
+        'duration_value',
+        'starting_date_time',
+        'age_range',
+        'has_cut_off',
+        'cut_off_date_time',
+        'description',
+        'user_id',
+        'trip_destination_id',
+        'trip_activity_id',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
