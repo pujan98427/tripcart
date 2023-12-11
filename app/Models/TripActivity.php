@@ -11,8 +11,6 @@ class TripActivity extends Model
 {
     use HasFactory, Sluggable;
 
-    protected $guarded = ['id'];
-
     protected $fillable = [
         'name',
         'slug',

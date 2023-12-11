@@ -14,8 +14,6 @@ class Trip extends Model
 {
     use HasFactory, SoftDeletes, Sluggable;
 
-    protected $guarded = ['id'];
-
     protected $fillable = [
         'name',
         'slug',

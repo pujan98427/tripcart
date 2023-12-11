@@ -11,7 +11,6 @@ class TripItinerary extends Model
 {
     use HasFactory, Sluggable;
 
-    protected $guarded = ['id'];
     protected $table = 'trip_itineraries';
 
     protected $fillable = [

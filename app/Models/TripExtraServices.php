@@ -9,5 +9,8 @@ class TripExtraServices extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'services',
+        'trip_id'
+    ];
 }
