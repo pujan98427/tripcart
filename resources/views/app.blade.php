@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{config('app.name')}}</title>
+    <title>{{ config('app.name') }}</title>
 
     @vite('resources/scss/app.scss')
 </head>
 
 <body class="antialiased">
-<div id="app"></div>
+    <div id="app"></div>
 
-@vite('resources/js/app.js')
+    @vite('resources/js/app.js')
 
 </body>
 
