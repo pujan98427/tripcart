@@ -15,7 +15,7 @@ const props = defineProps({
 const logoURL = computed(() => {
     get: return props.white
         ? "/images/coachpodiumLogoWhite.svg"
-        : "/images/coachpodiumLogo.svg";
+        : "/images/TravelSassLogo.svg";
 });
 const logoWidth = computed(() => {
     return props.white ? 165 : 248;
@@ -27,7 +27,7 @@ const logoHeight = computed(() => {
 
 <template>
     <div class="coach-branding" v-once>
-        <h1 class="coach-branding__logo text-5xl text-center">
+        <h1 class="coach-branding__logo text-5xl ">
             <router-link :to="props.location" class="inline-block"
             ><img
                 :width="logoWidth"

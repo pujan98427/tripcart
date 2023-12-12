@@ -1,24 +1,23 @@
 function importPage(pageName) {
-    return () =>
-        import (`../pages/${pageName}.vue`).then((m) => m.default || m);
+    return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
 }
 
 let routes = [
     {
-        path: '/',
-        name: 'login',
+        path: "/",
+        name: "login",
         component: importPage("Login"),
         meta: {
-            title: "Login"
-        }
+            title: "Login",
+        },
     },
     {
-        path: '/register',
-        name: 'register',
+        path: "/register",
+        name: "register",
         component: importPage("Register"),
         meta: {
-            title: "Register"
-        }
+            title: "Register",
+        },
     },
     {
         path: "/verify-email",
@@ -26,6 +25,15 @@ let routes = [
         component: importPage("VerifyEmail"),
         meta: {
             title: "Verify Email",
+            middleware: "auth",
+        },
+    },
+    {
+        path: "/agency-info",
+        name: "agency-details",
+        component: importPage("LoginAgency"),
+        meta: {
+            title: "Agency Informations",
             middleware: "auth",
         },
     },
@@ -39,15 +47,14 @@ let routes = [
         },
     },
     {
-        path: '/dashboard',
-        name: 'dashboard',
+        path: "/dashboard",
+        name: "dashboard",
         component: importPage("Dashboard"),
         meta: {
             title: "Dashboard",
             auth: true,
-        }
+        },
     },
 ];
-
 
 export default routes;

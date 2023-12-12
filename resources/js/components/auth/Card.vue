@@ -1,4 +1,5 @@
 <script setup>
+import SiteBranding from "@/components/SiteBranding.vue";
 const props = defineProps({
     title: {
         type: String,
@@ -12,15 +13,16 @@ const props = defineProps({
 </script>
 
 <template>
-    <div class="">
+   
         <div
-            class="login-area__wrapper pt-[46px] bg-white py-[60px] px-8 md:px-[70px] mt-[46px] mx-4 rounded-2xl"
+            class="login-area__wrapper  max-w-[610px] w-full bg-white  p-10  my-10 mx-4 "
         >
-            <h2 class="text-3xl text-center mb-6" v-if="props.title">
+        <SiteBranding class="mb-8"/>
+            <h2 class="" v-if="props.title">
                 {{ props.title }}
             </h2>
-            <span for="">{{props.subTitle}}</span>
+            <span class="text-[#9A9FA5] mt-3" for="">{{props.subTitle}}</span>
             <slot></slot>
         </div>
-    </div>
+    
 </template>
