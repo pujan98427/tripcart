@@ -24,6 +24,11 @@ class TripItinerary extends Model
         'trip_id',
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);

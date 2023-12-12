@@ -17,6 +17,11 @@ class TripDestination extends Model
         'user_id'
     ];
 
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);

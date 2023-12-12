@@ -14,4 +14,9 @@ class TripIncludeExclude extends Model
         'excludes',
         'trip_id'
     ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }
