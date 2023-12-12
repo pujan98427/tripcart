@@ -1,24 +1,20 @@
 <script setup lang="ts">
-import AuthContainer from "@/components/auth/AuthContainer.vue";
-import SiteBranding from "@/components/SiteBranding.vue";
-import Card from "@/components/auth/Card.vue";
-import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
-import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { useAuthStore } from "@/store/useAuthStore";
-import useAuthHelper from "@/composables/useAuthHelper";
-import { requiredWithCustomMessage } from "@/helpers/validatorHelper";
-import { email } from "@vuelidate/validators";
-import useVuelidate from "@vuelidate/core";
-import SocialButton from "@/components/auth/SocialButton.vue";
-import GoogleSvg from "@/svgs/GoogleSvg.vue";
 import XDivider from "@/components/XDivider.vue";
+import AuthContainer from "@/components/auth/AuthContainer.vue";
+import Card from "@/components/auth/Card.vue";
+import SocialButton from "@/components/auth/SocialButton.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
 import loginWindow from "@/helpers/popupWindow";
-const { redirectIfAuthenticated } = useAuthHelper();
+import { requiredWithCustomMessage } from "@/helpers/validatorHelper";
+import { useAuthStore } from "@/store/useAuthStore";
+import GoogleSvg from "@/svgs/GoogleSvg.vue";
+import useVuelidate from "@vuelidate/core";
+import { email } from "@vuelidate/validators";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
+const { redirectIfAuthenticated } = useAuthHelper();
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -150,8 +146,8 @@ function gotoCreateAccount(){
                     class="text-[#9A9FA5] text-sm max-w-[360px] mx-auto text-center"
                 >
                     By clicking either button, you agree to our
-                    <a href="Terms"></a> , <a href="">Privacy Policy</a> and
-                    <a href="">Security Policy.</a>
+                    <a href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a> , <a href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and
+                    <a href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
                 </p>
             </div>
 
