@@ -20,9 +20,17 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
+        'slug',
+        'avatar',
         'email',
         'password',
+        'phone',
+        'email_verified_at',
+        'user_type',
+        'last_login_at',
+        'is_active'
     ];
 
     /**
@@ -43,6 +51,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'last_login_at' => 'datetime'
     ];
 
     public function trips(): HasMany
@@ -60,7 +69,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(TripActivity::class);
     }
 
-    public function authProviders() : HasMany
+    public function authProviders(): HasMany
     {
         return $this->hasMany(OAuthProvider::class);
     }
