@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([UserSeeder::class]);
+        $this->call([UserSeeder::class, TravelCategorySeeder::class]);
         TripActivity::factory()->count(10)->create();
         TripDestination::factory()->count(10)->create();
         Trip::factory()->count(20)->create();
