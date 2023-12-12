@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserType;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\Sluggable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -72,5 +74,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function authProviders(): HasMany
     {
         return $this->hasMany(OAuthProvider::class);
+    }
+
+    public function agency(): HasOne|bool
+    {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value])) {
+            return false;
+        }
+
+        return $this->hasOne(Agency::class);
     }
 }
