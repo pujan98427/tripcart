@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Trip\ActivityController;
+use App\Http\Controllers\Trip\DestinationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 
@@ -13,6 +15,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
 });
 
+// TODO: need to place it up
+Route::prefix('trip')->group(function () {
+    Route::apiResource('destinations', DestinationController::class)->except('show');
+    Route::apiResource('activities', ActivityController::class)->except('show');
+});
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
 
