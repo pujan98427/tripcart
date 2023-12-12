@@ -27,6 +27,7 @@ class Trip extends Model
         'user_id',
         'trip_destination_id',
         'trip_activity_id',
+        'is_active'
     ];
 
     public function user(): BelongsTo
