@@ -1,5 +1,7 @@
 import { computed, ref } from "vue";
 
+import { defineStore } from "pinia";
+
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
@@ -22,7 +24,6 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     const isVerified = computed(() => {
         return user.value.email_verified_at !== null;
     });
-    });
 
     const fetchUser = () => {
         fetched.value = true;
@@ -38,9 +39,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 console.log(err);
             });
     };
-    };
 
-    const getUser = () => {
     const getUser = () => {
         return new Promise((resolve, reject) => {
             axios
@@ -53,9 +52,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                     reject(error);
                 })
                 .finally(() => {});
-                .finally(() => {});
         });
-    };
     };
 
     const deAuthenticateUser = () => {
@@ -69,7 +66,6 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             email: "",
             email_verified_at: null,
         };
-    };
     };
 
     return {
