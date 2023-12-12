@@ -29,13 +29,11 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         fetched.value = true;
         axios
             .get("/api/user")
-            .get("/api/user")
             .then((res) => {
                 user.value = res.data;
                 authenticated.value = true;
             })
             .catch((err) => {
-                console.log(err);
                 console.log(err);
             });
     };
@@ -59,9 +57,6 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         authenticated.value = false;
         fetched.value = false;
         user.value = {
-            name: "",
-            email: "",
-            email_verified_at: null,
             name: "",
             email: "",
             email_verified_at: null,
