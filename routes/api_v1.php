@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Trip\ActivityController;
 use App\Http\Controllers\Trip\DestinationController;
+use App\Http\Controllers\Trip\ItineraryController;
 use App\Http\Controllers\Trip\TripController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
@@ -21,6 +22,7 @@ Route::prefix('trip')->group(function () {
     Route::apiResource('destinations', DestinationController::class)->except('show');
     Route::apiResource('activities', ActivityController::class)->except('show');
     Route::apiResource('trips', TripController::class)->except('show');
+    Route::apiResource('itineraries', ItineraryController::class)->except('show');
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

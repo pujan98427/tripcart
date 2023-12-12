@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Controllers\Trip;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\ItineraryRequest;
+use App\Models\TripItinerary;
+use App\Response\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
+
+class ItineraryController extends Controller
+{
+    public function index(): JsonResponse
+    {
+        return ApiResponse::success([
+            'itineraries' => TripItinerary::query()
+                ->select(['id', 'title', 'slug', 'day', 'meals', 'duration', 'accommodation', 'description'])
+                ->whereTripId(request('trip_id'))
+                ->latest()
+                ->get()
+        ], 'Itinerary fetched successfully');
+    }
+
+    public function store(ItineraryRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+        $validated['slug'] = Str::slugify(TripItinerary::class, $validated['title']);
+
+        TripItinerary::create($validated);
+
+        return ApiResponse::created('Itinerary created successfully');
+    }
+
+    public function update(ItineraryRequest $request, TripItinerary $itinerary): JsonResponse
+    {
+        $validated = $request->validated();
+
+        if ($itinerary->title !== $validated['title']) {
+            $validated['slug'] = Str::slugify(TripItinerary::class, $validated['title']);
+        }
+
+        $itinerary->update($validated);
+
+        return ApiResponse::created('Itinerary updated successfully', Response::HTTP_OK);
+    }
+
+    public function destroy(TripItinerary $itinerary): JsonResponse
+    {
+        $itinerary->delete();
+
+        return ApiResponse::noContent();
+    }
+}
+
