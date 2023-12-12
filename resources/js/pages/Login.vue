@@ -14,8 +14,6 @@ import useAuthHelper from '@/composables/useAuthHelper';
 import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
 import {email} from "@vuelidate/validators";
 import useVuelidate from "@vuelidate/core";
-import SocialButton from "@/components/auth/SocialButton.vue";
-import loginWindow from "@/helpers/popupWindow.js";
 
 const {redirectIfAuthenticated} = useAuthHelper();
 
@@ -123,6 +121,9 @@ const apprehendOAuthSignal = (event) => {
     <AuthContainer>
         <SiteBranding/>
         <Card title="Log in">
+            <SocialButton label="Sign up with Google"> <GoogleSvg />
+				</SocialButton>
+                <XDivider text="OR" />
             <form class="login-form" @submit.prevent="loginSubmit">
                 <div class="login-form__item mb-4">
                     <Input type="email" placeholder="Email address" v-model="credentials.email"/>
@@ -135,7 +136,7 @@ const apprehendOAuthSignal = (event) => {
                     <ValidationErrorVue :property="v$.password"/>
                 </div>
                 <div class="login-form__item">
-                    <Button
+                    <Button 
                         buttonType="submit"
                         classes="py-[15px] px-4 font-semibold"
                     >

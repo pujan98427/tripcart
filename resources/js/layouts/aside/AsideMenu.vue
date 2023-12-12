@@ -1,7 +1,7 @@
 <script setup>
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
-import NavLink from "./components/NavLink.vue";
-import XDivider from "./components/XDivider.vue";
+import XDivider from "@/components/XDivider.vue";
+import NavLink from "@/layouts/aside/components/NavLink.vue";
 </script>
 
 <template>
