@@ -1,11 +1,6 @@
 <?php
 
-use App\Http\Controllers\Trip\ActivityController;
-use App\Http\Controllers\Trip\DestinationController;
-use App\Http\Controllers\Trip\FaqController;
-use App\Http\Controllers\Trip\IncludeExcludeController;
-use App\Http\Controllers\Trip\ItineraryController;
-use App\Http\Controllers\Trip\TripController;
+use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, TripController};
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Travel\CategoryController;
