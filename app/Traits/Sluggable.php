@@ -14,7 +14,6 @@ trait Sluggable
      */
     public function getSlug(...$args): string
     {
-        $table = $this->$table ?? $this->getTable();
         $column = $this->$slugColumn ?? 'slug';
 
         $slugString = Arr::join(Arr::map($args, fn ($a) => Str::lower(Str::replace(' ', '-', $a))), '-');

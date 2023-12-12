@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -13,17 +14,25 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Test User',
-            'email' => 'test@test.com',
+            'first_name' => 'Jon',
+            'last_name' => 'Doe',
+            'slug' => 'jon-doe',
+            'email' => 'jon@doe.io',
             'password' => bcrypt('password'),
-            'email_verified_at' => now()
+            'email_verified_at' => now(),
+            'user_type' => UserType::TRAVELADMIN->value,
+            'is_active' => 1
         ]);
 
         User::create([
-            'name' => 'Another User',
-            'email' => 'another@test.com',
+            'first_name' => 'Jane',
+            'last_name' => 'Doe',
+            'slug' => 'jane-doe',
+            'email' => 'jane@doe.io',
             'password' => bcrypt('password'),
-            'email_verified_at' => now()
+            'email_verified_at' => now(),
+            'user_type' => UserType::TRAVELADMIN->value,
+            'is_active' => 1
         ]);
     }
 }

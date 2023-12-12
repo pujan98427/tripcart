@@ -7,6 +7,7 @@ use App\Http\Controllers\Trip\ItineraryController;
 use App\Http\Controllers\Trip\TripController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
+use App\Http\Controllers\Travel\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,8 +15,11 @@ use App\Http\Controllers\Auth\OAuthController;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::prefix('travel')->group(function () {
+    Route::get('categories', CategoryController::class);
+});
 
+Route::middleware('auth:sanctum')->group(function () {
 });
 
 // TODO: need to place it up

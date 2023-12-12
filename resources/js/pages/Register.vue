@@ -1,10 +1,20 @@
 <script setup lang="ts">
+import { ref,computed} from "vue";
 import Input from "../components/Input.vue";
 import Button from "../components/Button.vue";
 import AuthContainer from "../components/auth/AuthContainer.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Card from "@/components/auth/Card.vue";
+import SpinnerSvg from "@/svgs/SpinnerSvg.vue";
 
+let passwordTypePassword = ref(true);
+let confirmTypePassword = ref(true);
+const passwordType = computed(() => {
+  return passwordTypePassword.value ? "password" : "text";
+});
+const confirmType = computed(()=>{
+  return confirmTypePassword.value ? "password" : "text";
+})
 
 </script>
 
@@ -51,11 +61,15 @@ import Card from "@/components/auth/Card.vue";
             >
             <Input
               placeholder="*********"
+              :type=confirmType
             />
             <span
-              class="pw-icon absolute right-4 bottom-4 cursor-pointer"
+              class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                  before:-rotate-45"
+              :class="!passwordTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
+              @click="passwordTypePassword = !passwordTypePassword"
             >
-              <EyeSvg />
+              <EyeSvg class="stroke-base-200"/>
             </span>
           </div>
           
@@ -65,12 +79,16 @@ import Card from "@/components/auth/Card.vue";
               >Confirm Password</label
             >
             <Input
+            :type=passwordType
               placeholder="*********"
             />
             <span
-              class="pw-icon absolute right-4 bottom-4 cursor-pointer"
+              class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                  before:-rotate-45"
+              :class="!confirmTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
+              @click="confirmTypePassword = !confirmTypePassword"
             >
-              <EyeSvg />
+              <EyeSvg class="stroke-base-200"/>
             </span>
            
           </div>
