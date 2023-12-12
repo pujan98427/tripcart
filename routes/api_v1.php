@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Trip\ActivityController;
 use App\Http\Controllers\Trip\DestinationController;
+use App\Http\Controllers\Trip\FaqController;
 use App\Http\Controllers\Trip\IncludeExcludeController;
 use App\Http\Controllers\Trip\ItineraryController;
 use App\Http\Controllers\Trip\TripController;
@@ -31,6 +32,7 @@ Route::prefix('trip')->group(function () {
     Route::apiResource('trips', TripController::class)->except('show');
     Route::apiResource('itineraries', ItineraryController::class)->except('show');
     Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
+    Route::apiResource('faqs', FaqController::class)->except('show');
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

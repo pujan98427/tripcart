@@ -14,4 +14,9 @@ class TripFaq extends Model
         'description',
         'trip_id'
     ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }
