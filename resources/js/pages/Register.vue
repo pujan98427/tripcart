@@ -1,125 +1,115 @@
 <script setup lang="ts">
-import AuthContainer from "@/components/auth/AuthContainer.vue";
-import SiteBranding from "@/components/SiteBranding.vue";
+import Input from "../components/Input.vue";
+import Button from "../components/Button.vue";
+import AuthContainer from "../components/auth/AuthContainer.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
 import Card from "@/components/auth/Card.vue";
-import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
-import {onMounted, reactive, ref} from "vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
-import {useAuthStore} from "@/store/useAuthStore";
-import {useRouter} from "vue-router";
-import useAuthHelper from '@/composables/useAuthHelper';
-import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
-import useVuelidate from "@vuelidate/core";
-import {email, minLength} from "@vuelidate/validators";
 
-const authStore = useAuthStore();
-const {redirectIfAuthenticated} = useAuthHelper();
-const router = useRouter();
 
-interface credentialInterface {
-    name: string;
-    email: string;
-    password: string;
-    password_confirmation: string;
-}
-
-interface errorMessageInterface {
-    name: Array<string>;
-    email: Array<string>;
-    password: Array<string>;
-}
-
-const credentials = reactive<credentialInterface>({
-    name: "",
-    email: "",
-    password: "",
-    password_confirmation: "",
-});
-
-const errorMessage = ref<errorMessageInterface>({
-    name: [],
-    email: [],
-    password: [],
-});
-
-const rules = {
-    name: {required$: requiredWithCustomMessage('name'), minLength: minLength(2),},
-    email : {required$: requiredWithCustomMessage('email'), email},
-    password: {required$: requiredWithCustomMessage('password')},
-    password_confirmation: {required$: requiredWithCustomMessage('password confirmation')},
-};
-
-const v$ = useVuelidate(rules, credentials);
-
-const registerSubmit = async (): Promise<void> => {
-    const isValid = await v$.value.$validate();
-
-    if (isValid) {
-        axios
-            .get('/sanctum/csrf-cookie')
-            .then((response: AxiosResponse) => {
-                axios
-                    .post('/register', credentials)
-                    .then((res: AxiosResponse) => {
-                        router.push({name: 'verify-email'})
-                    })
-                    .catch((err: AxiosError) => {
-                        if (err.response?.status === 422) {
-                            errorMessage.value = err.response.data.errors;
-                        }
-                    })
-            })
-            .catch((error: AxiosError) => {
-                console.log(error)
-            });
-    }
-}
-
-onMounted(() => {
-    setTimeout(redirectIfAuthenticated, 500);
-});
 </script>
 
 <template>
     <AuthContainer>
-        <SiteBranding/>
-        <Card title="Register">
-            <form class="login-form" @submit.prevent="registerSubmit">
-                <div class="login-form__item mb-4">
-                    <Input type="text" placeholder="Full Name" v-model="credentials.name"/>
-                    <ValidationError :errors="errorMessage.name"/>
-                    <ValidationErrorVue :property="v$.name"/>
-                </div>
-                <div class="login-form__item mb-4">
-                    <Input type="email" placeholder="Email address" v-model="credentials.email"/>
-                    <ValidationError :errors="errorMessage.email"/>
-                    <ValidationErrorVue :property="v$.email"/>
-                </div>
-                <div class="login-form__item mb-6">
-                    <Input type="password" placeholder="Password" v-model="credentials.password"/>
-                    <ValidationError :errors="errorMessage.password"/>
-                    <ValidationErrorVue :property="v$.password"/>
-                </div>
-                <div class="login-form__item mb-6">
-                    <Input type="password" placeholder="Confirm Password" v-model="credentials.password_confirmation"/>
-                    <ValidationError :errors="errorMessage.password_confirmation"/>
-                    <ValidationErrorVue :property="v$.password_confirmation"/>
-                </div>
-                <div class="login-form__item">
-                    <Button
-                        buttonType="submit"
-                        classes="py-[15px] px-4 font-semibold"
-                    >
-                        Register
-                    </Button>
-                </div>
-            </form>
-            <div class="mt-5">Already have an account?
-                <router-link :to="{name: 'login'}">Login</router-link>
+        <Card title="Create Your Free Account  ">
+        <!-- login form -->
+        <form class="mt-10" >
+          <!-- <div class=" mb-4">
+                        <label class="font-medium text-sm mb-2 inline-block" for="">Email</label>
+                        <Input inputType="email" placeholder="email" v-model="credentials.email"/>
+                    </div> -->
+          <div class="">
+            <div class=" mb-4 md:w-2/4 md:pr-2 md:inline-block">
+              <label class="font-medium text-sm mb-2 inline-block" for=""
+                >First Name</label
+              >
+              <Input
+                inputType="text"
+                placeholder="John"
+                autofocus
+              />
+              
             </div>
+
+            <div
+              class=" mb-4 md:w-2/4 md:pl-2 md:inline-block align-top"
+            >
+              <label class="font-medium text-sm mb-2 inline-block" for=""
+                >Last Name</label
+              >
+              <Input
+                inputType="text"
+                placeholder="Doe"
+              />
+             
+            </div>
+          </div>
+
+          <div class=" mb-4 pw-hide relative">
+            <!--toggle: pw-show -->
+            <label class="font-medium text-sm mb-2 inline-block" for=""
+              >Password</label
+            >
+            <Input
+              placeholder="*********"
+            />
+            <span
+              class="pw-icon absolute right-4 bottom-4 cursor-pointer"
+            >
+              <EyeSvg />
+            </span>
+          </div>
+          
+          <div class=" mb-4 pw-hide relative">
+            <!--toggle: pw-show -->
+            <label class="font-medium text-sm mb-2 inline-block" for=""
+              >Confirm Password</label
+            >
+            <Input
+              placeholder="*********"
+            />
+            <span
+              class="pw-icon absolute right-4 bottom-4 cursor-pointer"
+            >
+              <EyeSvg />
+            </span>
+           
+          </div>
+
+          <div class="">
+            <Button buttonType="submit" classes="px-4 py-[15px]" grow>
+              <span
+                class="inline-block align-middle mr-2 h-5 w-5"
+              >
+                <SpinnerSvg class="animate-spin" />
+              </span>
+              Create an account
+            </Button>
+          </div>
+        </form>
+
+        <div class="mt-6">
+          <p class="text-[#9A9FA5] text-sm">
+            <span
+              >By creating an account, you agree to our
+              <a
+                class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                href=""
+                target="_blank"
+                rel="noopener noreferrer"
+                >Terms and Conditions</a
+              >
+              and
+              <a
+                class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                href=""
+                target="_blank"
+                rel="noopener noreferrer"
+                >Privacy Policy</a
+              >.
+            </span>
+          </p>
+        </div>
+   
         </Card>
     </AuthContainer>
 </template>

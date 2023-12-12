@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AuthContainer from "@/components/auth/AuthContainer.vue";
+import Card from "@/components/auth/Card.vue";
 import Button from "@/components/Button.vue";
 import SiteBranding from "../components/SiteBranding.vue";
 import {onMounted, ref} from "vue";
@@ -47,13 +49,12 @@ function resendEmailVerification() {
 }
 </script>
 <template>
-    <div class="coach-site container-gradient">
-        <div class="flex justify-center h-screen py-118">
-            <div class="max-w-540 w-full">
-                <SiteBranding class="text-center"/>
-                <div class="login-area custom-shadow">
-                    <div
-                        class="login-area__wrapper pt-46 bg-white py-60 px-8 md:px-70 mt-46 mx-4 rounded-2xl"
+   
+    <AuthContainer>
+        
+        <Card title="" subTitle="" class="text-center">
+            <div
+                        class=""
                     >
                         <h2 class="text-3xl text-center mb-6">
                             Please confirm your e-mail
@@ -83,10 +84,9 @@ function resendEmailVerification() {
                             </p>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
+             
+        </Card>
+    </AuthContainer>
 </template>
 <style scoped>
 .container-gradient {

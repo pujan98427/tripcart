@@ -9,7 +9,6 @@ import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
 import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useAuthStore } from "@/store/useAuthStore";
-import { useRouter } from "vue-router";
 import useAuthHelper from "@/composables/useAuthHelper";
 import { requiredWithCustomMessage } from "@/helpers/validatorHelper";
 import { email } from "@vuelidate/validators";
@@ -17,9 +16,9 @@ import useVuelidate from "@vuelidate/core";
 import SocialButton from "@/components/auth/SocialButton.vue";
 import GoogleSvg from "@/svgs/GoogleSvg.vue";
 import XDivider from "@/components/XDivider.vue";
-import LoginAgency from "./LoginAgency.vue";
 import loginWindow from "@/helpers/popupWindow";
 const { redirectIfAuthenticated } = useAuthHelper();
+import { useRouter } from "vue-router";
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -119,6 +118,11 @@ const apprehendOAuthSignal = (event) => {
             console.log(error);
         });
 };
+
+
+function gotoCreateAccount(){
+    router.push({ name: "register" });
+}
 </script>
 
 <template>
@@ -137,7 +141,7 @@ const apprehendOAuthSignal = (event) => {
 
                 <XDivider text="OR" />
                 <Button
-                    buttonType="submit"
+                    @click="gotoCreateAccount"
                     classes="py-[15px] w-full px-4 font-semibold"
                 >
                     Sign up with Email

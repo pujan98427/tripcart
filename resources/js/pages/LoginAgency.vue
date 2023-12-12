@@ -3,11 +3,15 @@ import AuthContainer from "@/components/auth/AuthContainer.vue";
 import Card from "@/components/auth/Card.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import useAuthHelper from '@/composables/useAuthHelper';
-import SocialButton from "@/components/auth/SocialButton.vue";
 import SelectField from "@/components/SelectField.vue";
-const {redirectIfAuthenticated} = useAuthHelper();
+import { useRouter } from "vue-router";
 
+const router = useRouter();
+function redirectToPage(){
+    
+    router.push({ name: "dashboard" });
+    
+}
 
 </script>
 
@@ -27,15 +31,20 @@ const {redirectIfAuthenticated} = useAuthHelper();
               
                 <div class="login-form__item text-right mt-14">
                     <Button 
-                        buttonType="submit"
                         classes="py-[11px] px-6 "
+                        @click="redirectToPage"
                     >
                         Next
                     </Button>
                 </div>
+
                 
             </form>
-             
+             <router-link
+                 to="dashboard"
+                    >
+                        Next
+            </router-link>
         </Card>
     </AuthContainer>
 </template>
