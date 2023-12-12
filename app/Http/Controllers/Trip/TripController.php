@@ -55,4 +55,18 @@ class TripController extends Controller
 
         return ApiResponse::noContent();
     }
+
+    public function restore(Trip $trip): JsonResponse
+    {
+        $trip->restore();
+
+        return ApiResponse::created('Trip restored successfully', Response::HTTP_OK);
+    }
+
+    public function forceDelete(Trip $trip): JsonResponse
+    {
+        $trip->forceDelete();
+
+        return ApiResponse::noContent();
+    }
 }

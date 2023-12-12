@@ -22,6 +22,8 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('trip')->group(function () {
     Route::apiResource('destinations', DestinationController::class)->except('show');
     Route::apiResource('activities', ActivityController::class)->except('show');
+    Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
+    Route::post('trips/{trip}/force-delete', [TripController::class, 'forceDelete']);
     Route::apiResource('trips', TripController::class)->except('show');
     Route::apiResource('itineraries', ItineraryController::class)->except('show');
     Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
