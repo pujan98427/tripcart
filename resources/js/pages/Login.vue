@@ -14,7 +14,10 @@ import useAuthHelper from '@/composables/useAuthHelper';
 import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
 import {email} from "@vuelidate/validators";
 import useVuelidate from "@vuelidate/core";
-
+import SocialButton from "@/components/auth/SocialButton.vue";
+import GoogleSvg from "@/svgs/GoogleSvg.vue";
+import XDivider from "@/components/XDivider.vue";
+import LoginAgency from "./LoginAgency.vue";
 const {redirectIfAuthenticated} = useAuthHelper();
 
 const authStore = useAuthStore();
@@ -119,12 +122,26 @@ const apprehendOAuthSignal = (event) => {
 
 <template>
     <AuthContainer>
-        <SiteBranding/>
-        <Card title="Log in">
-            <SocialButton label="Sign up with Google"> <GoogleSvg />
-				</SocialButton>
+        
+        <Card title="Let's create your Account" subTitle="Link with your google account">
+        
+         <div class="space-y-6 mt-6">
+
+          <SocialButton @clicked="authLogin('google')" label="Sign up with Google"> <GoogleSvg />
+			</SocialButton>
+            
                 <XDivider text="OR" />
-            <form class="login-form" @submit.prevent="loginSubmit">
+            <Button 
+                buttonType="submit"
+                classes="py-[15px] w-full px-4 font-semibold"
+            >
+                Sign up with Email
+            </Button>
+            <p class="text-[#9A9FA5] text-sm max-w-[360px] mx-auto text-center">By clicking either button, you agree to our
+            <a href="Terms"></a> , <a href="">Privacy Policy</a>  and <a href="">Security Policy.</a>  </p>
+         </div>
+           
+            <!-- <form class="login-form" @submit.prevent="loginSubmit">
                 <div class="login-form__item mb-4">
                     <Input type="email" placeholder="Email address" v-model="credentials.email"/>
                     <ValidationError :errors="errorMessage.email"/>
@@ -147,7 +164,8 @@ const apprehendOAuthSignal = (event) => {
             </form>
             <div class="mt-5">Create a new account?
                 <router-link :to="{name: 'register'}">Register</router-link>
-            </div>
+            </div> -->
         </Card>
     </AuthContainer>
+    <LoginAgency  />
 </template>
