@@ -19,6 +19,7 @@ class DestinationController extends Controller
                 ->select(['id', 'name', 'slug'])
                 ->whereUserId(auth()->id())
                 ->whereIsActive(true)
+                ->latest()
                 ->get()
         ], 'Destinations fetched successfully');
     }

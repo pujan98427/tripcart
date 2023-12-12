@@ -19,6 +19,7 @@ class ActivityController extends Controller
                 ->select(['id', 'name', 'slug'])
                 ->whereUserId(auth()->id())
                 ->whereIsActive(true)
+                ->latest()
                 ->get()
         ], 'Activity fetched successfully');
     }

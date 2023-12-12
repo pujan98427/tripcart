@@ -14,9 +14,8 @@ class DestinationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'user_id' => 'nullable',
-            'is_active' => 'boolean',
+            'name' => ['required', 'string', 'max:255'],
+            'is_active' => ['boolean'],
         ];
     }
 }

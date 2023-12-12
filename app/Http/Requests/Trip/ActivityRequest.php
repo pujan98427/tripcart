@@ -14,9 +14,8 @@ class ActivityRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:trip_activities,slug',
-            'is_active' => 'boolean',
+            'name' => ['required', 'string', 'max:255'],
+            'is_active' => ['boolean'],
         ];
     }
 }

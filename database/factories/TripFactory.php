@@ -25,6 +25,7 @@ class TripFactory extends Factory
             'has_cut_off' => $this->faker->boolean(),
             'cut_off_date_time' => Carbon::now(),
             'description' => $this->faker->text(),
+            'is_active' => $this->faker->boolean(),
             'trip_destination_id' => $this->faker->numberBetween(1,10),
             'trip_activity_id' => $this->faker->numberBetween(1,10),
             'created_at' => Carbon::now(),
