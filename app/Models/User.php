@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserType;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\Sluggable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
@@ -20,9 +22,17 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
+        'slug',
+        'avatar',
         'email',
         'password',
+        'phone',
+        'email_verified_at',
+        'user_type',
+        'last_login_at',
+        'is_active'
     ];
 
     /**
@@ -43,6 +53,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'last_login_at' => 'datetime'
     ];
 
     public function trips(): HasMany
@@ -60,8 +71,17 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(TripActivity::class);
     }
 
-    public function authProviders() : HasMany
+    public function authProviders(): HasMany
     {
         return $this->hasMany(OAuthProvider::class);
+    }
+
+    public function agency(): HasOne|bool
+    {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value])) {
+            return false;
+        }
+
+        return $this->hasOne(Agency::class);
     }
 }

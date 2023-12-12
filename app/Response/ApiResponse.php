@@ -3,6 +3,7 @@
 namespace App\Response;
 
 use Illuminate\Http\JsonResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ApiResponse
 {
@@ -14,7 +15,7 @@ class ApiResponse
      * @param  int  $statusCode  The HTTP status code of the response.
      * @return JsonResponse
      */
-    public static function success(array $data = [], string $message = null, int $statusCode = 200): JsonResponse
+    public static function success(array $data = [], string $message = null, int $statusCode = Response::HTTP_OK): JsonResponse
     {
         return response()->json([
             'status' => 'success',
@@ -31,7 +32,7 @@ class ApiResponse
      * @param  int  $statusCode  The HTTP status code of the response.
      * @return JsonResponse
      */
-    public static function error(array $data = [], string $message = null, int $statusCode = 404): JsonResponse
+    public static function error(array $data = [], string $message = null, int $statusCode = Response::HTTP_NOT_FOUND): JsonResponse
     {
         return response()->json([
             'status' => 'error',
@@ -46,8 +47,23 @@ class ApiResponse
      * @param  int  $statusCode  The HTTP status code of the response.
      * @return JsonResponse
      */
-    public static function noContent(int $statusCode = 204): JsonResponse
+    public static function noContent(int $statusCode = Response::HTTP_NO_CONTENT): JsonResponse
     {
         return response()->json([], $statusCode);
+    }
+
+    /**
+     * Generate a created JSON response.
+     *
+     * @param  string|null  $message
+     * @param  int  $statusCode
+     * @return JsonResponse
+     */
+    public static function created(string $message = null, int $statusCode = Response::HTTP_CREATED): JsonResponse
+    {
+        return response()->json([
+            'status' => 'success',
+            'message' => $message
+        ], $statusCode);
     }
 }

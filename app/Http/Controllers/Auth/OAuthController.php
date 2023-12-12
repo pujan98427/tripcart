@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Str;
+use App\Enums\UserType;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
 use Illuminate\Support\Facades\Log;
@@ -94,18 +95,18 @@ class OAuthController extends Controller
      */
     private function createUser(SocialiteUser $user, string $provider)
     {
-        //Will use later as first name and last name
-        // $userNames = collect(explode(' ', $user->getName()));
+        $userNames = collect(explode(' ', $user->getName()));
 
-        // $exceptLastName = $userNames->except($userNames->keys()->last());
+        $exceptLastName = $userNames->except($userNames->keys()->last());
 
         $currentUser = User::create([
-            'name'=>$user->getName(),
-            // 'first_name' => $exceptLastName->implode(' '),
-            // 'last_name' => $userNames->last(),
+            'name' => $user->getName(),
+            'first_name' => $exceptLastName->implode(' '),
+            'last_name' => $userNames->last(),
             'avatar' => $user->getAvatar(),
-            // 'slug' => (new User)->getSlug($user->getName()),
+            'slug' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
+            'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),
             'password' => Hash::make(Str::random(14)),
         ]);
