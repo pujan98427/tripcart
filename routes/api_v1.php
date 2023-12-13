@@ -16,6 +16,10 @@ use App\Http\Controllers\AuthController;
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'authUser']);
 
+    Route::prefix('auth')->group(function () {
+        Route::post('password-change', [AuthController::class, 'changePassword']);
+    });
+
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);
