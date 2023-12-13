@@ -14,6 +14,6 @@ class CategoryController extends Controller
      */
     public function __invoke(Request $request)
     {
-        return CategoryResource::collection(TravelCategory::all());
+        return CategoryResource::collection(TravelCategory::select(['title', 'slug'])->latest()->get());
     }
 }
