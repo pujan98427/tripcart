@@ -111,7 +111,7 @@ const registerSubmit = async (): Promise<void> => {
 
                 <div class="">
                     <div class=" mb-4 md:w-2/4 md:pr-2 md:inline-block">
-                        <label class="font-medium text-sm mb-2 inline-block" for=""
+                        <label class="font-medium text-base-100 text-sm mb-2 inline-block" for=""
                         >First Name</label
                         >
                         <Input
@@ -128,7 +128,7 @@ const registerSubmit = async (): Promise<void> => {
                     <div
                         class=" mb-4 md:w-2/4 md:pl-2 md:inline-block align-top"
                     >
-                        <label class="font-medium text-sm mb-2 inline-block" for=""
+                        <label class="font-medium text-base-100 text-sm mb-2 inline-block" for=""
                         >Last Name</label
                         >
                         <Input
@@ -142,7 +142,7 @@ const registerSubmit = async (): Promise<void> => {
                 </div>
 
                 <div class=" mb-4 pw-hide relative">
-                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    <label class="font-medium text-base-100 text-sm mb-2 inline-block" for=""
                     >Email</label
                     >
                     <Input
@@ -156,7 +156,7 @@ const registerSubmit = async (): Promise<void> => {
 
                 <div class=" mb-4 pw-hide relative">
                     <!--toggle: pw-show -->
-                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    <label class="font-medium text-base-100 text-sm mb-2 inline-block" for=""
                     >Password</label
                     >
                     <Input
@@ -165,12 +165,12 @@ const registerSubmit = async (): Promise<void> => {
                         v-model="credentials.password"
                     />
                     <span
-                        class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                        class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
                   before:-rotate-45"
                         :class="!passwordTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
                         @click="passwordTypePassword = !passwordTypePassword"
                     >
-              <EyeSvg class="stroke-base-200"/>
+              <EyeSvg class="stroke-base-50"/>
             </span>
                     <ValidationError :errors="errorMessage.password"/>
                     <ValidationErrorVue :property="v$.password"/>
@@ -178,7 +178,7 @@ const registerSubmit = async (): Promise<void> => {
 
                 <div class=" mb-4 pw-hide relative">
                     <!--toggle: pw-show -->
-                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    <label class="font-medium text-base-100 text-sm mb-2 inline-block" for=""
                     >Confirm Password</label
                     >
                     <Input
@@ -187,12 +187,12 @@ const registerSubmit = async (): Promise<void> => {
                         v-model="credentials.password_confirmation"
                     />
                     <span
-                        class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                        class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
                   before:-rotate-45"
                         :class="!confirmTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
                         @click="confirmTypePassword = !confirmTypePassword"
                     >
-              <EyeSvg class="stroke-base-200"/>
+              <EyeSvg class="stroke-base-50"/>
             </span>
                     <ValidationError :errors="errorMessage.password_confirmation"/>
                     <ValidationErrorVue :property="v$.password_confirmation"/>
@@ -212,11 +212,11 @@ const registerSubmit = async (): Promise<void> => {
             </form>
 
             <div class="mt-6">
-                <p class="text-base-50 text-sm">
+                <p class="text-base-50 font-medium text-sm">
             <span
             >By creating an account, you agree to our
               <a
-                  class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                  class="  underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
                   href=""
                   target="_blank"
                   rel="noopener noreferrer"
@@ -224,7 +224,7 @@ const registerSubmit = async (): Promise<void> => {
               >
               and
               <a
-                  class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                  class=" underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
                   href=""
                   target="_blank"
                   rel="noopener noreferrer"

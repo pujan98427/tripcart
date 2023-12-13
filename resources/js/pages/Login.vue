@@ -127,7 +127,7 @@ function gotoCreateAccount(){
             title="Let's create your Account"
             subTitle="Link with your google account"
         >
-            <div class="space-y-6 mt-6">
+            <div class="space-y-6 mt-10">
                 <SocialButton
                     @clicked="authLogin('google')"
                     label="Sign up with Google"
@@ -143,11 +143,11 @@ function gotoCreateAccount(){
                     Sign up with Email
                 </Button>
                 <p
-                    class="text-base-50 text-sm max-w-[360px] mx-auto text-center"
+                    class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
                     By clicking either button, you agree to our
-                    <a href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a> , <a href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and
-                    <a href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
+                    <a  class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a> , <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and
+                    <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
                 </p>
             </div>
 
