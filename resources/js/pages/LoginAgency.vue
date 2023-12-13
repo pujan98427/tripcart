@@ -4,6 +4,7 @@ import Input from "@/components/Input.vue";
 import SelectField from "@/components/SelectField.vue";
 import AuthContainer from "@/components/auth/AuthContainer.vue";
 import Card from "@/components/auth/Card.vue";
+import ValidationError from "@/XDivider/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted } from "vue";
 import { useRouter } from "vue-router";
@@ -27,6 +28,13 @@ const agency = ref<AgencyInterface>({
     category: "",
 });
 
+interface AgencyErrorInterface {
+    title?: Array<string>;
+    category?: Array<string>;
+}
+
+const agencyError = ref<AgencyErrorInterface>({});
+
 function storeAgency(): void {
     axios
         .post("/api/v1/travel/agency", {
@@ -40,6 +48,10 @@ function storeAgency(): void {
             useAuth.fetchUser();
         })
         .catch((error: AxiosError) => {
+            if (error.response.status === 422) {
+                // @ts-expect-error
+                agencyError.value = error.response.data.errors;
+            }
             console.log(error);
         });
 }
@@ -80,6 +92,7 @@ onMounted(fetchCategories);
                         placeholder="eg: Explore Himalaya"
                         v-model="agency.name"
                     />
+                    <ValidationError :errors="agencyError.title ?? []" />
                 </div>
                 <div class="login-form__item mt-4">
                     <label class="text-[#344054] text-sm font-medium"
@@ -93,6 +106,7 @@ onMounted(fetchCategories);
                         v-model="agency.category"
                         class="mt-1.5"
                     />
+                    <ValidationError :errors="agencyError.category ?? []" />
                 </div>
 
                 <div class="login-form__item text-right mt-14">
