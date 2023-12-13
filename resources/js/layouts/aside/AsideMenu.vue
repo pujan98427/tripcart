@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
-import AppMenuItem from "@/aside/components/AppMenuItem.vue";
+import AppMenuItem from "@/layouts/aside/components/AppMenuItem.vue";
 
 const model = ref([
     {
