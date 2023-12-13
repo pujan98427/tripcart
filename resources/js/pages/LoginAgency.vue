@@ -9,8 +9,10 @@ import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { TravelCategoryInterface } from "@/types/CategoryTypes";
 import { ref } from "vue";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const router = useRouter();
+const useAuth = useAuthStore();
 
 /**
  * Agency
@@ -35,6 +37,7 @@ function storeAgency(): void {
             router.push({
                 name: "dashboard",
             });
+            useAuth.fetchUser();
         })
         .catch((error: AxiosError) => {
             console.log(error);
