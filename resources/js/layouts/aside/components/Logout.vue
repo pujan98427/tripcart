@@ -3,10 +3,10 @@
 
 <template>
 	<li
-		class="d-menu-list-item px-4 py-4 cursor-pointer font-semibold text-sm text-base-200 hyphen bg-white fixed bottom-0 min-w-[280px] w-[280px] before:content-[''] before:border-t before:border-light before:absolute before:top-0 before:left-4 before:w-[calc(100%_-_32px)]"
+		class="d-menu-list-item px-4 py-4 cursor-pointer font-semibold text-sm text-base-20 hyphen bg-white fixed bottom-0 min-w-[280px] w-[280px] before:content-[''] before:border-t before:border-light before:absolute before:top-0 before:left-4 before:w-[calc(100%_-_32px)]"
 	>
 		<span
-			class="highlight invisible absolute transition-all duration-300 ease-in-out top-4 left-0 bg-primary-500 rounded-r-3 h-10 w-0 bg"
+			class="highlight invisible absolute transition-all duration-300 ease-in-out top-4 left-0 bg-primary-50 rounded-r-3 h-10 w-0 bg"
 		></span>
 		<div
 			class="d-menu-list-content transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:bg-primary-100"

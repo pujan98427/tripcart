@@ -61,11 +61,11 @@ const headingPanel = computed<boolean>(() => {
             class="flex items-center justify-between mb-3 px-6"
             v-if="headingPanel"
         >
-            <h2 class="text-base-500 text-3xl" v-if="props.heading">
+            <h2 class="text-base-50 text-3xl" v-if="props.heading">
                 {{ props.heading }}
             </h2>
             <button
-                class="text-base-500 text-sm underline decoration-base-500 decoration-solid hover:text-primary-500 hover:decoration-primary-500 hover:underline-offset-2"
+                class="text-base-50 text-sm underline decoration-base-500 decoration-solid hover:text-primary-50 hover:decoration-primary-500 hover:underline-offset-2"
                 v-if="props.subheading"
                 @click="emit('markAsRead')"
             >

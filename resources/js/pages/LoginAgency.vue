@@ -64,7 +64,7 @@ onMounted(fetchCategories);
                 <div class="login-form__item">
                     <label class="text-[#344054] text-sm font-medium"
                         >Your Agency Name
-                        <span class="text-[#E93D3D]">*</span></label
+                        <span class="text-alert-red">*</span></label
                     >
                     <Input
                         type="text"
@@ -76,7 +76,7 @@ onMounted(fetchCategories);
                 <div class="login-form__item mt-4">
                     <label class="text-[#344054] text-sm font-medium"
                         >Travel Category
-                        <span class="text-[#E93D3D]">*</span></label
+                        <span class="text-alert-red">*</span></label
                     >
                     <SelectField
                         :lists="categories"

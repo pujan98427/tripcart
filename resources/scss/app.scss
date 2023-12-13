@@ -44,7 +44,7 @@
     h5,
     h6 {
         @apply font-semibold;
-        @apply text-base-500;
+        @apply text-base-50;
     }
 
 }
@@ -91,7 +91,7 @@
 //
 .pw-show {
     svg path {
-        @apply stroke-primary-500;
+        @apply stroke-primary-50;
     }
 }
 
@@ -110,10 +110,10 @@ p{
     &.active {
         > a {
 
-            @apply text-primary-500;
+            @apply text-primary-50;
         }
         &::before{
-            @apply text-primary-500;
+            @apply text-primary-50;
         }
     }
 
