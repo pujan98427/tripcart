@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +14,8 @@ use App\Http\Controllers\Travel\CategoryController;
 */
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'authUser']);
+
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);

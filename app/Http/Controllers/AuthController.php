@@ -4,22 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
+use App\Http\Resources\InitialUserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function authUser(Request $request): array
+    public function authUser(Request $request): JsonResource
     {
-        $user = $request->user();
-
-        return [
-            'name' => $user->name,
-            'email' => $user->email,
-            'email_verified_at' => $user->email_verified_at
-        ];
+        return new InitialUserResource($request->user());
     }
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse

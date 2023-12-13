@@ -8,9 +8,9 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     const user = ref({
         name: "",
         email: "",
-        name: "",
-        email: "",
-        email_verified_at: null,
+        email_verified: false,
+        avatar: "",
+        agency_configured: false,
     });
 
     const isAuthenticated = computed(() => {
@@ -22,15 +22,23 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isVerified = computed(() => {
-        return user.value.email_verified_at !== null;
+        return user.value.email_verified;
+    });
+
+    const isAgencyConfigured = computed(() => {
+        return user.value.agency_configured;
+    });
+
+    const getAvatar = computed(() => {
+        return user.value.avatar;
     });
 
     const fetchUser = () => {
         fetched.value = true;
         axios
-            .get("/api/user")
+            .get("/api/v1/user")
             .then((res) => {
-                user.value = res.data;
+                user.value = res.data.data;
                 authenticated.value = true;
             })
             .catch((err) => {
@@ -41,7 +49,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     const getUser = () => {
         return new Promise((resolve, reject) => {
             axios
-                .get("/api/user")
+                .get("/api/v1/user")
                 .then((data) => {
                     user.value = data.data;
                     resolve(user);
@@ -60,6 +68,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             name: "",
             email: "",
             email_verified_at: null,
+            avatar: "",
+            agency_configured: false,
         };
     };
 
@@ -71,5 +81,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         isFetched,
         isVerified,
         deAuthenticateUser,
+        isAgencyConfigured,
+        getAvatar,
     };
 });
