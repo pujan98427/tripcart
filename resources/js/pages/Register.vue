@@ -1,133 +1,243 @@
 <script setup lang="ts">
-import { ref,computed} from "vue";
+import {ref, computed, reactive, onMounted} from "vue";
 import Input from "../components/Input.vue";
 import Button from "../components/Button.vue";
 import AuthContainer from "../components/auth/AuthContainer.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Card from "@/components/auth/Card.vue";
 import SpinnerSvg from "@/svgs/SpinnerSvg.vue";
+import useAuthHelper from '@/composables/useAuthHelper';
+import {useAuthStore} from "@/store/useAuthStore";
+import ValidationError from "@/components/ValidationError.vue";
+import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
+import {useRouter} from "vue-router";
+import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
+import useVuelidate from "@vuelidate/core";
+import {email, minLength} from "@vuelidate/validators";
+
+const authStore = useAuthStore();
+const {redirectIfAuthenticated} = useAuthHelper();
+const router = useRouter();
 
 let passwordTypePassword = ref(true);
 let confirmTypePassword = ref(true);
+const loading = ref(false);
+
 const passwordType = computed(() => {
-  return passwordTypePassword.value ? "password" : "text";
+    return passwordTypePassword.value ? "password" : "text";
 });
-const confirmType = computed(()=>{
-  return confirmTypePassword.value ? "password" : "text";
-})
+const confirmType = computed(() => {
+    return confirmTypePassword.value ? "password" : "text";
+});
+
+interface credentialInterface {
+    first_name: string;
+    last_name: string;
+    email: string;
+    password: string;
+    password_confirmation: string;
+}
+
+interface errorMessageInterface {
+    first_name: [];
+    last_name: [];
+    email: [];
+    password: [];
+    password_confirmation: [];
+}
+
+const credentials = reactive<credentialInterface>({
+    first_name: "",
+    last_name: "",
+    email: "",
+    password: "",
+    password_confirmation: "",
+});
+
+const errorMessage = ref<errorMessageInterface>({
+    first_name: [],
+    last_name: [],
+    email: [],
+    password: [],
+    password_confirmation: []
+});
+
+const rules = {
+    first_name: {required$: requiredWithCustomMessage('first name'), minLength: minLength(2),},
+    last_name: {required$: requiredWithCustomMessage('last name'), minLength: minLength(2),},
+    email: {required$: requiredWithCustomMessage('email'), email},
+    password: {required$: requiredWithCustomMessage('password')},
+    password_confirmation: {required$: requiredWithCustomMessage('password confirmation')},
+};
+
+const v$ = useVuelidate(rules, credentials);
+
+const registerSubmit = async (): Promise<void> => {
+    const isValid = await v$.value.$validate();
+
+    if (isValid) {
+        loading.value = true;
+        axios
+            .get('/sanctum/csrf-cookie')
+            .then((response: AxiosResponse) => {
+                axios
+                    .post('/register', credentials)
+                    .then((res: AxiosResponse) => {
+                        router.push({name: 'verify-email'})
+                    })
+                    .catch((err: AxiosError) => {
+                        if (err.response?.status === 422) {
+                            console.log(errorMessage.value)
+                            errorMessage.value = err.response.data.errors;
+                        }
+                    })
+            })
+            .catch((error: AxiosError) => {
+                console.log(error)
+            })
+            .finally(() => {
+                loading.value = false
+            })
+    }
+}
+
+onMounted(() => {
+    setTimeout(redirectIfAuthenticated, 500);
+});
 
 </script>
 
 <template>
     <AuthContainer>
         <Card title="Create Your Free Account  ">
-        <!-- login form -->
-        <form class="mt-10" >
-          <!-- <div class=" mb-4">
-                        <label class="font-medium text-sm mb-2 inline-block" for="">Email</label>
-                        <Input inputType="email" placeholder="email" v-model="credentials.email"/>
-                    </div> -->
-          <div class="">
-            <div class=" mb-4 md:w-2/4 md:pr-2 md:inline-block">
-              <label class="font-medium text-sm mb-2 inline-block" for=""
-                >First Name</label
-              >
-              <Input
-                inputType="text"
-                placeholder="John"
-                autofocus
-              />
-              
-            </div>
+            <!-- login form -->
+            <form class="mt-10" @submit.prevent="registerSubmit">
 
-            <div
-              class=" mb-4 md:w-2/4 md:pl-2 md:inline-block align-top"
-            >
-              <label class="font-medium text-sm mb-2 inline-block" for=""
-                >Last Name</label
-              >
-              <Input
-                inputType="text"
-                placeholder="Doe"
-              />
-             
-            </div>
-          </div>
+                <div class="">
+                    <div class=" mb-4 md:w-2/4 md:pr-2 md:inline-block">
+                        <label class="font-medium text-sm mb-2 inline-block" for=""
+                        >First Name</label
+                        >
+                        <Input
+                            type="text"
+                            placeholder="John"
+                            v-model="credentials.first_name"
+                            autofocus
+                        />
+                        <ValidationError :errors="errorMessage.first_name"/>
+                        <ValidationErrorVue :property="v$.first_name"/>
 
-          <div class=" mb-4 pw-hide relative">
-            <!--toggle: pw-show -->
-            <label class="font-medium text-sm mb-2 inline-block" for=""
-              >Password</label
-            >
-            <Input
-              placeholder="*********"
-              :type=confirmType
-            />
-            <span
-              class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                    </div>
+
+                    <div
+                        class=" mb-4 md:w-2/4 md:pl-2 md:inline-block align-top"
+                    >
+                        <label class="font-medium text-sm mb-2 inline-block" for=""
+                        >Last Name</label
+                        >
+                        <Input
+                            type="text"
+                            placeholder="Doe"
+                            v-model="credentials.last_name"
+                        />
+                        <ValidationError :errors="errorMessage.last_name"/>
+                        <ValidationErrorVue :property="v$.last_name"/>
+                    </div>
+                </div>
+
+                <div class=" mb-4 pw-hide relative">
+                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    >Email</label
+                    >
+                    <Input
+                        type="email"
+                        placeholder="johndoe@gmail.com"
+                        v-model="credentials.email"
+                    />
+                    <ValidationError :errors="errorMessage.email"/>
+                    <ValidationErrorVue :property="v$.email"/>
+                </div>
+
+                <div class=" mb-4 pw-hide relative">
+                    <!--toggle: pw-show -->
+                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    >Password</label
+                    >
+                    <Input
+                        placeholder="*********"
+                        :type=passwordType
+                        v-model="credentials.password"
+                    />
+                    <span
+                        class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
                   before:-rotate-45"
-              :class="!passwordTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
-              @click="passwordTypePassword = !passwordTypePassword"
-            >
+                        :class="!passwordTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
+                        @click="passwordTypePassword = !passwordTypePassword"
+                    >
               <EyeSvg class="stroke-base-200"/>
             </span>
-          </div>
-          
-          <div class=" mb-4 pw-hide relative">
-            <!--toggle: pw-show -->
-            <label class="font-medium text-sm mb-2 inline-block" for=""
-              >Confirm Password</label
-            >
-            <Input
-            :type=passwordType
-              placeholder="*********"
-            />
-            <span
-              class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
+                    <ValidationError :errors="errorMessage.password"/>
+                    <ValidationErrorVue :property="v$.password"/>
+                </div>
+
+                <div class=" mb-4 pw-hide relative">
+                    <!--toggle: pw-show -->
+                    <label class="font-medium text-sm mb-2 inline-block" for=""
+                    >Confirm Password</label
+                    >
+                    <Input
+                        :type=confirmType
+                        placeholder="*********"
+                        v-model="credentials.password_confirmation"
+                    />
+                    <span
+                        class="pw-icon absolute text-base-200 right-4 bottom-4 cursor-pointer before:content-[''] before:absolute before:-top-[2px]  transition-all duration-300 ease-in-out before:left-[5.5px] before:w-[2px]  before:bg-red-400
                   before:-rotate-45"
-              :class="!confirmTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
-              @click="confirmTypePassword = !confirmTypePassword"
-            >
+                        :class="!confirmTypePassword ? 'before:h-[calc(100%_+_5px)]' : 'before:h-0'"
+                        @click="confirmTypePassword = !confirmTypePassword"
+                    >
               <EyeSvg class="stroke-base-200"/>
             </span>
-           
-          </div>
+                    <ValidationError :errors="errorMessage.password_confirmation"/>
+                    <ValidationErrorVue :property="v$.password_confirmation"/>
 
-          <div class="">
-            <Button buttonType="submit" classes="px-4 py-[15px]" grow>
+                </div>
+
+                <div class="">
+                    <Button buttonType="submit" classes="px-4 py-[15px]" grow :disabled="loading">
               <span
-                class="inline-block align-middle mr-2 h-5 w-5"
+                  class="inline-block align-middle mr-2 h-5 w-5"
               >
-                <SpinnerSvg class="animate-spin" />
+                <SpinnerSvg class="animate-spin" v-if="loading !== false" />
               </span>
-              Create an account
-            </Button>
-          </div>
-        </form>
+                        Create an account
+                    </Button>
+                </div>
+            </form>
 
-        <div class="mt-6">
-          <p class="text-[#9A9FA5] text-sm">
+            <div class="mt-6">
+                <p class="text-[#9A9FA5] text-sm">
             <span
-              >By creating an account, you agree to our
+            >By creating an account, you agree to our
               <a
-                class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
-                href=""
-                target="_blank"
-                rel="noopener noreferrer"
-                >Terms and Conditions</a
+                  class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                  href=""
+                  target="_blank"
+                  rel="noopener noreferrer"
+              >Terms and Conditions</a
               >
               and
               <a
-                class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
-                href=""
-                target="_blank"
-                rel="noopener noreferrer"
-                >Privacy Policy</a
+                  class="text-primary-400 font-semibold underline-offset-4 hover:underline-offset-[6px] underline"
+                  href=""
+                  target="_blank"
+                  rel="noopener noreferrer"
+              >Privacy Policy</a
               >.
             </span>
-          </p>
-        </div>
-   
+                </p>
+            </div>
+
         </Card>
     </AuthContainer>
 </template>

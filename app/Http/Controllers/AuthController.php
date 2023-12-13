@@ -16,7 +16,8 @@ class AuthController extends Controller
         $user = $request->user();
 
         return [
-            'name' => $user->name,
+            'first_name' => $user->first_name,
+            'last_name' => $user->last_name,
             'email' => $user->email,
             'email_verified_at' => $user->email_verified_at
         ];
