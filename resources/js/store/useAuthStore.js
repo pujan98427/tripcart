@@ -22,7 +22,15 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isVerified = computed(() => {
-        return user.value.email_verified_at !== null;
+        return user.value.email_verified;
+    });
+
+    const isAgencyConfigured = computed(() => {
+        return user.value.agency_configured;
+    });
+
+    const getAvatar = computed(() => {
+        return user.value.avatar;
     });
 
     const fetchUser = () => {
@@ -73,5 +81,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         isFetched,
         isVerified,
         deAuthenticateUser,
+        isAgencyConfigured,
+        getAvatar,
     };
 });
