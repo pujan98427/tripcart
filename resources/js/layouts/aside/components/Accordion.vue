@@ -31,13 +31,13 @@ const handleBlur = () => {
 		:class="props.showMenu ? 'active' : ''"
 	>
 		<span
-			class="highlight invisible absolute transition-all duration-300 ease-in-out top-0 left-0 bg-primary-50 rounded-r-3 h-10 w-0 bg rounded-tr-[3px] rounded-br-[3px]"
+			class="highlight invisible absolute transition-all duration-300 ease-in-out top-0 left-0 bg-primary-100 rounded-r-3 h-10 w-0 bg rounded-tr-[3px] rounded-br-[3px]"
 		></span>
 		<div
 			class="d-menu-list-content transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:bg-primary-100"
 			:class="isShown ? 'open' : ''"
 		>
-			<div class="relative hover:text-primary-50" @click="showSubmenu">
+			<div class="relative hover:text-primary-100" @click="showSubmenu">
 				<slot name="icon"></slot>
 				<span class="align-middle">{{ props.label }}</span>
 				<button

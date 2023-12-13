@@ -24,7 +24,7 @@
                 <span class="inline-block mr-4 align-middle">
                     <component :is="iconProvider"></component>
                 </span>
-                <span class="align-middle font-medium text-base-50">{{
+                <span class="align-middle font-medium text-base-100">{{
                     message
                 }}</span>
             </span>

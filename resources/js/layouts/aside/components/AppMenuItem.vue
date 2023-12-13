@@ -100,7 +100,7 @@ const checkActiveRoute = (item) => {
             {{ item.label }}
         </div>
         <a
-            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-50 hover:bg-primary-100"
+            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-100"
             v-if="(!item.to || item.items) && item.visible !== false"
             :href="item.url"
             @click="itemClick($event, item, index)"
@@ -122,7 +122,7 @@ const checkActiveRoute = (item) => {
             </span>
         </a>
         <router-link
-            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-50 hover:bg-primary-100"
+            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-100"
             v-if="item.to && !item.items && item.visible !== false"
             @click="itemClick($event, item, index)"
             :class="[item.class, { 'active-route': checkActiveRoute(item) }]"

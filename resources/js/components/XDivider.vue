@@ -19,7 +19,7 @@ const props = defineProps({
     ></span>
     <div
         v-else
-        class="coach-OR-divider w-[40%] font-medium mx-auto my-3 text-base-100 text-center"
+        class="coach-OR-divider w-[24%] font-medium mx-auto my-3 text-base-50 text-center"
     >
         <span class="px-3" v-if="props.text">{{ props.text }}</span>
     </div>

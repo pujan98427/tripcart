@@ -44,7 +44,7 @@
     h5,
     h6 {
         @apply font-semibold;
-        @apply text-base-50;
+        @apply text-base-100;
     }
 
 }
@@ -110,10 +110,10 @@ p{
     &.active {
         > a {
 
-            @apply text-primary-50;
+            @apply text-primary-100;
         }
         &::before{
-            @apply text-primary-50;
+            @apply text-primary-100;
         }
     }
 

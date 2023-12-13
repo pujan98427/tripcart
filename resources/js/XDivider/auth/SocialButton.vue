@@ -11,7 +11,7 @@ defineEmits(["clicked"]);
 <template>
         <button
             type="button"
-            class=" inline-flex max-[767px]:text-sm items-center justify-center rounded-lg shadow-1 py-2.5 font-semibold px-4 border border-dark w-full hover:label-primary-400 hover:border-primary-400 hover:text-primary-50 cursor-pointer "
+            class=" inline-flex max-[767px]:text-sm items-center justify-center rounded-lg shadow-1 py-2.5 font-semibold px-4 border border-dark w-full hover:label-primary-400 hover:border-primary-400 hover:text-primary-100 cursor-pointer "
         >
             <slot></slot>
            

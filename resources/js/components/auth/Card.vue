@@ -15,13 +15,13 @@ const props = defineProps({
 <template>
    
         <div
-            class="login-area__wrapper  max-w-[610px] w-full bg-white  p-10  my-10 mx-4 "
+            class="login-area__wrapper  max-w-[610px] w-full bg-white  p-10 rounded-lg  my-10 mx-4 "
         >
         <SiteBranding class="mb-8"/>
-            <h2 class="" v-if="props.title">
+            <h2 class="font-medium "  v-if="props.title">
                 {{ props.title }}
             </h2>
-            <span class="text-base-50 mt-3" for="">{{props.subTitle}}</span>
+            <span class="text-base-50 inline-block mt-3" for="">{{props.subTitle}}</span>
             <slot></slot>
         </div>
     
