@@ -78,7 +78,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function agency(): HasOne|bool
     {
-        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value])) {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
             return false;
         }
 

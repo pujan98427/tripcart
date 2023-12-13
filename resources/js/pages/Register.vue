@@ -14,6 +14,7 @@ import {useRouter} from "vue-router";
 import useVuelidate from "@vuelidate/core";
 import {email, minLength} from "@vuelidate/validators";
 import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
+import axios, {AxiosError, AxiosResponse} from "axios";
 
 const authStore = useAuthStore();
 const {redirectIfAuthenticated} = useAuthHelper();
@@ -87,7 +88,6 @@ const registerSubmit = async (): Promise<void> => {
                     })
                     .catch((err: AxiosError) => {
                         if (err.response?.status === 422) {
-                            console.log(errorMessage.value)
                             errorMessage.value = err.response.data.errors;
                         }
                     })
