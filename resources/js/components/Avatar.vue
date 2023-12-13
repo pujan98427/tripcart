@@ -79,11 +79,7 @@ const logoutUser = () => {
                 <div class="mx-2.5">
                     <router-link
                         to="change-password"
-<<<<<<< HEAD
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center   font-semibold text-sm text-base-20  hover:bg-primary-100"
-=======
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-200 hover:bg-primary-100"
->>>>>>> 344dff88d28efa529850f2811fce2e0e4d01fb02
                     >
                         <span class="inline-block mr-3.5">
                             <svg
