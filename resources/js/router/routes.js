@@ -34,7 +34,7 @@ let routes = [
         component: importPage("LoginAgency"),
         meta: {
             title: "Agency Informations",
-            middleware: "auth",
+            auth: true,
         },
     },
     {

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, TripController};
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
+use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 
 /*
@@ -11,11 +12,11 @@ use App\Http\Controllers\Travel\CategoryController;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('travel')->group(function () {
-    Route::get('categories', CategoryController::class);
-});
-
 Route::middleware('auth:sanctum')->group(function () {
+    Route::prefix('travel')->group(function () {
+        Route::get('categories', CategoryController::class);
+        Route::post('agency', [AgencyController::class, 'store']);
+    });
 });
 
 // TODO: need to place it up
