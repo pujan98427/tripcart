@@ -32,7 +32,6 @@ function storeAgency(): void {
             category: agency.value.category,
         })
         .then((response: AxiosResponse) => {
-            console.log("saved");
             router.push({
                 name: "dashboard",
             });
