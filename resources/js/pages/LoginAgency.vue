@@ -9,6 +9,10 @@ import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { TravelCategoryInterface } from "@/types/CategoryTypes";
 import { ref } from "vue";
+import { useAuthStore } from "@/store/useAuthStore";
+
+const router = useRouter();
+const useAuth = useAuthStore();
 
 /**
  * Agency
@@ -25,16 +29,20 @@ const agency = ref<AgencyInterface>({
 
 function storeAgency(): void {
     axios
-        .post("/api/v1/travel/agency", agency)
+        .post("/api/v1/travel/agency", {
+            title: agency.value.name,
+            category: agency.value.category,
+        })
         .then((response: AxiosResponse) => {
-            console.log("saved");
+            router.push({
+                name: "dashboard",
+            });
+            useAuth.fetchUser();
         })
         .catch((error: AxiosError) => {
             console.log(error);
         });
 }
-
-const router = useRouter();
 
 /**
  * Fetch categories
