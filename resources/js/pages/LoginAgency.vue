@@ -82,7 +82,7 @@ onMounted(fetchCategories);
         >
             <form class="mt-10" @submit.prevent="storeAgency">
                 <div class="login-form__item">
-                    <label class="text-[#344054] text-sm font-medium"
+                    <label class="text-base-100 text-sm font-medium"
                         >Your Agency Name
                         <span class="text-alert-red">*</span></label
                     >
@@ -95,7 +95,7 @@ onMounted(fetchCategories);
                     <ValidationError :errors="agencyError.title ?? []" />
                 </div>
                 <div class="login-form__item mt-4">
-                    <label class="text-[#344054] text-sm font-medium"
+                    <label class="text-base-100 text-sm font-medium"
                         >Travel Category
                         <span class="text-alert-red">*</span></label
                     >

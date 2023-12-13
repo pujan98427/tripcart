@@ -38,7 +38,7 @@ const steps = [
         <label class="text-base-50 font-medium text-base">
             Let's get to know you before we get started.
         </label>
-        <p class="text-[#9A9FA5] font-medium">It will be easier for us to setup your site</p>
+        <p class="text-base-50 font-medium">It will be easier for us to setup your site</p>
         <RadioButton />
       </div>
     </div>

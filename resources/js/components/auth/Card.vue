@@ -21,7 +21,7 @@ const props = defineProps({
             <h2 class="" v-if="props.title">
                 {{ props.title }}
             </h2>
-            <span class="text-[#9A9FA5] mt-3" for="">{{props.subTitle}}</span>
+            <span class="text-base-50 mt-3" for="">{{props.subTitle}}</span>
             <slot></slot>
         </div>
     

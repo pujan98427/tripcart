@@ -143,7 +143,7 @@ function gotoCreateAccount(){
                     Sign up with Email
                 </Button>
                 <p
-                    class="text-[#9A9FA5] text-sm max-w-[360px] mx-auto text-center"
+                    class="text-base-50 text-sm max-w-[360px] mx-auto text-center"
                 >
                     By clicking either button, you agree to our
                     <a href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a> , <a href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and

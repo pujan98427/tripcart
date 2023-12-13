@@ -13,6 +13,7 @@ import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
 import {useRouter} from "vue-router";
 import useVuelidate from "@vuelidate/core";
 import {email, minLength} from "@vuelidate/validators";
+import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
 
 const authStore = useAuthStore();
 const {redirectIfAuthenticated} = useAuthHelper();
@@ -211,7 +212,7 @@ const registerSubmit = async (): Promise<void> => {
             </form>
 
             <div class="mt-6">
-                <p class="text-[#9A9FA5] text-sm">
+                <p class="text-base-50 text-sm">
             <span
             >By creating an account, you agree to our
               <a
