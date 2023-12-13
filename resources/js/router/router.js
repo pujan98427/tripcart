@@ -44,7 +44,7 @@ axios.interceptors.response.use(
             [401, 419].includes(error.response.status) &&
             !error.response.request.responseURL.endsWith("api/user")
         ) {
-            const authStore = authStoreStore();
+            const authStore = useAuthStore();
             authStore.deauthenticate();
             router.push({
                 name: "login",

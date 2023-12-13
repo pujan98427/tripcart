@@ -67,7 +67,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         user.value = {
             name: "",
             email: "",
-            email_verified_at: null,
+            email_verified: false,
             avatar: "",
             agency_configured: false,
         };
