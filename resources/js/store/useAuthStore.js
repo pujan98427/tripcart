@@ -1,6 +1,7 @@
 import { computed, ref } from "vue";
 
 import { defineStore } from "pinia";
+import { decipher } from "@/helpers/decipherhelper.js";
 
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
@@ -11,6 +12,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         email_verified: false,
         avatar: "",
         agency_configured: false,
+        signature: ''
     });
 
     const isAuthenticated = computed(() => {
@@ -38,8 +40,11 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         axios
             .get("/api/v1/user")
             .then((res) => {
-                user.value = res.data.data;
-                authenticated.value = true;
+                const deciphered = decipher(import.meta.env.VITE_TRAVEL_SASS_SIGNATURE, res.data.data.signature);
+                if (['travel_admin', 'travel_agent'].includes(deciphered)) {
+                    user.value = res.data.data;
+                    authenticated.value = true;
+                }
             })
             .catch((err) => {
                 console.log(err);

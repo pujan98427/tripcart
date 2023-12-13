@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Agency;
+use App\Services\EncipherService;
 use App\Traits\Avatarable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -23,7 +24,8 @@ class InitialUserResource extends JsonResource
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
 //            'avatar' => $this->avatarable($this->avatar),
-            'agency_configured' => $this->agency()
+            'agency_configured' => $this->agency(),
+            'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type)
         ];
     }
 
