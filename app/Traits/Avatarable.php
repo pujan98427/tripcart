@@ -4,7 +4,7 @@ namespace App\Traits;
 
 trait Avatarable
 {
-    public function avatarable(string $avatar): string
+    public function avatarable(?string $avatar): string
     {
         if (!$avatar) {
             return "https://ui-avatars.com/api/?name={$this->first_name}+{$this->last_name}&size=40&rounded=true&background=EAECF0&color=556575";
