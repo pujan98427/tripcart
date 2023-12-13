@@ -66,7 +66,7 @@ function changePassword(): void {
                             <div class="flex-1">
                                 <label
                                     for="current_password"
-                                    class="text-sm font-semibold text-base-500"
+                                    class="text-sm font-semibold text-base-50"
                                 >Old Password</label
                                 >
                             </div>
@@ -74,7 +74,7 @@ function changePassword(): void {
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
                                 <input
-                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-500 placeholder-base-100"
+                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-50 placeholder-base-100"
                                     type="password"
                                     placeholder="********"
                                     id="current_password"
@@ -105,7 +105,7 @@ function changePassword(): void {
                             <div class="flex-1">
                                 <label
                                     for="new_password"
-                                    class="text-sm font-semibold text-base-500"
+                                    class="text-sm font-semibold text-base-50"
                                 >New Password</label
                                 >
                             </div>
@@ -113,7 +113,7 @@ function changePassword(): void {
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
                                 <input
-                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-500 placeholder-base-100"
+                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-50 placeholder-base-100"
                                     type="password"
                                     placeholder="*********"
                                     id="new_password"
@@ -144,7 +144,7 @@ function changePassword(): void {
                             <div class="flex-1">
                                 <label
                                     for="confirm_password"
-                                    class="text-sm font-semibold text-base-500"
+                                    class="text-sm font-semibold text-base-50"
                                 >Confirm Password</label
                                 >
                             </div>
@@ -152,7 +152,7 @@ function changePassword(): void {
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
                                 <input
-                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-500 placeholder-base-100"
+                                    class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-50 placeholder-base-100"
                                     type="password"
                                     placeholder="********"
                                     id="confirm_password"
@@ -181,7 +181,7 @@ function changePassword(): void {
                         </div>
                         <button
                             type="submit"
-                            class="rounded-lg border shadow-1 inline-block align-middle cursor-pointer text-white hover:bg-transparent py-[7px] px-8 mt-8 border-primary-500 bg-primary-500 hover:text-primary-500"
+                            class="rounded-lg border shadow-1 inline-block align-middle cursor-pointer text-white hover:bg-transparent py-[7px] px-8 mt-8 border-primary-50 bg-primary-50 hover:text-primary-50"
                         >
                             Change Password
                         </button>
