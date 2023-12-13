@@ -33,7 +33,7 @@ let routes = [
         name: "agency-details",
         component: importPage("LoginAgency"),
         meta: {
-            title: "Agency Informations",
+            title: "Agency Information",
             auth: true,
         },
     },
