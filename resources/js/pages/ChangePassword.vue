@@ -31,7 +31,7 @@ const passError = ref<PasswordErrorInterface>({
 
 function changePassword(): void {
     axios
-        .post(`/api/auth/password-change`, pass.value)
+        .post(`/api/v1/auth/password-change`, pass.value)
         .then((response: AxiosResponse) => {
             window.alert("Password changed");
             pass.value = {
@@ -67,7 +67,7 @@ function changePassword(): void {
                                 <label
                                     for="current_password"
                                     class="text-sm font-semibold text-base-50"
-                                >Old Password</label
+                                    >Old Password</label
                                 >
                             </div>
                             <div
@@ -106,7 +106,7 @@ function changePassword(): void {
                                 <label
                                     for="new_password"
                                     class="text-sm font-semibold text-base-50"
-                                >New Password</label
+                                    >New Password</label
                                 >
                             </div>
                             <div
@@ -145,7 +145,7 @@ function changePassword(): void {
                                 <label
                                     for="confirm_password"
                                     class="text-sm font-semibold text-base-50"
-                                >Confirm Password</label
+                                    >Confirm Password</label
                                 >
                             </div>
                             <div

@@ -9,7 +9,3 @@ use Illuminate\Support\Facades\Route;
 | API Routes
 |--------------------------------------------------------------------------
 */
-
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/auth/password-change', [AuthController::class, 'changePassword']);
-});
