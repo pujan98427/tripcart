@@ -1,8 +1,8 @@
 <script setup>
-import { ref } from "vue";
+import { shallowRef } from "vue";
 import AppMenuItem from "./AppMenuItem.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
-const model = ref([
+const model = shallowRef([
     {
         label: "Home",
         items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
