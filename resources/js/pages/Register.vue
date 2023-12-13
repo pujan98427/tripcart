@@ -11,7 +11,6 @@ import {useAuthStore} from "@/store/useAuthStore";
 import ValidationError from "@/components/ValidationError.vue";
 import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
 import {useRouter} from "vue-router";
-import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
 import useVuelidate from "@vuelidate/core";
 import {email, minLength} from "@vuelidate/validators";
 
@@ -101,16 +100,12 @@ const registerSubmit = async (): Promise<void> => {
     }
 }
 
-onMounted(() => {
-    setTimeout(redirectIfAuthenticated, 500);
-});
-
 </script>
 
 <template>
     <AuthContainer>
         <Card title="Create Your Free Account  ">
-            <!-- login form -->
+            <!-- register form -->
             <form class="mt-10" @submit.prevent="registerSubmit">
 
                 <div class="">
