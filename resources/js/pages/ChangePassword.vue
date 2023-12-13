@@ -2,9 +2,25 @@
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
+import Input from "@/components/Input.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { ref } from "vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
+import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
+import { ref, computed } from "vue";
 
+let oldPasswordTypePassword = ref(true);
+let passwordTypePassword = ref(true);
+let confirmTypePassword = ref(true);
+
+const oldPasswordType = computed(() => {
+    return oldPasswordTypePassword.value ? "password" : "text";
+});
+const passwordType = computed(() => {
+    return passwordTypePassword.value ? "password" : "text";
+});
+const confirmType = computed(() => {
+    return confirmTypePassword.value ? "password" : "text";
+});
 interface PasswordChangeInterface {
     old_password: string;
     new_password: string;
@@ -71,16 +87,26 @@ function changePassword(): void {
                                 >
                             </div>
                             <div
-                                class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
+                                class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full "
                             >
-                                <input
+                            <div class="relative">
+                                <Input
                                     class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-100 placeholder-base-100"
-                                    type="password"
+                                    :type="oldPasswordType "
                                     placeholder="********"
                                     id="current_password"
                                     name="password"
                                     v-model="pass.old_password"
                                 />
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!oldPasswordTypePassword"
+                                            @click="oldPasswordTypePassword = !oldPasswordTypePassword">
+                                            <EyeSvg class="stroke-base-50 w-5 "  />
+                                            
+                                </span>
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer " @click="oldPasswordTypePassword = !oldPasswordTypePassword"  v-else >
+                                    <EyeOffSvg class="stroke-base-50 w-5 " />
+                                </span>
+                            </div>
                                 <div
                                     class="space-y-2"
                                     role="alert"
@@ -112,14 +138,26 @@ function changePassword(): void {
                             <div
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
-                                <input
+                              
+                                <div class="relative">
+                                    <Input
                                     class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-100 placeholder-base-100"
-                                    type="password"
+                                    :type="passwordType "
                                     placeholder="*********"
                                     id="new_password"
                                     name="new password"
                                     v-model="pass.new_password"
                                 />
+                             
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!passwordTypePassword"
+                                @click="passwordTypePassword = !passwordTypePassword">
+                                            <EyeSvg class="stroke-base-50 w-5 "  />
+                                            
+                                </span>
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer "  @click="passwordTypePassword = !passwordTypePassword"  v-else >
+                                    <EyeOffSvg class="stroke-base-50 w-5 " />
+                                </span>
+                            </div>
                                 <div
                                     class="space-y-2"
                                     role="alert"
@@ -151,14 +189,26 @@ function changePassword(): void {
                             <div
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
-                                <input
+                               
+                                <div class="relative">
+                                    <Input
                                     class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-100 placeholder-base-100"
-                                    type="password"
+                                    :type="confirmType"
                                     placeholder="********"
                                     id="confirm_password"
                                     name="confirm password"
                                     v-model="pass.new_password_confirmation"
                                 />
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!confirmTypePassword"
+                                @click="confirmTypePassword = !confirmTypePassword">
+                                            <EyeSvg class="stroke-base-50 w-5 "  />
+                                            
+                                </span>
+                                <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer "  @click="confirmTypePassword = !confirmTypePassword"  v-else >
+                                    <EyeOffSvg class="stroke-base-50 w-5 " />
+                                </span>
+                                
+                            </div>
                                 <div
                                     class="space-y-2"
                                     role="alert"

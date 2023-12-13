@@ -6,7 +6,7 @@ import Layout from "@/layouts/Layout.vue";
 
 <template>
     <Layout>
-        <!-- <Header /> -->
+        <Header />
         <main class="flex h-full relative">
             <AsideMenu />
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
