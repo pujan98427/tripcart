@@ -151,7 +151,7 @@ const registerSubmit = async (): Promise<void> => {
                     <ValidationErrorVue :property="v$.password" />
                 </div>
 
-                <div class=" mb-4 pw-hide ">
+                <div class=" mb-6 pw-hide ">
                     <!--toggle: pw-show -->
                     <label class="font-medium text-base-100 text-sm mb-2 inline-block" for="">Confirm Password</label>
                     <div class="relative">
