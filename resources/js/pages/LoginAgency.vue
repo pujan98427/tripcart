@@ -1,50 +1,98 @@
 <script setup lang="ts">
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import SelectField from "@/components/SelectField.vue";
 import AuthContainer from "@/components/auth/AuthContainer.vue";
 import Card from "@/components/auth/Card.vue";
-import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import SelectField from "@/components/SelectField.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted } from "vue";
 import { useRouter } from "vue-router";
+import { TravelCategoryInterface } from "@/types/CategoryTypes";
+import { ref } from "vue";
 
-const router = useRouter();
-function redirectToPage(){
-    
-    router.push({ name: "dashboard" });
-    
+/**
+ * Agency
+ */
+interface AgencyInterface {
+    name: string;
+    category: string;
 }
 
+const agency = ref<AgencyInterface>({
+    name: "",
+    category: "",
+});
+
+function storeAgency(): void {
+    axios
+        .post("/api/v1/travel/agency", agency)
+        .then((response: AxiosResponse) => {
+            console.log("saved");
+        })
+        .catch((error: AxiosError) => {
+            console.log(error);
+        });
+}
+
+const router = useRouter();
+
+/**
+ * Fetch categories
+ */
+
+const categories = ref<Array<TravelCategoryInterface>>([]);
+
+async function fetchCategories() {
+    try {
+        const response = await axios.get("/api/v1/travel/categories");
+        categories.value = response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+onMounted(fetchCategories);
 </script>
 
 <template>
     <AuthContainer>
-        
-        <Card title="What would you like to name your agency?" subTitle="You can always change this later on">
-          <form class=" mt-10" @submit.prevent="loginSubmit">
-                <div class="login-form__item ">
-                    <label class="text-[#344054] text-sm font-medium">Your Agency Name <span class="text-[#E93D3D]">*</span></label>
-                    <Input type="text" class="mt-1.5" placeholder="eg: Explore Himalaya"  />
-                </div>
-                <div class="login-form__item mt-4 ">
-                    <label class="text-[#344054] text-sm font-medium">Travel Category <span class="text-[#E93D3D]">*</span></label>
-                    <SelectField  class="mt-1.5" />
-                </div>
-              
-                <div class="login-form__item text-right mt-14">
-                    <Button 
-                        classes="py-[11px] px-6 "
-                        @click="redirectToPage"
+        <Card
+            title="What would you like to name your agency?"
+            subTitle="You can always change this later on"
+        >
+            <form class="mt-10" @submit.prevent="storeAgency">
+                <div class="login-form__item">
+                    <label class="text-[#344054] text-sm font-medium"
+                        >Your Agency Name
+                        <span class="text-[#E93D3D]">*</span></label
                     >
+                    <Input
+                        type="text"
+                        class="mt-1.5"
+                        placeholder="eg: Explore Himalaya"
+                        v-model="agency.name"
+                    />
+                </div>
+                <div class="login-form__item mt-4">
+                    <label class="text-[#344054] text-sm font-medium"
+                        >Travel Category
+                        <span class="text-[#E93D3D]">*</span></label
+                    >
+                    <SelectField
+                        :lists="categories"
+                        valueKey="slug"
+                        nameKey="title"
+                        v-model="agency.category"
+                        class="mt-1.5"
+                    />
+                </div>
+
+                <div class="login-form__item text-right mt-14">
+                    <Button button-type="submit" classes="py-[11px] px-6">
                         Next
                     </Button>
                 </div>
-
-                
             </form>
-             <router-link
-                 to="dashboard"
-                    >
-                        Next
-            </router-link>
         </Card>
     </AuthContainer>
 </template>
