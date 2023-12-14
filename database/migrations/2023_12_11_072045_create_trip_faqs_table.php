@@ -13,10 +13,12 @@ return new class extends Migration
     {
         Schema::create('trip_faqs', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->text('description');
-            $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();
+            $table->unsignedBigInteger('trip_id')->default(null);
+            $table->string('faqable_type')->default(\App\Models\FaqGroup::class);
+            $table->string('faqable_id');
             $table->timestamps();
+
+            $table->foreign('trip_id')->on('trips')->references('id')->cascadeOnDelete();
         });
     }
 
