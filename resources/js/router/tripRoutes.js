@@ -18,12 +18,12 @@ export default [
             title: 'Activity'
         }
     },
-    {
-        path: "trips/create",
+    /*{
+        path: "/trips/create",
         name: "trips-create",
         component: importFromTrips('Activity','Index'),
         meta: {
             title: 'Create Trips'
         }
-    },
+    },*/
 ];
