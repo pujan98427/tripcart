@@ -25,7 +25,7 @@ const model = ref([
                     {
                         label: "Add New",
                         icon: DashboardSvg,
-                        to: "/add-new",
+                        to: "trips/create",
                     },
                    
                     {
