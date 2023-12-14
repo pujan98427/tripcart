@@ -1,4 +1,8 @@
-
+/**
+ * Opens a popup window with custom options and positions it in the center of the screen.
+ *
+ * @returns {Window} The reference to the created popup window.
+ */
 export default function () {
     let defaultOptions = {
         width: 600,
@@ -19,5 +23,6 @@ export default function () {
     }
 
     const popupWindow = window.open("", "", windowOptions.join(","));
+
     return popupWindow;
 }
