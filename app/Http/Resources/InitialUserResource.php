@@ -20,10 +20,10 @@ class InitialUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->first_name . ' ' . $this->last_name,
+            'name' => $this->first_name.' '.$this->last_name,
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
-//            'avatar' => $this->avatarable($this->avatar),
+            'avatar' => $this->avatarable($this->avatar),
             'agency_configured' => $this->agency(),
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type)
         ];
