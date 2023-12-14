@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'signature' => env('TRAVEL_SASS_SIGNATURE', 'hsYhHvdHHbd'),
+    'signature' => env('VITE_TRAVEL_SASS_SIGNATURE', 'hsYhHvdHHbd'),
 ];
