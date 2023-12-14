@@ -66,7 +66,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         });
     };
 
-    const deAuthenticateUser = () => {
+    function deAuthenticateUser () {
         authenticated.value = false;
         fetched.value = false;
         user.value = {
