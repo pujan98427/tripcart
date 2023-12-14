@@ -106,7 +106,7 @@ const registerSubmit = async (): Promise<void> => {
 
 <template>
     <AuthContainer>
-        <Card title="Create Your Free Account  " subTitle="Get started with your free account">
+        <Card title="Create Your Free Account  " subTitle="Get started with your free account ">
             <!-- register form -->
             <form class="mt-10" @submit.prevent="registerSubmit">
                 <div class="">

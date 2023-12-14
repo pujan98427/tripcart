@@ -1,39 +1,40 @@
 <script setup>
 import { ref } from "vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
+import TripSvg from "@/svgs/TripSvg.vue";
 import AppMenuItem from "@/layouts/aside/components/AppMenuItem.vue";
 
 const model = ref([
+    // {
+    //     label: "Home",
+    //     items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
+    // },
     {
-        label: "Home",
-        items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
-    },
-    {
-        label: "Pages",
-        icon: DashboardSvg,
-        to: "/pages",
+        label: "",
         items: [
+          
             {
-                label: "Landing",
-                icon: DashboardSvg,
-                to: "/landing",
-            },
-            {
-                label: "Auth",
-                icon: DashboardSvg,
+                label: "Trips",
+                icon: TripSvg,
                 items: [
                     {
-                        label: "Login",
-                        icon: DashboardSvg,
-                        to: "/auth/login",
-                    },
-                    {
-                        label: "Error",
+                        label: "All Trips",
                         icon: DashboardSvg,
                         to: "/auth/error",
                     },
                     {
-                        label: "Access Denied",
+                        label: "Add New",
+                        icon: DashboardSvg,
+                        to: "/add-new",
+                    },
+                   
+                    {
+                        label: "Destination",
+                        icon: DashboardSvg,
+                        to: "/auth/access",
+                    },
+                    {
+                        label: "Activities",
                         icon: DashboardSvg,
                         to: "/auth/access",
                     },
