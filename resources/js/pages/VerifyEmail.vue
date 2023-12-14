@@ -19,13 +19,13 @@ onMounted(async () => {
     });
 });
 
-const resendVerificationEmail = (): void => {
+const resendVerificationEmail = () => {
     axios
         .get("/sanctum/csrf-cookie")
         .then((data: AxiosResponse) => {
             axios
                 .post("/email/verification-notification", {
-                    email: authStore.user.email,
+                    email: authStore.user.data.email,
                 })
                 .then((data: AxiosResponse) => {
                     console.log("register was successful");
