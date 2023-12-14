@@ -1,7 +1,7 @@
-import {createRouter, createWebHistory} from "vue-router";
+import { createRouter, createWebHistory } from 'vue-router';
 
-import routes from "./routes";
-import {useAuthStore} from "@/store/useAuthStore";
+import routes from './routes';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const router = createRouter({
     history: createWebHistory(),
@@ -9,7 +9,6 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-
     const authStore = useAuthStore();
 
     if (!authStore.isFetched) {
@@ -18,16 +17,16 @@ router.beforeEach(async (to, from, next) => {
 
     document.title = `Travel Engine - ${to.meta.title}`;
 
-    if (to.matched.some(route => route.meta.auth === true)) {
+    if (to.matched.some((route) => route.meta.auth === true)) {
         if (authStore.isAuthenticated) {
             if (authStore.isVerified) {
                 next();
-            }  else {
-                next({ name: "verify-email" });
+            } else {
+                next({ name: 'verify-email' });
             }
         } else {
             next({
-                name: 'login'
+                name: 'login',
             });
         }
     } else {
@@ -35,6 +34,7 @@ router.beforeEach(async (to, from, next) => {
     }
 });
 
+// eslint-disable-next-line no-undef
 axios.interceptors.response.use(
     function (response) {
         return response;
@@ -42,16 +42,16 @@ axios.interceptors.response.use(
     function (error) {
         if (
             [401, 419].includes(error.response.status) &&
-            !error.response.request.responseURL.endsWith("api/user")
+            !error.response.request.responseURL.endsWith('api/user')
         ) {
             const authStore = useAuthStore();
             authStore.deAuthenticateUser();
             router.push({
-                name: "login",
+                name: 'login',
             });
         }
         return Promise.reject(error);
-    }
+    },
 );
 
 export default router;
