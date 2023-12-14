@@ -18,6 +18,22 @@ export default [
             title: 'Activity'
         }
     },
+    {
+        path: "/trip-activity-create",
+        name: "create-activity",
+        component: importFromTripsDir('Activity','Create'),
+        meta: {
+            title: 'Create-Activity'
+        }
+    },
+    {
+        path: "/trip-activity-create/:slug",
+        name: "update-activity",
+        component: importFromTripsDir('Activity','Create'),
+        meta: {
+            title: 'Update-Activity'
+        }
+    },
     /*{
         path: "/trips/create",
         name: "trips-create",

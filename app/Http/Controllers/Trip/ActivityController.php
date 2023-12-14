@@ -34,6 +34,13 @@ class ActivityController extends Controller
         return ApiResponse::created('Activity created successfully');
     }
 
+    public function show(TripActivity $activity): JsonResponse
+    {
+        return ApiResponse::success([
+            'activity' => $activity,
+        ]);
+    }
+
     public function update(ActivityRequest $request, TripActivity $activity): JsonResponse
     {
         $validatedData = $request->validated();
