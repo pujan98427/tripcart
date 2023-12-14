@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->boolean('is_active')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('parent_id')->nullable()->default(null)->constrained('trip_destinations')->nullOnDelete();
             $table->timestamps();
         });
     }
