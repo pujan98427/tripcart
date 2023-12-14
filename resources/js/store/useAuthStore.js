@@ -1,7 +1,7 @@
 import { computed, ref } from "vue";
 
-import { defineStore } from "pinia";
 import { decipher } from "@/helpers/decipherhelper.js";
+import { defineStore } from "pinia";
 
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
@@ -12,7 +12,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         email_verified: false,
         avatar: "",
         agency_configured: false,
-        signature: ''
+        signature: "",
     });
 
     const isAuthenticated = computed(() => {
@@ -40,8 +40,11 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         axios
             .get("/api/v1/user")
             .then((res) => {
-                const deciphered = decipher(import.meta.env.VITE_TRAVEL_SASS_SIGNATURE, res.data.data.signature);
-                if (['travel_admin', 'travel_agent'].includes(deciphered)) {
+                const deciphered = decipher(
+                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                    res.data.data.signature,
+                );
+                if (["travel_admin", "travel_agent"].includes(deciphered)) {
                     user.value = res.data.data;
                     authenticated.value = true;
                 }
@@ -55,18 +58,19 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         return new Promise((resolve, reject) => {
             axios
                 .get("/api/v1/user")
-                .then((data) => {
-                    user.value = data.data;
+                .then((response) => {
+                    user.value = response.data.data;
+                    authenticated.value = true;
+                    fetched.value = true;
                     resolve(user);
                 })
                 .catch((error) => {
                     reject(error);
-                })
-                .finally(() => {});
+                });
         });
     };
 
-    function deAuthenticateUser () {
+    function deAuthenticateUser() {
         authenticated.value = false;
         fetched.value = false;
         user.value = {
@@ -76,7 +80,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             avatar: "",
             agency_configured: false,
         };
-    };
+    }
 
     return {
         user,

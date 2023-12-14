@@ -62,6 +62,7 @@ const loginSubmit = async (): Promise<void> => {
                     })
                     .catch((err: AxiosError) => {
                         if (err.response?.status === 422) {
+                            // @ts-expect-error
                             errorMessage.value = err.response.data.errors;
                         }
                     });
@@ -76,10 +77,12 @@ onMounted(() => {
     setTimeout(redirectIfAuthenticated, 500);
     window.addEventListener("message", apprehendOAuthSignal, false);
 });
+
 onBeforeUnmount(() => {
     window.addEventListener("message", apprehendOAuthSignal);
 });
-let popupWindow = false;
+
+let popupWindow: Window | false = false;
 const authLogin = (provider) => {
     if (popupWindow) {
         popupWindow.close();
@@ -91,6 +94,7 @@ const authLogin = (provider) => {
             axios
                 .get(`/api/v1/oauth/${provider}`)
                 .then((response) => {
+                    // @ts-expect-error
                     popupWindow.location.href = response.data.url;
                 })
                 .catch((error) => {
@@ -108,15 +112,14 @@ const apprehendOAuthSignal = (event) => {
     authStore
         .getUser()
         .then((user) => {
-            router.push({ name: "agency-details" });
+            redirectIfAuthenticated();
         })
         .catch((error) => {
             console.log(error);
         });
 };
 
-
-function gotoCreateAccount(){
+function gotoCreateAccount() {
     router.push({ name: "register" });
 }
 </script>
@@ -146,8 +149,29 @@ function gotoCreateAccount(){
                     class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
                     By clicking either button, you agree to our
-                    <a  class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a> , <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a> and
-                    <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Terms</a
+                    >
+                    ,
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Privacy Policy</a
+                    >
+                    and
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Security Policy.</a
+                    >
                 </p>
             </div>
 
