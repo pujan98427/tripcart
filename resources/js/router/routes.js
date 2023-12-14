@@ -1,3 +1,5 @@
+import tripRoutes from "@/router/tripRoutes.js";
+
 function importPage(pageName) {
     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
 }
@@ -56,5 +58,7 @@ let routes = [
         },
     },
 ];
+
+routes = [...routes, ...tripRoutes];
 
 export default routes;

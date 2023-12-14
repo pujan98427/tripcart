@@ -28,7 +28,7 @@ const resendVerificationEmail = () => {
                     email: authStore.user.data.email,
                 })
                 .then((data: AxiosResponse) => {
-                    console.log("register was successful");
+                    //console.log("register was successful");
                 })
                 .catch((err: AxiosError) => {
                     console.log(err.response);
