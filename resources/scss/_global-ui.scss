@@ -25,6 +25,7 @@ body {
 }
 input:not(.openInput),
 select,
+[contenteditable],
 textarea {
     &:focus,
     &:focus-visible {

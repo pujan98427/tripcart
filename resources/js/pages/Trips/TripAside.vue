@@ -1,11 +1,10 @@
 <script setup lang="ts">
-
+import { ref } from "vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ItinerarySvg from "@/svgs/ItinerarySvg.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import DollarSvg from "@/svgs/DollarSvg.vue";
 import DateSvg from "@/svgs/DateSvg.vue";
-import { ref } from "vue";
 import TripAsideItems from "./TripAsideItems.vue";
 const ProfileControl  = ref(true)
 const emits = defineEmits(["click","toggleControl"]);
@@ -15,41 +14,38 @@ function showProfileMenu(menu) {
 
 const asideMenus = [
     {
-        name: "General",
+        name: "GeneralSetting",
         icon: SettingSvg,
-        event: "general",
+        event: "GeneralSetting",
         cpId: "trips_general",
     },
     {
-        name: "Itinerary",
+        name: "ItinerarySetting",
         icon: ItinerarySvg,
-        event: "Itinerary",
+        event: "ItinerarySetting",
         cpId: "trips_itinerary",
     },
 
     {
-        name: "Includes",
+        name: "IncludesSetting",
         icon: AddInsideCircleSvg,
-        event: "Includes",
+        event: "IncludesSetting",
         cpId: "trips_includes",
     },
     {
-        name: "Price",
+        name: "PriceSetting",
         icon: DollarSvg,
-        event: "price",
+        event: "PriceSetting",
         cpId: "trip_price",
     },
     {
-        name: "Date",
+        name: "DateSetting",
         icon: DateSvg,
-        event: "date",
+        event: "DateSetting",
         cpId: "trip_date",
     },
 ];
 
-const toggleControls = () => {
-    return emits("toggleControl");
-};
 </script>
 
 <template>

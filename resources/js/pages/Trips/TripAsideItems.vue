@@ -16,7 +16,7 @@ const props = defineProps({
 <template>
   <li class="relative cursor-pointer font-semibold text-sm hyphen">
     <a :href="'#'+ props.scrollLink"
-      class="transition-all duration-300 rounded-md ease-in-out block py-4 pl-8 pr-5 text-base-50 hover:bg-primary-10 hover:text-primary-100"
+      class="transition-all duration-300 rounded-tl-md rounded-bl-md ease-in-out block py-4 pl-8 pr-5 text-base-50 hover:bg-white hover:text-primary-100"
     >
       <div class="relative">
         <span class="inline-block align-middle mr-3.5">
