@@ -84,4 +84,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
         return $this->hasOne(Agency::class);
     }
+
+    public function faqGroups(): HasMany
+    {
+        return $this->hasMany(FaqGroup::class);
+    }
 }

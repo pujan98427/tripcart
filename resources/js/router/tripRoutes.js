@@ -23,20 +23,20 @@ export default [
         },
     },
     {
-        path: "/trip-activity-create",
-        name: "create-activity",
-        component: importFromTripsDir('Activity','Create'),
+        path: '/trip-activity-create',
+        name: 'create-activity',
+        component: importFromTripsDir('Activity', 'Create'),
         meta: {
-            title: 'Create-Activity'
-        }
+            title: 'Create-Activity',
+        },
     },
     {
-        path: "/trip-activity-create/:slug",
-        name: "update-activity",
-        component: importFromTripsDir('Activity','Create'),
+        path: '/trip-activity-create/:slug',
+        name: 'update-activity',
+        component: importFromTripsDir('Activity', 'Create'),
         meta: {
-            title: 'Update-Activity'
-        }
+            title: 'Update-Activity',
+        },
     },
     {
         path: '/trip-destinations',
@@ -47,27 +47,27 @@ export default [
         },
     },
     {
-        path: "/trip-destination-create",
-        name: "create-destination",
-        component: importFromTripsDir('Destination','Create'),
+        path: '/trip-destination-create',
+        name: 'create-destination',
+        component: importFromTripsDir('Destination', 'Create'),
         meta: {
-            title: 'Create-Destination'
-        }
+            title: 'Create-Destination',
+        },
     },
     {
-        path: "/trip-destination-update/:slug",
-        name: "update-destination",
-        component: importFromTripsDir('Destination','Update'),
+        path: '/trip-destination-update/:slug',
+        name: 'update-destination',
+        component: importFromTripsDir('Destination', 'Update'),
         meta: {
-            title: 'Update-Destination'
-        }
+            title: 'Update-Destination',
+        },
     },
-    /*{
-        path: "/trips/create",
-        name: "trips-create",
-        component: importFromTrips('Activity','Index'),
+    {
+        path: '/trips/create',
+        name: 'trips-create',
+        component: importFromTrips('Create'),
         meta: {
-            title: 'Create Trips'
-        }
-    },*/
+            title: 'Create Trips',
+        },
+    },
 ];

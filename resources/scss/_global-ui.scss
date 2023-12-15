@@ -10,7 +10,7 @@ html {
 }
 
 body {
-    @apply text-base bg-white font-normal text-base-30;
+    @apply text-base bg-white font-normal text-base-100;
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
 ::selection {

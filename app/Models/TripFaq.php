@@ -10,9 +10,9 @@ class TripFaq extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title',
-        'description',
-        'trip_id'
+        'trip_id',
+        'faqable_id',
+        'faqable_type'
     ];
 
     public function getRouteKeyName(): string
