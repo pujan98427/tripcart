@@ -1,42 +1,38 @@
-<script setup>
-import { computed } from "@vue/reactivity";
-const props = defineProps({
-    buttonType: {
-        type: String,
-        required: false,
-        default: "button",
-    },
-    grow: {
-        type: Boolean,
-        required: false,
-        default: false,
-    },
-    classes: {
-        type: String,
-        required: false,
-    },
-    IsFrontEndWheel: {
-        type: Boolean,
-        required: false,
-        default: false,
-    },
+<script setup lang="ts">
+import { computed } from '@vue/reactivity';
+
+interface ButtonProps {
+    buttonType?: string;
+    grow?: boolean;
+    classes?: string;
+    IsFrontEndWheel?: boolean;
+}
+
+const props = withDefaults(defineProps<ButtonProps>(), {
+    buttonType: 'button',
+    grow: false,
+    classes: '',
+    IsFrontEndWheel: false,
 });
-const classes = computed({
-    get: () => {
-        let className = "";
-        if (props.grow) {
-            className = `${className} w-full`;
-        }
-        if (props.classes) {
-            className = `${className} ${props.classes}`;
-        }
-        return className.trim();
-    },
+
+const classes = computed<string>(() => {
+    let className = '';
+    if (props.grow) {
+        className = `${className} w-full`;
+    }
+    if (props.classes) {
+        className = `${className} ${props.classes}`;
+    }
+    return className.trim();
 });
-const emits = defineEmits(["buttonClicked"]);
-const emitElseSubmit = () => {
-    if (props.buttonType !== "submit") {
-        emits("buttonClicked");
+
+const emits = defineEmits<{
+    (event: 'buttonClicked'): void;
+}>();
+
+const emitElseSubmit = (): void => {
+    if (props.buttonType !== 'submit') {
+        emits('buttonClicked');
     }
 };
 </script>

@@ -1,19 +1,16 @@
-<script setup>
-const props = defineProps({
-    placeholder: {
-        type: String,
-        required: false,
-    },
-    type: {
-        type: String,
-        required: false,
-        default: "text",
-    },
-    modelValue: {
-        required: true,
-    },
+<script setup lang="ts">
+interface PropsInterface {
+    placeholder?: string;
+    type?: string;
+    modelValue?: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    placeholder: '',
+    type: 'text',
 });
-defineEmits(["update:modelValue"]);
+
+defineEmits(['update:modelValue']);
 </script>
 
 <template>

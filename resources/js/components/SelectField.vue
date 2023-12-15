@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { computed } from "vue";
+import { computed } from 'vue';
 import {
     Listbox,
     ListboxButton,
     ListboxOption,
     ListboxOptions,
-} from "@headlessui/vue";
-import { CheckIcon, ChevronUpDownIcon } from "@heroicons/vue/20/solid";
+} from '@headlessui/vue';
+import { CheckIcon, ChevronUpDownIcon } from '@heroicons/vue/20/solid';
 
 interface PropsInterface {
     lists: Array<typeof T>;
@@ -21,7 +21,7 @@ const selectedList = computed<string>(() => {
         (l) => l[props.valueKey] === props.modelValue,
     );
     if (!selected) {
-        return "";
+        return '';
     }
     return selected[props.nameKey];
 });
@@ -33,7 +33,7 @@ const selectedList = computed<string>(() => {
         :modelValue="props.modelValue"
         @update:modelValue="(value) => $emit('update:modelValue', value)"
     >
-        <div class="relative ">
+        <div class="relative">
             <ListboxButton
                 class="relative w-full cursor-default rounded-md bg-white py-2.5 font-normal px-4 pr-10 text-left shadow-1 h-11 text-base-100 border border-dark focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] sm:text-sm sm:leading-6"
             >
