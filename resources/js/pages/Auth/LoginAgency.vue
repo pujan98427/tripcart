@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
-import Input from "@/components/Input.vue";
-import SelectField from "@/components/SelectField.vue";
-import AuthContainer from "@/components/auth/AuthContainer.vue";
-import Card from "@/components/auth/Card.vue";
-import ValidationError from "@/XDivider/ValidationError.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { onMounted } from "vue";
-import { useRouter } from "vue-router";
-import { TravelCategoryInterface } from "@/types/CategoryTypes";
-import { ref } from "vue";
-import { useAuthStore } from "@/store/useAuthStore";
+import Button from '@/components/Button.vue';
+import Input from '@/components/Input.vue';
+import SelectField from '@/components/SelectField.vue';
+import AuthContainer from '@/components/auth/AuthContainer.vue';
+import Card from '@/components/auth/Card.vue';
+import ValidationError from '@/XDivider/ValidationError.vue';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
+import { ref } from 'vue';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const router = useRouter();
 const useAuth = useAuthStore();
@@ -24,8 +24,8 @@ interface AgencyInterface {
 }
 
 const agency = ref<AgencyInterface>({
-    name: "",
-    category: "",
+    name: '',
+    category: '',
 });
 
 interface AgencyErrorInterface {
@@ -37,13 +37,13 @@ const agencyError = ref<AgencyErrorInterface>({});
 
 function storeAgency(): void {
     axios
-        .post("/api/v1/travel/agency", {
+        .post('/api/v1/travel/agency', {
             title: agency.value.name,
             category: agency.value.category,
         })
         .then((response: AxiosResponse) => {
             router.push({
-                name: "dashboard",
+                name: 'dashboard',
             });
             useAuth.fetchUser();
         })
@@ -64,7 +64,7 @@ const categories = ref<Array<TravelCategoryInterface>>([]);
 
 async function fetchCategories() {
     try {
-        const response = await axios.get("/api/v1/travel/categories");
+        const response = await axios.get('/api/v1/travel/categories');
         categories.value = response.data.data;
     } catch (error) {
         console.log(error);

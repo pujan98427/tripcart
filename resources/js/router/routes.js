@@ -1,63 +1,68 @@
-import tripRoutes from "./tripRoutes.js";
+import tripRoutes from './tripRoutes.js';
+import {
+    importPage,
+    importPageFromDir,
+} from '@/composables/useRouteImporter.js';
 
-function importPage(pageName) {
-    return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
-}
+// function importPage(pageName) {
+//     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
+// }
 
 let routes = [
     {
-        path: "/",
-        name: "login",
-        component: importPage("Login"),
+        path: '/',
+        name: 'login',
+        component: importPageFromDir('Auth', 'Login'),
         meta: {
-            title: "Login",
+            title: 'Login',
+            auth: false,
         },
     },
     {
-        path: "/register",
-        name: "register",
-        component: importPage("Register"),
+        path: '/register',
+        name: 'register',
+        component: importPageFromDir('Auth', 'Register'),
         meta: {
-            title: "Register",
+            title: 'Register',
+            auth: false,
         },
     },
     {
-        path: "/verify-email",
-        name: "verify-email",
-        component: importPage("VerifyEmail"),
+        path: '/verify-email',
+        name: 'verify-email',
+        component: importPageFromDir('Auth', 'VerifyEmail'),
         meta: {
-            title: "Verify Email",
-            middleware: "auth",
-        },
-    },
-    {
-        path: "/agency-info",
-        name: "agency-details",
-        component: importPage("LoginAgency"),
-        meta: {
-            title: "Agency Information",
+            title: 'Verify Email',
             auth: true,
         },
     },
     {
-        path: "/change-password",
-        name: "change-password",
-        component: importPage("ChangePassword"),
+        path: '/agency-info',
+        name: 'agency-details',
+        component: importPageFromDir('Auth', 'LoginAgency'),
         meta: {
-            title: "Change Password",
+            title: 'Agency Information',
             auth: true,
         },
     },
     {
-        path: "/dashboard",
-        name: "dashboard",
-        component: importPage("Dashboard"),
+        path: '/change-password',
+        name: 'change-password',
+        component: importPageFromDir('Auth', 'ChangePassword'),
         meta: {
-            title: "Dashboard",
+            title: 'Change Password',
             auth: true,
         },
     },
-
+    {
+        path: '/dashboard',
+        name: 'dashboard',
+        component: importPage('Dashboard'),
+        meta: {
+            title: 'Dashboard',
+            auth: true,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];

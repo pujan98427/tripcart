@@ -1,14 +1,11 @@
-<script setup>
-const props = defineProps({
-    text: {
-        type: String,
-        required: false,
-    },
-    separator: {
-        type: Boolean,
-        required: false,
-        default: false,
-    },
+<script setup lang="ts">
+interface PropsInterface {
+    text?: string;
+    seperator?: boolean;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    seperator: false,
 });
 </script>
 

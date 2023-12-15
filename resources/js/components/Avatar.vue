@@ -1,16 +1,15 @@
-<script setup>
-import axios from "axios";
-import DropdownCard from "./DropdownCard.vue";
-
-import { useRouter } from "vue-router";
-import { ref } from "vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+<script setup lang="ts">
+import axios, { AxiosResponse, AxiosError } from 'axios';
+import DropdownCard from './DropdownCard.vue';
+import { useRouter } from 'vue-router';
+import { ref } from 'vue';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
 const router = useRouter();
 
 const authStore = useAuthStore();
-const counter = ref(1);
-const expandDropdown = ref(false);
+const counter = ref<number>(1);
+const expandDropdown = ref<boolean>(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -32,19 +31,19 @@ function outsideClicked() {
     }
 }
 
-const cardId = ref("header-card");
+const cardId = ref<string>('travel-header-card');
 
 const logoutUser = () => {
     axios
-        .post("logout")
-        .then((response) => {
+        .post('logout')
+        .then((response: AxiosResponse) => {
             router.push({
-                name: "login",
+                name: 'login',
             });
             authStore.deAuthenticateUser();
         })
-        .catch((error) => {
-            console.log(error);
+        .catch((error: AxiosError) => {
+            console.log(error.response.data);
         });
 };
 </script>
@@ -70,16 +69,16 @@ const logoutUser = () => {
         <!-- drop down -->
         <Transition>
             <DropdownCard
-                class="min-w-[250px] -right-5"
-                :id="cardId"
                 v-if="expandDropdown"
+                :id="cardId"
+                class="min-w-[250px] -right-5"
                 :left="true"
                 @outside="outsideClicked"
             >
                 <div class="mx-2.5">
                     <router-link
                         to="change-password"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center   font-semibold text-sm text-base-20  hover:bg-primary-100"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-20 hover:bg-primary-100"
                     >
                         <span class="inline-block mr-3.5">
                             <svg
@@ -102,8 +101,8 @@ const logoutUser = () => {
                 </div>
                 <div class="mx-2.5">
                     <button
-                        @click="logoutUser"
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md inline-block font-semibold text-sm text-alert-red hover:bg-red-100/30"
+                        @click="logoutUser"
                     >
                         <span class="inline-block mr-3.5">
                             <svg

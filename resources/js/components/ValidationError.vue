@@ -1,12 +1,11 @@
-<script setup>
-import ErrorSvg from "../svgs/EmailErrorSvg.vue";
+<script setup lang="ts">
+import ErrorSvg from '../svgs/EmailErrorSvg.vue';
 
-const props = defineProps({
-    errors: {
-        type: Array,
-        required: true,
-    },
-});
+interface PropsInterface {
+    errors: Array<string>;
+}
+
+const props = defineProps<PropsInterface>();
 </script>
 
 <template>
