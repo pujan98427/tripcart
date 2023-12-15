@@ -52,7 +52,7 @@ const fetchActivity = (slug: string): void => {
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            toast.error(error.response.data.message)
+            toast.error("Unable to fetch data")
             console.log(error)
         });
 }
@@ -88,7 +88,7 @@ const updateActivity = (): void => {
 
 <template>
     <div>
-        <h1>Create Activity</h1>
+        <h1>{{btnText}} Activity</h1>
         <form @submit.prevent="createActivity">
             <input type="text" name="name" placeholder="activity name" v-model="formData.name">
             <ValidationError :errors="validationErrors.name"/>

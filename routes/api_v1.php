@@ -30,7 +30,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('trips', TripController::class)->except('show');
 
     Route::prefix('trip')->group(function () {
-        Route::apiResource('destinations', DestinationController::class)->except('show');
+        Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
+        Route::apiResource('destinations', DestinationController::class);
         Route::apiResource('activities', ActivityController::class);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');

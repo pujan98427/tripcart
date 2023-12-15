@@ -17,8 +17,10 @@ class DestinationController extends Controller
         return ApiResponse::success([
             'destinations' => TripDestination::query()
                 ->select(['id', 'name', 'slug'])
+                ->with('childDestinations:id,name,slug,parent_id')
                 ->whereUserId(auth()->id())
                 ->whereIsActive(true)
+                ->whereNull('parent_id')
                 ->latest()
                 ->get()
         ], 'Destinations fetched successfully');
@@ -32,6 +34,13 @@ class DestinationController extends Controller
         auth()->user()?->destinations()->create($validatedData);
 
         return ApiResponse::created('Destination created successfully');
+    }
+
+    public function show(TripDestination $destination): JsonResponse
+    {
+        return ApiResponse::success([
+            'destination' => $destination
+        ]);
     }
 
     public function update(DestinationRequest $request, TripDestination $destination): JsonResponse
@@ -52,5 +61,18 @@ class DestinationController extends Controller
         $destination->delete();
 
         return ApiResponse::noContent();
+    }
+
+    public function getParentDestinations()
+    {
+        return ApiResponse::success([
+            'destinations' => TripDestination::query()
+                ->select(['id', 'name', 'slug'])
+                ->whereUserId(auth()->id())
+                ->whereIsActive(true)
+                ->whereNull('parent_id')
+                ->latest()
+                ->get()
+        ], 'Parent destinations fetched successfully');
     }
 }

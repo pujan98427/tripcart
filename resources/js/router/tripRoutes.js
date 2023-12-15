@@ -38,6 +38,30 @@ export default [
             title: 'Update-Activity'
         }
     },
+    {
+        path: '/trip-destinations',
+        name: 'destination',
+        component: importFromTripsDir('Destination', 'Index'),
+        meta: {
+            title: 'Destination',
+        },
+    },
+    {
+        path: "/trip-destination-create",
+        name: "create-destination",
+        component: importFromTripsDir('Destination','Create'),
+        meta: {
+            title: 'Create-Destination'
+        }
+    },
+    {
+        path: "/trip-destination-update/:slug",
+        name: "update-destination",
+        component: importFromTripsDir('Destination','Update'),
+        meta: {
+            title: 'Update-Destination'
+        }
+    },
     /*{
         path: "/trips/create",
         name: "trips-create",

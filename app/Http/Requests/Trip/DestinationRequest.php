@@ -15,6 +15,7 @@ class DestinationRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'parent_id' => ['nullable', 'exists:trip_destinations,id'],
             'is_active' => ['boolean'],
         ];
     }
