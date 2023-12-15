@@ -75,4 +75,9 @@ class Trip extends Model
     {
         return $this->belongsToMany(TripDestination::class, 'trip_destination_trip', 'trip_id', 'trip_destination_id');
     }
+
+    public function trip_metas(): HasMany
+    {
+        return $this->hasMany(CustomTripMeta::class);
+    }
 }

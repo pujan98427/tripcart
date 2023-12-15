@@ -89,4 +89,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(FaqGroup::class);
     }
+    public function custom_trip_metas(): HasMany
+    {
+        return $this->hasMany(CustomTripMeta::class);
+    }
 }
