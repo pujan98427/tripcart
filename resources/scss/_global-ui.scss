@@ -123,7 +123,7 @@ input.radioUI {
     @apply border border-dark inline-flex items-center justify-center rounded-full;
 
     &::before {
-        @apply bg-primary-100 scale-0 w-1.5 h-1.5  rounded-full content-[''];
+        @apply bg-primary-100 scale-0 w-2 h-2  rounded-full content-[''];
         transition: 120ms transform ease-in-out;
     }
 
