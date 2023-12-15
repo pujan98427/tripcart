@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
@@ -29,10 +30,10 @@ class TripController extends Controller
 
     public function store(TripRequest $request): JsonResponse
     {
-        $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['name']);
+        $activityIds = array_column($request->activities, 'id');
 
-        auth()->user()?->trips()->create($validatedData);
+        $trip = auth()->user()?->trips()->create($request->validated());
+        $trip->activities()->attach($activityIds);
 
         return ApiResponse::created('Trip created successfully');
     }
@@ -68,5 +69,24 @@ class TripController extends Controller
         $trip->forceDelete();
 
         return ApiResponse::noContent();
+    }
+
+    public function getDurations(): JsonResponse
+    {
+        return ApiResponse::success([
+            'durations' => collect(DurationType::cases())->map(function ($duration) {
+                return [
+                    'title' => $duration->name,
+                    'slug' => $duration->value,
+                ];
+            })
+        ]);
+    }
+
+    public function getActivities(): JsonResponse
+    {
+        return ApiResponse::success([
+            'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->get()
+        ]);
     }
 }

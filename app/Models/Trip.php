@@ -19,16 +19,15 @@ class Trip extends Model
         'name',
         'slug',
         'duration_type',
-        'duration_value',
+        'duration_value_day',
+        'duration_value_night',
         'starting_date_time',
         'age_range',
         'has_cut_off',
         'cut_off_date_time',
         'description',
+        'is_active',
         'user_id',
-        'trip_destination_id',
-        'trip_activity_id',
-        'is_active'
     ];
 
     public function getRouteKeyName(): string
@@ -66,14 +65,14 @@ class Trip extends Model
         return $this->hasOne(TripExtraService::class);
     }
 
-    public function tripActivities(): BelongsToMany
+    public function activities(): BelongsToMany
     {
-        return $this->belongsToMany(TripActivity::class, 'trip_activity_trip', 'trip_id', 'trip_activity_id');
+        return $this->belongsToMany(TripActivity::class, 'trip_activity_trip', 'trip_id', 'trip_activity_id')->withTimestamps();
     }
 
-    public function tripDestinations(): BelongsToMany
+    public function destinations(): BelongsToMany
     {
-        return $this->belongsToMany(TripDestination::class, 'trip_destination_trip', 'trip_id', 'trip_destination_id');
+        return $this->belongsToMany(TripDestination::class, 'trip_destination_trip', 'trip_id', 'trip_destination_id')->withTimestamps();
     }
 
     public function trip_metas(): HasMany

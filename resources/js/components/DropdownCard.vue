@@ -1,44 +1,34 @@
 <script setup lang="ts">
-import { computed } from "@vue/reactivity";
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, computed } from 'vue';
 
-const props = defineProps({
-    heading: {
-        type: String,
-        required: false,
-    },
-    subheading: {
-        type: String,
-        required: false,
-    },
-    subheadingAction: {
-        type: Function,
-        required: false,
-    },
-    left: {
-        type: Boolean,
-        required: false,
-        default: false,
-    },
+interface PropsInterface {
+    heading?: string;
+    subheading?: string;
+    subheadingAction?: () => void;
+    left?: boolean;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    left: false,
 });
 
 const emit = defineEmits<{
-    (e: "outside"): void;
-    (e: "markAsRead"): void;
+    (e: 'outside'): void;
+    (e: 'markAsRead'): void;
 }>();
 
-const emitAfterClickOutside = (event) => {
-    if (!event.target.closest(".header-dropdown--card")) {
-        emit("outside");
+const emitAfterClickOutside = (event): void => {
+    if (!event.target.closest('.header-dropdown--card')) {
+        emit('outside');
     }
 };
 
 onMounted(() => {
-    window.addEventListener("click", emitAfterClickOutside, false);
+    window.addEventListener('click', emitAfterClickOutside, false);
 });
 
 onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
+    window.removeEventListener('click', emitAfterClickOutside, false);
 });
 
 const headingPanel = computed<boolean>(() => {
@@ -53,7 +43,7 @@ const headingPanel = computed<boolean>(() => {
     <div
         class="bg-white shadow-2 rounded-lg w-full py-4 absolute top-[calc(100%_+_17px)] header-dropdown--card"
     >
-		<span
+        <span
             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute border-transparent border-b-white"
             :class="props.left ? 'right-8' : 'left-1/2 -translate-x-1/2'"
         ></span>

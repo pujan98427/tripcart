@@ -3,8 +3,8 @@ import { ref,computed } from "vue";
 import TripAside from '@/pages/Trips/TripAside.vue';
 import TripGeneralSetting from "./TripGeneralSetting.vue"
 import TripItinerarySetting from "./TripItinerarySetting.vue"
-import TripIncludesSetting from "./TripPriceSetting.vue"
-import TripPriceSetting from "./TripGeneralSetting.vue"
+import TripIncludesSetting from "./TripIncludesSetting.vue"
+import TripPriceSetting from "./TripPriceSetting.vue"
 import TripDateSetting from "./TripDateSetting.vue"
 const currentModal = ref(null);
 const ProfileControl  = ref(true)

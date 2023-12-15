@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Avatar from "./Avatar.vue";
-import SiteBranding from "@/components/SiteBranding.vue";
+import Avatar from './Avatar.vue';
+import SiteBranding from '@/components/SiteBranding.vue';
 </script>
 
 <template>
@@ -8,7 +8,7 @@ import SiteBranding from "@/components/SiteBranding.vue";
         class="bg-primary-100 px-8 py-[13px] flex items-center justify-between relative z-[9999]"
     >
         <SiteBranding :location="{ name: 'dashboard' }" white />
-        <div class="">
+        <div>
             <Avatar />
         </div>
     </header>
