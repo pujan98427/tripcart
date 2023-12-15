@@ -14,32 +14,32 @@ function showProfileMenu(menu) {
 
 const asideMenus = [
     {
-        name: "GeneralSetting",
+        name: "General",
         icon: SettingSvg,
         event: "GeneralSetting",
         cpId: "trips_general",
     },
     {
-        name: "ItinerarySetting",
+        name: "Itinerary",
         icon: ItinerarySvg,
         event: "ItinerarySetting",
         cpId: "trips_itinerary",
     },
 
     {
-        name: "IncludesSetting",
+        name: "Includes",
         icon: AddInsideCircleSvg,
         event: "IncludesSetting",
         cpId: "trips_includes",
     },
     {
-        name: "PriceSetting",
+        name: "Price",
         icon: DollarSvg,
         event: "PriceSetting",
         cpId: "trip_price",
     },
     {
-        name: "DateSetting",
+        name: "Date",
         icon: DateSvg,
         event: "DateSetting",
         cpId: "trip_date",

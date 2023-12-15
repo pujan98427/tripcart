@@ -55,8 +55,9 @@ activities.value = [
 </script>
 <template>
     <div class="bg-white rounded-tl-2xl  rounded-bl-2xl border-b border-base-20 p-8">
-        <h1 class="text-4xl text-base-40 font-medium pb-4 border-b border-base-20" contenteditable="">Untitled
+        <h1 class="text-4xl text-base-40 font-medium  p-2" contenteditable="">Untitled
         </h1>
+        <div class="border-b border-base-20 pb-4"></div>
         <div class="flex gap-8  mt-6">
             <div class="space-y-6 flex-1">
                 <!-- field  -->
