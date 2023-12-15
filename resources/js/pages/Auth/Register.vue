@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, reactive, onMounted } from 'vue';
-import Input from '../components/Input.vue';
-import Button from '../components/Button.vue';
-import AuthContainer from '../components/auth/AuthContainer.vue';
+import Input from '@/components/Input.vue';
+import Button from '@/components/Button.vue';
+import AuthContainer from '@/components/auth/AuthContainer.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
 import Card from '@/components/auth/Card.vue';
 import SpinnerSvg from '@/svgs/SpinnerSvg.vue';
-import useAuthHelper from '@/composables/useAuthHelper';
-import { useAuthStore } from '@/store/useAuthStore';
 import ValidationError from '@/components/ValidationError.vue';
 import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
 import { useRouter } from 'vue-router';
@@ -17,8 +15,6 @@ import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 
-const authStore = useAuthStore();
-const { redirectIfAuthenticated } = useAuthHelper();
 const router = useRouter();
 
 let passwordTypePassword = ref(true);
