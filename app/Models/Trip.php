@@ -6,6 +6,7 @@ use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -63,5 +64,15 @@ class Trip extends Model
     public function extra_service(): HasOne
     {
         return $this->hasOne(TripExtraService::class);
+    }
+
+    public function tripActivities(): BelongsToMany
+    {
+        return $this->belongsToMany(TripActivity::class, 'trip_activity_trip', 'trip_id', 'trip_activity_id');
+    }
+
+    public function tripDestinations(): BelongsToMany
+    {
+        return $this->belongsToMany(TripDestination::class, 'trip_destination_trip', 'trip_id', 'trip_destination_id');
     }
 }

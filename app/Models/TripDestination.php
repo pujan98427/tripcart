@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TripDestination extends Model
@@ -24,9 +25,9 @@ class TripDestination extends Model
         return 'slug';
     }
 
-    public function trips(): HasMany
+    public function trips(): BelongsToMany
     {
-        return $this->hasMany(Trip::class);
+        return $this->belongsToMany(Trip::class, 'trip_destination_trip', 'trip_destination_id', 'trip_id');
     }
 
     public function parentDestination(): BelongsTo

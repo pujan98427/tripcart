@@ -21,13 +21,14 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([UserSeeder::class, TravelCategorySeeder::class]);
-            TripActivity::factory()->count(10)->create();
-            TripDestination::factory()->count(10)->create();
-            Trip::factory()->count(20)->create();
-            TripExtraService::factory()->count(10)->create();
+        TripActivity::factory()->count(10)->create();
+        TripDestination::factory()->count(10)->create();
+        Trip::factory()->count(20)->create();
+        TripExtraService::factory()->count(10)->create();
 //            TripFaq::factory()->count(20)->create();
-            TripIncludeExclude::factory()->count(10)->create();
-            TripItinerary::factory()->count(10)->create();
-            TripMap::factory()->count(10)->create();
+        TripIncludeExclude::factory()->count(10)->create();
+        TripItinerary::factory()->count(10)->create();
+        TripMap::factory()->count(10)->create();
+        $this->call([TripActivityTripPivotSeeder::class, TripDestinationTripPivotSeeder::class]);
     }
 }

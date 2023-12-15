@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TripActivity extends Model
@@ -23,8 +24,8 @@ class TripActivity extends Model
         return 'slug';
     }
 
-    public function trips(): HasMany
+    public function trips(): BelongsToMany
     {
-        return $this->hasMany(Trip::class);
+        return $this->belongsToMany(Trip::class, 'trip_activities_trips', 'trip_activity_id', 'trip_id');
     }
 }
