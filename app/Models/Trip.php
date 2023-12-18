@@ -79,4 +79,9 @@ class Trip extends Model
     {
         return $this->hasMany(CustomTripMeta::class);
     }
+
+    public function prices(): HasMany
+    {
+        return $this->hasMany(TripPrice::class);
+    }
 }
