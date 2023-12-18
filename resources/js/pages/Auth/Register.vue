@@ -7,7 +7,6 @@ import EyeSvg from '@/svgs/EyeSvg.vue';
 import Card from '@/components/auth/Card.vue';
 import SpinnerSvg from '@/svgs/SpinnerSvg.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
 import { useRouter } from 'vue-router';
 import useVuelidate from '@vuelidate/core';
 import { email, minLength } from '@vuelidate/validators';

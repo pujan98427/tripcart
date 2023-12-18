@@ -4,7 +4,7 @@ import Input from '@/components/Input.vue';
 import SelectField from '@/components/SelectField.vue';
 import AuthContainer from '@/components/auth/AuthContainer.vue';
 import Card from '@/components/auth/Card.vue';
-import ValidationError from '@/XDivider/ValidationError.vue';
+import ValidationError from '@/components/ValidationError.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
