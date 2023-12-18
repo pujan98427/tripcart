@@ -13,7 +13,7 @@ const model = ref([
         label: '',
         items: [
             {
-                label: 'Experience',
+                label: 'Trips',
                 icon: TripSvg,
                 items: [
                     {
