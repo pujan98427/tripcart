@@ -6,6 +6,10 @@ import TripItinerarySetting from "./TripItinerarySetting.vue"
 import TripIncludesSetting from "./TripIncludesSetting.vue"
 import TripPriceSetting from "./TripPriceSetting.vue"
 import TripDateSetting from "./TripDateSetting.vue"
+import TripInfoSetting from "./TripInfoSetting.vue"
+import TripMapSetting from "./TripMapSetting.vue"
+import TripFaqSetting from "./TripFaqSetting.vue"
+import TripOthersSetting from "./TripOthersSetting.vue"
 const currentModal = ref(null);
 const ProfileControl  = ref(true)
 const customizeField = computed({
@@ -21,6 +25,14 @@ const customizeField = computed({
                 return TripPriceSetting;
             case "DateSetting":
                 return TripDateSetting;
+            case "TripInfoSetting":
+                return TripInfoSetting;
+            case "TripMapSetting":
+                return TripMapSetting;
+            case "TripFaqSetting":
+                return TripFaqSetting;
+            case "TripOthersSetting":
+                return TripOthersSetting;
             default:
                 return TripGeneralSetting;
         }

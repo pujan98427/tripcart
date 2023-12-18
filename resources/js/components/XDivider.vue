@@ -2,10 +2,12 @@
 interface PropsInterface {
     text?: string;
     seperator?: boolean;
+    fullWidth?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     seperator: false,
+    fullWidth: false,
 });
 </script>
 
@@ -16,7 +18,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     ></span>
     <div
         v-else
-        class="coach-OR-divider w-[24%] font-medium mx-auto my-3 text-base-50 text-center"
+        class="coach-OR-divider  font-medium mx-auto  text-base-50 text-center "
+        :class="props.fullWidth ? 'w-full before:border-base-20 ' : 'w-[24%] before:border-base-50'"
     >
         <span class="px-3" v-if="props.text">{{ props.text }}</span>
     </div>
