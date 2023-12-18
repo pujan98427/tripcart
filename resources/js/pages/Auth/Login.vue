@@ -138,7 +138,7 @@ function gotoCreateAccount() {
                     <GoogleSvg />
                 </SocialButton>
 
-                <XDivider text="OR" />
+                <XDivider text="OR" class="my-3"/>
                 <Button
                     @click="gotoCreateAccount"
                     classes="py-[15px] w-full px-4 font-semibold"

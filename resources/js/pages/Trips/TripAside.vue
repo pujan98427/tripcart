@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
+import TripSvg from "@/svgs/TripSvg.vue";
 import ItinerarySvg from "@/svgs/ItinerarySvg.vue";
 import AddInsideCircleSvg from "@/svgs/AddInsideCircleSvg.vue";
 import DollarSvg from "@/svgs/DollarSvg.vue";
 import DateSvg from "@/svgs/DateSvg.vue";
 import TripAsideItems from "./TripAsideItems.vue";
+import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
+import GridSvg from "@/svgs/GridSvg.vue";
 const ProfileControl  = ref(true)
 const emits = defineEmits(["click","toggleControl"]);
 function showProfileMenu(menu) {
@@ -43,6 +46,30 @@ const asideMenus = [
         icon: DateSvg,
         event: "DateSetting",
         cpId: "trip_date",
+    },
+    {
+        name: "Trip Info",
+        icon: TripSvg,
+        event: "TripInfoSetting",
+        cpId: "trip_Info",
+    },
+    {
+        name: "Map",
+        icon: ItinerarySvg,
+        event: "TripMapSetting",
+        cpId: "trip_Map",
+    },
+    {
+        name: "FAQs",
+        icon: FileCheckSvg,
+        event: "TripFaqSetting",
+        cpId: "trip_Faq",
+    },
+    {
+        name: "Others",
+        icon: GridSvg,
+        event: "TripOthersSetting",
+        cpId: "trip_Others",
     },
 ];
 
