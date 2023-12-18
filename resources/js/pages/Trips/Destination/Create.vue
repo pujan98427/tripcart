@@ -3,7 +3,16 @@ import {onMounted, ref} from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {createToaster} from "@/toast";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import {useRoute, useRouter} from "vue-router";
+import Button from "@/components/Button.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import Layout from "@/layouts/Layout.vue";
+import Header from "@/components/Header.vue";
+import Input from '@/components/Input.vue';
+import {Switch} from "@headlessui/vue";
+import "vue-select/dist/vue-select.css";
+import vSelect from 'vue-select'
 
 const toast = createToaster();
 const route = useRoute();
@@ -62,23 +71,58 @@ const createDestination = (): void => {
 </script>
 
 <template>
-    // :selected="filters.wheel_slug === wheel.slug"
-    <div>
-        <h1>Create Destination</h1>
-        <form @submit.prevent="createDestination">
-            <select name="name" id="name" v-model="formData.parent_id">
-                <option value="" disabled>__Select Parent Destination__</option>
-                <option :value="destination.id" v-for="(destination,index) in parentDestinations" :key="index">{{destination.name}}</option>
-            </select>
+    <Layout>
+        <Header/>
+        <main class="flex h-full relative">
+            <AsideMenu/>
 
-            <input type="text" name="name" placeholder="activity name" v-model="formData.name">
-            <ValidationError :errors="validationErrors.name"/>
-            <br><br>
-            <input type="checkbox" name="is_active" value="1" v-model="formData.is_active">
-            <ValidationError :errors="validationErrors.is_active"/>
-            <br><br>
-            <button type="submit">Create Activity</button>
-        </form>
-    </div>
+            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
+                <div class="max-w-[1200px] ml-auto mr-auto">
+                    <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
+                        <form @submit.prevent="createDestination">
+                            <div class="flex flex-col tablet-md:flex-row gap-4 mb-3">
+                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Select Parent </label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg/>
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-1">
+                                    <v-select class="w-full" v-model="formData.parent_id" :options="parentDestinations" clearable selectOnTab
+                                              placeholder="Select Parent Destination">
+                                    </v-select>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Destination Name</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg/>
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-1">
+                                    <Input type="text" v-model="formData.name" class="w-full"/>
+                                </div>
+                                <ValidationError :errors="validationErrors.name"/>
+                            </div>
+
+                            <Switch v-model="formData.is_active" :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
+                                <span class="sr-only">Use setting</span>
+                                <span aria-hidden="true" :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']" />
+                            </Switch>
+
+                            <ValidationError :errors="validationErrors.is_active"/>
+
+                            <Button type="submit" classes="py-[11px] px-6 mt-8">
+                                Create Destination
+                            </Button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </Layout>
 </template>
 

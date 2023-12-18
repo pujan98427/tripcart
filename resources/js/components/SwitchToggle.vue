@@ -2,6 +2,22 @@
 import { ref } from 'vue';
 import { Switch } from '@headlessui/vue';
 
+/*interface propsInterface {
+    enabled?: boolean;
+}
+
+const props = withDefaults(defineProps<propsInterface>(), {
+    enabled: false,
+});
+
+const enabled = ref<boolean>(props.enabled);
+
+const emit = defineEmits(['update:enabled']);
+
+const toggleSwitch = () => {
+    enabled.value = !enabled.value;
+    emit('update:enabled', enabled.value);
+}*/
 const enabled = ref<boolean>(false);
 </script>
 

@@ -16,8 +16,6 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->string('day')->nullable();
-            $table->string('meals')->nullable();
-            $table->string('duration')->nullable();
             $table->string('accommodation')->nullable();
             $table->text('description')->nullable();
             $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();

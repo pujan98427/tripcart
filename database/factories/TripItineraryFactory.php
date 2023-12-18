@@ -18,8 +18,6 @@ class TripItineraryFactory extends Factory
             'title' => $title,
             'slug' => Str::slug($title),
             'day' => $this->faker->word(),
-            'meals' => $this->faker->word(),
-            'duration' => $this->faker->word(),
             'accommodation' => $this->faker->word(),
             'description' => $this->faker->text(),
             'created_at' => Carbon::now(),

@@ -11,26 +11,11 @@ import Button from "@/components/Button.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {createToaster} from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
-import { debounce } from 'lodash';
+import {debounce} from 'lodash';
 import "vue-select/dist/vue-select.css";
 import vSelect from 'vue-select'
 
 const activitiesData = ref([]);
-
-/*activitiesData.value = [
-    {
-        "id": 4,
-        "label": "Senger Inc"
-    },
-    {
-        "id": 5,
-        "label": "Pouros PLC"
-    },
-    {
-        "id": 6,
-        "label": "Torp-Hintz"
-    }
-]*/
 
 const toast = createToaster();
 const duration = ref([]);
@@ -62,7 +47,11 @@ onMounted(() => {
 
 interface activityInterface {
     id: string | number;
-    name: string;
+    label: string;
+}
+
+interface ImageData {
+    url: string;
 }
 
 interface formDataInterface {
@@ -79,6 +68,7 @@ interface formDataInterface {
     video_url: string;
     activities: Array<activityInterface>;
     is_active: boolean;
+    images: Array<ImageData>;
 }
 
 interface validationErrorsInterface {
@@ -94,6 +84,7 @@ interface validationErrorsInterface {
     description: Array<string>;
     activities: Array<string>;
     video_url: Array<string>;
+    images: Array<string>;
 }
 
 const formData = ref<formDataInterface>({
@@ -110,6 +101,7 @@ const formData = ref<formDataInterface>({
     video_url: '',
     activities: [],
     is_active: true,
+    images: [],
 });
 
 const validationErrors = ref<validationErrorsInterface>({
@@ -125,6 +117,7 @@ const validationErrors = ref<validationErrorsInterface>({
     description: [],
     activities: [],
     video_url: [],
+    images: [],
 });
 
 const getDurations = () => {
@@ -156,9 +149,23 @@ const getActivities = () => {
 }
 
 const createTrip = () => {
-    console.log(formData.value)
+    const form = new FormData();
+    form.append('name', formData.value.name);
+    form.append('slug', formData.value.slug);
+    form.append('duration_type', formData.value.duration_type);
+    form.append('duration_value_day', formData.value.duration_value_day);
+    form.append('duration_value_night', formData.value.duration_value_night);
+    form.append('starting_date_time', formData.value.starting_date_time);
+    form.append('age_range', formData.value.age_range);
+    form.append('has_cut_off', formData.value.has_cut_off ? '1' : '0');
+    form.append('cut_off_date_time', formData.value.cut_off_date_time);
+    form.append('description', formData.value.description);
+    form.append('video_url', formData.value.video_url);
+    form.append('activities', JSON.stringify(formData.value.activities));
+    form.append('is_active', formData.value.is_active ? '1' : '0');
+    form.append('images', JSON.stringify(formData.value.images));
     axios
-        .post('/api/v1/trips', formData.value)
+        .post('/api/v1/trips', form)
         .then((response: AxiosResponse) => {
             toast.success("Trip created successfully");
         })
@@ -173,13 +180,33 @@ const generateSlug = (name) => {
     return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 }
 
+const handleImageUpload = (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    const files = input.files;
+
+    if (files && files.length > 0) {
+        Array.from(files).forEach((file) => {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                formData.value.images.push({ url: reader.result as string });
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+};
+
+
+const removeImage = (index) => {
+    formData.value.images.splice(index, 1);
+};
+
 watch(() => formData.value.name, debounce((newName) => {
     formData.value.slug = generateSlug(newName);
 }, 600));
 
 </script>
 <template>
-    <form @submit.prevent="createTrip">
+    <form @submit.prevent="createTrip" enctype="multipart/form-data">
         <div class="bg-white rounded-tl-2xl  rounded-bl-2xl border-b border-base-20 p-8">
             <input type="text" class="text-4xl text-base-40 font-medium pb-4 border-b border-base-20" contenteditable="" v-model="formData.name">
             <ValidationError :errors="validationErrors.name"/>
@@ -233,7 +260,7 @@ watch(() => formData.value.name, debounce((newName) => {
                         <div class="flex-1">
                             <MultiSelectField :lists="activities" valueKey="slug" nameKey="title" class=" w-full"/>
                         </div>
-<!--                        <ValidationError :errors="validationErrors.destination"/>-->
+                        <!--                        <ValidationError :errors="validationErrors.destination"/>-->
 
                     </div>
                     <!-- field  -->
@@ -245,7 +272,8 @@ watch(() => formData.value.name, debounce((newName) => {
                         </span>
                         </div>
                         <div class="flex items-center flex-1 gap-1.5">
-                            <v-select class="w-full" v-model="formData.activities" :options="activitiesData" taggable clearable selectOnTab multiple placeholder="select trip activities"></v-select>
+                            <v-select class="w-full" v-model="formData.activities" :options="activitiesData" clearable selectOnTab multiple
+                                      placeholder="select trip activities"></v-select>
                             <ValidationError :errors="validationErrors.activities"/>
                         </div>
                     </div>
@@ -276,7 +304,7 @@ watch(() => formData.value.name, debounce((newName) => {
                         </span>
                         </div>
                         <div class="mt-4">
-                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload"/>
+                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload" multiple accept="image/*" @change="handleImageUpload"/>
                             <label for="gallery-upload">
                                 <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
                                 <span class="inline-block text-center text-primary-100">
@@ -291,11 +319,15 @@ watch(() => formData.value.name, debounce((newName) => {
                             </label>
                         </div>
                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-for="items in 8" class="w-[82px] h-[82px]  mx-auto relative w-full"><img
-                                class="rounded-full w-full h-full object-cover"
-                                src="https://praxi.wptedev.com/wp-content/uploads/2022/03/zach-betten-KYTT8L5JLDs-unsplash-990x490.jpg"
-                                alt="">
+                            <div v-for="(image, index) in formData.images" :key="index" class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                <img
+                                    class="rounded-full w-full h-full object-cover"
+                                    :src="image.url"
+                                    :alt="index"
+                                />
                                 <button
+                                    @click="removeImage(index)"
+                                    type="button"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                     <DeleteSvg/>
                                 </button>

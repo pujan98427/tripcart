@@ -20,7 +20,7 @@ class TripRequest extends FormRequest
             'slug' => ['required', 'string', 'max:255', 'unique:trips,slug'],
             'duration_type' => ['required', new Enum(DurationType::class)],
             'duration_value_day' => ['required', 'integer'],
-            'duration_value_night' => ['nullable', 'integer'],
+            'duration_value_night' => ['nullable'],
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
             'has_cut_off' => ['nullable', 'boolean'],
@@ -28,7 +28,8 @@ class TripRequest extends FormRequest
             'description' => ['nullable', 'string', 'min:5'],
             'is_active' => ['boolean'],
             'video_url' => ['nullable', 'string', 'url'],
-            'activities' => ['required']
+            'activities' => ['required'],
+            'images' => ['nullable'],
         ];
     }
 }
