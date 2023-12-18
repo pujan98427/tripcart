@@ -6,6 +6,14 @@ import Button from "@/components/Button.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import AddSvg from "@/svgs/AddSvg.vue";
+import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Accordion from "@/components/Accordion.vue";
+import CheckBox from "@/components/CheckBox.vue";
+import Warning from "@/components/Warning.vue";
+import DragSvg from "@/svgs/DragSvg.vue";
 const duration = ref([]);
 duration.value = [
 
@@ -32,148 +40,93 @@ duration.value = [
         <div class="bg-white rounded-tl-2xl mt-2  p-8">
 
             <div class=" ">
-                <h2 class="text-xl text-base-90   mb-4">Price & Discount
+                <h2 class="text-xl text-base-90   mb-4">Departure Dates
 
                 </h2>
-                <div class="border-b border-base-20 mb-4"></div>
+                <div class="border-b border-base-20 mb-6"></div>
             </div>
             <div class="space-y-6">
 
-                <!-- field -->
-                <RadioToggle>
-                    Adult
-                </RadioToggle>
+
                 <!-- field -->
                 <div class="flex flex-col  tablet-md:flex-row gap-4">
                     <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Selling Price</label>
+                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section Title</label>
                         <span class="inline-block text-base-50">
                             <HelpToolSvg />
                         </span>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full" />
-                        <SelectField :lists="duration" valueKey="slug" nameKey="title" class=" max-w-[10%] w-full" />
+                    <div class=" flex-1">
+                        <Input type="text" value="FAQs" class="w-full" />
+                        <p class="text-base-50 text-xs mt-1">Enter the section title for the the FAQ section. The section
+                            title will be displayed in the FAQ Tab.</p>
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Crossed Price </label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full " />
-                    </div>
-                </div>
-                <!-- field -->
-
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Min Pax.</label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-4 tablet-md:gap-60 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full flex-1" />
-                        <div class=" inline-flex items-center gap-1.5 flex-1">
-                            <div class="flex items-center basis-[164px] w-full">
-                                <label for="email_address" class="text-sm font-semibold text-base-500"> Min Pax.</label>
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
-                            </div>
-                            <Input type="number" placeholder="Write you text..." class="w-full " />
-
-                        </div>
-                    </div>
-                </div>
-                <!-- field -->
-                <div class="">
-                    <div class="flex flex-col  tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500"> Group Discount</label>
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                <div class="flex items-start gap-4">
+                    <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5 ">
+                        <!-- <div class="flex items-center justify-between">
+                            <RadioToggle class="gap-3">
+                                2023-12-13
+                            </RadioToggle>
+                            <span class="text-base-50 rotate-180">
+                                <ChevronDownSvg />
                             </span>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-1">
-                            <SwitchToggle />
-                        </div>
+                        </div> -->
+
+                        <Accordion>
+                            <template #AccodionTitle>
+                                <h3 class="flex items-center gap-3"><span class="text-base-50">
+                                        <DragSvg />
+                                    </span>How fit do I need to be to do this trek?</h3>
+                            </template>
+                            <div class="mt-6 space-y-4">
+                                <!-- field -->
+                                <div class="flex flex-col  tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section
+                                            Title</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+                                    <div class=" flex-1">
+                                        <Input type="text" value="FAQs" class="w-full" />
+                                    </div>
+                                </div>
+                                <!-- field -->
+                                <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section
+                                            Title</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+                                    <div class=" flex-1">
+                                        <textarea
+                                            class="min-h-[130px]  small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </Accordion>
                     </div>
-                    <p class="mt-4 text-sm text-base-70">Check this if you want to enable Group Discount. You can add prices
-                        for the different groups.</p>
-                </div>
-                <div class="max-w-[527px] flex gap-5 ">
-                    <div class="">
-                        <div class=" inline-flex items-center gap-1.5 mb-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Number of Person</label>
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> <span class="text-black inline-block mx-3"> - </span>
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> <span class="text-black inline-block mx-3"> - </span>
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> <span class="text-black inline-block mx-3"> - </span>
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> <span class="text-black inline-block mx-3"> - </span>
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> <span class="text-black inline-block mx-3"> - </span>
-                                <Input type="number" class="" />
-                            </div>
-                        </div>
-
-
-                    </div>
-                    <div class="">
-                        <div class=" inline-flex items-center gap-1.5 mb-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Price/person</label>
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span>
-                        </div>
-                        <div class="space-y-4">
-                            <div class="flex items-center">
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> 
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" />
-                            </div>
-                            <div class="flex items-center">
-                                <Input type="number" class="" /> 
-                            </div>
-                        </div>
-
-
-                    </div>
+                    <button class="text-base-50 hover:text-primary-100 mt-6">
+                        <DeleteSvg />
+                    </button>
                 </div>
             </div>
+            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm" @click="addItinerary">
+                <span class="inline-flex">
+                    <AddSvg/>
+                </span>
+                    Add FAQ
+                </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[11px] px-6 mt-8">
                 Save & Continue
-            </Button>
-        </div>
-
+        </Button>
     </div>
-</template>
+
+</div></template>

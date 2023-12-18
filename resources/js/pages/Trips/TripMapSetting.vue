@@ -27,8 +27,9 @@ import XDivider from "@/components/XDivider.vue";
                             <HelpToolSvg />
                         </span>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-1">
+                    <div class=" flex-1">
                         <Input type="text" value="Map" class="w-full" />
+                        <p class="text-base-50 text-xs mt-1">Enter the section title for the the Map section. The section title will be displayed in the Map Tab.</p>
                     </div>
                 </div>
                 <!-- field -->

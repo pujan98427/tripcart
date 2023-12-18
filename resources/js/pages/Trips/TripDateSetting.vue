@@ -66,7 +66,7 @@ duration.value = [
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex items-center gap-4">
+                <div class="flex items-start gap-4">
                     <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5 ">
                         <!-- <div class="flex items-center justify-between">
                             <RadioToggle class="gap-3">
@@ -199,7 +199,7 @@ duration.value = [
                             </div>
                         </Accordion>
                     </div>
-                    <button class="text-base-50 hover:text-primary-100">
+                    <button class="text-base-50 hover:text-primary-100 mt-6">
                         <DeleteSvg />
                     </button>
                 </div>
