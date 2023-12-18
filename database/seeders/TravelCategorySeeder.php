@@ -72,7 +72,7 @@ class TravelCategorySeeder extends Seeder
 
         TravelCategory::create([
             'title' => 'General',
-            'slug' => 'general',
+            'slug' => 'aaa-general',
             'disabled' => 0
         ]);
 
