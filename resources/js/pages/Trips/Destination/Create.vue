@@ -88,9 +88,10 @@ const createDestination = (): void => {
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
-                                    <v-select class="w-full" v-model="formData.parent_id" :options="parentDestinations" clearable selectOnTab
-                                              placeholder="Select Parent Destination">
-                                    </v-select>
+                                    <select name="name" id="name" v-model="formData.parent_id" class="w-1/2 border border-gray-200 p-3 rounded">
+                                        <option disabled>__Select Parent Destination__</option>
+                                        <option :value="destination.id" v-for="(destination,index) in parentDestinations" :key="index" class="py-2">{{destination.name}}</option>
+                                    </select>
                                 </div>
                             </div>
 
