@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserType;
 use App\Models\User;
+use App\Services\InitialResourceCreatorService;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
@@ -117,6 +118,9 @@ class OAuthController extends Controller
             'access_token' => $user->token,
             'refresh_token' => $user->refreshToken
         ]);
+
+        InitialResourceCreatorService::initialResourceCreate($currentUser->id);
+
         return $currentUser;
     }
 }
