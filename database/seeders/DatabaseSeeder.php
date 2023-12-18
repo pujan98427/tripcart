@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
         TripIncludeExclude::factory()->count(10)->create();
         TripItinerary::factory()->count(10)->create();
         TripMap::factory()->count(10)->create();
-        $this->call([TripActivityTripPivotSeeder::class, TripDestinationTripPivotSeeder::class, GlobalTripMetaSeeder::class]);
+        $this->call([TripActivityTripPivotSeeder::class, TripDestinationTripPivotSeeder::class]);
+        $this->call(GlobalTripMetaSeeder::class);
     }
 }
