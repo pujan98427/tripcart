@@ -39,7 +39,7 @@ const emitElseSubmit = () => {
 <template>
     <button
         :type="props.buttonType"
-        class="rounded-lg font-semibold border shadow-1 inline-block align-middle text-base-70 border-base-30 cursor-pointer text-white hover:bg-primary-100 hover:text-white"
+        class="rounded-lg font-semibold border shadow-1 inline-block align-middle text-base-70 border-base-30 cursor-pointer  hover:bg-primary-100 hover:text-white"
         :class="classes"
         @click="emitElseSubmit"
     >
