@@ -7,10 +7,7 @@ const props = defineProps({
         type: String,
         required: false,
     },
-    px_6: {
-        type: Boolean,
-        required: false,
-    },
+
     value: {
         type: String,
         required: false,
@@ -39,8 +36,8 @@ const elementId = Math.random().toString(36).slice(2);
         />
         <label
             :for="elementId"
-            class="inline-block cursor-pointer text-sm ml-2 font-medium text-base-100"
-            :class="px_6? 'px-6':'px-3'"
+            class="inline-block cursor-pointer text-sm  font-medium text-base-100"
+            
             >
             <slot></slot>
         </label>
