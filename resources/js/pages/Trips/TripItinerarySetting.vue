@@ -93,7 +93,6 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
                         </div>
 
                     </div>
-                    <!-- field -->
                 </div>
 
             </div>
