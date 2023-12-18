@@ -6,38 +6,19 @@ import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import {onMounted, ref} from "vue";
+import ValidationError from "@/components/ValidationError.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
-
-interface formInterface {
-    title: string;
-    slug: string;
-    day: string;
-    accommodation: string;
-    description: string;
-    meals: Array<number>;
-}
 
 interface validationErrorInterface {
     title: Array<string>;
-    slug: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
     description: Array<string>;
     meals: Array<string>;
 }
 
-const formData = ref<formInterface>({
-    title: '',
-    slug: '',
-    day: '',
-    accommodation: '',
-    description: '',
-    meals: [],
-});
-
 const validationErrors = ref<validationErrorInterface>({
     title: [],
-    slug: [],
     day: [],
     accommodation: [],
     description: [],
@@ -48,23 +29,11 @@ const mealList = ref([]);
 
 const selectedMeals = ref([]);
 
-const itinerariesList = ref([{key: 1, index: 0, day: 1, accommodation: '', meals: []}]);
+const itinerariesList = ref([{key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}]);
 
 onMounted(() => {
     fetchMeals();
 });
-
-const addItinerary = () => {
-    const newKey = itinerariesList.value.length + 1;
-    const newDay = itinerariesList.value.length + 1;
-    itinerariesList.value.push({key: newKey, index: itinerariesList.value.length, day: newDay, accommodation: '', meals: []});
-};
-
-const removeItinerary = (key) => {
-    if (itinerariesList.value.length > 1) {
-        itinerariesList.value = itinerariesList.value.filter((itinerary) => itinerary.key !== key);
-    }
-};
 
 const fetchMeals = () => {
     axios
@@ -78,23 +47,35 @@ const fetchMeals = () => {
         });
 }
 
+const addItinerary = () => {
+    const newKey = itinerariesList.value.length + 1;
+    const newDay = itinerariesList.value.length + 1;
+    itinerariesList.value.push({key: newKey, index: itinerariesList.value.length, day: '', title: '', description: '', accommodation: '', meals: []});
+};
+
+const removeItinerary = (key) => {
+    if (itinerariesList.value.length > 1) {
+        itinerariesList.value = itinerariesList.value.filter((itinerary) => itinerary.key !== key);
+    }
+};
+
 const resetValidationErrors = () => {
-    for (const key in validationErrors.value) {
-        validationErrors.value[key] = [];
-    }
+    validationErrors.value = {
+        title: [],
+        day: [],
+        accommodation: [],
+        description: [],
+        meals: [],
+    };
 };
 
-const handleValidationErrors = (errorResponse) => {
-    if (errorResponse && errorResponse.response && errorResponse.response.status === 422) {
-        const errors = errorResponse.response.data.errors;
-
-        for (const key in errors) {
-            if (validationErrors.value.hasOwnProperty(key)) {
-                validationErrors.value[key] = errors[key];
-            }
-        }
+function getError(index, field) {
+    let property = `itineraries.${index}.${field}`;
+    if (!validationErrors.value.hasOwnProperty(property)) {
+        return [];
     }
-};
+    return validationErrors.value[property];
+}
 
 const selectAllMeals = (itinerary) => {
     itinerary.meals = mealList.value.map(meal => meal.id);
@@ -113,13 +94,15 @@ const toggleMealSelection = (itinerary, mealId) => {
 const saveItineraries = () => {
     resetValidationErrors();
     axios
-        .post('/api/v1/trip/itineraries', itinerariesList.value)
+        .post('/api/v1/trip/itineraries', {
+            itineraries: itinerariesList.value
+        })
         .then((response: AxiosResponse) => {
-            console.log(response.data.data);
+            console.log('Itineraries saved successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            handleValidationErrors(error)
+            validationErrors.value = error.response.data.errors;
         });
 }
 
@@ -147,21 +130,20 @@ const saveItineraries = () => {
                         <div class="flex items-center gap-1.5">
 
                             <div class="border-b border-base-20 pb-4"></div>
-                            <Input type="text" class="max-w-[100px] " value="1" v-model="formData.day"/>
-                            <div v-if="validationErrors.day.length > 0">{{ validationErrors.day[0] }}</div>
+                            <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day"/>
+                            <ValidationError :errors="getError(index, 'day')" field="day" />
 
                             <button type="button" @click="removeItinerary(itinerary.key)" class="text-base-50" v-if="index !== 0">Delete</button>
-
                         </div>
                     </div>
                     <div class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4">
-                        <input class="text-base text-base-40 font-medium  p-2" contenteditable="" placeholder="Untitled" v-model="formData.title">
-                        <div v-if="validationErrors.title.length > 0">{{ validationErrors.title[0] }}</div>
+                        <input class="text-base text-base-40 font-medium  p-2" contenteditable="" placeholder="Untitled" v-model="itinerariesList[index].title">
+                        <ValidationError :errors="getError(index, 'title')" field="title"/>
 
                         <div class="  mb-6 border-t border-base-20 mt-4 "></div>
                         <!-- field -->
-                        <Input type="text" class="w-full min-h-[253px]" v-model="formData.description"/>
-                        <div v-if="validationErrors.description.length > 0">{{ validationErrors.description[0] }}</div>
+                        <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/>
+                        <ValidationError :errors="getError(index, 'description')" field="description" />
 
                         <div class="  my-6 border-t border-base-20  "></div>
                         <div class="space-y-6">
@@ -174,9 +156,8 @@ const saveItineraries = () => {
                                 </span>
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
-                                    <Input type="text" placeholder="Write you text..." class="w-full" v-model="formData.accommodation"/>
-                                    <div v-if="validationErrors.accommodation.length > 0">{{ validationErrors.accommodation[0] }}</div>
-
+                                    <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index].accommodation"/>
+                                    <ValidationError :errors="getError(index, 'accommodation')" field="accommodation" />
                                 </div>
                             </div>
                             <!-- field -->
@@ -192,16 +173,15 @@ const saveItineraries = () => {
                                         <div class="space-y-5">
                                             <div class="flex gap-8 items-center">
                                                 <CheckBox v-for="meal in mealList"
-                                                          v-model="formData.meals"
                                                           :key="meal.id"
                                                           :label="meal.name"
                                                           :value="itinerary.meals.indexOf(meal.id) !== -1"
                                                           @input="() => toggleMealSelection(itinerary, meal.id)"/>
+                                                <ValidationError :errors="getError(index, 'meals')" field="meals" />
 
                                                 <!--   TODO: make select all work   -->
                                                 <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
                                             </div>
-                                            <div v-if="validationErrors.meals.length > 0">{{ validationErrors.meals[0] }}</div>
                                         </div>
                                     </fieldset>
                                 </div>
@@ -222,7 +202,6 @@ const saveItineraries = () => {
                                                         <p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
                                                             gallery feature!</p>
                                                     </div>-->
-
                         </div>
                     </div>
 
