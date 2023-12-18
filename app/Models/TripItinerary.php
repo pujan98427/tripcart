@@ -6,6 +6,7 @@ use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TripItinerary extends Model
 {
@@ -17,8 +18,6 @@ class TripItinerary extends Model
         'title',
         'slug',
         'day',
-        'meals',
-        'duration',
         'accommodation',
         'description',
         'trip_id',
@@ -32,5 +31,10 @@ class TripItinerary extends Model
     public function trip(): BelongsTo
     {
         return $this->belongsTo(Trip::class);
+    }
+
+    public function meals(): BelongsToMany
+    {
+        return $this->belongsToMany(TripMeal::class,'trip_itinerary_trip_meal','itinerary_id','meal_id');
     }
 }

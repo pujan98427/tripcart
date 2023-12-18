@@ -14,13 +14,15 @@ class ItineraryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'day' => ['nullable'],
-            'meals' => ['nullable'],
-            'duration' => ['nullable'],
-            'accommodation' => ['nullable'],
-            'description' => ['nullable', 'string', 'min:5'],
-            'trip_id' => ['required', 'exists:trips,id'],
+            'trip_id' => ['nullable', 'exists:trips,id'],
+            'itineraries' => ['required', 'array'],
+            'itineraries.*.title' => ['required', 'string', 'max:255'],
+            'itineraries.*.day' => ['nullable', 'numeric'],
+            'itineraries.*.meals' => ['nullable', 'array'],
+            'itineraries.*.meals.*' => ['exists:meals,id'],
+            'itineraries.*.duration' => ['nullable', 'numeric'],
+            'itineraries.*.accommodation' => ['nullable', 'string'],
+            'itineraries.*.description' => ['nullable', 'string', 'min:5'],
         ];
     }
 }

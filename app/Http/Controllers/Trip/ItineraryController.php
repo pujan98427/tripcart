@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Models\TripItinerary;
+use App\Models\TripMeal;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -24,8 +24,9 @@ class ItineraryController extends Controller
         ], 'Itinerary fetched successfully');
     }
 
-    public function store(ItineraryRequest $request): JsonResponse
+    public function store(ItineraryRequest $request)
     {
+        dd($request->validated());
         $validated = $request->validated();
         $validated['slug'] = Str::slugify(TripItinerary::class, $validated['title']);
 
@@ -52,6 +53,13 @@ class ItineraryController extends Controller
         $itinerary->delete();
 
         return ApiResponse::noContent();
+    }
+
+    public function getMealList(): JsonResponse
+    {
+        return ApiResponse::success([
+            'meals' => TripMeal::query()->select(['id', 'name'])->get()
+        ]);
     }
 }
 
