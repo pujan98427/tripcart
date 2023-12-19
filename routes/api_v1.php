@@ -36,6 +36,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('destinations', DestinationController::class);
         Route::apiResource('activities', ActivityController::class);
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+    });
+
+    Route::prefix('trip/{slug}')->group(function () {
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');
