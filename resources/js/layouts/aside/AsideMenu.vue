@@ -35,7 +35,7 @@ const model = ref([
                     {
                         label: 'Activities',
                         icon: DashboardSvg,
-                        to: '/trips/create',
+                        to: '/trip-activities',
                     },
                 ],
             },

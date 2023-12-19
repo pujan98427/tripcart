@@ -131,7 +131,7 @@ const getDurations = () => {
             // @ts-expect-error
             console.log(error)
             toast.error("Unable to fetch durations")
-        })
+        });
 }
 
 const getActivities = () => {
@@ -139,13 +139,12 @@ const getActivities = () => {
         .get('/api/v1/get-trip-activities')
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities
-            //console.log(JSON.stringify(activitiesData.value,null,2))
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             console.log(error)
             toast.error("Unable to fetch activities")
-        })
+        });
 }
 
 const createTrip = () => {
@@ -168,6 +167,7 @@ const createTrip = () => {
         .post('/api/v1/trips', form)
         .then((response: AxiosResponse) => {
             toast.success("Trip created successfully");
+            router.push({ name: 'trip-itinerary'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

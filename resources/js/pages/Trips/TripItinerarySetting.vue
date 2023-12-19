@@ -101,7 +101,7 @@ const saveItineraries = () => {
             itineraries: itinerariesList.value
         })
         .then((response: AxiosResponse) => {
-            console.log('Itineraries saved successfully');
+            toast.success("Itineraries saved successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
