@@ -30,12 +30,12 @@ const model = ref([
                     {
                         label: 'Destination',
                         icon: DashboardSvg,
-                        to: '/auth/access',
+                        to: '/trip-destinations',
                     },
                     {
                         label: 'Activities',
                         icon: DashboardSvg,
-                        to: '/auth/access',
+                        to: '/trips/create',
                     },
                 ],
             },
