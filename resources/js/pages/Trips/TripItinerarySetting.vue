@@ -7,7 +7,10 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import {onMounted, ref} from "vue";
 import ValidationError from "@/components/ValidationError.vue";
+import {createToaster} from "@/toast";
 import axios, {AxiosError, AxiosResponse} from "axios";
+
+const toast = createToaster();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -98,10 +101,11 @@ const saveItineraries = () => {
             itineraries: itinerariesList.value
         })
         .then((response: AxiosResponse) => {
-            console.log('Itineraries saved successfully');
+            toast.success("Itineraries saved successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
+            toast.error("Unable to save itineraries")
             validationErrors.value = error.response.data.errors;
         });
 }

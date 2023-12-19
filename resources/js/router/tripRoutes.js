@@ -70,4 +70,12 @@ export default [
             title: 'Create Trips',
         },
     },
+    {
+        path: '/trip/trip-itinerary',
+        name: 'trip-itinerary',
+        component: importFromTrips('TripItinerarySetting'),
+        meta: {
+            title: 'Trip Itinerary',
+        },
+    },
 ];
