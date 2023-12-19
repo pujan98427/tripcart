@@ -30,7 +30,7 @@ class TripController extends Controller
 
     public function store(TripRequest $request): JsonResponse
     {
-        $activityIds = array_column($request->activities, 'id');
+        $activityIds = explode(',', $request->activities);
 
         $trip = auth()->user()?->trips()->create($request->validated());
         $trip->activities()->attach($activityIds);
