@@ -75,4 +75,16 @@ class DestinationController extends Controller
                 ->get()
         ], 'Parent destinations fetched successfully');
     }
+
+    public function getParentWithChildDestination()
+    {
+        return TripDestination::query()
+            ->select(['id', 'name', 'slug'])
+            ->with('childDestinations:id,name,slug,parent_id')
+            ->whereUserId(auth()->id())
+            ->whereIsActive(true)
+            ->whereNull('parent_id')
+            ->latest()
+            ->get();
+    }
 }

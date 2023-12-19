@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('trip')->group(function () {
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
+        Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
         Route::apiResource('destinations', DestinationController::class);
         Route::apiResource('activities', ActivityController::class);
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);

@@ -28,6 +28,10 @@ const activitiesData = ref([]);
 const toast = createToaster();
 const duration = ref([]);
 
+const savedDestinations = ref<Array<any>>([]);
+const destinations = ref([]);
+const showDropdown = ref(false);
+
 const activities = ref([]);
 activities.value = [
     {
@@ -50,7 +54,8 @@ activities.value = [
 
 onMounted(() => {
     getDurations();
-    getActivities()
+    getActivities();
+    getParentAndChildDestinations();
 });
 
 interface activityInterface {
@@ -121,6 +126,17 @@ const getActivities = () => {
         });
 }
 
+const getParentAndChildDestinations = (): void => {
+    axios.get("/api/v1/trip/get-parent-and-child-destinations")
+        .then((response) => {
+            savedDestinations.value = response.data;
+        })
+        .catch((error) => {
+            toast.error(error.response.data.message);
+        });
+}
+
+
 const createTrip = () => {
     const activityIds = generalTrip.value.activities.map((activity) => activity.id)
 
@@ -132,6 +148,7 @@ const createTrip = () => {
     form.append('description', generalTrip.value.description);
     form.append('video_url', generalTrip.value.video_url);
     form.append('activities', activityIds);
+    form.append('destinations', generalTrip.value.destinations);
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
 
@@ -183,6 +200,10 @@ watch(() => generalTrip.value.name, debounce((newName) => {
 const clickHandler = computed(() => {
     return (tripSlug == "") ? createTrip : goToItinerary;
 });
+
+function toggleDropdown(){
+    showDropdown.value = !showDropdown.value;
+}
 
 </script>
 <template>
@@ -237,8 +258,71 @@ const clickHandler = computed(() => {
                             <HelpToolSvg/>
                         </span>
                         </div>
-                        <div class="flex-1">
-                            <MultiSelectField :lists="activities" valueKey="slug" nameKey="title" class=" w-full"/>
+                        <div class="flex-1  position-relative">
+                            <button type="button" @click="toggleDropdown" class="w-full border border-gray-200 p-3 rounded text-left">{{generalTrip.destinations.length <= 0 ? 'Choose Destination' : generalTrip.destinations.join(',')}}</button>
+                            <div v-if="showDropdown" class="overflow-hidden position-absolute bottom-0 z-10">
+                                <div
+                                    class="inline-flex w-full p-3"
+                                    v-for="(destination) in savedDestinations"
+                                >
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox1"
+                                                    type="checkbox"
+                                                    v-model="generalTrip.destinations"
+                                                    :value="destination.name"
+                                                    :id="
+                                                        destination.slug
+                                                    "
+                                                />
+                                                <label
+                                                    :for="
+                                                        destination.slug
+                                                    "
+                                                    class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                                ></label>
+                                            </span>
+                                    <label
+                                        :for="destination.slug + '-sequence'"
+                                        class="text-base-500 ml-2 text-sm cursor-pointer font-medium"
+                                    >
+                                        {{ destination.name }}
+                                    </label>
+                                    <div
+                                        class="inline-flex w-full p-3"
+                                        v-if="destination.child_destinations.length > 0" v-for="(child) in destination.child_destinations"
+                                    >
+                                        <span
+                                            class="inline-flex items-center"
+                                        >
+                                                <input
+                                                    class="hidden simple-checkbox1"
+                                                    type="checkbox"
+                                                    v-model="generalTrip.destinations"
+                                                    :value="child.name"
+                                                    :id="
+                                                        child.slug
+                                                    "
+                                                />
+                                                <input type="hidden" value="child.id">
+                                                <label
+                                                    :for="
+                                                        child.slug
+                                                    "
+                                                    class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                                ></label>
+                                            </span>
+                                        <label
+                                            :for="child.slug + '-sequence'"
+                                            class="text-base-500 ml-2 text-sm cursor-pointer font-medium"
+                                        >
+                                            {{ child.name }}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <!--                        <ValidationError :errors="validationErrors.destination"/>-->
 

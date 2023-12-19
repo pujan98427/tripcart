@@ -31,6 +31,8 @@ class TripController extends Controller
     public function store(TripRequest $request): JsonResponse
     {
         $activityIds = explode(',', $request->activities);
+        $destinations = $request->destinations;
+//      Todo:  Destination saving left
 
         $trip = auth()->user()?->trips()->create($request->validated());
         $trip->activities()->attach($activityIds);
