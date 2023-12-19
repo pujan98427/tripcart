@@ -1,6 +1,6 @@
 <script setup>
 import { ref,computed } from "vue";
-import TripAside from '@/pages/Trips/TripAside.vue';
+import TripAside from '@/pages/Trips/nav/TripAside.vue';
 import TripGeneralSetting from "./TripGeneralSetting.vue"
 import TripItinerarySetting from "./TripItinerarySetting.vue"
 import TripIncludesSetting from "./TripIncludesSetting.vue"
@@ -65,8 +65,6 @@ function toggleProfileControl(){
                         ></component>
                     </div>
             </section>
-
-              
         </main>
     </div>
 </template>
