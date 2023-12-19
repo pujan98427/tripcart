@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('trip_id')->default(null);
             $table->string('faqable_type')->default(\App\Models\FaqGroup::class);
             $table->string('faqable_id');
+            $table->integer('order')->default(0);
             $table->timestamps();
 
             $table->foreign('trip_id')->on('trips')->references('id')->cascadeOnDelete();

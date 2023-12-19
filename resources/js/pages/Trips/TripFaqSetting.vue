@@ -8,7 +8,9 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import DragSvg from '@/svgs/DragSvg.vue';
 import { storeToRefs } from 'pinia';
+import draggable from 'vuedraggable';
 import { useTripStore } from '@/store/useTripStore.js';
+import axios from 'axios';
 
 const useTrip = useTripStore();
 interface FAQ {
@@ -27,6 +29,20 @@ function addNewFaq(): void {
 }
 
 function save(): void {}
+
+function arrange(): void {
+    axios.post('', {
+        faqs: faqs.value.map((f) => f.id),
+    });
+}
+
+const dragConfig = {
+    animation: 200,
+    group: 'description',
+    disabled: false,
+    ghostClass: 'ghost',
+    handle: '.faq-drag',
+};
 </script>
 <template>
     <div class="">
@@ -58,79 +74,96 @@ function save(): void {}
                     </div>
                 </div>
                 <!-- field -->
-                <div
-                    class="flex items-start gap-4"
-                    v-for="(faq, __) in faqs"
-                    :key="__"
-                >
-                    <div
-                        class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                <template v-if="faqs.length">
+                    <draggable
+                        item-key="faq-list"
+                        v-bind="dragConfig"
+                        class="space-y-4"
+                        v-model="faqs"
                     >
-                        <Accordion>
-                            <template #AccodionTitle>
-                                <h3 class="flex items-center gap-3">
-                                    <span class="text-base-50">
-                                        <DragSvg /> </span
-                                    >{{ faq.title }}
-                                </h3>
-                            </template>
-                            <div class="mt-6 space-y-4">
-                                <!-- field -->
+                        <template #item="{ element, index }">
+                            <div class="flex items-start gap-4">
                                 <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
                                 >
-                                    <div
-                                        class="basis-[165px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Question</label
-                                        >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input
-                                            type="text"
-                                            class="w-full"
-                                            v-model="faq.title"
-                                        />
-                                    </div>
+                                    <Accordion>
+                                        <template #AccodionTitle>
+                                            <h3 class="flex items-center gap-3">
+                                                <span
+                                                    class="text-base-50 faq-drag"
+                                                >
+                                                    <DragSvg /> </span
+                                                >{{ element.title }}
+                                            </h3>
+                                        </template>
+                                        <div class="mt-6 space-y-4">
+                                            <!-- field -->
+                                            <div
+                                                class="flex flex-col tablet-md:flex-row gap-4"
+                                            >
+                                                <div
+                                                    class="basis-[165px] inline-flex items-center gap-1.5"
+                                                >
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-500"
+                                                    >
+                                                        Question</label
+                                                    >
+                                                    <span
+                                                        class="inline-block text-base-50"
+                                                    >
+                                                        <HelpToolSvg />
+                                                    </span>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <Input
+                                                        type="text"
+                                                        class="w-full"
+                                                        v-model="element.title"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <!-- field -->
+                                            <div
+                                                class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                            >
+                                                <div
+                                                    class="basis-[165px] inline-flex items-center gap-1.5"
+                                                >
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-500"
+                                                    >
+                                                        Answer</label
+                                                    >
+                                                    <span
+                                                        class="inline-block text-base-50"
+                                                    >
+                                                        <HelpToolSvg />
+                                                    </span>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <textarea
+                                                        class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                                        v-model="
+                                                            element.description
+                                                        "
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Accordion>
                                 </div>
-                                <!-- field -->
-                                <div
-                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                <button
+                                    class="text-base-50 hover:text-primary-100 mt-6"
                                 >
-                                    <div
-                                        class="basis-[165px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Answer</label
-                                        >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
-                                    </div>
-                                    <div class="flex-1">
-                                        <textarea
-                                            class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                            v-model="faq.description"
-                                        />
-                                    </div>
-                                </div>
+                                    <DeleteSvg />
+                                </button>
                             </div>
-                        </Accordion>
-                    </div>
-                    <button class="text-base-50 hover:text-primary-100 mt-6">
-                        <DeleteSvg />
-                    </button>
-                </div>
+                        </template>
+                    </draggable>
+                </template>
             </div>
             <ButtonOutline
                 classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
