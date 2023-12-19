@@ -108,6 +108,7 @@ const saveItineraries = () => {
         })
         .then((response: AxiosResponse) => {
             toast.success("Itineraries saved successfully");
+            router.push({ name: 'trip-include-exclude'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

@@ -10,9 +10,7 @@ class TripIncludeExclude extends Model
     use HasFactory;
 
     protected $fillable = [
-        'includes',
-        'excludes',
-        'trip_id'
+        'trip_id', 'includes_title', 'includes_list', 'excludes_title', 'excludes_list'
     ];
 
     public function getRouteKeyName(): string

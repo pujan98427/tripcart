@@ -139,8 +139,7 @@ const createTrip = () => {
         .post('/api/v1/trips', form)
         .then((response: AxiosResponse) => {
             toast.success("Trip created successfully");
-            // router.push({ name: 'trip-itinerary'});
-            router.push({ name: 'trip-include-exclude'});
+            router.push({ name: 'trip-itinerary'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
