@@ -2,6 +2,10 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
+
+    /**
+     * General Trip
+     */
     const generalTrip = ref({
         name: '',
         slug: '',
@@ -18,17 +22,31 @@ export const useTripStore = defineStore('useTripStore', () => {
         return generalTrip.value.slug
     });
 
+    /**
+     * Itineraries
+     */
     const itinerariesList = ref([
         {key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}
     ]);
 
+    /**
+     * Includes & Excludes
+     */
     const includesExcludes = ref({
         includes_title: '',
         includes_list: '',
         excludes_title: '',
         excludes_list: '',
     });
-  
+
+    /**
+     * Map
+     */
+    const map = ref({
+        title: '',
+        iframe: '',
+    });
+
     const saveGeneralTrip = (data) => {};
     /**
      * FAQ
@@ -41,5 +59,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         itinerariesList,
         includesExcludes,
         faqs,
+        map,
     }
 });

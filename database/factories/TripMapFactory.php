@@ -13,6 +13,7 @@ class TripMapFactory extends Factory
     public function definition(): array
     {
         return [
+            'title' => $this->faker->word(),
             'iframe' => $this->faker->word(),
             'trip_id' => $this->faker->numberBetween(1,20),
             'created_at' => Carbon::now(),

@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
-use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, TripController};
+use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController};
 
 /*
 |--------------------------------------------------------------------------
@@ -42,6 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');
+        Route::apiResource('maps', MapController::class)->only('store');
     });
 });
 

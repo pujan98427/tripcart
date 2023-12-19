@@ -27,9 +27,13 @@ class ItineraryController extends Controller
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
-        $validatedData = $request->validated()['itineraries'];
         $tripId = Trip::whereSlug($tripSlug)->first()->id;
 
+        if (!$tripId) {
+            ApiResponse::error([], 'Trip not found');
+        }
+
+        $validatedData = $request->validated()['itineraries'];
         foreach ($validatedData as $data) {
             $data['trip_id'] = $tripId;
             $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);

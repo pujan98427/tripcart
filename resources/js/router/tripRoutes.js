@@ -86,4 +86,12 @@ export default [
             title: 'Trip Include-Exclude',
         },
     },
+    {
+        path: '/trip/trip-map',
+        name: 'trip-map',
+        component: importFromTrips('TripMapSetting'),
+        meta: {
+            title: 'Trip Map',
+        },
+    },
 ];
