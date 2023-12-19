@@ -32,17 +32,23 @@ class FaqController extends Controller
             ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
         }
 
-        $faq = Faq::create([
-            'title' => $request->title,
-            'description' => $request->description,
-            'user_id' => auth()->id()
-        ]);
+        $index = 1;
+        foreach ($request->faqs as $faq) {
+            $persistedFaq = Faq::create([
+                'title' => $faq['title'],
+                'description' => $faq['description'],
+                'user_id' => auth()->id()
+            ]);
 
-        TripFaq::create([
-            'trip_id' => $trip->id,
-            'faqable_id' => Faq::class,
-            'faqable_type' => $faq->id
-        ]);
+            TripFaq::create([
+                'trip_id' => $trip->id,
+                'faqable_id' => Faq::class,
+                'faqable_type' => $persistedFaq->id,
+                'order' => $index
+            ]);
+            $index++;
+        }
+
 
         return ApiResponse::created('Faq created successfully');
     }
