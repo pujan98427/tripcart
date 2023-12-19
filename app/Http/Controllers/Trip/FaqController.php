@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\FaqRequest;
+use App\Models\Faq;
+use App\Models\Trip;
 use App\Models\TripFaq;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -22,9 +24,25 @@ class FaqController extends Controller
         ], 'Faq fetched successfully');
     }
 
-    public function store(FaqRequest $request): JsonResponse
+    public function store(string $slug, FaqRequest $request): JsonResponse
     {
-        TripFaq::create($request->validated());
+        $trip = Trip::where('slug', $slug)->first();
+
+        if (!$trip) {
+            ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+        }
+
+        $faq = Faq::create([
+            'title' => $request->title,
+            'description' => $request->description,
+            'user_id' => auth()->id()
+        ]);
+
+        TripFaq::create([
+            'trip_id' => $trip->id,
+            'faqable_id' => Faq::class,
+            'faqable_type' => $faq->id
+        ]);
 
         return ApiResponse::created('Faq created successfully');
     }

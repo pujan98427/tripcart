@@ -1,111 +1,126 @@
-<script setup>
-import { ref } from "vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+<script setup lang="ts">
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
-import Button from "@/components/Button.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
-import SelectField from '@/components/SelectField.vue';
-import SwitchToggle from "@/components/SwitchToggle.vue";
+import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
-import AddSvg from "@/svgs/AddSvg.vue";
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import Accordion from "@/components/Accordion.vue";
-import CheckBox from "@/components/CheckBox.vue";
-import Warning from "@/components/Warning.vue";
-import DragSvg from "@/svgs/DragSvg.vue";
-const duration = ref([]);
-duration.value = [
+import AddSvg from '@/svgs/AddSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import Accordion from '@/components/Accordion.vue';
+import DragSvg from '@/svgs/DragSvg.vue';
+import { storeToRefs } from 'pinia';
+import { useTripStore } from '@/store/useTripStore.js';
 
-    {
-        title: 'Days',
-        slug: '2 Days',
-    },
-    {
-        title: 'Hours',
-        slug: '2 Days',
-    },
-    {
-        title: 'Month',
-        slug: '2 Days',
-    },
-    {
-        title: '5 Days',
-        slug: '2 Days',
-    }
-];
+const useTrip = useTripStore();
+interface FAQ {
+    id?: number;
+    title: string;
+    description: string;
+}
+
+const { faqs }: FAQ = storeToRefs(useTrip);
+
+function addNewFaq(): void {
+    faqs.value.push({
+        title: '',
+        description: '',
+    });
+}
+
+function save(): void {}
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2  p-8">
-
+        <div class="bg-white rounded-tl-2xl mt-2 p-8">
             <div class=" ">
-                <h2 class="text-xl text-base-90   mb-4">Departure Dates
-
-                </h2>
+                <h2 class="text-xl text-base-90 mb-4">FAQs</h2>
                 <div class="border-b border-base-20 mb-6"></div>
             </div>
             <div class="space-y-6">
-
-
                 <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section Title</label>
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Section Title</label
+                        >
                         <span class="inline-block text-base-50">
                             <HelpToolSvg />
                         </span>
                     </div>
-                    <div class=" flex-1">
+                    <div class="flex-1">
                         <Input type="text" value="FAQs" class="w-full" />
-                        <p class="text-base-50 text-xs mt-1">Enter the section title for the the FAQ section. The section
-                            title will be displayed in the FAQ Tab.</p>
+                        <p class="text-base-50 text-xs mt-1">
+                            Enter the section title for the the FAQ section. The
+                            section title will be displayed in the FAQ Tab.
+                        </p>
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex items-start gap-4">
-                    <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5 ">
-                        <!-- <div class="flex items-center justify-between">
-                            <RadioToggle class="gap-3">
-                                2023-12-13
-                            </RadioToggle>
-                            <span class="text-base-50 rotate-180">
-                                <ChevronDownSvg />
-                            </span>
-                        </div> -->
-
+                <div
+                    class="flex items-start gap-4"
+                    v-for="(faq, __) in faqs"
+                    :key="__"
+                >
+                    <div
+                        class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                    >
                         <Accordion>
                             <template #AccodionTitle>
-                                <h3 class="flex items-center gap-3"><span class="text-base-50">
-                                        <DragSvg />
-                                    </span>How fit do I need to be to do this trek?</h3>
+                                <h3 class="flex items-center gap-3">
+                                    <span class="text-base-50">
+                                        <DragSvg /> </span
+                                    >{{ faq.title }}
+                                </h3>
                             </template>
                             <div class="mt-6 space-y-4">
                                 <!-- field -->
-                                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section
-                                            Title</label>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            Question</label
+                                        >
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
-                                    <div class=" flex-1">
-                                        <Input type="text" value="FAQs" class="w-full" />
+                                    <div class="flex-1">
+                                        <Input
+                                            type="text"
+                                            class="w-full"
+                                            v-model="faq.title"
+                                        />
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500"> Section
-                                            Title</label>
+                                <div
+                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            Answer</label
+                                        >
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
-                                    <div class=" flex-1">
+                                    <div class="flex-1">
                                         <textarea
-                                            class="min-h-[130px]  small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                            class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                            v-model="faq.description"
                                         />
                                     </div>
                                 </div>
@@ -117,16 +132,17 @@ duration.value = [
                     </button>
                 </div>
             </div>
-            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm" @click="addItinerary">
+            <ButtonOutline
+                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
+                @click="addNewFaq"
+            >
                 <span class="inline-flex">
-                    <AddSvg/>
+                    <AddSvg />
                 </span>
-                    Add FAQ
-                </ButtonOutline>
+                Add FAQ
+            </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[11px] px-6 mt-8">
-                Save & Continue
-        </Button>
+            <Button classes="py-[11px] px-6 mt-8"> Save & Continue </Button>
+        </div>
     </div>
-
-</div></template>
+</template>

@@ -1,5 +1,5 @@
-import {defineStore} from "pinia";
-import {computed, ref} from "vue";
+import { defineStore } from 'pinia';
+import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
     const generalTrip = ref({
@@ -11,7 +11,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         activities: [],
         video_url: '',
         description: '',
-        is_active: '1'
+        is_active: '1',
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -28,11 +28,18 @@ export const useTripStore = defineStore('useTripStore', () => {
         excludes_title: '',
         excludes_list: '',
     });
+  
+    const saveGeneralTrip = (data) => {};
+    /**
+     * FAQ
+     */
+    const faqs = ref([]);
 
     return {
         generalTrip,
         getGeneralTripSlug,
         itinerariesList,
-        includesExcludes
+        includesExcludes,
+        faqs,
     }
-})
+});
