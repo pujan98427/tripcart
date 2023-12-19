@@ -7,7 +7,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         slug: '',
         duration_value_day: null,
         duration_type: 'Day',
-        destinations:[],
+        destinations: [],
         activities: [],
         video_url: '',
         description: '',
@@ -16,14 +16,23 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     const getGeneralTripSlug = computed(() => {
         return generalTrip.value.slug
-    })
+    });
 
-    const saveGeneralTrip = (data) => {
+    const itinerariesList = ref([
+        {key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}
+    ]);
 
-    }
+    const includesExcludes = ref({
+        includes_title: '',
+        includes_list: '',
+        excludes_title: '',
+        excludes_list: '',
+    });
 
     return {
         generalTrip,
-        getGeneralTripSlug
+        getGeneralTripSlug,
+        itinerariesList,
+        includesExcludes
     }
 })

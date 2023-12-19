@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {onMounted, ref, watch} from "vue";
+import {computed, onMounted, ref, watch} from "vue";
 import Input from '@/components/Input.vue';
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -20,6 +20,8 @@ import {useRouter} from "vue-router";
 
 const tripStore = useTripStore();
 const {generalTrip} = storeToRefs(tripStore);
+const tripSlug = tripStore.getGeneralTripSlug;
+
 const router = useRouter();
 const activitiesData = ref([]);
 
@@ -121,7 +123,6 @@ const getActivities = () => {
 
 const createTrip = () => {
     const activityIds = generalTrip.value.activities.map((activity) => activity.id)
-    console.log(activityIds);
 
     const form = new FormData();
     form.append('name', generalTrip.value.name);
@@ -133,23 +134,23 @@ const createTrip = () => {
     form.append('activities', activityIds);
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
-    /*form.append('duration_value_night', generalTrip.value.duration_value_night);
-    form.append('age_range', generalTrip.value.age_range);
-    form.append('starting_date_time', generalTrip.value.starting_date_time);
-    form.append('has_cut_off', generalTrip.value.has_cut_off ? '1' : '0');
-    form.append('cut_off_date_time', generalTrip.value.cut_off_date_time);*/
 
     axios
         .post('/api/v1/trips', form)
         .then((response: AxiosResponse) => {
             toast.success("Trip created successfully");
-            router.push({ name: 'trip-itinerary'});
+            // router.push({ name: 'trip-itinerary'});
+            router.push({ name: 'trip-include-exclude'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
             toast.error("Unable to create trip");
         });
+}
+
+const goToItinerary = () => {
+    router.push({ name: 'trip-itinerary'});
 }
 
 const generateSlug = (name) => {
@@ -171,7 +172,6 @@ const handleImageUpload = (event: Event) => {
     }
 };
 
-
 const removeImage = (index) => {
     generalTrip.value.images.splice(index, 1);
 };
@@ -179,6 +179,10 @@ const removeImage = (index) => {
 watch(() => generalTrip.value.name, debounce((newName) => {
     generalTrip.value.slug = generateSlug(newName);
 }, 600));
+
+const clickHandler = computed(() => {
+    return (tripSlug == "") ? createTrip : goToItinerary;
+});
 
 </script>
 <template>
@@ -200,7 +204,7 @@ watch(() => generalTrip.value.name, debounce((newName) => {
                         <div class="flex items-center flex-1">
                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                    value="https://travelsaas.com" readonly/>
-                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug"/>
+                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug" v-model="generalTrip.slug"/>
                             <span class="inline-block text-base-50 ml-1.5">
                             <EditSvg/>
                         </span>
@@ -325,7 +329,7 @@ watch(() => generalTrip.value.name, debounce((newName) => {
             <Input type="text" class="w-full min-h-[253px]" v-model="generalTrip.description"/>
             <ValidationError :errors="validationErrors.description"/>
 
-            <Button classes="py-[11px] px-6 mt-8" type="submit">
+            <Button classes="py-[11px] px-6 mt-8" @click="clickHandler">
                 Save & Continue
             </Button>
         </div>

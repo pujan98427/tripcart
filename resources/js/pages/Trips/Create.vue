@@ -59,7 +59,7 @@ function toggleProfileControl(){
             </aside>
 
             <section class=" h-auto  transition-all duration-100  ease-in-out pl-[265px]">
-                <TripTopHeader /> 
+                <TripTopHeader />
                 <div class=""  v-if="customizeField">
                         <component
                             :is="customizeField"

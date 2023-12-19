@@ -1,78 +1,121 @@
-<script setup>
+<script setup lang="ts">
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
 import Input from '@/components/Input.vue';
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import CheckBox from "@/components/CheckBox.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
+import {storeToRefs} from 'pinia';
+import {useTripStore} from '@/store/useTripStore';
+import ValidationError from "@/components/ValidationError.vue";
+import {createToaster} from "@/toast";
+import {ref} from "vue";
+import axios, {AxiosError, AxiosResponse} from "axios";
+
+const toast = createToaster();
+
+const tripStore = useTripStore();
+const {includesExcludes} = storeToRefs(tripStore);
+const tripSlug = tripStore.getGeneralTripSlug;
+
+interface validationErrorInterface {
+    includes_title: Array<string>;
+    includes_list: Array<string>;
+    excludes_title: Array<string>;
+    excludes_list: Array<string>;
+}
+
+const validationError = ref<validationErrorInterface>({
+    includes_title: [],
+    includes_list: [],
+    excludes_title: [],
+    excludes_list: [],
+});
+
+const createIncludeExcludes = () => {
+    if (["", null, undefined].includes(tripSlug)) return toast.error("Please save trip first before saving includes-excludes");
+
+    axios
+        .post(`/api/v1/trip/${tripSlug}/includes-excludes`, includesExcludes.value)
+        .then((response: AxiosResponse) => {
+            toast.success("Includes-Excludes saved successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            validationError.value = error.response.data.errors;
+        });
+};
+
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2  p-8">
+        <div class="bg-white rounded-tl-2xl mt-2 p-8">
 
-            <div class=" ">
-                <h2 class="text-xl text-base-90   mb-4">Includes & Excludes
+            <form @submit.prevent="createIncludeExcludes">
+                <div class=" ">
+                    <h2 class="text-xl text-base-90 mb-4">Includes & Excludes
 
-                </h2>
-                <div class="border-b border-base-20 mb-4"></div>
-            </div>
-            <div class="space-y-6">
-                <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Includes Title</label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
+                    </h2>
+                    <div class="border-b border-base-20 mb-4"></div>
+                </div>
+                <div class="space-y-6">
+
+                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500"> Includes Title</label>
+                            <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
                         </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <Input type="text" placeholder="Write you text..." class="w-full" v-model="includesExcludes.includes_title"/>
+                            <ValidationError :errors="validationError.includes_title"/>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="text" placeholder="Write you text..." class="w-full" />
+
+                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500"> List of Includes</label>
+                            <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
+                        </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/>
+                            <ValidationError :errors="validationError.includes_list"/>
+                        </div>
+                    </div>
+                    <div class="border-b border-base-20 "></div>
+
+                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500"> Excludes Title</label>
+                            <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
+                        </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <Input type="text" placeholder="Write you text..." class="w-full" v-model="includesExcludes.excludes_title"/>
+                            <ValidationError :errors="validationError.excludes_title"/>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500"> List of Excludes</label>
+                            <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
+                        </span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/>
+                        </div>
+                        <ValidationError :errors="validationError.excludes_list"/>
                     </div>
                 </div>
-                <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> List of Includes</label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" />
-                    </div>
-                </div>
-                <div class="border-b border-base-20 "></div>
-                <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Excludes Title</label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" />
-                    </div>
-                </div>
-                <!-- field -->
-                <div class="flex flex-col  tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> List of Excludes</label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" />
-                    </div>
-                </div>
-            </div>
-            <div class="border-b border-base-20 my-6"></div>
-            <Button classes="py-[11px] px-6 mt-8">
-            Save & Continue
-        </Button>
+                <div class="border-b border-base-20 my-6"></div>
+                <Button classes="py-[11px] px-6 mt-8" type="submit">
+                    Save & Continue
+                </Button>
+            </form>
         </div>
-      
+
     </div>
 </template>

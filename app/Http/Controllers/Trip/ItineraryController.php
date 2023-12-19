@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
+use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
 use App\Response\ApiResponse;
@@ -24,11 +25,13 @@ class ItineraryController extends Controller
         ], 'Itinerary fetched successfully');
     }
 
-    public function store(ItineraryRequest $request): JsonResponse
+    public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
         $validatedData = $request->validated()['itineraries'];
+        $tripId = Trip::whereSlug($tripSlug)->first()->id;
+
         foreach ($validatedData as $data) {
-            $data['trip_id'] = 1;
+            $data['trip_id'] = $tripId;
             $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
             $tripItinerary = TripItinerary::create($data);
             $tripItinerary->meals()->attach($data['meals']);

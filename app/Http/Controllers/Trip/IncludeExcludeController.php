@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\IncludeExcludeRequest;
+use App\Models\Trip;
 use App\Models\TripIncludeExclude;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -22,9 +23,11 @@ class IncludeExcludeController extends Controller
         ], 'Include-Exclude fetched successfully');
     }
 
-    public function store(IncludeExcludeRequest $request): JsonResponse
+    public function store(String $tripSlug,IncludeExcludeRequest $request): JsonResponse
     {
-        TripIncludeExclude::create($request->validated());
+        $validatedData = $request->validated();
+        $validatedData['trip_id'] = Trip::whereSlug($tripSlug)->first()->id;
+        TripIncludeExclude::create($validatedData);
 
         return ApiResponse::created('Include-Exclude created successfully');
     }

@@ -9,8 +9,13 @@ import {onMounted, ref} from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import {createToaster} from "@/toast";
 import axios, {AxiosError, AxiosResponse} from "axios";
+import {useTripStore} from '@/store/useTripStore';
+import {storeToRefs} from "pinia";
 
 const toast = createToaster();
+const tripStore = useTripStore();
+const {itinerariesList} = storeToRefs(tripStore);
+const tripSlug = tripStore.getGeneralTripSlug;
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -31,8 +36,6 @@ const validationErrors = ref<validationErrorInterface>({
 const mealList = ref([]);
 
 const selectedMeals = ref([]);
-
-const itinerariesList = ref([{key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}]);
 
 onMounted(() => {
     fetchMeals();
@@ -96,8 +99,11 @@ const toggleMealSelection = (itinerary, mealId) => {
 
 const saveItineraries = () => {
     resetValidationErrors();
+
+    if (["", null, undefined].includes(tripSlug)) return toast.error("Please save trip first before saving itineraries");
+
     axios
-        .post('/api/v1/trip/itineraries', {
+        .post(`/api/v1/trip/${tripSlug}/itineraries`, {
             itineraries: itinerariesList.value
         })
         .then((response: AxiosResponse) => {
@@ -135,7 +141,7 @@ const saveItineraries = () => {
 
                             <div class="border-b border-base-20 pb-4"></div>
                             <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day"/>
-                            <ValidationError :errors="getError(index, 'day')" field="day" />
+                            <ValidationError :errors="getError(index, 'day')" field="day"/>
 
                             <button type="button" @click="removeItinerary(itinerary.key)" class="text-base-50" v-if="index !== 0">Delete</button>
                         </div>
@@ -147,7 +153,7 @@ const saveItineraries = () => {
                         <div class="  mb-6 border-t border-base-20 mt-4 "></div>
                         <!-- field -->
                         <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/>
-                        <ValidationError :errors="getError(index, 'description')" field="description" />
+                        <ValidationError :errors="getError(index, 'description')" field="description"/>
 
                         <div class="  my-6 border-t border-base-20  "></div>
                         <div class="space-y-6">
@@ -161,7 +167,7 @@ const saveItineraries = () => {
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
                                     <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index].accommodation"/>
-                                    <ValidationError :errors="getError(index, 'accommodation')" field="accommodation" />
+                                    <ValidationError :errors="getError(index, 'accommodation')" field="accommodation"/>
                                 </div>
                             </div>
                             <!-- field -->
@@ -181,7 +187,7 @@ const saveItineraries = () => {
                                                           :label="meal.name"
                                                           :value="itinerary.meals.indexOf(meal.id) !== -1"
                                                           @input="() => toggleMealSelection(itinerary, meal.id)"/>
-                                                <ValidationError :errors="getError(index, 'meals')" field="meals" />
+                                                <ValidationError :errors="getError(index, 'meals')" field="meals"/>
 
                                                 <!--   TODO: make select all work   -->
                                                 <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
@@ -219,14 +225,13 @@ const saveItineraries = () => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6"></div>
-                    <Button classes="py-[11px] px-6 mt-8" type="submit">
-                Save & Continue
-            </Button>
-               
-                
+                <Button classes="py-[11px] px-6 mt-8" type="submit">
+                    Save & Continue
+                </Button>
+
 
             </div>
-           
+
         </form>
     </div>
 </template>

@@ -78,4 +78,12 @@ export default [
             title: 'Trip Itinerary',
         },
     },
+    {
+        path: '/trip/trip-include-exclude',
+        name: 'trip-include-exclude',
+        component: importFromTrips('TripIncludesSetting'),
+        meta: {
+            title: 'Trip Include-Exclude',
+        },
+    },
 ];

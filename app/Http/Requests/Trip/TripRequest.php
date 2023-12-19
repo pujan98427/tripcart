@@ -17,7 +17,7 @@ class TripRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:trips,slug'],
+            'slug' => ['required', 'string', 'max:255', 'unique:trips,id'],
             'duration_type' => ['required', new Enum(DurationType::class)],
             'duration_value_day' => ['required', 'integer'],
             'duration_value_night' => ['nullable'],

@@ -13,8 +13,10 @@ class TripIncludeExcludeFactory extends Factory
     public function definition(): array
     {
         return [
-            'includes' => $this->faker->word(),
-            'excludes' => $this->faker->word(),
+            'includes_title' => $this->faker->word(),
+            'includes_list' => $this->faker->word(),
+            'excludes_title' => $this->faker->word(),
+            'excludes_list' => $this->faker->word(),
             'trip_id' => $this->faker->numberBetween(1,20),
             'created_at' => Carbon::now(),
             'updated_at' => Carbon::now(),

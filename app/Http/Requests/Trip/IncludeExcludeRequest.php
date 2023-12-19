@@ -14,9 +14,10 @@ class IncludeExcludeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'includes' => ['required', 'string', 'min:5'],
-            'excludes' => ['required', 'string', 'min:5'],
-            'trip_id' => ['required', 'exists:trips,id'],
+            'includes_title' => ['required', 'string', 'min:5', 'max:255'],
+            'includes_list' => ['required', 'string', 'min:5'],
+            'excludes_title' => ['required', 'string', 'min:5', 'max:255'],
+            'excludes_list' => ['required', 'string', 'min:5'],
         ];
     }
 
