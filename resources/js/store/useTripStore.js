@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import axios from "axios";
 
 export const useTripStore = defineStore('useTripStore', () => {
 
@@ -19,14 +20,22 @@ export const useTripStore = defineStore('useTripStore', () => {
     });
 
     const getGeneralTripSlug = computed(() => {
-        return generalTrip.value.slug
+        return generalTrip.value.slug;
     });
 
     /**
      * Itineraries
      */
     const itinerariesList = ref([
-        {key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}
+        {
+            key: 1,
+            index: 0,
+            day: '',
+            title: '',
+            description: '',
+            accommodation: '',
+            meals: [],
+        },
     ]);
 
     /**
@@ -53,6 +62,29 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const faqs = ref([]);
 
+    function fetchFaq() {
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`)
+          .then((data) => {
+
+          })
+          .catch((error) => {
+
+          });
+    }
+
+    function saveFaq() {
+        axios
+            .post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
+                faqs: faqs.value,
+            })
+            .then((response) => {
+                console.log(response);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
+
     return {
         generalTrip,
         getGeneralTripSlug,
@@ -60,5 +92,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         includesExcludes,
         faqs,
         map,
-    }
+        saveFaq,
+    };
 });

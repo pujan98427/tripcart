@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('faqs', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id')->default(null);
-            $table->unsignedBigInteger('faq_group_id')->default(null);
+            $table->unsignedBigInteger('faq_group_id')->nullable()->default(null);
             $table->string('title');
             $table->longText('description');
             $table->timestamps();

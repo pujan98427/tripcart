@@ -28,7 +28,9 @@ function addNewFaq(): void {
     });
 }
 
-function save(): void {}
+function save(): void {
+    useTrip.saveFaq();
+}
 
 function arrange(): void {
     axios.post('', {
@@ -176,7 +178,9 @@ const dragConfig = {
                 Add FAQ
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[11px] px-6 mt-8"> Save & Continue </Button>
+            <Button classes="py-[11px] px-6 mt-8" @button-clicked="save">
+                Save & Continue
+            </Button>
         </div>
     </div>
 </template>
