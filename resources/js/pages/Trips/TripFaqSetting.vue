@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
@@ -8,19 +7,17 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import DragSvg from '@/svgs/DragSvg.vue';
+import { storeToRefs } from 'pinia';
+import { useTripStore } from '@/store/useTripStore.js';
 
+const useTrip = useTripStore();
 interface FAQ {
     id?: number;
     title: string;
     description: string;
 }
 
-const faqs = ref<Array<FAQ>>([
-    {
-        title: 'Rate this area',
-        description: 'Rate this area',
-    },
-]);
+const { faqs }: FAQ = storeToRefs(useTrip);
 
 function addNewFaq(): void {
     faqs.value.push({
@@ -61,11 +58,15 @@ function save(): void {}
                     </div>
                 </div>
                 <!-- field -->
-                <div class="flex items-start gap-4">
+                <div
+                    class="flex items-start gap-4"
+                    v-for="(faq, __) in faqs"
+                    :key="__"
+                >
                     <div
                         class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
                     >
-                        <Accordion v-for="(faq, __) in faqs" :key="__">
+                        <Accordion>
                             <template #AccodionTitle>
                                 <h3 class="flex items-center gap-3">
                                     <span class="text-base-50">
@@ -133,7 +134,7 @@ function save(): void {}
             </div>
             <ButtonOutline
                 classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
-                @click="save"
+                @click="addNewFaq"
             >
                 <span class="inline-flex">
                     <AddSvg />
