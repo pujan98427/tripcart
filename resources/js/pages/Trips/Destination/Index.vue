@@ -56,6 +56,7 @@ const deleteDestination = (slug: string): void => {
                                 <thead class="w-full">
                                 <tr class="text-xs text-gray-700 uppercase bg-gray-50">
                                     <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Name
+                                    </th> <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Parent
                                     </th>
                                     <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Edit
                                     </th>
@@ -68,6 +69,7 @@ const deleteDestination = (slug: string): void => {
                                     <!-- Parent Destination -->
                                     <tr class="odd:bg-base-150 border-b border-light odd:rounded-lg last:border-b-0">
                                         <td class="px-6 py-3 text-center">{{ destination.name }}</td>
+                                        <td class="px-6 py-3 text-center">None</td>
                                         <td class="px-6 py-3 text-center">
                                             <router-link
                                                 :to="{ name: 'update-destination', params: { slug: destination.slug } }">
@@ -84,7 +86,8 @@ const deleteDestination = (slug: string): void => {
                                         v-if="destination.child_destinations && destination.child_destinations.length">
                                         <tr v-for="(child, childIndex) in destination.child_destinations"
                                             :key="childIndex">
-                                            <td class="pl-8">{{ child.name }}</td>
+                                            <td class="px-6 py-3 text-center">{{ child.name }}</td>
+                                            <td class="px-6 py-3 text-center">{{ destination.name }}</td>
                                             <td class="px-6 py-26 text-center">
                                                 <router-link
                                                     :to="{ name: 'update-destination', params: { slug: child.slug } }">

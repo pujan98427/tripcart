@@ -24,13 +24,15 @@ class ItineraryController extends Controller
         ], 'Itinerary fetched successfully');
     }
 
-    public function store(ItineraryRequest $request)
+    public function store(ItineraryRequest $request): JsonResponse
     {
-        dd($request->validated());
-        $validated = $request->validated();
-        $validated['slug'] = Str::slugify(TripItinerary::class, $validated['title']);
-
-        TripItinerary::create($validated);
+        $validatedData = $request->validated()['itineraries'];
+        foreach ($validatedData as $data) {
+            $data['trip_id'] = 1;
+            $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
+            $tripItinerary = TripItinerary::create($data);
+            $tripItinerary->meals()->attach($data['meals']);
+        }
 
         return ApiResponse::created('Itinerary created successfully');
     }
