@@ -14,7 +14,13 @@ import ValidationError from "@/components/ValidationError.vue";
 import {debounce} from 'lodash';
 import "vue-select/dist/vue-select.css";
 import vSelect from 'vue-select'
+import { storeToRefs } from 'pinia';
+import { useTripStore } from '@/store/useTripStore';
+import {useRouter} from "vue-router";
 
+const tripStore = useTripStore();
+const {generalTrip} = storeToRefs(tripStore);
+const router = useRouter();
 const activitiesData = ref([]);
 
 const toast = createToaster();
@@ -54,23 +60,6 @@ interface ImageData {
     url: string;
 }
 
-interface formDataInterface {
-    name: string;
-    slug: string;
-    duration_type: string;
-    duration_value_day: string | number;
-    duration_value_night: string | number;
-    starting_date_time: string;
-    age_range: string;
-    has_cut_off: boolean;
-    cut_off_date_time: string;
-    description: string;
-    video_url: string;
-    activities: Array<activityInterface>;
-    is_active: boolean;
-    images: Array<ImageData>;
-}
-
 interface validationErrorsInterface {
     name: Array<string>;
     slug: Array<string>;
@@ -86,23 +75,6 @@ interface validationErrorsInterface {
     video_url: Array<string>;
     images: Array<string>;
 }
-
-const formData = ref<formDataInterface>({
-    name: '',
-    slug: '',
-    duration_type: 'Day',
-    duration_value_day: null,
-    duration_value_night: null,
-    starting_date_time: '',
-    age_range: '',
-    has_cut_off: false,
-    cut_off_date_time: '',
-    description: '',
-    video_url: '',
-    activities: [],
-    is_active: true,
-    images: [],
-});
 
 const validationErrors = ref<validationErrorsInterface>({
     name: [],
@@ -148,21 +120,25 @@ const getActivities = () => {
 }
 
 const createTrip = () => {
+    const activityIds = generalTrip.value.activities.map((activity) => activity.id)
+    console.log(activityIds);
+
     const form = new FormData();
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('duration_type', formData.value.duration_type);
-    form.append('duration_value_day', formData.value.duration_value_day);
-    form.append('duration_value_night', formData.value.duration_value_night);
-    form.append('starting_date_time', formData.value.starting_date_time);
-    form.append('age_range', formData.value.age_range);
-    form.append('has_cut_off', formData.value.has_cut_off ? '1' : '0');
-    form.append('cut_off_date_time', formData.value.cut_off_date_time);
-    form.append('description', formData.value.description);
-    form.append('video_url', formData.value.video_url);
-    form.append('activities', JSON.stringify(formData.value.activities));
-    form.append('is_active', formData.value.is_active ? '1' : '0');
-    form.append('images', JSON.stringify(formData.value.images));
+    form.append('name', generalTrip.value.name);
+    form.append('slug', generalTrip.value.slug);
+    form.append('duration_type', generalTrip.value.duration_type);
+    form.append('duration_value_day', generalTrip.value.duration_value_day);
+    form.append('description', generalTrip.value.description);
+    form.append('video_url', generalTrip.value.video_url);
+    form.append('activities', activityIds);
+    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
+    form.append('images', JSON.stringify(generalTrip.value.images));
+    /*form.append('duration_value_night', generalTrip.value.duration_value_night);
+    form.append('age_range', generalTrip.value.age_range);
+    form.append('starting_date_time', generalTrip.value.starting_date_time);
+    form.append('has_cut_off', generalTrip.value.has_cut_off ? '1' : '0');
+    form.append('cut_off_date_time', generalTrip.value.cut_off_date_time);*/
+
     axios
         .post('/api/v1/trips', form)
         .then((response: AxiosResponse) => {
@@ -188,7 +164,7 @@ const handleImageUpload = (event: Event) => {
         Array.from(files).forEach((file) => {
             const reader = new FileReader();
             reader.onloadend = () => {
-                formData.value.images.push({ url: reader.result as string });
+                generalTrip.value.images.push({ url: reader.result as string });
             };
             reader.readAsDataURL(file);
         });
@@ -197,18 +173,18 @@ const handleImageUpload = (event: Event) => {
 
 
 const removeImage = (index) => {
-    formData.value.images.splice(index, 1);
+    generalTrip.value.images.splice(index, 1);
 };
 
-watch(() => formData.value.name, debounce((newName) => {
-    formData.value.slug = generateSlug(newName);
+watch(() => generalTrip.value.name, debounce((newName) => {
+    generalTrip.value.slug = generateSlug(newName);
 }, 600));
 
 </script>
 <template>
     <form @submit.prevent="createTrip" enctype="multipart/form-data">
         <div class="bg-white rounded-tl-2xl  rounded-bl-2xl border-b border-base-20 p-8">
-            <input type="text" class="text-4xl text-base-40 font-medium pb-4 border-b border-base-20" contenteditable="" v-model="formData.name">
+            <input type="text" class="text-4xl text-base-40 font-medium pb-4 border-b border-base-20" contenteditable="" v-model="generalTrip.name">
             <ValidationError :errors="validationErrors.name"/>
 
             <div class="flex gap-8  mt-6">
@@ -224,7 +200,7 @@ watch(() => formData.value.name, debounce((newName) => {
                         <div class="flex items-center flex-1">
                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                    value="https://travelsaas.com" readonly/>
-                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="formData.slug"/>
+                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug"/>
                             <span class="inline-block text-base-50 ml-1.5">
                             <EditSvg/>
                         </span>
@@ -241,10 +217,10 @@ watch(() => formData.value.name, debounce((newName) => {
                         </div>
                         <div class="flex items-center gap-1.5">
 
-                            <Input type="text" class="max-w-[100px] " v-model="formData.duration_value_day"/>
+                            <Input type="text" class="max-w-[100px] " v-model="generalTrip.duration_value_day"/>
                             <ValidationError :errors="validationErrors.duration_value_day"/>
 
-                            <SelectField :lists="duration" valueKey="slug" nameKey="title" v-model="formData.duration_type" class="min-w-[100px] w-full"/>
+                            <SelectField :lists="duration" valueKey="slug" nameKey="title" v-model="generalTrip.duration_type" class="min-w-[100px] w-full"/>
                         </div>
                         <ValidationError :errors="validationErrors.duration_type"/>
 
@@ -272,7 +248,7 @@ watch(() => formData.value.name, debounce((newName) => {
                         </span>
                         </div>
                         <div class="flex items-center flex-1 gap-1.5">
-                            <v-select class="w-full" v-model="formData.activities" :options="activitiesData" clearable selectOnTab multiple
+                            <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable selectOnTab multiple
                                       placeholder="select trip activities"></v-select>
                             <ValidationError :errors="validationErrors.activities"/>
                         </div>
@@ -287,7 +263,7 @@ watch(() => formData.value.name, debounce((newName) => {
                         </span>
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
-                            <Input type="url" placeholder="Paste your link here..." v-model="formData.video_url" class="w-full"/>
+                            <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url" class="w-full"/>
                         </div>
                         <ValidationError :errors="validationErrors.video_url"/>
                     </div>
@@ -319,7 +295,7 @@ watch(() => formData.value.name, debounce((newName) => {
                             </label>
                         </div>
                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-for="(image, index) in formData.images" :key="index" class="w-[82px] h-[82px]  mx-auto relative w-full">
+                            <div v-for="(image, index) in generalTrip.images" :key="index" class="w-[82px] h-[82px]  mx-auto relative w-full">
                                 <img
                                     class="rounded-full w-full h-full object-cover"
                                     :src="image.url"
@@ -346,7 +322,7 @@ watch(() => formData.value.name, debounce((newName) => {
             </div>
 
             <div class=" mt-4 mb-6 border-t border-base-20 "></div>
-            <Input type="text" class="w-full min-h-[253px]" v-model="formData.description"/>
+            <Input type="text" class="w-full min-h-[253px]" v-model="generalTrip.description"/>
             <ValidationError :errors="validationErrors.description"/>
 
             <Button classes="py-[11px] px-6 mt-8" type="submit">

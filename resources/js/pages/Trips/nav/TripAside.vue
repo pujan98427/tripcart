@@ -9,6 +9,7 @@ import DateSvg from "@/svgs/DateSvg.vue";
 import TripAsideItems from "./TripAsideItems.vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import GridSvg from "@/svgs/GridSvg.vue";
+import GoBackButtton from "./GoBackButtton.vue";
 const ProfileControl  = ref(true)
 const emits = defineEmits(["click","toggleControl"]);
 function showProfileMenu(menu) {
@@ -76,12 +77,13 @@ const asideMenus = [
 </script>
 
 <template>
+    <GoBackButtton  class="mt-5 ml-8"/>
     <ul class="pt-[58px]">
         <template v-for="(menu, index) in asideMenus" :key="index">
             <TripAsideItems :label="menu.name" :scrollLink="menu.cpId" @click="showProfileMenu(menu.event)">
                 <component :is="menu.icon"></component>
             </TripAsideItems>
-            <div class="border-b border-light" v-if="index !== asideMenus.length - 1"></div>
+           
         </template>
     
     </ul>

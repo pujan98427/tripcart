@@ -211,18 +211,22 @@ const saveItineraries = () => {
 
                 </div>
 
-                <div class="border-b border-base-20 my-6"></div>
-                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-8 text-sm" @click="addItinerary">
+                <div class="border-b border-base-20 mt-6"></div>
+                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-5 text-sm" @click="addItinerary">
                 <span class="inline-flex">
                     <AddSvg/>
                 </span>
                     Add Itinerary
                 </ButtonOutline>
-
-            </div>
-            <Button classes="py-[11px] px-6 mt-8" type="submit">
+                <div class="border-b border-base-20 mt-6"></div>
+                    <Button classes="py-[11px] px-6 mt-8" type="submit">
                 Save & Continue
             </Button>
+               
+                
+
+            </div>
+           
         </form>
     </div>
 </template>
