@@ -11,11 +11,14 @@ import {createToaster} from "@/toast";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useTripStore} from '@/store/useTripStore';
 import {storeToRefs} from "pinia";
+import {useRouter} from "vue-router";
 
 const toast = createToaster();
 const tripStore = useTripStore();
 const {itinerariesList} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
+
+const router = useRouter();
 
 interface validationErrorInterface {
     title: Array<string>;
