@@ -6,17 +6,14 @@ const props = defineProps({
     type: String,
     required: true,
   },
-  scrollLink: {
-    type: String,
-    required: true,
-  },
+
 });
 </script>
 
 <template>
-  <li class="relative cursor-pointer font-semibold text-sm hyphen mt-1 ml-4">
-    <a :href="'#'+ props.scrollLink"
-      class="transition-all duration-300 rounded-tl-md rounded-bl-md ease-in-out block px-6 py-3  text-base-50 hover:bg-white hover:text-primary-100"
+  <li class="relative cursor-pointer font-semibold text-sm hyphen mt-1 ml-4 text-base-50 transition-all duration-300 rounded-tl-md rounded-bl-md ease-in-out hover:bg-white hover:text-primary-100">
+    <a href="javascript:void(0)"
+      class=" block px-6 py-3   "
     >
       <div class="relative">
         <span class="inline-block align-middle mr-3.5">

@@ -36,7 +36,7 @@ duration.value = [
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2  p-8">
+        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2  p-8">
 
             <div class=" ">
                 <h2 class="text-xl text-base-90   mb-4">Departure Dates

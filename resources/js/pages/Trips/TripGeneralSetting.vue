@@ -316,7 +316,7 @@ const clickHandler = computed(() => {
                 </div>
             </div>
         </div>
-        <div class="bg-white rounded-tl-2xl mt-2 rounded-bl-2xl border-b border-base-20 p-8">
+        <div class="bg-white rounded-tl-2xl mt-2  border-b border-base-20 p-8">
             <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                 <label for="email_address" class="text-sm font-semibold text-base-500"> Description</label>
                 <span class="inline-block text-base-50">

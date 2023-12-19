@@ -12,7 +12,8 @@ class TripFaq extends Model
     protected $fillable = [
         'trip_id',
         'faqable_id',
-        'faqable_type'
+        'faqable_type',
+        'order'
     ];
 
     public function getRouteKeyName(): string
