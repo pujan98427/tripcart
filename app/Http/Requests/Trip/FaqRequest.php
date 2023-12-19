@@ -15,8 +15,7 @@ class FaqRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string', 'min:5'],
-            'trip_id' => ['required', 'exists:trips,id'],
+            'description' => ['required', 'string', 'min:5']
         ];
     }
 
