@@ -14,9 +14,16 @@ class FaqRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string', 'min:5']
+            'faqs.*.title' => ['required', 'string', 'max:255'],
+            'faqs.*.description' => ['required', 'string', 'min:5']
         ];
     }
 
+    public function attributes(): array
+    {
+        return [
+            'faqs.*.title' => 'title',
+            'faqs.*.description' => 'description'
+        ];
+    }
 }

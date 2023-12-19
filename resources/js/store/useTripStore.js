@@ -1,7 +1,12 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import axios from "axios";
 
 export const useTripStore = defineStore('useTripStore', () => {
+
+    /**
+     * General Trip
+     */
     const generalTrip = ref({
         name: '',
         slug: '',
@@ -15,25 +20,70 @@ export const useTripStore = defineStore('useTripStore', () => {
     });
 
     const getGeneralTripSlug = computed(() => {
-        return generalTrip.value.slug
+        return generalTrip.value.slug;
     });
 
+    /**
+     * Itineraries
+     */
     const itinerariesList = ref([
-        {key: 1, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}
+        {
+            key: 1,
+            index: 0,
+            day: '',
+            title: '',
+            description: '',
+            accommodation: '',
+            meals: [],
+        },
     ]);
 
+    /**
+     * Includes & Excludes
+     */
     const includesExcludes = ref({
         includes_title: '',
         includes_list: '',
         excludes_title: '',
         excludes_list: '',
     });
-  
+
+    /**
+     * Map
+     */
+    const map = ref({
+        title: '',
+        iframe: '',
+    });
+
     const saveGeneralTrip = (data) => {};
     /**
      * FAQ
      */
     const faqs = ref([]);
+
+    function fetchFaq() {
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`)
+          .then((data) => {
+
+          })
+          .catch((error) => {
+
+          });
+    }
+
+    function saveFaq() {
+        axios
+            .post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
+                faqs: faqs.value,
+            })
+            .then((response) => {
+                console.log(response);
+            })
+            .catch((error) => {
+                console.log(error);
+            });
+    }
 
     return {
         generalTrip,
@@ -41,5 +91,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         itinerariesList,
         includesExcludes,
         faqs,
-    }
+        map,
+        saveFaq,
+    };
 });
