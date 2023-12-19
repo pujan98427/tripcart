@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import EditorJS from '@editorjs/editorjs';
+import Header from '@editorjs/header';
+import List from '@editorjs/list';
+import { ref } from 'vue';
+const value = ref();
+function save() {
+    editor.save().then((savedData) => {
+        value.value = savedData;
+    });
+}
+const editor = new EditorJS({
+    tools: {
+        header: {
+            class: Header,
+            inlineToolbar: ['link'],
+        },
+        list: {
+            class: List,
+            inlineToolbar: true,
+        },
+    },
+});
+</script>
+<template>
+    <div class="editorx_body">
+        <!--editorjs id-->
+        <div id="editorjs" class />
+    </div>
+    <button
+        style="margin-left: 30%"
+        type="button"
+        name="button"
+        @click="save()"
+    >
+        Save
+    </button>
+    <div class="editorx_body">
+        <pre>{{ value }}</pre>
+    </div>
+    <div v-if="value">
+        <template v-for="block in value.blocks">
+            <h1
+                v-if="block.type === 'header' && block.data.level === 1"
+                :key="block.id"
+            >
+                {{ block.data.text }}
+            </h1>
+
+            <h2
+                v-if="block.type === 'header' && block.data.level === 2"
+                :key="block.id"
+            >
+                {{ block.data.text }}
+            </h2>
+
+            <p v-if="block.type === 'paragraph'" :key="block.id">
+                {{ block.data.text }}
+            </p>
+            <ol v-if="block.type === 'list'" :key="block.id">
+                <li v-for="(item, index) in block.data.items" :key="index">
+                    <p v-html="item"></p>
+                </li>
+            </ol>
+        </template>
+    </div>
+</template>
+<style scoped>
+.editorjs {
+    width: 60%;
+    margin-left: 20%;
+    border: 2px solid #f1f3f5;
+    box-sizing: border-box;
+}
+</style>
