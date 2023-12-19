@@ -46,7 +46,12 @@ const dragConfig = {
 </script>
 <template>
     <div class="">
+<<<<<<< Updated upstream
         <div class="bg-white rounded-tl-2xl mt-2 p-8">
+=======
+        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2  p-8">
+
+>>>>>>> Stashed changes
             <div class=" ">
                 <h2 class="text-xl text-base-90 mb-4">FAQs</h2>
                 <div class="border-b border-base-20 mb-6"></div>
