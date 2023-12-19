@@ -10,6 +10,7 @@ import TripInfoSetting from "./TripInfoSetting.vue"
 import TripMapSetting from "./TripMapSetting.vue"
 import TripFaqSetting from "./TripFaqSetting.vue"
 import TripOthersSetting from "./TripOthersSetting.vue"
+import TripTopHeader from "./nav/TripTopHeader.vue";
 const currentModal = ref(null);
 const ProfileControl  = ref(true)
 const customizeField = computed({
@@ -51,14 +52,15 @@ function toggleProfileControl(){
 <template>
     <div class="min-h-full h-auto bg-base-20">
 
-        <main class="relative">
+        <main class=" h-auto">
             <div class="aside-overlay w-[265px]   h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
             <aside class=" w-[265px] fixed top-0 bottom-0 left-0 z-[9999] transition-all duration-300 ease-in-out">
                 <TripAside   @click="selectedMenu" @toggleControl ="toggleProfileControl"/>
             </aside>
 
-            <section class="pt-16 h-full  transition-all duration-100  ease-in-out pl-[265px]">
-                <div class="pt-12"  v-if="customizeField">
+            <section class=" h-auto  transition-all duration-100  ease-in-out pl-[265px]">
+                <TripTopHeader /> 
+                <div class=""  v-if="customizeField">
                         <component
                             :is="customizeField"
                             @back="backFromMenu"

@@ -40,7 +40,7 @@ duration.value = [
             <div class="space-y-6">
 
                 <!-- field -->
-                <RadioToggle>
+                <RadioToggle class="gap-3">
                     Adult
                 </RadioToggle>
                 <!-- field -->
