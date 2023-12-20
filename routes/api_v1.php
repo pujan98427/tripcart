@@ -45,6 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');
         Route::apiResource('maps', MapController::class)->only('store');
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
         Route::apiResource('prices', PriceController::class);
     });
