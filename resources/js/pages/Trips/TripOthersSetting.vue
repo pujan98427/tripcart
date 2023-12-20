@@ -39,7 +39,7 @@ duration.value = [
             </div>
             <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" />
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[11px] px-6 mt-8">
+            <Button classes="py-[7px] px-6 px-6 mt-8">
                 Save & Continue
             </Button>
         </div>

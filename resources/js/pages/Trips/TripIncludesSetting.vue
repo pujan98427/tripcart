@@ -110,7 +110,7 @@ const createIncludeExcludes = () => {
                     </div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>
-                <Button classes="py-[11px] px-6 mt-8" type="submit">
+                <Button classes="py-[7px] px-6 mt-8" type="submit">
                     Save & Continue
                 </Button>
             </form>

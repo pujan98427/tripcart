@@ -34,7 +34,7 @@ const faqError = ref<Array<FAQError>>([]);
 
 function addNewFaq(): void {
     faqs.value.push({
-        title: '',
+        title: 'Answers to Commonly Asked Questions',
         description: '',
     });
 }
@@ -88,12 +88,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Section Title</label
-                        >
+                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                            Section Title</label>
                         <span class="inline-block text-base-50">
                             <HelpToolSvg />
                         </span>
@@ -108,108 +104,70 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </div>
                 <!-- field -->
                 <template v-if="faqs.length">
-                    <draggable
-                        item-key="faq-list"
-                        v-bind="dragConfig"
-                        class="space-y-4"
-                        v-model="faqs"
-                    >
+                    <draggable item-key="faq-list" v-bind="dragConfig" class="space-y-4" v-model="faqs">
                         <template #item="{ element, index }">
                             <div class="flex items-start gap-4">
-                                <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                                >
+                                <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5">
                                     <Accordion>
                                         <template #AccodionTitle>
                                             <h3 class="flex items-center gap-3">
-                                                <span
-                                                    class="text-base-50 faq-drag"
-                                                >
-                                                    <DragSvg /> </span
-                                                >{{ element.title }}
+                                                <span class="text-base-50 faq-drag">
+                                                    <DragSvg />
+                                                </span>{{ element.title }}
                                             </h3>
                                         </template>
                                         <div class="mt-6 space-y-4">
                                             <!-- field -->
                                             <div>
-                                                <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                                >
-                                                    <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
-                                                        >
-                                                            Question</label
-                                                        >
-                                                        <span
-                                                            class="inline-block text-base-50"
-                                                        >
+                                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                                                        <label for="email_address"
+                                                            class="text-sm font-semibold text-base-500">
+                                                            Question</label>
+                                                        <span class="inline-block text-base-50">
                                                             <HelpToolSvg />
                                                         </span>
                                                     </div>
                                                     <div class="flex-1">
-                                                        <Input
-                                                            type="text"
-                                                            class="w-full"
-                                                            v-model="
-                                                                element.title
-                                                            "
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
+                                                        <Input type="text" class="w-full" v-model="element.title
+                                                            " />
+                                                        <ValidationError :errors="errorMessage(
                                                             index,
                                                             'title',
                                                         )
-                                                    "
-                                                />
+                                                            " />
+                                                    </div>
+                                                </div>
+
                                             </div>
                                             <!-- field -->
                                             <div>
-                                                <div
-                                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
-                                                >
-                                                    <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
-                                                            >Answer</label
-                                                        ><span
-                                                            class="inline-block text-base-50"
-                                                            ><HelpToolSvg
-                                                        /></span>
+                                                <div class="flex flex-col items-start tablet-md:flex-row gap-4">
+                                                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                                                        <label for="email_address"
+                                                            class="text-sm font-semibold text-base-500">Answer</label><span
+                                                            class="inline-block text-base-50">
+                                                            <HelpToolSvg />
+                                                        </span>
                                                     </div>
                                                     <div class="flex-1">
                                                         <textarea
                                                             class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                                            v-model="
-                                                                element.description
-                                                            "
-                                                        />
+                                                            v-model="element.description
+                                                                " />
+                                                        <ValidationError :errors="errorMessage(
+                                                    index,
+                                                    'description',
+                                                )
+                                                    " />
                                                     </div>
                                                 </div>
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'description',
-                                                        )
-                                                    "
-                                                />
+                                                
                                             </div>
                                         </div>
                                     </Accordion>
                                 </div>
-                                <button
-                                    class="text-base-50 hover:text-primary-100 mt-6"
-                                >
+                                <button class="text-alert-red hover:text-alert-red/80 mt-6">
                                     <DeleteSvg />
                                 </button>
                             </div>
@@ -217,17 +175,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     </draggable>
                 </template>
             </div>
-            <ButtonOutline
-                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
-                @click="addNewFaq"
-            >
+            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm" @click="addNewFaq">
                 <span class="inline-flex">
                     <AddSvg />
                 </span>
                 Add FAQ
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[11px] px-6 mt-8" @button-clicked="save">
+            <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
                 Save & Continue
             </Button>
         </div>

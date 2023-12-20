@@ -19,12 +19,12 @@ const activeAccordion = ref(props.isActive);
         @click="activeAccordion = !activeAccordion"
     >
         <slot name="AccodionTitle"></slot>
-        <span class="text-base-50 rotate-180">
+        <span class="text-base-50 rotate-180 transition-all duration-300 ease-in-out" :class="{ 'rotate-0': activeAccordion }">
             <ChevronDownSvg />
         </span>
     </div>
 
-    <div class="" v-if="activeAccordion">
+    <div class="transition-all duration-300 ease-in-out" v-if="activeAccordion">
         <slot></slot>
     </div>
 </template>
