@@ -5,17 +5,18 @@ import Input from '@/components/Input.vue';
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import CheckBox from "@/components/CheckBox.vue";
-import {onMounted, ref} from "vue";
+import { onMounted, ref } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
-import {createToaster} from "@/toast";
-import axios, {AxiosError, AxiosResponse} from "axios";
-import {useTripStore} from '@/store/useTripStore';
-import {storeToRefs} from "pinia";
-import {useRouter} from "vue-router";
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { useTripStore } from '@/store/useTripStore';
+import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
-const {itinerariesList} = storeToRefs(tripStore);
+const { itinerariesList } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
@@ -59,7 +60,7 @@ const fetchMeals = () => {
 const addItinerary = () => {
     const newKey = itinerariesList.value.length + 1;
     const newDay = itinerariesList.value.length + 1;
-    itinerariesList.value.push({key: newKey, index: itinerariesList.value.length, day: '', title: '', description: '', accommodation: '', meals: []});
+    itinerariesList.value.push({ key: newKey, index: itinerariesList.value.length, day: '', title: '', description: '', accommodation: '', meals: [] });
 };
 
 const removeItinerary = (key) => {
@@ -111,7 +112,7 @@ const saveItineraries = () => {
         })
         .then((response: AxiosResponse) => {
             toast.success("Itineraries saved successfully");
-            router.push({ name: 'trip-include-exclude'});
+            router.push({ name: 'trip-include-exclude' });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -131,111 +132,136 @@ const saveItineraries = () => {
                     </h2>
                     <div class="border-b border-base-20 mb-4"></div>
                 </div>
-                <div class="flex items-start" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
+                <div class="" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
+                    <div class="flex items-start">
 
-                    <div class="flex flex-col  tablet-md:flex-row gap-4 max-w-[181px]  ">
+                        <div class="flex flex-col  tablet-md:flex-row gap-4 max-w-[181px]  ">
 
-                        <div class=" inline-flex items-center gap-1.5 ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Day</label>
-                            <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-
-                            <div class="border-b border-base-20 pb-4"></div>
-                            <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day"/>
-                            <ValidationError :errors="getError(index, 'day')" field="day"/>
-
-                            <button type="button" @click="removeItinerary(itinerary.key)" class="text-base-50" v-if="index !== 0">Delete</button>
-                        </div>
-                    </div>
-                    <div class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4">
-                        <input class="text-base text-base-40 font-medium  p-2" contenteditable="" placeholder="Untitled" v-model="itinerariesList[index].title">
-                        <ValidationError :errors="getError(index, 'title')" field="title"/>
-
-                        <div class="  mb-6 border-t border-base-20 mt-4 "></div>
-                        <!-- field -->
-                        <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/>
-                        <ValidationError :errors="getError(index, 'description')" field="description"/>
-
-                        <div class="  my-6 border-t border-base-20  "></div>
-                        <div class="space-y-6">
-                            <!-- field -->
-                            <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Accommodation</label>
-                                    <span class="inline-block text-base-50">
-                                    <HelpToolSvg/>
+                            <div class=" inline-flex items-center gap-1.5 ">
+                                <label for="email_address" class="text-sm font-semibold text-base-500">Day</label>
+                                <span class="inline-block text-base-50">
+                                    <HelpToolSvg />
                                 </span>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-1">
-                                    <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index].accommodation"/>
-                                    <ValidationError :errors="getError(index, 'accommodation')" field="accommodation"/>
-                                </div>
                             </div>
-                            <!-- field -->
-                            <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Meals</label>
-                                    <span class="inline-block text-base-50">
-                                    <HelpToolSvg/>
-                                </span>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-1">
-                                    <fieldset>
-                                        <div class="space-y-5">
-                                            <div class="flex gap-8 items-center">
-                                                <CheckBox v-for="meal in mealList"
-                                                          :key="meal.id"
-                                                          :label="meal.name"
-                                                          :value="itinerary.meals.indexOf(meal.id) !== -1"
-                                                          @input="() => toggleMealSelection(itinerary, meal.id)"/>
-                                                <ValidationError :errors="getError(index, 'meals')" field="meals"/>
+                            <div class="flex items-center gap-1.5">
 
-                                                <!--   TODO: make select all work   -->
-                                                <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
+                                <div class="border-b border-base-20 pb-4"></div>
+                                <div class="">
+                                    <div class="">
+                                        <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day" />
+                                        <ValidationError :errors="getError(index, 'day')" field="day" />
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+                        <div class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4">
+                            <div class="flex  gap-4">
+                                <div class="w-full">
+                                    <input class="text-base text-base-100 font-medium  p-1 w-full" contenteditable=""
+                                        placeholder="Untitled" v-model="itinerariesList[index].title">
+                                    <ValidationError :errors="getError(index, 'title')" field="title" />
+
+                                </div>
+
+                                <button type="button" @click="removeItinerary(itinerary.key)"
+                                    class="text-alert-red hover:text-alert-red/80" v-if="index !== 0">
+                                    <DeleteSvg />
+                                </button>
+                            </div>
+                            <div class="  mb-6 border-t border-base-20 mt-4 mr-9"></div>
+
+
+
+
+                            <!-- field -->
+                            <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description" />
+                            <ValidationError :errors="getError(index, 'description')" field="description" />
+
+                            <div class="  my-6 border-t border-base-20  "></div>
+                            <div class="space-y-6">
+                                <!-- field -->
+                                <div class="flex flex-col  tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Accommodation</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 flex-1">
+                                        <Input type="text" placeholder="Write you text..." class="w-full"
+                                            v-model="itinerariesList[index].accommodation" />
+                                        <ValidationError :errors="getError(index, 'accommodation')" field="accommodation" />
+                                    </div>
+                                </div>
+                                <!-- field -->
+                                <div class="flex flex-col  tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Meals</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 flex-1">
+                                        <fieldset>
+                                            <div class="space-y-5">
+                                                <div class="flex gap-8 items-center">
+                                                    <CheckBox v-for="meal in mealList" :key="meal.id" :label="meal.name"
+                                                        :value="itinerary.meals.indexOf(meal.id) !== -1"
+                                                        @input="() => toggleMealSelection(itinerary, meal.id)" />
+                                                    <ValidationError :errors="getError(index, 'meals')" field="meals" />
+
+                                                    <!--   TODO: make select all work   -->
+                                                    <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
+                                                </div>
                                             </div>
-                                        </div>
-                                    </fieldset>
+                                        </fieldset>
+                                    </div>
                                 </div>
+                                <!--                        <div class="">
+                                                            <div class="flex flex-col  tablet-md:flex-row gap-4">
+                                                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Add
+                                                                        Gallery</label>
+                                                                    <span class="inline-block text-base-50">
+                                                                        <HelpToolSvg />
+                                                                    </span>
+                                                                </div>
+                                                                <div class="flex items-center gap-1.5 flex-1">
+                                                                    <SwitchToggle />
+                                                                </div>
+                                                            </div>
+                                                            <p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
+                                                                gallery feature!</p>
+                                                        </div>-->
                             </div>
-                            <!--                        <div class="">
-                                                        <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                                            <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                                                <label for="email_address" class="text-sm font-semibold text-base-500"> Add
-                                                                    Gallery</label>
-                                                                <span class="inline-block text-base-50">
-                                                                    <HelpToolSvg />
-                                                                </span>
-                                                            </div>
-                                                            <div class="flex items-center gap-1.5 flex-1">
-                                                                <SwitchToggle />
-                                                            </div>
-                                                        </div>
-                                                        <p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
-                                                            gallery feature!</p>
-                                                    </div>-->
                         </div>
+
                     </div>
+                    <div class="border-b border-base-20 my-6" v-if="index !== itinerariesList.length - 1"></div>
+                </div>
+                <div class="border-b border-base-20 mt-6"></div>
+                <div class="flex items-center gap-4 mt-6">
+                    <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addItinerary">
+                        <span class="inline-flex">
+                            <AddSvg />
+                        </span>
+                        Add Itinerary
+                    </ButtonOutline>
+                    <Button classes="py-[7px] px-6 inline-flex" type="submit">
+                        Save & Continue
+                    </Button>
 
                 </div>
 
-                <div class="border-b border-base-20 mt-6"></div>
-                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-5 text-sm" @click="addItinerary">
-                <span class="inline-flex">
-                    <AddSvg/>
-                </span>
-                    Add Itinerary
-                </ButtonOutline>
-                <div class="border-b border-base-20 mt-6"></div>
-                <Button classes="py-[11px] px-6 mt-8" type="submit">
-                    Save & Continue
-                </Button>
 
 
             </div>
 
         </form>
-    </div>
-</template>
+    </div></template>
