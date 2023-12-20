@@ -63,7 +63,7 @@ const createIncludeExcludes = () => {
                             <HelpToolSvg/>
                         </span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-1">
+                        <div class=" flex-1">
                             <Input type="text" placeholder="Write you text..." class="w-full" v-model="includesExcludes.includes_title"/>
                             <ValidationError :errors="validationError.includes_title"/>
                         </div>
@@ -76,7 +76,7 @@ const createIncludeExcludes = () => {
                             <HelpToolSvg/>
                         </span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-1">
+                        <div class=" flex-1">
                             <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/>
                             <ValidationError :errors="validationError.includes_list"/>
                         </div>
@@ -90,7 +90,7 @@ const createIncludeExcludes = () => {
                             <HelpToolSvg/>
                         </span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-1">
+                        <div class=" flex-1">
                             <Input type="text" placeholder="Write you text..." class="w-full" v-model="includesExcludes.excludes_title"/>
                             <ValidationError :errors="validationError.excludes_title"/>
                         </div>
@@ -103,7 +103,7 @@ const createIncludeExcludes = () => {
                             <HelpToolSvg/>
                         </span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-1">
+                        <div class=" flex-1">
                             <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/>
                         </div>
                         <ValidationError :errors="validationError.excludes_list"/>

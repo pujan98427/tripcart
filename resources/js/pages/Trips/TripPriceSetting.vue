@@ -52,8 +52,13 @@ duration.value = [
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full" />
+                        <div class="w-full">
+                            <Input type="number" placeholder="Write you text..." class="w-full" />
+                        </div>
+                        <div class="">
                         <SelectField :lists="duration" valueKey="slug" nameKey="title" class=" max-w-[10%] w-full" />
+
+                        </div>
                     </div>
                 </div>
                 <!-- field -->
@@ -64,8 +69,8 @@ duration.value = [
                             <HelpToolSvg />
                         </span>
                     </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full " />
+                    <div class=" flex-1">
+                        <Input type="number" placeholder="Crossed Price Here.." class="w-full " />
                     </div>
                 </div>
                 <!-- field -->
@@ -78,7 +83,10 @@ duration.value = [
                         </span>
                     </div>
                     <div class="flex items-center gap-4 tablet-md:gap-60 flex-1">
-                        <Input type="number" placeholder="Write you text..." class="w-full flex-1" />
+                        <div class="flex-1">
+                            <Input type="number" placeholder="Write you text..." class=" w-full" />
+
+                        </div>
                         <div class=" inline-flex items-center gap-1.5 flex-1">
                             <div class="flex items-center basis-[164px] w-full">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Min Pax.</label>
@@ -86,7 +94,10 @@ duration.value = [
                                     <HelpToolSvg />
                                 </span>
                             </div>
-                            <Input type="number" placeholder="Write you text..." class="w-full " />
+                            <div class="flex-1">
+                                <Input type="number" placeholder="Write you text..." class="w-full " />
+
+                            </div>
 
                         </div>
                     </div>
@@ -170,7 +181,7 @@ duration.value = [
                 </div>
             </div>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[11px] px-6 mt-8">
+            <Button classes="py-[7px] px-6 mt-8">
                 Save & Continue
             </Button>
         </div>
