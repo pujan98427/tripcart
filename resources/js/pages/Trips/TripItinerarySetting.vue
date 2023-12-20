@@ -57,9 +57,10 @@ const fetchMeals = () => {
 }
 
 const addItinerary = () => {
-    const newKey = itinerariesList.value.length + 1;
-    const newDay = itinerariesList.value.length + 1;
-    itinerariesList.value.push({key: newKey, index: itinerariesList.value.length, day: '', title: '', description: '', accommodation: '', meals: []});
+    const itinerariesListLength = itinerariesList.value.length;
+    const newKey = itinerariesListLength + 1;
+    const newDay = itinerariesListLength + 1;
+    itinerariesList.value.push({key: newKey, index: itinerariesListLength, day: '', title: '', description: '', accommodation: '', meals: []});
 };
 
 const removeItinerary = (key) => {
@@ -86,8 +87,12 @@ function getError(index, field) {
     return validationErrors.value[property];
 }
 
-const selectAllMeals = (itinerary) => {
-    itinerary.meals = mealList.value.map(meal => meal.id);
+const toggleSelectAll = (itinerary) => {
+    if (itinerary.meals.length === mealList.value.length) {
+        itinerary.meals = [];
+    } else {
+        itinerary.meals = mealList.value.map(meal => meal.id);
+    }
 };
 
 const toggleMealSelection = (itinerary, mealId) => {
@@ -194,7 +199,7 @@ const saveItineraries = () => {
                                                 <ValidationError :errors="getError(index, 'meals')" field="meals"/>
 
                                                 <!--   TODO: make select all work   -->
-                                                <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
+<!--                                                   <Button classes="px-6" @click="() => toggleSelectAll(itinerary)">select all</Button>-->
                                             </div>
                                         </div>
                                     </fieldset>
