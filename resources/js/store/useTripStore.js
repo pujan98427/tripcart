@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import axios from "axios";
+import axios from 'axios';
 
 export const useTripStore = defineStore('useTripStore', () => {
 
@@ -63,13 +63,7 @@ export const useTripStore = defineStore('useTripStore', () => {
     const faqs = ref([]);
 
     function fetchFaq() {
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`)
-          .then((data) => {
-
-          })
-          .catch((error) => {
-
-          });
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`);
     }
 
     function saveFaq() {
