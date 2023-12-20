@@ -20,6 +20,7 @@ import { useRouter } from "vue-router";
 import Slider from '@vueform/slider';
 import "@vueform/slider/themes/default.css";
 
+const rangeSlider = ref([20, 40]);
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
@@ -274,21 +275,18 @@ function toggleDropdown() {
                                 <HelpToolSvg />
                             </span>
                         </div>
-                        <div class="">
+                        <div class="flex-1">
                             <Slider
                                 id="title-size"
-                                :min="12"
-                                :max="32"
-                                showTooltip="drag"
-                                :format="{ suffix: 'px' }"
+                                v-model="rangeSlider"
                             ></Slider>
                         </div>
 
                     </div>
 
                     <!-- field  -->
-                    <div class="flex flex-col  tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                    <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 mt-[18px] ">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Destination</label>
                             <span class="inline-block text-base-50">
                                 <HelpToolSvg />
