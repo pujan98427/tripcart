@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
-use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController,TripInfoController};
+use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController, TripInfoController};
 
 /*
 |--------------------------------------------------------------------------
@@ -45,11 +45,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');
         Route::apiResource('maps', MapController::class)->only('store');
-<<<<<<< HEAD
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
-=======
         Route::apiResource('prices', PriceController::class);
->>>>>>> bdbf2fd689a3396298173223069dec62f48feda9
     });
 });
 
