@@ -67,16 +67,20 @@ export const useTripStore = defineStore('useTripStore', () => {
     }
 
     function saveFaq() {
-        axios
-            .post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
-                faqs: faqs.value,
-            })
-            .then((response) => {
-                console.log(response);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await axios.post(
+                    `/api/v1/trip/${generalTrip.value.slug}/faqs`,
+                    {
+                        faqs: faqs.value,
+                    },
+                );
+
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
     }
 
     return {

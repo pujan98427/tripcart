@@ -7,11 +7,15 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import DragSvg from '@/svgs/DragSvg.vue';
+import ValidationError from '@/components/ValidationError.vue';
 import { storeToRefs } from 'pinia';
 import draggable from 'vuedraggable';
 import { useTripStore } from '@/store/useTripStore.js';
+import { createToaster } from '@/toast';
 import axios from 'axios';
+import { ref } from 'vue';
 
+const toast = createToaster();
 const useTrip = useTripStore();
 interface FAQ {
     id?: number;
@@ -21,6 +25,13 @@ interface FAQ {
 
 const { faqs }: FAQ = storeToRefs(useTrip);
 
+interface FAQError {
+    title?: Array<string>;
+    description?: Array<string>;
+}
+
+const faqError = ref<Array<FAQError>>([]);
+
 function addNewFaq(): void {
     faqs.value.push({
         title: '',
@@ -29,7 +40,17 @@ function addNewFaq(): void {
 }
 
 function save(): void {
-    useTrip.saveFaq();
+    useTrip
+        .saveFaq()
+        .then((response) => toast.success(response.data.message))
+        .catch((error) => {
+            if (error.response.status === 422) {
+                toast.error('Please, validate your data before saving');
+                faqError.value = error.response.data.errors;
+            } else {
+                toast.error('Unable to save FAQ.');
+            }
+        });
 }
 
 function arrange(): void {
@@ -45,11 +66,20 @@ const dragConfig = {
     ghostClass: 'ghost',
     handle: '.faq-drag',
 };
+
+/**
+ * FAQS error method
+ */
+function errorMessage(index: number, field: string): Array<string | null> {
+    if (faqError.value[`faqs.${index}.${field}`]) {
+        return faqError.value[`faqs.${index}.${field}`];
+    }
+    return [];
+}
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2  p-8">
-
+        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
             <div class=" ">
                 <h2 class="text-xl text-base-90 mb-4">FAQs</h2>
                 <div class="border-b border-base-20 mb-6"></div>
@@ -101,59 +131,78 @@ const dragConfig = {
                                         </template>
                                         <div class="mt-6 space-y-4">
                                             <!-- field -->
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
-                                            >
+                                            <div>
                                                 <div
-                                                    class="basis-[165px] inline-flex items-center gap-1.5"
+                                                    class="flex flex-col tablet-md:flex-row gap-4"
                                                 >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                    <div
+                                                        class="basis-[165px] inline-flex items-center gap-1.5"
                                                     >
-                                                        Question</label
-                                                    >
-                                                    <span
-                                                        class="inline-block text-base-50"
-                                                    >
-                                                        <HelpToolSvg />
-                                                    </span>
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-500"
+                                                        >
+                                                            Question</label
+                                                        >
+                                                        <span
+                                                            class="inline-block text-base-50"
+                                                        >
+                                                            <HelpToolSvg />
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <Input
+                                                            type="text"
+                                                            class="w-full"
+                                                            v-model="
+                                                                element.title
+                                                            "
+                                                        />
+                                                    </div>
                                                 </div>
-                                                <div class="flex-1">
-                                                    <Input
-                                                        type="text"
-                                                        class="w-full"
-                                                        v-model="element.title"
-                                                    />
-                                                </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'title',
+                                                        )
+                                                    "
+                                                />
                                             </div>
                                             <!-- field -->
-                                            <div
-                                                class="flex flex-col items-start tablet-md:flex-row gap-4"
-                                            >
+                                            <div>
                                                 <div
-                                                    class="basis-[165px] inline-flex items-center gap-1.5"
+                                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
                                                 >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                    <div
+                                                        class="basis-[165px] inline-flex items-center gap-1.5"
                                                     >
-                                                        Answer</label
-                                                    >
-                                                    <span
-                                                        class="inline-block text-base-50"
-                                                    >
-                                                        <HelpToolSvg />
-                                                    </span>
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-500"
+                                                            >Answer</label
+                                                        ><span
+                                                            class="inline-block text-base-50"
+                                                            ><HelpToolSvg
+                                                        /></span>
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <textarea
+                                                            class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                                            v-model="
+                                                                element.description
+                                                            "
+                                                        />
+                                                    </div>
                                                 </div>
-                                                <div class="flex-1">
-                                                    <textarea
-                                                        class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                                        v-model="
-                                                            element.description
-                                                        "
-                                                    />
-                                                </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'description',
+                                                        )
+                                                    "
+                                                />
                                             </div>
                                         </div>
                                     </Accordion>
