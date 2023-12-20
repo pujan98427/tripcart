@@ -54,7 +54,7 @@ const sellingType = ref([
                                 :lists="sellingType"
                                 valueKey="slug"
                                 nameKey="title"
-                                class="max-w-[10%] w-full"
+                                class="max-w-[10%] min-w-[143px] w-full"
                             />
                         </div>
                     </div>
