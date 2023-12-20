@@ -7,8 +7,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
 use App\Models\Trip;
+use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -31,12 +33,18 @@ class TripController extends Controller
     public function store(TripRequest $request): JsonResponse
     {
         $activityIds = explode(',', $request->activities);
-        $destinations = $request->destinations;
-//      Todo:  Destination saving left
+        $destinations = explode(',', $request->destinations);
 
         $trip = auth()->user()?->trips()->create($request->validated());
         $trip->activities()->attach($activityIds);
 
+        foreach ($destinations as $destiny){
+        $destination = TripDestination::select('id')->where('name', $destiny)->first();
+            DB::table('trip_destination_trip')->insert([
+                'trip_destination_id' => $destination->id,
+                'trip_id' => $trip->id,
+            ]);
+        }
         return ApiResponse::created('Trip created successfully');
     }
 

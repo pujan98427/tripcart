@@ -286,7 +286,7 @@ function toggleDropdown() {
                                                     "
                                                     class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
                                             </span>
-                                            <label :for="destination.slug + '-sequence'"
+                                            <label :for="destination.slug"
                                                 class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
                                                 {{ destination.name }}
                                             </label>
@@ -297,12 +297,11 @@ function toggleDropdown() {
                                                     <input class="hidden simple-checkbox1" type="checkbox"
                                                         v-model="generalTrip.destinations" :value="child.name" :id="child.slug
                                                             " />
-                                                    <input type="hidden" value="child.id">
                                                     <label :for="child.slug
                                                         "
                                                         class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
                                                 </span>
-                                                <label :for="child.slug + '-sequence'"
+                                                <label :for="child.slug"
                                                     class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
                                                     {{ child.name }}
                                                 </label>
