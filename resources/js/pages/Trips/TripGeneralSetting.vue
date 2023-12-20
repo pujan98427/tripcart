@@ -17,6 +17,8 @@ import vSelect from 'vue-select'
 import { storeToRefs } from 'pinia';
 import { useTripStore } from '@/store/useTripStore';
 import { useRouter } from "vue-router";
+import Slider from '@vueform/slider';
+import "@vueform/slider/themes/default.css";
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -260,6 +262,26 @@ function toggleDropdown() {
                             <ValidationError :errors="validationErrors.duration_value_day" class="w-full" />
 
 
+                        </div>
+
+                    </div>
+
+                     <!-- field  -->
+                     <div class="flex flex-col  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500">Age Range</label>
+                            <span class="inline-block text-base-50">
+                                <HelpToolSvg />
+                            </span>
+                        </div>
+                        <div class="">
+                            <Slider
+                                id="title-size"
+                                :min="12"
+                                :max="32"
+                                showTooltip="drag"
+                                :format="{ suffix: 'px' }"
+                            ></Slider>
                         </div>
 
                     </div>
