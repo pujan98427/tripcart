@@ -7,6 +7,8 @@ export const useTripStore = defineStore('useTripStore', () => {
     /**
      * General Trip
      */
+    const oldSlug = ref('');
+
     const generalTrip = ref({
         name: '',
         slug: '',
@@ -21,6 +23,14 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     const getGeneralTripSlug = computed(() => {
         return generalTrip.value.slug;
+    });
+
+    const setOldSlug = (slug) => {
+        oldSlug.value = slug;
+    }
+
+    const getOldSlug = computed(() => {
+        return oldSlug.value;
     });
 
     /**
@@ -93,5 +103,8 @@ export const useTripStore = defineStore('useTripStore', () => {
         faqs,
         map,
         saveFaq,
+        oldSlug,
+        setOldSlug,
+        getOldSlug,
     };
 });

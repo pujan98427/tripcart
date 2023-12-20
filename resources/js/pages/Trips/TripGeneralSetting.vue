@@ -14,8 +14,8 @@ import ValidationError from "@/components/ValidationError.vue";
 import {debounce} from 'lodash';
 import "vue-select/dist/vue-select.css";
 import vSelect from 'vue-select'
-import { storeToRefs } from 'pinia';
-import { useTripStore } from '@/store/useTripStore';
+import {storeToRefs} from 'pinia';
+import {useTripStore} from '@/store/useTripStore';
 import {useRouter} from "vue-router";
 
 const tripStore = useTripStore();
@@ -121,10 +121,25 @@ const getActivities = () => {
         });
 }
 
-const createTrip = () => {
+const saveTrip = (method: 'POST' | 'PUT') => {
     const activityIds = generalTrip.value.activities.map((activity) => activity.id)
 
+
+    console.log('Form Data:', {
+        name: generalTrip.value.name,
+        slug: generalTrip.value.slug,
+        duration_type: generalTrip.value.duration_type,
+        duration_value_day: generalTrip.value.duration_value_day,
+        description: generalTrip.value.description,
+        video_url: generalTrip.value.video_url,
+        activities: activityIds,
+        is_active: generalTrip.value.is_active
+    });
+
     const form = new FormData();
+    if (method === 'PUT') {
+        form.append('_method', 'PUT');
+    }
     form.append('name', generalTrip.value.name);
     form.append('slug', generalTrip.value.slug);
     form.append('duration_type', generalTrip.value.duration_type);
@@ -135,22 +150,34 @@ const createTrip = () => {
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
 
-    axios
-        .post('/api/v1/trips', form)
+    const url = method === 'POST' ? '/api/v1/trips' : `/api/v1/trips/${(tripStore.getOldSlug)}`
+    axios({
+        method: 'POST',
+        url: url,
+        data: form,
+        headers: {'Content-Type': 'multipart/form-data'},
+    })
         .then((response: AxiosResponse) => {
-            toast.success("Trip created successfully");
-            router.push({ name: 'trip-itinerary'});
+            const message = method === 'POST' ? 'Trip created successfully' : 'Trip updated successfully';
+            tripStore.setOldSlug(generalTrip.value.slug)
+            router.push({name: 'trip-itinerary'});
+            toast.success(message);
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-            toast.error("Unable to create trip");
+            validationErrors.value = error.response?.data?.errors;
+            const errorMessage = method === 'POST' ? 'Unable to create trip' : 'Unable to update trip';
+            toast.error(errorMessage);
         });
 }
 
-const goToItinerary = () => {
-    router.push({ name: 'trip-itinerary'});
-}
+const createTrip = () => {
+    saveTrip('POST');
+};
+
+const updateTrip = () => {
+    saveTrip('PUT');
+};
 
 const generateSlug = (name) => {
     return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -164,7 +191,7 @@ const handleImageUpload = (event: Event) => {
         Array.from(files).forEach((file) => {
             const reader = new FileReader();
             reader.onloadend = () => {
-                generalTrip.value.images.push({ url: reader.result as string });
+                generalTrip.value.images.push({url: reader.result as string});
             };
             reader.readAsDataURL(file);
         });
@@ -180,7 +207,7 @@ watch(() => generalTrip.value.name, debounce((newName) => {
 }, 600));
 
 const clickHandler = computed(() => {
-    return (tripSlug == "") ? createTrip : goToItinerary;
+    return (tripSlug == "") ? createTrip : updateTrip;
 });
 
 </script>

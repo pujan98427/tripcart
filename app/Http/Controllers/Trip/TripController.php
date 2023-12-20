@@ -9,6 +9,7 @@ use App\Http\Resources\Trip\TripResource;
 use App\Models\Trip;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -32,7 +33,10 @@ class TripController extends Controller
     {
         $activityIds = explode(',', $request->activities);
 
-        $trip = auth()->user()?->trips()->create($request->validated());
+        $validatedData = $request->validated();
+        $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
+
+        $trip = auth()->user()?->trips()->create($validatedData);
         $trip->activities()->attach($activityIds);
 
         return ApiResponse::created('Trip created successfully');
@@ -40,12 +44,11 @@ class TripController extends Controller
 
     public function update(TripRequest $request, Trip $trip): JsonResponse
     {
+        $activityIds = explode(',', $request->activities);
         $validatedData = $request->validated();
-        if ($trip->name !== $validatedData['name']) {
-            $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['name']);
-        }
 
         $trip->update($validatedData);
+        $trip->activities()->sync($activityIds);
 
         return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
     }
