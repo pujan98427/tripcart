@@ -3,7 +3,6 @@ import { computed, ref } from 'vue';
 import axios from 'axios';
 
 export const useTripStore = defineStore('useTripStore', () => {
-
     /**
      * General Trip
      */
@@ -60,7 +59,12 @@ export const useTripStore = defineStore('useTripStore', () => {
     /**
      * FAQ
      */
-    const faqs = ref([]);
+    const faqs = ref([
+        {
+            title: 'Answers to Commonly Asked Questions',
+            description: '',
+        },
+    ]);
 
     function fetchFaq() {
         axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`);
@@ -83,6 +87,28 @@ export const useTripStore = defineStore('useTripStore', () => {
         });
     }
 
+    /**
+     * Pricing
+     */
+    const pricing = ref([]);
+
+    function savePricing() {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await axios.post(
+                    `/api/v1/trip/${generalTrip.value.slug}/prices`,
+                    {
+                        prices: pricing.value,
+                    },
+                );
+
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
+    }
+
     return {
         generalTrip,
         getGeneralTripSlug,
@@ -91,5 +117,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         faqs,
         map,
         saveFaq,
+        pricing,
+        savePricing,
     };
 });
