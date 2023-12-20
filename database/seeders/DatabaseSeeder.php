@@ -27,12 +27,12 @@ class DatabaseSeeder extends Seeder
             TripDestination::factory()->count(10)->create();
             Trip::factory()->count(20)->create();
             TripExtraService::factory()->count(10)->create();
-//            TripFaq::factory()->count(20)->create();
+            //            TripFaq::factory()->count(20)->create();
             TripIncludeExclude::factory()->count(10)->create();
             TripItinerary::factory()->count(10)->create();
             TripMap::factory()->count(10)->create();
             $this->call([TripActivityTripPivotSeeder::class, TripDestinationTripPivotSeeder::class, TripMealSeeder::class]);
         }
-        $this->call(GlobalTripMetaSeeder::class);
+        $this->call([GlobalTripMetaSeeder::class, TripInfoSeeder::class]);
     }
 }
