@@ -84,4 +84,9 @@ class Trip extends Model
     {
         return $this->hasMany(TripPrice::class);
     }
+
+    public function trip_destination_trips(): HasMany
+    {
+        return $this->hasMany(TripDestinationTrip::class);
+    }
 }
