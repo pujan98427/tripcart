@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
-use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController};
+use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController, TripInfoController};
 
 /*
 |--------------------------------------------------------------------------
@@ -37,6 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('destinations', DestinationController::class);
         Route::apiResource('activities', ActivityController::class);
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
 
     Route::prefix('trip/{slug}')->group(function () {
@@ -44,6 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');
         Route::apiResource('maps', MapController::class)->only('store');
+        Route::post('save-trip-info', [TripInfoController::class, 'store']);
         Route::apiResource('prices', PriceController::class);
     });
 });
