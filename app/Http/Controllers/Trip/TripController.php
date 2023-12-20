@@ -7,9 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
 use App\Models\Trip;
+use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -32,6 +34,7 @@ class TripController extends Controller
     public function store(TripRequest $request): JsonResponse
     {
         $activityIds = explode(',', $request->activities);
+        $destinations = explode(',', $request->destinations);
 
         $validatedData = $request->validated();
         $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
@@ -39,6 +42,13 @@ class TripController extends Controller
         $trip = auth()->user()?->trips()->create($validatedData);
         $trip->activities()->attach($activityIds);
 
+        foreach ($destinations as $destiny){
+        $destination = TripDestination::select('id')->where('name', $destiny)->first();
+            DB::table('trip_destination_trip')->insert([
+                'trip_destination_id' => $destination->id,
+                'trip_id' => $trip->id,
+            ]);
+        }
         return ApiResponse::created('Trip created successfully');
     }
 

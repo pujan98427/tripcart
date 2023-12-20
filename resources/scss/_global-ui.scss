@@ -278,16 +278,16 @@ table:not(.table1) tbody tr:nth-child(even) .submission-number {
 }
 
 .slider-base {
-    --slider-connect-bg: var(--travelSaas-rangeColor, #147272);
-    --slider-bg: #eaecf0;
-    --slider-tooltip-bg: var(--travelSaas-rangeColor, #147272);
+    --slider-connect-bg: var(--travelSaas-rangeColor,#31B4C4);
+    --slider-bg: #E5E5E5;
+    --slider-tooltip-bg: var(--travelSaas-rangeColor,#31B4C4);
 
     .slider-handle {
         --slider-handle-height: 24px;
         --slider-handle-width: 24px;
         box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),
             0px 2px 4px -2px rgba(16, 24, 40, 0.06);
-        --slider-handle-border: 1px solid var(--travelSaas-rangecolor, #147272);
+        --slider-handle-border: 1px solid var(--travelSaas-rangecolor,#31B4C4);
 
         &:focus {
             box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),

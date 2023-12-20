@@ -1,9 +1,8 @@
+import axios from 'axios';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import axios from "axios";
 
 export const useTripStore = defineStore('useTripStore', () => {
-
     /**
      * General Trip
      */
@@ -70,29 +69,97 @@ export const useTripStore = defineStore('useTripStore', () => {
     /**
      * FAQ
      */
-    const faqs = ref([]);
+    const faqs = ref([
+        {
+            title: 'Answers to Commonly Asked Questions',
+            description: '',
+        },
+    ]);
 
     function fetchFaq() {
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`)
-          .then((data) => {
-
-          })
-          .catch((error) => {
-
-          });
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`);
     }
 
     function saveFaq() {
-        axios
-            .post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
-                faqs: faqs.value,
-            })
-            .then((response) => {
-                console.log(response);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await axios.post(
+                    `/api/v1/trip/${generalTrip.value.slug}/faqs`,
+                    {
+                        faqs: faqs.value,
+                    },
+                );
+
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
+    }
+
+    /**
+     * Pricing
+     */
+    const pricing = ref([]);
+
+    function savePricing() {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await axios.post(
+                    `/api/v1/trip/${generalTrip.value.slug}/prices`,
+                    {
+                        prices: pricing.value,
+                    },
+                );
+
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
+    }
+
+    /**
+     * TRIP INFO
+     */
+    const infos = ref([
+        {
+            name: '',
+            id: '',
+            value: '',
+            order: '',
+            slug: '',
+            type: '',
+        },
+    ]);
+
+    function fetchInfos() {
+        let slug = generalTrip.value.slug
+            ? generalTrip.value.slug
+            : 'dasia-senger';
+        axios.get(`/api/v1/trip/${slug}/get-trip-info`).then((response) => {
+            infos.value = response.data.data;
+        });
+    }
+
+    function saveInfo() {
+        let slug = generalTrip.value.slug
+            ? generalTrip.value.slug
+            : 'dasia-senger';
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await axios.post(
+                    `/api/v1/trip/${slug}/save-trip-info`,
+                    {
+                        infos: infos.value,
+                    },
+                );
+
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
     }
 
     return {
@@ -106,5 +173,10 @@ export const useTripStore = defineStore('useTripStore', () => {
         oldSlug,
         setOldSlug,
         getOldSlug,
+        pricing,
+        savePricing,
+        infos,
+        saveInfo,
+        fetchInfos,
     };
 });

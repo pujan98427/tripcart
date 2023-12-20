@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, onMounted, ref, watch} from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import Input from '@/components/Input.vue';
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -8,18 +8,21 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import SelectField from '@/components/SelectField.vue';
 import MultiSelectField from '@/components/MultiSelectField.vue';
 import Button from "@/components/Button.vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
-import {createToaster} from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
-import {debounce} from 'lodash';
+import { debounce } from 'lodash';
 import "vue-select/dist/vue-select.css";
 import vSelect from 'vue-select'
-import {storeToRefs} from 'pinia';
-import {useTripStore} from '@/store/useTripStore';
-import {useRouter} from "vue-router";
+import { storeToRefs } from 'pinia';
+import { useTripStore } from '@/store/useTripStore';
+import { useRouter } from "vue-router";
+import Slider from '@vueform/slider';
+import "@vueform/slider/themes/default.css";
 
+const rangeSlider = ref([20, 40]);
 const tripStore = useTripStore();
-const {generalTrip} = storeToRefs(tripStore);
+const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
@@ -27,6 +30,10 @@ const activitiesData = ref([]);
 
 const toast = createToaster();
 const duration = ref([]);
+
+const savedDestinations = ref<Array<any>>([]);
+const destinations = ref([]);
+const showDropdown = ref(false);
 
 const activities = ref([]);
 activities.value = [
@@ -50,7 +57,8 @@ activities.value = [
 
 onMounted(() => {
     getDurations();
-    getActivities()
+    getActivities();
+    getParentAndChildDestinations();
 });
 
 interface activityInterface {
@@ -121,20 +129,21 @@ const getActivities = () => {
         });
 }
 
+
+const getParentAndChildDestinations = (): void => {
+    axios.get("/api/v1/trip/get-parent-and-child-destinations")
+        .then((response) => {
+            savedDestinations.value = response.data;
+        })
+        .catch((error) => {
+            toast.error(error.response.data.message);
+        });
+}
+
+
 const saveTrip = (method: 'POST' | 'PUT') => {
+
     const activityIds = generalTrip.value.activities.map((activity) => activity.id)
-
-
-    console.log('Form Data:', {
-        name: generalTrip.value.name,
-        slug: generalTrip.value.slug,
-        duration_type: generalTrip.value.duration_type,
-        duration_value_day: generalTrip.value.duration_value_day,
-        description: generalTrip.value.description,
-        video_url: generalTrip.value.video_url,
-        activities: activityIds,
-        is_active: generalTrip.value.is_active
-    });
 
     const form = new FormData();
     if (method === 'PUT') {
@@ -147,6 +156,7 @@ const saveTrip = (method: 'POST' | 'PUT') => {
     form.append('description', generalTrip.value.description);
     form.append('video_url', generalTrip.value.video_url);
     form.append('activities', activityIds);
+    form.append('destinations', generalTrip.value.destinations);
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
 
@@ -210,12 +220,21 @@ const clickHandler = computed(() => {
     return (tripSlug == "") ? createTrip : updateTrip;
 });
 
+function toggleDropdown() {
+    showDropdown.value = !showDropdown.value;
+}
+
 </script>
 <template>
     <form @submit.prevent="createTrip" enctype="multipart/form-data">
         <div class="bg-white rounded-tl-2xl  rounded-bl-2xl border-b border-base-20 p-8">
-            <input type="text" class="text-4xl text-base-40 font-medium pb-4 border-b border-base-20" contenteditable="" v-model="generalTrip.name">
-            <ValidationError :errors="validationErrors.name"/>
+            <div>
+                <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full" placeholder="Trip Name"
+                    contenteditable="" v-model="generalTrip.name">
+                <ValidationError :errors="validationErrors.name" />
+            </div>
+            <div class="border-b border-base-20 pt-4"></div>
+
 
             <div class="flex gap-8  mt-6">
                 <div class="space-y-6 flex-1">
@@ -224,17 +243,18 @@ const clickHandler = computed(() => {
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500">URL</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
                         <div class="flex items-center flex-1">
                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                   value="https://travelsaas.com" readonly/>
-                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug" v-model="generalTrip.slug"/>
+                                value="https://travelsaas.com" readonly />
+                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug"
+                                v-model="generalTrip.slug" />
                             <span class="inline-block text-base-50 ml-1.5">
-                            <EditSvg/>
-                        </span>
-                            <ValidationError :errors="validationErrors.slug"/>
+                                <EditSvg />
+                            </span>
+                            <ValidationError :errors="validationErrors.slug" />
                         </div>
                     </div>
                     <!-- field  -->
@@ -242,29 +262,89 @@ const clickHandler = computed(() => {
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Duration</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
-                        <div class="flex items-center gap-1.5">
+                        <div class="">
+                            <div class="flex items-center gap-1.5">
+                                <div class="">
+                                    <Input type="text" class="max-w-[100px] " v-model="generalTrip.duration_value_day" />
+                                </div>
 
-                            <Input type="text" class="max-w-[100px] " v-model="generalTrip.duration_value_day"/>
-                            <ValidationError :errors="validationErrors.duration_value_day"/>
+                                <div class="">
+                                    <SelectField :lists="duration" valueKey="slug" nameKey="title"
+                                        v-model="generalTrip.duration_type" class="min-w-[100px] w-full" />
+                                    <ValidationError :errors="validationErrors.duration_type" />
+                                </div>
+                            </div>
+                            <ValidationError :errors="validationErrors.duration_value_day" class="w-full" />
 
-                            <SelectField :lists="duration" valueKey="slug" nameKey="title" v-model="generalTrip.duration_type" class="min-w-[100px] w-full"/>
+
                         </div>
-                        <ValidationError :errors="validationErrors.duration_type"/>
 
                     </div>
-                    <!-- field  -->
-                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+
+                     <!-- field  -->
+                     <div class="flex flex-col  tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Destination</label>
+                            <label for="email_address" class="text-sm font-semibold text-base-500">Age Range</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
                         <div class="flex-1">
-                            <MultiSelectField :lists="activities" valueKey="slug" nameKey="title" class=" w-full"/>
+                            <Slider
+                                id="title-size"
+                                v-model="rangeSlider"
+                            ></Slider>
+                        </div>
+
+                    </div>
+
+                    <!-- field  -->
+                    <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 mt-[18px] ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500">Destination</label>
+                            <span class="inline-block text-base-50">
+                                <HelpToolSvg />
+                            </span>
+                        </div>
+                        <div class="flex-1  position-relative">
+                            <button type="button" @click="toggleDropdown"
+                                class="w-full border border-gray-200 p-3 rounded text-left">{{ generalTrip.destinations.length
+                                    <= 0 ? 'Choose Destination' : generalTrip.destinations.join(',') }}</button>
+                                    <div v-if="showDropdown" class="overflow-hidden position-absolute bottom-0 z-10">
+                                        <div class="inline-flex w-full p-3" v-for="(destination) in savedDestinations">
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox1" type="checkbox"
+                                                    v-model="generalTrip.destinations" :value="destination.name" :id="destination.slug
+                                                        " />
+                                                <label :for="destination.slug
+                                                    "
+                                                    class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
+                                            </span>
+                                            <label :for="destination.slug"
+                                                class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
+                                                {{ destination.name }}
+                                            </label>
+                                            <div class="inline-flex w-full p-3"
+                                                v-if="destination.child_destinations.length > 0"
+                                                v-for="(child) in destination.child_destinations">
+                                                <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox1" type="checkbox"
+                                                        v-model="generalTrip.destinations" :value="child.name" :id="child.slug
+                                                            " />
+                                                    <label :for="child.slug
+                                                        "
+                                                        class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
+                                                </span>
+                                                <label :for="child.slug"
+                                                    class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
+                                                    {{ child.name }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
                         </div>
                         <!--                        <ValidationError :errors="validationErrors.destination"/>-->
 
@@ -274,13 +354,13 @@ const clickHandler = computed(() => {
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Activities</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
-                        <div class="flex items-center flex-1 gap-1.5">
-                            <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable selectOnTab multiple
-                                      placeholder="select trip activities"></v-select>
-                            <ValidationError :errors="validationErrors.activities"/>
+                        <div class=" flex-1">
+                            <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable
+                                selectOnTab multiple placeholder="select trip activities"></v-select>
+                            <ValidationError :errors="validationErrors.activities" />
                         </div>
                     </div>
                     <!-- field  -->
@@ -289,13 +369,15 @@ const clickHandler = computed(() => {
                             <label for="email_address" class="text-sm font-semibold text-base-500"> Video
                                 URL</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
-                        <div class="flex items-center gap-1.5 flex-1">
-                            <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url" class="w-full"/>
+                        <div class=" flex-1">
+                            <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url"
+                                class="w-full" />
+                        <ValidationError :errors="validationErrors.video_url" />
+
                         </div>
-                        <ValidationError :errors="validationErrors.video_url"/>
                     </div>
                 </div>
 
@@ -306,16 +388,17 @@ const clickHandler = computed(() => {
                             <label for="email_address" class="text-sm font-semibold text-base-500"> Add
                                 Gallery</label>
                             <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
+                                <HelpToolSvg />
+                            </span>
                         </div>
                         <div class="mt-4">
-                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload" multiple accept="image/*" @change="handleImageUpload"/>
+                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload"
+                                multiple accept="image/*" @change="handleImageUpload" />
                             <label for="gallery-upload">
                                 <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                <span class="inline-block text-center text-primary-100">
-                                    <UploadSvg/>
-                                </span>
+                                    <span class="inline-block text-center text-primary-100">
+                                        <UploadSvg />
+                                    </span>
                                     <p class="text-sm mt-3">
                                         <span class="font-semibold text-primary-100">Click to upload</span>
                                         or drag and drop
@@ -325,17 +408,12 @@ const clickHandler = computed(() => {
                             </label>
                         </div>
                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-for="(image, index) in generalTrip.images" :key="index" class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                <img
-                                    class="rounded-full w-full h-full object-cover"
-                                    :src="image.url"
-                                    :alt="index"
-                                />
-                                <button
-                                    @click="removeImage(index)"
-                                    type="button"
+                            <div v-for="(image, index) in generalTrip.images" :key="index"
+                                class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                <img class="rounded-full w-full h-full object-cover" :src="image.url" :alt="index" />
+                                <button @click="removeImage(index)" type="button"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg/>
+                                    <DeleteSvg />
                                 </button>
                             </div>
                         </div>
@@ -347,18 +425,17 @@ const clickHandler = computed(() => {
             <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                 <label for="email_address" class="text-sm font-semibold text-base-500"> Description</label>
                 <span class="inline-block text-base-50">
-                <HelpToolSvg/>
-            </span>
+                    <HelpToolSvg />
+                </span>
             </div>
 
             <div class=" mt-4 mb-6 border-t border-base-20 "></div>
-            <Input type="text" class="w-full min-h-[253px]" v-model="generalTrip.description"/>
-            <ValidationError :errors="validationErrors.description"/>
+            <Input type="text" class="w-full min-h-[253px]" v-model="generalTrip.description" />
+            <ValidationError :errors="validationErrors.description" />
 
-            <Button classes="py-[11px] px-6 mt-8" @click="clickHandler">
+            <Button classes="py-[7px] px-6 inline-flex mt-8" @click="clickHandler">
                 Save & Continue
             </Button>
         </div>
     </form>
-
 </template>

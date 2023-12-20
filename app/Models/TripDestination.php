@@ -39,4 +39,9 @@ class TripDestination extends Model
     {
         return $this->hasMany(__CLASS__, 'parent_id')->where('is_active', true);
     }
+
+    public function trip_destination_trips(): HasMany
+    {
+        return $this->hasMany(TripDestinationTrip::class);
+    }
 }
