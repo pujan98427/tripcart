@@ -23,7 +23,7 @@ class InitialResourceCreatorService {
             TripDestination::create([
                 'name' => $name,
                 'slug' => Str::slug($name),
-                'is_active' => 0,
+                'is_active' => 1,
                 'user_id' => $userId,
             ]);
         }
@@ -37,7 +37,7 @@ class InitialResourceCreatorService {
             TripActivity::create([
                 'name' => $name,
                 'slug' => Str::slug($name),
-                'is_active' => 0,
+                'is_active' => 1,
                 'user_id' => $userId,
             ]);
         }
