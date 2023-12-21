@@ -23,7 +23,7 @@ class IncludeExcludeController extends Controller
         ], 'Include-Exclude fetched successfully');
     }
 
-    public function store(String $tripSlug,IncludeExcludeRequest $request): JsonResponse
+    public function store(string $tripSlug, IncludeExcludeRequest $request): JsonResponse
     {
         $tripId = Trip::whereSlug($tripSlug)->first()->id;
 
@@ -33,7 +33,7 @@ class IncludeExcludeController extends Controller
 
         $validatedData = $request->validated();
         $validatedData['trip_id'] = $tripId;
-        TripIncludeExclude::create($validatedData);
+        TripIncludeExclude::updateOrCreate(['trip_id' => $tripId], $validatedData);
 
         return ApiResponse::created('Include-Exclude created successfully');
     }
