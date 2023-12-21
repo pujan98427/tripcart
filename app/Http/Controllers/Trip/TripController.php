@@ -7,11 +7,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
 use App\Models\Trip;
-use App\Models\TripDestination;
+use App\Models\TripActivity;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -33,23 +31,35 @@ class TripController extends Controller
 
     public function store(TripRequest $request): JsonResponse
     {
-        $activityIds = explode(',', $request->activities);
+        $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
+
+        $activityIds = [];
+
+        foreach ($activities as $activity) {
+            if (isset($activity['id'])) {
+                $activityIds[] = $activity['id'];
+            } else {
+                $newActivity = TripActivity::firstOrCreate(
+                    ['name' => $activity['label'], 'user_id' => auth()->id()],
+                    ['slug' => Str::slugify(TripActivity::class, $activity['label'])]
+                );
+                $activityIds[] = $newActivity->id;
+            }
+        }
+
         $destinations = explode(',', $request->destinations);
 
-        $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
+        try {
+            $validatedData = $request->validated();
+            $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
+            $trip = auth()->user()?->trips()->create($validatedData);
+            $trip->activities()->attach($activityIds);
+            $trip->destinations()->attach($destinations);
+            return ApiResponse::created('Trip created successfully');
 
-        $trip = auth()->user()?->trips()->create($validatedData);
-        $trip->activities()->attach($activityIds);
-
-        foreach ($destinations as $destiny){
-        $destination = TripDestination::select('id')->where('name', $destiny)->first();
-            DB::table('trip_destination_trip')->insert([
-                'trip_destination_id' => $destination->id,
-                'trip_id' => $trip->id,
-            ]);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-        return ApiResponse::created('Trip created successfully');
     }
 
     public function update(TripRequest $request, Trip $trip): JsonResponse

@@ -35,26 +35,6 @@ const savedDestinations = ref<Array<any>>([]);
 const destinations = ref([]);
 const showDropdown = ref(false);
 
-const activities = ref([]);
-activities.value = [
-    {
-        title: 'Days',
-        slug: '2 Days',
-    },
-    {
-        title: 'Hours',
-        slug: '2 Days',
-    },
-    {
-        title: 'Month',
-        slug: '2 Days',
-    },
-    {
-        title: '5 Days',
-        slug: '2 Days',
-    }
-];
-
 onMounted(() => {
     getDurations();
     getActivities();
@@ -107,11 +87,9 @@ const getDurations = () => {
         .get('/api/v1/get-durations')
         .then((response: AxiosResponse) => {
             duration.value = response.data.data.durations
-            console.log(duration.value)
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            console.log(error)
             toast.error("Unable to fetch durations")
         });
 }
@@ -124,7 +102,6 @@ const getActivities = () => {
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            console.log(error)
             toast.error("Unable to fetch activities")
         });
 }
@@ -143,7 +120,7 @@ const getParentAndChildDestinations = (): void => {
 
 const saveTrip = (method: 'POST' | 'PUT') => {
 
-    const activityIds = generalTrip.value.activities.map((activity) => activity.id)
+   // const activityIds = generalTrip.value.activities.map((activity) => activity.id)
 
     const form = new FormData();
     if (method === 'PUT') {
@@ -155,7 +132,7 @@ const saveTrip = (method: 'POST' | 'PUT') => {
     form.append('duration_value_day', generalTrip.value.duration_value_day);
     form.append('description', generalTrip.value.description);
     form.append('video_url', generalTrip.value.video_url);
-    form.append('activities', activityIds);
+    form.append('activities', JSON.stringify(generalTrip.value.activities));
     form.append('destinations', generalTrip.value.destinations);
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
@@ -278,8 +255,6 @@ function toggleDropdown() {
                                 </div>
                             </div>
                             <ValidationError :errors="validationErrors.duration_value_day" class="w-full" />
-
-
                         </div>
 
                     </div>
@@ -359,7 +334,7 @@ function toggleDropdown() {
                         </div>
                         <div class=" flex-1">
                             <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable
-                                selectOnTab multiple placeholder="select trip activities"></v-select>
+                                selectOnTab multiple taggable placeholder="select trip activities"></v-select>
                             <ValidationError :errors="validationErrors.activities" />
                         </div>
                     </div>
