@@ -109,9 +109,7 @@ export const useTripStore = defineStore('useTripStore', () => {
             try {
                 const response = await axios.post(
                     `/api/v1/trip/${generalTrip.value.slug}/prices`,
-                    {
-                        prices: pricing.value,
-                    },
+                    pricing.value[0],
                 );
 
                 resolve(true);
