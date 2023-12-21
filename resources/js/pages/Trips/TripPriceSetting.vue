@@ -1,22 +1,61 @@
-<script setup>
-import { ref } from 'vue';
+<script setup lang="ts">
+import { onMounted, computed } from 'vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
+import sellingTypes from '@/config/sellingTypes.js';
+import { useTripStore } from '@/store/useTripStore.js';
+import { createToaster } from '@/toast';
+import { storeToRefs } from 'pinia';
+import { AxiosError, AxiosResponse } from 'axios';
 
-const sellingType = ref([
-    {
-        title: 'Per person',
-        slug: 'per_person',
-    },
-    {
-        title: 'Per group',
-        slug: 'per_group',
-    },
-]);
+const toast = createToaster();
+const useTrip = useTripStore();
+
+/**
+ * Pricing
+ */
+
+interface PricingInterface {
+    label: string;
+    sellingPrice: number;
+    sellingType: string;
+    crossedPrice?: number;
+    minPax: number;
+    maxPax?: number;
+    groupDiscountEnabled: boolean;
+}
+
+const { pricing }: Array<PricingInterface> = storeToRefs(useTrip);
+
+function populateAdultField(): void {
+    pricing.value.push({
+        label: 'Adult',
+        sellingPrice: 0,
+        sellingType: 'per_person',
+        crossedPrice: null,
+        minPax: 1,
+        maxPax: null,
+        groupDiscountEnabled: false,
+        discounts: [],
+    });
+}
+
+onMounted(populateAdultField);
+
+function savePricing(): void {
+    useTrip
+        .savePricing()
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Error while saving price');
+        });
+}
 </script>
 <template>
     <div class="">
@@ -25,9 +64,11 @@ const sellingType = ref([
                 <h2 class="text-xl text-base-90 mb-4">Price & Discount</h2>
                 <div class="border-b border-base-20 mb-4"></div>
             </div>
-            <div class="space-y-6">
+            <div class="space-y-6" v-if="pricing.length">
                 <!-- field -->
-                <RadioToggle class="gap-3"> Adult </RadioToggle>
+                <RadioToggle class="gap-3">
+                    {{ pricing[0].label }}
+                </RadioToggle>
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[165px] inline-flex items-center gap-1.5">
@@ -45,16 +86,19 @@ const sellingType = ref([
                         <div class="w-full">
                             <Input
                                 type="number"
-                                placeholder="Write you text..."
+                                placeholder="$ 250"
                                 class="w-full"
+                                min="1"
+                                v-model="pricing[0].sellingPrice"
                             />
                         </div>
                         <div class="">
                             <SelectField
-                                :lists="sellingType"
+                                :lists="sellingTypes"
                                 valueKey="slug"
                                 nameKey="title"
-                                class="max-w-[10%] min-w-[143px] w-full"
+                                class="max-w-[10%] w-full"
+                                v-model="pricing[0].sellingType"
                             />
                         </div>
                     </div>
@@ -75,8 +119,10 @@ const sellingType = ref([
                     <div class="flex-1">
                         <Input
                             type="number"
-                            placeholder="Crossed Price Here.."
+                            placeholder="$ 320"
                             class="w-full"
+                            min="1"
+                            v-model="pricing[0].crossedPrice"
                         />
                     </div>
                 </div>
@@ -100,8 +146,10 @@ const sellingType = ref([
                         <div class="flex-1">
                             <Input
                                 type="number"
-                                placeholder="Write you text..."
+                                placeholder="1"
                                 class="w-full"
+                                min="1"
+                                v-model="pricing[0].minPax"
                             />
                         </div>
                         <div class="inline-flex items-center gap-1.5 flex-1">
@@ -110,7 +158,7 @@ const sellingType = ref([
                                     for="email_address"
                                     class="text-sm font-semibold text-base-500"
                                 >
-                                    Min Pax.</label
+                                    Max Pax.</label
                                 >
                                 <span class="inline-block text-base-50">
                                     <HelpToolSvg />
@@ -119,8 +167,10 @@ const sellingType = ref([
                             <div class="flex-1">
                                 <Input
                                     type="number"
-                                    placeholder="Write you text..."
+                                    placeholder="20"
                                     class="w-full"
+                                    min="1"
+                                    v-model="pricing[0].maxPax"
                                 />
                             </div>
                         </div>
@@ -143,7 +193,9 @@ const sellingType = ref([
                             </span>
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
-                            <SwitchToggle />
+                            <SwitchToggle
+                                v-model="pricing[0].groupDiscountEnabled"
+                            />
                         </div>
                     </div>
                     <p class="mt-4 text-sm text-base-70">
@@ -151,7 +203,10 @@ const sellingType = ref([
                         add prices for the different groups.
                     </p>
                 </div>
-                <div class="max-w-[527px] flex gap-5">
+                <div
+                    class="max-w-[527px] flex gap-5"
+                    v-if="pricing[0].groupDiscountEnabled"
+                >
                     <div class="">
                         <div class="inline-flex items-center gap-1.5 mb-1.5">
                             <label
@@ -233,7 +288,9 @@ const sellingType = ref([
                 </div>
             </div>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[7px] px-6 mt-8"> Save & Continue </Button>
+            <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
+                Save & Continue
+            </Button>
         </div>
     </div>
 </template>
