@@ -16,12 +16,13 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
-const { itinerariesList } = storeToRefs(tripStore);
+const { itinerariesList, generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
 
 interface validationErrorInterface {
+    itinerary_title: Array<string>;
     title: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
@@ -30,6 +31,7 @@ interface validationErrorInterface {
 }
 
 const validationErrors = ref<validationErrorInterface>({
+    itinerary_title: [],
     title: [],
     day: [],
     accommodation: [],
@@ -72,6 +74,7 @@ const removeItinerary = (key) => {
 
 const resetValidationErrors = () => {
     validationErrors.value = {
+        itinerary_title: [],
         title: [],
         day: [],
         accommodation: [],
@@ -113,6 +116,7 @@ const saveItineraries = () => {
 
     axios
         .post(`/api/v1/trip/${tripSlug}/itineraries`, {
+            itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value
         })
         .then((response: AxiosResponse) => {
@@ -133,8 +137,10 @@ const saveItineraries = () => {
             <div class="bg-white rounded-tl-2xl mt-2 rounded-bl-2xl p-8">
 
                 <div class=" ">
-                    <h2 class="text-xl text-base-90   mb-4">Itinerary
-                    </h2>
+                    <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
+                           contenteditable="" v-model="generalTrip.itinerary_title">
+                    <ValidationError :errors="validationErrors.itinerary_title" />
+
                     <div class="border-b border-base-20 mb-4"></div>
                 </div>
                 <div class="" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
