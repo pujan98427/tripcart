@@ -13,10 +13,12 @@ export const useTripStore = defineStore('useTripStore', () => {
         slug: '',
         duration_value_day: null,
         duration_type: 'Day',
+        age_range: [20, 40],
         destinations: [],
         activities: [],
         video_url: '',
         description: '',
+        itinerary_title: 'Itinerary',
         is_active: '1',
     });
 

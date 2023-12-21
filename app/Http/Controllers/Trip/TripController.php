@@ -54,7 +54,7 @@ class TripController extends Controller
             $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
             $trip = auth()->user()?->trips()->create($validatedData);
             $trip->activities()->attach($activityIds);
-            $trip->destinations()->attach($destinations);
+          //  $trip->destinations()->attach($destinations);
             return ApiResponse::created('Trip created successfully');
 
         } catch (\Exception $e) {
