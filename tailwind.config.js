@@ -35,7 +35,7 @@ module.exports = {
         'light-grey': '#F2F4F7',
         'grey-50': '#F9FAFB',
         'dark': '#D0D5DD',
-        'light': '#EAECF0',
+        'grey-200': '#EAECF0',
         'alert-green': '#12B76A',
         'alert-red': '#E93D3D',
         'white': '#ffff',

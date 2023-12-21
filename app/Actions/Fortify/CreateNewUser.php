@@ -42,7 +42,7 @@ class CreateNewUser implements CreatesNewUsers
             'password' => Hash::make($input['password']),
         ]);
 
-        InitialResourceCreatorService::initialResourceCreate($user->id);
+        InitialResourceCreatorService::initialResourceCreate($user);
 
         return $user;
     }

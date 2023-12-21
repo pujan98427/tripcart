@@ -25,6 +25,7 @@ body {
 }
 input:not(.openInput),
 select,
+.customFocus,
 [contenteditable],
 textarea {
     &:focus,
@@ -87,10 +88,10 @@ input.simple-checkbox {
         @apply accent-primary-100;
 
         & + label {
-            @apply border-primary-100 bg-primary-10;
+            @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
-                @apply content-[''] relative top-[2px] left-[2px] bg-primary-100 w-3.5 h-3.5 inline-block text-sm text-primary-100;
+                @apply content-[''] absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-primary-100 w-full h-full  text-sm text-primary-100;
                 -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 -webkit-mask-repeat: no-repeat;
@@ -147,7 +148,7 @@ input.toggle-checkbox {
         width: 36px;
         height: 20px;
         border-radius: 12px;
-        @apply bg-light-grey;
+        @apply bg-grey-200;
         vertical-align: middle;
         position: relative;
         cursor: pointer;
@@ -187,6 +188,14 @@ input.toggle-checkbox {
 }
 
 // show while hover and focus
+.passHoverColorWhite{
+    &:hover,
+    &:focus{
+        .inheritHoverColorWhite{
+            @apply text-white;
+        }
+    }
+}
 .hoverElement {
     &:hover,
     &:focus {
@@ -260,17 +269,9 @@ table:not(.table1) tbody tr:nth-child(even) .submission-number {
     }
 }
 
-//custom gradient
-.custom-bg-gradient {
-    --from: @apply bg-primary-100;
-    --to: @apply bg-white;
-    background-image: linear-gradient(to bottom, var(--from) 50%, ar(--to) 50%);
-}
 
-// wheel create
-.wheelactive {
-    @apply border-[var(--wheelcolor)];
-}
+
+
 
 // range slider
 .slider-horizontal {
@@ -296,8 +297,6 @@ table:not(.table1) tbody tr:nth-child(even) .submission-number {
         }
     }
 }
-
-//coach batch
 
 
 //coach select
@@ -351,7 +350,7 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-light rounded-e-md;
+        @apply bg-grey-200 rounded-e-md;
     }
 
     &::-webkit-scrollbar-thumb {
@@ -364,7 +363,7 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-light
+        @apply bg-grey-200
         rounded-e-md;
     }
 

@@ -1,0 +1,36 @@
+<script setup >
+import CrossSvg from "@/svgs/CrossSvg.vue";
+const props = defineProps({
+    title: {
+        type: String,
+        required: false,
+    }
+});
+const emits = defineEmits(["closeModal"]);
+
+const close = () => {
+    return emits("closeModal");
+};
+</script>
+
+<template>
+    <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0 transition-all duration-1000 ease-in-out">
+        <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
+            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-300 ease-in-out"
+                @click.prevent="close"></div>
+            <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)] overflow-y-auto max-w-[824px]" >
+                <div class="bg-white relative rounded-2xl p-8 min-h-[440px]" 
+                    >
+                    <h3 class="text-3xl" v-if="props.title">
+                        {{ props.title }}
+                    </h3>
+                    <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" @click.prevent="close"
+                        >
+                        <CrossSvg />
+                    </button>
+                    <slot></slot>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

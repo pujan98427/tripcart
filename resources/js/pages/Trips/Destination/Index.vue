@@ -55,19 +55,19 @@ const deleteDestination = (slug: string): void => {
                             <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">
                                 <thead class="w-full">
                                 <tr class="text-xs text-gray-700 uppercase bg-gray-50">
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Name
-                                    </th> <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Parent
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Name
+                                    </th> <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Parent
                                     </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Edit
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Edit
                                     </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Delete
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Delete
                                     </th>
                                 </tr>
                                 </thead>
                                 <tbody class="w-full">
                                 <template v-for="(destination, index) in destinations" :key="index">
                                     <!-- Parent Destination -->
-                                    <tr class="odd:bg-base-150 border-b border-light odd:rounded-lg last:border-b-0">
+                                    <tr class="odd:bg-base-150 border-b border-gray-200 odd:rounded-lg last:border-b-0">
                                         <td class="px-6 py-3 text-center">{{ destination.name }}</td>
                                         <td class="px-6 py-3 text-center">None</td>
                                         <td class="px-6 py-3 text-center">
