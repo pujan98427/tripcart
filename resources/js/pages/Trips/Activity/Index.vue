@@ -59,13 +59,13 @@ const deleteActivity = (slug: string): void => {
                             <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">
                                 <thead class="w-full">
                                 <tr class="text-xs text-gray-700 uppercase bg-gray-50">
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Name</th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">Edit</th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-light font-medium">delete</th>
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Name</th>
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Edit</th>
+                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">delete</th>
                                 </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                <tr v-for="(activity, index) in activities" :key="index" class="odd:bg-base-150 border-b border-light odd:rounded-lg last:border-b-0">
+                                <tr v-for="(activity, index) in activities" :key="index" class="odd:bg-base-150 border-b border-gray-200 odd:rounded-lg last:border-b-0">
                                     <td class="px-6 py-3 text-center">{{ activity.name }}</td>
                                     <td class="px-6 py-3 text-center">
                                         <router-link
