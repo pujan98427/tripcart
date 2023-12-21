@@ -15,18 +15,17 @@ class ItineraryRequest extends FormRequest
     {
         $itineraries = $this->input('itineraries', []);
 
-        $rules = [
-            'itinerary_title' => 'required|string|max:255',
-        ];
+        $rules = [];
 
         foreach ($itineraries as $key => $itinerary) {
-            $rules["itineraries.{$key}.day"] = 'required|string|max:255';
-            $rules["itineraries.{$key}.title"] = 'required|string|max:255';
-            $rules["itineraries.{$key}.description"] = 'required|string|min:5';
-            $rules["itineraries.{$key}.accommodation"] = 'required|string';
+            $rules["itineraries.{$key}.day"] = 'nullable|string|max:255';
+            $rules["itineraries.{$key}.title"] = 'nullable|string|max:255';
+            $rules["itineraries.{$key}.description"] = 'nullable|string|min:5';
+            $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
             $rules["itineraries.{$key}.meals"] = 'nullable|array';
         }
 
         return $rules;
+
     }
 }

@@ -38,6 +38,7 @@ onMounted(() => {
     getDurations();
     getActivities();
     getParentAndChildDestinations();
+    saveInitialTripSetting();
 });
 
 interface activityInterface {
@@ -54,7 +55,6 @@ interface validationErrorsInterface {
     slug: Array<string>;
     duration_type: Array<string>;
     duration_value_day: Array<string>;
-    duration_value_night: Array<string>;
     starting_date_time: Array<string>;
     age_range: Array<string>;
     has_cut_off: Array<string>;
@@ -70,7 +70,6 @@ const validationErrors = ref<validationErrorsInterface>({
     slug: [],
     duration_type: [],
     duration_value_day: [],
-    duration_value_night: [],
     starting_date_time: [],
     age_range: [],
     has_cut_off: [],
@@ -116,6 +115,27 @@ const getParentAndChildDestinations = (): void => {
         });
 }
 
+const saveInitialTripSetting = (): void => {
+    if ([generalTrip.value.name || generalTrip.value.slug || tripStore.oldSlug].includes("")) {
+        const randomInt = Math.floor(Math.random() * 99999) + 1;
+        const name = 'Untitled Trip ' + randomInt;
+        const slug = 'untitled-trip-' + randomInt;
+        axios
+            .post('/api/v1/trips', {
+                name,
+                slug
+            })
+            .then((response: AxiosResponse) => {
+                generalTrip.value.name = name;
+                generalTrip.value.slug = slug;
+                tripStore.setOldSlug(generalTrip.value.slug);
+
+            })
+            .catch((error: AxiosError) => {
+                toast.error("Unable to create initial trip");
+            });
+    }
+}
 
 const saveTrip = (method: 'POST' | 'PUT'): void => {
 
@@ -156,9 +176,10 @@ const saveTrip = (method: 'POST' | 'PUT'): void => {
         });
 }
 
-const createTrip = (): void => {
+// may need to use later after requirement change !!
+/*const createTrip = (): void => {
     saveTrip('POST');
-};
+};*/
 
 const updateTrip = (): void => {
     saveTrip('PUT');
@@ -192,7 +213,7 @@ watch(() => generalTrip.value.name, debounce((newName) => {
 }, 600));
 
 const clickHandler = computed(() => {
-    return (tripSlug == "") ? createTrip : updateTrip;
+    return (tripSlug == "") ? updateTrip : updateTrip;
 });
 
 function toggleDropdown() {

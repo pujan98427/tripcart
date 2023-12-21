@@ -18,17 +18,14 @@ class TripRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'unique:trips,id'],
-            'duration_type' => ['required', new Enum(DurationType::class)],
-            'duration_value_day' => ['required', 'integer'],
-            'duration_value_night' => ['nullable'],
+            'duration_type' => ['nullable', new Enum(DurationType::class)],
+            'duration_value_day' => ['nullable', 'integer'],
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
-            'has_cut_off' => ['nullable', 'boolean'],
-            'cut_off_date_time' => ['nullable', 'date'],//required_if
             'description' => ['nullable', 'string', 'min:5'],
             'is_active' => ['boolean'],
             'video_url' => ['nullable', 'string', 'url'],
-            'activities' => ['required'],
+            'activities' => ['nullable'],
             'images' => ['nullable'],
         ];
     }

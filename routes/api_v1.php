@@ -41,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::prefix('trip/{slug}')->group(function () {
+        Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
         Route::apiResource('faqs', FaqController::class)->except('show');

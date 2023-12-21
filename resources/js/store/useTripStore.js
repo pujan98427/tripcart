@@ -11,9 +11,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     const generalTrip = ref({
         name: '',
         slug: '',
-        duration_value_day: null,
+        duration_value_day: "1",
         duration_type: 'Day',
-        age_range: [20, 40],
+        age_range: [0, 0],
         destinations: [],
         activities: [],
         video_url: '',

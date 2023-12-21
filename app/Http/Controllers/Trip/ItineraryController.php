@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
+use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
@@ -27,25 +28,28 @@ class ItineraryController extends Controller
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
+        try {
+            $trip = Trip::whereSlug($tripSlug)->first();
 
-        if (!$trip) {
-            ApiResponse::error([], 'Trip not found');
-        }
+            if (!$trip) {
+                ApiResponse::error([], 'Trip not found');
+            }
 
-        if ($trip->itineraries()->count() > 0) {
-            $trip->itineraries()->delete();
-        }
+            if ($trip->itineraries()->count() > 0) {
+                $trip->itineraries()->delete();
+            }
 
-        $validatedData = $request->validated()['itineraries'];
+            $trip->update(['itinerary_title' => $request->validated('itinerary_title')]);
+            $validatedData = $request->validated()['itineraries'];
 
-        $trip->update(['itinerary_title' => $request->validated('itinerary_title')]);
-
-        foreach ($validatedData as $data) {
-            $data['trip_id'] = $trip->id;
-            $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
-            $tripItinerary = TripItinerary::create($data);
-            $tripItinerary->meals()->attach($data['meals']);
+            foreach ($validatedData as $data) {
+                $data['trip_id'] = $trip->id;
+                $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
+                $tripItinerary = TripItinerary::create($data);
+                $tripItinerary->meals()->attach($data['meals']);
+            }
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
         return ApiResponse::created('Itinerary created successfully');
@@ -76,6 +80,19 @@ class ItineraryController extends Controller
         return ApiResponse::success([
             'meals' => TripMeal::query()->select(['id', 'name'])->get()
         ]);
+    }
+
+    public function updateItineraryTitle(string $tripSlug, ItineraryTitleRequest $request): JsonResponse
+    {
+        $trip = Trip::whereSlug($tripSlug)->first();
+
+        if (!$trip) {
+            ApiResponse::error([], 'Trip not found');
+        }
+
+        $trip->update(['itinerary_title' => $request->itinerary_title]);
+
+        return ApiResponse::created('Itinerary title updated successfully', Response::HTTP_OK);
     }
 }
 
