@@ -39,7 +39,6 @@ class ItineraryController extends Controller
                 $trip->itineraries()->delete();
             }
 
-            $trip->update(['itinerary_title' => $request->validated('itinerary_title')]);
             $validatedData = $request->validated()['itineraries'];
 
             foreach ($validatedData as $data) {
@@ -89,7 +88,7 @@ class ItineraryController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-
+        
         $trip->update(['itinerary_title' => $request->itinerary_title]);
 
         return ApiResponse::created('Itinerary title updated successfully', Response::HTTP_OK);

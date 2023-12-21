@@ -22,7 +22,6 @@ const tripSlug = tripStore.getGeneralTripSlug;
 const router = useRouter();
 
 interface validationErrorInterface {
-    itinerary_title: Array<string>;
     title: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
@@ -31,12 +30,19 @@ interface validationErrorInterface {
 }
 
 const validationErrors = ref<validationErrorInterface>({
-    itinerary_title: [],
     title: [],
     day: [],
     accommodation: [],
     description: [],
     meals: [],
+});
+
+interface validationTitleErrorInterface {
+    itinerary_title: Array<string>;
+}
+
+const validationTitleErrors = ref<validationTitleErrorInterface>({
+    itinerary_title: [],
 });
 
 const mealList = ref([]);
@@ -74,7 +80,6 @@ const removeItinerary = (key) => {
 
 const resetValidationErrors = () => {
     validationErrors.value = {
-        itinerary_title: [],
         title: [],
         day: [],
         accommodation: [],
@@ -120,7 +125,7 @@ const saveItineraries = () => {
             })
             .then((response: AxiosResponse) => {
                 toast.success("Itineraries saved successfully");
-                router.push({name: 'trip-include-exclude'});
+              //  router.push({name: 'trip-include-exclude'});
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error
@@ -130,6 +135,7 @@ const saveItineraries = () => {
     }).catch((error: AxiosError) => {
         // @ts-expect-error
         toast.error("Unable to save itinerary title")
+        validationTitleErrors.value = error.response.data.errors;
     });
 }
 
@@ -142,7 +148,7 @@ const saveItineraries = () => {
                 <div class=" ">
                     <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
                            contenteditable="" v-model="generalTrip.itinerary_title">
-                    <ValidationError :errors="validationErrors.itinerary_title"/>
+                    <ValidationError :errors="validationTitleErrors.itinerary_title"/>
 
                     <div class="border-b border-base-20 mb-4"></div>
                 </div>
