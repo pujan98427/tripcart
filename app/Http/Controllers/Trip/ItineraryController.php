@@ -33,11 +33,14 @@ class ItineraryController extends Controller
             ApiResponse::error([], 'Trip not found');
         }
 
-        if($trip->itineraries()->count() > 0) {
+        if ($trip->itineraries()->count() > 0) {
             $trip->itineraries()->delete();
         }
 
         $validatedData = $request->validated()['itineraries'];
+
+        $trip->update(['itinerary_title' => $request->validated('itinerary_title')]);
+
         foreach ($validatedData as $data) {
             $data['trip_id'] = $trip->id;
             $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);

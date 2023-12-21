@@ -27,6 +27,7 @@ class Trip extends Model
         'cut_off_date_time',
         'description',
         'is_active',
+        'itinerary_title',
         'user_id',
     ];
 
