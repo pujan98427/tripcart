@@ -259,19 +259,22 @@ function toggleDropdown() {
 
                     </div>
 
-                     <!-- field  -->
-                     <div class="flex flex-col  tablet-md:flex-row gap-4">
+                    <!-- field  -->
+                    <div class="flex flex-col  tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Age Range</label>
                             <span class="inline-block text-base-50">
                                 <HelpToolSvg />
                             </span>
                         </div>
-                        <div class="flex-1">
-                            <Slider
-                                id="title-size"
-                                v-model="rangeSlider"
-                            ></Slider>
+                        <div class="flex-1 flex gap-1 items-center">
+                            <Input type="number"
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
+                                v-model='rangeSlider[0]' />
+                            <Slider id="title-size" v-model="rangeSlider"></Slider>
+                            <Input type="number"
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs  py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
+                                v-model='rangeSlider[1]' />
                         </div>
 
                     </div>
@@ -286,23 +289,26 @@ function toggleDropdown() {
                         </div>
                         <div class="flex-1  position-relative">
                             <button type="button" @click="toggleDropdown"
-                                class="w-full border border-gray-200 p-3 rounded text-left">{{ generalTrip.destinations.length
+                                class="w-full border border-gray-200 p-3 rounded text-left">{{
+                                    generalTrip.destinations.length
                                     <= 0 ? 'Choose Destination' : generalTrip.destinations.join(',') }}</button>
-                                    <div v-if="showDropdown" class="overflow-hidden position-absolute bottom-0 z-10">
-                                        <div class="inline-flex w-full p-3" v-for="(destination) in savedDestinations">
-                                            <span class="inline-flex items-center">
+                                    <div v-if="showDropdown" class="overflow-hidden position-absolute bottom-0 border border-light z-10"
+                                    >
+                                        <div class="" v-for="(destination) in savedDestinations">
+                                            <div class="flex items-center p-4 hover:bg-grey-50 " :class="destination.child_destinations.length > 0 ? 'border-b border-light' : ''">
+                                                <span class="inline-flex items-center">
                                                 <input class="hidden simple-checkbox1" type="checkbox"
-                                                    v-model="generalTrip.destinations" :value="destination.name" :id="destination.slug
-                                                        " />
-                                                <label :for="destination.slug
-                                                    "
+                                                    v-model="generalTrip.destinations" :value="destination.name" :id="destination.slug" />
+                                                <label :for="destination.slug "
                                                     class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
                                             </span>
                                             <label :for="destination.slug"
                                                 class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
                                                 {{ destination.name }}
                                             </label>
-                                            <div class="inline-flex w-full p-3"
+                                            </div>
+                                            
+                                            <div class="inline-flex w-full mx-4 py-4 px-4  "
                                                 v-if="destination.child_destinations.length > 0"
                                                 v-for="(child) in destination.child_destinations">
                                                 <span class="inline-flex items-center">
@@ -350,7 +356,7 @@ function toggleDropdown() {
                         <div class=" flex-1">
                             <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url"
                                 class="w-full" />
-                        <ValidationError :errors="validationErrors.video_url" />
+                            <ValidationError :errors="validationErrors.video_url" />
 
                         </div>
                     </div>
