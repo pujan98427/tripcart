@@ -119,7 +119,7 @@ class OAuthController extends Controller
             'refresh_token' => $user->refreshToken
         ]);
 
-        InitialResourceCreatorService::initialResourceCreate($currentUser->id);
+        InitialResourceCreatorService::initialResourceCreate($currentUser);
 
         return $currentUser;
     }
