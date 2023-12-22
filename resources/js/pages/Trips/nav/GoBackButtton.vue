@@ -8,7 +8,7 @@ import ArrowLeft from '@/svgs/ArrowLeft.vue';
     <div class="">
         <button
             type="button"
-            class="font-semibold backToPageButton text-base-500 flex items-center hover:text-primary-100 "
+            class="font-semibold backToPageButton cursor-pointer text-base-500 flex items-center hover:text-primary-100 "
             @click="$emit('back')"
         >
             <span

@@ -9,7 +9,6 @@ import DateSvg from "@/svgs/DateSvg.vue";
 import TripAsideItems from "./TripAsideItems.vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import GridSvg from "@/svgs/GridSvg.vue";
-import GoBackButtton from "./GoBackButtton.vue";
 const ActiveTab = ref(0);
 
 
@@ -78,8 +77,8 @@ const asideMenus = [
 </script>
 
 <template>
-    <GoBackButtton  class="mt-5 ml-8"/>
-    <ul class="pt-[58px]">
+    
+    <ul class="pt-[104px]">
         <template v-for="(menu, index) in asideMenus" :key="index">
             <TripAsideItems :label="menu.name"  :class="ActiveTab == index ? 'bg-white text-primary-100' : ''" @click="showProfileMenu(menu.event, index)">
                 <component :is="menu.icon"></component>
