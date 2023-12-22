@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Permalink;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use Illuminate\Support\Str;
@@ -11,6 +12,7 @@ class InitialResourceCreatorService {
     {
         static::createDestination($userId);
         static::createActivity($userId);
+        static::createPermalink($userId);
     }
 
     /*
@@ -44,6 +46,16 @@ class InitialResourceCreatorService {
         return ;
     }
 
+    public static function createPermalink($userId): void
+    {
+        Permalink::create([
+            'user_id' => $userId,
+            'trip' => 'trip',
+            'destination' => 'destination',
+            'activity' => 'activity',
+        ]);
+        return;
+    }
 }
 
 ?>

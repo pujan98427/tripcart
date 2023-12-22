@@ -93,4 +93,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(CustomTripMeta::class);
     }
+
+    public function permalinks(): HasMany
+    {
+        return $this->hasMany(Permalink::class);
+    }
 }
