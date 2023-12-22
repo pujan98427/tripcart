@@ -28,7 +28,7 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     const setOldSlug = (slug) => {
         oldSlug.value = slug;
-    }
+    };
 
     const getOldSlug = computed(() => {
         return oldSlug.value;
@@ -103,6 +103,7 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Pricing
      */
     const pricing = ref([]);
+    const discounts = ref([]);
 
     function savePricing() {
         return new Promise(async (resolve, reject) => {
@@ -169,6 +170,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         setOldSlug,
         getOldSlug,
         pricing,
+        discounts,
         savePricing,
         infos,
         saveInfo,
