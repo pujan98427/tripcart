@@ -12,15 +12,20 @@ use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Trip\TripInfoResource;
+use App\Http\Resources\Trip\SavedTripInfoResource;
 
 class TripInfoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $globalTripInfos = TripInfo::orderBy('order')->get();
-        $customTripInfos = CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get();
-        $tripInfos = $globalTripInfos->merge($customTripInfos);
-        return TripInfoResource::collection($tripInfos);
+        $savedTripInfos = [];
+        if ($request->trip_slug) {
+            $trip = Trip::whereSlug($request->trip_slug)->first();
+            $savedInfos = UserTripInfo::where('user_id', auth()->user()->id)->where('trip_id',$trip->id)->orderBy('order')->get();
+            $savedTripInfos = SavedTripInfoResource::collection($savedInfos);
+        }
+        $tripInfos = CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get();
+        return ApiResponse::success(['savedTripInfos' => $savedTripInfos, 'trip_infos' => TripInfoResource::collection($tripInfos)],'Trip Info created successfully');
     }
     public function store(string $slug, TripInfoRequest $request)
     {
@@ -35,7 +40,7 @@ class TripInfoController extends Controller
             UserTripInfo::create([
                 'trip_id' => $trip->id,
                 'infoable_id' => $info['id'],
-                'infoable_type' => $info['type'] === 'global' ? TripInfo::class : CustomTripInfo::class,
+                'infoable_type' => CustomTripInfo::class,
                 'order' => $index,
                 'value' => $info['value']
             ]);

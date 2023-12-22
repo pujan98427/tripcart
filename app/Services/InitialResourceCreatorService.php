@@ -45,7 +45,7 @@ class InitialResourceCreatorService {
         return ;
     }
 
-    public function createTripInfo($user):void
+    public static function createTripInfo($user):void
     {
         $globalInfos = TripInfo::get();
         foreach ($globalInfos as $info) {
