@@ -19,7 +19,6 @@ class TripInfoResource extends JsonResource
             'slug' => $this->slug,
             'name' => $this->name,
             'order' => $this->order,
-            'type' => isset($this->user_id) ? 'custom' : 'global'
         ];
     }
 }
