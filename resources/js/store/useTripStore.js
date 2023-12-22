@@ -134,22 +134,17 @@ export const useTripStore = defineStore('useTripStore', () => {
     ]);
 
     function fetchInfos() {
-        let slug = generalTrip.value.slug
-            ? generalTrip.value.slug
-            : 'dasia-senger';
-        axios.get(`/api/v1/trip/${slug}/get-trip-info`).then((response) => {
+
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`).then((response) => {
             infos.value = response.data.data;
         });
     }
 
     function saveInfo() {
-        let slug = generalTrip.value.slug
-            ? generalTrip.value.slug
-            : 'dasia-senger';
         return new Promise(async (resolve, reject) => {
             try {
                 const response = await axios.post(
-                    `/api/v1/trip/${slug}/save-trip-info`,
+                    `/api/v1/trip/${generalTrip.value.slug}/save-trip-info`,
                     {
                         infos: infos.value,
                     },

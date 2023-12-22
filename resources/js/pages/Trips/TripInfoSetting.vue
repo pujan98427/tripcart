@@ -13,7 +13,6 @@ import draggable from 'vuedraggable';
 
 const toast = createToaster();
 const useTrip = useTripStore();
-const trip_slug = ref('dasia-senger');
 interface Info {
     id?: number;
     name: string;
@@ -63,7 +62,7 @@ function save(): void {
         });
 }
 function delteteInfo(index) {
-    infos.value.splice(index, 1);
+    infos.value[index].value = null;
 }
 </script>
 <template>
@@ -77,14 +76,8 @@ function delteteInfo(index) {
                 v-if="infos.length"
                 class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6"
             >
-                <draggable
-                    item-key="info-list"
-                    v-bind="dragConfig"
-                    class="space-y-4"
-                    v-model="infos"
-                >
-                    <template #item="{ element, index }">
-                        <div class="flex flex-col md:flex-row gap-4 w-full">
+
+                        <div class="flex flex-col md:flex-row gap-4 w-full" v-for="(info,index) in infos" :key="index">
                             <div
                                 class="basis-[165px] inline-flex items-center gap-1.5"
                             >
@@ -92,7 +85,7 @@ function delteteInfo(index) {
                                     for="name"
                                     class="text-sm font-semibold text-base-500"
                                 >
-                                    {{ element.name }}</label
+                                    {{ info.name }}</label
                                 >
                                 <span class="inline-block text-base-50">
                                     <HelpToolSvg />
@@ -103,7 +96,7 @@ function delteteInfo(index) {
                                     <DragSvg />
                                 </span>
                                 <Input
-                                    v-model="element.value"
+                                    v-model="info.value"
                                     type="text"
                                     placeholder="Write you text..."
                                     class="w-full"
@@ -119,8 +112,7 @@ function delteteInfo(index) {
                                 </span>
                             </div>
                         </div>
-                    </template>
-                </draggable>
+
             </div>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">

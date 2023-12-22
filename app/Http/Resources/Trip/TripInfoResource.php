@@ -15,10 +15,11 @@ class TripInfoResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->name,
+            'trip_info'=>['id'=>$this->id,'slug'=>$this->slug,'name'=>$this->name],
             'order' => $this->order,
+            'value'=>null,
         ];
     }
 }

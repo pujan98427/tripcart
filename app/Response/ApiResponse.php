@@ -22,6 +22,21 @@ class ApiResponse
             'data' => $data,
             'message' => $message
         ], $statusCode);
+    }/**
+     * Generate a successful JSON response.
+     *
+     * @param  object  $data  The data to be included in the response.
+     * @param  string|null  $message  The message to be included in the response.
+     * @param  int  $statusCode  The HTTP status code of the response.
+     * @return JsonResponse
+     */
+    public static function successObject($data, string $message = null, int $statusCode = Response::HTTP_OK): JsonResponse
+    {
+        return response()->json([
+            'status' => 'success',
+            'data' => $data,
+            'message' => $message
+        ], $statusCode);
     }
 
     /**
