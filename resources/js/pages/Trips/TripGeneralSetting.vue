@@ -365,7 +365,7 @@ onUnmounted(() => {
                             <div v-if="showDropdown"
                                 class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full  left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
                                 <div class="" v-for="(destination) in savedDestinations">
-                                    <div class="flex items-center p-4 hover:bg-grey-50 rounded-t-md"
+                                    <div class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
                                         :class="destination.child_destinations.length > 0 ? 'border-b border-gray-200' : ''">
                                         <span class="inline-flex items-center">
                                             <input class="hidden simple-checkbox" type="checkbox"
@@ -380,7 +380,7 @@ onUnmounted(() => {
                                         </label>
                                     </div>
 
-                                    <div class="flex items-center my-1  mx-4 py-4 px-4 hover:bg-grey-50 rounded-md "
+                                    <div class="flex items-center my-1  mx-4 py-4 px-4 hover:bg-gray-50 rounded-md "
                                         v-if="destination.child_destinations.length > 0"
                                         v-for="(child) in destination.child_destinations">
                                         <span class="flex items-center">
