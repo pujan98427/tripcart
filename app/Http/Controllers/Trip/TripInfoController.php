@@ -31,7 +31,7 @@ class TripInfoController extends Controller
     }
     public function store(string $slug, TripInfoRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->first();
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
@@ -39,7 +39,11 @@ class TripInfoController extends Controller
 
         $index = 1;
         foreach ($request->infos as $info) {
-            UserTripInfo::create([
+            UserTripInfo::updateOrCreate([
+                'trip_id' => $trip->id,
+                'infoable_id' => $info['id'],
+                'infoable_type' => CustomTripInfo::class,
+            ],[
                 'trip_id' => $trip->id,
                 'infoable_id' => $info['id'],
                 'infoable_type' => CustomTripInfo::class,
@@ -48,7 +52,6 @@ class TripInfoController extends Controller
             ]);
             $index++;
         }
-
 
         return ApiResponse::created('Trip Info created successfully');
     }
