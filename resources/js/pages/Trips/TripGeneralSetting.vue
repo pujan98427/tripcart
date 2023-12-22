@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted,onUnmounted, ref, watch, h,resolveComponent } from "vue";
+import { computed, onMounted,onUnmounted, ref, watch, h } from "vue";
 import Input from '@/components/Input.vue';
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import SelectField from '@/components/SelectField.vue';
-import MultiSelectField from '@/components/MultiSelectField.vue';
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
@@ -252,14 +251,7 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-vSelect.props.components.default = () => ({
-  Deselect: {
-    render: () => h('span', { class: 'text-base-50' }, CrossSvg),
-  },
-  OpenIndicator: {
-    render: () => h('span', { class: 'text-base-50' }, ChevronDownSvg),
-  },
-});
+
 
 </script>
 <template>
@@ -329,11 +321,12 @@ vSelect.props.components.default = () => ({
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
                             <Input type="number"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs  [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :inputPadding="true" 
                                 v-model='rangeSlider[0]' />
                             <Slider id="title-size" v-model="rangeSlider"></Slider>
                             <Input type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs  py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
+                                :inputPadding="true" 
                                 v-model='rangeSlider[1]' />
                         </div>
 
@@ -342,7 +335,7 @@ vSelect.props.components.default = () => ({
                     <!-- field  -->
                     <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5  ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Destination</label>
+                            <label for="email_address" class="text-sm font-semibold text-base-100">Destination</label>
                             <span class="inline-block text-base-50">
                                 <HelpToolSvg />
                             </span>
@@ -352,7 +345,7 @@ vSelect.props.components.default = () => ({
                                 class="w-full border border-gray-200   destinationInput rounded-md text-left customFocus "
                                 :class="generalTrip.destinations.length <= 0 ? 'p-3' : 'p-1'">
                                 
-                                <p v-if="generalTrip.destinations.length <= 0" class="text-gray-400 text-sm font-normal">
+                                <p v-if="generalTrip.destinations.length <= 0" class="text-base-40 text-sm font-normal">
                                     Choose Destination</p>
                                 <p v-else class="">
                                     <span
