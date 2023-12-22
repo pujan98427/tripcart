@@ -575,3 +575,41 @@ option[disabled]:not([value="null"]) {
     font-weight: 500;
     font-size: 14px;
 }
+
+
+// v select
+.vs__dropdown-toggle{
+    --vs-dropdown-option--active-bg:#31B4C4;
+    --vs-border-color:#DCDFEA;
+}
+.vs__dropdown-toggle  {
+    padding: 0 !important;
+}
+.vs__search,.vs__dropdown-toggle .vs__search:focus{
+    margin:0 !important;
+    padding:9px 16px !important;
+    outline: none !important;
+    box-shadow:none !important;
+}
+.vs__selected{
+    --vs-border-radius:6px;
+    --vs-selected-bg:#EFF1F5;
+    --vs-selected-color:#111322;
+    border:0 !important;
+    padding: 3px 8px !important;
+    line-height:1.2 !important;
+    margin: 0.25rem !important;
+    display: inline-flex;
+    @apply text-xs  gap-1 font-medium  hover:bg-primary-100 hover:text-white;
+    &:hover{
+        .vs__deselect{
+            --vs-controls-color:#fff;
+        }
+    }
+}
+.vs__dropdown-menu{
+    --vs-dropdown-option--active-bg:#31B4C4;
+    li{
+        @apply text-sm font-medium;
+    }
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted,onUnmounted, ref, watch, h,resolveComponent } from "vue";
 import Input from '@/components/Input.vue';
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -227,6 +227,7 @@ const clickHandler = computed(() => {
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
 }
+
 function toggleDestinationModal() {
     newDestinationModal.value = !newDestinationModal.value;
 }
@@ -238,7 +239,27 @@ function closeModal() {
     document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
 }
+const emitAfterClickOutside = (event) => {
+    if (!event.target.closest(".select-dropdown") &&!event.target.closest(".destinationInput")) {
+        showDropdown.value = false;
+    }
+};
+onMounted(() => {
+   
+    window.addEventListener("click", emitAfterClickOutside, false);
+});
 
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
+vSelect.props.components.default = () => ({
+  Deselect: {
+    render: () => h('span', { class: 'text-base-50' }, CrossSvg),
+  },
+  OpenIndicator: {
+    render: () => h('span', { class: 'text-base-50' }, ChevronDownSvg),
+  },
+});
 
 </script>
 <template>
@@ -328,7 +349,9 @@ function closeModal() {
                         </div>
                         <div class="flex-1  relative">
                             <button type="button" @click="toggleDropdown"
-                                class="w-full border border-gray-200 p-3   rounded-md text-left customFocus ">
+                                class="w-full border border-gray-200   destinationInput rounded-md text-left customFocus "
+                                :class="generalTrip.destinations.length <= 0 ? 'p-3' : 'p-1'">
+                                
                                 <p v-if="generalTrip.destinations.length <= 0" class="text-gray-400 text-sm font-normal">
                                     Choose Destination</p>
                                 <p v-else class="">
@@ -347,7 +370,7 @@ function closeModal() {
                             </button>
 
                             <div v-if="showDropdown"
-                                class="overflow-y-auto overflow-x-hidden small-scroll absolute top-full  left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
+                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full  left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
                                 <div class="" v-for="(destination) in savedDestinations">
                                     <div class="flex items-center p-4 hover:bg-grey-50 rounded-t-md"
                                         :class="destination.child_destinations.length > 0 ? 'border-b border-gray-200' : ''">
@@ -545,3 +568,6 @@ function closeModal() {
 
     </Modal>
 </template>
+<style>
+
+</style>
