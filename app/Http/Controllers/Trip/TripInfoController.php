@@ -16,20 +16,22 @@ use App\Http\Resources\Trip\SavedTripInfoResource;
 
 class TripInfoController extends Controller
 {
-    public function index(Request $request)
+    public function index(string $slug,Request $request)
     {
-        $savedTripInfos = [];
-        if ($request->trip_slug) {
-            $trip = Trip::whereSlug($request->trip_slug)->first();
-            $savedInfos = UserTripInfo::where('user_id', auth()->user()->id)->where('trip_id',$trip->id)->orderBy('order')->get();
-            $savedTripInfos = SavedTripInfoResource::collection($savedInfos);
+        $tripInfos = [];
+        if ($slug) {
+            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->first()){
+                $savedInfos = UserTripInfo::where('trip_id',$trip->id)->orderBy('order')->get();
+                $tripInfos = SavedTripInfoResource::collection($savedInfos);
+            }
+        }else{
+            $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get());
         }
-        $tripInfos = CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get();
-        return ApiResponse::success(['savedTripInfos' => $savedTripInfos, 'trip_infos' => TripInfoResource::collection($tripInfos)],'Trip Info created successfully');
+        return ApiResponse::successObject($tripInfos,'Trip Info fetched successfully');
     }
     public function store(string $slug, TripInfoRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->first();
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
@@ -37,7 +39,11 @@ class TripInfoController extends Controller
 
         $index = 1;
         foreach ($request->infos as $info) {
-            UserTripInfo::create([
+            UserTripInfo::updateOrCreate([
+                'trip_id' => $trip->id,
+                'infoable_id' => $info['id'],
+                'infoable_type' => CustomTripInfo::class,
+            ],[
                 'trip_id' => $trip->id,
                 'infoable_id' => $info['id'],
                 'infoable_type' => CustomTripInfo::class,
@@ -46,7 +52,6 @@ class TripInfoController extends Controller
             ]);
             $index++;
         }
-
 
         return ApiResponse::created('Trip Info created successfully');
     }
