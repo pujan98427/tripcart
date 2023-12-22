@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('name');
             $table->integer('order')->default(1);
+            $table->string('icon')->nullable();
+            $table->string('type')->nullable();
+            $table->string('placeholder')->nullable();
             $table->timestamps();
         });
     }
