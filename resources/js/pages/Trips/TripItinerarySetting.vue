@@ -5,24 +5,23 @@ import Input from '@/components/Input.vue';
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import CheckBox from "@/components/CheckBox.vue";
-import { onMounted, ref } from "vue";
+import {onMounted, ref} from "vue";
 import ValidationError from "@/components/ValidationError.vue";
-import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { useTripStore } from '@/store/useTripStore';
-import { storeToRefs } from "pinia";
-import { useRouter } from "vue-router";
+import {createToaster} from "@/toast";
+import axios, {AxiosError, AxiosResponse} from "axios";
+import {useTripStore} from '@/store/useTripStore';
+import {storeToRefs} from "pinia";
+import {useRouter} from "vue-router";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
-const { itinerariesList, generalTrip } = storeToRefs(tripStore);
+const {itinerariesList, generalTrip} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
 
 interface validationErrorInterface {
-    itinerary_title: Array<string>;
     title: Array<string>;
     day: Array<string>;
     accommodation: Array<string>;
@@ -31,12 +30,19 @@ interface validationErrorInterface {
 }
 
 const validationErrors = ref<validationErrorInterface>({
-    itinerary_title: [],
     title: [],
     day: [],
     accommodation: [],
     description: [],
     meals: [],
+});
+
+interface validationTitleErrorInterface {
+    itinerary_title: Array<string>;
+}
+
+const validationTitleErrors = ref<validationTitleErrorInterface>({
+    itinerary_title: [],
 });
 
 const mealList = ref([]);
@@ -74,7 +80,6 @@ const removeItinerary = (key) => {
 
 const resetValidationErrors = () => {
     validationErrors.value = {
-        itinerary_title: [],
         title: [],
         day: [],
         accommodation: [],
@@ -110,24 +115,28 @@ const toggleMealSelection = (itinerary, mealId) => {
 };
 
 const saveItineraries = () => {
-    resetValidationErrors();
-
-    if (["", null, undefined].includes(tripSlug)) return toast.error("Please save trip first before saving itineraries");
-
-    axios
-        .post(`/api/v1/trip/${tripSlug}/itineraries`, {
-            itineraries_title: generalTrip.value.itinerary_title,
-            itineraries: itinerariesList.value
-        })
-        .then((response: AxiosResponse) => {
-            toast.success("Itineraries saved successfully");
-            router.push({ name: 'trip-include-exclude' });
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error("Unable to save itineraries")
-            validationErrors.value = error.response.data.errors;
-        });
+    axios.post(`/api/v1/trip/${tripSlug}/update-itinerary-title`, {
+        itinerary_title: generalTrip.value.itinerary_title
+    }).then((response: AxiosResponse) => {
+        axios
+            .post(`/api/v1/trip/${tripSlug}/itineraries`, {
+                itineraries_title: generalTrip.value.itinerary_title,
+                itineraries: itinerariesList.value
+            })
+            .then((response: AxiosResponse) => {
+                toast.success("Itineraries saved successfully");
+              //  router.push({name: 'trip-include-exclude'});
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error("Unable to save itineraries")
+                validationErrors.value = error.response.data.errors;
+            });
+    }).catch((error: AxiosError) => {
+        // @ts-expect-error
+        toast.error("Unable to save itinerary title")
+        validationTitleErrors.value = error.response.data.errors;
+    });
 }
 
 </script>
@@ -139,7 +148,7 @@ const saveItineraries = () => {
                 <div class=" ">
                     <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
                            contenteditable="" v-model="generalTrip.itinerary_title">
-                    <ValidationError :errors="validationErrors.itinerary_title" />
+                    <ValidationError :errors="validationTitleErrors.itinerary_title"/>
 
                     <div class="border-b border-base-20 mb-4"></div>
                 </div>
@@ -151,7 +160,7 @@ const saveItineraries = () => {
                             <div class=" inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500">Day</label>
                                 <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
+                                    <HelpToolSvg/>
                                 </span>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -159,8 +168,8 @@ const saveItineraries = () => {
                                 <div class="border-b border-base-20 pb-4"></div>
                                 <div class="">
                                     <div class="">
-                                        <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day" />
-                                        <ValidationError :errors="getError(index, 'day')" field="day" />
+                                        <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day"/>
+                                        <ValidationError :errors="getError(index, 'day')" field="day"/>
                                     </div>
                                 </div>
 
@@ -170,20 +179,20 @@ const saveItineraries = () => {
                             <div class="flex  gap-4">
                                 <div class="w-full">
                                     <input class="text-base text-base-100 font-medium  p-1 w-full" contenteditable=""
-                                        placeholder="Untitled" v-model="itinerariesList[index].title">
-                                    <ValidationError :errors="getError(index, 'title')" field="title" />
+                                           placeholder="Untitled" v-model="itinerariesList[index].title">
+                                    <ValidationError :errors="getError(index, 'title')" field="title"/>
 
                                 </div>
 
                                 <button type="button" @click="removeItinerary(itinerary.key)"
-                                    class="text-alert-red hover:text-alert-red/80" v-if="index !== 0">
-                                    <DeleteSvg />
+                                        class="text-alert-red hover:text-alert-red/80" v-if="index !== 0">
+                                    <DeleteSvg/>
                                 </button>
                             </div>
                             <div class="  mb-6 border-t border-base-20 mt-4 mr-9"></div>
 
-                            <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description" />
-                            <ValidationError :errors="getError(index, 'description')" field="description" />
+                            <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/>
+                            <ValidationError :errors="getError(index, 'description')" field="description"/>
 
                             <div class="  my-6 border-t border-base-20  "></div>
                             <div class="space-y-6">
@@ -193,13 +202,13 @@ const saveItineraries = () => {
                                         <label for="email_address" class="text-sm font-semibold text-base-500">
                                             Accommodation</label>
                                         <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
+                                            <HelpToolSvg/>
                                         </span>
                                     </div>
                                     <div class="flex items-center gap-1.5 flex-1">
                                         <Input type="text" placeholder="Write you text..." class="w-full"
-                                            v-model="itinerariesList[index].accommodation" />
-                                        <ValidationError :errors="getError(index, 'accommodation')" field="accommodation" />
+                                               v-model="itinerariesList[index].accommodation"/>
+                                        <ValidationError :errors="getError(index, 'accommodation')" field="accommodation"/>
                                     </div>
                                 </div>
                                 <!-- field -->
@@ -208,7 +217,7 @@ const saveItineraries = () => {
                                         <label for="email_address" class="text-sm font-semibold text-base-500">
                                             Meals</label>
                                         <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
+                                            <HelpToolSvg/>
                                         </span>
                                     </div>
                                     <div class="flex items-center gap-1.5 flex-1">
@@ -216,9 +225,9 @@ const saveItineraries = () => {
                                             <div class="space-y-5">
                                                 <div class="flex gap-8 items-center">
                                                     <CheckBox v-for="meal in mealList" :key="meal.id" :label="meal.name"
-                                                        :value="itinerary.meals.indexOf(meal.id) !== -1"
-                                                        @input="() => toggleMealSelection(itinerary, meal.id)" />
-                                                    <ValidationError :errors="getError(index, 'meals')" field="meals" />
+                                                              :value="itinerary.meals.indexOf(meal.id) !== -1"
+                                                              @input="() => toggleMealSelection(itinerary, meal.id)"/>
+                                                    <ValidationError :errors="getError(index, 'meals')" field="meals"/>
 
                                                     <!--   TODO: make select all work   -->
                                                     <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
@@ -253,7 +262,7 @@ const saveItineraries = () => {
                 <div class="flex items-center gap-4 mt-6">
                     <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addItinerary">
                         <span class="inline-flex">
-                            <AddSvg />
+                            <AddSvg/>
                         </span>
                         Add Itinerary
                     </ButtonOutline>
@@ -264,8 +273,8 @@ const saveItineraries = () => {
                 </div>
 
 
-
             </div>
 
         </form>
-    </div></template>
+    </div>
+</template>

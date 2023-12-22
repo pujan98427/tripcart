@@ -11,9 +11,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     const generalTrip = ref({
         name: '',
         slug: '',
-        duration_value_day: null,
+        duration_value_day: "1",
         duration_type: 'Day',
-        age_range: [20, 40],
+        age_range: [0, 0],
         destinations: [],
         activities: [],
         video_url: '',
@@ -28,7 +28,7 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     const setOldSlug = (slug) => {
         oldSlug.value = slug;
-    }
+    };
 
     const getOldSlug = computed(() => {
         return oldSlug.value;
@@ -103,6 +103,7 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Pricing
      */
     const pricing = ref([]);
+    const discounts = ref([]);
 
     function savePricing() {
         return new Promise(async (resolve, reject) => {
@@ -134,22 +135,17 @@ export const useTripStore = defineStore('useTripStore', () => {
     ]);
 
     function fetchInfos() {
-        let slug = generalTrip.value.slug
-            ? generalTrip.value.slug
-            : 'dasia-senger';
-        axios.get(`/api/v1/trip/${slug}/get-trip-info`).then((response) => {
+
+        axios.get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`).then((response) => {
             infos.value = response.data.data;
         });
     }
 
     function saveInfo() {
-        let slug = generalTrip.value.slug
-            ? generalTrip.value.slug
-            : 'dasia-senger';
         return new Promise(async (resolve, reject) => {
             try {
                 const response = await axios.post(
-                    `/api/v1/trip/${slug}/save-trip-info`,
+                    `/api/v1/trip/${generalTrip.value.slug}/save-trip-info`,
                     {
                         infos: infos.value,
                     },
@@ -174,6 +170,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         setOldSlug,
         getOldSlug,
         pricing,
+        discounts,
         savePricing,
         infos,
         saveInfo,

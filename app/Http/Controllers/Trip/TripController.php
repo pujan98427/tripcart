@@ -31,30 +31,11 @@ class TripController extends Controller
 
     public function store(TripRequest $request): JsonResponse
     {
-        $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
-
-        $activityIds = [];
-
-        foreach ($activities as $activity) {
-            if (isset($activity['id'])) {
-                $activityIds[] = $activity['id'];
-            } else {
-                $newActivity = TripActivity::firstOrCreate(
-                    ['name' => $activity['label'], 'user_id' => auth()->id()],
-                    ['slug' => Str::slugify(TripActivity::class, $activity['label'])]
-                );
-                $activityIds[] = $newActivity->id;
-            }
-        }
-
-        $destinations = explode(',', $request->destinations);
+        $validatedData = $request->validated();
 
         try {
-            $validatedData = $request->validated();
-            $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
-            $trip = auth()->user()?->trips()->create($validatedData);
-            $trip->activities()->attach($activityIds);
-          //  $trip->destinations()->attach($destinations);
+            auth()->user()?->trips()->create($validatedData);
+
             return ApiResponse::created('Trip created successfully');
 
         } catch (\Exception $e) {
@@ -64,13 +45,34 @@ class TripController extends Controller
 
     public function update(TripRequest $request, Trip $trip): JsonResponse
     {
-        $activityIds = explode(',', $request->activities);
         $validatedData = $request->validated();
+        $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
 
-        $trip->update($validatedData);
-        $trip->activities()->sync($activityIds);
+        try {
+            if($request->has('activities')){
+                $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
 
-        return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
+                $activityIds = [];
+
+                foreach ($activities as $activity) {
+                    if (isset($activity['id'])) {
+                        $activityIds[] = $activity['id'];
+                    } else {
+                        $newActivity = TripActivity::firstOrCreate(
+                            ['name' => $activity['label'], 'user_id' => auth()->id()],
+                            ['slug' => Str::slugify(TripActivity::class, $activity['label'])]
+                        );
+                        $activityIds[] = $newActivity->id;
+                    }
+                }
+                $trip->activities()->sync($activityIds);
+            }
+            $trip->update($validatedData);
+            return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
+
+        }catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     public function destroy(Trip $trip): JsonResponse

@@ -16,16 +16,14 @@ return new class extends Migration {
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('duration_type')->default(DurationType::DAY->value);
-            $table->unsignedInteger('duration_value_day');
-            $table->unsignedInteger('duration_value_night')->nullable();
+            $table->unsignedInteger('duration_value_day')->nullable();
             $table->dateTime('starting_date_time')->nullable();
             $table->json('age_range')->nullable();
-            $table->boolean('has_cut_off')->default(false);
-            $table->dateTime('cut_off_date_time')->nullable();
             $table->text('video_url')->nullable();
             $table->longText('description')->nullable();
             $table->boolean('is_active')->default(true);
             $table->string('itinerary_title')->nullable();
+            $table->boolean('initial_factory')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->softDeletes();
             $table->timestamps();

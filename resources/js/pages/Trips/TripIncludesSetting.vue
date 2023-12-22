@@ -30,7 +30,6 @@ const validationError = ref<validationErrorInterface>({
 });
 
 const createIncludeExcludes = () => {
-   if (["", null, undefined].includes(tripSlug)) return toast.error("Please save trip first before saving includes-excludes");
     axios
         .post(`/api/v1/trip/${tripSlug}/includes-excludes`, includesExcludes.value)
         .then((response: AxiosResponse) => {

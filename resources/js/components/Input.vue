@@ -3,6 +3,7 @@ interface PropsInterface {
     placeholder?: string;
     type?: string;
     modelValue?: string;
+    inputPadding?: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -15,7 +16,8 @@ defineEmits(['update:modelValue']);
 
 <template>
     <input
-        class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+        class="rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+        :class="inputPadding? '' : 'py-2.5 px-4'"
         :type="props.type"
         :placeholder="props.placeholder"
         v-bind="$attrs"

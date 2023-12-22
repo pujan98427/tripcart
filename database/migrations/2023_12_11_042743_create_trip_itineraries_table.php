@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('trip_itineraries', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->string('slug')->unique();
+            $table->string('title')->nullable();
+            $table->string('slug')->nullable()->unique();
             $table->string('day')->nullable();
             $table->string('accommodation')->nullable();
             $table->text('description')->nullable();

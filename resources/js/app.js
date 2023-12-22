@@ -1,11 +1,17 @@
 import './bootstrap';
 
-import {createApp} from 'vue';
+import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router/router.js';
-import {createPinia} from 'pinia';
+import { createPinia } from 'pinia';
+import { createI18n } from 'vue-i18n';
 
 const pinia = createPinia();
+const i18n = createI18n({
+    legacy: false,
+    locale: 'en',
+    fallbackLocale: 'en',
+});
 
 const app = createApp(App);
-app.use(pinia).use(router).mount('#app');
+app.use(pinia).use(router).use(i18n).mount('#app');
