@@ -66,6 +66,10 @@ async function fetchCategories() {
     try {
         const response = await axios.get('/api/v1/travel/categories');
         categories.value = response.data.data;
+        categories.value.unshift({
+            title: 'Select a category',
+            slug: ''
+        });
     } catch (error) {
         console.log(error);
     }
