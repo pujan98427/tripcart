@@ -22,8 +22,8 @@ class TripInfoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'infos.*.value' => ['required', 'string', 'max:255'],
-            'infos.*.order' => ['required', 'integer'],
+            'infos.*.value' => ['nullable', 'string', 'max:255','min:3'],
+            'infos.*.order' => ['nullable', 'integer'],
         ];
     }
 

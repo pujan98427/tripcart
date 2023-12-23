@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted,onUnmounted, ref, watch, h } from "vue";
 import Input from '@/components/Input.vue';
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import SelectField from '@/components/SelectField.vue';
-import MultiSelectField from '@/components/MultiSelectField.vue';
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
@@ -237,6 +236,7 @@ const clickHandler = computed(() => {
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
 }
+
 function toggleDestinationModal() {
     newDestinationModal.value = !newDestinationModal.value;
 }
@@ -248,6 +248,19 @@ function closeModal() {
     document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
 }
+const emitAfterClickOutside = (event) => {
+    if (!event.target.closest(".select-dropdown") &&!event.target.closest(".destinationInput")) {
+        showDropdown.value = false;
+    }
+};
+onMounted(() => {
+   
+    window.addEventListener("click", emitAfterClickOutside, false);
+});
+
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 
 </script>
 <template>
@@ -317,12 +330,13 @@ function closeModal() {
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
                             <Input type="number"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                   v-model='generalTrip.age_range[0]'/>
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs  [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :inputPadding="true" 
+                                v-model='generalTrip.age_range[0]' />
                             <Slider id="title-size" v-model="generalTrip.age_range"></Slider>
                             <Input type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs  py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                   v-model='generalTrip.age_range[1]'/>
+                                :inputPadding="true" 
+                                v-model='generalTrip.age_range[1]' />
                         </div>
 
                     </div>
@@ -330,15 +344,17 @@ function closeModal() {
                     <!-- field  -->
                     <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5  ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Destination</label>
+                            <label for="email_address" class="text-sm font-semibold text-base-100">Destination</label>
                             <span class="inline-block text-base-50">
                                 <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex-1  relative">
                             <button type="button" @click="toggleDropdown"
-                                class="w-full border border-gray-200 p-3   rounded-md text-left customFocus ">
-                                <p v-if="generalTrip.destinations.length <= 0" class="text-gray-400 text-sm font-normal">
+                                class="w-full border border-gray-200   destinationInput rounded-md text-left customFocus "
+                                :class="generalTrip.destinations.length <= 0 ? 'p-3' : 'p-1'">
+                                
+                                <p v-if="generalTrip.destinations.length <= 0" class="text-base-40 text-sm font-normal">
                                     Choose Destination</p>
                                 <p v-else class="">
                                     <span
@@ -356,9 +372,9 @@ function closeModal() {
                             </button>
 
                             <div v-if="showDropdown"
-                                class="overflow-y-auto overflow-x-hidden small-scroll absolute top-full  left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
+                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full  left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
                                 <div class="" v-for="(destination) in savedDestinations">
-                                    <div class="flex items-center p-4 hover:bg-grey-50 rounded-t-md"
+                                    <div class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
                                         :class="destination.child_destinations.length > 0 ? 'border-b border-gray-200' : ''">
                                         <span class="inline-flex items-center">
                                             <input class="hidden simple-checkbox" type="checkbox"
@@ -373,7 +389,7 @@ function closeModal() {
                                         </label>
                                     </div>
 
-                                    <div class="flex items-center my-1  mx-4 py-4 px-4 hover:bg-grey-50 rounded-md "
+                                    <div class="flex items-center my-1  mx-4 py-4 px-4 hover:bg-gray-50 rounded-md "
                                         v-if="destination.child_destinations.length > 0"
                                         v-for="(child) in destination.child_destinations">
                                         <span class="flex items-center">
@@ -552,3 +568,6 @@ function closeModal() {
         </div>
     </Modal>
 </template>
+<style>
+
+</style>

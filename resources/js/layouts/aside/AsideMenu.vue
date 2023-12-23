@@ -90,6 +90,20 @@ const model = ref([
             },
         ],
     },
+    {
+        label: '',
+        items:[
+            {
+                label: 'Settings',
+                icon: '',
+                items: [{
+                    label: 'Permalink',
+                    icon: '',
+                    to: '/settings/permalink',
+                }],
+            }
+        ],
+    }
 ]);
 </script>
 

@@ -1,23 +1,18 @@
-<script setup>
-const props = defineProps({
-    modelValue: {
-        type: [String, Object],
-    },
-    name: {
-        type: String,
-        required: false,
-    },
+<script setup lang="ts">
+interface PropsInterface {
+    modelValue: string | object;
+    name?: string;
+    value?: string;
+}
 
-    value: {
-        type: String,
-        required: false,
-        default: "yes",
-    },
+const props = withDefaults(defineProps<PropsInterface>(), {
+    value: 'yes',
 });
-const emit = defineEmits(["update:modelValue"]);
+
+const emit = defineEmits(['update:modelValue']);
 
 function emitValue() {
-    emit("update:modelValue", props.value);
+    emit('update:modelValue', props.value);
 }
 
 const elementId = Math.random().toString(36).slice(2);
@@ -36,12 +31,9 @@ const elementId = Math.random().toString(36).slice(2);
         />
         <label
             :for="elementId"
-            class="inline-block cursor-pointer text-sm  font-medium text-base-100"
-            
-            >
+            class="inline-block cursor-pointer text-sm font-medium text-base-100"
+        >
             <slot></slot>
         </label>
     </span>
 </template>
-
-    

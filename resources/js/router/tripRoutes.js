@@ -110,4 +110,12 @@ export default [
             title: 'Trip Map',
         },
     },
+    {
+        path: '/settings/permalink',
+        name: 'permalink',
+        component: importFromTripsDir('Setting','Permalink'),
+        meta: {
+            title: 'Permalink',
+        }
+    }
 ];

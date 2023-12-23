@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController, TripInfoController};
+use App\Http\Controllers\PermalinkController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,7 +30,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/force-delete', [TripController::class, 'forceDelete']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-    Route::apiResource('trips', TripController::class);
+    Route::apiResource('trips', TripController::class)->except('show');
+    
+    Route::get('get-permalinks', [PermalinkController::class, 'index']);
+    Route::put('permalinks', [PermalinkController::class, 'update']);
 
     Route::prefix('trip')->group(function () {
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
