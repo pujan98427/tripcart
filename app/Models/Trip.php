@@ -24,6 +24,7 @@ class Trip extends Model
         'age_range',
         'description',
         'is_active',
+        'video_url',
         'itinerary_title',
         'user_id',
     ];

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
+use App\Http\Resources\Trip\TripItineraryResource;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
@@ -88,10 +89,19 @@ class ItineraryController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-        
+
         $trip->update(['itinerary_title' => $request->itinerary_title]);
 
         return ApiResponse::created('Itinerary title updated successfully', Response::HTTP_OK);
+    }
+
+    public function getTripItineraries(string $tripSlug): JsonResponse
+    {
+        $trip = Trip::whereSlug($tripSlug)->first();
+
+        return ApiResponse::success([
+            'trip_itineraries' => TripItineraryResource::collection($trip->itineraries()->get())
+        ]);
     }
 }
 

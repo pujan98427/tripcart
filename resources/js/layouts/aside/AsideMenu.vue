@@ -19,7 +19,7 @@ const model = ref([
                     {
                         label: 'All Trips',
                         icon: DashboardSvg,
-                        to: '/auth/error',
+                        to: '/trips',
                     },
                     {
                         label: 'Add New',

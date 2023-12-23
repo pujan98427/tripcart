@@ -29,25 +29,35 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/force-delete', [TripController::class, 'forceDelete']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-    Route::apiResource('trips', TripController::class)->except('show');
+    Route::apiResource('trips', TripController::class);
 
     Route::prefix('trip')->group(function () {
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
         Route::apiResource('destinations', DestinationController::class);
+
         Route::apiResource('activities', ActivityController::class);
+
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
 
     Route::prefix('trip/{slug}')->group(function () {
         Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
+        Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');
+
+        Route::get('get-trip-include-exclude', [IncludeExcludeController::class, 'getTripIncludeExclude']);
         Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
+
         Route::apiResource('faqs', FaqController::class)->except('show');
+
         Route::apiResource('maps', MapController::class)->only('store');
+
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
+
         Route::apiResource('prices', PriceController::class);
     });
 });

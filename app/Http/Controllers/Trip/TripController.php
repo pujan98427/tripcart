@@ -6,6 +6,7 @@ use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
+use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
@@ -18,9 +19,10 @@ class TripController extends Controller
     public function index(): JsonResponse
     {
         $trips = Trip::query()
-            ->select(['name', 'slug', 'duration_type', 'duration_value', 'starting_date_time', 'age_range', 'has_cut_off', 'cut_off_date_time'])
+            ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range'])
             ->whereUserId(auth()->id())
             ->whereIsActive(true)
+            ->whereInitialFactory(false)
             ->latest()
             ->get();
 
@@ -46,7 +48,6 @@ class TripController extends Controller
     public function update(TripRequest $request, Trip $trip): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(Trip::class, $validatedData['slug']);
 
         try {
             if($request->has('activities')){
@@ -73,6 +74,14 @@ class TripController extends Controller
         }catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
+    }
+
+    public function show(Trip $trip): JsonResponse
+    {
+        $trip->load(['activities', 'destinations']);
+        return ApiResponse::success([
+            'trip' => new TripSingleResource($trip)
+        ]);
     }
 
     public function destroy(Trip $trip): JsonResponse

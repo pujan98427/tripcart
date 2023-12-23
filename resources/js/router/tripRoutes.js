@@ -63,11 +63,27 @@ export default [
         },
     },
     {
+        path: '/trips',
+        name: 'trips-list',
+        component: importFromTrips('TripsList'),
+        meta: {
+            title: 'All Trips',
+        },
+    },
+    {
         path: '/trips/create',
         name: 'trips-create',
         component: importFromTrips('Create'),
         meta: {
             title: 'Create Trips',
+        },
+    },
+    {
+        path: '/trips/edit/:slug',
+        name: 'trips-edit',
+        component: importFromTrips('TripGeneralSetting'),
+        meta: {
+            title: 'Edit Trips',
         },
     },
     {

@@ -51,6 +51,7 @@ const selectedMeals = ref([]);
 
 onMounted(() => {
     fetchMeals();
+    fetchTripItineraries();
 });
 
 const fetchMeals = () => {
@@ -125,7 +126,7 @@ const saveItineraries = () => {
             })
             .then((response: AxiosResponse) => {
                 toast.success("Itineraries saved successfully");
-              //  router.push({name: 'trip-include-exclude'});
+                router.push({name: 'trip-include-exclude'});
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error
@@ -137,6 +138,19 @@ const saveItineraries = () => {
         toast.error("Unable to save itinerary title")
         validationTitleErrors.value = error.response.data.errors;
     });
+}
+
+const fetchTripItineraries = () => {
+    //TODO: make checkbox work like Submission.vue
+    axios
+        .get(`/api/v1/trip/untitled-trip-21661/get-trip-itineraries`)
+        .then((response: AxiosResponse) => {
+            itinerariesList.value = response.data.data.trip_itineraries
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error("Unable to fetch itineraries")
+        });
 }
 
 </script>
@@ -230,7 +244,7 @@ const saveItineraries = () => {
                                                     <ValidationError :errors="getError(index, 'meals')" field="meals"/>
 
                                                     <!--   TODO: make select all work   -->
-                                                    <!--   <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
+<!--                                                       <Button classes="px-6" @click="() => selectAllMeals(itinerary)">select all</Button>-->
                                                 </div>
                                             </div>
                                         </fieldset>

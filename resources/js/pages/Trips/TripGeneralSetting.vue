@@ -16,19 +16,20 @@ import "vue-select/dist/vue-select.css";
 import vSelect from 'vue-select'
 import { storeToRefs } from 'pinia';
 import { useTripStore } from '@/store/useTripStore';
-import { useRouter } from "vue-router";
+import {useRoute, useRouter} from "vue-router";
 import Slider from '@vueform/slider';
 import "@vueform/slider/themes/default.css";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import Modal from "@/components/Modal.vue";
+import {route} from "vue-router";
 
-const rangeSlider = ref([20, 40]);
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
+const route = useRoute();
 const activitiesData = ref([]);
 
 const toast = createToaster();
@@ -44,7 +45,11 @@ onMounted(() => {
     getDurations();
     getActivities();
     getParentAndChildDestinations();
-    saveInitialTripSetting();
+    if (typeof route.params.slug === 'undefined') {
+        saveInitialTripSetting();
+    }else{
+        getTripData();
+    }
 });
 
 interface activityInterface {
@@ -63,8 +68,6 @@ interface validationErrorsInterface {
     duration_value_day: Array<string>;
     starting_date_time: Array<string>;
     age_range: Array<string>;
-    has_cut_off: Array<string>;
-    cut_off_date_time: Array<string>;
     description: Array<string>;
     activities: Array<string>;
     video_url: Array<string>;
@@ -78,8 +81,6 @@ const validationErrors = ref<validationErrorsInterface>({
     duration_value_day: [],
     starting_date_time: [],
     age_range: [],
-    has_cut_off: [],
-    cut_off_date_time: [],
     description: [],
     activities: [],
     video_url: [],
@@ -110,7 +111,6 @@ const getActivities = () => {
         });
 }
 
-
 const getParentAndChildDestinations = (): void => {
     axios.get("/api/v1/trip/get-parent-and-child-destinations")
         .then((response) => {
@@ -134,18 +134,17 @@ const saveInitialTripSetting = (): void => {
             .then((response: AxiosResponse) => {
                 generalTrip.value.name = name;
                 generalTrip.value.slug = slug;
-                tripStore.setOldSlug(generalTrip.value.slug);
+                tripStore.setOldSlug(slug);
 
             })
             .catch((error: AxiosError) => {
+                console.log(error.response)
                 toast.error("Unable to create initial trip");
             });
     }
 }
 
 const saveTrip = (method: 'POST' | 'PUT') => {
-
-    // const activityIds = generalTrip.value.activities.map((activity) => activity.id)
 
     const form = new FormData();
     if (method === 'PUT') {
@@ -183,6 +182,18 @@ const saveTrip = (method: 'POST' | 'PUT') => {
         });
 }
 
+const getTripData = (): void => {
+    axios
+        .get(`/api/v1/trips/${route.params.slug}`)
+        .then((response: AxiosResponse) => {
+            tripStore.setOldSlug(route.params.slug);
+            generalTrip.value = response.data.data.trip;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error("Unable to fetch trip data");
+        })
+}
 // may need to use later after requirement change !!
 /*const createTrip = (): void => {
     saveTrip('POST');
@@ -223,7 +234,6 @@ const clickHandler = computed(() => {
     return (tripSlug == "") ? updateTrip : updateTrip;
 });
 
-
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
 }
@@ -238,7 +248,6 @@ function closeModal() {
     document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
 }
-
 
 </script>
 <template>
@@ -265,7 +274,7 @@ function closeModal() {
                         <div class="flex items-center flex-1">
                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                 value="https://travelsaas.com" readonly />
-                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" :value="generalTrip.slug"
+                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]"
                                 v-model="generalTrip.slug" />
                             <span class="inline-block text-base-50 ml-1.5">
                                 <EditSvg />
@@ -309,11 +318,11 @@ function closeModal() {
                         <div class="flex-1 flex gap-1 items-center">
                             <Input type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                v-model='rangeSlider[0]' />
-                            <Slider id="title-size" v-model="rangeSlider"></Slider>
+                                   v-model='generalTrip.age_range[0]'/>
+                            <Slider id="title-size" v-model="generalTrip.age_range"></Slider>
                             <Input type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs  py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                v-model='rangeSlider[1]' />
+                                   v-model='generalTrip.age_range[1]'/>
                         </div>
 
                     </div>
@@ -541,7 +550,5 @@ function closeModal() {
                 Add
             </Button>
         </div>
-
-
     </Modal>
 </template>

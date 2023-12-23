@@ -19,11 +19,7 @@ class TripResource extends JsonResource
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
             'duration_type' => $this->duration_type,
-            'duration_value' => $this->duration_value,
-            'starting_date_time' => $this->starting_date_time ?? Carbon::createFromFormat('Y-m-d H', $this->starting_date_time)->toDateTimeString(),
-            'age_range' => $this->age_range,
-            'has_cut_off' => (bool)$this->has_cut_off,
-            'cut_off_date_time' => $this->cut_off_date_time ?? Carbon::createFromFormat('Y-m-d H', $this->cut_off_date_time)->toDateTimeString(),
+            'duration_value_day' => $this->duration_value_day,
         ];
     }
 }

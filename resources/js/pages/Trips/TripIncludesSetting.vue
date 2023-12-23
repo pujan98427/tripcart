@@ -6,10 +6,12 @@ import {storeToRefs} from 'pinia';
 import {useTripStore} from '@/store/useTripStore';
 import ValidationError from "@/components/ValidationError.vue";
 import {createToaster} from "@/toast";
-import {ref} from "vue";
+import {onMounted, ref} from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
+import {useRouter} from "vue-router";
 
 const toast = createToaster();
+const router = useRouter();
 
 const tripStore = useTripStore();
 const {includesExcludes} = storeToRefs(tripStore);
@@ -29,10 +31,11 @@ const validationError = ref<validationErrorInterface>({
     excludes_list: [],
 });
 
-const createIncludeExcludes = () => {
+const createIncludeExcludes = ():void => {
     axios
         .post(`/api/v1/trip/${tripSlug}/includes-excludes`, includesExcludes.value)
         .then((response: AxiosResponse) => {
+            router.push({name: 'trips-list'});
             toast.success("Includes-Excludes saved successfully");
         })
         .catch((error: AxiosError) => {
@@ -40,6 +43,15 @@ const createIncludeExcludes = () => {
             validationError.value = error.response.data.errors;
         });
 };
+const getIncludesExcludes = ():void => {
+    axios
+        .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`);
+
+}
+
+onMounted(() => {
+    getIncludesExcludes();
+});
 
 </script>
 <template>

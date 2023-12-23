@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Resources\Trip;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class TripItineraryResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+
+    private static int $index = -1;
+    private static int $incrementedKey = 0;
+
+    public function toArray(Request $request): array
+    {
+        self::$index++;
+        self::$incrementedKey++;
+
+        return [
+            'index' => self::$index,
+            'key' => self::$incrementedKey,
+            'day' => $this->day,
+            'description' => $this->description,
+            'accomodation' => $this->accommodation,
+            'title' => $this->title,
+            'meals' => $this->meals->pluck('id'),
+        ];
+    }
+}
