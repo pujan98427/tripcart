@@ -12,9 +12,9 @@ use Illuminate\Support\Str;
 class InitialResourceCreatorService {
     public static function initialResourceCreate($user): void
     {
-        static::createDestination($userId);
-        static::createActivity($userId);
-        static::createPermalink($userId);
+        static::createDestination($user);
+        static::createActivity($user);
+        static::createPermalink($user);
         static::createTripInfo($user);
     }
 
@@ -60,10 +60,9 @@ class InitialResourceCreatorService {
         return ;
     }
 
-    public static function createPermalink($userId): void
+    public static function createPermalink($user): void
     {
-        Permalink::create([
-            'user_id' => $userId,
+        $user->permalinks()->create([
             'trip' => 'trip',
             'destination' => 'destination',
             'activity' => 'activity',
