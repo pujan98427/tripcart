@@ -16,18 +16,19 @@ use App\Http\Resources\Trip\SavedTripInfoResource;
 
 class TripInfoController extends Controller
 {
-    public function index(string $slug,Request $request)
+    public function index(string $slug, Request $request)
     {
         $tripInfos = [];
         if ($slug) {
-            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->first()){
-                $savedInfos = UserTripInfo::where('trip_id',$trip->id)->orderBy('order')->get();
-                $tripInfos = SavedTripInfoResource::collection($savedInfos);
+            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+                if ($savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()) {
+                    $tripInfos = SavedTripInfoResource::collection($savedInfos);
+                } else {
+                    $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get());
+                }
             }
-        }else{
-            $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get());
         }
-        return ApiResponse::successObject($tripInfos,'Trip Info fetched successfully');
+        return ApiResponse::successObject($tripInfos, 'Trip Info fetched successfully');
     }
     public function store(string $slug, TripInfoRequest $request)
     {
@@ -41,11 +42,11 @@ class TripInfoController extends Controller
         foreach ($request->infos as $info) {
             UserTripInfo::updateOrCreate([
                 'trip_id' => $trip->id,
-                'infoable_id' => $info['id'],
+                'infoable_id' => $info['trip_info']['id'],
                 'infoable_type' => CustomTripInfo::class,
-            ],[
+            ], [
                 'trip_id' => $trip->id,
-                'infoable_id' => $info['id'],
+                'infoable_id' => $info['trip_info']['id'],
                 'infoable_type' => CustomTripInfo::class,
                 'order' => $index,
                 'value' => $info['value']
