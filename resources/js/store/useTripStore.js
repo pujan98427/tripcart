@@ -11,7 +11,7 @@ export const useTripStore = defineStore('useTripStore', () => {
     const generalTrip = ref({
         name: '',
         slug: '',
-        duration_value_day: "1",
+        duration_value_day: '1',
         duration_type: 'Day',
         age_range: [0, 0],
         destinations: [],
@@ -75,7 +75,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         {
             title: 'Answers to Commonly Asked Questions',
             description: '',
-            type: 'faq'
+            type: 'faq',
         },
     ]);
 
@@ -136,10 +136,11 @@ export const useTripStore = defineStore('useTripStore', () => {
     ]);
 
     function fetchInfos() {
-
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`).then((response) => {
-            infos.value = response.data.data;
-        });
+        axios
+            .get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`)
+            .then((response) => {
+                infos.value = response.data.data;
+            });
     }
 
     function saveInfo() {
@@ -158,6 +159,11 @@ export const useTripStore = defineStore('useTripStore', () => {
             }
         });
     }
+
+    /**
+     * Trip dates
+     */
+    const dates = ref([]);
 
     return {
         generalTrip,
