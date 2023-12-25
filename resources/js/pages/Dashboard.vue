@@ -6,10 +6,13 @@ import Layout from "@/layouts/Layout.vue";
 
 <template>
     <Layout>
-        <Header />
+       
         <main class="flex h-full relative">
             <AsideMenu />
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
+            <div class="flex-1">
+                <Header  class="border-l border-[#f4f4f4] justify-end"/>
+                <section class="pl-8 h-full relative p-8 overflow-hidden">
+                
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
                        <h1 class="text-48">Dashboard</h1>
@@ -22,6 +25,8 @@ import Layout from "@/layouts/Layout.vue";
                     </div>
                 </div>
             </section>
+            </div>
+            
         </main>
     </Layout>
 </template>

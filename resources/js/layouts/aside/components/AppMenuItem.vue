@@ -87,7 +87,7 @@ const checkActiveRoute = (item) => {
 
 <template>
     <li
-        class="d-menu-list-content px-4 relative cursor-pointer font-semibold text-sm text-base-100 hyphen"
+        class="d-menu-list-content  relative cursor-pointer font-semibold text-sm text-base-50 hyphen"
         :class="{
             'layout-root-menuitem': root,
             'active-menuitem': isActiveMenu,
@@ -115,7 +115,7 @@ const checkActiveRoute = (item) => {
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
             <span
-                class="d-menu-toggle layout-submenu-toggler text-base-100 hover:text-inherit"
+                class="d-menu-toggle layout-submenu-toggler text-base-50 hover:text-inherit"
                 v-if="item.items"
             >
                 <ChevronDownSvg />
@@ -147,10 +147,11 @@ const checkActiveRoute = (item) => {
             name="layout-submenu"
         >
             <ul v-show="root ? true : isActiveMenu" class="layout-submenu">
-                <app-menu-item
+                <app-menu-item 
                     v-for="(child, i) in item.items"
                     :key="child"
                     :index="i"
+                    class="px-4"
                     :item="child"
                     :parentItemKey="itemKey"
                     :root="false"

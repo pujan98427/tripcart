@@ -148,19 +148,16 @@ const deleteDestination = (slug: string): void => {
 
                                             <td
                                                 class="px-6 py-4 text-sm   "
-                                            
                                             >
                                                 <span class="line-clamp-2" 
                                                     > 
                                                     Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China  Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China and Indi...
                                                 </span>
-                                                
                                             </td>
 
                                             <td class="px-6 py-4 text-sm text-center  tablet-md:min-w-[200px]">
                                                 -
                                             </td>
-                                       
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
                                             >
