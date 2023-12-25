@@ -13,6 +13,7 @@ import draggable from 'vuedraggable';
 
 const toast = createToaster();
 const useTrip = useTripStore();
+
 interface Info {
     id?: number;
     name: string;
@@ -22,9 +23,11 @@ interface Info {
     slug: string;
 }
 const { infos }: Info = storeToRefs(useTrip);
+
 onMounted(() => {
     useTrip.fetchInfos();
 });
+
 interface InfoError {
     value?: Array<string>;
     order?: Array<string>;
@@ -47,11 +50,20 @@ function errorMessage(index: number, field: string): Array<string | null> {
     }
     return [];
 }
+
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
+
 function save(): void {
     infoError.value = [];
     useTrip
         .saveInfo()
-        .then((response) => toast.success(response.data.message))
+        .then((response) => {
+            toast.success(response.data.message);
+            emits('saved', 'TripMapSetting');
+        })
         .catch((error) => {
             if (error.response.status === 422) {
                 toast.error('Please, validate your data before saving');
@@ -72,46 +84,27 @@ function delteteInfo(index) {
                 <h2 class="text-xl text-base-90 mb-4">Trip Info</h2>
                 <div class="border-b border-base-20 mb-4"></div>
             </div>
-            <div
-                v-if="infos.length"
-                class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6"
-            >
+            <div v-if="infos.length" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
 
-                        <div class="flex flex-col md:flex-row gap-4 w-full" v-for="(info,index) in infos" :key="index">
-                            <div
-                                class="basis-[165px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="name"
-                                    class="text-sm font-semibold text-base-500"
-                                >
-                                    {{ info.name }}</label
-                                >
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-4 flex-1">
-                                <span class="text-base-50 info-drag">
-                                    <DragSvg />
-                                </span>
-                                <Input
-                                    v-model="info.value"
-                                    type="text"
-                                    placeholder="Write you text..."
-                                    class="w-full"
-                                />
-                                <ValidationError
-                                    :errors="errorMessage(index, 'value')"
-                                />
-                                <span
-                                    class="text-base-50 cursor-pointer hover:text-primary-100"
-                                    @click="delteteInfo(index)"
-                                >
-                                    <DeleteSvg />
-                                </span>
-                            </div>
-                        </div>
+                <div class="flex flex-col md:flex-row gap-4 w-full" v-for="(info, index) in infos" :key="index">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label for="name" class="text-sm font-semibold text-base-500">
+                            {{ info.name }}</label>
+                        <span class="inline-block text-base-50">
+                            <HelpToolSvg />
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4 flex-1">
+                        <span class="text-base-50 info-drag">
+                            <DragSvg />
+                        </span>
+                        <Input v-model="info.value" type="text" placeholder="Write you text..." class="w-full" />
+                        <ValidationError :errors="errorMessage(index, 'value')" />
+                        <span class="text-base-50 cursor-pointer hover:text-primary-100" @click="delteteInfo(index)">
+                            <DeleteSvg />
+                        </span>
+                    </div>
+                </div>
 
             </div>
             <div class="border-b border-base-20 mt-6"></div>

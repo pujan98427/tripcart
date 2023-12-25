@@ -59,12 +59,17 @@ function addSubtitle(): void {
     });
 }
 
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
 function save(): void {
     useTrip
         .saveFaq()
         .then((response) => {
             toast.success(response.data.message);
             faqError.value = [];
+            emits('saved', 'TripOthersSetting');
         })
         .catch((error) => {
             if (error.response.status === 422) {

@@ -26,12 +26,17 @@ const validationError = ref<validationErrorInterface>({
     iframe: [],
 });
 
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
 const createMapSetting = () => {
    if (["", null, undefined].includes(tripSlug)) return toast.error("Please save trip first before saving map");
     axios
         .post(`/api/v1/trip/${tripSlug}/map`, map.value)
         .then((response: AxiosResponse) => {
             toast.success("Map saved successfully");
+            emits('saved', 'TripFaqSetting');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

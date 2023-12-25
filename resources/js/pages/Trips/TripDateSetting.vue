@@ -26,9 +26,18 @@ const duration = ref([
         slug: 'per_group',
     },
 ]);
+
 /**
  * Date selection from first
  */
+
+ const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
+function saveDate(): void {
+    emits('saved', 'TripInfoSetting');
+}
 </script>
 
 <template>

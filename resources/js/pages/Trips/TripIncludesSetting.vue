@@ -32,11 +32,15 @@ const validationError = ref<validationErrorInterface>({
     excludes_list: [],
 });
 
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
 const createIncludeExcludes = ():void => {
     axios
         .post(`/api/v1/trip/${tripSlug}/includes-excludes`, includesExcludes.value)
         .then((response: AxiosResponse) => {
-            router.push({name: 'trips-list'});
+            emits('saved', 'PriceSetting');
             toast.success("Includes-Excludes saved successfully");
         })
         .catch((error: AxiosError) => {
@@ -44,6 +48,7 @@ const createIncludeExcludes = ():void => {
             validationError.value = error.response.data.errors;
         });
 };
+
 const getIncludesExcludes = ():void => {
     axios
         .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`);
