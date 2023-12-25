@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Rules\FaqDescriptionRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class FaqRequest extends FormRequest
 {
@@ -15,7 +17,8 @@ class FaqRequest extends FormRequest
     {
         return [
             'faqs.*.title' => ['required', 'string', 'max:255'],
-            'faqs.*.description' => ['required', 'string', 'min:5']
+            'faqs.*.type' => ['required', 'string', Rule::in(['faq', 'subtitle'])],
+            'faqs.*.description' => [new FaqDescriptionRule()]
         ];
     }
 
@@ -23,7 +26,8 @@ class FaqRequest extends FormRequest
     {
         return [
             'faqs.*.title' => 'title',
-            'faqs.*.description' => 'description'
+            'faqs.*.description' => 'description',
+            'faqs.*.type' => 'type'
         ];
     }
 }
