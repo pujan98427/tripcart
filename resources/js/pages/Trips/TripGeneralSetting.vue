@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch, h } from 'vue';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 import Input from '@/components/Input.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
@@ -10,7 +10,6 @@ import Button from '@/components/Button.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
 import ValidationError from '@/components/ValidationError.vue';
-import { debounce } from 'lodash';
 import 'vue-select/dist/vue-select.css';
 import vSelect from 'vue-select';
 import { storeToRefs } from 'pinia';
@@ -21,8 +20,8 @@ import '@vueform/slider/themes/default.css';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import Modal from '@/components/Modal.vue';
-import { route } from 'vue-router';
 import Editor from '@/components/Editor.vue';
+import { useDebounceFn } from '@vueuse/core';
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -47,7 +46,7 @@ onMounted(() => {
     getActivities();
     getParentAndChildDestinations();
     fetchPermalink();
-    fetchInitialTrip();
+    createInitialTrip();
 });
 
 interface activityInterface {
@@ -60,16 +59,16 @@ interface ImageData {
 }
 
 interface ValidationErrorsInterface {
-    name: Array<string>;
-    slug: Array<string>;
-    duration_type: Array<string>;
-    duration_value_day: Array<string>;
-    starting_date_time: Array<string>;
-    age_range: Array<string>;
-    description: Array<string>;
-    activities: Array<string>;
-    video_url: Array<string>;
-    images: Array<string>;
+    name?: Array<string>;
+    slug?: Array<string>;
+    duration_type?: Array<string>;
+    duration_value_day?: Array<string>;
+    starting_date_time?: Array<string>;
+    age_range?: Array<string>;
+    description?: Array<string>;
+    activities?: Array<string>;
+    video_url?: Array<string>;
+    images?: Array<string>;
 }
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -92,7 +91,6 @@ const getDurations = () => {
             duration.value = response.data.data.durations;
         })
         .catch((error: AxiosError) => {
-            // @ts-expect-error
             toast.error('Unable to fetch durations');
         });
 };
@@ -104,7 +102,6 @@ const getActivities = () => {
             activitiesData.value = response.data.data.activities;
         })
         .catch((error: AxiosError) => {
-            // @ts-expect-error
             toast.error('Unable to fetch activities');
         });
 };
@@ -120,52 +117,27 @@ const getParentAndChildDestinations = (): void => {
         });
 };
 
-function fetchInitialTrip(): void {
+function createInitialTrip(): void {
     axios
         .get('/api/v1/trip/default')
         .then((response: AxiosResponse) => {
-            generalTrip.value.name = response.data.trip.name;
-            generalTrip.value.slug = '';
             tripStore.setOldSlug(response.data.trip.slug);
         })
         .catch((error: AxiosError) => {
-            console.log(error);
+            toast.error('Unable to create trip');
         });
 }
 
-const saveInitialTripSetting = (): void => {
-    if (
-        [
-            generalTrip.value.name ||
-                generalTrip.value.slug ||
-                tripStore.oldSlug,
-        ].includes('')
-    ) {
-        const randomInt = Math.floor(Math.random() * 99999) + 1;
-        const name = 'Untitled Trip ' + randomInt;
-        const slug = 'untitled-trip-' + randomInt;
-        axios
-            .post('/api/v1/trips', {
-                name,
-                slug,
-            })
-            .then((response: AxiosResponse) => {
-                generalTrip.value.name = name;
-                generalTrip.value.slug = slug;
-                tripStore.setOldSlug(slug);
-            })
-            .catch((error: AxiosError) => {
-                console.log(error.response);
-                toast.error('Unable to create initial trip');
-            });
-    }
-};
+/**
+ * Emit after save
+ */
+ const emits = defineEmits<{
+    (event: 'saved', menu: string): void
+ }>();
 
-const updateTrip = (method: 'POST' | 'PUT') => {
+function updateTrip(): void {
     const form = new FormData();
-    if (method === 'PUT') {
-        form.append('_method', 'PUT');
-    }
+    form.append('_method', 'PUT');
     form.append('name', generalTrip.value.name);
     form.append('slug', generalTrip.value.slug);
     form.append('duration_type', generalTrip.value.duration_type);
@@ -177,10 +149,7 @@ const updateTrip = (method: 'POST' | 'PUT') => {
     form.append('is_active', generalTrip.value.is_active ? '1' : '0');
     form.append('images', JSON.stringify(generalTrip.value.images));
 
-    const url =
-        method === 'POST'
-            ? '/api/v1/trips'
-            : `/api/v1/trips/${tripStore.getOldSlug}`;
+    const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
     axios({
         method: 'POST',
         url: url,
@@ -189,44 +158,54 @@ const updateTrip = (method: 'POST' | 'PUT') => {
     })
         .then((response: AxiosResponse) => {
             const message =
-                method === 'POST'
+                tripStore.isInitialTrip
                     ? 'Trip created successfully'
                     : 'Trip updated successfully';
+
             tripStore.setOldSlug(generalTrip.value.slug);
-            router.push({ name: 'trip-itinerary' });
+            tripStore.setInitialTripSaved();
+
+            validationErrors.value = {};
             toast.success(message);
+            emits('saved', 'ItinerarySetting');
         })
         .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response?.data?.errors;
+            if (error.response.status === 422) {
+                // @ts-expect-error
+                validationErrors.value = error.response?.data?.errors;
+            }
+
             const errorMessage =
-                method === 'POST'
+                tripStore.isInitialTrip
                     ? 'Unable to create trip'
                     : 'Unable to update trip';
             toast.error(errorMessage);
         });
 };
 
-const getTripData = (): void => {
-    axios
-        .get(`/api/v1/trips/${route.params.slug}`)
-        .then((response: AxiosResponse) => {
-            tripStore.setOldSlug(route.params.slug);
-            generalTrip.value = response.data.data.trip;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error('Unable to fetch trip data');
-        });
-};
 
-const generateSlug = (name) => {
+/**
+ * Trip slug
+ */
+
+
+function generateSlug (name: string): string {
     return name
         .trim()
         .toLowerCase()
         .replace(/\s+/g, '-')
         .replace(/[^a-z0-9-]/g, '');
 };
+
+const debouncedSlugGenerator = useDebounceFn(() => {
+    generalTrip.value.slug = generateSlug(generalTrip.value.name);
+}, 500, { maxWait: 1000 });
+
+watch(() => generalTrip.value.name, debouncedSlugGenerator);
+
+/**
+ * Trip image handling
+ */
 
 const handleImageUpload = (event: Event) => {
     const input = event.target as HTMLInputElement;
@@ -258,13 +237,6 @@ const fetchPermalink = (): void => {
         });
 };
 
-watch(
-    () => generalTrip.value.name,
-    debounce((newName) => {
-        generalTrip.value.slug = generateSlug(newName);
-    }, 600),
-);
-
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
 }
@@ -293,6 +265,7 @@ const emitAfterClickOutside = (event) => {
         showDropdown.value = false;
     }
 };
+
 onMounted(() => {
     window.addEventListener('click', emitAfterClickOutside, false);
 });
@@ -301,8 +274,9 @@ onUnmounted(() => {
     window.removeEventListener('click', emitAfterClickOutside, false);
 });
 </script>
+
 <template>
-    <form @submit.prevent="createTrip" enctype="multipart/form-data">
+    <form @submit.prevent="updateTrip">
         <div
             class="bg-white rounded-tl-2xl rounded-bl-2xl border-b border-base-20 p-8"
         >
@@ -310,8 +284,8 @@ onUnmounted(() => {
                 <input
                     type="text"
                     class="text-4xl text-base-100 font-medium p-1 w-full"
-                    :placeholder="generalTrip.name"
-                    v-mode
+                    placeholder="Add trip title"
+                    v-model="generalTrip.name"
                 />
                 <ValidationError :errors="validationErrors.name" />
             </div>
@@ -346,6 +320,7 @@ onUnmounted(() => {
                                 type="text"
                                 class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                 v-model="generalTrip.slug"
+                                placeholder="add-trip-slug"
                             />
                             <span class="inline-block text-base-50 ml-1.5">
                                 <EditSvg />
@@ -684,12 +659,12 @@ onUnmounted(() => {
                             <div
                                 v-for="(image, index) in generalTrip.images"
                                 :key="index"
-                                class="w-[82px] h-[82px] mx-auto relative w-full"
+                                class="h-[82px] mx-auto relative w-full"
                             >
                                 <img
                                     class="rounded-full w-full h-full object-cover"
                                     :src="image.url"
-                                    :alt="index"
+                                    :alt="`Trip image ${index}`"
                                 />
                                 <button
                                     @click="removeImage(index)"
@@ -731,7 +706,7 @@ onUnmounted(() => {
 
             <Button
                 classes="py-[7px] px-6 inline-flex mt-8"
-                @click="updateTrip"
+                button-type="submit"
             >
                 Save & Continue
             </Button>
@@ -838,9 +813,3 @@ onUnmounted(() => {
         </div>
     </Modal>
 </template>
-<style>
-/* .ce-block{
-    max-width: calc(100% - 60px);
-    margin:0 auto;
-} */
-</style>
