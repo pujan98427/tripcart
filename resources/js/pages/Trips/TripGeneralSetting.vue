@@ -39,11 +39,13 @@ const destinations = ref([]);
 
 const showDropdown = ref(false);
 const newDestinationModal = ref(false);
+const permalinkData = ref<Array<any>>([]);
 
 onMounted(() => {
     getDurations();
     getActivities();
     getParentAndChildDestinations();
+    fetchPermalink();
     if (typeof route.params.slug === 'undefined') {
         saveInitialTripSetting();
     }else{
@@ -225,6 +227,16 @@ const removeImage = (index) => {
     generalTrip.value.images.splice(index, 1);
 };
 
+const fetchPermalink = ():void => {
+    axios.get('/api/v1/get-permalinks')
+        .then((response) => {
+            permalinkData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error.data);
+        })
+}
+
 watch(() => generalTrip.value.name, debounce((newName) => {
     generalTrip.value.slug = generateSlug(newName);
 }, 600));
@@ -254,7 +266,7 @@ const emitAfterClickOutside = (event) => {
     }
 };
 onMounted(() => {
-   
+
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -286,7 +298,7 @@ onUnmounted(() => {
                         </div>
                         <div class="flex items-center flex-1">
                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                value="https://travelsaas.com" readonly />
+                                :value="`https://travelsaas.com/${permalinkData.trip ?? ''}`" readonly />
                             <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]"
                                 v-model="generalTrip.slug" />
                             <span class="inline-block text-base-50 ml-1.5">
@@ -330,12 +342,12 @@ onUnmounted(() => {
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
                             <Input type="number"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs  [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :inputPadding="true" 
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs  [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :inputPadding="true"
                                 v-model='generalTrip.age_range[0]' />
                             <Slider id="title-size" v-model="generalTrip.age_range"></Slider>
                             <Input type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs  py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                :inputPadding="true" 
+                                :inputPadding="true"
                                 v-model='generalTrip.age_range[1]' />
                         </div>
 
@@ -353,7 +365,7 @@ onUnmounted(() => {
                             <button type="button" @click="toggleDropdown"
                                 class="w-full border border-gray-200   destinationInput rounded-md text-left customFocus "
                                 :class="generalTrip.destinations.length <= 0 ? 'p-3' : 'p-1'">
-                                
+
                                 <p v-if="generalTrip.destinations.length <= 0" class="text-base-40 text-sm font-normal">
                                     Choose Destination</p>
                                 <p v-else class="">
@@ -568,6 +580,3 @@ onUnmounted(() => {
         </div>
     </Modal>
 </template>
-<style>
-
-</style>
