@@ -3,6 +3,16 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
+    const initialTrip = ref(true);
+
+    const isInitialTrip = computed(() => {
+        return initialTrip.value;
+    });
+
+    function setInitialTripSaved() {
+        initialTrip.value = false;
+    }
+
     /**
      * General Trip
      */
@@ -67,7 +77,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         iframe: '',
     });
 
-    const saveGeneralTrip = (data) => {};
     /**
      * FAQ
      */
@@ -79,19 +88,12 @@ export const useTripStore = defineStore('useTripStore', () => {
         },
     ]);
 
-    function fetchFaq() {
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`);
-    }
-
     function saveFaq() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
-                    `/api/v1/trip/${generalTrip.value.slug}/faqs`,
-                    {
-                        faqs: faqs.value,
-                    },
-                );
+                axios.post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
+                    faqs: faqs.value,
+                });
 
                 resolve(true);
             } catch (error) {
@@ -107,9 +109,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     const discounts = ref([]);
 
     function savePricing() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
+                axios.post(
                     `/api/v1/trip/${generalTrip.value.slug}/prices`,
                     pricing.value[0],
                 );
@@ -144,9 +146,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     }
 
     function saveInfo() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
+                axios.post(
                     `/api/v1/trip/${generalTrip.value.slug}/save-trip-info`,
                     {
                         infos: infos.value,
@@ -166,6 +168,8 @@ export const useTripStore = defineStore('useTripStore', () => {
     const dates = ref([]);
 
     return {
+        isInitialTrip,
+        setInitialTripSaved,
         generalTrip,
         getGeneralTripSlug,
         itinerariesList,
