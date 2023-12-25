@@ -62,7 +62,7 @@ interface ImageData {
     url: string;
 }
 
-interface validationErrorsInterface {
+interface ValidationErrorsInterface {
     name: Array<string>;
     slug: Array<string>;
     duration_type: Array<string>;
@@ -75,7 +75,7 @@ interface validationErrorsInterface {
     images: Array<string>;
 }
 
-const validationErrors = ref<validationErrorsInterface>({
+const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
     slug: [],
     duration_type: [],

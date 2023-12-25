@@ -12,35 +12,40 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import { Switch } from '@headlessui/vue'
+import Editor from "@/components/Editor.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
 
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const slug = ref(null);
 const btnText = ref('Create');
+const permalinkData = ref<Array<any>>([]);
 
-interface formDataInterface {
+interface FormDataInterface {
     name: string
     is_active: boolean
 }
 
-interface validationErrorsInterface {
+interface ValidationErrorsInterface {
     name: Array<string>,
     is_active: Array<string>
 }
 
-const formData = ref<formDataInterface>({
+const formData = ref<FormDataInterface>({
     name: '',
     is_active: true
 });
 
-const validationErrors = ref<validationErrorsInterface>({
+const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
     is_active: []
 });
 
 onMounted(() => {
     slug.value = route.params.slug;
+    fetchPermalink();
     if (typeof slug.value != 'undefined') {
         btnText.value = 'Update';
         fetchActivity(slug.value);
@@ -92,6 +97,16 @@ const updateActivity = (): void => {
             validationErrors.value = error.response.data.errors;
         });
 }
+
+const fetchPermalink = ():void => {
+    axios.get('/api/v1/get-permalinks')
+        .then((response) => {
+            permalinkData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error.data);
+        })
+}
 </script>
 
 <template>
@@ -104,24 +119,101 @@ const updateActivity = (): void => {
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
                         <form @submit.prevent="createActivity">
-                            <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Activity Title</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg/>
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-1">
-                                    <Input type="text" placeholder="activity name" v-model="formData.name" class="w-full"/>
-                                </div>
-                                <ValidationError :errors="validationErrors.name"/>
+                            <div>
+                                <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
+                                       placeholder="Activity Name" contenteditable="" v-model="formData.name">
+                                <ValidationError :errors="validationErrors.name" />
                             </div>
-                            <Switch v-model="formData.is_active" :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
-                                <span class="sr-only">Use setting</span>
-                                <span aria-hidden="true" :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']" />
-                            </Switch>
+                            <div class="border-b border-base-20 pt-4"></div>
 
-                            <ValidationError :errors="validationErrors.is_active"/>
+                            <div class="flex gap-8  mt-6">
+                                <div class="space-y-6 flex-1">
+                                    <div class="flex flex-col  tablet-md:flex-row gap-4 w-full">
+                                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                            <label for="email_address"
+                                                   class="text-sm font-semibold text-base-500">URL</label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center flex-1">
+                                            <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                   :value="`https://travelsaas.com/${permalinkData.activity ?? ''}`" readonly />
+                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                            <span class="inline-block text-base-50 ml-1.5">
+                                                <EditSvg />
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col tablet-md:flex-row gap-4 ">
+                                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                            <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                                            </label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <Switch v-model="formData.is_active" :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
+                                            <span class="sr-only">Use setting</span>
+                                            <span aria-hidden="true" :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']" />
+                                        </Switch>
+                                    </div>
+                                    <div class="">
+                                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                            <label for="email_address" class="text-sm font-semibold text-base-500"> Description
+                                            </label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="border-t border-base-20 mt-4 pt-6">
+                                            <Editor class=""/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="max-w-[352px]">
+                                    <!-- field  -->
+                                    <div class="">
+                                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                            <label for="email_address" class="text-sm font-semibold text-base-500"> Featured Image</label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="mt-4">
+                                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
+                                                   id="gallery-upload" multiple accept="image/*"  />
+                                            <label for="gallery-upload">
+                                                <div
+                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                                    <span class="inline-block text-center text-primary-100">
+                                                        <UploadSvg />
+                                                    </span>
+                                                    <p class="text-sm mt-3">
+                                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                                        or drag and drop
+                                                    </p>
+                                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                            <div
+                                                class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                                <img class="rounded-full w-full h-full object-cover" src="https://placehold.co/400"
+                                                />
+                                                <button type="button"
+                                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                    <DeleteSvg />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-b border-base-20 my-8"></div>
 
                             <Button @click.prevent="clickHandler" classes="py-[11px] px-6 mt-8">
                                 {{ btnText }} Activity

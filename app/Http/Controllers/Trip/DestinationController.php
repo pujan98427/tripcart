@@ -16,11 +16,9 @@ class DestinationController extends Controller
     {
         return ApiResponse::success([
             'destinations' => TripDestination::query()
-                ->select(['id', 'name', 'slug'])
-                ->with('childDestinations:id,name,slug,parent_id')
+                ->select(['id', 'name', 'slug','description', 'is_active'])
+                ->with('childDestinations:id,name,slug,parent_id,description,is_active')
                 ->whereUserId(auth()->id())
-                ->whereIsActive(true)
-                ->whereNull('parent_id')
                 ->latest()
                 ->get()
         ], 'Destinations fetched successfully');
@@ -29,7 +27,13 @@ class DestinationController extends Controller
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
+        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
+        if (in_array($request->slug,$userDestinationSlugs)){
+//            TODO: the slug validation message is yet to be added
+            return response()->json(['errors' => 'Same slug cannot be used in multiple destinations'], 405);
+        }
+        $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
+        $validatedData['parent_id'] = $parentDestination;
 
         auth()->user()?->destinations()->create($validatedData);
 
@@ -38,6 +42,11 @@ class DestinationController extends Controller
 
     public function show(TripDestination $destination): JsonResponse
     {
+        if(!is_null($destination->parent_id)){
+
+        $parentDestination = TripDestination::where('id', $destination->parent_id)->pluck('name')->first();
+        $destination['parent_id'] = $parentDestination;
+        }
         return ApiResponse::success([
             'destination' => $destination
         ]);
@@ -47,9 +56,12 @@ class DestinationController extends Controller
     {
         $validatedData = $request->validated();
 
-        if ($destination->name !== $validatedData['name']) {
-            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
+        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
+        if (in_array($request->slug,$userDestinationSlugs)){
+            return response()->json(['errors' => 'Same slug cannot be used in multiple destinations'], 405);
         }
+        $parentId = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
+        $validatedData['parent_id'] = $parentId;
 
         $destination->update($validatedData);
 

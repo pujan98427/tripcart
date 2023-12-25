@@ -59,7 +59,7 @@ const deleteDestination = (slug: string): void => {
                             <div
                             class="text-left bg-white mt-8 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
-                       
+
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-gray-25">
@@ -86,10 +86,16 @@ const deleteDestination = (slug: string): void => {
                                         >
                                             Description
                                         </th>
-                                     
+
+                                        <th
+                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs "
+                                        >
+                                            Status
+                                        </th>
+
                                         <th
                                             class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center"
-                                        
+
                                             >
                                             Trip
                                         </th>
@@ -116,7 +122,7 @@ const deleteDestination = (slug: string): void => {
                                                         type="checkbox"
                                                     />
                                                     <label
-                                                    
+
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
@@ -133,8 +139,8 @@ const deleteDestination = (slug: string): void => {
                                                         class="w-10 h-10 rounded-full"
                                                         v-if="submission.client"
                                                     /> -->
-                                                    <PlaceholderSvg  class="w-10 h-10 rounded-lg" /> 
-                                                    
+                                                    <PlaceholderSvg  class="w-10 h-10 rounded-lg" />
+
                                                 </span>
 
                                                 <span
@@ -148,19 +154,30 @@ const deleteDestination = (slug: string): void => {
 
                                             <td
                                                 class="px-6 py-4 text-sm   "
-                                            
+
                                             >
-                                                <span class="line-clamp-2" 
-                                                    > 
-                                                    Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China  Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China and Indi...
+                                                <span class="line-clamp-2"
+                                                    >
+                                                    {{destination.description}}
                                                 </span>
-                                                
+
+                                            </td>
+
+                                            <td
+                                                class="px-6 py-4 text-sm   "
+
+                                            >
+                                                <span class="line-clamp-2"
+                                                    >
+                                                    {{destination.is_active == true ? 'Active' : 'Inactive'}}
+                                                </span>
+
                                             </td>
 
                                             <td class="px-6 py-4 text-sm text-center  tablet-md:min-w-[200px]">
                                                 -
                                             </td>
-                                       
+
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
                                             >
@@ -213,7 +230,7 @@ const deleteDestination = (slug: string): void => {
                                                         type="checkbox"
                                                     />
                                                     <label
-                                                    
+
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
@@ -230,8 +247,8 @@ const deleteDestination = (slug: string): void => {
                                                         class="w-10 h-10 rounded-full"
                                                         v-if="submission.client"
                                                     /> -->
-                                                    <PlaceholderSvg  class="w-10 h-10 rounded-lg" /> 
-                                                    
+                                                    <PlaceholderSvg  class="w-10 h-10 rounded-lg" />
+
                                                 </span>
 
                                                 <span
@@ -246,17 +263,29 @@ const deleteDestination = (slug: string): void => {
 
                                             <td
                                                 class="px-6 py-4 text-sm hoverElement relative"
-                                            
+
                                             >
-                                                
-                                                <span class="line-clamp-2" 
-                                                    > 
-                                                    Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China and Indi...
+
+                                                <span class="line-clamp-2"
+                                                    >
+                                                    {{child.description}}
                                                 </span>
-                                                
+
                                             </td>
 
-                                          
+                                            <td
+                                                class="px-6 py-4 text-sm hoverElement relative"
+
+                                            >
+
+                                                <span class="line-clamp-2"
+                                                    >
+                                                    {{child.is_active == true ? 'Active' : 'Inactive'}}
+                                                </span>
+
+                                            </td>
+
+
                                             <td
                                                 class="px-6 py-4 text-sm  text-center  tablet-md:min-w-[200px]"
                                             >
@@ -268,9 +297,9 @@ const deleteDestination = (slug: string): void => {
                                                 <span class="space-x-6">
                                                     <span
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    
+
                                                     >
-                                                       
+
                                                         <router-link
                                                         :to="{ name: 'update-destination', params: { slug: child.slug } }">
                                                         <EditSvg />
@@ -304,72 +333,17 @@ const deleteDestination = (slug: string): void => {
                                         </tr>
                                             </template>
                                     </template>
-                                
+
                                 </tbody>
                             </table>
                         </div>
                         </div>
-
-                        <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">
-                                <thead class="w-full">
-                                    <tr class="text-xs text-gray-700 uppercase bg-gray-50">
-                                        <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Name
-                                        </th>
-                                        <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">
-                                            Parent
-                                        </th>
-                                        <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Edit
-                                        </th>
-                                        <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">
-                                            Delete
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody class="w-full">
-                                    <template v-for="(destination, index) in destinations" :key="index">
-                                        <!-- Parent Destination -->
-                                        <tr class="odd:bg-base-150 border-b border-gray-200 odd:rounded-lg last:border-b-0">
-                                            <td class="px-6 py-3 text-center">{{ destination.name }}</td>
-                                            <td class="px-6 py-3 text-center">-</td>
-                                            <td class="px-6 py-3 text-center">
-                                                <router-link
-                                                    :to="{ name: 'update-destination', params: { slug: destination.slug } }">
-                                                    Edit
-                                                </router-link>
-                                             
-                                            </td>
-                                            <td class="px-6 py-3 text-center">
-                                                <button @click="deleteDestination(destination.slug)">Delete</button>
-                                            </td>
-                                        </tr>
-
-                                        <!-- Child Destinations -->
-                                        <template
-                                            v-if="destination.child_destinations && destination.child_destinations.length">
-                                            <tr v-for="(child, childIndex) in destination.child_destinations"
-                                                :key="childIndex">
-                                                <td class="px-6 py-3 text-center">pp{{ child.name }}</td>
-                                                <td class="px-6 py-3 text-center">qq{{ destination.name }}</td>
-                                                <td class="px-6 py-4 text-center">
-                                                    <router-link
-                                                        :to="{ name: 'update-destination', params: { slug: child.slug } }">
-                                                        Edit
-                                                    </router-link>
-                                                </td>
-                                                <td class="px-6 py-4 text-center">
-                                                    <button @click="deleteDestination(child.slug)">Delete</button>
-                                                </td>
-                                            </tr>
-                                        </template>
-                                    </template>
-                                </tbody>
-                            </table>
                     </div>
                 </div>
                 <!-- <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
                     <div class="mt-4 border-t border-base-20"></div>
                     <div class="space-y-4 mt-8">
-                        
+
                         <div class="flex flex-col  tablet-md:flex-row gap-4">
                             <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Name</label>
@@ -382,7 +356,7 @@ const deleteDestination = (slug: string): void => {
 
                             </div>
                         </div>
-                        
+
                         <div class="flex flex-col  tablet-md:flex-row gap-4">
                             <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Slug</label>
@@ -395,7 +369,7 @@ const deleteDestination = (slug: string): void => {
 
                             </div>
                         </div>
-                        
+
                         <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
                             <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Add Image</label>
