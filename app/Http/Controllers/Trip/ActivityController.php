@@ -16,9 +16,8 @@ class ActivityController extends Controller
     {
         return ApiResponse::success([
             'activities' => TripActivity::query()
-                ->select(['id', 'name', 'slug'])
+                ->select(['id', 'name', 'slug', 'is_active', 'description'])
                 ->whereUserId(auth()->id())
-                ->whereIsActive(true)
                 ->latest()
                 ->get()
         ], 'Activity fetched successfully');
@@ -27,7 +26,10 @@ class ActivityController extends Controller
     public function store(ActivityRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
+        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
+        if (in_array($request->slug,$userActivitySlugs)){
+            return response()->json(['errors' => 'Same slug cannot be used in multiple activities'], 405);
+        }
 
         auth()->user()?->activities()->create($validatedData);
 
@@ -44,10 +46,11 @@ class ActivityController extends Controller
     public function update(ActivityRequest $request, TripActivity $activity): JsonResponse
     {
         $validatedData = $request->validated();
-
-        if ($activity->name !== $validatedData['name']) {
-            $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
+        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
+        if (in_array($request->slug,$userActivitySlugs)){
+            return response()->json(['errors' => 'Same slug cannot be used in multiple activities'], 405);
         }
+
         $activity->update($validatedData);
 
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);

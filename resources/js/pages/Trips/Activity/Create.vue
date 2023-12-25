@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, onMounted, ref} from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {createToaster} from "@/toast";
@@ -15,6 +15,8 @@ import { Switch } from '@headlessui/vue'
 import Editor from "@/components/Editor.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import SwitchToggle from '@/components/SwitchToggle.vue';
+import { debounce } from 'lodash';
 
 const toast = createToaster();
 const route = useRoute();
@@ -25,22 +27,30 @@ const permalinkData = ref<Array<any>>([]);
 
 interface FormDataInterface {
     name: string
+    slug: string
     is_active: boolean
+    description: string
 }
 
 interface ValidationErrorsInterface {
     name: Array<string>,
-    is_active: Array<string>
+    slug: Array<string>,
+    is_active: Array<string>,
+    description: Array<string>,
 }
 
 const formData = ref<FormDataInterface>({
     name: '',
-    is_active: true
+    slug: '',
+    is_active: true,
+    description: '',
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
-    is_active: []
+    slug: [],
+    is_active: [],
+    description: [],
 });
 
 onMounted(() => {
@@ -51,6 +61,14 @@ onMounted(() => {
         fetchActivity(slug.value);
     }
 });
+
+const generateSlug = (name) => {
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+}
+
+watch(() => formData.value.name, debounce((newName) => {
+    formData.value.slug = generateSlug(newName);
+}, 600));
 
 const clickHandler = computed(() => {
     return btnText.value == 'Update' ? updateActivity : createActivity;
@@ -139,7 +157,7 @@ const fetchPermalink = ():void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                    :value="`https://travelsaas.com/${permalinkData.activity ?? ''}`" readonly />
-                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
                                             <span class="inline-block text-base-50 ml-1.5">
                                                 <EditSvg />
                                             </span>
@@ -153,10 +171,9 @@ const fetchPermalink = ():void => {
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <Switch v-model="formData.is_active" :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
-                                            <span class="sr-only">Use setting</span>
-                                            <span aria-hidden="true" :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']" />
-                                        </Switch>
+                                        <SwitchToggle
+                                            v-model="formData.is_active"
+                                        />
                                     </div>
                                     <div class="">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
@@ -167,7 +184,10 @@ const fetchPermalink = ():void => {
                                             </span>
                                         </div>
                                         <div class="border-t border-base-20 mt-4 pt-6">
-                                            <Editor class=""/>
+<!--                                            <Editor class=""/>-->
+
+                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.description"/>
+
                                         </div>
                                     </div>
 
