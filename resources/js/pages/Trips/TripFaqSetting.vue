@@ -14,16 +14,27 @@ import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
 import axios from 'axios';
 import { ref } from 'vue';
+import messages from '@/lang/tripFaq.json';
+import useLocalization from '@/composables/useLocalization';
 
 const toast = createToaster();
 const useTrip = useTripStore();
+const { t } = useLocalization('en', messages);
+
 interface FAQ {
     id?: number;
     title: string;
     description: string;
+    type: string;
 }
 
-const { faqs }: FAQ = storeToRefs(useTrip);
+interface FaqSubtitle {
+    id?: number;
+    title: string;
+    type: string;
+}
+
+const { faqs }: Array<FAQ | FaqSubtitle> = storeToRefs(useTrip);
 
 interface FAQError {
     title?: Array<string>;
@@ -36,6 +47,14 @@ function addNewFaq(): void {
     faqs.value.push({
         title: 'Answers to Commonly Asked Questions',
         description: '',
+        type: 'faq'
+    });
+}
+
+function addSubtitle(): void {
+    faqs.value.push({
+        title: 'Add subtitle',
+        type: 'subtitle'
     });
 }
 
@@ -76,12 +95,20 @@ function errorMessage(index: number, field: string): Array<string | null> {
     }
     return [];
 }
+
+/**
+ * Update subtitle
+ */
+
+function updateSpecificSubtitle(index: number, text: string) {
+    faqs.value[index].title = text;
+}
 </script>
 <template>
     <div class="">
         <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
             <div class=" ">
-                <h2 class="text-xl text-base-90 mb-4">FAQs</h2>
+                <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
                 <div class="border-b border-base-20 mb-6"></div>
             </div>
             <div class="space-y-6">
@@ -89,7 +116,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[165px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
-                            Section Title</label>
+                            {{ t('section_title') }}</label>
                         <span class="inline-block text-base-50">
                             <HelpToolSvg />
                         </span>
@@ -108,7 +135,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         <template #item="{ element, index }">
                             <div class="flex items-start gap-4">
                                 <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5">
-                                    <Accordion>
+                                    <Accordion v-if="element.type === 'faq'">
                                         <template #AccodionTitle>
                                             <h3 class="flex items-center gap-3">
                                                 <span class="text-base-50 faq-drag">
@@ -162,10 +189,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     " />
                                                     </div>
                                                 </div>
-                                                
+
                                             </div>
                                         </div>
                                     </Accordion>
+                                    <div v-else class="flex items-center gap-3">
+                                        <span class="text-base-50 cursor-pointer faq-drag">
+                                            <DragSvg />
+                                        </span>
+                                        <h3 class="min-h-[28px] min-w-[150px]" contenteditable="true" @input.lazy="updateSpecificSubtitle(index, $event.target.textContent)">{{ element.title }}</h3>
+                                    </div>
                                 </div>
                                 <button class="text-alert-red hover:text-alert-red/80 mt-6">
                                     <DeleteSvg />
@@ -179,7 +212,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <span class="inline-flex">
                     <AddSvg />
                 </span>
-                Add FAQ
+                {{ t('add_faq') }}
+            </ButtonOutline>
+            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm" @click="addSubtitle">
+                <span class="inline-flex">
+                    <AddSvg />
+                </span>
+                {{ t('add_subtitle') }}
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">

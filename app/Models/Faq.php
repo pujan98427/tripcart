@@ -16,5 +16,6 @@ class Faq extends Model
         'faq_group_id',
         'title',
         'description',
+        'type'
     ];
 }

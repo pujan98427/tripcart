@@ -75,6 +75,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         {
             title: 'Answers to Commonly Asked Questions',
             description: '',
+            type: 'faq'
         },
     ]);
 

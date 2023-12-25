@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Enums\FaqType;
 
 return new class extends Migration
 {
@@ -16,7 +17,8 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->default(null);
             $table->unsignedBigInteger('faq_group_id')->nullable()->default(null);
             $table->string('title');
-            $table->longText('description');
+            $table->longText('description')->nullable();
+            $table->string('type')->default(FaqType::FAQ->value);
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
