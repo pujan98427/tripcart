@@ -12,6 +12,7 @@ import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import Input from '@/components/Input.vue';
 import "vue-select/dist/vue-select.css";
+import SwitchToggle from '@/components/SwitchToggle.vue';
 import vSelect from 'vue-select'
 
 const toast = createToaster();
@@ -24,7 +25,7 @@ const permalinkData = ref<Array<any>>([]);
 interface FormDataInterface {
     name: string
     slug: string
-    is_active: boolean | number
+    is_active: string
     parent_id: string | null
     description: string
 }
@@ -39,7 +40,7 @@ interface ValidationErrorsInterface {
 const formData = ref<FormDataInterface>({
     name: '',
     slug: '',
-    is_active: 0,
+    is_active: '',
     parent_id: null,
     description: '',
 });
@@ -163,12 +164,9 @@ const fetchPermalink = ():void => {
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
-                                    <Switch v-model="formData.is_active"
-                                            :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
-                                        <span class="sr-only">Use setting</span>
-                                        <span aria-hidden="true"
-                                              :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']"/>
-                                    </Switch>
+                                    <SwitchToggle
+                                        v-model="formData.is_active"
+                                    />
                                 </div>
                                 <ValidationError :errors="validationErrors.is_active"/>
                             </div>

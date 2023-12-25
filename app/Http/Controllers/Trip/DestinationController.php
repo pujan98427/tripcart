@@ -47,6 +47,7 @@ class DestinationController extends Controller
         $parentDestination = TripDestination::where('id', $destination->parent_id)->pluck('name')->first();
         $destination['parent_id'] = $parentDestination;
         }
+        $destination['is_active'] = $destination->is_active === 1 ? true : false;
         return ApiResponse::success([
             'destination' => $destination
         ]);
