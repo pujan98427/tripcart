@@ -2,8 +2,8 @@
 interface PropsInterface {
     placeholder?: string;
     type?: string;
-    modelValue?: string;
-    inputPadding?: string;
+    modelValue?: string | number;
+    inputPadding?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -22,6 +22,6 @@ defineEmits(['update:modelValue']);
         :placeholder="props.placeholder"
         v-bind="$attrs"
         :value="props.modelValue"
-        @input="$emit('update:modelValue', $event.target.value)"
+        @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
     />
 </template>
