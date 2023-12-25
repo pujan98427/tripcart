@@ -98,7 +98,8 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Permalink::class);
     }
-    
+
+
     public function custom_trip_infos(): HasMany
     {
         return $this->hasMany(CustomTripInfo::class);
