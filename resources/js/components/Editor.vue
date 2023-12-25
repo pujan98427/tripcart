@@ -11,7 +11,7 @@ function save() {
 }
 const editor = new EditorJS({
     placeholder: 'Type text or paste a link',
-    autofocus:true,
+    // autofocus:true,
     config:{
         minHeight: 100
     },

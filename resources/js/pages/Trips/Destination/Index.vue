@@ -88,8 +88,9 @@ const deleteDestination = (slug: string): void => {
                                         </th>
                                      
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs "
-                                        >
+                                            class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center"
+                                        
+                                            >
                                             Trip
                                         </th>
                                         <th
@@ -105,7 +106,7 @@ const deleteDestination = (slug: string): void => {
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
+                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
                                             >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -146,19 +147,18 @@ const deleteDestination = (slug: string): void => {
                                             </td>
 
                                             <td
-                                                class="px-6 py-4 text-sm hoverElement relative max-w-[461px]"
+                                                class="px-6 py-4 text-sm max-w-[461px]  overflow-hidden text-overflow-ellipsis"
                                             
                                             >
-                                                
                                                 <span class="line-clamp-2" 
                                                     > 
-                                                    Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China and Indi...
+                                                    Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China  Nepal is an independent country in Southern Asia, between the Tibet autonomous region of China and Indi...
                                                 </span>
                                                 
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
-                                                <span class="line-clamp-2">-</span>
+                                            <td class="px-6 py-4 text-sm text-center  tablet-md:min-w-[200px]">
+                                                -
                                             </td>
                                        
                                             <td
@@ -258,9 +258,9 @@ const deleteDestination = (slug: string): void => {
 
                                           
                                             <td
-                                                class="px-6 py-4 text-sm whitespace-nowrap"
+                                                class="px-6 py-4 text-sm  text-center  tablet-md:min-w-[200px]"
                                             >
-                                                <span class="inline-block">date</span>
+                                            date
                                             </td>
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
