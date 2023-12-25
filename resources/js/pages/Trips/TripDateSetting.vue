@@ -12,26 +12,23 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import CheckBox from '@/components/CheckBox.vue';
 import Warning from '@/components/Warning.vue';
+import VueDatePicker from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
 import { weeks, months } from '@/helpers/dateProvider.ts';
 
 const duration = ref([
     {
-        title: 'Days',
-        slug: '2 Days',
+        title: 'Per person',
+        slug: 'per_person',
     },
     {
-        title: 'Hours',
-        slug: '2 Days',
-    },
-    {
-        title: 'Month',
-        slug: '2 Days',
-    },
-    {
-        title: '5 Days',
-        slug: '2 Days',
+        title: 'Per group',
+        slug: 'per_group',
     },
 ]);
+/**
+ * Date selection from first
+ */
 </script>
 
 <template>
@@ -56,9 +53,10 @@ const duration = ref([
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <Input
-                            type="date"
-                            placeholder="Write you text..."
+                        <vue-date-picker
+                            :min-date="new Date()"
+                            placeholder="Select starting date..."
+                            :enable-time-picker="false"
                             class="w-full max-w-[336px]"
                         />
                         <ButtonOutline
@@ -173,7 +171,7 @@ const duration = ref([
                                                 :lists="duration"
                                                 valueKey="slug"
                                                 nameKey="title"
-                                                class="max-w-[10%] w-full"
+                                                class="w-full"
                                             />
                                         </div>
                                     </div>

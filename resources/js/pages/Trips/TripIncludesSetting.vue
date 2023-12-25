@@ -9,6 +9,7 @@ import {createToaster} from "@/toast";
 import {onMounted, ref} from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useRouter} from "vue-router";
+import Editor from "@/components/Editor.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -80,7 +81,7 @@ onMounted(() => {
                         </div>
                     </div>
 
-                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                    <div class="flex flex-col items-start tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500"> List of Includes</label>
                             <span class="inline-block text-base-50">
@@ -88,7 +89,10 @@ onMounted(() => {
                         </span>
                         </div>
                         <div class=" flex-1">
-                            <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/>
+                            <div class="border border-base-30 rounded-lg p-6 min-h-[230px] ">
+                                <Editor class="" v-model="includesExcludes.includes_list"/>
+                            </div>
+                            <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError :errors="validationError.includes_list"/>
                         </div>
                     </div>
@@ -107,7 +111,7 @@ onMounted(() => {
                         </div>
                     </div>
 
-                    <div class="flex flex-col  tablet-md:flex-row gap-4">
+                    <div class="flex flex-col items-start  tablet-md:flex-row gap-4">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500"> List of Excludes</label>
                             <span class="inline-block text-base-50">
@@ -115,9 +119,12 @@ onMounted(() => {
                         </span>
                         </div>
                         <div class=" flex-1">
-                            <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/>
+                            <div class="border border-base-30 rounded-lg p-6 min-h-[230px] ">
+                                <Editor class="" v-model="includesExcludes.excludes_list" />
+                            </div>
+                            <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
+                            <ValidationError :errors="validationError.excludes_list"/>
                         </div>
-                        <ValidationError :errors="validationError.excludes_list"/>
                     </div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>

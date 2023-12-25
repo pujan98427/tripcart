@@ -22,6 +22,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import Modal from "@/components/Modal.vue";
 import {route} from "vue-router";
+import Editor from "@/components/Editor.vue";
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -510,7 +511,11 @@ onUnmounted(() => {
             </div>
 
             <div class=" mt-4 mb-6 border-t border-base-20 "></div>
+            
             <Input type="text" class="w-full min-h-[253px]" v-model="generalTrip.description" />
+            <div class="border border-base-30 rounded-lg p-6 min-h-[230px] ">
+                <Editor class="" />
+            </div>
             <ValidationError :errors="validationErrors.description" />
 
             <Button classes="py-[7px] px-6 inline-flex mt-8" @click="clickHandler">
@@ -580,3 +585,10 @@ onUnmounted(() => {
         </div>
     </Modal>
 </template>
+<style>
+/* .ce-block{
+    max-width: calc(100% - 60px);
+    margin:0 auto;
+} */
+
+</style>

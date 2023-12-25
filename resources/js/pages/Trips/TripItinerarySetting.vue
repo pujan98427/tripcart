@@ -13,6 +13,7 @@ import {useTripStore} from '@/store/useTripStore';
 import {storeToRefs} from "pinia";
 import {useRouter} from "vue-router";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Editor from "@/components/Editor.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -203,10 +204,12 @@ const fetchTripItineraries = () => {
                                     <DeleteSvg/>
                                 </button>
                             </div>
-                            <div class="  mb-6 border-t border-base-20 mt-4 mr-9"></div>
-
-                            <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/>
-                            <ValidationError :errors="getError(index, 'description')" field="description"/>
+                            <div class="mb-6 border-t border-base-20 mt-4 mr-9"></div>
+                            <div class="border border-base-30 rounded-lg min-h-[230px] ">
+                                <Editor class="" :content="itinerariesList[index].description" @update="updateDescription(index)"/>
+                            </div>
+                            <!-- <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/> -->
+                           
 
                             <div class="  my-6 border-t border-base-20  "></div>
                             <div class="space-y-6">
