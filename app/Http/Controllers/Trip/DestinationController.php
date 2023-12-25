@@ -56,7 +56,7 @@ class DestinationController extends Controller
     {
         $validatedData = $request->validated();
 
-        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
+        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id',$destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug,$userDestinationSlugs)){
             return response()->json(['errors' => 'Same slug cannot be used in multiple destinations'], 405);
         }
