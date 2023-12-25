@@ -53,13 +53,11 @@ const updatePermalink = ():void => {
     axios
         .put('/api/v1/permalinks', permalinkData.value)
         .then((response: AxiosResponse) => {
-            console.log("success");
-            permalinkData.value = response.data.data;
-            toast.success('Permalink updated successfully'); // toast not showing
+            toast.success("Permalink updated successfully");
         })
         .catch((error: AxiosError) => {
             validationErrors.value = error.response.data.errors;
-            toast.error("Error in updating permalink");
+            toast.error("Error while updating permalink");
         })
 }
 

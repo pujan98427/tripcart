@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Permalink extends Model
 {
-//    use HasFactory;
-
     protected $fillable =[
       'user_id',
       'trip',
