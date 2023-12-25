@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import ValidationError from "@/components/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
@@ -15,6 +15,8 @@ import { Switch } from "@headlessui/vue";
 import "vue-select/dist/vue-select.css";
 import EditSvg from "@/svgs/EditSvg.vue";
 import vSelect from 'vue-select'
+import SwitchToggle from '@/components/SwitchToggle.vue';
+import { debounce } from 'lodash';
 import SelectField from "@/components/SelectField.vue";
 import Editor from "@/components/Editor.vue";
 
@@ -23,31 +25,50 @@ const route = useRoute();
 const router = useRouter();
 const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
-interface formDataInterface {
+const permalinkData = ref<Array<any>>([]);
+
+interface FormDataInterface {
     name: string
     is_active: boolean
+    slug: string
     parent_id: number | null
+    description: string
 }
 
-interface validationErrorsInterface {
+interface ValidationErrorsInterface {
     name: Array<string>,
-    is_active: Array<string>
+    is_active: Array<string>,
+    description: Array<string>,
+    slug: Array<string>,
 }
 
-const formData = ref<formDataInterface>({
+const formData = ref<FormDataInterface>({
     name: '',
     is_active: true,
-    parent_id: null
+    slug: '',
+    parent_id: null,
+    description: '',
 });
 
-const validationErrors = ref<validationErrorsInterface>({
+const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
-    is_active: []
+    is_active: [],
+    description: [],
+    slug: [],
 });
 
 onMounted(() => {
     fetchParentDestinations();
+    fetchPermalink();
 });
+
+const generateSlug = (name) => {
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+}
+
+watch(() => formData.value.name, debounce((newName) => {
+    formData.value.slug = generateSlug(newName);
+}, 600));
 
 const fetchParentDestinations = () => {
     axios
@@ -72,6 +93,16 @@ const createDestination = (): void => {
             validationErrors.value = error.response.data.errors
         });
 }
+
+const fetchPermalink = ():void => {
+    axios.get('/api/v1/get-permalinks')
+        .then((response) => {
+            permalinkData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error.data);
+        })
+}
 </script>
 
 <template>
@@ -86,7 +117,7 @@ const createDestination = (): void => {
                         <form @submit.prevent="createDestination">
                             <div>
                                 <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
-                                    placeholder="Trip Name" contenteditable="" v-model="formData.name">
+                                    placeholder="Destination Name" contenteditable="" v-model="formData.name">
                                 <ValidationError :errors="validationErrors.name" />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
@@ -103,8 +134,10 @@ const createDestination = (): void => {
                                         </div>
                                         <div class="flex items-center flex-1">
                                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                value="https://travelsaas.com" readonly />
-                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                                :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />
+                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
+                                            <ValidationError :errors="validationErrors.slug" />
+
                                             <span class="inline-block text-base-50 ml-1.5">
                                                 <EditSvg />
                                             </span>
@@ -123,13 +156,27 @@ const createDestination = (): void => {
                                             <select name="name" id="name" v-model="formData.parent_id"
                                                 class="w-1/2 border border-gray-200 p-3 rounded">
                                                 <option disabled>__Select Parent Destination__</option>
-                                                <option :value="destination.id"
+                                                <option :value="destination.name"
                                                     v-for="(destination, index) in parentDestinations" :key="index"
                                                     class="py-2">{{ destination.name }}</option>
                                             </select>
-                                            <SelectField :lists="parentDestinationsList" valueKey="slug" nameKey="title"
-                                                class="w-full max-w-[290px] " />
                                         </div>
+                                    </div>
+
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                            <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                                            </label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+
+                                        <SwitchToggle
+                                            v-model="formData.is_active"
+                                        />
+
+                                        <ValidationError :errors="validationErrors.is_active" />
                                     </div>
                                     <div class="">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
@@ -140,19 +187,12 @@ const createDestination = (): void => {
                                             </span>
                                         </div>
                                         <div class="border-t border-base-20 mt-4 pt-6">
-                                            <Editor class=""/>
+<!--                                            <Editor class="" />-->
+                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.description"/>
+
+
+<!--                                             // TODO: to be updated-->
                                         </div>
-                                    </div>
-
-                                    <div class="">
-                                        <Switch v-model="formData.is_active"
-                                            :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
-                                            <span class="sr-only">Use setting</span>
-                                            <span aria-hidden="true"
-                                                :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']" />
-                                        </Switch>
-
-                                        <ValidationError :errors="validationErrors.is_active" />
                                     </div>
 
                                 </div>
@@ -183,7 +223,7 @@ const createDestination = (): void => {
                                             </label>
                                         </div>
                                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div 
+                                            <div
                                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
                                                 <img class="rounded-full w-full h-full object-cover" src="https://placehold.co/400"
                                                      />

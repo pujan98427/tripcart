@@ -16,6 +16,7 @@ class TripDestination extends Model
         'name',
         'slug',
         'is_active',
+        'description',
         'user_id',
         'parent_id',
     ];
