@@ -27,6 +27,11 @@ class Trip extends Model
         'video_url',
         'itinerary_title',
         'user_id',
+        'initial_factory'
+    ];
+
+    protected $hidden = [
+        'initial_factory'
     ];
 
     public function getRouteKeyName(): string

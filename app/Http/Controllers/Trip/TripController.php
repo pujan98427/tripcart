@@ -31,6 +31,25 @@ class TripController extends Controller
         ], 'Trips fetched successfully');
     }
 
+    public function default(): JsonResponse
+    {
+        $trip = Trip::create([
+            'name' => 'Add trip title',
+            'slug' => Str::random(12),
+            'duration_type' => DurationType::DAY->value,
+            'initial_factory' => 1,
+            'is_active' => 0,
+            'user_id' => auth()->id()
+        ]);
+
+        return response()->json([
+            'trip' => [
+                'name' => $trip->name,
+                'slug' => $trip->slug
+            ]
+        ], 200);
+    }
+
     public function store(TripRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
@@ -50,7 +69,7 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
-            if($request->has('activities')){
+            if ($request->has('activities')) {
                 $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
 
                 $activityIds = [];
@@ -71,7 +90,7 @@ class TripController extends Controller
             $trip->update($validatedData);
             return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
 
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
