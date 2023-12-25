@@ -10,7 +10,13 @@ function save() {
     });
 }
 const editor = new EditorJS({
+    placeholder: 'Type text or paste a link',
+    autofocus:true,
+    config:{
+        minHeight: 100
+    },
     tools: {
+        
         header: {
             class: Header,
             inlineToolbar: ['link'],
@@ -27,14 +33,14 @@ const editor = new EditorJS({
         <!--editorjs id-->
         <div id="editorjs" class />
     </div>
-    <button
+    <!-- <button
         style="margin-left: 30%"
         type="button"
         name="button"
         @click="save()"
     >
         Save
-    </button>
+    </button> -->
     <div class="editorx_body">
         <pre>{{ value }}</pre>
     </div>
