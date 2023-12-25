@@ -15,6 +15,14 @@ function importFromTrips(pageName) {
 
 export default [
     {
+        path: '/trip-info',
+        name: 'tripinfo',
+        component: importFromTripsDir('TripInfo', 'Index'),
+        meta: {
+            title: 'Trip Info',
+        },
+    },
+    {
         path: '/trip-activities',
         name: 'activity',
         component: importFromTripsDir('Activity', 'Index'),
@@ -113,9 +121,9 @@ export default [
     {
         path: '/settings/permalink',
         name: 'permalink',
-        component: importFromTripsDir('Setting','Permalink'),
+        component: importFromTripsDir('Setting', 'Permalink'),
         meta: {
             title: 'Permalink',
-        }
-    }
+        },
+    },
 ];
