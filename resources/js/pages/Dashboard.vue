@@ -2,6 +2,7 @@
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Layout from "@/layouts/Layout.vue";
+import IconList from "@/components/IconList.vue";
 </script>
 
 <template>
@@ -23,6 +24,7 @@ import Layout from "@/layouts/Layout.vue";
                        <h5 class="text-2xl">Dashboard</h5>
                        <h6 class="text-xl">Dashboard</h6>
                     </div>
+                    <IconList />
                 </div>
             </section>
             </div>
