@@ -5,7 +5,7 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
-use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController, TripInfoController};
+use App\Http\Controllers\Trip\{ActivityController, DestinationController, FaqController, GlobalTripInfoController, IncludeExcludeController, ItineraryController, MapController, TripController, PriceController, TripInfoController};
 use App\Http\Controllers\PermalinkController;
 
 /*
@@ -43,7 +43,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
-
+        Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
 

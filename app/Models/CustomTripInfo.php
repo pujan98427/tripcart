@@ -15,7 +15,9 @@ class CustomTripInfo extends Model
         'name',
         'slug',
         'order',
-        'user_id'
+        'icon',
+        'user_id',
+        'status'
     ];
 
     public function getRouteKeyName(): string
