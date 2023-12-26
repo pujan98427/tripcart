@@ -106,7 +106,6 @@ const fetchPermalink = ():void => {
         <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
@@ -128,15 +127,16 @@ const fetchPermalink = ():void => {
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div class="flex items-center flex-1">
-                                            <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />
-                                            <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
-                                            <ValidationError :errors="validationErrors.slug" />
+                                        <div class="flex-1">
+                                            <div class="flex items-center">
+                                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                    :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />
+                                                <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
+                                            </div>
 
-                                            <span class="inline-block text-base-50 ml-1.5">
-                                                <EditSvg />
-                                            </span>
+                                            <div>
+                                                <ValidationError :errors="validationErrors.slug" />
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="flex flex-col tablet-md:flex-row gap-4 ">
@@ -185,8 +185,6 @@ const fetchPermalink = ():void => {
                                         <div class="border-t border-base-20 mt-4 pt-6">
 <!--                                            <Editor class="" />-->
                                             <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.description"/>
-
-
 <!--                                             // TODO: to be updated-->
                                         </div>
                                     </div>

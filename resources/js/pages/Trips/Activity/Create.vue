@@ -154,13 +154,13 @@ const fetchPermalink = ():void => {
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div class="flex items-center flex-1">
+                                        <div class="flex-1">
+                                            <div class="flex items-center">
                                             <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                    :value="`https://travelsaas.com/${permalinkData.activity ?? ''}`" readonly />
                                             <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
-                                            <span class="inline-block text-base-50 ml-1.5">
-                                                <EditSvg />
-                                            </span>
+                                            </div>
+                                            <ValidationError :errors="validationErrors.slug" />
                                         </div>
                                     </div>
                                     <div class="flex flex-col tablet-md:flex-row gap-4 ">
