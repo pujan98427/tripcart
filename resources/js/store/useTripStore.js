@@ -46,6 +46,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         description: '',
         itinerary_title: 'Itinerary',
         is_active: '1',
+        images: [],
     });
 
     const getGeneralTripSlug = computed(() => {
