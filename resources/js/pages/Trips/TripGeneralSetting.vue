@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
+import {onMounted, onUnmounted, reactive, ref, watch} from 'vue';
 import Input from '@/components/Input.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
@@ -22,6 +22,9 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import Modal from '@/components/Modal.vue';
 import Editor from '@/components/Editor.vue';
 import { useDebounceFn } from '@vueuse/core';
+import useVuelidate from "@vuelidate/core";
+import { requiredWithCustomMessage } from "@/helpers/validatorHelper";
+import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -48,6 +51,11 @@ onMounted(() => {
     fetchPermalink();
     createInitialTrip();
 });
+
+const rules = {
+    name: { required$: requiredWithCustomMessage("name") },
+    slug: { required$: requiredWithCustomMessage("slug") },
+};
 
 interface activityInterface {
     id: string | number;
@@ -135,51 +143,58 @@ const emits = defineEmits<{
     (event: 'saved', menu: string): void;
 }>();
 
-function updateTrip(): void {
-    const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('name', generalTrip.value.name);
-    form.append('slug', generalTrip.value.slug);
-    form.append('duration_type', generalTrip.value.duration_type);
-    form.append('duration_value_day', generalTrip.value.duration_value_day);
-    form.append('description', generalTrip.value.description);
-    form.append('video_url', generalTrip.value.video_url);
-    form.append('activities', JSON.stringify(generalTrip.value.activities));
-    form.append('destinations', generalTrip.value.destinations);
-    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-    form.append('images', JSON.stringify(generalTrip.value.images));
+const v$ = useVuelidate(rules, generalTrip.value);
 
-    const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
-    axios({
-        method: 'POST',
-        url: url,
-        data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
-    })
-        .then((response: AxiosResponse) => {
-            const message = tripStore.isInitialTrip
-                ? 'Trip created successfully'
-                : 'Trip updated successfully';
+const updateTrip = async (): Promise<void> => {
 
-            tripStore.setOldSlug(generalTrip.value.slug);
-            tripStore.setInitialTripSaved();
-            tripStore.markTripAsSaved();
+    const isValid = await v$.value.$validate();
 
-            validationErrors.value = {};
-            toast.success(message);
-            emits('saved', 'ItinerarySetting');
+    if (isValid) {
+        const form = new FormData();
+        form.append('_method', 'PUT');
+        form.append('name', generalTrip.value.name);
+        form.append('slug', generalTrip.value.slug);
+        form.append('duration_type', generalTrip.value.duration_type);
+        form.append('duration_value_day', generalTrip.value.duration_value_day);
+        form.append('description', generalTrip.value.description);
+        form.append('video_url', generalTrip.value.video_url);
+        form.append('activities', JSON.stringify(generalTrip.value.activities));
+        form.append('destinations', generalTrip.value.destinations);
+        form.append('is_active', generalTrip.value.is_active ? '1' : '0');
+        form.append('images', JSON.stringify(generalTrip.value.images));
+
+        const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
+        axios({
+            method: 'POST',
+            url: url,
+            data: form,
+            headers: {'Content-Type': 'multipart/form-data'},
         })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response?.data?.errors;
-            }
+            .then((response: AxiosResponse) => {
+                const message = tripStore.isInitialTrip
+                    ? 'Trip created successfully'
+                    : 'Trip updated successfully';
 
-            const errorMessage = tripStore.isInitialTrip
-                ? 'Unable to create trip'
-                : 'Unable to update trip';
-            toast.error(errorMessage);
-        });
+                tripStore.setOldSlug(generalTrip.value.slug);
+                tripStore.setInitialTripSaved();
+                tripStore.markTripAsSaved();
+
+                validationErrors.value = {};
+                toast.success(message);
+                emits('saved', 'ItinerarySetting');
+            })
+            .catch((error: AxiosError) => {
+                if (error.response.status === 422) {
+                    // @ts-expect-error
+                    validationErrors.value = error.response?.data?.errors;
+                }
+
+                const errorMessage = tripStore.isInitialTrip
+                    ? 'Unable to create trip'
+                    : 'Unable to update trip';
+                toast.error(errorMessage);
+            });
+    }
 }
 
 /**
@@ -289,6 +304,8 @@ onUnmounted(() => {
                     v-model="generalTrip.name"
                 />
                 <ValidationError :errors="validationErrors.name" />
+                <ValidationErrorVue :property="v$.name" />
+
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -327,6 +344,7 @@ onUnmounted(() => {
                                 <EditSvg />
                             </span>
                             <ValidationError :errors="validationErrors.slug" />
+                            <ValidationErrorVue :property="v$.slug" />
                         </div>
                     </div>
                     <!-- field  -->
