@@ -5,13 +5,18 @@ import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 import Modal from "@/components/Modal.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { useRouter } from 'vue-router';
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
 
+
+const router = useRouter();
 
     // const newDestinationModal = ref(false);
 onMounted(() => {
@@ -43,6 +48,11 @@ const deleteDestination = (slug: string): void => {
             toast.error(error.response.data.message);
         });
 };
+function addDestination(){
+    router.push({
+                name: 'create-destination',
+    });
+}
 </script>
 
 <template>
@@ -52,12 +62,22 @@ const deleteDestination = (slug: string): void => {
             <AsideMenu />
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
-                    <div>
-                        <h1>Destinations</h1>
-                        <div class="py-8">
-                            <router-link :to="{ name: 'create-destination' }">Add Destination</router-link>
+                    <div class="bg-white  rounded-lg p-8">
+                        <div class=" flex items-center justify-between">
+                            <h1 class="inline-flex items-center gap-2">Destinations
+                                <span class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100  rounded-2xl capitalize bg-primary-10">64 destinations</span>
+                            </h1>
+                            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addDestination">
+                                <span class="inline-flex">
+                                    <AddSvg />
+                                </span>
+                                Add Itinerary
+                            </ButtonOutline>
+                           
+
+                        </div>
                             <div
-                            class="text-left bg-white mt-8 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left bg-white mt-8 border border-gray-200 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
 
                             <table class="w-full rounded-lg">
@@ -335,7 +355,7 @@ const deleteDestination = (slug: string): void => {
                                 </tbody>
                             </table>
                         </div>
-                        </div>
+                       
                     </div>
                 </div>
                 <!-- <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
