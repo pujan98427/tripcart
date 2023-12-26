@@ -61,6 +61,7 @@ const deleteTripInfo = (slug: string, index?: number): void => {
     }
 };
 const saveInfo = (): void => {
+    infoError.value = [];
     axios
         .post(`/api/v1/trip/trip-infos`, { infos: tripinfos.value })
         .then((response: AxiosResponse) => {
