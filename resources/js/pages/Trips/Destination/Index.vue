@@ -14,7 +14,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { useRouter } from 'vue-router';
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
-
+const totalDestinations = ref<Number>(0);
 
 const router = useRouter();
 
@@ -28,6 +28,8 @@ const fetchDestinations = (): void => {
         .get("/api/v1/trip/destinations")
         .then((response: AxiosResponse) => {
             destinations.value = response.data.data.destinations;
+            totalDestinations.value = response.data.data.totalDestinations;
+            // console.log(response.data.data.totalDestinations);
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -68,8 +70,8 @@ function addDestination() {
                             <div class=" flex items-center justify-between">
                                 <h1 class="inline-flex items-center gap-2">Destinations
                                     <span
-                                        class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100  rounded-2xl capitalize bg-primary-10">64
-                                        destinations</span>
+                                        class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100  rounded-2xl capitalize bg-primary-10">{{totalDestinations}}
+                                        {{ totalDestinations > 1 ? 'destinations' : 'destination' }}</span>
                                 </h1>
                                 <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addDestination">
                                     <span class="inline-flex">

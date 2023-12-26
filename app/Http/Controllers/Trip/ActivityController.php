@@ -14,12 +14,14 @@ class ActivityController extends Controller
 {
     public function index(): JsonResponse
     {
+        $totalActivities = TripActivity::where('user_id', auth()->id())->count();
         return ApiResponse::success([
             'activities' => TripActivity::query()
                 ->select(['id', 'name', 'slug', 'is_active', 'description'])
                 ->whereUserId(auth()->id())
                 ->latest()
-                ->get()
+                ->get(),
+            'totalActivities' => $totalActivities,
         ], 'Activity fetched successfully');
     }
 

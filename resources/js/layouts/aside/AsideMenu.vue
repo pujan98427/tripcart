@@ -44,7 +44,7 @@ const model = ref([
                         to: '/settings/permalink',
                     },
                     {
-                        label: 'Destination',
+                        label: 'Destinations',
                         icon: DashboardSvg,
                         to: '/trip-destinations',
                     },
