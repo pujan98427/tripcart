@@ -155,7 +155,7 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     function fetchInfos() {
         axios
-            .get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`)
+            .get(`/api/v1/trip/${oldSlug.value}/get-trip-info`)
             .then((response) => {
                 infos.value = response.data.data;
             });
@@ -164,12 +164,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     function saveInfo() {
         return new Promise((resolve, reject) => {
             try {
-                axios.post(
-                    `/api/v1/trip/${generalTrip.value.slug}/save-trip-info`,
-                    {
-                        infos: infos.value,
-                    },
-                );
+                axios.post(`/api/v1/trip/${oldSlug.value}/save-trip-info`, {
+                    infos: infos.value,
+                });
 
                 resolve(true);
             } catch (error) {

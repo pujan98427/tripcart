@@ -9,7 +9,6 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
-import draggable from 'vuedraggable';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -55,8 +54,11 @@ const emits = defineEmits<{
     (event: 'saved', menu: string);
 }>();
 
-
 function save(): void {
+    if (!useTrip.isTripSaved) {
+        toast.warning('Please save the trip first');
+        return;
+    }
     infoError.value = [];
     useTrip
         .saveInfo()
@@ -84,12 +86,22 @@ function delteteInfo(index) {
                 <h2 class="text-xl text-base-90 mb-4">Trip Info</h2>
                 <div class="border-b border-base-20 mb-4"></div>
             </div>
-            <div v-if="infos.length" class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-
-                <div class="flex flex-col md:flex-row gap-4 w-full" v-for="(info, index) in infos" :key="index">
+            <div
+                v-if="infos.length"
+                class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6"
+            >
+                <div
+                    class="flex flex-col md:flex-row gap-4 w-full"
+                    v-for="(info, index) in infos"
+                    :key="index"
+                >
                     <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label for="name" class="text-sm font-semibold text-base-500">
-                            {{ info.name }}</label>
+                        <label
+                            for="name"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            {{ info.name }}</label
+                        >
                         <span class="inline-block text-base-50">
                             <HelpToolSvg />
                         </span>
@@ -98,14 +110,23 @@ function delteteInfo(index) {
                         <span class="text-base-50 info-drag">
                             <DragSvg />
                         </span>
-                        <Input v-model="info.value" type="text" placeholder="Write you text..." class="w-full" />
-                        <ValidationError :errors="errorMessage(index, 'value')" />
-                        <span class="text-base-50 cursor-pointer hover:text-primary-100" @click="delteteInfo(index)">
+                        <Input
+                            v-model="info.value"
+                            type="text"
+                            placeholder="Write you text..."
+                            class="w-full"
+                        />
+                        <ValidationError
+                            :errors="errorMessage(index, 'value')"
+                        />
+                        <span
+                            class="text-base-50 cursor-pointer hover:text-primary-100"
+                            @click="delteteInfo(index)"
+                        >
                             <DeleteSvg />
                         </span>
                     </div>
                 </div>
-
             </div>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">
