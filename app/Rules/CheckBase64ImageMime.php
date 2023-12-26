@@ -21,10 +21,10 @@ class CheckBase64ImageMime implements ValidationRule
         if (preg_match('/^data:image\/([^;]+);base64,/i', $value, $matches)) {
             $imageExtension = $matches[1];
 
-            if (!in_array($imageExtension, ['image/png', 'image/jpeg', 'image/jpg'])) {
-                $fail('The image must be of type png, jpg or jpeg.');
+            if (!in_array($imageExtension, ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'])) {
+                $fail('The image must be of type png,webp, jpg or jpeg.');
             }
-        }else {
+        } else {
             $fail('Invalid file format.');
         }
     }
