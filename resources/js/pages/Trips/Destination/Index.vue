@@ -29,7 +29,6 @@ const fetchDestinations = (): void => {
         .then((response: AxiosResponse) => {
             destinations.value = response.data.data.destinations;
             totalDestinations.value = response.data.data.totalDestinations;
-            // console.log(response.data.data.totalDestinations);
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
