@@ -7,6 +7,7 @@ use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Trip\{
     ActivityController,
+    DateController as TripDateController,
     DestinationController,
     FaqController,
     GlobalTripInfoController,
@@ -75,6 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
 
         Route::apiResource('prices', PriceController::class);
+        Route::apiResource('dates', TripDateController::class);
     });
 });
 

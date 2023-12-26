@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class TripDate extends Model
+{
+    use HasFactory;
+
+    protected $table = 'trip_dates';
+
+    protected $fillable = [
+        'trip_id',
+        'starting_at',
+        'total_pax',
+        'cutoff_time',
+        'cutoff-type',
+        'selling_price',
+        'selling_type',
+        'repeat_enabled',
+        'repeats',
+        'extras',
+        'repeat_ends_at'
+    ];
+
+    protected $casts = [
+        'starting_at' => 'datetime',
+        'repeat_ends_at' => 'datetime'
+    ];
+}
