@@ -1,24 +1,20 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
-import ValidationError from "@/components/ValidationError.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { createToaster } from "@/toast";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import { useRoute, useRouter } from "vue-router";
 import Button from "@/components/Button.vue";
-import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import Input from '@/components/Input.vue';
-import { Switch } from "@headlessui/vue";
-import "vue-select/dist/vue-select.css";
-import EditSvg from "@/svgs/EditSvg.vue";
-import vSelect from 'vue-select'
 import SwitchToggle from '@/components/SwitchToggle.vue';
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from 'lodash';
-import SelectField from "@/components/SelectField.vue";
-import Editor from "@/components/Editor.vue";
+import { onMounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import "vue-select/dist/vue-select.css";
 
 const toast = createToaster();
 const route = useRoute();
