@@ -24,7 +24,7 @@ class TripInfoController extends Controller
                 if ($savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()) {
                     $tripInfos = SavedTripInfoResource::collection($savedInfos);
                 } else {
-                    $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get());
+                    $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->whereStatus(true)->orderBy('order')->get());
                 }
             }
         }
