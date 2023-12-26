@@ -10,12 +10,15 @@ use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
+use App\Traits\MediaLibraryHelper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
+    use MediaLibraryHelper;
+
     public function index(): JsonResponse
     {
         $trips = Trip::query()
@@ -87,6 +90,19 @@ class TripController extends Controller
                 }
                 $trip->activities()->sync($activityIds);
             }
+
+            if ($request->has('images')) {
+                $images = json_decode($request->input('images'), true, 512, JSON_THROW_ON_ERROR);
+                foreach ($images as $imageObject) {
+                    if (isset($imageObject['url'])) {
+                        $base64Image = str_replace(['data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/jpg;base64,', 'data:image/webp;base64,'], '', $imageObject['url']);
+                        $trip->addMediaFromBase64($base64Image)
+                            ->usingFileName('trip-image-' . $trip->id . random_int(1,99999) . '.png')
+                            ->toMediaCollection($this->getMediaCollectionName());
+                    }
+                }
+            }
+
             $trip->update($validatedData);
             return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
 
