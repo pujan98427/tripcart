@@ -39,7 +39,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         slug: '',
         duration_value_day: '1',
         duration_type: 'Day',
-        age_range: [0, 0],
+        age_range: [10, 50],
         destinations: [],
         activities: [],
         video_url: '',
@@ -108,7 +108,7 @@ export const useTripStore = defineStore('useTripStore', () => {
     function saveFaq() {
         return new Promise((resolve, reject) => {
             try {
-                axios.post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
+                axios.post(`/api/v1/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
                 });
 
@@ -129,7 +129,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         return new Promise((resolve, reject) => {
             try {
                 axios.post(
-                    `/api/v1/trip/${generalTrip.value.slug}/prices`,
+                    `/api/v1/trip/${oldSlug.value}/prices`,
                     pricing.value[0],
                 );
 
@@ -181,6 +181,19 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const dates = ref([]);
 
+    function saveDates() {
+        return new Promise((resolve, reject) => {
+            try {
+                axios.post(`/api/v1/trip/${oldSlug.value}/dates`, {
+                    dates: dates.value,
+                });
+                resolve(true);
+            } catch (error) {
+                reject(error);
+            }
+        });
+    }
+
     return {
         isInitialTrip,
         setInitialTripSaved,
@@ -202,5 +215,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         infos,
         saveInfo,
         fetchInfos,
+        dates,
+        saveDates,
     };
 });
