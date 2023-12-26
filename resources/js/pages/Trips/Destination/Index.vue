@@ -71,7 +71,7 @@ function addDestination(){
                                 <span class="inline-flex">
                                     <AddSvg />
                                 </span>
-                                Add Itinerary
+                                Add New Destinations
                             </ButtonOutline>
                            
 
