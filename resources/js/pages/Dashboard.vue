@@ -7,13 +7,13 @@ import IconList from "@/components/IconList.vue";
 
 <template>
     <Layout>
-       
+
         <main class="flex h-full relative">
             <AsideMenu />
             <div class="flex-1">
                 <Header  class="border-l border-[#f4f4f4] justify-end"/>
                 <section class="pl-8 h-full relative p-8 overflow-hidden">
-                
+
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
                        <h1 class="text-48">Dashboard</h1>
@@ -24,11 +24,10 @@ import IconList from "@/components/IconList.vue";
                        <h5 class="text-2xl">Dashboard</h5>
                        <h6 class="text-xl">Dashboard</h6>
                     </div>
-                    <IconList />
                 </div>
             </section>
             </div>
-            
+
         </main>
     </Layout>
 </template>
