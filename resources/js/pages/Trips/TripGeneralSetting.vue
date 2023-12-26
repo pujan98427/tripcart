@@ -131,9 +131,9 @@ function createInitialTrip(): void {
 /**
  * Emit after save
  */
- const emits = defineEmits<{
-    (event: 'saved', menu: string): void
- }>();
+const emits = defineEmits<{
+    (event: 'saved', menu: string): void;
+}>();
 
 function updateTrip(): void {
     const form = new FormData();
@@ -157,13 +157,13 @@ function updateTrip(): void {
         headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
-            const message =
-                tripStore.isInitialTrip
-                    ? 'Trip created successfully'
-                    : 'Trip updated successfully';
+            const message = tripStore.isInitialTrip
+                ? 'Trip created successfully'
+                : 'Trip updated successfully';
 
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
+            tripStore.markTripAsSaved();
 
             validationErrors.value = {};
             toast.success(message);
@@ -175,31 +175,32 @@ function updateTrip(): void {
                 validationErrors.value = error.response?.data?.errors;
             }
 
-            const errorMessage =
-                tripStore.isInitialTrip
-                    ? 'Unable to create trip'
-                    : 'Unable to update trip';
+            const errorMessage = tripStore.isInitialTrip
+                ? 'Unable to create trip'
+                : 'Unable to update trip';
             toast.error(errorMessage);
         });
-};
-
+}
 
 /**
  * Trip slug
  */
 
-
-function generateSlug (name: string): string {
+function generateSlug(name: string): string {
     return name
         .trim()
         .toLowerCase()
         .replace(/\s+/g, '-')
         .replace(/[^a-z0-9-]/g, '');
-};
+}
 
-const debouncedSlugGenerator = useDebounceFn(() => {
-    generalTrip.value.slug = generateSlug(generalTrip.value.name);
-}, 500, { maxWait: 1000 });
+const debouncedSlugGenerator = useDebounceFn(
+    () => {
+        generalTrip.value.slug = generateSlug(generalTrip.value.name);
+    },
+    500,
+    { maxWait: 1000 },
+);
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 

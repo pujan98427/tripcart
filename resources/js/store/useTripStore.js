@@ -3,11 +3,27 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
+    /**
+     * Initial trip while creating
+     */
     const initialTrip = ref(true);
 
     const isInitialTrip = computed(() => {
         return initialTrip.value;
     });
+
+    /**
+     * Trip saved condition
+     */
+    const tripSaved = ref(false);
+
+    const isTripSaved = computed(() => {
+        return tripSaved.value;
+    });
+
+    function markTripAsSaved() {
+        tripSaved.value = true;
+    }
 
     function setInitialTripSaved() {
         initialTrip.value = false;
@@ -170,6 +186,8 @@ export const useTripStore = defineStore('useTripStore', () => {
     return {
         isInitialTrip,
         setInitialTripSaved,
+        isTripSaved,
+        markTripAsSaved,
         generalTrip,
         getGeneralTripSlug,
         itinerariesList,
