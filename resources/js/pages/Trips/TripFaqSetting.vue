@@ -64,6 +64,11 @@ const emits = defineEmits<{
 }>();
 
 function save(): void {
+    if (!useTrip.isTripSaved) {
+        toast.warning('Please save the trip first');
+        return;
+    }
+
     useTrip
         .saveFaq()
         .then((response) => {
@@ -130,16 +135,9 @@ function updateSpecificSubtitle(index: number, text: string) {
                         >
                             {{ t('section_title') }}</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
                     </div>
                     <div class="flex-1">
                         <Input type="text" value="FAQs" class="w-full" />
-                        <p class="text-base-50 text-xs mt-1">
-                            Enter the section title for the the FAQ section. The
-                            section title will be displayed in the FAQ Tab.
-                        </p>
                     </div>
                 </div>
                 <!-- field -->
@@ -178,13 +176,10 @@ function updateSpecificSubtitle(index: number, text: string) {
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
                                                         >
-                                                            Question</label
+                                                            {{
+                                                                t('question')
+                                                            }}</label
                                                         >
-                                                        <span
-                                                            class="inline-block text-base-50"
-                                                        >
-                                                            <HelpToolSvg />
-                                                        </span>
                                                     </div>
                                                     <div class="flex-1">
                                                         <Input
@@ -216,12 +211,9 @@ function updateSpecificSubtitle(index: number, text: string) {
                                                         <label
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
-                                                            >Answer</label
-                                                        ><span
-                                                            class="inline-block text-base-50"
                                                         >
-                                                            <HelpToolSvg />
-                                                        </span>
+                                                            {{ t('answer') }}
+                                                        </label>
                                                     </div>
                                                     <div class="flex-1">
                                                         <textarea
