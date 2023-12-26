@@ -39,7 +39,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         slug: '',
         duration_value_day: '1',
         duration_type: 'Day',
-        age_range: [0, 0],
+        age_range: [10, 50],
         destinations: [],
         activities: [],
         video_url: '',
