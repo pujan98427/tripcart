@@ -44,17 +44,21 @@ const fetchTripInfos = (): void => {
         });
 };
 
-const deleteTripInfo = (slug: string): void => {
-    axios
-        .delete(`/api/v1/trip/trip-infos/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success('Trip Info deleted successfully');
-            fetchTripInfos();
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-            console.log(error);
-        });
+const deleteTripInfo = (slug: string, index?: number): void => {
+    if (slug) {
+        axios
+            .delete(`/api/v1/trip/trip-infos/${slug}`)
+            .then((response: AxiosResponse) => {
+                toast.success('Trip Info deleted successfully');
+                fetchTripInfos();
+            })
+            .catch((error: AxiosError) => {
+                toast.error(error.response.data.message);
+                console.log(error);
+            });
+    } else {
+        tripinfos.value.splice(index, 1);
+    }
 };
 const saveInfo = (): void => {
     axios
@@ -203,6 +207,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             @click="
                                                                 deleteTripInfo(
                                                                     info.slug,
+                                                                    index,
                                                                 )
                                                             "
                                                         >
