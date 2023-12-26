@@ -28,15 +28,17 @@ interface FormDataInterface {
     name: string
     slug: string
     is_active: string
-    parent_id: string | null
+    parent_id?: string | number | null
     description: string
+    image: string
 }
 
 interface ValidationErrorsInterface {
     name: Array<string>,
     is_active: Array<string>,
     slug: Array<string>,
-    description: Array<string>,
+    description: Array<string>
+    image: Array<string>,
 }
 
 const formData = ref<FormDataInterface>({
@@ -44,7 +46,8 @@ const formData = ref<FormDataInterface>({
     slug: '',
     is_active: '',
     parent_id: null,
-    description: '',
+    description: null,
+    image:null
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -52,6 +55,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     is_active: [],
     slug: [],
     description: [],
+    image: [],
 });
 
 onMounted(() => {
@@ -86,6 +90,9 @@ const fetchSingleDestination = () => {
         .get(`/api/v1/trip/destinations/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.destination
+            if (formData.value.media && formData.value.media.length > 0) {
+                formData.value.image = formData.value.media[0].original_url;
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -93,8 +100,22 @@ const fetchSingleDestination = () => {
         });
 }
 const updateDestination = (): void => {
-    axios
-        .put(`/api/v1/trip/destinations/${routeSlug.value}`, formData.value)
+
+    const form = new FormData();
+    form.append('_method', 'PUT');
+    form.append('name', formData.value.name);
+    form.append('slug', formData.value.slug);
+    form.append('description', formData.value.description);
+    form.append('is_active', formData.value.is_active ? '1' : '0');
+    form.append('parent_id', formData.value.parent_id);
+    form.append('image', formData.value.image);
+
+    axios({
+        method: 'POST',
+        url: `/api/v1/trip/destinations/${routeSlug.value}`,
+        data: form,
+        headers: {'Content-Type': 'multipart/form-data'},
+    })
         .then((response: AxiosResponse) => {
             toast.success("Destination updated successfully");
             router.push({name: 'destination'});
@@ -114,6 +135,26 @@ const fetchPermalink = ():void => {
             console.log(error.data);
         })
 }
+
+/**
+ * Destination image handling
+ */
+const handleImageUpload = (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            formData.value.image = reader.result as string;
+        };
+        reader.readAsDataURL(file);
+    }
+};
+
+const removeImage = () => {
+    formData.value.image = '';
+};
 </script>
 
 <template>
@@ -213,7 +254,7 @@ const fetchPermalink = ():void => {
                                         </div>
                                         <div class="mt-4">
                                             <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
-                                                   id="gallery-upload" multiple accept="image/*"  />
+                                                   id="gallery-upload" accept="image/*" @change="handleImageUpload"/>
                                             <label for="gallery-upload">
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
@@ -229,13 +270,13 @@ const fetchPermalink = ():void => {
                                             </label>
                                         </div>
                                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div
-                                                class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                                <img class="rounded-full w-full h-full object-cover" src="https://placehold.co/400"
-                                                />
+                                            <div v-if="formData.image"
+                                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                                <img class="rounded-full w-full h-full object-cover" :src="formData.image"/>
                                                 <button type="button"
+                                                        @click="removeImage"
                                                         class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                                    <DeleteSvg />
+                                                    <DeleteSvg/>
                                                 </button>
                                             </div>
                                         </div>

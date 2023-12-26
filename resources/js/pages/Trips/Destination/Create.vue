@@ -9,11 +9,11 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { debounce } from 'lodash';
-import { onMounted, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import {createToaster} from "@/toast";
+import axios, {AxiosError, AxiosResponse} from "axios";
+import {debounce} from 'lodash';
+import {onMounted, ref, watch} from "vue";
+import {useRoute, useRouter} from "vue-router";
 import "vue-select/dist/vue-select.css";
 
 const toast = createToaster();
@@ -27,8 +27,9 @@ interface FormDataInterface {
     name: string
     is_active: boolean
     slug: string
-    parent_id: number | null
+    parent_id?: string | number | null
     description: string
+    image: string
 }
 
 interface ValidationErrorsInterface {
@@ -36,14 +37,16 @@ interface ValidationErrorsInterface {
     is_active: Array<string>,
     description: Array<string>,
     slug: Array<string>,
+    image: Array<string>,
 }
 
 const formData = ref<FormDataInterface>({
     name: '',
     is_active: true,
     slug: '',
-    parent_id: null,
+    parent_id: '',
     description: '',
+    image: null,
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -51,6 +54,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     is_active: [],
     description: [],
     slug: [],
+    image: [],
 });
 
 onMounted(() => {
@@ -78,11 +82,24 @@ const fetchParentDestinations = () => {
         });
 }
 const createDestination = (): void => {
-    axios
-        .post('/api/v1/trip/destinations', formData.value)
+
+    const form = new FormData();
+    form.append('name', formData.value.name);
+    form.append('slug', formData.value.slug);
+    form.append('description', formData.value.description);
+    form.append('is_active', formData.value.is_active ? '1' : '0');
+    form.append('parent_id', formData.value.parent_id);
+    form.append('image', formData.value.image);
+
+    axios({
+        method: 'POST',
+        url: '/api/v1/trip/destinations',
+        data: form,
+        headers: {'Content-Type': 'multipart/form-data'},
+    })
         .then((response: AxiosResponse) => {
             toast.success("Destination created successfully");
-            router.push({ name: 'destination' });
+            router.push({name: 'destination'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -90,7 +107,7 @@ const createDestination = (): void => {
         });
 }
 
-const fetchPermalink = ():void => {
+const fetchPermalink = (): void => {
     axios.get('/api/v1/get-permalinks')
         .then((response) => {
             permalinkData.value = response.data.data;
@@ -99,21 +116,43 @@ const fetchPermalink = ():void => {
             console.log(error.data);
         })
 }
+
+/**
+ * Destination image handling
+ */
+
+const handleImageUpload = (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    const file = input.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            formData.value.image = reader.result as string;
+        };
+        reader.readAsDataURL(file);
+    }
+};
+
+const removeImage = () => {
+    formData.value.image = '';
+};
+
 </script>
 
 <template>
     <Layout>
-        <Header />
+        <Header/>
         <main class="flex h-full relative">
-            <AsideMenu />
+            <AsideMenu/>
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
                         <form @submit.prevent="createDestination">
                             <div>
                                 <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
-                                    placeholder="Destination Name" contenteditable="" v-model="formData.name">
-                                <ValidationError :errors="validationErrors.name" />
+                                       placeholder="Destination Name" contenteditable="" v-model="formData.name">
+                                <ValidationError :errors="validationErrors.name"/>
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
 
@@ -122,20 +161,20 @@ const fetchPermalink = ():void => {
                                     <div class="flex flex-col  tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                             <label for="email_address"
-                                                class="text-sm font-semibold text-base-500">URL</label>
+                                                   class="text-sm font-semibold text-base-500">URL</label>
                                             <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <div class="flex items-center">
-                                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />
+                                                <!--                                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                                                                    :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />-->
                                                 <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
                                             </div>
 
                                             <div>
-                                                <ValidationError :errors="validationErrors.slug" />
+                                                <ValidationError :errors="validationErrors.slug"/>
                                             </div>
                                         </div>
                                     </div>
@@ -145,16 +184,17 @@ const fetchPermalink = ():void => {
                                                 Parent
                                             </label>
                                             <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                                         </div>
                                         <div class="flex items-center gap-1.5 flex-1">
                                             <select name="name" id="name" v-model="formData.parent_id"
-                                                class="w-1/2 border border-gray-200 p-3 rounded">
+                                                    class="w-1/2 border border-gray-200 p-3 rounded">
                                                 <option disabled>__Select Parent Destination__</option>
                                                 <option :value="destination.name"
-                                                    v-for="(destination, index) in parentDestinations" :key="index"
-                                                    class="py-2">{{ destination.name }}</option>
+                                                        v-for="(destination, index) in parentDestinations" :key="index"
+                                                        class="py-2">{{ destination.name }}
+                                                </option>
                                             </select>
                                         </div>
                                     </div>
@@ -164,7 +204,7 @@ const fetchPermalink = ():void => {
                                             <label for="email_address" class="text-sm font-semibold text-base-500"> Status
                                             </label>
                                             <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                                         </div>
 
@@ -172,20 +212,20 @@ const fetchPermalink = ():void => {
                                             v-model="formData.is_active"
                                         />
 
-                                        <ValidationError :errors="validationErrors.is_active" />
+                                        <ValidationError :errors="validationErrors.is_active"/>
                                     </div>
                                     <div class="">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                             <label for="email_address" class="text-sm font-semibold text-base-500"> Description
                                             </label>
                                             <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                                         </div>
                                         <div class="border-t border-base-20 mt-4 pt-6">
-<!--                                            <Editor class="" />-->
+                                            <!--                                            <Editor class="" />-->
                                             <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.description"/>
-<!--                                             // TODO: to be updated-->
+                                            <!--                                             // TODO: to be updated-->
                                         </div>
                                     </div>
 
@@ -196,17 +236,17 @@ const fetchPermalink = ():void => {
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                             <label for="email_address" class="text-sm font-semibold text-base-500"> Featured Image</label>
                                             <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                                         </div>
                                         <div class="mt-4">
                                             <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
-                                                id="gallery-upload" multiple accept="image/*"  />
+                                                   id="gallery-upload" accept="image/*" @change="handleImageUpload"/>
                                             <label for="gallery-upload">
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
                                                     <span class="inline-block text-center text-primary-100">
-                                                        <UploadSvg />
+                                                        <UploadSvg/>
                                                     </span>
                                                     <p class="text-sm mt-3">
                                                         <span class="font-semibold text-primary-100">Click to upload</span>
@@ -217,13 +257,13 @@ const fetchPermalink = ():void => {
                                             </label>
                                         </div>
                                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div
-                                                class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                                <img class="rounded-full w-full h-full object-cover" src="https://placehold.co/400"
-                                                     />
+                                            <div v-if="formData.image"
+                                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                                <img class="rounded-full w-full h-full object-cover" :src="formData.image"/>
                                                 <button type="button"
-                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                                    <DeleteSvg />
+                                                        @click="removeImage"
+                                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                    <DeleteSvg/>
                                                 </button>
                                             </div>
                                         </div>

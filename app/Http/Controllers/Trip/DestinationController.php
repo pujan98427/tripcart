@@ -6,19 +6,22 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
 use App\Models\TripDestination;
 use App\Response\ApiResponse;
+use App\Traits\MediaLibraryHelper;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class DestinationController extends Controller
 {
+    use MediaLibraryHelper;
+
     public function index(): JsonResponse
     {
         $totalDestinations = TripDestination::where('user_id', auth()->id())->count();
         return ApiResponse::success([
             'destinations' => TripDestination::query()
-                ->select(['id', 'name', 'slug','description', 'is_active'])
-                ->with('childDestinations:id,name,slug,parent_id,description,is_active')
+                ->select(['id', 'name', 'slug', 'description', 'is_active'])
+                ->with('media', 'childDestinations.media')
                 ->whereUserId(auth()->id())
                 ->whereNull('parent_id')
                 ->latest()
@@ -31,25 +34,35 @@ class DestinationController extends Controller
     {
         $validatedData = $request->validated();
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
-        if (in_array($request->slug,$userDestinationSlugs)){
+        if (in_array($request->slug, $userDestinationSlugs)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
-        $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
-        $validatedData['parent_id'] = $parentDestination;
 
-        auth()->user()?->destinations()->create($validatedData);
+        if ($request->has('parent_id') && $request->parent_id != 'null') {
+            $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
+            $validatedData['parent_id'] = $parentDestination;
+        }
+        $destination = auth()->user()?->destinations()->create($validatedData);
+
+        if ($request->has('image') && $request->image != 'null') {
+            $destination->addMediaFromBase64($request->image)
+                ->usingFileName('destination-image-'.$destination->id.'-'.random_int(1, 99999).'.png')
+                ->toMediaCollection($this->getMediaCollectionName());
+        }
 
         return ApiResponse::created('Destination created successfully');
     }
 
     public function show(TripDestination $destination): JsonResponse
     {
-        if(!is_null($destination->parent_id)){
+        $destination->load('media');
 
-        $parentDestination = TripDestination::where('id', $destination->parent_id)->pluck('name')->first();
-        $destination['parent_id'] = $parentDestination;
+        if (!is_null($destination->parent_id)) {
+            $parentDestination = TripDestination::where('id', $destination->parent_id)->pluck('name')->first();
+            $destination['parent_id'] = $parentDestination;
         }
         $destination['is_active'] = $destination->is_active === 1 ? true : false;
+
         return ApiResponse::success([
             'destination' => $destination
         ]);
@@ -59,12 +72,29 @@ class DestinationController extends Controller
     {
         $validatedData = $request->validated();
 
-        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id',$destination->id)->pluck('slug')->toArray();
-        if (in_array($request->slug,$userDestinationSlugs)){
+        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();
+        if (in_array($request->slug, $userDestinationSlugs)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
-        $parentId = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
-        $validatedData['parent_id'] = $parentId;
+
+        $validatedData['parent_id'] = null;
+        if ($request->has('parent_id') && $request->parent_id !== 'null') {
+            $parentId = TripDestination::where('name', $request->parent_id)->first()->id;
+            $validatedData['parent_id'] = $parentId;
+        }
+
+        if ($request->has('image') && $request->image != "undefined" && $this->isBase64($request->image)) {
+
+            dd('aaa');
+            $oldMedia = $destination->getMedia($this->getMediaCollectionName())->first();
+            if ($oldMedia) {
+                $oldMedia->delete();
+            }
+
+            $destination->addMediaFromBase64($request->image)
+                ->usingFileName('destination-image-'.$destination->id.'-'.random_int(1, 99999).'.png')
+                ->toMediaCollection($this->getMediaCollectionName());
+        }
 
         $destination->update($validatedData);
 
@@ -101,5 +131,13 @@ class DestinationController extends Controller
             ->whereNull('parent_id')
             ->latest()
             ->get();
+    }
+
+    public function isBase64($data): bool
+    {
+        if (str_starts_with($data, 'data:')) {
+            return true;
+        }
+        return false;
     }
 }

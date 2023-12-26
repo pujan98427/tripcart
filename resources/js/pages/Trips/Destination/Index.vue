@@ -128,17 +128,9 @@ function addDestination() {
                                                             class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <span class="align-middle pl-8 inline-block mr-3">
-                                                        <!-- <img
-                                                        :src="
-                                                            submission.client.avatar
-                                                        "
-                                                        :alt="
-                                                            submission.client_name
-                                                        "
-                                                        class="w-10 h-10 rounded-full"
-                                                        v-if="submission.client"
-                                                    /> -->
-                                                        <PlaceholderSvg class="w-10 h-10 rounded-lg" />
+                                                        <img v-if="destination.media && destination.media.length > 0" :src="destination.media[0].original_url" alt="Destination image" height="100px" width="100px">
+
+                                                        <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
 
                                                     </span>
 
@@ -207,23 +199,14 @@ function addDestination() {
                                                                 class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                                         </span>
                                                         <span class="align-middle pl-8 inline-block mr-3">
-                                                            <!-- <img
-                                                        :src="
-                                                            submission.client.avatar
-                                                        "
-                                                        :alt="
-                                                            submission.client_name
-                                                        "
-                                                        class="w-10 h-10 rounded-full"
-                                                        v-if="submission.client"
-                                                    /> -->
-                                                            <PlaceholderSvg class="w-10 h-10 rounded-lg" />
+                                                            <img v-if="child.media && child.media.length > 0" :src="child.media[0].original_url" alt="Destination image" height="100px" width="100px">
+
+                                                        <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
 
                                                         </span>
 
                                                         <span class="align-middle inline-block overflow-hidden">
                                                             <span class="line-clamp-1">
-                                                                <!-- {{ destination.name }} -->
                                                                 — {{ child.name }}
                                                             </span>
                                                         </span>

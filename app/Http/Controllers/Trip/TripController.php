@@ -97,7 +97,7 @@ class TripController extends Controller
                     if (isset($imageObject['url'])) {
                         $base64Image = str_replace(['data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/jpg;base64,', 'data:image/webp;base64,'], '', $imageObject['url']);
                         $trip->addMediaFromBase64($base64Image)
-                            ->usingFileName('trip-image-' . $trip->id . random_int(1,99999) . '.png')
+                            ->usingFileName('trip-image-' . $trip->id . '-'. random_int(1,99999) . '.png')
                             ->toMediaCollection($this->getMediaCollectionName());
                     }
                 }
