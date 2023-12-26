@@ -28,4 +28,14 @@ class GlobalInfoRequest extends FormRequest
             'infos.*.status' => ['nullable', 'boolean'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'infos.*.name' => 'name',
+            'infos.*.slug' => 'slug',
+            'infos.*.icon' => 'icon',
+            'infos.*.status' => 'status',
+        ];
+    }
 }

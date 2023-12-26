@@ -21,10 +21,11 @@ class TripInfoController extends Controller
         $tripInfos = [];
         if ($slug) {
             if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
-                if ($savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()) {
+                $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
+                if ($savedInfos->count() > 0) {
                     $tripInfos = SavedTripInfoResource::collection($savedInfos);
                 } else {
-                    $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->orderBy('order')->get());
+                    $tripInfos = TripInfoResource::collection(CustomTripInfo::where('user_id', auth()->user()->id)->whereStatus(true)->orderBy('order')->get());
                 }
             }
         }

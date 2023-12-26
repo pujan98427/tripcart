@@ -5,6 +5,7 @@ import Header from '@/components/Header.vue';
 import IconList from '@/components/IconList.vue';
 import Input from '@/components/Input.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
+import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
@@ -40,23 +41,27 @@ const fetchTripInfos = (): void => {
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
-            console.log(error.response);
         });
 };
 
-const deleteTripInfo = (slug: string): void => {
-    axios
-        .delete(`/api/v1/trip/trip-infos/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success('Trip Info deleted successfully');
-            fetchTripInfos();
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-            console.log(error);
-        });
+const deleteTripInfo = (slug: string, index?: number): void => {
+    if (slug) {
+        axios
+            .delete(`/api/v1/trip/trip-infos/${slug}`)
+            .then((response: AxiosResponse) => {
+                toast.success('Trip Info deleted successfully');
+                fetchTripInfos();
+            })
+            .catch((error: AxiosError) => {
+                toast.error(error.response.data.message);
+                console.log(error);
+            });
+    } else {
+        tripinfos.value.splice(index, 1);
+    }
 };
 const saveInfo = (): void => {
+    infoError.value = [];
     axios
         .post(`/api/v1/trip/trip-infos`, { infos: tripinfos.value })
         .then((response: AxiosResponse) => {
@@ -64,8 +69,8 @@ const saveInfo = (): void => {
             fetchTripInfos();
         })
         .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-            console.log(error);
+            toast.error('Please, validate your data before saving');
+            infoError.value = error.response.data.errors;
         });
 };
 const addTripInfo = (): void => {
@@ -76,6 +81,20 @@ const addTripInfo = (): void => {
         status: 1,
     });
 };
+interface InfoError {
+    name?: Array<string>;
+    icon?: Array<string>;
+}
+const infoError = ref<Array<InfoError>>([]);
+/**
+ * Infos error method
+ */
+function errorMessage(index: number, field: string): Array<string | null> {
+    if (infoError.value[`infos.${index}.${field}`]) {
+        return infoError.value[`infos.${index}.${field}`];
+    }
+    return [];
+}
 </script>
 
 <template>
@@ -135,6 +154,14 @@ const addTripInfo = (): void => {
                                                         placeholder="Enter info text"
                                                         v-model="info.name"
                                                     />
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'name',
+                                                            )
+                                                        "
+                                                    />
                                                 </td>
 
                                                 <td class="px-6 py-4 text-sm">
@@ -143,6 +170,14 @@ const addTripInfo = (): void => {
                                                         v-if="
                                                             info.slug !==
                                                             'difficulty'
+                                                        "
+                                                    />
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'icon',
+                                                            )
                                                         "
                                                     />
                                                 </td>
@@ -173,6 +208,7 @@ const addTripInfo = (): void => {
                                                             @click="
                                                                 deleteTripInfo(
                                                                     info.slug,
+                                                                    index,
                                                                 )
                                                             "
                                                         >
