@@ -64,7 +64,7 @@ class InitialResourceCreatorService
 
     public static function createPermalink($user): void
     {
-        $user->permalinks()->create([
+        $user->permalink()->create([
             'trip' => 'trip',
             'destination' => 'destination',
             'activity' => 'activity',

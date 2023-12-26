@@ -8,9 +8,13 @@ import Header from "@/components/Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import { useRouter } from "vue-router";
 
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
+const router = useRouter();
 
 onMounted(() => {
     fetchActivities();
@@ -41,53 +45,39 @@ const deleteActivity = (slug: string): void => {
         });
 };
 
+function addActivity() {
+    router.push({
+        name: 'create-activity',
+    });
+}
+
 </script>
 
 <template>
     <Layout>
-        <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
-                <div class="max-w-[1200px] ml-auto mr-auto">
-                    <div>
-                        <h1>Activities</h1>
-                        <div class="py-8">
-                            <router-link
-                                :to="{ name: 'create-activity' }"
-                            >
-                                Add Activity
-                            </router-link>
-
-<!--                            <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">-->
-<!--                                <thead class="w-full">-->
-<!--                                <tr class="text-xs text-gray-700 uppercase bg-gray-50">-->
-<!--                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Name</th>-->
-<!--                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Edit</th>-->
-<!--                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">delete</th>-->
-<!--                                </tr>-->
-<!--                                </thead>-->
-<!--                                <tbody class="w-full">-->
-<!--                                <tr v-for="(activity, index) in activities" :key="index" class="odd:bg-base-150 border-b border-gray-200 odd:rounded-lg last:border-b-0">-->
-<!--                                    <td class="px-6 py-3 text-center">{{ activity.name }}</td>-->
-<!--                                    <td class="px-6 py-3 text-center">-->
-<!--                                        <router-link-->
-<!--                                            :to="{ name: 'update-activity', params:{ slug: activity.slug} }"-->
-<!--                                        >-->
-<!--                                            Edit-->
-<!--                                        </router-link>-->
-<!--                                    </td>-->
-<!--                                    <td class="px-6 py-3 text-center">-->
-<!--                                        <button @click="deleteActivity(activity.slug)">Delete</button>-->
-<!--                                    </td>-->
-<!--                                </tr>-->
-<!--                                </tbody>-->
-<!--                            </table>-->
-
-
+            <div class="flex-1 h-full">
+                <Header  class="border-l border-[#f4f4f4] justify-end"/>
+                <section class="pl-8  relative p-8 overflow-hidden">
+                    <div class="max-w-[1200px] ml-auto mr-auto">
+                        <div class="bg-white  rounded-lg p-8">
+                            <div class=" flex items-center justify-between">
+                                <h1 class="inline-flex items-center gap-2">Activities
+                                    <span
+                                        class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100  rounded-2xl capitalize bg-primary-10">
+                                        64 activities
+                                    </span>
+                                </h1>
+                                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addActivity">
+                                        <span class="inline-flex">
+                                            <AddSvg />
+                                        </span>
+                                    Add New Activity
+                                </ButtonOutline>
+                            </div>
                             <div
-                                class="text-left bg-white mt-8 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                            >
+                                class="text-left bg-white mt-8 border border-gray-200 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
 
                                 <table class="w-full rounded-lg">
                                     <thead class="w-full">
@@ -236,8 +226,8 @@ const deleteActivity = (slug: string): void => {
                             </div>
                         </div>
                     </div>
-                </div>
             </section>
+            </div>
         </main>
     </Layout>
 </template>

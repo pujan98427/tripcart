@@ -32,7 +32,17 @@ const model = ref([
                         icon: DashboardSvg,
                         to: 'trips/create',
                     },
-
+                ],
+            },
+            {
+                label: 'Settings',
+                icon: DashboardSvg,
+                items: [
+                    {
+                        label: 'Permalink',
+                        icon : DashboardSvg,
+                        to: '/settings/permalink',
+                    },
                     {
                         label: 'Destination',
                         icon: DashboardSvg,
