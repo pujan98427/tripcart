@@ -39,17 +39,17 @@ const model = shallowRef([
                 ],
             },
             {
-                label: "Crud",
+                label: "Booking",
                 icon: DashboardSvg,
-                to: "/pages/crud",
+                to: "/",
             },
         ],
     },
     {
-        label: "Hierarchy",
+        label: "Admin Center",
         items: [
             {
-                label: "Submenu 1",
+                label: "Integration",
                 icon: DashboardSvg,
                 items: [
                     {
@@ -69,7 +69,7 @@ const model = shallowRef([
                 ],
             },
             {
-                label: "Submenu 2",
+                label: "Appearance",
                 icon: DashboardSvg,
                 items: [
                     {

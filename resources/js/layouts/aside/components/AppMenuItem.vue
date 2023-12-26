@@ -90,17 +90,18 @@ const checkActiveRoute = (item) => {
         class="d-menu-list-content  relative cursor-pointer font-semibold text-sm text-base-50 hyphen"
         :class="{
             'layout-root-menuitem': root,
-            'active-menuitem': isActiveMenu,
+            'active-menuitem ': isActiveMenu,
         }"
     >
         <div
             v-if="root && item.visible !== false"
-            class="layout-menuitem-root-text"
+            class="layout-menuitem-root-text  "
+            :class="item.label?'px-3 py-2.5 text-primary-100':'hidden'"
         >
             {{ item.label }}
         </div>
         <a
-            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-white hover:bg-primary-100"
+            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-base-100 hover:bg-[#F4F4F4]"
             v-if="(!item.to || item.items) && item.visible !== false"
             :href="item.url"
             @click="itemClick($event, item, index)"
@@ -122,10 +123,10 @@ const checkActiveRoute = (item) => {
             </span>
         </a>
         <router-link
-            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-white hover:bg-primary-100"
+            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-base-100 hover:bg-[#F4F4F4]"
             v-if="item.to && !item.items && item.visible !== false"
             @click="itemClick($event, item, index)"
-            :class="[item.class, { 'active-route': checkActiveRoute(item) }]"
+            :class="[item.class, { 'active-route bg-red': checkActiveRoute(item) }]"
             tabindex="0"
             :to="item.to"
         >
@@ -151,7 +152,7 @@ const checkActiveRoute = (item) => {
                     v-for="(child, i) in item.items"
                     :key="child"
                     :index="i"
-                    class="px-4"
+                    class=""
                     :item="child"
                     :parentItemKey="itemKey"
                     :root="false"
@@ -164,5 +165,11 @@ const checkActiveRoute = (item) => {
 <style>
 .d-menu-list .layout-root-menuitem > a {
     display: none;
+}
+.active-menuitem > a{
+@apply text-base-100 bg-[#F4F4F4];
+}
+.d-menu-list .layout-submenu .layout-submenu{
+    @apply px-4
 }
 </style>
