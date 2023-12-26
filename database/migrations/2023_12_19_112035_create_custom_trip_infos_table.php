@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('custom_trip_infos', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->unique();
+            $table->string('slug');
             $table->string('name');
             $table->integer('order')->default(1);
             $table->string('icon')->nullable();

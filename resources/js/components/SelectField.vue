@@ -54,7 +54,7 @@ const selectedList = computed<string>(() => {
                 leave-to-class="opacity-0"
             >
                 <ListboxOptions
-                    class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+                    class="absolute z-10 mt-1 max-h-60 small-scroll w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
                 >
                     <ListboxOption
                         as="template"
@@ -73,7 +73,7 @@ const selectedList = computed<string>(() => {
                         >
                             <span
                                 :class="[
-                                    selected ? 'font-semibold' : 'font-normal',
+                                    selected ? 'font-semibold text-pr' : 'font-normal',
                                     'block truncate',
                                 ]"
                                 >{{ list[props.nameKey] }}</span
@@ -82,7 +82,7 @@ const selectedList = computed<string>(() => {
                             <span
                                 v-if="selected"
                                 :class="[
-                                    active ? 'text-white' : 'text-indigo-600',
+                                    active ? 'text-white' : 'text-primary-100',
                                     'absolute inset-y-0 left-0 flex items-center pl-1.5',
                                 ]"
                             >
@@ -95,3 +95,6 @@ const selectedList = computed<string>(() => {
         </div>
     </Listbox>
 </template>
+<style>
+
+</style>

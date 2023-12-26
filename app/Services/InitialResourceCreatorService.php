@@ -9,7 +9,8 @@ use App\Models\TripDestination;
 use App\Models\TripInfo;
 use Illuminate\Support\Str;
 
-class InitialResourceCreatorService {
+class InitialResourceCreatorService
+{
     public static function initialResourceCreate($user): void
     {
         static::createDestination($user);
@@ -44,25 +45,26 @@ class InitialResourceCreatorService {
             ],
         ];
         array_walk($globalActivities, fn ($activity) => $user->activities()->create($activity));
-        return ;
+        return;
     }
 
-    public static function createTripInfo($user):void
+    public static function createTripInfo($user): void
     {
         $globalInfos = TripInfo::get();
         foreach ($globalInfos as $info) {
             $user->custom_trip_infos()->create([
                 'name' => $info->name,
-                'slug'=> Str::slug($info->name),
+                'slug' => Str::slug($info->name),
                 'order' => $info->order,
+                'icon' => $info->icon
             ]);
         }
-        return ;
+        return;
     }
 
     public static function createPermalink($user): void
     {
-        $user->permalinks()->create([
+        $user->permalink()->create([
             'trip' => 'trip',
             'destination' => 'destination',
             'activity' => 'activity',

@@ -14,12 +14,14 @@ class ActivityController extends Controller
 {
     public function index(): JsonResponse
     {
+        $totalActivities = TripActivity::where('user_id', auth()->id())->count();
         return ApiResponse::success([
             'activities' => TripActivity::query()
                 ->select(['id', 'name', 'slug', 'is_active', 'description'])
                 ->whereUserId(auth()->id())
                 ->latest()
-                ->get()
+                ->get(),
+            'totalActivities' => $totalActivities,
         ], 'Activity fetched successfully');
     }
 
@@ -28,7 +30,7 @@ class ActivityController extends Controller
         $validatedData = $request->validated();
         $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
         if (in_array($request->slug,$userActivitySlugs)){
-            return response()->json(['errors' => 'Same slug cannot be used in multiple activities'], 405);
+            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
 
         auth()->user()?->activities()->create($validatedData);
@@ -48,7 +50,7 @@ class ActivityController extends Controller
         $validatedData = $request->validated();
         $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
         if (in_array($request->slug,$userActivitySlugs)){
-            return response()->json(['errors' => 'Same slug cannot be used in multiple activities'], 405);
+            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
 
         $activity->update($validatedData);

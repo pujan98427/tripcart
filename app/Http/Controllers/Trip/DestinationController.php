@@ -14,13 +14,16 @@ class DestinationController extends Controller
 {
     public function index(): JsonResponse
     {
+        $totalDestinations = TripDestination::where('user_id', auth()->id())->count();
         return ApiResponse::success([
             'destinations' => TripDestination::query()
                 ->select(['id', 'name', 'slug','description', 'is_active'])
                 ->with('childDestinations:id,name,slug,parent_id,description,is_active')
                 ->whereUserId(auth()->id())
+                ->whereNull('parent_id')
                 ->latest()
-                ->get()
+                ->get(),
+            'totalDestinations' => $totalDestinations,
         ], 'Destinations fetched successfully');
     }
 
@@ -29,8 +32,7 @@ class DestinationController extends Controller
         $validatedData = $request->validated();
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
         if (in_array($request->slug,$userDestinationSlugs)){
-//            TODO: the slug validation message is yet to be added
-            return response()->json(['errors' => 'Same slug cannot be used in multiple destinations'], 405);
+            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
         $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
         $validatedData['parent_id'] = $parentDestination;
@@ -59,7 +61,7 @@ class DestinationController extends Controller
 
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id',$destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug,$userDestinationSlugs)){
-            return response()->json(['errors' => 'Same slug cannot be used in multiple destinations'], 405);
+            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
         $parentId = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
         $validatedData['parent_id'] = $parentId;

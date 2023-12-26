@@ -141,7 +141,7 @@ function gotoCreateAccount() {
                 <XDivider text="OR" class="my-3"/>
                 <Button
                     @click="gotoCreateAccount"
-                    classes="py-[15px] w-full px-4 font-semibold"
+                    classes="py-[11px] w-full px-4 font-semibold"
                 >
                     Sign up with Email
                 </Button>
