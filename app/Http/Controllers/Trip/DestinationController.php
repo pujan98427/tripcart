@@ -14,13 +14,16 @@ class DestinationController extends Controller
 {
     public function index(): JsonResponse
     {
+        $totalDestinations = TripDestination::where('user_id', auth()->id())->count();
         return ApiResponse::success([
             'destinations' => TripDestination::query()
                 ->select(['id', 'name', 'slug','description', 'is_active'])
                 ->with('childDestinations:id,name,slug,parent_id,description,is_active')
                 ->whereUserId(auth()->id())
+                ->whereNull('parent_id')
                 ->latest()
-                ->get()
+                ->get(),
+            'totalDestinations' => $totalDestinations,
         ], 'Destinations fetched successfully');
     }
 

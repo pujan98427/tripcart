@@ -15,6 +15,7 @@ import { useRouter } from "vue-router";
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
 const router = useRouter();
+const totalActivities = ref<Number>(0);
 
 onMounted(() => {
     fetchActivities();
@@ -25,6 +26,7 @@ const fetchActivities = (): void => {
         .get("/api/v1/trip/activities")
         .then((response: AxiosResponse) => {
             activities.value = response.data.data.activities;
+            totalActivities.value = response.data.data.totalActivities;
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
@@ -66,7 +68,7 @@ function addActivity() {
                                 <h1 class="inline-flex items-center gap-2">Activities
                                     <span
                                         class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100  rounded-2xl capitalize bg-primary-10">
-                                        64 activities
+                                        {{totalActivities}} {{totalActivities > 1 ? 'Activities' : 'Activity'}}
                                     </span>
                                 </h1>
                                 <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addActivity">

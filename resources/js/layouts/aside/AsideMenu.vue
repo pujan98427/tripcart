@@ -12,7 +12,7 @@ const model = ref([
     // },
     {
 
-        items: [{ label: "Dashboard", icon: DashboardSvg, to: "/", root:false }],
+        items: [{ label: "Dashboard", icon: DashboardSvg, to: "/dashboard", root:false }],
 
     },
     {
@@ -44,7 +44,7 @@ const model = ref([
                         to: '/settings/permalink',
                     },
                     {
-                        label: 'Destination',
+                        label: 'Destinations',
                         icon: DashboardSvg,
                         to: '/trip-destinations',
                     },
@@ -52,6 +52,10 @@ const model = ref([
                         label: 'Activities',
                         icon: DashboardSvg,
                         to: '/trip-activities',
+                    }, {
+                        label: 'Trip Info',
+                        icon: DashboardSvg,
+                        to: '/trip-info',
                     },
                 ],
             },
