@@ -3,6 +3,16 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
+    const initialTrip = ref(true);
+
+    const isInitialTrip = computed(() => {
+        return initialTrip.value;
+    });
+
+    function setInitialTripSaved() {
+        initialTrip.value = false;
+    }
+
     /**
      * General Trip
      */
@@ -11,7 +21,7 @@ export const useTripStore = defineStore('useTripStore', () => {
     const generalTrip = ref({
         name: '',
         slug: '',
-        duration_value_day: "1",
+        duration_value_day: '1',
         duration_type: 'Day',
         age_range: [0, 0],
         destinations: [],
@@ -67,7 +77,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         iframe: '',
     });
 
-    const saveGeneralTrip = (data) => {};
     /**
      * FAQ
      */
@@ -75,23 +84,16 @@ export const useTripStore = defineStore('useTripStore', () => {
         {
             title: 'Answers to Commonly Asked Questions',
             description: '',
-            type: 'faq'
+            type: 'faq',
         },
     ]);
 
-    function fetchFaq() {
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/faqs`);
-    }
-
     function saveFaq() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
-                    `/api/v1/trip/${generalTrip.value.slug}/faqs`,
-                    {
-                        faqs: faqs.value,
-                    },
-                );
+                axios.post(`/api/v1/trip/${generalTrip.value.slug}/faqs`, {
+                    faqs: faqs.value,
+                });
 
                 resolve(true);
             } catch (error) {
@@ -107,9 +109,9 @@ export const useTripStore = defineStore('useTripStore', () => {
     const discounts = ref([]);
 
     function savePricing() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
+                axios.post(
                     `/api/v1/trip/${generalTrip.value.slug}/prices`,
                     pricing.value[0],
                 );
@@ -136,16 +138,17 @@ export const useTripStore = defineStore('useTripStore', () => {
     ]);
 
     function fetchInfos() {
-
-        axios.get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`).then((response) => {
-            infos.value = response.data.data;
-        });
+        axios
+            .get(`/api/v1/trip/${generalTrip.value.slug}/get-trip-info`)
+            .then((response) => {
+                infos.value = response.data.data;
+            });
     }
 
     function saveInfo() {
-        return new Promise(async (resolve, reject) => {
+        return new Promise((resolve, reject) => {
             try {
-                const response = await axios.post(
+                axios.post(
                     `/api/v1/trip/${generalTrip.value.slug}/save-trip-info`,
                     {
                         infos: infos.value,
@@ -159,7 +162,14 @@ export const useTripStore = defineStore('useTripStore', () => {
         });
     }
 
+    /**
+     * Trip dates
+     */
+    const dates = ref([]);
+
     return {
+        isInitialTrip,
+        setInitialTripSaved,
         generalTrip,
         getGeneralTripSlug,
         itinerariesList,

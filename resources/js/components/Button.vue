@@ -2,17 +2,15 @@
 import { computed } from '@vue/reactivity';
 
 interface ButtonProps {
-    buttonType?: string;
+    buttonType?: "button" | "submit" | "reset";
     grow?: boolean;
     classes?: string;
-    IsFrontEndWheel?: boolean;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
     buttonType: 'button',
     grow: false,
     classes: '',
-    IsFrontEndWheel: false,
 });
 
 const classes = computed<string>(() => {

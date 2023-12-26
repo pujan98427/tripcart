@@ -12,6 +12,7 @@ import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import Input from '@/components/Input.vue';
 import "vue-select/dist/vue-select.css";
+import SwitchToggle from '@/components/SwitchToggle.vue';
 import vSelect from 'vue-select'
 
 const toast = createToaster();
@@ -19,43 +20,50 @@ const route = useRoute();
 const router = useRouter();
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
+const permalinkData = ref<Array<any>>([]);
 
-interface formDataInterface {
+interface FormDataInterface {
     name: string
     slug: string
-    is_active: boolean | number
-    parent_id: number | null
+    is_active: string
+    parent_id: string | null
+    description: string
 }
 
-interface validationErrorsInterface {
+interface ValidationErrorsInterface {
     name: Array<string>,
-    is_active: Array<string>
+    is_active: Array<string>,
+    slug: Array<string>,
+    description: Array<string>,
 }
 
-const formData = ref<formDataInterface>({
+const formData = ref<FormDataInterface>({
     name: '',
     slug: '',
-    is_active: 0,
-    parent_id: null
+    is_active: '',
+    parent_id: null,
+    description: '',
 });
 
-const validationErrors = ref<validationErrorsInterface>({
+const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
-    is_active: []
+    is_active: [],
+    slug: [],
+    description: [],
 });
 
 onMounted(() => {
     routeSlug.value = route.params.slug
     fetchParentDestinations();
     fetchSingleDestination();
+    fetchPermalink();
 });
 
 const fetchParentDestinations = () => {
     axios
         .get('/api/v1/trip/get-parent-destinations')
         .then((response: AxiosResponse) => {
-            console.log(response.data.data.destinations)
-            parentDestinations.value = response.data.data.destinations
+            parentDestinations.value = response.data.data.destinations.map((_destination) => _destination.name)
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -78,13 +86,23 @@ const updateDestination = (): void => {
     axios
         .put(`/api/v1/trip/destinations/${routeSlug.value}`, formData.value)
         .then((response: AxiosResponse) => {
-            toast.success("Destination created successfully");
+            toast.success("Destination updated successfully");
             router.push({name: 'destination'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors
         });
+}
+
+const fetchPermalink = ():void => {
+    axios.get('/api/v1/get-permalinks')
+        .then((response) => {
+            permalinkData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error.data);
+        })
 }
 </script>
 
@@ -114,7 +132,7 @@ const updateDestination = (): void => {
 
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Destination Name</label>
+                                    <label for="destination" class="text-sm font-semibold text-base-500"> Destination Name</label>
                                     <span class="inline-block text-base-50">
                                         <HelpToolSvg/>
                                     </span>
@@ -125,14 +143,46 @@ const updateDestination = (): void => {
                                 <ValidationError :errors="validationErrors.name"/>
                             </div>
 
-                            <Switch v-model="formData.is_active"
-                                    :class="[formData.is_active ? 'bg-indigo-600' : 'bg-gray-200', 'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2']">
-                                <span class="sr-only">Use setting</span>
-                                <span aria-hidden="true"
-                                      :class="[formData.is_active ? 'translate-x-5' : 'translate-x-0', 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out']"/>
-                            </Switch>
+                            <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                    <label for="url" class="text-sm font-semibold text-base-500">URL</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg/>
+                                    </span>
+                                </div>
+                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                       :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />
+                                <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
+                                <ValidationError :errors="validationErrors.slug" />
+                            </div>
 
-                            <ValidationError :errors="validationErrors.is_active"/>
+                            <div class="flex flex-col tablet-md:flex-row gap-4 mt-3">
+                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                    <label for="email_address" class="text-sm font-semibold text-base-500">Status</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg/>
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-1">
+                                    <SwitchToggle
+                                        v-model="formData.is_active"
+                                    />
+                                </div>
+                                <ValidationError :errors="validationErrors.is_active"/>
+                            </div>
+
+                            <div class="flex flex-col tablet-md:flex-row gap-4 mt-3">
+                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                    <label for="email_address" class="text-sm font-semibold text-base-500">Description</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg/>
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-1">
+                                    <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.description"/>
+                                </div>
+                                <ValidationError :errors="validationErrors.description"/>
+                            </div>
 
                             <Button type="submit" classes="py-[11px] px-6 mt-8">
                                 Update Destination

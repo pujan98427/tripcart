@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('trip_activities', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('slug')->unique();
+            $table->string('slug');
+            $table->longText('description');
             $table->boolean('is_active')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();

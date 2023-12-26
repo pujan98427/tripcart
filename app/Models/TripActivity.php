@@ -16,7 +16,8 @@ class TripActivity extends Model
         'name',
         'slug',
         'is_active',
-        'user_id'
+        'user_id',
+        'description',
     ];
 
     public function getRouteKeyName(): string

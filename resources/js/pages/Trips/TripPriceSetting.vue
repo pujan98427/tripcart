@@ -70,11 +70,16 @@ function populateAdultField(): void {
 
 onMounted(populateAdultField);
 
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
 function savePricing(): void {
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
+            emits('saved', 'DateSetting');
         })
         .catch((error: AxiosError) => {
             toast.error('Error while saving price');

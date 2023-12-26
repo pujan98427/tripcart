@@ -15,6 +15,8 @@ class ActivityRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
+            'slug' => ['required', 'string', 'min:1'],
+            'description' => ['nullable', 'string', 'min:5'],
             'is_active' => ['boolean'],
         ];
     }

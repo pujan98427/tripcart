@@ -1,31 +1,14 @@
-<script setup>
-import { ref } from "vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import Input from '@/components/Input.vue';
-import Button from "@/components/Button.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
-import SelectField from '@/components/SelectField.vue';
-import SwitchToggle from "@/components/SwitchToggle.vue";
-const duration = ref([]);
-duration.value = [
+<script setup lang="ts">
+import Button from '@/components/Button.vue';
+import Editor from '@/components/Editor.vue';
 
-    {
-        title: 'Days',
-        slug: '2 Days',
-    },
-    {
-        title: 'Hours',
-        slug: '2 Days',
-    },
-    {
-        title: 'Month',
-        slug: '2 Days',
-    },
-    {
-        title: '5 Days',
-        slug: '2 Days',
-    }
-];
+const emits = defineEmits<{
+    (event: 'saved', menu: string);
+}>();
+
+function saveOthers(): void {
+    emits('saved', 'CycleComplete');
+}
 </script>
 <template>
     <div class="">
@@ -37,7 +20,10 @@ duration.value = [
                 </h2>
                 <div class="border-b border-base-20 mb-4"></div>
             </div>
-            <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" />
+            <div class="border border-base-30 rounded-lg p-6 min-h-[230px] ">
+                <Editor class="" />
+
+            </div>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8">
                 Save & Continue
