@@ -22,13 +22,13 @@ class DateStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'dates.*.staringDate' => ['required', 'date_format:Y-m-d', 'after:yesterday'],
+            'dates.*.startingDate' => ['required', 'date_format:Y-m-d', 'after:yesterday'],
             'dates.*.totalPax' => ['nullable', 'integer'],
             'dates.*.sellingPrice' => ['nullable', 'string'],
             'dates.*.sellingType' => ['nullable', 'string'],
             'dates.*.enableRepeat' => ['required', 'boolean'],
             'dates.*.repeatIn' => ['nullable', 'string'],
-            'dates.*.repeatSpecify' => ['nullable', 'array'],
+            'dates.*.repeatSpecific' => ['nullable', 'array'],
             'dates.*.repeatUntil' => ['nullable', 'date_format:Y-m-d', 'after:dates.*.startingDate']
         ];
     }
@@ -36,13 +36,13 @@ class DateStoreRequest extends FormRequest
     public function attributes()
     {
         return [
-            'dates.*.staringDate' => 'starting date',
+            'dates.*.startingDate' => 'starting date',
             'dates.*.totalPax' => 'no of pax',
             'dates.*.sellingPrice' => 'selling price',
             'dates.*.sellingType' => 'selling type',
             'dates.*.enableRepeat' => 'enable repeat',
             'dates.*.repeatIn' => 'repeat in',
-            'dates.*.repeatSpecify' => 'week',
+            'dates.*.repeatSpecific' => 'week',
             'dates.*.repeatUntil' => 'repeat until'
         ];
     }
