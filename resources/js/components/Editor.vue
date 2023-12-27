@@ -3,20 +3,19 @@ import EditorJS from '@editorjs/editorjs';
 import Header from '@editorjs/header';
 import List from '@editorjs/list';
 import { ref } from 'vue';
-const value = ref();
-function save() {
-    editor.save().then((savedData) => {
-        value.value = savedData;
-    });
-}
+const props = defineProps({
+    note: {
+        required: false,
+    },
+});
+const notes = ref(props.note);
 const editor = new EditorJS({
     placeholder: 'Type text or paste a link',
     // autofocus:true,
-    config:{
-        minHeight: 100
+    config: {
+        minHeight: 100,
     },
     tools: {
-        
         header: {
             class: Header,
             inlineToolbar: ['link'],
@@ -26,12 +25,23 @@ const editor = new EditorJS({
             inlineToolbar: true,
         },
     },
+    onChange: () => {
+        autoSave();
+    },
+    data: notes.value,
 });
+const autoSave = () => {
+    editor.save().then((savedData) => {
+        notes.value = savedData;
+    });
+    emits('save-note', notes);
+};
+const emits = defineEmits(['save-note']);
 </script>
 <template>
     <div class="editorx_body">
         <!--editorjs id-->
-        <div id="editorjs" class />
+        <div id="editorjs" ref="editor" class />
     </div>
     <!-- <button
         style="margin-left: 30%"
@@ -42,10 +52,10 @@ const editor = new EditorJS({
         Save
     </button> -->
     <div class="editorx_body">
-        <pre>{{ value }}</pre>
+        <pre>{{ notes }}</pre>
     </div>
-    <div v-if="value">
-        <template v-for="block in value.blocks">
+    <div v-if="notes">
+        <template v-for="block in notes.blocks">
             <h1
                 v-if="block.type === 'header' && block.data.level === 1"
                 :key="block.id"
@@ -59,6 +69,12 @@ const editor = new EditorJS({
             >
                 {{ block.data.text }}
             </h2>
+            <h3
+                v-if="block.type === 'header' && block.data.level === 3"
+                :key="block.id"
+            >
+                {{ block.data.text }}
+            </h3>
 
             <p v-if="block.type === 'paragraph'" :key="block.id">
                 {{ block.data.text }}
