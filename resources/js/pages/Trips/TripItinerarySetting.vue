@@ -55,14 +55,18 @@ const selectedMeals = ref([]);
  */
 
 const fetchTripItineraries = () => {
-    // TODO: make checkbox work like Submission.vue
     axios
-        .get(`/api/v1/trip/untitled-trip-21661/get-trip-itineraries`)
+        .get(`/api/v1/trip/${tripSlug}/get-trip-itineraries`)
         .then((response: AxiosResponse) => {
-            itinerariesList.value = response.data.data.trip_itineraries
+            const res = response.data.data.trip_itineraries;
+            if(res.length === 0){
+                itinerariesList.value = [{key: 0, index: 0, day: '', title: '', description: '', accommodation: '', meals: []}];
+            }else{
+                itinerariesList.value = res
+            }
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to fetch itineraries")
+            console.log(error.message)
         });
 }
 
@@ -295,10 +299,7 @@ const saveItineraries = () => {
                     </Button>
 
                 </div>
-
-
             </div>
-
         </form>
     </div>
 </template>
