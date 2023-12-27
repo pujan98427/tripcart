@@ -50,6 +50,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
+        Route::delete('delete-destination-image/{destination}', [DestinationController::class, 'deleteDestinationImage']);
         Route::apiResource('destinations', DestinationController::class);
 
         Route::apiResource('activities', ActivityController::class);

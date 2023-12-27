@@ -85,7 +85,6 @@ class DestinationController extends Controller
 
         if ($request->has('image') && $request->image != "undefined" && $this->isBase64($request->image)) {
 
-            dd('aaa');
             $oldMedia = $destination->getMedia($this->getMediaCollectionName())->first();
             if ($oldMedia) {
                 $oldMedia->delete();
@@ -131,6 +130,15 @@ class DestinationController extends Controller
             ->whereNull('parent_id')
             ->latest()
             ->get();
+    }
+
+    public function deleteDestinationImage(TripDestination $destination)
+    {
+        $oldMedia = $destination->getMedia($this->getMediaCollectionName())->first();
+        if ($oldMedia) {
+            $oldMedia->delete();
+        }
+        return ApiResponse::noContent();
     }
 
     public function isBase64($data): bool
