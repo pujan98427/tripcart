@@ -27,19 +27,21 @@ class DateController extends Controller
             ApiResponse::error([], 'Trip not found');
         }
 
+        $trip->dates()->delete();
+
         foreach ($request->dates as $date) {
             TripDate::create([
                 'trip_id' => $trip->id,
-                'starting_at' => $date->startingDate,
-                'total_pax' => $date->totalPax,
-                'selling_price' => $date->sellingPrice,
-                'selling_type' => $date->sellingType,
-                'repeat_enabled' => $date->enableRepeat,
+                'starting_at' => $date['startingDate'],
+                'total_pax' => $date['totalPax'],
+                'selling_price' => $date['sellingPrice'],
+                'selling_type' => $date['sellingType'],
+                'repeat_enabled' => $date['enableRepeat'],
                 'repeats' => json_encode([
-                    'in' => $date->repeatIn,
-                    'when' => $date->repeatSpecify
+                    'in' => $date['repeatIn'],
+                    'when' => $date['repeatSpecific']
                 ]),
-                'repeat_ends_at' => $date->repeatUntil
+                'repeat_ends_at' => $date['repeatUntil']
             ]);
         }
 

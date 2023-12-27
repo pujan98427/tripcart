@@ -1,34 +1,33 @@
 <script setup lang="ts">
-import {onMounted, onUnmounted, reactive, ref, watch} from 'vue';
-import Input from '@/components/Input.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
-import SelectField from '@/components/SelectField.vue';
 import Button from '@/components/Button.vue';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {createToaster} from '@/toast';
+import Editor from '@/components/Editor.vue';
+import Input from '@/components/Input.vue';
+import Modal from '@/components/Modal.vue';
+import SelectField from '@/components/SelectField.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import 'vue-select/dist/vue-select.css';
-import vSelect from 'vue-select';
-import {storeToRefs} from 'pinia';
-import {useTripStore} from '@/store/useTripStore';
-import {useRoute, useRouter} from 'vue-router';
+import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
+import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
+import { useTripStore } from '@/store/useTripStore';
+import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import CrossSvg from '@/svgs/CrossSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import EditSvg from '@/svgs/EditSvg.vue';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
+import UploadSvg from '@/svgs/UploadSvg.vue';
+import { createToaster } from '@/toast';
 import Slider from '@vueform/slider';
 import '@vueform/slider/themes/default.css';
-import CrossSvg from '@/svgs/CrossSvg.vue';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import Modal from '@/components/Modal.vue';
-import Editor from '@/components/Editor.vue';
-import {useDebounceFn} from '@vueuse/core';
-import useVuelidate from "@vuelidate/core";
-import {requiredWithCustomMessage, isValidImageType, isValidFileSize} from "@/helpers/validatorHelper";
-import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
-import {helpers} from "@vuelidate/validators";
+import useVuelidate from '@vuelidate/core';
+import { useDebounceFn } from '@vueuse/core';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { storeToRefs } from 'pinia';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
 
 const tripStore = useTripStore();
-const {generalTrip} = storeToRefs(tripStore);
+const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
@@ -54,9 +53,9 @@ onMounted(() => {
 });
 
 const rules = {
-    name: {required$: requiredWithCustomMessage("name")},
-    slug: {required$: requiredWithCustomMessage("slug")},
-   /* images: {
+    name: { required$: requiredWithCustomMessage('name') },
+    slug: { required$: requiredWithCustomMessage('slug') },
+    /* images: {
         $each: helpers.forEach({
             isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
             isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
@@ -190,7 +189,7 @@ const updateTrip = async (): Promise<void> => {
             method: 'POST',
             url: url,
             data: form,
-            headers: {'Content-Type': 'multipart/form-data'},
+            headers: { 'Content-Type': 'multipart/form-data' },
         })
             .then((response: AxiosResponse) => {
                 const message = tripStore.isInitialTrip
@@ -217,7 +216,7 @@ const updateTrip = async (): Promise<void> => {
                 toast.error(errorMessage);
             });
     }
-}
+};
 
 /**
  * Trip slug
@@ -236,7 +235,7 @@ const debouncedSlugGenerator = useDebounceFn(
         generalTrip.value.slug = generateSlug(generalTrip.value.name);
     },
     500,
-    {maxWait: 1000},
+    { maxWait: 1000 },
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -257,7 +256,7 @@ const handleImageUpload = (event: Event) => {
         Array.from(files).forEach((file) => {
             const reader = new FileReader();
             reader.onloadend = () => {
-                generalTrip.value.images.push({url: reader.result as string});
+                generalTrip.value.images.push({ url: reader.result as string });
             };
             reader.readAsDataURL(file);
         });
@@ -315,6 +314,9 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener('click', emitAfterClickOutside, false);
 });
+const saveNote = (note) => {
+    generalTrip.value.description = note;
+};
 </script>
 
 <template>
@@ -329,9 +331,8 @@ onUnmounted(() => {
                     placeholder="Add trip title"
                     v-model="generalTrip.name"
                 />
-                <ValidationError :errors="validationErrors.name"/>
-                <ValidationErrorVue :property="v$.name"/>
-
+                <ValidationError :errors="validationErrors.name" />
+                <ValidationErrorVue :property="v$.name" />
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -345,10 +346,10 @@ onUnmounted(() => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >URL</label
+                                >URL</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex items-center flex-1">
@@ -367,10 +368,10 @@ onUnmounted(() => {
                                 placeholder="add-trip-slug"
                             />
                             <span class="inline-block text-base-50 ml-1.5">
-                                <EditSvg/>
+                                <EditSvg />
                             </span>
-                            <ValidationError :errors="validationErrors.slug"/>
-                            <ValidationErrorVue :property="v$.slug"/>
+                            <ValidationError :errors="validationErrors.slug" />
+                            <ValidationErrorVue :property="v$.slug" />
                         </div>
                     </div>
                     <!-- field  -->
@@ -381,10 +382,10 @@ onUnmounted(() => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Duration</label
+                                >Duration</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="">
@@ -425,10 +426,10 @@ onUnmounted(() => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Age Range</label
+                                >Age Range</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -461,10 +462,10 @@ onUnmounted(() => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                            >Destination</label
+                                >Destination</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex-1 relative">
@@ -491,7 +492,7 @@ onUnmounted(() => {
                                             destination, index
                                         ) in generalTrip.destinations"
                                         @click="eachHandleDestination"
-                                    >{{ destination }}
+                                        >{{ destination }}
                                         <CrossSvg
                                             class="text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
@@ -503,7 +504,7 @@ onUnmounted(() => {
                                         showDropdown ? 'rotate-0' : 'rotate-180'
                                     "
                                 >
-                                    <ChevronDownSvg/>
+                                    <ChevronDownSvg />
                                 </span>
                             </button>
 
@@ -600,10 +601,10 @@ onUnmounted(() => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Activities</label
+                                >Activities</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex-1">
@@ -634,7 +635,7 @@ onUnmounted(() => {
                                 Video URL</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="flex-1">
@@ -664,7 +665,7 @@ onUnmounted(() => {
                                 Add Gallery</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="mt-4">
@@ -685,12 +686,12 @@ onUnmounted(() => {
                                     <span
                                         class="inline-block text-center text-primary-100"
                                     >
-                                        <UploadSvg/>
+                                        <UploadSvg />
                                     </span>
                                     <p class="text-sm mt-3">
                                         <span
                                             class="font-semibold text-primary-100"
-                                        >Click to upload</span
+                                            >Click to upload</span
                                         >
                                         or drag and drop
                                     </p>
@@ -716,11 +717,12 @@ onUnmounted(() => {
                                     type="button"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg/>
+                                    <DeleteSvg />
                                 </button>
                             </div>
                             <ValidationError
-                                :errors="validationErrors.images"/>
+                                :errors="validationErrors.images"
+                            />
                         </div>
                     </div>
                 </div>
@@ -735,21 +737,25 @@ onUnmounted(() => {
                     Description</label
                 >
                 <span class="inline-block text-base-50">
-                    <HelpToolSvg/>
+                    <HelpToolSvg />
                 </span>
             </div>
 
             <div class="mt-4 mb-6 border-t border-base-20"></div>
 
-            <Input
+            <!-- <Input
                 type="text"
                 class="w-full min-h-[253px]"
                 v-model="generalTrip.description"
-            />
+            /> -->
             <div class="border border-base-30 rounded-lg p-6 min-h-[230px]">
-                <Editor class=""/>
+                <Editor
+                    :note="generalTrip.description"
+                    class=""
+                    @save-note="saveNote"
+                />
             </div>
-            <ValidationError :errors="validationErrors.description"/>
+            <ValidationError :errors="validationErrors.description" />
 
             <Button
                 classes="py-[7px] px-6 inline-flex mt-8"
@@ -777,7 +783,7 @@ onUnmounted(() => {
                         Name</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
+                        <HelpToolSvg />
                     </span>
                 </div>
                 <div class="flex-1">
@@ -798,7 +804,7 @@ onUnmounted(() => {
                         Slug</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
+                        <HelpToolSvg />
                     </span>
                 </div>
                 <div class="flex-1">
@@ -819,7 +825,7 @@ onUnmounted(() => {
                         Add Image</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
+                        <HelpToolSvg />
                     </span>
                 </div>
                 <div class="flex-1">
@@ -840,11 +846,11 @@ onUnmounted(() => {
                             <span
                                 class="inline-block text-center text-primary-100"
                             >
-                                <UploadSvg/>
+                                <UploadSvg />
                             </span>
                             <p class="text-sm mt-3">
                                 <span class="font-semibold text-primary-100"
-                                >Click to upload</span
+                                    >Click to upload</span
                                 >
                                 or drag and drop
                             </p>
