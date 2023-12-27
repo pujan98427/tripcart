@@ -205,6 +205,7 @@ input.toggle-checkbox {
     }
 }
 
+
 .with-toggle-text {
     & + .switch {
         &::after {
@@ -373,8 +374,8 @@ button[disabled] {
     }
 }
 
-.container-1024 {
-    width: min(calc(100% - 30px), 1024px);
+.container-1320 {
+    width: min(calc(100% - 30px), 1320px);
 }
 
 // // rich text

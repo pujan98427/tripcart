@@ -63,6 +63,7 @@ let routes = [
             auth: true,
         },
     },
+
 ];
 
 routes = [...routes, ...tripRoutes];

@@ -126,4 +126,12 @@ export default [
             title: 'Permalink',
         },
     },
+    {
+        path: '/trip/trip-name',
+        name: 'trip-name',
+        component: importFromTrips('TripDetail'),
+        meta: {
+            title: 'Trip Detail',
+        },
+    },
 ];
