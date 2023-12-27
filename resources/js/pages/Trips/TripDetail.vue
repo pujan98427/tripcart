@@ -2,6 +2,9 @@
 import { ref } from "vue";
 import Gallery from './frontend/component/Gallery.vue';
 import Breadcrumb from './frontend/component/Breadcrumb.vue';
+import TripDetailNav from "./frontend/component/TripDetailNav.vue";
+import TripDetailOverview from "./frontend/component/TripDetailOverview.vue";
+import TripDetailItinerary from "./frontend/component/TripDetailItinerary.vue";
 
 </script>
 <template>
@@ -26,6 +29,15 @@ import Breadcrumb from './frontend/component/Breadcrumb.vue';
                         </div>
 
                     </div>
+                </div>
+                <div class="scroll-mt-14 pt-10 ">
+                    <TripDetailNav />
+                </div>
+                <div class="mt-8">
+                    <TripDetailOverview />
+                </div>
+                <div class="mt-8">
+                    <TripDetailItinerary />
                 </div>
             </div>
             <div class="flex-[0_0_380px] min-h-[446px] bg-base-10 rounded-[32px]">
