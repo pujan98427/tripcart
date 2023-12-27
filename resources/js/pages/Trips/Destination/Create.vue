@@ -29,7 +29,7 @@ interface FormDataInterface {
     slug: string
     parent_id?: string | number | null
     description: string
-    image: string
+    image: string | null
 }
 
 interface ValidationErrorsInterface {
