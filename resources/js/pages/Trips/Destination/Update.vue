@@ -29,7 +29,7 @@ interface FormDataInterface {
     slug: string;
     is_active: boolean;
     parent_id?: string | number | null;
-    description: string;
+    description: object;
     image: string;
 }
 
@@ -115,10 +115,12 @@ const updateDestination = (): void => {
     form.append('_method', 'PUT');
     form.append('name', formData.value.name);
     form.append('slug', formData.value.slug);
-    form.append('description', formData.value.description);
+    form.append('description', JSON.stringify(formData.value.description));
     form.append('is_active', formData.value.is_active ? '1' : '0');
     form.append('parent_id', formData.value.parent_id);
-    form.append('image', formData.value.image);
+    if (formData.value.image) {
+        form.append('image', formData.value.image);
+    }
 
     axios({
         method: 'POST',
@@ -128,7 +130,7 @@ const updateDestination = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success('Destination updated successfully');
-            router.push({ name: 'destination' });
+            // router.push({ name: 'destination' });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

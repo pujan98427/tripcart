@@ -92,10 +92,12 @@ const createDestination = (): void => {
     const form = new FormData();
     form.append('name', formData.value.name);
     form.append('slug', formData.value.slug);
-    form.append('description', formData.value.description);
+    form.append('description', JSON.stringify(formData.value.description));
     form.append('is_active', formData.value.is_active ? '1' : '0');
     form.append('parent_id', formData.value.parent_id);
-    form.append('image', formData.value.image);
+    if (formData.value.image) {
+        form.append('image', formData.value.image);
+    }
 
     axios({
         method: 'POST',
@@ -390,8 +392,9 @@ const saveNote = (note) => {
                                                     <DeleteSvg />
                                                 </button>
                                             </div>
-                                            <ValidationError :errors="validationErrors.image"/>
-
+                                            <ValidationError
+                                                :errors="validationErrors.image"
+                                            />
                                         </div>
                                     </div>
                                 </div>

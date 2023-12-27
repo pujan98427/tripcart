@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
+use App\Http\Resources\Trip\DestinationResource;
 use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use App\Traits\MediaLibraryHelper;
@@ -46,22 +47,17 @@ class DestinationController extends Controller
 
         if ($request->has('image') && $request->image != 'null') {
             $destination->addMediaFromBase64($request->image)
-                ->usingFileName('destination-image-'.$destination->id.'-'.random_int(1, 99999).'.png')
+                ->usingFileName('destination-image-' . $destination->id . '-' . random_int(1, 99999) . '.png')
                 ->toMediaCollection($this->getMediaCollectionName());
         }
 
         return ApiResponse::created('Destination created successfully');
     }
 
-    public function show(TripDestination $destination): JsonResponse
+    public function show(string $slug)
     {
-        $destination->load('media');
-
-        if (!is_null($destination->parent_id)) {
-            $parentDestination = TripDestination::where('id', $destination->parent_id)->pluck('name')->first();
-            $destination['parent_id'] = $parentDestination;
-        }
-        $destination['is_active'] = $destination->is_active === 1 ? true : false;
+        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media');
+        $destination = new DestinationResource($destination);
 
         return ApiResponse::success([
             'destination' => $destination
@@ -91,7 +87,7 @@ class DestinationController extends Controller
             }
 
             $destination->addMediaFromBase64($request->image)
-                ->usingFileName('destination-image-'.$destination->id.'-'.random_int(1, 99999).'.png')
+                ->usingFileName('destination-image-' . $destination->id . '-' . random_int(1, 99999) . '.png')
                 ->toMediaCollection($this->getMediaCollectionName());
         }
 
