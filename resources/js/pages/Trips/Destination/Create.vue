@@ -168,8 +168,8 @@ const removeImage = () => {
                                         </div>
                                         <div class="flex-1">
                                             <div class="flex items-center">
-                                                <!--                                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                                                                    :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly />-->
+                                                <Input type="url" class=" text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                       :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly/>
                                                 <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="formData.slug"/>
                                             </div>
 

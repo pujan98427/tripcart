@@ -181,19 +181,6 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const dates = ref([]);
 
-    function saveDates() {
-        return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/api/v1/trip/${oldSlug.value}/dates`, {
-                    dates: dates.value,
-                });
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
-        });
-    }
-
     return {
         isInitialTrip,
         setInitialTripSaved,
@@ -216,6 +203,5 @@ export const useTripStore = defineStore('useTripStore', () => {
         saveInfo,
         fetchInfos,
         dates,
-        saveDates,
     };
 });
