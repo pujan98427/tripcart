@@ -56,7 +56,7 @@ function populateAdultField(): void {
         sellingType: 'per_person',
         crossedPrice: null,
         minPax: 1,
-        maxPax: 16,
+        maxPax: null,
         groupDiscountEnabled: false,
     });
     discounts.value.push([
@@ -157,9 +157,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                         >
                             Selling Price</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
                         <div class="w-full">
@@ -191,9 +188,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                         >
                             Crossed Price
                         </label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
                     </div>
                     <div class="flex-1">
                         <Input
@@ -215,9 +209,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                         >
                             Min Pax.</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
                     </div>
                     <div
                         class="flex items-center gap-4 tablet-md:gap-60 flex-1"
@@ -239,14 +230,11 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                                 >
                                     Max Pax.</label
                                 >
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
                             </div>
                             <div class="flex-1">
                                 <Input
                                     type="number"
-                                    placeholder="20"
+                                    placeholder="Unlimited"
                                     class="w-full"
                                     min="1"
                                     v-model="pricing[0].maxPax"
@@ -267,9 +255,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                             >
                                 Group Discount</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span>
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
                             <SwitchToggle
@@ -293,9 +278,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                                 class="text-sm font-semibold text-base-500"
                                 >Number of Person</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span>
                         </div>
                         <div
                             class="space-y-4"
@@ -328,9 +310,6 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                                 class="text-sm font-semibold text-base-500"
                                 >Price/person</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span>
                         </div>
                         <div
                             class="space-y-4"
