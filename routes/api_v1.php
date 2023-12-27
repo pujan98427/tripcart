@@ -71,7 +71,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::apiResource('faqs', FaqController::class)->except('show');
 
-        Route::apiResource('maps', MapController::class)->only('store');
+        Route::get('get-trip-map', [MapController::class, 'getTripMap']);
+        Route::put('update-trip-map', [MapController::class, 'update']);
 
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::post('save-trip-info', [TripInfoController::class, 'store']);

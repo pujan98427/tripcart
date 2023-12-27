@@ -92,6 +92,8 @@ export const useTripStore = defineStore('useTripStore', () => {
     const map = ref({
         title: '',
         iframe: '',
+        is_image: false,
+        image: '',
     });
 
     /**
