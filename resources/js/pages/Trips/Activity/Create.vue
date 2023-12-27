@@ -24,6 +24,7 @@ const router = useRouter();
 const slug = ref(null);
 const btnText = ref('Create');
 const permalinkData = ref<Array<any>>([]);
+const loaded = ref(false);
 
 interface FormDataInterface {
     name: string
@@ -66,20 +67,24 @@ const generateSlug = (name) => {
     return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
 }
 
-watch(() => formData.value.name, debounce((newName) => {
-    formData.value.slug = generateSlug(newName);
-}, 600));
+if(loaded.value == true){
+    watch(() => formData.value.name, debounce((newName) => {
+        formData.value.slug = generateSlug(newName);
+    }, 600));
+}
 
 const clickHandler = computed(() => {
     return btnText.value == 'Update' ? updateActivity : createActivity;
 });
 
 const fetchActivity = (slug: string): void => {
+    loaded.value = false;
     axios
         .get(`/api/v1/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
             console.log(response.data)
             formData.value = response.data.data.activity
+            loaded.value = true;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -136,7 +141,7 @@ const fetchPermalink = ():void => {
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
-                        <form @submit.prevent="createActivity">
+                        <form @submit.prevent="createActivity" v-if="loaded">
                             <div>
                                 <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
                                        placeholder="Activity Name" contenteditable="" v-model="formData.name">

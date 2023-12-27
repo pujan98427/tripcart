@@ -48,7 +48,7 @@ class ActivityController extends Controller
     public function update(ActivityRequest $request, TripActivity $activity): JsonResponse
     {
         $validatedData = $request->validated();
-        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
+        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->whereNot('id',$activity->id)->pluck('slug')->toArray();
         if (in_array($request->slug,$userActivitySlugs)){
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }

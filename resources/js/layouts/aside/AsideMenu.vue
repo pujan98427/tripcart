@@ -52,10 +52,11 @@ const model = ref([
                         label: 'Activities',
                         icon: DashboardSvg,
                         to: '/trip-activities',
-                    }, {
+                    }, 
+                    {
                         label: 'Trip Info',
                         icon: DashboardSvg,
-                        to: '/trip-info',
+                        to: 'trip-info',
                     },
                 ],
             },
@@ -63,6 +64,11 @@ const model = ref([
                 label: 'Booking',
                 icon: DashboardSvg,
                 to: '/',
+            },
+            {
+                label: 'Trip Detail',
+                icon: DashboardSvg,
+                to: '/trip/trip-name',
             },
         ],
     },
