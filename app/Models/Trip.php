@@ -94,4 +94,9 @@ class Trip extends Model implements HasMedia
     {
         return $this->hasMany(TripDestinationTrip::class);
     }
+
+    public function dates(): HasMany
+    {
+        return $this->hasMany(TripDate::class);
+    }
 }

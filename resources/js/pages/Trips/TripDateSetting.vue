@@ -85,6 +85,7 @@ function createDate(): void {
         enableRepeat: false,
         repeatIn: 'daily',
         repeatSpecific: [],
+        repeatUntil: ''
     });
 
     localDate.value = '';
