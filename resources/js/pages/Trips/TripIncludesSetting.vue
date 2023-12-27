@@ -36,7 +36,7 @@ const emits = defineEmits<{
     (event: 'saved', menu: string);
 }>();
 
-const createIncludeExcludes = ():void => {
+const createIncludeExcludes = (): void => {
     axios
         .post(`/api/v1/trip/${tripSlug}/includes-excludes`, includesExcludes.value)
         .then((response: AxiosResponse) => {
@@ -49,10 +49,19 @@ const createIncludeExcludes = ():void => {
         });
 };
 
-const getIncludesExcludes = ():void => {
+const getIncludesExcludes = (): void => {
     axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`);
-
+        .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`)
+        .then((response: AxiosResponse) => {
+            const res = response.data.data.includes_excludes;
+            if (res !== null) {
+                includesExcludes.value = response.data.data.includes_excludes;
+            }
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            console.log(error)
+        });
 }
 
 onMounted(() => {
@@ -125,7 +134,7 @@ onMounted(() => {
                         </div>
                         <div class=" flex-1">
                             <div class="border border-base-30 rounded-lg p-6 min-h-[230px] ">
-                                <Editor class="" v-model="includesExcludes.excludes_list" />
+                                <Editor class="" v-model="includesExcludes.excludes_list"/>
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
                             <ValidationError :errors="validationError.excludes_list"/>
