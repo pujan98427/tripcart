@@ -16,6 +16,7 @@ import axios from 'axios';
 import { ref } from 'vue';
 import messages from '@/lang/tripFaq.json';
 import useLocalization from '@/composables/useLocalization';
+import Editor from '@/components/Editor.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -117,6 +118,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
 function updateSpecificSubtitle(index: number, text: string) {
     faqs.value[index].title = text;
 }
+
+function saveDescription(index: number | string, data: string): void {
+    console.log(data.value);
+    // faqs.value[index].description = JSON.stringify(data);
+}
 </script>
 <template>
     <div class="">
@@ -216,10 +222,16 @@ function updateSpecificSubtitle(index: number, text: string) {
                                                         </label>
                                                     </div>
                                                     <div class="flex-1">
-                                                        <textarea
-                                                            class="min-h-[130px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                                            v-model="
+                                                        <Editor
+                                                            :note="
                                                                 element.description
+                                                            "
+                                                            @save-note="
+                                                                (data) =>
+                                                                    saveDescription(
+                                                                        index,
+                                                                        data,
+                                                                    )
                                                             "
                                                         />
                                                         <ValidationError
