@@ -48,8 +48,9 @@ class ActivityController extends Controller
         ]);
     }
 
-    public function update(ActivityRequest $request, TripActivity $activity): JsonResponse
+    public function update(ActivityRequest $request, string $slug): JsonResponse
     {
+        $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first();
         $validatedData = $request->validated();
         $userActivitySlugs = TripActivity::where('user_id', auth()->id())->whereNot('id', $activity->id)->pluck('slug')->toArray();
         if (in_array($request->slug, $userActivitySlugs)) {
@@ -61,10 +62,11 @@ class ActivityController extends Controller
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 
-    public function destroy(TripActivity $activity): JsonResponse
+    public function destroy(string $slug): JsonResponse
     {
-        $activity->delete();
-
+        if ($activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+            $activity->delete();
+        }
         return ApiResponse::noContent();
     }
 }
