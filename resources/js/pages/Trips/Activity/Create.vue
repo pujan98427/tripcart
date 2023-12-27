@@ -57,6 +57,8 @@ onMounted(() => {
     if (typeof slug.value != 'undefined') {
         btnText.value = 'Update';
         fetchActivity(slug.value);
+    } else {
+        loaded.value = true;
     }
 });
 
@@ -160,7 +162,6 @@ const saveNote = (note) => {
                                         type="text"
                                         class="text-4xl text-base-100 font-medium p-1 w-full"
                                         placeholder="Activity Name"
-                                        contenteditable=""
                                         v-model="formData.name"
                                     />
                                     <ValidationError
@@ -253,8 +254,6 @@ const saveNote = (note) => {
                                             <div
                                                 class="border-t border-base-20 mt-4 pt-6"
                                             >
-                                                <!--                                            <Editor class=""/>-->
-
                                                 <Editor
                                                     :note="formData.description"
                                                     class=""
