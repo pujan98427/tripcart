@@ -12,6 +12,7 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
+import AddSvg from '@/svgs/AddSvg.vue'
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -115,7 +116,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             </div>
                             
                             <div
-                                class="text-left  mt-8  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                                class="text-left  mt-8 border border-gray-200 rounded-lg    small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                                 v-if="tripinfos.length"
                             >
                                 <table
@@ -170,6 +171,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
                                                 <td class="px-6 py-4 text-sm">
                                                     <IconList
+                                                    
                                                         v-model="info.icon"
                                                         v-if="
                                                             info.slug !==
@@ -231,7 +233,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             </tr>
                                         </template>
                                         <ButtonOutline
-                                            classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                            classes="py-[11px] gap-2 inline-flex  px-6 m-6  text-sm"
                                             @click="addTripInfo"
                                         >
                                             <span class="inline-flex">
