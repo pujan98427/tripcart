@@ -40,6 +40,6 @@ class TripDestination extends Model implements HasMedia
 
     public function childDestinations(): HasMany
     {
-        return $this->hasMany(__CLASS__, 'parent_id')->where('is_active', true);
+        return $this->hasMany(__CLASS__, 'parent_id');
     }
 }

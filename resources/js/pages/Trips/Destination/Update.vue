@@ -23,11 +23,11 @@ const router = useRouter();
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
 const permalinkData = ref<Array<any>>([]);
-
+const loaded = ref(false);
 interface FormDataInterface {
     name: string
     slug: string
-    is_active: string
+    is_active: boolean
     parent_id?: string | number | null
     description: string
     image: string
@@ -44,7 +44,7 @@ interface ValidationErrorsInterface {
 const formData = ref<FormDataInterface>({
     name: '',
     slug: '',
-    is_active: '',
+    is_active: true,
     parent_id: null,
     description: null,
     image: null
@@ -86,9 +86,11 @@ const fetchParentDestinations = ():void => {
 }
 
 const fetchSingleDestination = (): void => {
+    loaded.value = false;
     axios
         .get(`/api/v1/trip/destinations/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
+            loaded.value = true;
             formData.value = response.data.data.destination
             if (formData.value.media && formData.value.media.length > 0) {
                 formData.value.image = formData.value.media[0].original_url;
@@ -188,7 +190,7 @@ const isBase64 = (str): boolean => {
             <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
-                        <form @submit.prevent="updateDestination">
+                        <form @submit.prevent="updateDestination" v-if="loaded">
                             <div>
                                 <input type="text" class="text-4xl text-base-100 font-medium p-1  w-full"
                                        placeholder="Destination Name" contenteditable="" v-model="formData.name">
