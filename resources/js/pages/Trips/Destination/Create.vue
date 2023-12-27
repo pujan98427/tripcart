@@ -136,6 +136,7 @@ const handleImageUpload = (event: Event) => {
 
 const removeImage = () => {
     formData.value.image = '';
+    validationErrors.value.image = [];
 };
 
 </script>
@@ -266,6 +267,8 @@ const removeImage = () => {
                                                     <DeleteSvg/>
                                                 </button>
                                             </div>
+                                            <ValidationError :errors="validationErrors.image"/>
+
                                         </div>
                                     </div>
                                 </div>

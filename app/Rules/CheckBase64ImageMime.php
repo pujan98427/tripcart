@@ -14,18 +14,21 @@ class CheckBase64ImageMime implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (empty($value) || $value === "[]") {
+        if (empty($value) || $value === "[]" || $value === "null") {
             return;
         }
 
-        if (preg_match('/^data:image\/([^;]+);base64,/i', $value, $matches)) {
-            $imageExtension = $matches[1];
+        if(str_starts_with($value, 'https://') || str_starts_with($value, 'http://')) {
+            return;
+        }
 
-            if (!in_array($imageExtension, ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'])) {
-                $fail('The image must be of type png,webp, jpg or jpeg.');
-            }
-        } else {
+        if (!str_starts_with($value, 'data:image')) {
             $fail('Invalid file format.');
+            return;
+        }
+
+        if (!preg_match('/^data:image\/(jpeg|jpg|png);base64,/', $value)) {
+            $fail('The image must be of type png, jpg, or jpeg.');
         }
     }
 }

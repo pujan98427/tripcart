@@ -167,6 +167,8 @@ const removeImage = ():void => {
                 toast.error("Unable to delete image")
             });
     }
+
+    validationErrors.value.image = [];
 };
 
 const isBase64 = (str): boolean => {
@@ -299,6 +301,8 @@ const isBase64 = (str): boolean => {
                                                     <DeleteSvg/>
                                                 </button>
                                             </div>
+                                            <ValidationError :errors="validationErrors.image"/>
+
                                         </div>
                                     </div>
                                 </div>
