@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('trip_maps', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('title')->nullable();
             $table->text('iframe')->nullable();
             $table->boolean('is_image')->default(false);
             $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();

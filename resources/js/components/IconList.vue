@@ -21,12 +21,14 @@ defineEmits(['update:icon']);
         clearable
         select-on-tab
         taggable
+        class="iconList"
         @input="$emit('update:icon', $event.target.value)"
     >
         <!-- <font-awesome-icon :icon="options" /> -->
         <template #selected-option="option">
-            <div>
+            <div class="flex gap-1.5 items-center">
                 <i :class="`fas fa-${option.label}`"></i>
+                <span>{{option.label}}</span>
             </div>
         </template>
         <template #option="option">
@@ -34,3 +36,4 @@ defineEmits(['update:icon']);
         </template>
     </v-select>
 </template>
+

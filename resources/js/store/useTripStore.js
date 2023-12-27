@@ -92,6 +92,8 @@ export const useTripStore = defineStore('useTripStore', () => {
     const map = ref({
         title: '',
         iframe: '',
+        is_image: false,
+        image: '',
     });
 
     /**
@@ -125,13 +127,13 @@ export const useTripStore = defineStore('useTripStore', () => {
     const pricing = ref([]);
     const discounts = ref([]);
 
-    function savePricing() {
+    function savePricing(discounts) {
         return new Promise((resolve, reject) => {
             try {
-                axios.post(
-                    `/api/v1/trip/${oldSlug.value}/prices`,
-                    pricing.value[0],
-                );
+                axios.post(`/api/v1/trip/${oldSlug.value}/prices`, {
+                    ...pricing.value[0],
+                    discounts,
+                });
 
                 resolve(true);
             } catch (error) {

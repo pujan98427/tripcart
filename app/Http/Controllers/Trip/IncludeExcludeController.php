@@ -47,8 +47,14 @@ class IncludeExcludeController extends Controller
 
     public function getTripIncludeExclude(string $tripSlug): JsonResponse
     {
+        $trip = Trip::whereSlug($tripSlug)->first();
+
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+
         return ApiResponse::success([
-            'include_exclude' => Trip::whereSlug($tripSlug)->first()->include_excludes()->first()
+            'includes_excludes' => $trip->include_excludes()->first()
         ]);
     }
 
