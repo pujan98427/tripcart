@@ -25,6 +25,8 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import SwitchToggle from "@/components/SwitchToggle.vue";
+// import Editor from '@/components/Editor.vue';
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -42,7 +44,9 @@ const destinations = ref([]);
 
 const showDropdown = ref(false);
 const newDestinationModal = ref(false);
+const newActivityModal = ref(false);
 const permalinkData = ref<Array<any>>([]);
+const parentDestinations = ref<Array<any>>([]);
 
 onMounted(() => {
     getDurations();
@@ -50,6 +54,7 @@ onMounted(() => {
     getParentAndChildDestinations();
     fetchPermalink();
     createInitialTrip();
+    fetchParentDestinations();
 });
 
 const rules = {
@@ -62,6 +67,23 @@ const rules = {
         })
     }*/
 };
+
+interface createDestinationInterface{
+    name: string
+    is_active: boolean
+    slug: string
+    parent_id?: string | number | null
+    description: object
+    image: string | null
+}
+
+interface destinationValidatonErrorsInterface {
+    name: Array<string>,
+    is_active: Array<string>,
+    description: Array<string>,
+    slug: Array<string>,
+    image: Array<string>,
+}
 
 interface activityInterface {
     id: string | number;
@@ -97,6 +119,23 @@ const validationErrors = ref<ValidationErrorsInterface>({
     video_url: [],
     images: [],
 });
+
+const destinationFormData = ref<createDestinationInterface>({
+    name: '',
+    is_active: true,
+    slug: '',
+    parent_id: '',
+    description: {},
+    image: null,
+})
+
+const destinationValidationErrors = ref<destinationValidatonErrorsInterface> ({
+    name: [],
+    is_active: [],
+    description: [],
+    slug: [],
+    image: [],
+})
 
 const getDurations = () => {
     axios
@@ -233,12 +272,14 @@ function generateSlug(name: string): string {
 const debouncedSlugGenerator = useDebounceFn(
     () => {
         generalTrip.value.slug = generateSlug(generalTrip.value.name);
+        destinationFormData.value.slug = generateSlug(destinationFormData.value.name)
     },
     500,
     { maxWait: 1000 },
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
+watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 
 /**
  * Trip image handling
@@ -263,9 +304,26 @@ const handleImageUpload = (event: Event) => {
     }
 };
 
+const fetchParentDestinations = () => {
+    axios
+        .get('/api/v1/trip/get-parent-destinations')
+        .then((response: AxiosResponse) => {
+            parentDestinations.value = response.data.data.destinations
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message)
+        });
+}
+
 const removeImage = (index) => {
     generalTrip.value.images.splice(index, 1);
     validationErrors.value.images = [];
+};
+
+const removeDestinationImage = () => {
+    destinationFormData.value.image = '';
+    destinationValidationErrors.value.image = [];
 };
 
 const fetchPermalink = (): void => {
@@ -279,12 +337,41 @@ const fetchPermalink = (): void => {
         });
 };
 
+const createDestination = (): void => {
+    const form = new FormData();
+    form.append('name', destinationFormData.value.name);
+    form.append('slug', destinationFormData.value.slug);
+    form.append('description', JSON.stringify(destinationFormData.value.description));
+    form.append('is_active', destinationFormData.value.is_active ? '1' : '0');
+    form.append('parent_id', destinationFormData.value.parent_id);
+    form.append('image', destinationFormData.value.image);
+
+    axios({
+        method: 'POST',
+        url: '/api/v1/trip/destinations',
+        data: form,
+        headers: {'Content-Type': 'multipart/form-data'},
+    })
+        .then((response: AxiosResponse) => {
+            toast.success("Destination created successfully");
+            newDestinationModal.value = false;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            destinationValidationErrors.value = error.response.data.errors
+        });
+}
+
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
 }
 
 function toggleDestinationModal() {
     newDestinationModal.value = !newDestinationModal.value;
+}
+
+function toggleActivityModal() {
+    newActivityModal.value = !newActivityModal.value;
 }
 
 function eachHandleDestination() {
@@ -297,6 +384,7 @@ function eachHandleDestination() {
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     newDestinationModal.value = false;
+    newActivityModal.value = false;
 }
 
 const emitAfterClickOutside = (event) => {
@@ -317,6 +405,10 @@ onUnmounted(() => {
 });
 const saveNote = (note) => {
     generalTrip.value.description = note;
+};
+
+const saveDescriptionNote = (note) => {
+    destinationFormData.value.description = note;
 };
 </script>
 
@@ -623,6 +715,14 @@ const saveNote = (note) => {
                                 :errors="validationErrors.activities"
                             />
                         </div>
+
+                        <button
+                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                            @click="toggleActivityModal"
+                        >
+<!--                        Plus Icon to be added-->
+                            Add New Actitvity
+                        </button>
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -772,6 +872,172 @@ const saveNote = (note) => {
         title="Add New Destinations"
         @closeModal="closeModal"
     >
+        <form @submit.prevent="createDestination">
+            <div class="mt-4 border-t border-base-20"></div>
+            <div class="space-y-4 mt-8">
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="name"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Name</label
+                        >
+                        <span class="inline-block text-base-50">
+                            <HelpToolSvg />
+                        </span>
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            type="text"
+                            placeholder="Enter Destination Name"
+                            class="w-full"
+                            v-model="destinationFormData.name"
+                        />
+                    </div>
+                </div>
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="url"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            URL</label
+                        >
+                        <span class="inline-block text-base-50">
+                            <HelpToolSvg />
+                        </span>
+                    </div>
+                    <div class="pl-8 flex items-center w-full">
+                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                               :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly/>
+                        <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.slug"/>
+                    </div>
+                </div>
+
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                        <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                        </label>
+                        <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
+                        </span>
+                    </div>
+
+                    <SwitchToggle
+                        v-model="destinationFormData.is_active"
+                    />
+
+                    <ValidationError :errors="destinationValidationErrors.is_active"/>
+                </div>
+
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="parent_dest"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Select Parent</label
+                        >
+                        <span class="inline-block text-base-50">
+                            <HelpToolSvg />
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-1">
+                        <select name="name" id="name" v-model="destinationFormData.parent_id"
+                                class="w-1/2 border border-gray-200 p-3 rounded">
+                            <option disabled>__Select Parent Destination__</option>
+                            <option :value="destination.name"
+                                    v-for="(destination, index) in parentDestinations" :key="index"
+                                    class="py-2">{{ destination.name }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <!-- field -->
+                <div class="">
+                    <div
+                        class="basis-[165px] inline-flex items-center gap-1.5"
+                    >
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Description
+                        </label>
+                        <span
+                            class="inline-block text-base-50"
+                        >
+                                                <HelpToolSvg />
+                                            </span>
+                    </div>
+                    <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+<!--                        <Editor-->
+<!--                            :note="destinationFormData.description"-->
+<!--                            class=""-->
+<!--                            @save-note="saveDescriptionNote"-->
+<!--                        />-->
+                         <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"/>
+                    </div>
+                </div>
+
+                    <!-- field  -->
+                <div class="max-w-[352px]">
+                    <div class="">
+                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <label for="email_address" class="text-sm font-semibold text-base-500"> Featured Image</label>
+                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg/>
+                            </span>
+                        </div>
+                        <div class="mt-4">
+                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
+                                   id="gallery-upload" accept="image/*" @change="handleImageUpload"/>
+                            <label for="gallery-upload">
+                                <div
+                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                                    <span class="inline-block text-center text-primary-100">
+                                                        <UploadSvg/>
+                                                    </span>
+                                    <p class="text-sm mt-3">
+                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        or drag and drop
+                                    </p>
+                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                            <div v-if="destinationFormData.image"
+                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                <img class="rounded-full w-full h-full object-cover" :src="destinationFormData.image"/>
+                                <button type="button"
+                                        @click="removeDestinationImage"
+                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                    <DeleteSvg/>
+                                </button>
+                            </div>
+                            <ValidationError :errors="destinationValidationErrors.image"/>
+
+                        </div>
+                    </div>
+                </div>
+
+                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
+            </div>
+        </form>
+    </Modal>
+
+<!--    Activity-->
+
+    <Modal
+        v-if="newActivityModal"
+        title="Add New Activity"
+        @closeModal="closeModal"
+    >
         <div class="mt-4 border-t border-base-20"></div>
         <div class="space-y-4 mt-8">
             <!-- field -->
@@ -790,7 +1056,7 @@ const saveNote = (note) => {
                 <div class="flex-1">
                     <Input
                         type="url"
-                        placeholder="Enter Destination Name"
+                        placeholder="Enter Activity Name"
                         class="w-full"
                     />
                 </div>
@@ -862,8 +1128,7 @@ const saveNote = (note) => {
                     </label>
                 </div>
             </div>
-
-            <Button classes="py-[7px] px-6 inline-flex mt-8"> Add</Button>
+            <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
         </div>
     </Modal>
 </template>
