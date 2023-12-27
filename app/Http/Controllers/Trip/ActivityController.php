@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ActivityRequest;
+use App\Http\Resources\Trip\ActivityResource;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -29,7 +30,7 @@ class ActivityController extends Controller
     {
         $validatedData = $request->validated();
         $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
-        if (in_array($request->slug,$userActivitySlugs)){
+        if (in_array($request->slug, $userActivitySlugs)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
 
@@ -38,8 +39,10 @@ class ActivityController extends Controller
         return ApiResponse::created('Activity created successfully');
     }
 
-    public function show(TripActivity $activity): JsonResponse
+    public function show(string $slug): JsonResponse
     {
+        $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first()->load('media');
+        $activity = new ActivityResource($activity);
         return ApiResponse::success([
             'activity' => $activity,
         ]);
@@ -48,8 +51,8 @@ class ActivityController extends Controller
     public function update(ActivityRequest $request, TripActivity $activity): JsonResponse
     {
         $validatedData = $request->validated();
-        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->whereNot('id',$activity->id)->pluck('slug')->toArray();
-        if (in_array($request->slug,$userActivitySlugs)){
+        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->whereNot('id', $activity->id)->pluck('slug')->toArray();
+        if (in_array($request->slug, $userActivitySlugs)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
 
