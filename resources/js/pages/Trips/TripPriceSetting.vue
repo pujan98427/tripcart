@@ -62,7 +62,12 @@ function populateAdultField(): void {
     discounts.value.push([
         {
             min: 1,
-            max: 16,
+            max: 6,
+            amount: 0,
+        },
+        {
+            min: 7,
+            max: null,
             amount: 0,
         },
     ]);
@@ -125,12 +130,39 @@ function provisionDiscountsChange(): void {
     }
 }
 
+// watch(discounts.value, provisionDiscountsChange, { deep: true });
+
+function updatedValue(index: string | number): void {
+    const currentMinValue = Number(discounts.value[0][index].min);
+    const currentMaxValue = Number(discounts.value[0][index].max);
+
+    if (index === 0) {
+        discounts.value[0][index].min = 1;
+        if (currentMaxValue < 1) {
+            discounts.value[0][index + 1].min = 2;
+        } else {
+            discounts.value[0][index + 1].min = currentMaxValue + 1;
+        }
+        return;
+    }
+
+    if (currentMaxValue > currentMinValue) {
+        if (discounts.value[0].length - 1 === index) {
+            discounts.value[0].push({
+                min: currentMaxValue + 1,
+                max: null,
+                price: 0,
+            });
+        } else {
+            discounts.value[0][index + 1].min = currentMaxValue + 1;
+        }
+    }
+}
+
 const provisionDiscountsChangeDebounced = useDebounceFn(
     provisionDiscountsChange,
     500,
 );
-
-watch(discounts.value, provisionDiscountsChange, { deep: true });
 </script>
 <template>
     <div class="">
@@ -285,12 +317,15 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                         >
                             <div
                                 class="flex items-center"
-                                v-for="discount in discounts[discountIndex]"
+                                v-for="(discount, index) in discounts[
+                                    discountIndex
+                                ]"
                             >
                                 <Input
                                     v-model="discount.min"
                                     type="number"
                                     min="0"
+                                    readonly
                                 />
                                 <span class="text-black inline-block mx-3">
                                     -
@@ -299,6 +334,10 @@ watch(discounts.value, provisionDiscountsChange, { deep: true });
                                     v-model="discount.max"
                                     type="number"
                                     min="0"
+                                    placeholder="Unlimited"
+                                    @update:model-value="
+                                        updatedValue(index, 'max')
+                                    "
                                 />
                             </div>
                         </div>
