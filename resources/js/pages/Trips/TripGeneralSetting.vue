@@ -265,6 +265,7 @@ const handleImageUpload = (event: Event) => {
 
 const removeImage = (index) => {
     generalTrip.value.images.splice(index, 1);
+    validationErrors.value.images = [];
 };
 
 const fetchPermalink = (): void => {
