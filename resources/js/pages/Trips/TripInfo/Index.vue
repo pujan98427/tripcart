@@ -105,13 +105,17 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <Header class="border-l border-[#f4f4f4] justify-end" />
                 <section class="pl-8 relative p-8 overflow-hidden">
                     <div class="max-w-[1200px] ml-auto mr-auto">
-                        <div>
-                            <h1>Trip Info</h1>
+                        <div class="bg-white  rounded-lg p-8">
+                            <div class="flex items-center justify-between">
+                                <h1>Trip Info</h1>
                             <Button classes="py-[7px] px-6" @click="saveInfo">
                                 Save
                             </Button>
+                            
+                            </div>
+                            
                             <div
-                                class="text-left bg-white mt-8 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                                class="text-left  mt-8  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                                 v-if="tripinfos.length"
                             >
                                 <table
@@ -244,4 +248,5 @@ function errorMessage(index: number, field: string): Array<string | null> {
             </div>
         </main>
     </Layout>
+
 </template>
