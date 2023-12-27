@@ -8,6 +8,7 @@ import {storeToRefs} from 'pinia';
 import {useTripStore} from '@/store/useTripStore';
 import ValidationError from "@/components/ValidationError.vue";
 import {createToaster} from "@/toast";
+import SwitchToggle from '@/components/SwitchToggle.vue';
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {onMounted, ref} from "vue";
 
@@ -125,67 +126,20 @@ const removeImage = () => {
                         </div>
                     </div>
 
-                    <div class="flex items-center my-4">
-							<span class="inline-flex">
-								<span class="inline-flex items-center">
-									<input
-                                        class="hidden simple-checkbox1"
-                                        id="is_image_id"
-                                        type="checkbox"
-                                        label="Is Image?"
-                                        :checked="map.is_image"
-                                        @click="toggleCheckbox"
-                                    />
-									<label
-                                        for="is_image_id"
-                                        class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
-                                    ></label>
-								</span>
-								<label
-                                    for="is_image_id"
-                                    class="text-base-600 ml-2 text-sm cursor-pointer"
-                                >Is Image?
-								</label></span
-                            >
+                    <div
+                        class="basis-[165px] inline-flex items-center gap-1.5 my-5"
+                    >
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Is Image
+                        </label>
+                        <SwitchToggle
+                            v-model="map.is_image"
+                        />
                     </div>
 
-                    <!--                    <div class="flex flex-col items-start tablet-md:flex-row gap-4" v-if="map.is_image">
-                                            <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                                <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
-                                                <span class="inline-block text-base-50">
-                                                <HelpToolSvg/>
-                                            </span>
-                                            </div>
-                                            <div class="flex-1">
-                                                <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload" accept="image/*" @change="handleImageUpload"/>
-                                                <label for="gallery-upload " class="w-full">
-                                                    <div class="rounded-lg p-7 cursor-pointer text-center border border-dark w-full">
-                                                    <span class="inline-block text-center text-primary-100">
-                                                    <UploadSvg/>
-                                                    </span>
-                                                        <p class="text-sm mt-3">
-                                                            <span class="font-semibold text-primary-100">Click to upload</span>
-                                                            or drag and drop
-                                                        </p>
-                                                        <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
-                                                    </div>
-                                                </label>
-                                            </div>
-
-                                            <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                                <div v-if="map.image"
-                                                     class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                                    <img class="rounded-full w-full h-full object-cover" :src="map.image"/>
-                                                    <button type="button"
-                                                            @click="removeImage"
-                                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                                        <DeleteSvg/>
-                                                    </button>
-                                                </div>
-                                                <ValidationError :errors="validationError.image"/>
-
-                                            </div>
-                                        </div>-->
 
                     <div class="flex flex-col items-start tablet-md:flex-row gap-4" v-if="map.is_image">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
