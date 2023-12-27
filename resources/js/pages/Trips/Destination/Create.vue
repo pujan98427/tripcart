@@ -154,10 +154,11 @@ const saveNote = (note) => {
 
 <template>
     <Layout>
-        <Header />
         <main class="flex h-full relative">
-            <AsideMenu />
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
+            <AsideMenu/>
+            <div class="flex-1 h-full">
+                <Header class="border-l border-[#f4f4f4] justify-end" />
+                <section class="pl-8  relative p-8 overflow-hidden">
                 <div class="max-w-[1200px] ml-auto mr-auto">
                     <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
                         <form @submit.prevent="createDestination">
@@ -239,28 +240,13 @@ const saveNote = (note) => {
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div
-                                            class="flex items-center gap-1.5 flex-1"
-                                        >
-                                            <select
-                                                name="name"
-                                                id="name"
-                                                v-model="formData.parent_id"
-                                                class="w-1/2 border border-gray-200 p-3 rounded"
-                                            >
-                                                <option disabled>
-                                                    __Select Parent
-                                                    Destination__
-                                                </option>
-                                                <option
-                                                    :value="destination.name"
-                                                    v-for="(
-                                                        destination, index
-                                                    ) in parentDestinations"
-                                                    :key="index"
-                                                    class="py-2"
-                                                >
-                                                    {{ destination.name }}
+                                        <div class="flex items-center gap-1.5 flex-1">
+                                            <select name="name" id="name" v-model="formData.parent_id"
+                                                    class="w-1/2 border border-gray-200 p-3 rounded-lg max-h-11">
+                                                <option disabled>__Select Parent Destination__</option>
+                                                <option :value="destination.name"
+                                                        v-for="(destination, index) in parentDestinations" :key="index"
+                                                        class="py-2">{{ destination.name }}
                                                 </option>
                                             </select>
                                         </div>
@@ -309,15 +295,15 @@ const saveNote = (note) => {
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
+                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
                                             <!--                                            <Editor class="" />-->
+                                            <!-- <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model=""/> -->
+                                          
                                             <Editor
-                                                :note="formData.description"
-                                                @save-note="saveNote"
-                                            />
-                                            <!--                                             // TODO: to be updated-->
+                                            :note="formData.description"
+                                            class=""
+                                            @save-note="saveNote"
+                                        />   
                                         </div>
                                     </div>
                                 </div>
@@ -409,6 +395,9 @@ const saveNote = (note) => {
                     </div>
                 </div>
             </section>
+            </div>
+         
+
         </main>
     </Layout>
 </template>
