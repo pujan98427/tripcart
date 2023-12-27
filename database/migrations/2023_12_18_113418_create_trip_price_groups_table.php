@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -16,7 +15,7 @@ return new class extends Migration
             $table->unsignedBigInteger('trip_price_id');
             $table->integer('min_person')->default(1);
             $table->integer('max_person')->nullable();
-            $table->string('price');
+            $table->string('price')->nullable();
             $table->timestamps();
 
             $table->foreign('trip_price_id')->references('id')->on('trip_prices')->onDelete('cascade');
