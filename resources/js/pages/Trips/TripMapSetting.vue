@@ -140,7 +140,6 @@ const removeImage = () => {
                         />
                     </div>
 
-
                     <div class="flex flex-col items-start tablet-md:flex-row gap-4" v-if="map.is_image">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
@@ -180,7 +179,6 @@ const removeImage = () => {
                         </div>
                     </div>
 
-                    <!-- field -->
                     <div class="flex flex-col items-start tablet-md:flex-row gap-4" v-else>
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500"> Map Iframe</label>
