@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceGroup;
@@ -12,9 +13,11 @@ use Illuminate\Http\Request;
 
 class PriceController extends Controller
 {
-    public function store(string $slug, Request $request): JsonResponse
+    public function store(string $slug, PriceStoreRequest $request): JsonResponse
     {
-        $trip = Trip::where('slug', $slug)->first();
+        $trip = Trip::where('slug', $slug)
+            ->where('user_id', auth()->id())
+            ->first();
 
         if (!$trip) {
             return ApiResponse::error('Trip not found');
@@ -22,20 +25,20 @@ class PriceController extends Controller
 
         $price = TripPrice::create([
             'trip_id' => $trip->id,
-            'selling_price' => $request->selling_price,
-            'selling_type' => $request->selling_type,
-            'crossed_price' => $request->crossed_price,
-            'min_pax' => $request->min_pax,
-            'max_pax' => $request->max_pax,
-            'has_group_discount' => $request->group_discount_enabled
+            'selling_price' => $request->sellingPrice,
+            'selling_type' => $request->sellingType,
+            'crossed_price' => $request->crossedPrice,
+            'min_pax' => $request->minPax,
+            'max_pax' => $request->maxPax,
+            'has_group_discount' => $request->groupDiscountEnabled
         ]);
 
         foreach ($request->discounts as $discount) {
             TripPriceGroup::create([
                 'trip_price_id' => $price->id,
-                'min_person' => $discount->min_person,
-                'max_person' => $discount->max_person,
-                'price' => $discount->amount
+                'min_person' => $discount['min'],
+                'max_person' => $discount['max'],
+                'price' => $discount['amount']
             ]);
         }
 

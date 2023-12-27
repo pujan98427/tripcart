@@ -14,6 +14,7 @@ import { AxiosError, AxiosResponse } from 'axios';
 import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
 import { useDebounceFn } from '@vueuse/core';
+import ValidationError from '@/components/ValidationError.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -40,6 +41,23 @@ interface DiscountInterface {
     max?: number;
     amount: number;
 }
+
+interface PriceErrorInterface {
+    label?: string[];
+    sellingPrice?: string[];
+    sellingType?: string[];
+    crossedPrice?: string[];
+    minPax?: string[];
+    maxPax?: string[];
+    groupDiscountEnabled?: string[];
+    discounts?: Array<{
+        min?: Array<string>;
+        max?: Array<string>;
+        amount?: Array<string>;
+    }>;
+}
+
+const priceError = ref<PriceErrorInterface>({});
 
 const {
     pricing,
@@ -80,8 +98,13 @@ const emits = defineEmits<{
 }>();
 
 function savePricing(): void {
+    if (!useTrip.isTripSaved) {
+        toast.warning('Please save the trip first');
+        return;
+    }
+
     useTrip
-        .savePricing()
+        .savePricing(discounts.value[0])
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             emits('saved', 'DateSetting');
@@ -181,35 +204,40 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                     {{ pricing[0].label }}
                 </RadioToggle>
                 <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
+                <div>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[165px] inline-flex items-center gap-1.5"
                         >
-                            Selling Price</label
-                        >
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <div class="w-full">
-                            <Input
-                                type="number"
-                                placeholder="$ 250"
-                                class="w-full"
-                                min="1"
-                                v-model="pricing[0].sellingPrice"
-                            />
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Selling Price</label
+                            >
                         </div>
-                        <div>
-                            <SelectField
-                                :lists="sellingTypes"
-                                valueKey="slug"
-                                nameKey="title"
-                                class="w-full"
-                                v-model="pricing[0].sellingType"
-                            />
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <div class="w-full">
+                                <Input
+                                    type="number"
+                                    placeholder="$ 250"
+                                    class="w-full"
+                                    min="1"
+                                    v-model="pricing[0].sellingPrice"
+                                />
+                            </div>
+                            <div>
+                                <SelectField
+                                    :lists="sellingTypes"
+                                    valueKey="slug"
+                                    nameKey="title"
+                                    class="w-full"
+                                    v-model="pricing[0].sellingType"
+                                />
+                            </div>
                         </div>
                     </div>
+                    <ValidationError errors="" />
                 </div>
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
