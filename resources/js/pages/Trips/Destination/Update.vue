@@ -170,7 +170,7 @@ const removeImage = ():void => {
 };
 
 const isBase64 = (str): boolean => {
-    const dataUriScheme = /^data:image\/[\w]+;base64,/;
+    const dataUriScheme = /^data:\w+\/[\w+\-]+;base64,/;
     const base64Pattern = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
     return dataUriScheme.test(str) && base64Pattern.test(str.split(',')[1]);
 }
@@ -216,7 +216,7 @@ const isBase64 = (str): boolean => {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col tablet-md:flex-row gap-4 ">
+                                    <div class="flex flex-col tablet-md:flex-row gap-4 " v-if="formData.parent_id">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                             <label for="email_address" class="text-sm font-semibold text-base-500"> Select
                                                 Parent
