@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -15,7 +14,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('trip_id');
             $table->string('label')->default('Adult');
-            $table->string('selling_price');
+            $table->string('selling_price')->nullable();
             $table->string('selling_type')->default(\App\Enums\SellingType::PER_PERSON->value);
             $table->string('crossed_price')->nullable();
             $table->integer('min_pax')->default(1);
