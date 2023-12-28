@@ -101,9 +101,7 @@ import SwitchToggle from '@/components/SwitchToggle.vue';
                     </div>
                 </div>
             </Accordion>
-            <div class="border border-base-20-16 hidden md:block md:ml-16"></div>
+            <div class="border-b border-base-20-16 hidden md:block md:ml-16"></div>
         </template>
-
-
 </div></template>
 
