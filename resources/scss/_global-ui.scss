@@ -648,6 +648,7 @@ option[disabled]:not([value="null"]) {
     display: grid;
     grid-template-columns: repeat(4,1fr);
     gap:1em;
+    @extend .small-scroll;
     li{
         font-size: 1.5em;
     }
