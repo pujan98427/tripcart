@@ -146,6 +146,34 @@ function errorMessage(
     }
     return [];
 }
+
+function maxDateForRepeatUntil(startPoint: string): Date {
+    const startDate = new Date(startPoint);
+
+    return new Date(
+        startDate.getFullYear() + 2,
+        startDate.getMonth(),
+        startDate.getDate(),
+    );
+}
+
+function warningIfRepeatDateExceeds(
+    startPoint: string,
+    endPoint?: string,
+): boolean {
+    if (endPoint) {
+        return false;
+    }
+    const startDate = new Date(startPoint);
+    const endDate = new Date(endPoint);
+    const diffInMilliseconds = Math.abs(endDate - startDate);
+    const days = Math.ceil(diffInMilliseconds / (1000 * 60 * 60 * 24));
+
+    if (days > 731) {
+        return true;
+    }
+    return false;
+}
 </script>
 
 <template>
@@ -519,6 +547,11 @@ function errorMessage(
                                                             :min-date="
                                                                 new Date()
                                                             "
+                                                            :max-date="
+                                                                maxDateForRepeatUntil(
+                                                                    date.startingDate,
+                                                                )
+                                                            "
                                                             :placeholder="
                                                                 date.startingDate
                                                             "
@@ -550,10 +583,16 @@ function errorMessage(
                                                     "
                                                 />
                                             </div>
+                                            <Warning
+                                                v-if="
+                                                    warningIfRepeatDateExceeds(
+                                                        date.startingDate,
+                                                        date.repeatUntil,
+                                                    )
+                                                "
+                                                title="You cannot set the repeat until date for more than 2 years."
+                                            />
                                         </template>
-                                        <Warning
-                                            :title="'Trip Booking Limit Exceeded'"
-                                        />
                                     </div>
                                 </div>
                             </Accordion>
