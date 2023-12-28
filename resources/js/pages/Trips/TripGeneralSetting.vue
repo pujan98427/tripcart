@@ -44,7 +44,7 @@ const destinations = ref([]);
 const showDropdown = ref(false);
 const newDestinationModal = ref(false);
 const newActivityModal = ref(false);
-const permalinkData = ref<Array<any>>([]);
+const seoData = ref<Array<any>>([]);
 const parentDestinations = ref<Array<any>>([]);
 const isReadonly = ref(true);
 
@@ -52,7 +52,7 @@ onMounted(() => {
     getDurations();
     getActivities();
     getParentAndChildDestinations();
-    fetchPermalink();
+    fetchSeo();
     if (tripStore.getOldSlug == ""){
         createInitialTrip();
     }
@@ -366,11 +366,11 @@ const removeActivityImage = () => {
     activityValidationErrors.value.image = [];
 };
 
-const fetchPermalink = (): void => {
+const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-permalinks')
+        .get('/api/v1/get-seo')
         .then((response) => {
-            permalinkData.value = response.data.data;
+            seoData.value = response.data.data;
         })
         .catch((error) => {
             console.log(error.data);
@@ -522,7 +522,7 @@ const saveDescriptionNote = (note) => {
                                 type="url"
                                 class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                 :value="`https://travelsaas.com/${
-                                    permalinkData.trip ?? ''
+                                    seoData.trip ?? ''
                                 }`"
                                 readonly
                             />
@@ -958,7 +958,7 @@ const saveDescriptionNote = (note) => {
                     </div>
                     <div class="pl-8 flex items-center w-full">
                         <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                               :value="`https://travelsaas.com/${permalinkData.destination ?? ''}`" readonly/>
+                               :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly/>
                         <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.slug"/>
                     </div>
                 </div>
@@ -1103,7 +1103,7 @@ const saveDescriptionNote = (note) => {
                     </div>
                     <div class="pl-8 flex items-center w-full">
                         <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                               :value="`https://travelsaas.com/${permalinkData.activity ?? ''}`" readonly/>
+                               :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly/>
                         <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="activityFormData.slug"/>
                     </div>
                     <div>

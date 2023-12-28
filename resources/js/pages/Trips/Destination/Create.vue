@@ -21,7 +21,7 @@ const route = useRoute();
 const router = useRouter();
 const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
-const permalinkData = ref<Array<any>>([]);
+const seoData = ref<Array<any>>([]);
 
 interface FormDataInterface {
     name: string;
@@ -59,7 +59,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 onMounted(() => {
     fetchParentDestinations();
-    fetchPermalink();
+    fetchSeo();
 });
 
 const generateSlug = (name) => {
@@ -115,11 +115,11 @@ const createDestination = (): void => {
         });
 };
 
-const fetchPermalink = (): void => {
+const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-permalinks')
+        .get('/api/v1/get-seo')
         .then((response) => {
-            permalinkData.value = response.data.data;
+            seoData.value = response.data.data;
         })
         .catch((error) => {
             console.log(error.data);
@@ -201,7 +201,7 @@ const saveNote = (note) => {
                                                     type="url"
                                                     class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                     :value="`https://travelsaas.com/${
-                                                        permalinkData.destination ??
+                                                        seoData.destination ??
                                                         ''
                                                     }`"
                                                     readonly
@@ -298,12 +298,12 @@ const saveNote = (note) => {
                                         <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
                                             <!--                                            <Editor class="" />-->
                                             <!-- <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model=""/> -->
-                                          
+
                                             <Editor
                                             :note="formData.description"
                                             class=""
                                             @save-note="saveNote"
-                                        />   
+                                        />
                                         </div>
                                     </div>
                                 </div>
@@ -396,7 +396,7 @@ const saveNote = (note) => {
                 </div>
             </section>
             </div>
-         
+
 
         </main>
     </Layout>
