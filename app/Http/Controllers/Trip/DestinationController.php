@@ -64,9 +64,10 @@ class DestinationController extends Controller
         ]);
     }
 
-    public function update(DestinationRequest $request, TripDestination $destination): JsonResponse
+    public function update(DestinationRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
+        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media');
 
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug, $userDestinationSlugs)) {
@@ -96,9 +97,11 @@ class DestinationController extends Controller
         return ApiResponse::created('Destination updated successfully', Response::HTTP_OK);
     }
 
-    public function destroy(TripDestination $destination): JsonResponse
+    public function destroy(string $slug): JsonResponse
     {
-        $destination->delete();
+        if ($destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media')) {
+            $destination->delete();
+        }
 
         return ApiResponse::noContent();
     }
