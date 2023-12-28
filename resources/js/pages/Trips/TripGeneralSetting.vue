@@ -75,11 +75,11 @@ interface createDestinationInterface {
     is_active: boolean
     slug: string
     parent_id?: string | number | null
-    description: object
+    description: string
     image: string | null
 }
 
-interface destinationValidatonErrorsInterface {
+interface destinationValidationErrorsInterface {
     name: Array<string>,
     is_active: Array<string>,
     description: Array<string>,
@@ -127,11 +127,11 @@ const destinationFormData = ref<createDestinationInterface>({
     is_active: true,
     slug: '',
     parent_id: '',
-    description: {},
+    description: '',
     image: null,
 })
 
-const destinationValidationErrors = ref<destinationValidatonErrorsInterface>({
+const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
     name: [],
     is_active: [],
     description: [],
@@ -977,12 +977,12 @@ const saveDescriptionNote = (note) => {
                                             </span>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                        <!--                        <Editor-->
-                        <!--                            :note="destinationFormData.description"-->
-                        <!--                            class=""-->
-                        <!--                            @save-note="saveDescriptionNote"-->
-                        <!--                        />-->
-                        <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"/>
+<!--                            <Editor-->
+<!--                                :note="destinationFormData.description"-->
+<!--                                class=""-->
+<!--                                @save-note="saveDescriptionNote"-->
+<!--                            />-->
+                        <textarea class="w-full border border-base-20 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"></textarea>
                     </div>
                 </div>
 
