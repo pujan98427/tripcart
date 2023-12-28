@@ -9,6 +9,7 @@ import TripIncludeExclude from "./frontend/component/TripIncludeExclude.vue";
 import DepartureAvailability from "./frontend/component/DepartureAvailability.vue";
 import TripMap from "./frontend/component/TripMap.vue";
 import TripFaq from "./frontend/component/TripFaq.vue";
+import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 
 </script>
 <template>
@@ -56,8 +57,8 @@ import TripFaq from "./frontend/component/TripFaq.vue";
                     <TripFaq />
                 </div>
             </div>
-            <div class="flex-[0_0_380px] min-h-[446px] bg-base-10 rounded-[32px]">
-
+            <div class="flex-[0_0_380px]  ">
+                <TripBookingWidget />
             </div>
         </div>
     </div>

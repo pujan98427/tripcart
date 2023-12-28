@@ -2,14 +2,21 @@
 import EditorJS from '@editorjs/editorjs';
 import Header from '@editorjs/header';
 import List from '@editorjs/list';
+import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import { ref } from 'vue';
+
 const props = defineProps({
     note: {
         required: false,
     },
 });
 const notes = ref(props.note);
+const editorId = props.note.time
+    ? notes.value.time
+    : Math.floor(Math.random() * 10000);
+
 const editor = new EditorJS({
+    holder: 'editorjs' + editorId,
     placeholder: 'Type text or paste a link',
     // autofocus:true,
     config: {
@@ -39,18 +46,18 @@ const autoSave = () => {
 const emits = defineEmits(['save-note']);
 </script>
 <template>
-    <div class="editorx_body">
+    <div class="editorx_body" v-if="editorId">
         <!--editorjs id-->
-        <div id="editorjs" ref="editor" class />
+        <div :id="'editorjs' + editorId" ref="editor" class />
     </div>
     <!-- <button
-        style="margin-left: 30%"
-        type="button"
-        name="button"
-        @click="save()"
-    >
-        Save
-    </button> -->
+  style="margin-left: 30%"
+  type="button"
+  name="button"
+  @click="save()"
+>
+  Save
+</button> -->
     <div class="editorx_body">
         <pre>{{ notes }}</pre>
     </div>
@@ -86,6 +93,7 @@ const emits = defineEmits(['save-note']);
             </ol>
         </template>
     </div>
+    <editorjs-render :blocks="notes.blocks" />
 </template>
 <style scoped>
 .editorjs {
