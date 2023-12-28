@@ -21,6 +21,7 @@ interface Info {
     order?: string;
     slug: string;
 }
+
 const { infos }: Info = storeToRefs(useTrip);
 
 onMounted(() => {
@@ -31,6 +32,7 @@ interface InfoError {
     value?: Array<string>;
     order?: Array<string>;
 }
+
 const dragConfig = {
     animation: 200,
     group: 'description',
@@ -75,6 +77,7 @@ function save(): void {
             }
         });
 }
+
 function delteteInfo(index) {
     infos.value[index].value = null;
 }
@@ -102,9 +105,9 @@ function delteteInfo(index) {
                         >
                             {{ info.name }}</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg />
-                        </span>
+                        <!--                        <span class="inline-block text-base-50">-->
+                        <!--                            <HelpToolSvg />-->
+                        <!--                        </span>-->
                     </div>
                     <div class="flex items-center gap-4 flex-1">
                         <span class="text-base-50 info-drag">
