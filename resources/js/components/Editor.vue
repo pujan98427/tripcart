@@ -10,6 +10,7 @@ const props = defineProps({
 });
 const notes = ref(props.note);
 const editor = new EditorJS({
+    holder: 'editorjs' + notes.value.time,
     placeholder: 'Type text or paste a link',
     // autofocus:true,
     config: {
@@ -39,9 +40,9 @@ const autoSave = () => {
 const emits = defineEmits(['save-note']);
 </script>
 <template>
-    <div class="editorx_body">
+    <div v-if="notes.time" class="editorx_body">
         <!--editorjs id-->
-        <div id="editorjs" ref="editor" class />
+        <div :id="'editorjs' + notes.time" ref="editor" class />
     </div>
     <!-- <button
         style="margin-left: 30%"
