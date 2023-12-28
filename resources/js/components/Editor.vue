@@ -43,7 +43,7 @@ const autoSave = () => {
 const emits = defineEmits(['save-note']);
 </script>
 <template>
-    <div class="editorx_body">
+    <div class="editorx_body" v-if="editorId">
         <!--editorjs id-->
         <div :id="'editorjs' + editorId" ref="editor" class />
     </div>
