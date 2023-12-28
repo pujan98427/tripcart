@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import list from './renderers/list.vue';
+import paragraph from './renderers/parapgraph.vue';
+import heading from './renderers/heading.vue';
+
+interface BlockDataInterface {
+    style?: 'ordered' | 'unordered';
+    items?: string[];
+    level?: number;
+    text?: string;
+}
+
+interface DataInterface {
+    id: string;
+    type: string;
+    data: BlockDataInterface;
+}
+
+interface PropsInterface {
+    blocks: Array<DataInterface>;
+}
+
+const props = defineProps<PropsInterface>();
+</script>
+
+<template>
+    <template v-for="block in props.blocks">
+        <heading
+            v-if="block.type === 'heading'"
+            :level="block.data.level"
+            :text="block.data.text"
+        />
+        <paragraph v-if="block.type === 'paragraph'" :text="block.data.text" />
+        <list
+            v-if="block.type === 'list'"
+            :style="block.data.style"
+            :items="block.data.items"
+        />
+    </template>
+</template>

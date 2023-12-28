@@ -18,7 +18,7 @@ use App\Http\Controllers\Trip\{
     PriceController,
     TripInfoController
 };
-use App\Http\Controllers\PermalinkController;
+use App\Http\Controllers\SeoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,8 +44,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('trips', TripController::class)->except('show');
 
-    Route::get('get-permalinks', [PermalinkController::class, 'index']);
-    Route::put('permalinks', [PermalinkController::class, 'update']);
+    Route::get('get-seo', [SeoController::class, 'index']);
+    Route::put('seo', [SeoController::class, 'update']);
 
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);

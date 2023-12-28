@@ -119,11 +119,11 @@ export default [
         },
     },
     {
-        path: '/settings/permalink',
-        name: 'permalink',
-        component: importFromTripsDir('Setting', 'Permalink'),
+        path: '/settings/seo',
+        name: 'seo',
+        component: importFromTripsDir('Setting', 'Seo'),
         meta: {
-            title: 'Permalink',
+            title: 'SEO',
         },
     },
     {

@@ -22,7 +22,7 @@ const route = useRoute();
 const router = useRouter();
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
-const permalinkData = ref<Array<any>>([]);
+const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 interface FormDataInterface {
     name: string;
@@ -62,7 +62,7 @@ onMounted(() => {
     routeSlug.value = route.params.slug;
     fetchParentDestinations();
     fetchSingleDestination();
-    fetchPermalink();
+    fetchSeo();
 });
 
 const generateSlug = (name): string => {
@@ -138,11 +138,11 @@ const updateDestination = (): void => {
         });
 };
 
-const fetchPermalink = (): void => {
+const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-permalinks')
+        .get('/api/v1/get-seo')
         .then((response) => {
-            permalinkData.value = response.data.data;
+            seoData.value = response.data.data;
         })
         .catch((error) => {
             console.log(error.data);
@@ -244,7 +244,7 @@ const saveNote = (note) => {
                                                     type="url"
                                                     class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                     :value="`https://travelsaas.com/${
-                                                        permalinkData.destination ??
+                                                        seoData.destination ??
                                                         ''
                                                     }`"
                                                     readonly

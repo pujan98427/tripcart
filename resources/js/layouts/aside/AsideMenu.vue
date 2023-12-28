@@ -35,13 +35,13 @@ const model = ref([
                 ],
             },
             {
-                label: 'Settings',
+                label: 'Trip Settings',
                 icon: DashboardSvg,
                 items: [
                     {
-                        label: 'Permalink',
+                        label: 'SEO',
                         icon : DashboardSvg,
-                        to: '/settings/permalink',
+                        to: '/settings/seo',
                     },
                     {
                         label: 'Destinations',
@@ -52,7 +52,7 @@ const model = ref([
                         label: 'Activities',
                         icon: DashboardSvg,
                         to: '/trip-activities',
-                    }, 
+                    },
                     {
                         label: 'Trip Info',
                         icon: DashboardSvg,
