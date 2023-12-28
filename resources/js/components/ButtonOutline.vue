@@ -37,12 +37,21 @@ const emitElseSubmit = () => {
 </script>
 
 <template>
-    <button
+    <!-- <button
         :type="props.buttonType"
-        class="rounded-lg font-semibold border shadow-1 inline-block align-middle text-base-70 border-base-30 cursor-pointer  hover:bg-primary-100 hover:text-white"
+        class="rounded-lg font-semibold border shadow-1 inline-block align-middle   cursor-pointer  hover:bg-primary-100 hover:text-white"
         :class="classes"
         @click="emitElseSubmit"
     >
         <slot></slot>
+    </button> -->
+    <button
+        :type="props.buttonType"
+        class="group relative  overflow-hidden rounded-lg border-2 text-base-70 border-base-30  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100"
+        :class="classes"
+        @click="emitElseSubmit"
+    >
+    <span class="absolute inset-0 rounded-lg border-0 border-primary-100 transition-all duration-100 ease-linear group-hover:border-[25px] group-hover:z-[1]"></span>
+        <span class="relative z-[1] inline-flex items-center gap-2"><slot></slot></span>
     </button>
 </template>

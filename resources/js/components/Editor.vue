@@ -2,7 +2,9 @@
 import EditorJS from '@editorjs/editorjs';
 import Header from '@editorjs/header';
 import List from '@editorjs/list';
+import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import { ref } from 'vue';
+
 const props = defineProps({
     note: {
         required: false,
@@ -90,6 +92,7 @@ const emits = defineEmits(['save-note']);
             </ol>
         </template>
     </div>
+    <editorjs-render :blocks="notes.blocks" />
 </template>
 <style scoped>
 .editorjs {

@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/useAuthStore';
 const router = createRouter({
     history: createWebHistory(),
     routes,
+    
 });
 
 router.beforeEach(async (to, from, next) => {
