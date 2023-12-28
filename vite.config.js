@@ -14,7 +14,7 @@ export default defineConfig({
             },
         }),
         laravel({
-            input: ['resources/scss/app.scss', 'resources/js/app.js'],
+            input: ['resources/scss/app.scss', 'resources/js/app.js','resources/js/oauth-message.js'],
             refresh: true,
         }),
     ],
@@ -22,5 +22,5 @@ export default defineConfig({
         alias: {
             '@': path.resolve(__dirname, 'resources/js/'),
         },
-    },
+    }
 });
