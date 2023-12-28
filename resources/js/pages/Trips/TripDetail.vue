@@ -6,6 +6,9 @@ import TripDetailNav from "./frontend/component/TripDetailNav.vue";
 import TripDetailOverview from "./frontend/component/TripDetailOverview.vue";
 import TripDetailItinerary from "./frontend/component/TripDetailItinerary.vue";
 import TripIncludeExclude from "./frontend/component/TripIncludeExclude.vue";
+import DepartureAvailability from "./frontend/component/DepartureAvailability.vue";
+import TripMap from "./frontend/component/TripMap.vue";
+import TripFaq from "./frontend/component/TripFaq.vue";
 
 </script>
 <template>
@@ -42,6 +45,15 @@ import TripIncludeExclude from "./frontend/component/TripIncludeExclude.vue";
                 </div>
                 <div class="mt-16">
                     <TripIncludeExclude />
+                </div>
+                <div class="mt-16">
+                    <DepartureAvailability />
+                </div>
+                <div class="mt-16">
+                    <TripMap />
+                </div>
+                <div class="mt-16">
+                    <TripFaq />
                 </div>
             </div>
             <div class="flex-[0_0_380px] min-h-[446px] bg-base-10 rounded-[32px]">

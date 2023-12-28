@@ -19,6 +19,7 @@ import { useTripStore } from '@/store/useTripStore';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
 import axios, { AxiosError, AxiosResponse } from 'axios';
+import monthToReadableLabel from '@/helpers/monthProvider';
 
 const duration = ref([
     {
@@ -85,14 +86,8 @@ function __formatLocalDate(selectedDate: string): string {
     )}-${date.getDate()}`;
 }
 
-const initialDatePicker = ref();
-
-function createDate(): void {
-    if (localDate.value === '') {
-        initialDatePicker.value.openMenu();
-        return;
-    }
-    const selectedDate = __formatLocalDate(localDate.value);
+function createDate(date: string): void {
+    const selectedDate = __formatLocalDate(date);
 
     dates.value.push({
         startingDate: selectedDate,
@@ -151,6 +146,34 @@ function errorMessage(
     }
     return [];
 }
+
+function maxDateForRepeatUntil(startPoint: string): Date {
+    const startDate = new Date(startPoint);
+
+    return new Date(
+        startDate.getFullYear() + 2,
+        startDate.getMonth(),
+        startDate.getDate(),
+    );
+}
+
+function warningIfRepeatDateExceeds(
+    startPoint: string,
+    endPoint?: string,
+): boolean {
+    if (endPoint) {
+        return false;
+    }
+    const startDate = new Date(startPoint);
+    const endDate = new Date(endPoint);
+    const diffInMilliseconds = Math.abs(endDate - startDate);
+    const days = Math.ceil(diffInMilliseconds / (1000 * 60 * 60 * 24));
+
+    if (days > 731) {
+        return true;
+    }
+    return false;
+}
 </script>
 
 <template>
@@ -179,17 +202,8 @@ function errorMessage(
                             class="w-full max-w-[336px]"
                             v-model="localDate"
                             format="yyyy-MM-dd"
-                            ref="initialDatePicker"
+                            @update:model-value="createDate"
                         />
-                        <ButtonOutline
-                            classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                            @button-clicked="createDate"
-                        >
-                            <span class="inline-flex">
-                                <AddSvg />
-                            </span>
-                            Add Date
-                        </ButtonOutline>
                     </div>
                 </div>
                 <!-- field -->
@@ -205,7 +219,11 @@ function errorMessage(
                             <Accordion>
                                 <template #AccodionTitle>
                                     <RadioToggle class="gap-3">
-                                        {{ date.startingDate }}
+                                        {{
+                                            monthToReadableLabel(
+                                                date.startingDate,
+                                            )
+                                        }}
                                     </RadioToggle>
                                 </template>
                                 <div class="mt-6">
@@ -529,6 +547,11 @@ function errorMessage(
                                                             :min-date="
                                                                 new Date()
                                                             "
+                                                            :max-date="
+                                                                maxDateForRepeatUntil(
+                                                                    date.startingDate,
+                                                                )
+                                                            "
                                                             :placeholder="
                                                                 date.startingDate
                                                             "
@@ -560,10 +583,16 @@ function errorMessage(
                                                     "
                                                 />
                                             </div>
+                                            <Warning
+                                                v-if="
+                                                    warningIfRepeatDateExceeds(
+                                                        date.startingDate,
+                                                        date.repeatUntil,
+                                                    )
+                                                "
+                                                title="You cannot set the repeat until date for more than 2 years."
+                                            />
                                         </template>
-                                        <Warning
-                                            :title="'Trip Booking Limit Exceeded'"
-                                        />
                                     </div>
                                 </div>
                             </Accordion>
