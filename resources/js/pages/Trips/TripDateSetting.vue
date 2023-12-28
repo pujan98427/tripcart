@@ -159,8 +159,11 @@ function maxDateForRepeatUntil(startPoint: string): Date {
 
 function warningIfRepeatDateExceeds(
     startPoint: string,
-    endPoint: string,
+    endPoint?: string,
 ): boolean {
+    if (endPoint) {
+        return false;
+    }
     const startDate = new Date(startPoint);
     const endDate = new Date(endPoint);
     const diffInMilliseconds = Math.abs(endDate - startDate);
