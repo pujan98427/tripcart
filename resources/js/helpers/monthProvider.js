@@ -19,7 +19,7 @@ export default function (date) {
         'Oct',
         'Nov',
         'Dec',
-    ][month];
+    ][Number(month)];
 
     return `${monthInWords} ${day}, ${year}`;
 }
