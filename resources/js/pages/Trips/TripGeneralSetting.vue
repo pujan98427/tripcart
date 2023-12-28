@@ -6,30 +6,30 @@ import Modal from '@/components/Modal.vue';
 import SelectField from '@/components/SelectField.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
-import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
-import { useTripStore } from '@/store/useTripStore';
+import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
+import {useTripStore} from '@/store/useTripStore';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
-import { createToaster } from '@/toast';
+import {createToaster} from '@/toast';
 import Slider from '@vueform/slider';
 import '@vueform/slider/themes/default.css';
 import useVuelidate from '@vuelidate/core';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import {useDebounceFn} from '@vueuse/core';
+import axios, {AxiosError, AxiosResponse} from 'axios';
+import {storeToRefs} from 'pinia';
+import {onMounted, onUnmounted, ref, watch} from 'vue';
+import {useRoute, useRouter} from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import SwitchToggle from "@/components/SwitchToggle.vue";
 // import Editor from '@/components/Editor.vue';
 
 const tripStore = useTripStore();
-const { generalTrip } = storeToRefs(tripStore);
+const {generalTrip} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
@@ -53,13 +53,15 @@ onMounted(() => {
     getActivities();
     getParentAndChildDestinations();
     fetchPermalink();
-    createInitialTrip();
+    if (tripStore.getOldSlug == ""){
+        createInitialTrip();
+    }
     fetchParentDestinations();
 });
 
 const rules = {
-    name: { required$: requiredWithCustomMessage('name') },
-    slug: { required$: requiredWithCustomMessage('slug') },
+    name: {required$: requiredWithCustomMessage('name')},
+    slug: {required$: requiredWithCustomMessage('slug')},
     /* images: {
         $each: helpers.forEach({
             isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
@@ -68,7 +70,7 @@ const rules = {
     }*/
 };
 
-interface createDestinationInterface{
+interface createDestinationInterface {
     name: string
     is_active: boolean
     slug: string
@@ -129,7 +131,7 @@ const destinationFormData = ref<createDestinationInterface>({
     image: null,
 })
 
-const destinationValidationErrors = ref<destinationValidatonErrorsInterface> ({
+const destinationValidationErrors = ref<destinationValidatonErrorsInterface>({
     name: [],
     is_active: [],
     description: [],
@@ -228,7 +230,7 @@ const updateTrip = async (): Promise<void> => {
             method: 'POST',
             url: url,
             data: form,
-            headers: { 'Content-Type': 'multipart/form-data' },
+            headers: {'Content-Type': 'multipart/form-data'},
         })
             .then((response: AxiosResponse) => {
                 const message = tripStore.isInitialTrip
@@ -275,7 +277,7 @@ const debouncedSlugGenerator = useDebounceFn(
         destinationFormData.value.slug = generateSlug(destinationFormData.value.name)
     },
     500,
-    { maxWait: 1000 },
+    {maxWait: 1000},
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -297,7 +299,7 @@ const handleImageUpload = (event: Event) => {
         Array.from(files).forEach((file) => {
             const reader = new FileReader();
             reader.onloadend = () => {
-                generalTrip.value.images.push({ url: reader.result as string });
+                generalTrip.value.images.push({url: reader.result as string});
             };
             reader.readAsDataURL(file);
         });
@@ -424,8 +426,8 @@ const saveDescriptionNote = (note) => {
                     placeholder="Add trip title"
                     v-model="generalTrip.name"
                 />
-                <ValidationError :errors="validationErrors.name" />
-                <ValidationErrorVue :property="v$.name" />
+                <ValidationError :errors="validationErrors.name"/>
+                <ValidationErrorVue :property="v$.name"/>
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -439,10 +441,10 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >URL</label
+                            >URL</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="flex items-center flex-1">
@@ -461,10 +463,10 @@ const saveDescriptionNote = (note) => {
                                 placeholder="add-trip-slug"
                             />
                             <span class="inline-block text-base-50 ml-1.5">
-                                <EditSvg />
+                                <EditSvg/>
                             </span>
-                            <ValidationError :errors="validationErrors.slug" />
-                            <ValidationErrorVue :property="v$.slug" />
+                            <ValidationError :errors="validationErrors.slug"/>
+                            <ValidationErrorVue :property="v$.slug"/>
                         </div>
                     </div>
                     <!-- field  -->
@@ -475,10 +477,10 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Duration</label
+                            >Duration</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="">
@@ -519,10 +521,10 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Age Range</label
+                            >Age Range</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -555,10 +557,10 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Destination</label
+                            >Destination</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="flex-1 relative">
@@ -585,7 +587,7 @@ const saveDescriptionNote = (note) => {
                                             destination, index
                                         ) in generalTrip.destinations"
                                         @click="eachHandleDestination"
-                                        >{{ destination }}
+                                    >{{ destination }}
                                         <CrossSvg
                                             class="text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
@@ -597,7 +599,7 @@ const saveDescriptionNote = (note) => {
                                         showDropdown ? 'rotate-0' : 'rotate-180'
                                     "
                                 >
-                                    <ChevronDownSvg />
+                                    <ChevronDownSvg/>
                                 </span>
                             </button>
 
@@ -694,10 +696,10 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Activities</label
+                            >Activities</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="flex-1">
@@ -720,7 +722,7 @@ const saveDescriptionNote = (note) => {
                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                             @click="toggleActivityModal"
                         >
-<!--                        Plus Icon to be added-->
+                            <!--                        Plus Icon to be added-->
                             Add New Actitvity
                         </button>
                     </div>
@@ -736,7 +738,7 @@ const saveDescriptionNote = (note) => {
                                 Video URL</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="flex-1">
@@ -766,7 +768,7 @@ const saveDescriptionNote = (note) => {
                                 Add Gallery</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="mt-4">
@@ -787,12 +789,12 @@ const saveDescriptionNote = (note) => {
                                     <span
                                         class="inline-block text-center text-primary-100"
                                     >
-                                        <UploadSvg />
+                                        <UploadSvg/>
                                     </span>
                                     <p class="text-sm mt-3">
                                         <span
                                             class="font-semibold text-primary-100"
-                                            >Click to upload</span
+                                        >Click to upload</span
                                         >
                                         or drag and drop
                                     </p>
@@ -818,7 +820,7 @@ const saveDescriptionNote = (note) => {
                                     type="button"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg />
+                                    <DeleteSvg/>
                                 </button>
                             </div>
                             <ValidationError
@@ -838,7 +840,7 @@ const saveDescriptionNote = (note) => {
                     Description</label
                 >
                 <span class="inline-block text-base-50">
-                    <HelpToolSvg />
+                    <HelpToolSvg/>
                 </span>
             </div>
 
@@ -856,7 +858,7 @@ const saveDescriptionNote = (note) => {
                     @save-note="saveNote"
                 />
             </div>
-            <ValidationError :errors="validationErrors.description" />
+            <ValidationError :errors="validationErrors.description"/>
 
             <Button
                 classes="py-[7px] px-6 inline-flex mt-8"
@@ -885,7 +887,7 @@ const saveDescriptionNote = (note) => {
                             Name</label
                         >
                         <span class="inline-block text-base-50">
-                            <HelpToolSvg />
+                            <HelpToolSvg/>
                         </span>
                     </div>
                     <div class="flex-1">
@@ -907,7 +909,7 @@ const saveDescriptionNote = (note) => {
                             URL</label
                         >
                         <span class="inline-block text-base-50">
-                            <HelpToolSvg />
+                            <HelpToolSvg/>
                         </span>
                     </div>
                     <div class="pl-8 flex items-center w-full">
@@ -943,7 +945,7 @@ const saveDescriptionNote = (note) => {
                             Select Parent</label
                         >
                         <span class="inline-block text-base-50">
-                            <HelpToolSvg />
+                            <HelpToolSvg/>
                         </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
@@ -971,20 +973,20 @@ const saveDescriptionNote = (note) => {
                         <span
                             class="inline-block text-base-50"
                         >
-                                                <HelpToolSvg />
+                                                <HelpToolSvg/>
                                             </span>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-<!--                        <Editor-->
-<!--                            :note="destinationFormData.description"-->
-<!--                            class=""-->
-<!--                            @save-note="saveDescriptionNote"-->
-<!--                        />-->
-                         <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"/>
+                        <!--                        <Editor-->
+                        <!--                            :note="destinationFormData.description"-->
+                        <!--                            class=""-->
+                        <!--                            @save-note="saveDescriptionNote"-->
+                        <!--                        />-->
+                        <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"/>
                     </div>
                 </div>
 
-                    <!-- field  -->
+                <!-- field  -->
                 <div class="max-w-[352px]">
                     <div class="">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
@@ -1031,7 +1033,7 @@ const saveDescriptionNote = (note) => {
         </form>
     </Modal>
 
-<!--    Activity-->
+    <!--    Activity-->
 
     <Modal
         v-if="newActivityModal"
@@ -1050,7 +1052,7 @@ const saveDescriptionNote = (note) => {
                         Name</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg />
+                        <HelpToolSvg/>
                     </span>
                 </div>
                 <div class="flex-1">
@@ -1071,7 +1073,7 @@ const saveDescriptionNote = (note) => {
                         Slug</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg />
+                        <HelpToolSvg/>
                     </span>
                 </div>
                 <div class="flex-1">
@@ -1092,7 +1094,7 @@ const saveDescriptionNote = (note) => {
                         Add Image</label
                     >
                     <span class="inline-block text-base-50">
-                        <HelpToolSvg />
+                        <HelpToolSvg/>
                     </span>
                 </div>
                 <div class="flex-1">
@@ -1113,11 +1115,11 @@ const saveDescriptionNote = (note) => {
                             <span
                                 class="inline-block text-center text-primary-100"
                             >
-                                <UploadSvg />
+                                <UploadSvg/>
                             </span>
                             <p class="text-sm mt-3">
                                 <span class="font-semibold text-primary-100"
-                                    >Click to upload</span
+                                >Click to upload</span
                                 >
                                 or drag and drop
                             </p>
