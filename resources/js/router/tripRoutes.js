@@ -1,0 +1,137 @@
+function importPage(pageName) {
+    return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
+}
+
+function importFromTripsDir(dir, pageName) {
+    return () =>
+        import(`../pages/Trips/${dir}/${pageName}.vue`).then(
+            (m) => m.default || m,
+        );
+}
+function importFromTrips(pageName) {
+    return () =>
+        import(`../pages/Trips/${pageName}.vue`).then((m) => m.default || m);
+}
+
+export default [
+    {
+        path: '/trip-info',
+        name: 'tripinfo',
+        component: importFromTripsDir('TripInfo', 'Index'),
+        meta: {
+            title: 'Trip Info',
+        },
+    },
+    {
+        path: '/trip-activities',
+        name: 'activity',
+        component: importFromTripsDir('Activity', 'Index'),
+        meta: {
+            title: 'Activity',
+        },
+    },
+    {
+        path: '/trip-activity-create',
+        name: 'create-activity',
+        component: importFromTripsDir('Activity', 'Create'),
+        meta: {
+            title: 'Create-Activity',
+        },
+    },
+    {
+        path: '/trip-activity-create/:slug',
+        name: 'update-activity',
+        component: importFromTripsDir('Activity', 'Create'),
+        meta: {
+            title: 'Update-Activity',
+        },
+    },
+    {
+        path: '/trip-destinations',
+        name: 'destination',
+        component: importFromTripsDir('Destination', 'Index'),
+        meta: {
+            title: 'Destination',
+        },
+    },
+    {
+        path: '/trip-destination-create',
+        name: 'create-destination',
+        component: importFromTripsDir('Destination', 'Create'),
+        meta: {
+            title: 'Create-Destination',
+        },
+    },
+    {
+        path: '/trip-destination-update/:slug',
+        name: 'update-destination',
+        component: importFromTripsDir('Destination', 'Update'),
+        meta: {
+            title: 'Update-Destination',
+        },
+    },
+    {
+        path: '/trips',
+        name: 'trips-list',
+        component: importFromTrips('TripsList'),
+        meta: {
+            title: 'All Trips',
+        },
+    },
+    {
+        path: '/trips/create',
+        name: 'trips-create',
+        component: importFromTrips('Create'),
+        meta: {
+            title: 'Create Trips',
+        },
+    },
+    {
+        path: '/trips/edit/:slug',
+        name: 'trips-edit',
+        component: importFromTrips('TripGeneralSetting'),
+        meta: {
+            title: 'Edit Trips',
+        },
+    },
+    {
+        path: '/trip/trip-itinerary',
+        name: 'trip-itinerary',
+        component: importFromTrips('TripItinerarySetting'),
+        meta: {
+            title: 'Trip Itinerary',
+        },
+    },
+    {
+        path: '/trip/trip-include-exclude',
+        name: 'trip-include-exclude',
+        component: importFromTrips('TripIncludesSetting'),
+        meta: {
+            title: 'Trip Include-Exclude',
+        },
+    },
+    {
+        path: '/trip/trip-map',
+        name: 'trip-map',
+        component: importFromTrips('TripMapSetting'),
+        meta: {
+            title: 'Trip Map',
+        },
+    },
+    {
+        path: '/settings/permalink',
+        name: 'permalink',
+        component: importFromTripsDir('Setting', 'Permalink'),
+        meta: {
+            title: 'Permalink',
+        },
+    },
+    {
+        path: '/trip/trip-name',
+        name: 'trip-name',
+        component: importFromTrips('TripDetail'),
+        meta: {
+            title: 'Trip Detail',
+        },
+    },
+];

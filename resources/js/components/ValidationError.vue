@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import ErrorSvg from '../svgs/EmailErrorSvg.vue';
+
+interface PropsInterface {
+    errors: Array<string>;
+    field?: string;
+}
+
+const props = defineProps<PropsInterface>();
+</script>
+
+<template>
+    <span
+        class="text-alert-red text-sm flex items-start my-2"
+        v-if="props.errors"
+        v-for="(error, index) in props.errors"
+        :key="index"
+    >
+        <span class="inline-block mr-2 align-middle">
+            <ErrorSvg />
+        </span>
+        {{ props.field ? `The ${props.field} field is required`:  error }}
+    </span>
+</template>

@@ -1,0 +1,86 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\OAuthController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Travel\AgencyController;
+use App\Http\Controllers\Travel\CategoryController;
+use App\Http\Controllers\Trip\{
+    ActivityController,
+    DateController as TripDateController,
+    DestinationController,
+    FaqController,
+    GlobalTripInfoController,
+    IncludeExcludeController,
+    ItineraryController,
+    MapController,
+    TripController,
+    PriceController,
+    TripInfoController
+};
+use App\Http\Controllers\PermalinkController;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes Version One
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'authUser']);
+
+    Route::prefix('auth')->group(function () {
+        Route::post('password-change', [AuthController::class, 'changePassword']);
+    });
+
+    Route::prefix('travel')->group(function () {
+        Route::get('categories', CategoryController::class);
+        Route::post('agency', [AgencyController::class, 'store']);
+    });
+
+    Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
+    Route::post('trips/{trip}/force-delete', [TripController::class, 'forceDelete']);
+    Route::get('get-durations', [TripController::class, 'getDurations']);
+    Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::apiResource('trips', TripController::class)->except('show');
+
+    Route::get('get-permalinks', [PermalinkController::class, 'index']);
+    Route::put('permalinks', [PermalinkController::class, 'update']);
+
+    Route::prefix('trip')->group(function () {
+        Route::get('default', [TripController::class, 'default']);
+        Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
+        Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
+        Route::delete('delete-destination-image/{destination}', [DestinationController::class, 'deleteDestinationImage']);
+        Route::apiResource('destinations', DestinationController::class);
+
+        Route::apiResource('activities', ActivityController::class);
+
+        Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+        Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
+    });
+
+    Route::prefix('trip/{slug}')->group(function () {
+        Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
+        Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
+        Route::apiResource('itineraries', ItineraryController::class)->except('show');
+
+        Route::get('get-trip-include-exclude', [IncludeExcludeController::class, 'getTripIncludeExclude']);
+        Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show');
+
+        Route::apiResource('faqs', FaqController::class)->except('show');
+
+        Route::get('get-trip-map', [MapController::class, 'getTripMap']);
+        Route::put('update-trip-map', [MapController::class, 'update']);
+
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
+        Route::post('save-trip-info', [TripInfoController::class, 'store']);
+
+        Route::apiResource('prices', PriceController::class);
+        Route::apiResource('dates', TripDateController::class);
+    });
+});
+
+Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
+Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback');

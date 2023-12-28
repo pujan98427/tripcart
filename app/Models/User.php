@@ -2,15 +2,19 @@
 
 namespace App\Models;
 
- use Illuminate\Contracts\Auth\MustVerifyEmail;
- use Illuminate\Database\Eloquent\Factories\HasFactory;
- use Illuminate\Foundation\Auth\User as Authenticatable;
- use Illuminate\Notifications\Notifiable;
- use Laravel\Sanctum\HasApiTokens;
+use App\Enums\UserType;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use App\Traits\Sluggable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
- class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, Sluggable;
 
     /**
      * The attributes that are mass assignable.
@@ -18,9 +22,17 @@ namespace App\Models;
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'first_name',
+        'last_name',
+        'slug',
+        'avatar',
         'email',
         'password',
+        'phone',
+        'email_verified_at',
+        'user_type',
+        'last_login_at',
+        'is_active'
     ];
 
     /**
@@ -41,5 +53,55 @@ namespace App\Models;
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'last_login_at' => 'datetime'
     ];
+
+    public function trips(): HasMany
+    {
+        return $this->hasMany(Trip::class);
+    }
+
+    public function destinations(): HasMany
+    {
+        return $this->hasMany(TripDestination::class);
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(TripActivity::class);
+    }
+
+    public function authProviders(): HasMany
+    {
+        return $this->hasMany(OAuthProvider::class);
+    }
+
+    public function agency(): HasOne|bool
+    {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
+            return false;
+        }
+
+        return $this->hasOne(Agency::class);
+    }
+
+    public function faqGroups(): HasMany
+    {
+        return $this->hasMany(FaqGroup::class);
+    }
+    public function custom_trip_metas(): HasMany
+    {
+        return $this->hasMany(CustomTripMeta::class);
+    }
+
+    public function permalink(): HasOne
+    {
+        return $this->hasOne(Permalink::class);
+    }
+
+
+    public function custom_trip_infos(): HasMany
+    {
+        return $this->hasMany(CustomTripInfo::class);
+    }
 }

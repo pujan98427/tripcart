@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class TripPrice extends Model
+{
+    use HasFactory;
+
+    protected $table = 'trip_prices';
+
+    protected $fillable = [
+        'trip_id',
+        'label',
+        'selling_price',
+        'selling_type',
+        'crossed_price',
+        'min_pax',
+        'max_pax',
+        'has_group_discount',
+    ];
+
+    public function groupDiscounts(): HasMany
+    {
+        return $this->hasMany(TripPriceGroup::class);
+    }
+}

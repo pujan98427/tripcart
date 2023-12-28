@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Requests\Trip;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class ItineraryRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        $itineraries = $this->input('itineraries', []);
+
+        $rules = [];
+
+        foreach ($itineraries as $key => $itinerary) {
+            $rules["itineraries.{$key}.day"] = 'nullable|string|max:255';
+            $rules["itineraries.{$key}.title"] = 'nullable|string|max:255';
+            $rules["itineraries.{$key}.description"] = 'nullable|string|min:5';
+            $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
+            $rules["itineraries.{$key}.meals"] = 'nullable|array';
+        }
+
+        return $rules;
+
+    }
+}

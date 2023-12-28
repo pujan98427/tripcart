@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class TripIncludeExclude extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'trip_id', 'includes_title', 'includes_list', 'excludes_title', 'excludes_list'
+    ];
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+}

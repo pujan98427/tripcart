@@ -1,16 +1,111 @@
 <script setup>
-import DashboardSvg from "@/svgs/DashboardSvg.vue";
-import NavLink from "./components/NavLink.vue";
-import XDivider from "./components/XDivider.vue";</script>
+import { ref } from 'vue';
+import DashboardSvg from '@/svgs/DashboardSvg.vue';
+import TripSvg from '@/svgs/TripSvg.vue';
+import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
+import SiteBranding from '@/components/SiteBranding.vue';
+
+const model = ref([
+    // {
+    //     label: "Home",
+    //     items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
+    // },
+    {
+
+        items: [{ label: "Dashboard", icon: DashboardSvg, to: "/dashboard", root:false }],
+
+    },
+    {
+        label: '',
+        items: [
+            {
+                label: 'Trips',
+                icon: TripSvg,
+                items: [
+                    {
+                        label: 'All Trips',
+                        icon: DashboardSvg,
+                        to: '/trips',
+                    },
+                    {
+                        label: 'Add New',
+                        icon: DashboardSvg,
+                        to: 'trips/create',
+                    },
+                ],
+            },
+            {
+                label: 'Settings',
+                icon: DashboardSvg,
+                items: [
+                    {
+                        label: 'Permalink',
+                        icon : DashboardSvg,
+                        to: '/settings/permalink',
+                    },
+                    {
+                        label: 'Destinations',
+                        icon: DashboardSvg,
+                        to: '/trip-destinations',
+                    },
+                    {
+                        label: 'Activities',
+                        icon: DashboardSvg,
+                        to: '/trip-activities',
+                    }, 
+                    {
+                        label: 'Trip Info',
+                        icon: DashboardSvg,
+                        to: 'trip-info',
+                    },
+                ],
+            },
+            {
+                label: 'Booking',
+                icon: DashboardSvg,
+                to: '/',
+            },
+            {
+                label: 'Trip Detail',
+                icon: DashboardSvg,
+                to: '/trip/trip-name',
+            },
+        ],
+    },
+    {
+        label: 'Admin Center',
+        icon: DashboardSvg,
+        items: [
+            {
+                label: 'Integration',
+                icon: DashboardSvg,
+
+            },
+            {
+                label: 'Appearance',
+                icon: DashboardSvg,
+
+            },
+            {
+                label: 'Site Settings',
+                icon: DashboardSvg,
+
+            },
+        ],
+    },
+
+]);
+</script>
 
 <template>
-	<div class="aside-overlay w-[280px] bg-white fixed top-0 z-[1] left-0 bottom-0"></div>
-	<aside class="d-menu min-w-[280px] w-[280px] bg-white relative z-[9999]">
-		<ul class="py-8 d-menu-list">
-			<NavLink :to="{ name: 'dashboard' }" label="Dashboard">
-				<DashboardSvg />
-			</NavLink>
-			<XDivider :separator="true" />
-		</ul>
-	</aside>
+    <div class="aside-overlay w-[280px] bg-white fixed top-0 z-[1] left-0 bottom-0"></div>
+    <aside class="d-menu min-w-[280px] w-[280px] bg-white relative z-[9999]">
+        <SiteBranding :location="{ name: 'dashboard' }" class="max-w-[200px] pt-6 px-6" />
+        <ul class="py-10 d-menu-list mx-4">
+            <template v-for="(item, i) in model" :key="item">
+                <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
+                <li v-if="item.separator" class="menu-separator"></li>
+            </template>
+        </ul>
+    </aside>
 </template>

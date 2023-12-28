@@ -1,0 +1,99 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+import SettingSvg from '@/svgs/SettingSvg.vue';
+import TripSvg from '@/svgs/TripSvg.vue';
+import ItinerarySvg from '@/svgs/ItinerarySvg.vue';
+import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
+import DollarSvg from '@/svgs/DollarSvg.vue';
+import DateSvg from '@/svgs/DateSvg.vue';
+import TripAsideItems from './TripAsideItems.vue';
+import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
+import GridSvg from '@/svgs/GridSvg.vue';
+
+interface PropsInterface {
+    active: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    active: 'GeneralSetting'
+});
+
+const emits = defineEmits<{
+    (event: 'click', menu: string): void;
+    (event: 'toggleControl'): void
+}>();
+
+function showProfileMenu(menu: string, index: number) {
+    emits('click', menu);
+    return activeTab;
+}
+
+const asideMenus = [
+    {
+        name: 'General',
+        icon: SettingSvg,
+        event: 'GeneralSetting',
+        TripId: 'trips_general',
+    },
+    {
+        name: 'Itinerary',
+        icon: ItinerarySvg,
+        event: 'ItinerarySetting',
+        TripId: 'trips_itinerary',
+    },
+
+    {
+        name: 'Includes',
+        icon: AddInsideCircleSvg,
+        event: 'IncludesSetting',
+
+    },
+    {
+        name: 'Price',
+        icon: DollarSvg,
+        event: 'PriceSetting',
+    },
+    {
+        name: 'Date',
+        icon: DateSvg,
+        event: 'DateSetting',
+    },
+    {
+        name: 'Trip Info',
+        icon: TripSvg,
+        event: 'TripInfoSetting',
+    },
+    {
+        name: 'Map',
+        icon: ItinerarySvg,
+        event: 'TripMapSetting',
+    },
+    {
+        name: 'FAQs',
+        icon: FileCheckSvg,
+        event: 'TripFaqSetting',
+
+    },
+    {
+        name: 'Others',
+        icon: GridSvg,
+        event: 'TripOthersSetting',
+    },
+];
+
+const activeTab = computed(() => {
+    return asideMenus.findIndex((m) => m.event === props.active);
+});
+</script>
+
+<template>
+    <ul class="pt-[104px]">
+        <template v-for="(menu, index) in asideMenus" :key="index">
+            <TripAsideItems
+                :label="menu.name" :class="activeTab == index ? 'bg-white text-primary-100' : ''"
+                @click="showProfileMenu(menu.event, index)">
+                    <component :is="menu.icon"></component>
+            </TripAsideItems>
+        </template>
+    </ul>
+</template>
