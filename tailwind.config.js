@@ -65,7 +65,7 @@ module.exports = {
         1: '0px 1px 2px rgba(16, 24, 40, 0.05)',
         2: '0px 4px 10px rgba(0,0,0,0.1)',
         3: '0px 5px 30px rgba(21, 48, 68, 0.04)',
-        4: ' 0px 1px 3px rgba(0, 0, 0, 0.1)',
+        4: ' 0px 4px 16px rgba(0, 0, 0, 0.08)',
         5: ' 0px 4px 8px rgba(92, 15, 9, 0.1)',
         6: ' 0px 4px 4px rgba(0, 0, 0, 0.25)',
         7: ' 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);',
