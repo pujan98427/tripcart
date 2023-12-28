@@ -12,7 +12,6 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
 import {createToaster} from '@/toast';
 import Slider from '@vueform/slider';
@@ -47,6 +46,7 @@ const newDestinationModal = ref(false);
 const newActivityModal = ref(false);
 const permalinkData = ref<Array<any>>([]);
 const parentDestinations = ref<Array<any>>([]);
+const isReadonly = ref(true);
 
 onMounted(() => {
     getDurations();
@@ -84,6 +84,22 @@ interface destinationValidationErrorsInterface {
     is_active: Array<string>,
     description: Array<string>,
     slug: Array<string>,
+    image: Array<string>,
+}
+
+interface createActivityInterface {
+    name: string,
+    slug: string,
+    is_active: boolean,
+    description: string,
+    image: string | null,
+}
+
+interface activityValidationErrorsInterface {
+    name: Array<string>,
+    slug: Array<string>,
+    is_active: Array<string>,
+    description: Array<string>,
     image: Array<string>,
 }
 
@@ -139,6 +155,21 @@ const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
     image: [],
 })
 
+const activityFormData = ref<createActivityInterface>({
+    name: '',
+    slug: '',
+    is_active: true,
+    description: '',
+    image: null,
+})
+
+const activityValidationErrors = ref<activityValidationErrorsInterface>({
+    name: [],
+    slug: [],
+    is_active: [],
+    description: [],
+    image: [],
+})
 const getDurations = () => {
     axios
         .get('/api/v1/get-durations')
@@ -275,6 +306,7 @@ const debouncedSlugGenerator = useDebounceFn(
     () => {
         generalTrip.value.slug = generateSlug(generalTrip.value.name);
         destinationFormData.value.slug = generateSlug(destinationFormData.value.name)
+        activityFormData.value.slug = generateSlug(activityFormData.value.name)
     },
     500,
     {maxWait: 1000},
@@ -282,6 +314,7 @@ const debouncedSlugGenerator = useDebounceFn(
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
+watch(() => activityFormData.value.name, debouncedSlugGenerator);
 
 /**
  * Trip image handling
@@ -328,6 +361,11 @@ const removeDestinationImage = () => {
     destinationValidationErrors.value.image = [];
 };
 
+const removeActivityImage = () => {
+    activityFormData.value.image = '';
+    activityValidationErrors.value.image = [];
+};
+
 const fetchPermalink = (): void => {
     axios
         .get('/api/v1/get-permalinks')
@@ -346,7 +384,9 @@ const createDestination = (): void => {
     form.append('description', JSON.stringify(destinationFormData.value.description));
     form.append('is_active', destinationFormData.value.is_active ? '1' : '0');
     form.append('parent_id', destinationFormData.value.parent_id);
-    form.append('image', destinationFormData.value.image);
+    if (destinationFormData.value.image){
+        form.append('image', destinationFormData.value.image);
+    }
 
     axios({
         method: 'POST',
@@ -355,14 +395,47 @@ const createDestination = (): void => {
         headers: {'Content-Type': 'multipart/form-data'},
     })
         .then((response: AxiosResponse) => {
-            toast.success("Destination created successfully");
             newDestinationModal.value = false;
+            destinationFormData.value = [];
+            getParentAndChildDestinations();
+            toast.success("Destination created successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             destinationValidationErrors.value = error.response.data.errors
         });
 }
+
+const createActivity = (): void => {
+
+    const form = new FormData();
+    form.append('name', activityFormData.value.name);
+    form.append('slug', activityFormData.value.slug);
+    form.append('description', JSON.stringify(activityFormData.value.description));
+    form.append('is_active', activityFormData.value.is_active ? '1' : '0');
+    if (activityFormData.value.image) {
+        form.append('image', activityFormData.value.image);
+    }
+
+    axios({
+        method: 'POST',
+        url: '/api/v1/trip/activities',
+        data: form,
+        headers: {'Content-Type': 'multipart/form-data'},
+        })
+        .then((response: AxiosResponse) => {
+            newActivityModal.value = false;
+            activityFormData.value = [];
+            getActivities();
+            toast.success('Activity created successfully');
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status === 422) {
+                // @ts-expect-error
+                activityValidationErrors.value = error.response.data.errors;
+            }
+        });
+};
 
 function toggleDropdown() {
     showDropdown.value = !showDropdown.value;
@@ -443,9 +516,6 @@ const saveDescriptionNote = (note) => {
                                 class="text-sm font-semibold text-base-500"
                             >URL</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="flex items-center flex-1">
                             <Input
@@ -461,8 +531,9 @@ const saveDescriptionNote = (note) => {
                                 class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                 v-model="generalTrip.slug"
                                 placeholder="add-trip-slug"
+                                :readonly="isReadonly"
                             />
-                            <span class="inline-block text-base-50 ml-1.5">
+                            <span class="inline-block text-base-50 ml-1.5 cursor-pointer" @click="isReadonly = !isReadonly">
                                 <EditSvg/>
                             </span>
                             <ValidationError :errors="validationErrors.slug"/>
@@ -479,9 +550,6 @@ const saveDescriptionNote = (note) => {
                                 class="text-sm font-semibold text-base-500"
                             >Duration</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="">
                             <div class="flex items-center gap-1.5">
@@ -523,9 +591,6 @@ const saveDescriptionNote = (note) => {
                                 class="text-sm font-semibold text-base-500"
                             >Age Range</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
                             <Input
@@ -559,9 +624,6 @@ const saveDescriptionNote = (note) => {
                                 class="text-sm font-semibold text-base-100"
                             >Destination</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="flex-1 relative">
                             <button
@@ -698,9 +760,6 @@ const saveDescriptionNote = (note) => {
                                 class="text-sm font-semibold text-base-500"
                             >Activities</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="flex-1">
                             <v-select
@@ -737,9 +796,6 @@ const saveDescriptionNote = (note) => {
                             >
                                 Video URL</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="flex-1">
                             <Input
@@ -767,9 +823,6 @@ const saveDescriptionNote = (note) => {
                             >
                                 Add Gallery</label
                             >
-                            <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="mt-4">
                             <input
@@ -839,9 +892,6 @@ const saveDescriptionNote = (note) => {
                 >
                     Description</label
                 >
-                <span class="inline-block text-base-50">
-                    <HelpToolSvg/>
-                </span>
             </div>
 
             <div class="mt-4 mb-6 border-t border-base-20"></div>
@@ -886,9 +936,6 @@ const saveDescriptionNote = (note) => {
                         >
                             Name</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
                     </div>
                     <div class="flex-1">
                         <Input
@@ -908,9 +955,6 @@ const saveDescriptionNote = (note) => {
                         >
                             URL</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
                     </div>
                     <div class="pl-8 flex items-center w-full">
                         <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
@@ -923,9 +967,6 @@ const saveDescriptionNote = (note) => {
                     <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                         <label for="email_address" class="text-sm font-semibold text-base-500"> Status
                         </label>
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
                     </div>
 
                     <SwitchToggle
@@ -944,9 +985,6 @@ const saveDescriptionNote = (note) => {
                         >
                             Select Parent</label
                         >
-                        <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
                         <select name="name" id="name" v-model="destinationFormData.parent_id"
@@ -970,11 +1008,6 @@ const saveDescriptionNote = (note) => {
                         >
                             Description
                         </label>
-                        <span
-                            class="inline-block text-base-50"
-                        >
-                                                <HelpToolSvg/>
-                                            </span>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
 <!--                            <Editor-->
@@ -991,9 +1024,6 @@ const saveDescriptionNote = (note) => {
                     <div class="">
                         <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                             <label for="email_address" class="text-sm font-semibold text-base-500"> Featured Image</label>
-                            <span class="inline-block text-base-50">
-                                                <HelpToolSvg/>
-                            </span>
                         </div>
                         <div class="mt-4">
                             <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
@@ -1023,11 +1053,9 @@ const saveDescriptionNote = (note) => {
                                 </button>
                             </div>
                             <ValidationError :errors="destinationValidationErrors.image"/>
-
                         </div>
                     </div>
                 </div>
-
                 <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
             </div>
         </form>
@@ -1040,97 +1068,144 @@ const saveDescriptionNote = (note) => {
         title="Add New Activity"
         @closeModal="closeModal"
     >
-        <div class="mt-4 border-t border-base-20"></div>
-        <div class="space-y-4 mt-8">
-            <!-- field -->
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                    >
-                        Name</label
-                    >
-                    <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
-                    </span>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        type="url"
-                        placeholder="Enter Activity Name"
-                        class="w-full"
-                    />
-                </div>
-            </div>
-            <!-- field -->
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                    >
-                        Slug</label
-                    >
-                    <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
-                    </span>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        type="url"
-                        placeholder="Enter Destination Name"
-                        class="w-full"
-                    />
-                </div>
-            </div>
-            <!-- field -->
-            <div class="flex flex-col items-start tablet-md:flex-row gap-4">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                    >
-                        Add Image</label
-                    >
-                    <span class="inline-block text-base-50">
-                        <HelpToolSvg/>
-                    </span>
-                </div>
-                <div class="flex-1">
-                    <input
-                        class="hidden"
-                        type="file"
-                        name="gallery-upload"
-                        ref="imageElement"
-                        id="gallery-upload"
-                        multiple
-                        accept="image/*"
-                        @change="handleImageUpload"
-                    />
-                    <label for="gallery-upload">
-                        <div
-                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+        <form @submit.prevent="createActivity">
+            <div class="mt-4 border-t border-base-20"></div>
+            <div class="space-y-4 mt-8">
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
                         >
-                            <span
-                                class="inline-block text-center text-primary-100"
-                            >
-                                <UploadSvg/>
-                            </span>
-                            <p class="text-sm mt-3">
-                                <span class="font-semibold text-primary-100"
-                                >Click to upload</span
-                                >
-                                or drag and drop
-                            </p>
-                            <p class="text-xs mt-1">
-                                PNG, JPG, Max upload size 2MB.
-                            </p>
-                        </div>
-                    </label>
+                            Name</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            type="text"
+                            placeholder="Enter Activity Name"
+                            class="w-full"
+                            v-model="activityFormData.name"
+                        />
+                        <ValidationError :errors="activityValidationErrors.name"/>
+                    </div>
                 </div>
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="url"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            URL</label
+                        >
+                    </div>
+                    <div class="pl-8 flex items-center w-full">
+                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                               :value="`https://travelsaas.com/${permalinkData.activity ?? ''}`" readonly/>
+                        <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="activityFormData.slug"/>
+                    </div>
+                    <div>
+                        <ValidationError :errors="activityValidationErrors.slug"/>
+                    </div>
+                </div>
+
+                <!-- field-->
+
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                        <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                        </label>
+                    </div>
+
+                    <SwitchToggle
+                        v-model="activityFormData.is_active"
+                    />
+                    <ValidationError :errors="activityValidationErrors.is_active"/>
+                </div>
+
+                <!-- field -->
+
+                <div class="">
+                    <div
+                        class="basis-[165px] inline-flex items-center gap-1.5"
+                    >
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Description
+                        </label>
+                    </div>
+                    <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                        <!--                            <Editor-->
+                        <!--                                :note="destinationFormData.description"-->
+                        <!--                                class=""-->
+                        <!--                                @save-note="saveDescriptionNote"-->
+                        <!--                            />-->
+                        <textarea class="w-full border border-base-20 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="activityFormData.description"></textarea>
+                        <ValidationError :errors="activityValidationErrors.description"/>
+                    </div>
+                </div>
+
+                <!-- field -->
+                <div class="flex flex-col items-start tablet-md:flex-row gap-4">
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Add Image</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <input
+                            class="hidden"
+                            type="file"
+                            name="gallery-upload"
+                            ref="imageElement"
+                            id="gallery-upload"
+                            multiple
+                            accept="image/*"
+                            @change="handleImageUpload"
+                        />
+                        <label for="gallery-upload">
+                            <div
+                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                            >
+                                <span
+                                    class="inline-block text-center text-primary-100"
+                                >
+                                    <UploadSvg/>
+                                </span>
+                                <p class="text-sm mt-3">
+                                    <span class="font-semibold text-primary-100"
+                                    >Click to upload</span
+                                    >
+                                    or drag and drop
+                                </p>
+                                <p class="text-xs mt-1">
+                                    PNG, JPG, Max upload size 2MB.
+                                </p>
+                            </div>
+                        </label>
+                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                            <div v-if="activityFormData.image"
+                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
+                                <img class="rounded-full w-full h-full object-cover" :src="activityFormData.image"/>
+                                <button type="button"
+                                        @click="removeActivityImage"
+                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                    <DeleteSvg/>
+                                </button>
+                            </div>
+                            <ValidationError :errors="activityValidationErrors.image"/>
+                        </div>
+                    </div>
+                </div>
+                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
             </div>
-            <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
-        </div>
+        </form>
     </Modal>
 </template>
