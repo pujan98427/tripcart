@@ -583,16 +583,16 @@ function warningIfRepeatDateExceeds(
                                                     "
                                                 />
                                             </div>
+                                            <Warning
+                                                v-if="
+                                                    warningIfRepeatDateExceeds(
+                                                        date.startingDate,
+                                                        date.repeatUntil,
+                                                    )
+                                                "
+                                                title="You cannot set the repeat until date for more than 2 years."
+                                            />
                                         </template>
-                                        <Warning
-                                            v-if="
-                                                warningIfRepeatDateExceeds(
-                                                    date.startingDate,
-                                                    date.repeatUntil,
-                                                )
-                                            "
-                                            title="You cannot set the repeat until date for more than 2 years."
-                                        />
                                     </div>
                                 </div>
                             </Accordion>
