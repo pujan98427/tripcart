@@ -13,6 +13,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
 interface seoDataInterface {
@@ -190,10 +191,22 @@ const updateSeo = (): void => {
                                     </div>
                                     <div class="flex content-between gap-4 mt-4">
                                         <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
+                                            <RadioToggle
+                                                class="gap-3"
+                                                v-model="seoData.breadcrumb_separator"
+                                                value="chevron_right"
+                                            >
+                                            </RadioToggle>
                                             <ChevronRightSvg />
                                         </div>
 <!--                                        TODO: radio either chevronRight or SlashDivider either of them choose-->
                                         <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
+                                            <RadioToggle
+                                                class="gap-3"
+                                                v-model="seoData.breadcrumb_separator"
+                                                value="slash_divider"
+                                            >
+                                            </RadioToggle>
                                             <SlashDividerSvg />
                                         </div>
                                     </div>
