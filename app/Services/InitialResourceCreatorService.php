@@ -13,6 +13,7 @@ class InitialResourceCreatorService
         static::createActivity($user);
         static::createSeo($user);
         static::createTripInfo($user);
+        static::createDifficultyLevel($user);
     }
 
     /*
@@ -65,6 +66,32 @@ class InitialResourceCreatorService
             'destination' => 'destination',
             'activity' => 'activity',
         ]);
+        return;
+    }
+
+    public static function createDifficultyLevel($user): void
+    {
+        $globalDifficultyLevels = [
+            [
+                'title' => 'Easy',
+                'slug' => 'easy',
+                'icon' => 'easy-icon',
+                'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
+            ],
+            [
+                'title' => 'Medium',
+                'slug' => 'medium',
+                'icon' => 'medium-icon',
+                'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
+            ],
+            [
+                'title' => 'Hard',
+                'slug' => 'hard',
+                'icon' => 'hard-icon',
+                'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
+            ],
+        ];
+        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->create($difficulty));
         return;
     }
 }
