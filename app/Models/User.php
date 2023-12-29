@@ -99,9 +99,13 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(Seo::class);
     }
 
-
     public function custom_trip_infos(): HasMany
     {
         return $this->hasMany(CustomTripInfo::class);
+    }
+
+    public function difficulty_levels(): HasMany
+    {
+        return $this->hasMany(DifficultyLevel::class);
     }
 }
