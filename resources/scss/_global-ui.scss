@@ -655,12 +655,11 @@ option[disabled]:not([value="null"]) {
  }
 
  //vue transition css fade
- .fade-enter-active{
+ .fade-enter-active,
+ .fade-leave-active{
     transition: opacity 0.3s ease-in-out;
  }
- .fade-leave-active {
-   transition: opacity 0.1s ease-in-out;
- }
+
  
  .fade-enter-from,
  .fade-leave-to {
@@ -681,4 +680,22 @@ option[disabled]:not([value="null"]) {
     transform: translateX(20px);
     opacity: 0;
   }
+
+  .bounce-enter-active {
+    animation: bounce-in 0.5s;
+  }
+  .bounce-leave-active {
+    animation: bounce-in 0.3s reverse;
+  }
+  @keyframes bounce-in {
+   
+    0% {
+      transform: scale(0.8);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+
 

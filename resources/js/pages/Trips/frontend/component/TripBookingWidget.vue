@@ -1,5 +1,6 @@
 <script setup >
 import Button from '@/components/Button.vue';
+import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import CheckCicleBrokenSvg from '@/svgs/CheckCicleBrokenSvg.vue';
 
 
@@ -16,7 +17,8 @@ import CheckCicleBrokenSvg from '@/svgs/CheckCicleBrokenSvg.vue';
             </li>
         </ul>
         <Button class="rounded-lg py-4 w-full px-4 mt-6 ">CHOOSE YOUR DATE</Button>
-        <button class="rounded-lg py-4 w-full px-4 mt-4 border border-primary-100 text-primary-100 hover:bg-primary-100 hover:text-white">INQUIRE NOW</button>
+        <ButtonOutlinePrimary class="rounded-lg py-4 w-full px-4 mt-4 ">INQUIRE NOW</ButtonOutlinePrimary>
+       
 
     </div>
 </template>
