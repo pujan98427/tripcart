@@ -1,5 +1,5 @@
 <script setup>
-import SiteBranding from '@/components/SiteBranding.vue';
+
 import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
@@ -109,7 +109,7 @@ const model = ref([
     ></div>
     <aside class="d-menu min-w-[280px] w-[280px] bg-white relative z-[9999]">
         <SiteBranding
-            :location="{ name: 'dashboard' }"
+            :location="{ name: 'dashboard' }" 
             class="max-w-[200px] pt-6 px-6"
         />
         <ul class="py-10 d-menu-list mx-4">
