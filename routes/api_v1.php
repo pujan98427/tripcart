@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Trip\{
@@ -46,6 +47,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
+    Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
 
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);

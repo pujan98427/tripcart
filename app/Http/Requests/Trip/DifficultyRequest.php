@@ -22,9 +22,19 @@ class DifficultyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'icon' => ['required'],
-            'description' => ['nullable'],
+            'difficulty_levels.*.title' => ['required', 'string', 'max:255', 'min:2'],
+            'difficulty_levels.*.icon' => ['required'],
+            'difficulty_levels.*.slug' => ['nullable', 'string', 'min:2', 'max:255'],
+            'difficulty_levels.*.description' => ['nullable', 'string', 'min:2', 'max:5000'],
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'difficulty_levels.*.title' => 'title',
+            'difficulty_levels.*.icon' => 'icon',
+            'difficulty_levels.*.description' => 'description',
         ];
     }
 }

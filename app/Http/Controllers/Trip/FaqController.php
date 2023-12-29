@@ -36,7 +36,7 @@ class FaqController extends Controller
         foreach ($request->faqs as $faq) {
             $persistedFaq = Faq::create([
                 'title' => $faq['title'],
-                'description' => $faq['description'],
+                'description' => json_encode($faq['description']),
                 'user_id' => auth()->id()
             ]);
 

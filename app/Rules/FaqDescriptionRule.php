@@ -27,12 +27,8 @@ class FaqDescriptionRule implements ValidationRule, DataAwareRule
         }
 
         if ('faq' === $currentFieldToLaunchValidation['type']) {
-            if ('' === trim($currentFieldToLaunchValidation['description'])) {
+            if (1 > count($currentFieldToLaunchValidation['description']['blocks'])) {
                 $fail('The description field is required');
-            }
-
-            if (5 > strlen(trim($currentFieldToLaunchValidation['description']))) {
-                $fail('The description field is too short');
             }
         }
 
