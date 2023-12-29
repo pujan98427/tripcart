@@ -189,11 +189,11 @@ const updateSeo = (): void => {
                                         </span>
                                     </div>
                                     <div class="flex content-between gap-4 mt-4">
-                                        <div class="max-w-[45px] border border-base-30 p-1">
+                                        <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
                                             <ChevronRightSvg />
                                         </div>
 <!--                                        TODO: radio either chevronRight or SlashDivider either of them choose-->
-                                        <div class="max-w-[45px] border border-base-30 p-1">
+                                        <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
                                             <SlashDividerSvg />
                                         </div>
                                     </div>
