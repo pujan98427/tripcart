@@ -35,7 +35,7 @@ module.exports = {
         'light-grey': '#F2F4F7',
         'gray-50': '#F9FAFB',
         'dark': '#D0D5DD',
-        'gray-25':'#FCFCFD',
+        'gray-25': '#FCFCFD',
         'gray-200': '#EAECF0',
         'alert-green': '#12B76A',
         'alert-red': '#E93D3D',
@@ -53,14 +53,14 @@ module.exports = {
         '5xl': ['clamp(1.625rem, 1.375rem + 0.5208333333333333vw, 2rem)', '1.21'],
         '6xl': ['clamp(2rem, 1.6666666666666667rem + 0.6944444444444444vw, 2.5rem)', '1.4'],
         '48': ['calc(2.5rem + ((1vw - 0.48rem) * 0.6944))', '1.4'],
-        '60': ['clamp(3rem, 2.5rem + 1.0416666666666665vw, 3.75rem)','1.4'],
+        '60': ['clamp(3rem, 2.5rem + 1.0416666666666665vw, 3.75rem)', '1.4'],
 
       },
 
       fontFamily: {
         body: ['Inter', 'sans-serif'],
       },
-    
+
       boxShadow: {
         1: '0px 1px 2px rgba(16, 24, 40, 0.05)',
         2: '0px 4px 10px rgba(0,0,0,0.1)',
@@ -75,7 +75,7 @@ module.exports = {
         11: '0px 2px 8px rgba(0, 0, 0, 0.2)',
         12: '4px 0px 16px 0px rgba(0, 0, 0, 0.08)',
       },
-      
+
       screens: {
         'tablet-md': '992px',
         'tablet-lg': '1200px',
@@ -85,7 +85,6 @@ module.exports = {
     },
   },
   plugins: [
-    require('@tailwindcss/line-clamp'),
     require('@mertasan/tailwindcss-variables')
   ],
 }

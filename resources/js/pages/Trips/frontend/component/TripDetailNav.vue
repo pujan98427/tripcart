@@ -1,78 +1,87 @@
 <script setup >
-import { onMounted, onBeforeUnmount } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
+
+
+const currentSection = ref();
+let section = ref();
 const tripDetailMenu = [
     {
         name: 'Overview',
         id: 'overview',
-        isActive: false,
     },
     {
         name: 'Itinerary',
         id: 'itinerary',
-        isActive: false,
     },
     {
         name: 'Cost',
-        id: 'cost',
-        isActive: false,
+        id: 'includeExclude',
     },
     {
         name: 'Availability',
         id: 'availability',
-        isActive: false,
     },
     {
         name: 'FAQs',
         id: 'faq',
-        isActive: false,
     },
     {
         name: 'Map',
         id: 'map',
-        isActive: false,
     },
     {
         name: 'Reviews',
         id: 'reviews',
-        isActive: false,
     },
 ]
+
+
+
+const target = ref();
+const sticking = ref(false);
+const observer = new IntersectionObserver(
+    ([entry]) => {
+        return sticking.value = !entry.isIntersecting;
+    },
+    { threshold: 0.0 }
+);
+
 onMounted(() => {
-    window.addEventListener('scroll', handleScroll);
+    section.value = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", updateScroll);
+    observer.observe(target.value);
 });
 
-function handleScroll() {
-    const scrollPosition = window.scrollY || window.pageYOffset;
 
-    for (let i = 0; i < tripDetailMenu.length; i++) {
-        const section = tripDetailMenu[i];
-        console.log(section);
-        const targetElement = document.getElementById(section.id);
-        console.log(targetElement);
-        if (targetElement) {
-            const top = targetElement.offsetTop;
-            const bottom = top + targetElement.offsetHeight;
-            
-            if (scrollPosition >= top && scrollPosition < bottom) {
-                section.isActive = true;
-            } else {
-                section.isActive = false;
-            }
+function updateScroll() {
+    section.value.forEach((sec) => {
+        let top = window.scrollY;
+        let offset = sec.offsetTop - 150;
+        let height = sec.offsetHeight;
+        let id = sec.getAttribute("id");
+        if (top >= offset && top < offset + height) {
+            currentSection.value = id;
+
         }
-    }
+
+
+    });
 }
 
-onBeforeUnmount(() => {
-    window.removeEventListener('scroll', handleScroll);
-  });
+onUnmounted(() => {
+
+    window.removeEventListener("scroll", updateScroll);
+});
+
+
 </script>
 <template>
-    <ul class="flex flex-wrap items-center gap-10  border-b border-base-20 ">
-        <li v-for="(menuName, index) in   tripDetailMenu  " :key="index" 
-        :class="{ 'pujan': menuName.isActive }"
-        >
-            <a :href=" '#' + menuName.Id "
-                class="border-b-2 border-white px-1 pb-2 inline-block font-semibold text-base-50  hover:text-primary-100 hover:border-primary-100">
+    <ul ref="target" class="flex flex-wrap items-center gap-10  border-b border-base-20" :class="{ sticking }">
+        <li v-for="(menuName, index) in  tripDetailMenu" :key="index">
+            <a :href="'#' + menuName.Id"
+                class="border-b-2  px-1 pb-2 inline-block font-semibold text-base-50  hover:text-primary-100 hover:border-primary-100"
+                :class="menuName.id === currentSection ? 'border-primary-100 text-primary-100' : 'border-white text-base-50'">
                 {{ menuName.name }}
             </a>
         </li>
@@ -82,3 +91,9 @@ onBeforeUnmount(() => {
     </ul>
 </template>
 
+<style>
+.sticking {
+    background-color: rgba(65, 184, 131, 0.3);
+    box-shadow: 0 8px 12px 0 rgba(0, 0, 0, 0.3)
+}
+</style>
