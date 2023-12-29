@@ -37,6 +37,11 @@ const emits = defineEmits<{
 }>();
 
 const createIncludeExcludes = (): void => {
+    if (!tripStore.isTripSaved) {
+        toast.warning('Please save the trip first');
+        return;
+    }
+
     axios
         .post(
             `/api/v1/trip/${tripSlug}/includes-excludes`,
@@ -124,8 +129,12 @@ onMounted(() => {
                                 class="border border-base-30 rounded-lg p-6 min-h-[230px]"
                             >
                                 <Editor
-                                    class=""
-                                    v-model="includesExcludes.includes_list"
+                                    :node="includesExcludes.includes_list"
+                                    @saveNote="
+                                        (data) =>
+                                            (includesExcludes.includes_list =
+                                                data)
+                                    "
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
@@ -178,8 +187,12 @@ onMounted(() => {
                                 class="border border-base-30 rounded-lg p-6 min-h-[230px]"
                             >
                                 <Editor
-                                    class=""
-                                    v-model="includesExcludes.excludes_list"
+                                    :note="includesExcludes.excludes_list"
+                                    @saveNote="
+                                        (data) =>
+                                            (includesExcludes.excludes_list =
+                                                data)
+                                    "
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
