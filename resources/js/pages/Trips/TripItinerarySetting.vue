@@ -190,6 +190,10 @@ const getButtonLabel = (itinerary) => {
         ? 'Deselect All'
         : 'Select All';
 };
+
+function updateDescription(index: string | number, data: object) {
+    itinerariesList.value[index].description = data;
+}
 </script>
 
 <template>
@@ -275,13 +279,12 @@ const getButtonLabel = (itinerary) => {
                             >
                                 <Editor
                                     class=""
-                                    :content="
-                                        itinerariesList[index].description
+                                    :note="itinerariesList[index].description"
+                                    @saveNote="
+                                        (data) => updateDescription(index, data)
                                     "
-                                    @update="updateDescription(index)"
                                 />
                             </div>
-                            <!-- <Input type="text" class="w-full min-h-[253px]" v-model="itinerariesList[index].description"/> -->
 
                             <div class="my-6 border-t border-base-20"></div>
                             <div class="space-y-6">
@@ -388,21 +391,21 @@ const getButtonLabel = (itinerary) => {
                                     </div>
                                 </div>
                                 <!--    <div class="">
-                            <div class="flex flex-col  tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                    <label for="email_address" class="text-sm font-semibold text-base-500"> Add
-                                        Gallery</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-1">
-                                    <SwitchToggle />
-                                </div>
-                            </div>
-                            <p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
-                                gallery feature!</p>
-                        </div>-->
+<div class="flex flex-col  tablet-md:flex-row gap-4">
+<div class="basis-[165px] inline-flex items-center gap-1.5 ">
+    <label for="email_address" class="text-sm font-semibold text-base-500"> Add
+        Gallery</label>
+    <span class="inline-block text-base-50">
+        <HelpToolSvg />
+    </span>
+</div>
+<div class="flex items-center gap-1.5 flex-1">
+    <SwitchToggle />
+</div>
+</div>
+<p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
+gallery feature!</p>
+</div>-->
                             </div>
                         </div>
                     </div>
