@@ -14,7 +14,6 @@ class SeoResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-//         change here for is_ boolean
         return [
             'trip' => $this->trip,
             'destination' => $this->destination,
