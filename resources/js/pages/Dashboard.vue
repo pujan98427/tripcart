@@ -70,11 +70,10 @@ const saveNote = (note) => {
         <Header  />
         <main class="flex h-full relative">
             <AsideMenu />
-            <div class="">
-                <section class="pl-8 flex-1 h-full  relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
+                <section class="pl-5 flex-1 h-full  relative overflow-hidden">
+                    <div class="max-w-[1139px] ml-auto laptop-xl:mx-auto">
                         <div
-                            class="text-left shadow-3 bg-white p-8 rounded-2xl"
+                            class="text-left shadow-3 bg-white p-8 "
                         >
                             <h1 class="text-48">Dashboard</h1>
                             <h1 class="text-6xl">Dashboard</h1>
@@ -87,7 +86,7 @@ const saveNote = (note) => {
                         </div>
                     </div>
                 </section>
-            </div>
+         
         </main>
     </Layout>
 </template>

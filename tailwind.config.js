@@ -84,6 +84,7 @@ module.exports = {
                 'tablet-md': '992px',
                 'tablet-lg': '1200px',
                 'laptop-md': '1366px',
+                'laptop-xl': '1440px',
             }
 
         },
