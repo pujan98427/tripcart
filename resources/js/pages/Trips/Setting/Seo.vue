@@ -14,6 +14,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
 interface seoDataInterface {
@@ -122,6 +123,11 @@ const updateSeo = (): void => {
                                                :value="`https://travelsaas.com/${seoData.trip ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
                                             class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        <span>
+                                            <a :href="`https://travelsaas.com/${seoData.trip ?? ''}`" target="_blank">
+                                                <LinkSvg />
+                                            </a>
+                                        </span>
                                         <ValidationError :errors="validationErrors.trip" />
                                     </div>
                                 </div>
@@ -139,6 +145,11 @@ const updateSeo = (): void => {
                                                :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of destination" v-model="seoData.destination"
                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        <span>
+                                            <a :href="`https://travelsaas.com/${seoData.destination ?? ''}`" target="_blank">
+                                                <LinkSvg />
+                                            </a>
+                                        </span>
                                         <ValidationError :errors="validationErrors.destination" />
                                     </div>
                                 </div>
@@ -156,6 +167,11 @@ const updateSeo = (): void => {
                                                :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of activity" v-model="seoData.activity"
                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        <span>
+                                            <a :href="`https://travelsaas.com/${seoData.activity ?? ''}`" target="_blank">
+                                                <LinkSvg />
+                                            </a>
+                                        </span>
                                         <ValidationError :errors="validationErrors.activity" />
                                     </div>
                                 </div>
