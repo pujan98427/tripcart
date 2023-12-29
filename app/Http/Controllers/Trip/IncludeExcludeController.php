@@ -25,15 +25,19 @@ class IncludeExcludeController extends Controller
 
     public function store(string $tripSlug, IncludeExcludeRequest $request): JsonResponse
     {
-        $tripId = Trip::whereSlug($tripSlug)->first()->id;
+        $trip = Trip::whereSlug($tripSlug)->where('user_id', auth()->id())->first();
 
-        if (!$tripId) {
+        if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
 
-        $validatedData = $request->validated();
-        $validatedData['trip_id'] = $tripId;
-        TripIncludeExclude::updateOrCreate(['trip_id' => $tripId], $validatedData);
+        TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
+            'trip_id' => $trip->id,
+            'includes_title' => $request->includes_title,
+            'includes_list' => json_encode($request->includes_list),
+            'excludes_title' => $request->excludes_title,
+            'excludes_list' => json_encode($request->excludes_list)
+        ]);
 
         return ApiResponse::created('Include-Exclude created successfully');
     }

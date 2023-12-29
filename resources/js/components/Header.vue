@@ -5,7 +5,7 @@ import SiteBranding from '@/components/SiteBranding.vue';
 
 <template>
     <header
-        class="bg-dashboard-100 px-8 py-4 flex items-center justify-between  relative z-[9999]"
+        class="bg-extraPrimary-100 px-8 py-4 flex sticky top-0 items-center justify-between   z-[9999]"
     >
     <SiteBranding
             :location="{ name: 'dashboard' }"

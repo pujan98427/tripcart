@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Rules\EditorJsRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class IncludeExcludeRequest extends FormRequest
@@ -15,10 +16,9 @@ class IncludeExcludeRequest extends FormRequest
     {
         return [
             'includes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'includes_list' => ['required', 'string', 'min:5'],
+            'includes_list' => ['required', new EditorJsRule()],
             'excludes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'excludes_list' => ['required', 'string', 'min:5'],
+            'excludes_list' => ['required', new EditorJsRule()],
         ];
     }
-
 }

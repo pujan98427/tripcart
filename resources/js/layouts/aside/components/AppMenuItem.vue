@@ -87,7 +87,7 @@ const checkActiveRoute = (item) => {
 
 <template>
     <li
-        class="d-menu-list-content  relative cursor-pointer font-semibold text-sm text-base-50 hyphen"
+        class="d-menu-list-content  relative cursor-pointer font-semibold text-sm text-base-70 hyphen"
         :class="{
             'layout-root-menuitem': root,
             'active-menuitem ': isActiveMenu,
@@ -96,12 +96,12 @@ const checkActiveRoute = (item) => {
         <div
             v-if="root && item.visible !== false"
             class="layout-menuitem-root-text  "
-            :class="item.label?'px-3 py-2.5 text-primary-100':'hidden'"
+            :class="item.label?'px-3 py-2.5 text-primary-100 uppercase':'hidden'"
         >
             {{ item.label }}
         </div>
         <a
-            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-base-100 hover:bg-[#F4F4F4]"
+            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
             v-if="(!item.to || item.items) && item.visible !== false"
             :href="item.url"
             @click="itemClick($event, item, index)"
@@ -111,8 +111,8 @@ const checkActiveRoute = (item) => {
         >
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
-            <span class="inline-flex items-center gap-2">
-                <item.icon />
+            <span class="inline-flex items-center gap-3 ">
+                <item.icon class=" text-base-50 group-hover:text-primary-100" />
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
             <span
@@ -123,17 +123,17 @@ const checkActiveRoute = (item) => {
             </span>
         </a>
         <router-link
-            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-base-100 hover:bg-[#F4F4F4]"
+            class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
             v-if="item.to && !item.items && item.visible !== false"
             @click="itemClick($event, item, index)"
-            :class="[item.class, { 'active-route bg-red': checkActiveRoute(item) }]"
+            :class="[item.class, { 'active-route ': checkActiveRoute(item) }]"
             tabindex="0"
             :to="item.to"
         >
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
-            <span class="inline-flex items-center gap-2">
-                <item.icon />
+            <span class="inline-flex items-center gap-3">
+                <item.icon  class="text-base-50 group-hover:text-primary-100"/>
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
             <span
@@ -162,14 +162,27 @@ const checkActiveRoute = (item) => {
     </li>
 </template>
 
-<style>
+<style lang="scss">
 .d-menu-list .layout-root-menuitem > a {
     display: none;
 }
 .active-menuitem > a{
-@apply text-base-100 bg-[#F4F4F4];
+@apply text-base-100 bg-primary-10;
 }
 .d-menu-list .layout-submenu .layout-submenu{
-    @apply px-4
+    @apply px-4 my-2 mx-6 relative;
+    &:before{
+        @apply absolute content-[''] h-[calc(100%_-_30px)] top-[47%] -left-[4px] -translate-y-2/4 border-l w-1 border-primary-10;
+    }
+    li{
+        @apply relative;
+        &:before{
+            @apply absolute content-[''] h-5 top-[3px] -left-[20px] rounded-md  border-b-2 w-4 border-primary-10;
+        }
+    }
+
+}
+.d-menu-list > li{
+    
 }
 </style>
