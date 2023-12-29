@@ -99,4 +99,9 @@ class Trip extends Model implements HasMedia
     {
         return $this->hasMany(TripDate::class);
     }
+
+    public function difficulty_level(): BelongsTo
+    {
+        return $this->belongsTo(DifficultyLevel::class);
+    }
 }

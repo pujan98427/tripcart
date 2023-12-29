@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\DifficultyLevel;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
@@ -61,7 +62,6 @@ class TripController extends Controller
             auth()->user()?->trips()->create($validatedData);
 
             return ApiResponse::created('Trip created successfully');
-
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
@@ -97,15 +97,18 @@ class TripController extends Controller
                     if (isset($imageObject['url'])) {
                         $base64Image = str_replace(['data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/jpg;base64,', 'data:image/webp;base64,'], '', $imageObject['url']);
                         $trip->addMediaFromBase64($base64Image)
-                            ->usingFileName('trip-image-' . $trip->id . '-'. random_int(1,99999) . '.png')
+                            ->usingFileName('trip-image-' . $trip->id . '-' . random_int(1, 99999) . '.png')
                             ->toMediaCollection($this->getMediaCollectionName());
                     }
                 }
             }
-
+            if ($request->has('difficulty_level')) {
+                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->whereUserId(auth()->user()->id)->first()) {
+                    $validatedData['difficulty_level_id'] = $difficulty->id;
+                }
+            }
             $trip->update($validatedData);
             return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
-
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }

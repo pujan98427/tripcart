@@ -1,39 +1,41 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
+import DifficultyCreateModal from '@/components/Difficulty/CreateModal.vue';
 import Editor from '@/components/Editor.vue';
 import Input from '@/components/Input.vue';
 import Modal from '@/components/Modal.vue';
 import SelectField from '@/components/SelectField.vue';
+import SwitchToggle from '@/components/SwitchToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
-import {requiredWithCustomMessage} from '@/helpers/validatorHelper';
-import {useTripStore} from '@/store/useTripStore';
+import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
+import { useTripStore } from '@/store/useTripStore';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
-import {createToaster} from '@/toast';
+import { createToaster } from '@/toast';
 import Slider from '@vueform/slider';
 import '@vueform/slider/themes/default.css';
 import useVuelidate from '@vuelidate/core';
-import {useDebounceFn} from '@vueuse/core';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {storeToRefs} from 'pinia';
-import {onMounted, onUnmounted, ref, watch} from 'vue';
-import {useRoute, useRouter} from 'vue-router';
+import { useDebounceFn } from '@vueuse/core';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { storeToRefs } from 'pinia';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
-import SwitchToggle from "@/components/SwitchToggle.vue";
 // import Editor from '@/components/Editor.vue';
 
 const tripStore = useTripStore();
-const {generalTrip} = storeToRefs(tripStore);
+const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
 const route = useRoute();
 const activitiesData = ref([]);
+const difficultyLevelsData = ref([]);
 
 const toast = createToaster();
 const duration = ref([]);
@@ -44,6 +46,7 @@ const destinations = ref([]);
 const showDropdown = ref(false);
 const newDestinationModal = ref(false);
 const newActivityModal = ref(false);
+const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref<Array<any>>([]);
 const isReadonly = ref(true);
@@ -51,17 +54,18 @@ const isReadonly = ref(true);
 onMounted(() => {
     getDurations();
     getActivities();
+    getDifficultyLevels();
     getParentAndChildDestinations();
     fetchSeo();
-    if (tripStore.getOldSlug == ""){
+    if (tripStore.getOldSlug == '') {
         createInitialTrip();
     }
     fetchParentDestinations();
 });
 
 const rules = {
-    name: {required$: requiredWithCustomMessage('name')},
-    slug: {required$: requiredWithCustomMessage('slug')},
+    name: { required$: requiredWithCustomMessage('name') },
+    slug: { required$: requiredWithCustomMessage('slug') },
     /* images: {
         $each: helpers.forEach({
             isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
@@ -71,36 +75,36 @@ const rules = {
 };
 
 interface createDestinationInterface {
-    name: string
-    is_active: boolean
-    slug: string
-    parent_id?: string | number | null
-    description: string
-    image: string | null
+    name: string;
+    is_active: boolean;
+    slug: string;
+    parent_id?: string | number | null;
+    description: string;
+    image: string | null;
 }
 
 interface destinationValidationErrorsInterface {
-    name: Array<string>,
-    is_active: Array<string>,
-    description: Array<string>,
-    slug: Array<string>,
-    image: Array<string>,
+    name: Array<string>;
+    is_active: Array<string>;
+    description: Array<string>;
+    slug: Array<string>;
+    image: Array<string>;
 }
 
 interface createActivityInterface {
-    name: string,
-    slug: string,
-    is_active: boolean,
-    description: string,
-    image: string | null,
+    name: string;
+    slug: string;
+    is_active: boolean;
+    description: string;
+    image: string | null;
 }
 
 interface activityValidationErrorsInterface {
-    name: Array<string>,
-    slug: Array<string>,
-    is_active: Array<string>,
-    description: Array<string>,
-    image: Array<string>,
+    name: Array<string>;
+    slug: Array<string>;
+    is_active: Array<string>;
+    description: Array<string>;
+    image: Array<string>;
 }
 
 interface activityInterface {
@@ -145,7 +149,7 @@ const destinationFormData = ref<createDestinationInterface>({
     parent_id: '',
     description: '',
     image: null,
-})
+});
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
     name: [],
@@ -153,7 +157,7 @@ const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
     description: [],
     slug: [],
     image: [],
-})
+});
 
 const activityFormData = ref<createActivityInterface>({
     name: '',
@@ -161,7 +165,7 @@ const activityFormData = ref<createActivityInterface>({
     is_active: true,
     description: '',
     image: null,
-})
+});
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
     name: [],
@@ -169,7 +173,7 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
     is_active: [],
     description: [],
     image: [],
-})
+});
 const getDurations = () => {
     axios
         .get('/api/v1/get-durations')
@@ -192,6 +196,19 @@ const getActivities = () => {
         });
 };
 
+const getDifficultyLevels = () => {
+    axios
+        .get('/api/v1/get-difficulty-level')
+        .then((response: AxiosResponse) => {
+            difficultyLevelsData.value = response.data.data.difficulties;
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Unable to fetch difficulty levels');
+        });
+};
+const saveDifficulty = (difficulty) => {
+    difficultyLevelsData.value.push(difficulty);
+};
 const getParentAndChildDestinations = (): void => {
     axios
         .get('/api/v1/trip/get-parent-and-child-destinations')
@@ -251,6 +268,12 @@ const updateTrip = async (): Promise<void> => {
         form.append('duration_value_day', generalTrip.value.duration_value_day);
         form.append('description', generalTrip.value.description);
         form.append('video_url', generalTrip.value.video_url);
+        form.append(
+            'difficulty_level',
+            generalTrip.value.difficulty_level
+                ? generalTrip.value.difficulty_level.slug
+                : null,
+        );
         form.append('activities', JSON.stringify(generalTrip.value.activities));
         form.append('destinations', generalTrip.value.destinations);
         form.append('is_active', generalTrip.value.is_active ? '1' : '0');
@@ -261,7 +284,7 @@ const updateTrip = async (): Promise<void> => {
             method: 'POST',
             url: url,
             data: form,
-            headers: {'Content-Type': 'multipart/form-data'},
+            headers: { 'Content-Type': 'multipart/form-data' },
         })
             .then((response: AxiosResponse) => {
                 const message = tripStore.isInitialTrip
@@ -305,11 +328,13 @@ function generateSlug(name: string): string {
 const debouncedSlugGenerator = useDebounceFn(
     () => {
         generalTrip.value.slug = generateSlug(generalTrip.value.name);
-        destinationFormData.value.slug = generateSlug(destinationFormData.value.name)
-        activityFormData.value.slug = generateSlug(activityFormData.value.name)
+        destinationFormData.value.slug = generateSlug(
+            destinationFormData.value.name,
+        );
+        activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
-    {maxWait: 1000},
+    { maxWait: 1000 },
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -332,7 +357,7 @@ const handleImageUpload = (event: Event) => {
         Array.from(files).forEach((file) => {
             const reader = new FileReader();
             reader.onloadend = () => {
-                generalTrip.value.images.push({url: reader.result as string});
+                generalTrip.value.images.push({ url: reader.result as string });
             };
             reader.readAsDataURL(file);
         });
@@ -343,13 +368,13 @@ const fetchParentDestinations = () => {
     axios
         .get('/api/v1/trip/get-parent-destinations')
         .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations
+            parentDestinations.value = response.data.data.destinations;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            toast.error(error.response.data.message)
+            toast.error(error.response.data.message);
         });
-}
+};
 
 const removeImage = (index) => {
     generalTrip.value.images.splice(index, 1);
@@ -381,10 +406,13 @@ const createDestination = (): void => {
     const form = new FormData();
     form.append('name', destinationFormData.value.name);
     form.append('slug', destinationFormData.value.slug);
-    form.append('description', JSON.stringify(destinationFormData.value.description));
+    form.append(
+        'description',
+        JSON.stringify(destinationFormData.value.description),
+    );
     form.append('is_active', destinationFormData.value.is_active ? '1' : '0');
     form.append('parent_id', destinationFormData.value.parent_id);
-    if (destinationFormData.value.image){
+    if (destinationFormData.value.image) {
         form.append('image', destinationFormData.value.image);
     }
 
@@ -392,26 +420,28 @@ const createDestination = (): void => {
         method: 'POST',
         url: '/api/v1/trip/destinations',
         data: form,
-        headers: {'Content-Type': 'multipart/form-data'},
+        headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
             destinationFormData.value = [];
             getParentAndChildDestinations();
-            toast.success("Destination created successfully");
+            toast.success('Destination created successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            destinationValidationErrors.value = error.response.data.errors
+            destinationValidationErrors.value = error.response.data.errors;
         });
-}
+};
 
 const createActivity = (): void => {
-
     const form = new FormData();
     form.append('name', activityFormData.value.name);
     form.append('slug', activityFormData.value.slug);
-    form.append('description', JSON.stringify(activityFormData.value.description));
+    form.append(
+        'description',
+        JSON.stringify(activityFormData.value.description),
+    );
     form.append('is_active', activityFormData.value.is_active ? '1' : '0');
     if (activityFormData.value.image) {
         form.append('image', activityFormData.value.image);
@@ -421,8 +451,8 @@ const createActivity = (): void => {
         method: 'POST',
         url: '/api/v1/trip/activities',
         data: form,
-        headers: {'Content-Type': 'multipart/form-data'},
-        })
+        headers: { 'Content-Type': 'multipart/form-data' },
+    })
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
@@ -449,6 +479,10 @@ function toggleActivityModal() {
     newActivityModal.value = !newActivityModal.value;
 }
 
+function toggleDifficultyModal() {
+    newDifficultyModal.value = !newDifficultyModal.value;
+}
+
 function eachHandleDestination() {
     showDropdown.value = false;
 }
@@ -460,6 +494,7 @@ function closeModal() {
     document.body.classList.remove('overflow-hidden');
     newDestinationModal.value = false;
     newActivityModal.value = false;
+    newDifficultyModal.value = false;
 }
 
 const emitAfterClickOutside = (event) => {
@@ -499,8 +534,8 @@ const saveDescriptionNote = (note) => {
                     placeholder="Add trip title"
                     v-model="generalTrip.name"
                 />
-                <ValidationError :errors="validationErrors.name"/>
-                <ValidationErrorVue :property="v$.name"/>
+                <ValidationError :errors="validationErrors.name" />
+                <ValidationErrorVue :property="v$.name" />
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -514,7 +549,7 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >URL</label
+                                >URL</label
                             >
                         </div>
                         <div class="flex items-center flex-1">
@@ -533,11 +568,14 @@ const saveDescriptionNote = (note) => {
                                 placeholder="add-trip-slug"
                                 :readonly="isReadonly"
                             />
-                            <span class="inline-block text-base-50 ml-1.5 cursor-pointer" @click="isReadonly = !isReadonly">
-                                <EditSvg/>
+                            <span
+                                class="inline-block text-base-50 ml-1.5 cursor-pointer"
+                                @click="isReadonly = !isReadonly"
+                            >
+                                <EditSvg />
                             </span>
-                            <ValidationError :errors="validationErrors.slug"/>
-                            <ValidationErrorVue :property="v$.slug"/>
+                            <ValidationError :errors="validationErrors.slug" />
+                            <ValidationErrorVue :property="v$.slug" />
                         </div>
                     </div>
                     <!-- field  -->
@@ -548,7 +586,7 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Duration</label
+                                >Duration</label
                             >
                         </div>
                         <div class="">
@@ -589,7 +627,7 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Age Range</label
+                                >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -622,7 +660,7 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                            >Destination</label
+                                >Destination</label
                             >
                         </div>
                         <div class="flex-1 relative">
@@ -649,7 +687,7 @@ const saveDescriptionNote = (note) => {
                                             destination, index
                                         ) in generalTrip.destinations"
                                         @click="eachHandleDestination"
-                                    >{{ destination }}
+                                        >{{ destination }}
                                         <CrossSvg
                                             class="text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
@@ -661,7 +699,7 @@ const saveDescriptionNote = (note) => {
                                         showDropdown ? 'rotate-0' : 'rotate-180'
                                     "
                                 >
-                                    <ChevronDownSvg/>
+                                    <ChevronDownSvg />
                                 </span>
                             </button>
 
@@ -758,7 +796,7 @@ const saveDescriptionNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                            >Activities</label
+                                >Activities</label
                             >
                         </div>
                         <div class="flex-1">
@@ -783,6 +821,41 @@ const saveDescriptionNote = (note) => {
                         >
                             <!--                        Plus Icon to be added-->
                             Add New Actitvity
+                        </button>
+                    </div>
+                    <!-- Difficulty level field -->
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[165px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >Difficulty Level</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <v-select
+                                class="w-full"
+                                v-model="generalTrip.difficulty_level"
+                                :options="difficultyLevelsData"
+                                clearable
+                                selectOnTab
+                                taggable
+                                placeholder="Select difficulty level"
+                            ></v-select>
+                            <ValidationError
+                                :errors="validationErrors.difficulty_level"
+                            />
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                            @click="toggleDifficultyModal"
+                        >
+                            <!--                        Plus Icon to be added-->
+                            Add New Difficulty
                         </button>
                     </div>
                     <!-- field  -->
@@ -842,12 +915,12 @@ const saveDescriptionNote = (note) => {
                                     <span
                                         class="inline-block text-center text-primary-100"
                                     >
-                                        <UploadSvg/>
+                                        <UploadSvg />
                                     </span>
                                     <p class="text-sm mt-3">
                                         <span
                                             class="font-semibold text-primary-100"
-                                        >Click to upload</span
+                                            >Click to upload</span
                                         >
                                         or drag and drop
                                     </p>
@@ -873,7 +946,7 @@ const saveDescriptionNote = (note) => {
                                     type="button"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg/>
+                                    <DeleteSvg />
                                 </button>
                             </div>
                             <ValidationError
@@ -908,7 +981,7 @@ const saveDescriptionNote = (note) => {
                     @save-note="saveNote"
                 />
             </div>
-            <ValidationError :errors="validationErrors.description"/>
+            <ValidationError :errors="validationErrors.description" />
 
             <Button
                 classes="py-[7px] px-6 inline-flex mt-8"
@@ -957,23 +1030,37 @@ const saveDescriptionNote = (note) => {
                         >
                     </div>
                     <div class="pl-8 flex items-center w-full">
-                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                               :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly/>
-                        <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.slug"/>
+                        <Input
+                            type="url"
+                            class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                            :value="`https://travelsaas.com/${
+                                seoData.destination ?? ''
+                            }`"
+                            readonly
+                        />
+                        <Input
+                            type="text"
+                            class="w-1/2 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                            v-model="destinationFormData.slug"
+                        />
                     </div>
                 </div>
 
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Status
                         </label>
                     </div>
 
-                    <SwitchToggle
-                        v-model="destinationFormData.is_active"
-                    />
+                    <SwitchToggle v-model="destinationFormData.is_active" />
 
-                    <ValidationError :errors="destinationValidationErrors.is_active"/>
+                    <ValidationError
+                        :errors="destinationValidationErrors.is_active"
+                    />
                 </div>
 
                 <!-- field -->
@@ -987,21 +1074,31 @@ const saveDescriptionNote = (note) => {
                         >
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <select name="name" id="name" v-model="destinationFormData.parent_id"
-                                class="w-1/2 border border-gray-200 p-3 rounded">
-                            <option disabled>__Select Parent Destination__</option>
-                            <option :value="destination.name"
-                                    v-for="(destination, index) in parentDestinations" :key="index"
-                                    class="py-2">{{ destination.name }}
+                        <select
+                            name="name"
+                            id="name"
+                            v-model="destinationFormData.parent_id"
+                            class="w-1/2 border border-gray-200 p-3 rounded"
+                        >
+                            <option disabled>
+                                __Select Parent Destination__
+                            </option>
+                            <option
+                                :value="destination.name"
+                                v-for="(
+                                    destination, index
+                                ) in parentDestinations"
+                                :key="index"
+                                class="py-2"
+                            >
+                                {{ destination.name }}
                             </option>
                         </select>
                     </div>
                 </div>
                 <!-- field -->
                 <div class="">
-                    <div
-                        class="basis-[165px] inline-flex items-center gap-1.5"
-                    >
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -1010,53 +1107,89 @@ const saveDescriptionNote = (note) => {
                         </label>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-<!--                            <Editor-->
-<!--                                :note="destinationFormData.description"-->
-<!--                                class=""-->
-<!--                                @save-note="saveDescriptionNote"-->
-<!--                            />-->
-                        <textarea class="w-full border border-base-20 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="destinationFormData.description"></textarea>
+                        <!--                            <Editor-->
+                        <!--                                :note="destinationFormData.description"-->
+                        <!--                                class=""-->
+                        <!--                                @save-note="saveDescriptionNote"-->
+                        <!--                            />-->
+                        <textarea
+                            class="w-full border border-base-20 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                            v-model="destinationFormData.description"
+                        ></textarea>
                     </div>
                 </div>
 
                 <!-- field  -->
                 <div class="max-w-[352px]">
                     <div class="">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500"> Featured Image</label>
+                        <div
+                            class="basis-[165px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Featured Image</label
+                            >
                         </div>
                         <div class="mt-4">
-                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
-                                   id="gallery-upload" accept="image/*" @change="handleImageUpload"/>
+                            <input
+                                class="hidden"
+                                type="file"
+                                name="gallery-upload"
+                                ref="imageElement"
+                                id="gallery-upload"
+                                accept="image/*"
+                                @change="handleImageUpload"
+                            />
                             <label for="gallery-upload">
                                 <div
-                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                                    <span class="inline-block text-center text-primary-100">
-                                                        <UploadSvg/>
-                                                    </span>
+                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                >
+                                    <span
+                                        class="inline-block text-center text-primary-100"
+                                    >
+                                        <UploadSvg />
+                                    </span>
                                     <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        <span
+                                            class="font-semibold text-primary-100"
+                                            >Click to upload</span
+                                        >
                                         or drag and drop
                                     </p>
-                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                    <p class="text-xs mt-1">
+                                        PNG, JPG, Max upload size 2MB.
+                                    </p>
                                 </div>
                             </label>
                         </div>
                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-if="destinationFormData.image"
-                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="destinationFormData.image"/>
-                                <button type="button"
-                                        @click="removeDestinationImage"
-                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg/>
+                            <div
+                                v-if="destinationFormData.image"
+                                class="w-[82px] h-[82px] mx-auto relative w-full"
+                            >
+                                <img
+                                    class="rounded-full w-full h-full object-cover"
+                                    :src="destinationFormData.image"
+                                />
+                                <button
+                                    type="button"
+                                    @click="removeDestinationImage"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg />
                                 </button>
                             </div>
-                            <ValidationError :errors="destinationValidationErrors.image"/>
+                            <ValidationError
+                                :errors="destinationValidationErrors.image"
+                            />
                         </div>
                     </div>
                 </div>
-                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
+                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
+                    Add</Button
+                >
             </div>
         </form>
     </Modal>
@@ -1088,7 +1221,9 @@ const saveDescriptionNote = (note) => {
                             class="w-full"
                             v-model="activityFormData.name"
                         />
-                        <ValidationError :errors="activityValidationErrors.name"/>
+                        <ValidationError
+                            :errors="activityValidationErrors.name"
+                        />
                     </div>
                 </div>
                 <!-- field -->
@@ -1102,35 +1237,49 @@ const saveDescriptionNote = (note) => {
                         >
                     </div>
                     <div class="pl-8 flex items-center w-full">
-                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                               :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly/>
-                        <Input type="text" class="w-1/2 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="activityFormData.slug"/>
+                        <Input
+                            type="url"
+                            class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                            :value="`https://travelsaas.com/${
+                                seoData.activity ?? ''
+                            }`"
+                            readonly
+                        />
+                        <Input
+                            type="text"
+                            class="w-1/2 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                            v-model="activityFormData.slug"
+                        />
                     </div>
                     <div>
-                        <ValidationError :errors="activityValidationErrors.slug"/>
+                        <ValidationError
+                            :errors="activityValidationErrors.slug"
+                        />
                     </div>
                 </div>
 
                 <!-- field-->
 
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                        <label for="email_address" class="text-sm font-semibold text-base-500"> Status
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Status
                         </label>
                     </div>
 
-                    <SwitchToggle
-                        v-model="activityFormData.is_active"
+                    <SwitchToggle v-model="activityFormData.is_active" />
+                    <ValidationError
+                        :errors="activityValidationErrors.is_active"
                     />
-                    <ValidationError :errors="activityValidationErrors.is_active"/>
                 </div>
 
                 <!-- field -->
 
                 <div class="">
-                    <div
-                        class="basis-[165px] inline-flex items-center gap-1.5"
-                    >
+                    <div class="basis-[165px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -1144,8 +1293,13 @@ const saveDescriptionNote = (note) => {
                         <!--                                class=""-->
                         <!--                                @save-note="saveDescriptionNote"-->
                         <!--                            />-->
-                        <textarea class="w-full border border-base-20 rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="activityFormData.description"></textarea>
-                        <ValidationError :errors="activityValidationErrors.description"/>
+                        <textarea
+                            class="w-full border border-base-20 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                            v-model="activityFormData.description"
+                        ></textarea>
+                        <ValidationError
+                            :errors="activityValidationErrors.description"
+                        />
                     </div>
                 </div>
 
@@ -1177,11 +1331,11 @@ const saveDescriptionNote = (note) => {
                                 <span
                                     class="inline-block text-center text-primary-100"
                                 >
-                                    <UploadSvg/>
+                                    <UploadSvg />
                                 </span>
                                 <p class="text-sm mt-3">
                                     <span class="font-semibold text-primary-100"
-                                    >Click to upload</span
+                                        >Click to upload</span
                                     >
                                     or drag and drop
                                 </p>
@@ -1191,21 +1345,43 @@ const saveDescriptionNote = (note) => {
                             </div>
                         </label>
                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-if="activityFormData.image"
-                                 class="w-[82px] h-[82px]  mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="activityFormData.image"/>
-                                <button type="button"
-                                        @click="removeActivityImage"
-                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg/>
+                            <div
+                                v-if="activityFormData.image"
+                                class="w-[82px] h-[82px] mx-auto relative w-full"
+                            >
+                                <img
+                                    class="rounded-full w-full h-full object-cover"
+                                    :src="activityFormData.image"
+                                />
+                                <button
+                                    type="button"
+                                    @click="removeActivityImage"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg />
                                 </button>
                             </div>
-                            <ValidationError :errors="activityValidationErrors.image"/>
+                            <ValidationError
+                                :errors="activityValidationErrors.image"
+                            />
                         </div>
                     </div>
                 </div>
-                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit"> Add</Button>
+                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
+                    Add</Button
+                >
             </div>
         </form>
+    </Modal>
+    <!-- Difficulty Modal -->
+    <Modal
+        v-if="newDifficultyModal"
+        title="Add New Difficulty"
+        @close-modal="closeModal"
+    >
+        <DifficultyCreateModal
+            @save-modal="saveDifficulty"
+            @close-modal="closeModal"
+        ></DifficultyCreateModal>
     </Modal>
 </template>
