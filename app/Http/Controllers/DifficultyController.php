@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use App\Models\DifficultyLevel;
 use Illuminate\Http\JsonResponse;
@@ -44,5 +45,31 @@ class DifficultyController extends Controller
         } else {
             return ApiResponse::error([], 'Difficulty Level not found', Response::HTTP_NOT_FOUND);
         }
+    }
+
+    public function getDifficultyLevel(): JsonResponse
+    {
+        return ApiResponse::success([
+            'difficulties' => auth()->user()?->difficulty_levels()->select(['id', 'slug', 'title as label'])->get()
+        ]);
+    }
+
+    public function storeDifficulty(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|min:2',
+            'description' => 'nullable|max:5000',
+            'icon' => 'required',
+        ]);
+        $difficulty = DifficultyLevel::create([
+            'slug' => Str::slug($request->title),
+            'title' => $request->title,
+            'description' => $request->description,
+            'icon' => $request->icon,
+            'user_id' => auth()->user()->id,
+        ]);
+        return ApiResponse::success([
+            'difficulty' =>  auth()->user()?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()
+        ]);
     }
 }

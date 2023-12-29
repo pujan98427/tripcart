@@ -44,6 +44,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         activities: [],
         video_url: '',
         description: '',
+        difficulty_level: '',
         itinerary_title: 'Itinerary',
         is_active: '1',
         images: [],
