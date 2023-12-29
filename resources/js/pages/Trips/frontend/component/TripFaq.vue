@@ -1,20 +1,22 @@
 <script setup >
+import { ref } from 'vue';
 import Accordion from '@/components/Accordion.vue'
 import SwitchToggle from '@/components/SwitchToggle.vue';
+const expandFaq = ref(false);
 </script>
 <template>
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-4xl ">Frequently Asked Questions (FAQs)</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
-            <SwitchToggle />
+            <SwitchToggle v-model="expandFaq"/>
         </div>
     </div>
 
     <div
         class="space-y-4">
         <template v-for="items in 3">
-            <Accordion class=" relative  ">
+            <Accordion class=" relative  " :isActive="expandFaq">
                 <template #AccodionTitle>
                     <h3>
                         Is the Everest base camp trek worth it?</h3>
