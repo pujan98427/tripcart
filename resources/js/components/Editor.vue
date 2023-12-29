@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const notes = ref(props.note);
-const editorId = props.note.time
+const editorId = props?.note?.time
     ? props.note.time
     : Math.floor(Math.random() * 10000);
 
@@ -61,7 +61,7 @@ function autoSave(): void {
     <div class="editorx_body">
         <pre>{{ notes }}</pre>
     </div>
-    <editorjs-render :blocks="notes.blocks" />
+    <editorjs-render v-if="notes" :blocks="notes.blocks" />
 </template>
 <style scoped>
 .editorjs {
