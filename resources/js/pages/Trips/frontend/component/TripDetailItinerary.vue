@@ -3,21 +3,24 @@ import { ref } from 'vue';
 import Accordion from '@/components/Accordion.vue'
 import SwitchToggle from '@/components/SwitchToggle.vue';
 const itineraryAccordion = ref([1, 2, 3, 4]);
+const expandItinerary = ref(false);
+
 </script>
 <template>
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-4xl ">Trip Itinerary</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
-            <SwitchToggle />
+            <SwitchToggle v-model="expandItinerary" />
         </div>
     </div>
 
     <div
         class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_28px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
         <template v-for="(items, index) in itineraryAccordion" :key="index">
+            
             <div class="pl-16 relative">
-                <Accordion class=" ">
+                <Accordion :is-active="expandItinerary">
                     <template #AccodionTitle>
                         <h3
                             class="relative before:content-[''] before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5">

@@ -1,9 +1,9 @@
 <script setup>
-import { ref } from 'vue';
+
+import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
-import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
-import SiteBranding from '@/components/SiteBranding.vue';
+import { ref } from 'vue';
 
 const model = ref([
     // {
@@ -11,9 +11,14 @@ const model = ref([
     //     items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
     // },
     {
-
-        items: [{ label: "Dashboard", icon: DashboardSvg, to: "/dashboard", root:false }],
-
+        items: [
+            {
+                label: 'Dashboard',
+                icon: DashboardSvg,
+                to: '/dashboard',
+                root: false,
+            },
+        ],
     },
     {
         label: '',
@@ -40,7 +45,7 @@ const model = ref([
                 items: [
                     {
                         label: 'SEO',
-                        icon : DashboardSvg,
+                        icon: DashboardSvg,
                         to: '/settings/seo',
                     },
                     {
@@ -57,6 +62,11 @@ const model = ref([
                         label: 'Trip Info',
                         icon: DashboardSvg,
                         to: 'trip-info',
+                    },
+                    {
+                        label: 'Difficulty Level',
+                        icon: DashboardSvg,
+                        to: 'difficulty-level',
                     },
                 ],
             },
@@ -79,31 +89,36 @@ const model = ref([
             {
                 label: 'Integration',
                 icon: DashboardSvg,
-
             },
             {
                 label: 'Appearance',
                 icon: DashboardSvg,
-
             },
             {
                 label: 'Site Settings',
                 icon: DashboardSvg,
-
             },
         ],
     },
-
 ]);
 </script>
 
 <template>
-    <div class="aside-overlay w-[280px] bg-white fixed top-0 z-[1] left-0 bottom-0"></div>
+    <div
+        class="aside-overlay w-[280px] bg-white fixed top-0 z-[1] left-0 bottom-0"
+    ></div>
     <aside class="d-menu min-w-[280px] w-[280px] bg-white relative z-[9999]">
-        <SiteBranding :location="{ name: 'dashboard' }" class="max-w-[200px] pt-6 px-6" />
+        <SiteBranding
+            :location="{ name: 'dashboard' }" 
+            class="max-w-[200px] pt-6 px-6"
+        />
         <ul class="py-10 d-menu-list mx-4">
             <template v-for="(item, i) in model" :key="item">
-                <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
+                <app-menu-item
+                    v-if="!item.separator"
+                    :item="item"
+                    :index="i"
+                ></app-menu-item>
                 <li v-if="item.separator" class="menu-separator"></li>
             </template>
         </ul>

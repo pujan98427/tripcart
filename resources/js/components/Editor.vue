@@ -5,20 +5,23 @@ import List from '@editorjs/list';
 import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import { ref } from 'vue';
 
-const props = defineProps({
-    note: {
-        required: false,
-    },
+interface PropsInterface {
+    note?: object;
+    placeholder: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    placeholder: 'Type text or paste a link',
 });
+
 const notes = ref(props.note);
 const editorId = props.note.time
-    ? notes.value.time
+    ? props.note.time
     : Math.floor(Math.random() * 10000);
 
 const editor = new EditorJS({
     holder: 'editorjs' + editorId,
-    placeholder: 'Type text or paste a link',
-    // autofocus:true,
+    placeholder: props.placeholder,
     config: {
         minHeight: 100,
     },
@@ -37,61 +40,26 @@ const editor = new EditorJS({
     },
     data: notes.value,
 });
-const autoSave = () => {
+
+const emit = defineEmits<{
+    (event: 'saveNote', value: object): object;
+}>();
+
+function autoSave(): void {
     editor.save().then((savedData) => {
         notes.value = savedData;
+        emit('saveNote', notes.value);
     });
-    emits('save-note', notes);
-};
-const emits = defineEmits(['save-note']);
+}
 </script>
+
 <template>
-    <div class="editorx_body" v-if="editorId">
+    <div v-if="editorId" class="editorx_body">
         <!--editorjs id-->
-        <div :id="'editorjs' + editorId" ref="editor" class />
+        <div :id="'editorjs' + editorId" class />
     </div>
-    <!-- <button
-  style="margin-left: 30%"
-  type="button"
-  name="button"
-  @click="save()"
->
-  Save
-</button> -->
     <div class="editorx_body">
         <pre>{{ notes }}</pre>
-    </div>
-    <div v-if="notes">
-        <template v-for="block in notes.blocks">
-            <h1
-                v-if="block.type === 'header' && block.data.level === 1"
-                :key="block.id"
-            >
-                {{ block.data.text }}
-            </h1>
-
-            <h2
-                v-if="block.type === 'header' && block.data.level === 2"
-                :key="block.id"
-            >
-                {{ block.data.text }}
-            </h2>
-            <h3
-                v-if="block.type === 'header' && block.data.level === 3"
-                :key="block.id"
-            >
-                {{ block.data.text }}
-            </h3>
-
-            <p v-if="block.type === 'paragraph'" :key="block.id">
-                {{ block.data.text }}
-            </p>
-            <ol v-if="block.type === 'list'" :key="block.id">
-                <li v-for="(item, index) in block.data.items" :key="index">
-                    <p v-html="item"></p>
-                </li>
-            </ol>
-        </template>
     </div>
     <editorjs-render :blocks="notes.blocks" />
 </template>

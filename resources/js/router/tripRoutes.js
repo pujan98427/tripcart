@@ -71,6 +71,14 @@ export default [
         },
     },
     {
+        path: '/difficulty-level',
+        name: 'difficulty-level',
+        component: importFromTripsDir('Setting', 'DifficultyLevel'),
+        meta: {
+            title: 'Difficulty Level',
+        },
+    },
+    {
         path: '/trips',
         name: 'trips-list',
         component: importFromTrips('TripsList'),

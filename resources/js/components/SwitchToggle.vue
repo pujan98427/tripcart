@@ -12,7 +12,9 @@ const props = withDefaults(defineProps<propsInterface>(), {
 
 const switchEnabled = ref<boolean>(props.modelValue);
 
-const emit = defineEmits(['update:enabled']);
+const emit = defineEmits<{
+    (event: 'update:modelValue', value: boolean): void;
+}>();
 
 watch(switchEnabled, (newValue) => {
     emit('update:modelValue', newValue);

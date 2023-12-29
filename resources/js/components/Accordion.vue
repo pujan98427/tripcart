@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from '@vue/reactivity';
+import { ref, watch } from 'vue';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 
 interface PropsInterface {
@@ -10,7 +10,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     isActive: false,
 });
 
-const activeAccordion = ref(props.isActive);
+const activeAccordion = ref<boolean>(false);
+
+watch(() => props.isActive, () => activeAccordion.value = props.isActive);
 </script>
 
 <template>
@@ -23,7 +25,7 @@ const activeAccordion = ref(props.isActive);
             </span>
         </div>
 
-        <div class="transition-all duration-300 ease-in-out" v-if="activeAccordion">
+        <div class="transition-all duration-300 ease-in-out" v-if="activeAccordion ">
             <slot></slot>
         </div>
     </div>
