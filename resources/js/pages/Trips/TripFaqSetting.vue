@@ -114,14 +114,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
 /**
  * Update subtitle
  */
-
 function updateSpecificSubtitle(index: number, text: string) {
     faqs.value[index].title = text;
 }
 
-function saveDescription(index: number | string, data: string): void {
-    console.log(data.value);
-    // faqs.value[index].description = JSON.stringify(data);
+function saveDescription(index: number | string, data: object): void {
+    faqs.value[index].description = data;
 }
 </script>
 <template>
@@ -226,7 +224,8 @@ function saveDescription(index: number | string, data: string): void {
                                                             :note="
                                                                 element.description
                                                             "
-                                                            @save-note="
+                                                            placeholder="Provide an answer"
+                                                            @saveNote="
                                                                 (data) =>
                                                                     saveDescription(
                                                                         index,
