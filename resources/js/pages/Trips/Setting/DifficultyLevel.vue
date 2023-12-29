@@ -72,7 +72,7 @@ const deleteDifficultyLevel = (index, slug = null): void => {
             });
     }
 };
-const storeDifficultyLevel = (formData): void => {
+const storeDifficultyLevel = (): void => {
     difficultyError.value = [];
     axios
         .post(`/api/v1/difficulty-levels`, {
