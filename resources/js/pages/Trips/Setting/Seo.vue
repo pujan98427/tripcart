@@ -14,28 +14,53 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 const toast = createToaster();
+const isSeoDataFetched = ref(false);
 interface seoDataInterface {
     trip: string
     destination: string
     activity: string
+    is_breadcrumb_enabled: boolean,
+    breadcrumb_separator: string,
+    homepage_label: string,
+    is_trip_schema_enabled: boolean,
+    is_post_schema_enabled: boolean,
+    is_faq_schema_enabled: boolean,
 }
 
 interface validationErrorInterface {
     trip: Array<string>,
     destination: Array<string>,
     activity: Array<string>,
+    is_breadcrumb_enabled: Array<string>,
+    breadcrumb_separator: Array<string>,
+    homepage_label: Array<string>,
+    is_trip_schema_enabled: Array<string>,
+    is_post_schema_enabled: Array<string>,
+    is_faq_schema_enabled: Array<string>,
 }
 
 const seoData = ref<seoDataInterface>({
     trip: '',
     destination: '',
     activity: '',
+    is_breadcrumb_enabled: true,
+    breadcrumb_separator: '',
+    homepage_label: '',
+    is_trip_schema_enabled: true,
+    is_post_schema_enabled: true,
+    is_faq_schema_enabled: true,
 })
 
 const validationErrors = ref<validationErrorInterface>({
     trip: [],
     destination: [],
     activity: [],
+    is_breadcrumb_enabled: [],
+    breadcrumb_separator: [],
+    homepage_label: [],
+    is_trip_schema_enabled: [],
+    is_post_schema_enabled: [],
+    is_faq_schema_enabled: [],
 })
 
 onMounted(() => {
@@ -43,9 +68,11 @@ onMounted(() => {
 })
 
 const fetchSeo = (): void => {
+    isSeoDataFetched.value = false;
     axios.get('/api/v1/get-seo')
         .then((response) => {
             seoData.value = response.data.data;
+            isSeoDataFetched.value = true;
         })
         .catch((error) => {
             console.log(error.data);
@@ -72,7 +99,7 @@ const updateSeo = (): void => {
             <div class="flex-1 h-full">
                 <Header class="border-l border-[#f4f4f4] justify-end" />
                 <section class="p-8 max-w-[1200px] mx-auto">
-                    <div class="text-left bg-white p-6    rounded-lg ">
+                    <div class="text-left bg-white p-6 rounded-lg" v-if="isSeoDataFetched">
                         <h1 class="inline-flex items-center gap-2">SEO
                                 </h1>
                         <form @submit.prevent="updateSeo" class="space-y-6 mt-8 ">
@@ -83,14 +110,14 @@ const updateSeo = (): void => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="trip" class="text-sm font-semibold text-base-500">
                                             Trip</label>
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
                                     <div class="flex-1">
-                                        <Input type="url" class="w-1/4 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                :value="`https://travelsaas.com/${seoData.trip ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
                                             class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
@@ -100,14 +127,14 @@ const updateSeo = (): void => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="destination" class="text-sm font-semibold text-base-500">
                                             Destination</label>
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
                                     <div class="flex-1">
-                                        <Input type="url" class="w-1/4 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of destination" v-model="seoData.destination"
                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
@@ -117,14 +144,14 @@ const updateSeo = (): void => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="activity" class="text-sm font-semibold text-base-500">
                                             Activity</label>
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
                                     <div class="flex-1">
-                                        <Input type="url" class="w-1/4 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly/>
                                         <Input type="text" placeholder="permalink of activity" v-model="seoData.activity"
                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
@@ -149,7 +176,7 @@ const updateSeo = (): void => {
                                         </span>
                                     </div>
                                     <div class="flex-1">
-                                        <SwitchToggle  />
+                                        <SwitchToggle  v-model="seoData.is_breadcrumb_enabled"/>
                                     </div>
                                 </div>
                                 <!--    field -->
@@ -165,7 +192,7 @@ const updateSeo = (): void => {
                                         <div class="max-w-[45px] border border-base-30 p-1">
                                             <ChevronRightSvg />
                                         </div>
-
+<!--                                        TODO: radio either chevronRight or SlashDivider either of them choose-->
                                         <div class="max-w-[45px] border border-base-30 p-1">
                                             <SlashDividerSvg />
                                         </div>
@@ -181,8 +208,8 @@ const updateSeo = (): void => {
                                         </span>
                                     </div>
                                     <div class="mt-4">
-                                        <Input type="url" placeholder="Home"
-                                               class="w-full rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        <Input type="text" placeholder="Home"
+                                               class="w-full rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model="seoData.homepage_label"/>
                                     </div>
                                 </div>
 
@@ -204,7 +231,7 @@ const updateSeo = (): void => {
                                         </span>
                                 </div>
                                 <div class="flex-1">
-                                    <SwitchToggle  />
+                                    <SwitchToggle  v-model="seoData.is_trip_schema_enabled"/>
                                 </div>
                             </div>
 
@@ -218,7 +245,7 @@ const updateSeo = (): void => {
                                         </span>
                                 </div>
                                 <div class="flex-1">
-                                    <SwitchToggle  />
+                                    <SwitchToggle  v-model="seoData.is_post_schema_enabled"/>
                                 </div>
                             </div>
 
@@ -232,7 +259,7 @@ const updateSeo = (): void => {
                                         </span>
                                 </div>
                                 <div class="flex-1">
-                                    <SwitchToggle  />
+                                    <SwitchToggle  v-model="seoData.is_faq_schema_enabled"/>
                                 </div>
                             </div>
 

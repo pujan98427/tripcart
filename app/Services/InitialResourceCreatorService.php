@@ -64,6 +64,12 @@ class InitialResourceCreatorService
             'trip' => 'trip',
             'destination' => 'destination',
             'activity' => 'activity',
+            'is_breadcrumb_enabled' => 1,
+            'breadcrumb_separator' => 'chevron_right',
+            'homepage_label' => null,
+            'is_trip_schema_enabled' => 1,
+            'is_post_schema_enabled' => 1,
+            'is_faq_schema_enabled' => 1,
         ]);
         return;
     }

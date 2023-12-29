@@ -12,7 +12,7 @@ class SeoController extends Controller
 {
     public function index(): SeoResource
     {
-        $seo = Seo::select(['trip', 'destination', 'activity'])->where('user_id', auth()->id())->first();
+        $seo = Seo::select(['trip', 'destination', 'activity', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])->where('user_id', auth()->id())->first();
         return new SeoResource($seo);
     }
 
@@ -29,6 +29,12 @@ class SeoController extends Controller
             'trip' => $request->trip,
             'destination' => $request->destination,
             'activity' => $request->trip,
+            'is_breadcrumb_enabled' => $request->is_breadcrumb_enabled ? 1 : 0,
+            'breadcrumb_separator' => $request->breadcrumb_separator,
+            'homepage_label' => $request->homepage_label,
+            'is_trip_schema_enabled' => $request->is_trip_schema_enabled ? 1 : 0,
+            'is_post_schema_enabled' => $request->is_post_schema_enabled ? 1 : 0,
+            'is_faq_schema_enabled' => $request->is_faq_schema_enabled ? 1 : 0,
         ]);
 
         return ApiResponse::created("SEO updated successfully", 200);

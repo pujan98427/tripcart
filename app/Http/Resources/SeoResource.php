@@ -14,6 +14,17 @@ class SeoResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+//         change here for is_ boolean
+        return [
+            'trip' => $this->trip,
+            'destination' => $this->destination,
+            'activity' => $this->activity,
+            'is_breadcrumb_enabled' => $this->is_breadcrumb_enabled ? true : false,
+            'breadcrumb_separator' => $this->breadcrumb_separator,
+            'homepage_label' => $this->homepage_label,
+            'is_trip_schema_enabled' => $this->is_trip_schema_enabled ? true : false,
+            'is_post_schema_enabled' => $this->is_post_schema_enabled ? true : false,
+            'is_faq_schema_enabled' => $this->is_faq_schema_enabled ? true : false,
+        ];
     }
 }

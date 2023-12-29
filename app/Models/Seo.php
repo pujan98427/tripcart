@@ -12,6 +12,12 @@ class Seo extends Model
       'trip',
       'activity',
       'destination',
+      'is_breadcrumb_enabled',
+      'breadcrumb_separator',
+      'homepage_label',
+      'is_trip_schema_enabled',
+      'is_post_schema_enabled',
+      'is_faq_schema_enabled',
     ];
 
     public function user(): BelongsTo

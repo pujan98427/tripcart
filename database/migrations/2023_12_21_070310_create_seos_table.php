@@ -17,6 +17,12 @@ return new class extends Migration
             $table->string('trip');
             $table->string('activity');
             $table->string('destination');
+            $table->boolean('is_breadcrumb_enabled')->default(true);
+            $table->string('breadcrumb_separator');
+            $table->string('homepage_label')->nullable();
+            $table->boolean('is_trip_schema_enabled')->default(true);
+            $table->boolean('is_post_schema_enabled')->default(true);
+            $table->boolean('is_faq_schema_enabled')->default(true);
             $table->timestamps();
         });
     }
