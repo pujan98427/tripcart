@@ -11,9 +11,10 @@ const props = defineProps({
     },
 });
 const notes = ref(props.note);
-const editorId = notes.value.hasOwnProperty('time')
+const editorId = props.note.time
     ? notes.value.time
     : Math.floor(Math.random() * 10000);
+
 const editor = new EditorJS({
     holder: 'editorjs' + editorId,
     placeholder: 'Type text or paste a link',
@@ -50,13 +51,13 @@ const emits = defineEmits(['save-note']);
         <div :id="'editorjs' + editorId" class />
     </div>
     <!-- <button
-        style="margin-left: 30%"
-        type="button"
-        name="button"
-        @click="save()"
-    >
-        Save
-    </button> -->
+  style="margin-left: 30%"
+  type="button"
+  name="button"
+  @click="save()"
+>
+  Save
+</button> -->
     <div class="editorx_body">
         <pre>{{ notes }}</pre>
     </div>

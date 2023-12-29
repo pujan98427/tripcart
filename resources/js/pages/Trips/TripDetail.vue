@@ -11,6 +11,7 @@ import TripMap from "./frontend/component/TripMap.vue";
 import TripFaq from "./frontend/component/TripFaq.vue";
 import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 
+
 </script>
 <template>
     <Gallery />
@@ -35,27 +36,27 @@ import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 
                     </div>
                 </div>
-                <div class="scroll-mt-14 pt-10 ">
+                <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                     <TripDetailNav />
-                </div>
-                <div class="mt-8">
+                </section>
+                <section id="overview" class="mt-8">
                     <TripDetailOverview />
-                </div>
-                <div class="mt-8">
+                </section>
+                <section id="itinerary" class="mt-8">
                     <TripDetailItinerary />
-                </div>
-                <div class="mt-16">
+                </section>
+                <section id="includeExclude" class="mt-16">
                     <TripIncludeExclude />
-                </div>
-                <div class="mt-16">
+                </section>
+                <section id="availability" class="mt-16">
                     <DepartureAvailability />
-                </div>
-                <div class="mt-16">
+                </section>
+                <section id="map" class="mt-16">
                     <TripMap />
-                </div>
-                <div class="mt-16">
+                </section>
+                <section id="faq" class="mt-16">
                     <TripFaq />
-                </div>
+                </section>
             </div>
             <div class="flex-[0_0_380px]  ">
                 <TripBookingWidget />

@@ -2,10 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Permalink;
-use App\Models\CustomTripInfo;
-use App\Models\TripActivity;
-use App\Models\TripDestination;
 use App\Models\TripInfo;
 use Illuminate\Support\Str;
 
@@ -15,7 +11,7 @@ class InitialResourceCreatorService
     {
         static::createDestination($user);
         static::createActivity($user);
-        static::createPermalink($user);
+        static::createSeo($user);
         static::createTripInfo($user);
     }
 
@@ -62,9 +58,9 @@ class InitialResourceCreatorService
         return;
     }
 
-    public static function createPermalink($user): void
+    public static function createSeo($user): void
     {
-        $user->permalink()->create([
+        $user->seo()->create([
             'trip' => 'trip',
             'destination' => 'destination',
             'activity' => 'activity',

@@ -20,7 +20,7 @@ const route = useRoute();
 const router = useRouter();
 const slug = ref(null);
 const btnText = ref('Create');
-const permalinkData = ref<Array<any>>([]);
+const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 
 interface FormDataInterface {
@@ -53,7 +53,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 onMounted(() => {
     slug.value = route.params.slug;
-    fetchPermalink();
+    fetchSeo();
     if (typeof slug.value != 'undefined') {
         btnText.value = 'Update';
         fetchActivity(slug.value);
@@ -127,11 +127,11 @@ const updateActivity = (): void => {
         });
 };
 
-const fetchPermalink = (): void => {
+const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-permalinks')
+        .get('/api/v1/get-seo')
         .then((response) => {
-            permalinkData.value = response.data.data;
+            seoData.value = response.data.data;
         })
         .catch((error) => {
             console.log(error.data);
@@ -195,7 +195,7 @@ const saveNote = (note) => {
                                                         type="url"
                                                         class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                         :value="`https://travelsaas.com/${
-                                                            permalinkData.activity ??
+                                                            seoData.activity ??
                                                             ''
                                                         }`"
                                                         readonly
