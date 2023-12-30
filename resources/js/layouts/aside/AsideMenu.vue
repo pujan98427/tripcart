@@ -23,13 +23,13 @@ const model = ref([
             {
                 label: 'Destinations',
                 icon: DestinationSvg,
-                to: '/dashboard',
+                to: '/trip-destinations',
                 root: false,
             },
             {
                 label: 'Activities',
                 icon: ActivitiesSvg,
-                to: '/dashboard',
+                to: '/trip-activities',
                 root: false,
             },
         ],
@@ -37,7 +37,7 @@ const model = ref([
     {
         label: '',
         items: [
-            
+
             {
                 label: 'Trip Settings',
                 icon: TripSvg,
@@ -103,18 +103,12 @@ const model = ref([
 </script>
 
 <template>
-    <div
-        class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"
-    ></div>
+    <div class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"></div>
     <aside class="d-menu min-w-[282px] w-[282px] bg-white fixed top-0 z-[9998] ">
-       
+
         <ul class=" py-28 pb-10 d-menu-list mx-4">
             <template v-for="(item, i) in model" :key="item">
-                <app-menu-item
-                    v-if="!item.separator"
-                    :item="item"
-                    :index="i"
-                ></app-menu-item>
+                <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
                 <li v-if="item.separator" class="menu-separator"></li>
             </template>
         </ul>

@@ -67,26 +67,24 @@ const saveNote = (note) => {
 
 <template>
     <Layout>
-        <Header  />
+        <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-                <section class="pl-5 flex-1 h-full  relative overflow-hidden">
-                    <div class="max-w-[1139px] ml-auto laptop-xl:mx-auto">
-                        <div
-                            class="text-left shadow-3 bg-white p-8 "
-                        >
-                            <h1 class="text-48">Dashboard</h1>
-                            <h1 class="text-6xl">Dashboard</h1>
-                            <h2 class="text-5xl">Dashboard</h2>
-                            <h3 class="text-4xl">Dashboard</h3>
-                            <h4 class="text-3xl">Dashboard</h4>
-                            <h5 class="text-2xl">Dashboard</h5>
-                            <h6 class="text-xl">Dashboard</h6>
-                            <Editor :note="text" @save-note="saveNote" />
-                        </div>
+            <section class="pl-[298px] flex-1 h-full  relative overflow-hidden">
+                <div class="max-w-[1139px] ml-auto laptop-xl:mx-auto">
+                    <div class="text-left shadow-3 bg-white p-8 ">
+                        <h1 class="text-48">Dashboard</h1>
+                        <h1 class="text-6xl">Dashboard</h1>
+                        <h2 class="text-5xl">Dashboard</h2>
+                        <h3 class="text-4xl">Dashboard</h3>
+                        <h4 class="text-3xl">Dashboard</h4>
+                        <h5 class="text-2xl">Dashboard</h5>
+                        <h6 class="text-xl">Dashboard</h6>
+                        <Editor :note="text" @save-note="saveNote" />
                     </div>
-                </section>
-         
+                </div>
+            </section>
+
         </main>
     </Layout>
 </template>
