@@ -22,7 +22,7 @@ const router = useRouter();
 const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
-
+const isDestinationDraft = ref(false);
 interface FormDataInterface {
     name: string;
     is_active: boolean;
@@ -93,7 +93,7 @@ const createDestination = (): void => {
     form.append('name', formData.value.name);
     form.append('slug', formData.value.slug);
     form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', formData.value.is_active ? '1' : '0');
+    form.append('is_active', isDestinationDraft.value ? '0' : '1');
     form.append('parent_id', formData.value.parent_id);
     if (formData.value.image) {
         form.append('image', formData.value.image);
@@ -388,9 +388,23 @@ const saveNote = (note) => {
 
                             <div class="border-b border-base-20 my-8"></div>
 
-                            <Button type="submit" classes="py-[7px] px-6 ">
-                                Save
-                            </Button>
+                            <div class="flex gap-4">
+                                <button
+                                    type="submit"
+                                    @click="isDestinationDraft = true"
+                                    class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white"
+                                >
+                                    Draft
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    @click="isDestinationDraft = false"
+                                    class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white"
+                                >
+                                    Publish
+                                </button>
+                            </div>
                         </form>
                     </div>
                 </div>
