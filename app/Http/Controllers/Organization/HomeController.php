@@ -7,8 +7,9 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('organization.home');
+        $domain = $request->route('account');
+        return view('organization.home', compact('domain'));
     }
 }
