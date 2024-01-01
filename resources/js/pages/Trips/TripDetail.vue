@@ -11,6 +11,7 @@ import TripMap from "./frontend/component/TripMap.vue";
 import TripFaq from "./frontend/component/TripFaq.vue";
 import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 import Header from "./frontend/component/Header.vue";
+import Button from '@/components/Button.vue'
 
 
 </script>
@@ -40,10 +41,8 @@ import Header from "./frontend/component/Header.vue";
 
                         </div>
                     </div>
-                    <div class="border-base-30 border rounded-tl-[32px] rounded-tr-[32px] shadow-6">
-
-                    </div>
-                    <TripBookingWidget />
+                    
+                    <TripBookingWidget class="lg:hidden -mt-16 relative z-10 bg-white"/>
                 </div>
                 <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                     <TripDetailNav />
@@ -70,6 +69,18 @@ import Header from "./frontend/component/Header.vue";
             <div class="flex-[0_0_380px]  ">
                 <TripBookingWidget />
             </div>
+        </div>
+    </div>
+    <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  fixed bottom-0 w-full shadow-7 z-[9999] bg-white">
+        <div class="flex py-4 px-5 items-center justify-between "> 
+            <div class="">
+                <span class="text-sm font-semibold mb-1"> From <del class="text-base-40">US$3000</del></span>
+                <strong class="text-xl block">US$ 2,700</strong>
+            </div>
+            <div class="">
+                <Button class="rounded-lg py-2.5 px-4 z-[9999]  ">Choose Your Date</Button>
+            </div>
+
         </div>
     </div>
 </template>
