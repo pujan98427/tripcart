@@ -11,6 +11,7 @@ import Button from "@/components/Button.vue";
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import ValidationError from "@/components/ValidationError.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import ToolTip from "@/components/ToolTip.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
@@ -116,8 +117,9 @@ const updateSeo = (): void => {
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="trip" class="text-sm font-semibold text-base-500">
                                             Trip</label>
-                                        <span class="inline-block text-base-50">
+                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
                                     </div>
                                     <div class="flex-1 flex items-center gap-1.5">
