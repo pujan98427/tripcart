@@ -15,6 +15,7 @@ import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
+import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
 interface seoDataInterface {
@@ -99,205 +100,223 @@ const updateSeo = (): void => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]   max-w-[1200px] p-8  bg-white  ml-auto laptop-xl:mx-auto ">
-                <div class="text-left  p-6 " v-if="isSeoDataFetched">
-                    <h1 class="inline-flex items-center gap-2">SEO
-                    </h1>
-                    <form @submit.prevent="updateSeo" class="space-y-6 mt-8 ">
-                        <!--                            Permalink   -->
-                        <div class="border-b border-base-20 pb-6 flex flex-col gap-7">
-                            <h2>Permalink</h2>
-                            <p class="py-4">Customize the unique URL structure for your listings.</p>
-                            <!-- field  -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                    <label for="trip" class="text-sm font-semibold text-base-500">
-                                        Trip</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex-1">
-                                    <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`https://travelsaas.com/${seoData.trip ?? ''}`" readonly />
-                                    <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
-                                        class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
-                                    <span>
-                                        <a :href="`https://travelsaas.com/${seoData.trip ?? ''}`" target="_blank">
-                                            <LinkSvg />
-                                        </a>
-                                    </span>
-                                    <ValidationError :errors="validationErrors.trip" />
-                                </div>
-                            </div>
-                            <!-- field  -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                    <label for="destination" class="text-sm font-semibold text-base-500">
-                                        Destination</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex-1">
-                                    <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly />
-                                    <Input type="text" placeholder="permalink of destination" v-model="seoData.destination"
-                                        class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
-                                    <span>
-                                        <a :href="`https://travelsaas.com/${seoData.destination ?? ''}`" target="_blank">
-                                            <LinkSvg />
-                                        </a>
-                                    </span>
-                                    <ValidationError :errors="validationErrors.destination" />
-                                </div>
-                            </div>
-                            <!-- field  -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                    <label for="activity" class="text-sm font-semibold text-base-500">
-                                        Activity</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex-1">
-                                    <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly />
-                                    <Input type="text" placeholder="permalink of activity" v-model="seoData.activity"
-                                        class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
-                                    <span>
-                                        <a :href="`https://travelsaas.com/${seoData.activity ?? ''}`" target="_blank">
-                                            <LinkSvg />
-                                        </a>
-                                    </span>
-                                    <ValidationError :errors="validationErrors.activity" />
-                                </div>
-                            </div>
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                    <div class="text-left  " v-if="isSeoDataFetched">
+                        <h2 class="text-2xl text-base-90">SEO</h2>
+                        <div class="border-t border-base-20 my-6"></div>
+                        <h3 class=" text-base-90">Permalink</h3>
+                        <p class="text-base-70 text-sm mt-2">Customize the unique URL structure for your listings.</p>
+                        <form @submit.prevent="updateSeo" class="space-y-6 mt-8 ">
+                            <!--                            Permalink   -->
+                            <div class="space-y-6">
 
-                        </div>
-
-                        <!--                            Breadcrumb  -->
-                        <div class="border-b border-base-20 pb-7">
-                            <h2>Breadcrumb Settings</h2>
-                            <p class="py-4">Enable clear navigation paths for users by setting up and customizing breadcrumb
-                                trails, enhancing user experience and site accessibility across your travel agency website.
-                            </p>
-
-                            <!--    field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                        Enable Breadcrumb</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex-1">
-                                    <SwitchToggle v-model="seoData.is_breadcrumb_enabled" />
-                                </div>
-                            </div>
-                            <!--    field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                        Separator</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
-                                </div>
-                                <div class="flex content-between gap-4 mt-4">
-                                    <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
-                                        <RadioToggle class="gap-3" v-model="seoData.breadcrumb_separator"
-                                            value="chevron_right">
-                                        </RadioToggle>
-                                        <ChevronRightSvg />
+                                <!-- field  -->
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="trip" class="text-sm font-semibold text-base-500">
+                                            Trip</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
                                     </div>
-                                    <!--                                        TODO: radio either chevronRight or SlashDivider either of them choose-->
-                                    <div class="max-w-[45px] border border-base-30 p-1 text-base-50">
-                                        <RadioToggle class="gap-3" v-model="seoData.breadcrumb_separator"
-                                            value="slash_divider">
-                                        </RadioToggle>
-                                        <SlashDividerSvg />
+                                    <div class="flex-1 flex items-center gap-1.5">
+                                        <div class="flex items-center flex-1">
+                                            <Input type="url"
+                                                class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                :value="`https://travelsaas.com/${seoData.trip ?? ''}`" readonly />
+                                            <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
+                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        </div>
+
+                                        <a class="text-base-50 hover:text-primary-100"
+                                            :href="`https://travelsaas.com/${seoData.trip ?? ''}`" target="_blank">
+                                            <LinkSvg />
+                                        </a>
+
+                                        <ValidationError :errors="validationErrors.trip" />
                                     </div>
                                 </div>
+                                <!-- field  -->
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="destination" class="text-sm font-semibold text-base-500">
+                                            Destination</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+
+                                    <div class="flex-1 flex items-center gap-1.5">
+                                        <div class="flex items-center flex-1">
+                                            <Input type="url"
+                                                class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly />
+                                            <Input type="text" placeholder="permalink of trip" v-model="seoData.destination"
+                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        </div>
+
+                                        <a class="text-base-50 hover:text-primary-100"
+                                            :href="`https://travelsaas.com/${seoData.destination ?? ''}`" target="_blank">
+                                            <LinkSvg />
+                                        </a>
+
+                                        <ValidationError :errors="validationErrors.trip" />
+                                    </div>
+                                </div>
+                                <!-- field  -->
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="activity" class="text-sm font-semibold text-base-500">
+                                            Activity</label>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
+                                    </div>
+
+                                    <div class="flex-1 flex items-center gap-1.5">
+                                        <div class="flex items-center flex-1">
+                                            <Input type="url"
+                                                class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly />
+                                            <Input type="text" placeholder="permalink of trip" v-model="seoData.activity"
+                                                class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
+                                        </div>
+
+                                        <a class="text-base-50 hover:text-primary-100"
+                                            :href="`https://travelsaas.com/${seoData.activity ?? ''}`" target="_blank">
+                                            <LinkSvg />
+                                        </a>
+
+                                        <ValidationError :errors="validationErrors.destination" />
+                                    </div>
+                                </div>
+
                             </div>
+
+                            <div class="border-t border-base-20 my-6"></div>
+                            <div class="">
+                                <h3 class=" text-base-90">Breadcrumb Settings</h3>
+                                <p class="text-base-70 text-sm mt-2">Enable clear navigation paths for users by setting up
+                                    and customizing
+                                    breadcrumb
+                                    trails, enhancing user experience and site accessibility across your travel agency
+                                    website.</p>
+
+                                <div class="space-y-6 mt-6">
+                                    <!--    field -->
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                                Enable Breadcrumb</label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="flex-1">
+                                            <SwitchToggle v-model="seoData.is_breadcrumb_enabled" />
+                                        </div>
+                                    </div>
+                                    <!--    field -->
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                                Separator</label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="flex content-between gap-4 mt-4">
+
+                                            <RadioHiddenToggle v-model="seoData.breadcrumb_separator" value="chevron_right"
+                                                name="breadcrumb_separator">
+                                                <ChevronRightSvg />
+                                            </RadioHiddenToggle>
+                                            <RadioHiddenToggle v-model="seoData.breadcrumb_separator" value="slash_divider"
+                                                name="breadcrumb_separator2">
+                                                <SlashDividerSvg />
+                                            </RadioHiddenToggle>
+
+                                        </div>
+                                    </div>
+                                    <!--    field -->
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                                Homepage Settings</label>
+                                            <span class="inline-block text-base-50">
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="flex-1" >
+                                            <Input type="text" placeholder="Home"
+                                                class="w-full  max-w-[262px] w-full flex-1 "
+                                                v-model="seoData.homepage_label" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="border-t border-base-20 "></div>
+                            <div class="">
+                                <h3 class=" text-base-90">Schema Settings</h3>
+                                <p class="text-base-70 text-sm mt-2">Structured data markup, ensuring rich and informative snippets in search results
+                                for
+                                improved user engagement.</p>
+                            </div>
+                          
+
                             <!--    field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div class="basis-[165px] inline-flex items-center gap-1.5">
+                                <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                        Homepage Settings</label>
+                                        Enable Trip Schema</label>
                                     <span class="inline-block text-base-50">
                                         <HelpToolSvg />
                                     </span>
                                 </div>
-                                <div class="mt-4">
-                                    <Input type="text" placeholder="Home"
-                                        class="w-full rounded-tl-[0]  flex-1 rounded-bl-[0]"
-                                        v-model="seoData.homepage_label" />
+                                <div class="flex-1">
+                                    <SwitchToggle v-model="seoData.is_trip_schema_enabled" />
                                 </div>
                             </div>
 
-                        </div>
-
-                        <!--                            Schema Settings -->
-
-                        <h2>Schema Settings</h2>
-
-                        <p class="py-2">Structured data markup, ensuring rich and informative snippets in search results for
-                            improved user engagement.</p>
-
-                        <!--    field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                    Enable Trip Schema</label>
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
+                            <!--    field -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                        Enable Post Schema</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg />
+                                    </span>
+                                </div>
+                                <div class="flex-1">
+                                    <SwitchToggle v-model="seoData.is_post_schema_enabled" />
+                                </div>
                             </div>
-                            <div class="flex-1">
-                                <SwitchToggle v-model="seoData.is_trip_schema_enabled" />
-                            </div>
-                        </div>
 
-                        <!--    field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                    Enable Post Schema</label>
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
+                            <!--    field -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                        Enable FAQ's Schema</label>
+                                    <span class="inline-block text-base-50">
+                                        <HelpToolSvg />
+                                    </span>
+                                </div>
+                                <div class="flex-1">
+                                    <SwitchToggle v-model="seoData.is_faq_schema_enabled" />
+                                </div>
                             </div>
-                            <div class="flex-1">
-                                <SwitchToggle v-model="seoData.is_post_schema_enabled" />
-                            </div>
-                        </div>
 
-                        <!--    field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
-                                    Enable FAQ's Schema</label>
-                                <span class="inline-block text-base-50">
-                                    <HelpToolSvg />
-                                </span>
-                            </div>
-                            <div class="flex-1">
-                                <SwitchToggle v-model="seoData.is_faq_schema_enabled" />
-                            </div>
-                        </div>
+                            <div class="border-t border-base-20 "></div>
 
-                        <div class="">
-
-                            <Button type="submit" classes="py-[11px] px-6 ">
-                                Update Seo
-                            </Button>
-                        </div>
-                    </form>
+                                <Button type="submit" classes="py-[7px] px-6 ">
+                                    Save
+                                </Button>
+                          
+                        </form>
+                    </div>
                 </div>
-
             </section>
 
 
