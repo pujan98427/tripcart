@@ -184,6 +184,64 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const dates = ref([]);
 
+    function $reset() {
+        initialTrip.value = true;
+        tripSaved.value = false;
+        oldSlug.value = '';
+        generalTrip.value = {
+            name: '',
+            slug: '',
+            duration_value_day: '1',
+            duration_type: 'Day',
+            age_range: [10, 50],
+            destinations: [],
+            activities: [],
+            video_url: '',
+            description: '',
+            difficulty_level: '',
+            itinerary_title: 'Itinerary',
+            is_active: '1',
+            images: [],
+        };
+        itinerariesList.value = [
+            {
+                key: 1,
+                index: 0,
+                day: '',
+                title: '',
+                description: '',
+                accommodation: '',
+                meals: [],
+            },
+        ];
+        map.value = {
+            title: '',
+            iframe: '',
+            is_image: false,
+            image: '',
+        };
+        faqs.value = [
+            {
+                title: 'Answers to Commonly Asked Questions',
+                description: '',
+                type: 'faq',
+            },
+        ];
+        pricing.value.length = 0;
+        discounts.value.length = 0;
+        infos.value = [
+            {
+                name: '',
+                id: '',
+                value: '',
+                order: '',
+                slug: '',
+                type: '',
+            },
+        ];
+        dates.value.info.length = 0;
+    }
+
     return {
         isInitialTrip,
         setInitialTripSaved,
@@ -206,5 +264,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         saveInfo,
         fetchInfos,
         dates,
+        $reset,
     };
 });
