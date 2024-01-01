@@ -1,9 +1,9 @@
 <script setup>
-import { ref, onBeforeMount, watch } from "vue";
-import AppMenuItem from "./AppMenuItem.vue";
-import { useRoute } from "vue-router";
-import { useLayout } from "./composables/layout";
-import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import { ref, onBeforeMount, watch } from 'vue';
+import AppMenuItem from './AppMenuItem.vue';
+import { useRoute } from 'vue-router';
+import { useLayout } from './composables/layout';
+import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 
 const route = useRoute();
 
@@ -31,18 +31,17 @@ const props = defineProps({
 
 const isActiveMenu = ref(false);
 const itemKey = ref(null);
-console.log(isActiveMenu.value);
 
 onBeforeMount(() => {
     itemKey.value = props.parentItemKey
-        ? props.parentItemKey + "-" + props.index
+        ? props.parentItemKey + '-' + props.index
         : String(props.index);
 
     const activeItem = layoutState.activeMenuItem;
-    console.log('active item' + isActiveMenu.value);
+
     isActiveMenu.value =
         activeItem === itemKey.value || activeItem
-            ? activeItem.startsWith(itemKey.value + "-")
+            ? activeItem.startsWith(itemKey.value + '-')
             : false;
 });
 
@@ -50,9 +49,8 @@ watch(
     () => layoutConfig.activeMenuItem.value,
     (newVal) => {
         isActiveMenu.value =
-            newVal === itemKey.value || newVal.startsWith(itemKey.value + "-");
-
-    }
+            newVal === itemKey.value || newVal.startsWith(itemKey.value + '-');
+    },
 );
 const itemClick = (event, item) => {
     if (item.disabled) {
@@ -82,68 +80,115 @@ const itemClick = (event, item) => {
     setActiveMenuItem(foundItemKey);
 };
 
-
-
 const checkActiveRoute = (item) => {
     return route.path === item.to;
 };
 </script>
 
 <template>
-    <li class="d-menu-list-content  relative cursor-pointer font-semibold text-sm text-base-70 hyphen" :class="{
-        'layout-root-menuitem': root,
-        'active-menuitem ': isActiveMenu,
-    }">
-        <div v-if="root && item.visible !== false" class="layout-menuitem-root-text  "
-            :class="item.label ? 'px-3 py-2.5 text-primary-100 uppercase' : 'hidden'">
+    <li
+        class="d-menu-list-content relative cursor-pointer font-semibold text-sm text-base-70 hyphen"
+        :class="{
+            'layout-root-menuitem': root,
+            'active-menuitem ': isActiveMenu,
+        }"
+    >
+        <div
+            v-if="root && item.visible !== false"
+            class="layout-menuitem-root-text"
+            :class="
+                item.label ? 'px-3 py-2.5 text-primary-100 uppercase' : 'hidden'
+            "
+        >
             {{ item.label }}
         </div>
-        <a class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
-            v-if="(!item.to || item.items) && item.visible !== false" :href="item.url"
-            @click="itemClick($event, item, index)" :class="item.class" :target="item.target" tabindex="0">
+        <a
+            class="flex items-center justify-between transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
+            v-if="(!item.to || item.items) && item.visible !== false"
+            :href="item.url"
+            @click="itemClick($event, item, index)"
+            :class="item.class"
+            :target="item.target"
+            tabindex="0"
+        >
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
-            <span class="inline-flex items-center gap-3 ">
-                <item.icon class=" text-base-50 group-hover:text-primary-100" />
+            <span class="inline-flex items-center gap-3">
+                <item.icon class="text-base-50 group-hover:text-primary-100" />
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
-            <span class="d-menu-toggle layout-submenu-toggler text-base-50 group-hover:text-primary-100" v-if="item.items"
-                :class="[item.class, { ' text-primary-100': checkActiveRoute(item) }]">
+            <span
+                class="d-menu-toggle layout-submenu-toggler text-base-50 group-hover:text-primary-100"
+                v-if="item.items"
+                :class="[
+                    item.class,
+                    { ' text-primary-100': checkActiveRoute(item) },
+                ]"
+            >
                 <ChevronDownSvg />
             </span>
         </a>
         <router-link
             class="flex items-center gap-4 transition-all duration-300 rounded-md ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
-            v-if="item.to && !item.items && item.visible !== false" @click="itemClick($event, item, index)"
-            :class="[item.class, { 'active-route bg-primary-10 text-primary-100': checkActiveRoute(item) }]" tabindex="0"
-            :to="item.to">
+            v-if="item.to && !item.items && item.visible !== false"
+            @click="itemClick($event, item, index)"
+            :class="[
+                item.class,
+                {
+                    'active-route bg-primary-10 text-primary-100':
+                        checkActiveRoute(item),
+                },
+            ]"
+            tabindex="0"
+            :to="item.to"
+        >
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
             <span class="inline-flex items-center gap-3">
-                <item.icon class="text-base-50 group-hover:text-primary-100"
-                    :class="[item.class, { ' text-primary-100': checkActiveRoute(item) }]" />
+                <item.icon
+                    class="text-base-50 group-hover:text-primary-100"
+                    :class="[
+                        item.class,
+                        { ' text-primary-100': checkActiveRoute(item) },
+                    ]"
+                />
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
-            <span class="d-menu-toggle layout-submenu-toggler absolute right-0 top-1.5 text-base-100 hover:text-inherit"
-                :class="[item.class, { ' text-primary-100': checkActiveRoute(item) }]" v-if="item.items">
+            <span
+                class="d-menu-toggle layout-submenu-toggler absolute right-0 top-1.5 text-base-100 hover:text-inherit"
+                :class="[
+                    item.class,
+                    { ' text-primary-100': checkActiveRoute(item) },
+                ]"
+                v-if="item.items"
+            >
                 <ChevronDownSvg />
             </span>
         </router-link>
-        <Transition v-if="item.items && item.visible !== false" name="layout-submenu">
+        <Transition
+            v-if="item.items && item.visible !== false"
+            name="layout-submenu"
+        >
             <ul v-show="root ? true : isActiveMenu" class="layout-submenu">
-                <app-menu-item v-for="(child, i) in item.items" :key="child" :index="i" :item="child"
-                    :parentItemKey="itemKey" :root="false"></app-menu-item>
+                <app-menu-item
+                    v-for="(child, i) in item.items"
+                    :key="child"
+                    :index="i"
+                    :item="child"
+                    :parentItemKey="itemKey"
+                    :root="false"
+                ></app-menu-item>
             </ul>
         </Transition>
     </li>
 </template>
 
 <style lang="scss">
-.d-menu-list .layout-root-menuitem>a {
+.d-menu-list .layout-root-menuitem > a {
     display: none;
 }
 
-.active-menuitem>a {
+.active-menuitem > a {
     @apply text-base-100 bg-primary-10;
 }
 
@@ -161,7 +206,6 @@ const checkActiveRoute = (item) => {
             @apply absolute content-[''] h-5 top-[3px] -left-[20px] rounded-md border-b-2 w-4 border-primary-20;
         }
     }
-
 }
 
 .d-menu-list .layout-submenu :has(.router-link-exact-active) {
