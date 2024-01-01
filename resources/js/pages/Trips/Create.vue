@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
+import { onBeforeRouteLeave } from 'vue-router';
 import TripAside from '@/pages/Trips/nav/TripAside.vue';
 import TripGeneralSetting from './TripGeneralSetting.vue';
 import TripItinerarySetting from './TripItinerarySetting.vue';
@@ -11,9 +12,12 @@ import TripMapSetting from './TripMapSetting.vue';
 import TripFaqSetting from './TripFaqSetting.vue';
 import TripOthersSetting from './TripOthersSetting.vue';
 import TripTopHeader from './nav/TripTopHeader.vue';
+import { useTripStore } from '@/store/useTripStore';
+import axios from 'axios';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);
+const useTrip = useTripStore();
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
@@ -53,20 +57,57 @@ function showNextComponent(menu: string) {
         currentSection.value = menu;
     }
 }
+
+onBeforeRouteLeave((to, from, next) => {
+    if (to.name === '402') {
+        useTrip.$reset();
+        next();
+    } else {
+        if (useTrip.isTripSaved) {
+            next();
+            useTrip.$reset();
+        } else {
+            const commandDelete = window.confirm(
+                'The trip has not been saved. Are you sure you want to discard it?',
+            );
+            if (commandDelete) {
+                axios.delete(`/api/v1/trip/${useTrip.getOldSlug}`);
+                next();
+                useTrip.$reset();
+            } else {
+                next(false);
+            }
+        }
+    }
+    return;
+});
 </script>
 <template>
     <div class="min-h-full h-auto bg-base-20">
         <TripTopHeader />
         <main class="h-auto">
-            <div class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
-            <aside class="w-[265px] fixed top-0 bottom-0 left-0 z-[9999] transition-all duration-300 ease-in-out">
-                <TripAside :active="currentSection" @click="selectedMenu" @toggle-control="toggleProfileControl" />
+            <div
+                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+            ></div>
+            <aside
+                class="w-[265px] fixed top-0 bottom-0 left-0 z-[9999] transition-all duration-300 ease-in-out"
+            >
+                <TripAside
+                    :active="currentSection"
+                    @click="selectedMenu"
+                    @toggle-control="toggleProfileControl"
+                />
             </aside>
 
-            <section class="h-auto transition-all duration-100 ease-in-out pl-[265px]">
+            <section
+                class="h-auto transition-all duration-100 ease-in-out pl-[265px]"
+            >
                 <div v-if="customizeField" class="transition-all duration-100">
                     <Transition name="fade">
-                        <component :is="customizeField" @saved="showNextComponent"></component>
+                        <component
+                            :is="customizeField"
+                            @saved="showNextComponent"
+                        ></component>
                     </Transition>
                 </div>
             </section>
