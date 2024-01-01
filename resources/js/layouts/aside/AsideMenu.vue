@@ -1,9 +1,13 @@
 <script setup>
-
 import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import DestinationSvg from '@/svgs/DestinationSvg.vue';
 import ActivitiesSvg from '@/svgs/ActivitiesSvg.vue';
+import SettingSvg from '@/svgs/SettingSvg.vue';
+import BookingSvg from '@/svgs/BookingSvg.vue';
+import IntegrationSvg from '@/svgs/IntegrationSvg.vue';
+import AppearanceSvg from '@/svgs/AppearanceSvg.vue';
+import SiteSettingsSvg from '@/svgs/SiteSettingsSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
 import { ref } from 'vue';
 
@@ -25,7 +29,7 @@ const model = ref([
     {
         label: '',
         items: [
-        {
+            {
                 label: 'Trip',
                 icon: TripSvg,
                 items: [
@@ -39,13 +43,12 @@ const model = ref([
                         icon: false,
                         to: '/trips',
                     },
-                    
                 ],
             },
 
             {
                 label: 'Trip Settings',
-                icon: TripSvg,
+                icon: SettingSvg,
                 items: [
                     {
                         label: 'SEO',
@@ -74,10 +77,10 @@ const model = ref([
                     },
                 ],
             },
-           
+
             {
                 label: 'Booking',
-                icon: DashboardSvg,
+                icon: BookingSvg,
                 to: '/',
             },
             {
@@ -93,15 +96,15 @@ const model = ref([
         items: [
             {
                 label: 'Integration',
-                icon: DashboardSvg,
+                icon: IntegrationSvg,
             },
             {
                 label: 'Appearance',
-                icon: DashboardSvg,
+                icon: AppearanceSvg,
             },
             {
                 label: 'Site Settings',
-                icon: DashboardSvg,
+                icon: SiteSettingsSvg,
             },
         ],
     },
@@ -109,12 +112,17 @@ const model = ref([
 </script>
 
 <template>
-    <div class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"></div>
-    <aside class="d-menu min-w-[282px] w-[282px] bg-white fixed top-0 z-[9998] ">
-
-        <ul class=" py-28 pb-10 d-menu-list mx-4">
+    <div
+        class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"
+    ></div>
+    <aside class="d-menu min-w-[282px] w-[282px] bg-white fixed top-0 z-[9998]">
+        <ul class="py-28 pb-10 d-menu-list mx-4">
             <template v-for="(item, i) in model" :key="item">
-                <app-menu-item v-if="!item.separator" :item="item" :index="i"></app-menu-item>
+                <app-menu-item
+                    v-if="!item.separator"
+                    :item="item"
+                    :index="i"
+                ></app-menu-item>
                 <li v-if="item.separator" class="menu-separator"></li>
             </template>
         </ul>
