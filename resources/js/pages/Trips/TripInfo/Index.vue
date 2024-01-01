@@ -13,6 +13,7 @@ import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
 import AddSvg from '@/svgs/AddSvg.vue'
+import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -103,33 +104,29 @@ function errorMessage(index: number, field: string): Array<string | null> {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]   max-w-[1200px] p-8  bg-white  ml-auto laptop-xl:mx-auto ">
-                <div class="">
-
-                    <div class="flex items-center justify-between">
-                        <h1>Trip Info</h1>
-                        <Button classes="py-[7px] px-6" @click="saveInfo">
-                            Save
-                        </Button>
-
-                    </div>
-
-                    <div class="text-left  mt-8 border border-gray-200 rounded-lg    small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                        <h1 class="text-3xl">Trip Info</h1>
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+                    <div class="text-left  mt-8 border border-gray-200 rounded-lg  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="tripinfos.length">
-                        <table class="w-full rounded-lg border-collapse table-fixed">
-                            <thead class="w-full">
+                        <table class="w-full rounded-lg ">
+                            <thead class="w-full rounded-lg">
                                 <tr class="rounded-t-2xl bg-gray-25">
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 gap-1 w-full rounded-t-2xl inline-flex items-center border-b text-left border-gray-200 text-base-70 font-medium text-xs">
                                         Title
+                                        <span>
+                                            <ArrowDownSvg />
+                                        </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-medium text-xs">
                                         Icon
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center">
+                                        class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-medium text-xs text-right">
                                         Action
                                     </th>
                                 </tr>
@@ -139,7 +136,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-base-500 text-left align-middle">
-                                            <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                            <Input type="text" class="   text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" />
                                             <ValidationError :errors="errorMessage(
                                                 index,
@@ -151,7 +148,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <td class="px-6 py-4 text-sm">
                                             <IconList v-model="info.icon" v-if="info.slug !==
                                                 'difficulty'
-                                                " />
+                                                " class="rounded-lg w-full" style="--vs-border-radius:8px" />
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'icon',
@@ -159,15 +156,15 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 " />
                                         </td>
 
-                                        <td class="px-6 py-4 text-center whitespace-nowrap">
-                                            <span class="space-x-6" v-if="globalInfos.indexOf(
+                                        <td class="px-6 py-4 text-right  whitespace-nowrap">
+                                            <span class="space-x-6 " v-if="globalInfos.indexOf(
                                                 info.slug,
                                             ) !== -1
                                                 ">
                                                 <SwitchToggle v-model="info.status
                                                     " />
                                             </span>
-                                            <span class="space-x-6" v-else>
+                                            <span class="space-x-6 min-w-[48px] mx-auto text-center inline-block" v-else>
                                                 <span
                                                     class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                                     @click="
@@ -188,16 +185,24 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </td>
                                     </tr>
                                 </template>
-                                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 m-6  text-sm"
-                                    @click="addTripInfo">
-                                    <span class="inline-flex">
-                                        <AddSvg />
-                                    </span>
-                                    Add Trip Info
-                                </ButtonOutline>
+
                             </tbody>
                         </table>
+
                     </div>
+                    <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-6  text-sm" @click="addTripInfo">
+                        <span class="inline-flex">
+                            <AddSvg />
+                        </span>
+                        Add Trip Fact
+                    </ButtonOutline>
+                   
+                    <div class="border-t border-base-20 mt-6 mb-8"></div>
+                        <Button classes="py-[7px] px-6" @click="saveInfo">
+                            Save
+                        </Button>
+
+                    
                 </div>
             </section>
 

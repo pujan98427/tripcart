@@ -50,6 +50,8 @@ const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref<Array<any>>([]);
 const isReadonly = ref(true);
+const isDestinationDraft = ref(false);
+const isActivityDraft = ref(false);
 
 onMounted(() => {
     getDurations();
@@ -410,7 +412,7 @@ const createDestination = (): void => {
         'description',
         JSON.stringify(destinationFormData.value.description),
     );
-    form.append('is_active', destinationFormData.value.is_active ? '1' : '0');
+    form.append('is_active', isDestinationDraft.value ? '0' : '1');
     form.append('parent_id', destinationFormData.value.parent_id);
     if (destinationFormData.value.image) {
         form.append('image', destinationFormData.value.image);
@@ -442,7 +444,7 @@ const createActivity = (): void => {
         'description',
         JSON.stringify(activityFormData.value.description),
     );
-    form.append('is_active', activityFormData.value.is_active ? '1' : '0');
+    form.append('is_active', isActivityDraft.value ? '0' : '1');
     if (activityFormData.value.image) {
         form.append('image', activityFormData.value.image);
     }
@@ -1050,23 +1052,6 @@ const saveDescriptionNote = (note) => {
                     </div>
                 </div>
 
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Status
-                        </label>
-                    </div>
-
-                    <SwitchToggle v-model="destinationFormData.is_active" />
-
-                    <ValidationError
-                        :errors="destinationValidationErrors.is_active"
-                    />
-                </div>
-
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[165px] inline-flex items-center gap-1.5">
@@ -1191,9 +1176,23 @@ const saveDescriptionNote = (note) => {
                         </div>
                     </div>
                 </div>
-                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
-                    Add</Button
-                >
+                <div class="flex gap-4">
+                    <button
+                        type="submit"
+                        @click="isDestinationDraft = true"
+                        class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white"
+                    >
+                        Draft
+                    </button>
+
+                    <button
+                        type="submit"
+                        @click="isDestinationDraft = false"
+                        class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white"
+                    >
+                        Publish
+                    </button>
+                </div>
             </div>
         </form>
     </Modal>
@@ -1260,24 +1259,6 @@ const saveDescriptionNote = (note) => {
                             :errors="activityValidationErrors.slug"
                         />
                     </div>
-                </div>
-
-                <!-- field-->
-
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Status
-                        </label>
-                    </div>
-
-                    <SwitchToggle v-model="activityFormData.is_active" />
-                    <ValidationError
-                        :errors="activityValidationErrors.is_active"
-                    />
                 </div>
 
                 <!-- field -->
@@ -1371,9 +1352,23 @@ const saveDescriptionNote = (note) => {
                         </div>
                     </div>
                 </div>
-                <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
-                    Add</Button
-                >
+                <div class="flex gap-4">
+                    <button
+                        type="submit"
+                        @click="isActivityDraft = true"
+                        class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white"
+                    >
+                        Draft
+                    </button>
+
+                    <button
+                        type="submit"
+                        @click="isActivityDraft = false"
+                        class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white"
+                    >
+                        Publish
+                    </button>
+                </div>
             </div>
         </form>
     </Modal>
