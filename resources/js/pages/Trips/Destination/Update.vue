@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
+import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
@@ -199,12 +200,11 @@ const saveNote = (note) => {
 <template>
     <Layout>
         <Header />
-        <main class="flex h-full relative">
+        <main class="">
             <AsideMenu />
-
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
-                <div class="max-w-[1200px] ml-auto mr-auto">
-                    <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]   p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                    <div class="text-left ">
                         <form @submit.prevent="updateDestination" v-if="loaded">
                             <div>
                                 <input
@@ -437,21 +437,21 @@ const saveNote = (note) => {
                             <div class="border-b border-base-20 my-8"></div>
 
                             <div class="flex gap-4">
-                                <button
+                                <ButtonOutlinePrimary
                                     type="submit"
                                     @click="isDestinationDraft = true"
-                                    class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white"
+                                    class="py-[7px] px-6"
                                 >
                                     Draft
-                                </button>
+                                </ButtonOutlinePrimary>
 
-                                <button
+                                <Button
                                     type="submit"
                                     @click="isDestinationDraft = false"
-                                    class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white"
+                                    class="py-[7px] px-6"
                                 >
                                     Publish
-                                </button>
+                                </Button>
                             </div>
                         </form>
                     </div>

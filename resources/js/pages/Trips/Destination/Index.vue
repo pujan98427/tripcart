@@ -58,14 +58,12 @@ function addDestination() {
 
 <template>
     <Layout>
-
-        <main class="flex h-full relative">
+        <Header />
+        <main class="">
             <AsideMenu />
-            <div class="flex-1 h-full">
-                <Header  class="border-l border-[#f4f4f4] justify-end"/>
-                <section class="pl-8  relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
-                        <div class="bg-white  rounded-lg p-8">
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                       
                             <div class=" flex items-center justify-between">
                                 <h1 class="inline-flex items-center gap-2">Destinations
                                     <span
@@ -149,8 +147,10 @@ function addDestination() {
                                                 </td>
 
                                                 <td class="px-6 py-4 text-sm   ">
-                                                    <span class="line-clamp-2">
-                                                        {{ destination.is_active == true ? 'Active' : 'Inactive' }}
+                                                    <span class="inline-block text-xs font-medium px-3 py-0.5  rounded-2xl capitalize "
+                                                    :class="destination.is_active == true ? 'text-primary-100 bg-primary-10' : 'bg-red-100 text-red-800'"
+                                                    >
+                                                        {{ destination.is_active == true ? 'Active ' : 'Inactive ' }}
                                                     </span>
 
                                                 </td>
@@ -222,9 +222,12 @@ function addDestination() {
 
                                                     <td class="px-6 py-4 text-sm hoverElement relative">
 
-                                                        <span class="line-clamp-2">
-                                                            {{ child.is_active == true ? 'Active' : 'Inactive' }}
-                                                        </span>
+                                                       
+                                                        <span class="inline-block text-xs font-medium px-3 py-0.5  rounded-2xl capitalize "
+                                                    :class="child.is_active == true ? 'text-primary-100 bg-primary-10' : 'bg-red-100 text-red-800'"
+                                                    >
+                                                    {{ child.is_active == true ? 'Active ' : 'Inactive ' }}
+                                                    </span>
 
                                                     </td>
 
@@ -270,7 +273,7 @@ function addDestination() {
                                 </table>
                             </div>
 
-                        </div>
+                   
                     </div>
                     <!-- <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
                     <div class="mt-4 border-t border-base-20"></div>
@@ -336,7 +339,7 @@ function addDestination() {
 
                 </Modal> -->
                 </section>
-            </div>
+    
 
         </main>
     </Layout>
