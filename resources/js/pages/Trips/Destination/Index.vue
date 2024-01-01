@@ -11,6 +11,7 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import { useRouter } from 'vue-router';
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -86,31 +87,34 @@ function addDestination() {
                                     <thead class="w-full">
                                         <tr class="rounded-t-2xl bg-gray-25">
                                             <th
-                                                class="px-6 py-3 border-b rounded-t-2xl  border-gray-200 text-base-70  text-left font-normal text-xs">
+                                                class="px-6 py-3 border-b rounded-t-2xl  border-gray-200 text-base-70  text-left font-medium text-xs">
                                                 <span class="mr-3 inline-block">
                                                     <input class="hidden select-all-checkbox" type="checkbox" />
                                                     <label for="selectSubmissionBulk"
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                                 </span>
 
-                                                <span class="align-middle">Destinations</span>
+                                                <span class="align-middle inline-flex items-center gap-1">Destinations <span class="inline-block">
+                                                        <ArrowDownSvg />
+                                                    </span>
+                                                </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs ">
+                                                class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs ">
                                                 Description
                                             </th>
 
                                             <th
-                                                class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs ">
+                                                class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs ">
                                                 Status
                                             </th>
 
                                             <th
-                                                class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center">
+                                                class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-medium text-xs text-center">
                                                 Trip
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs">
+                                                class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-medium text-xs">
                                                 Actions
                                             </th>
                                         </tr>
