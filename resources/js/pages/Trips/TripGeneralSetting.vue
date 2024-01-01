@@ -811,7 +811,11 @@ const saveDescriptionNote = (note) => {
                                 multiple
                                 taggable
                                 placeholder="select trip activities"
-                            ></v-select>
+                            >
+                                <template #append>
+                                    <Button>Your Button</Button>
+                                </template>
+                            </v-select>
                             <ValidationError
                                 :errors="validationErrors.activities"
                             />
