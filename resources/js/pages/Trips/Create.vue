@@ -64,10 +64,9 @@ function showNextComponent(menu: string) {
             </aside>
 
             <section class="h-auto transition-all duration-100 ease-in-out pl-[265px]">
-                <div v-if="customizeField">
-                    <Transition name="fade"  
-                    >
-                        <component :is="customizeField" @saved="showNextComponent" ></component>
+                <div v-if="customizeField" class="transition-all duration-100">
+                    <Transition name="fade">
+                        <component :is="customizeField" @saved="showNextComponent"></component>
                     </Transition>
                 </div>
             </section>

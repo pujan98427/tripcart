@@ -50,8 +50,9 @@ function toggleHandler(index) {
             <div class="mt-14 space-y-10">
                 <template v-for="(item, index) in navigation" :key="item.name">
 
-                    <TransitionGroup name="bounce" >
-                        <div class="shadow-4 relative px-6 pt-10 pb-6 rounded-2xl" v-if="item.current">
+                    <TransitionGroup name="fency-fade">
+                        <div class="shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl"
+                            v-if="item.current">
                             <span
                                 class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
                                 Instant Confirmation</span>
