@@ -20,23 +20,28 @@ const model = ref([
                 to: '/dashboard',
                 root: false,
             },
-            {
-                label: 'Destinations',
-                icon: DestinationSvg,
-                to: '/trip-destinations',
-                root: false,
-            },
-            {
-                label: 'Activities',
-                icon: ActivitiesSvg,
-                to: '/trip-activities',
-                root: false,
-            },
         ],
     },
     {
         label: '',
         items: [
+        {
+                label: 'Trip',
+                icon: TripSvg,
+                items: [
+                    {
+                        label: 'Add New',
+                        icon: false,
+                        to: '/trips/create',
+                    },
+                    {
+                        label: 'All Trips',
+                        icon: false,
+                        to: '/trips',
+                    },
+                    
+                ],
+            },
 
             {
                 label: 'Trip Settings',
@@ -69,6 +74,7 @@ const model = ref([
                     },
                 ],
             },
+           
             {
                 label: 'Booking',
                 icon: DashboardSvg,

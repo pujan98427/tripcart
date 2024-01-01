@@ -27,8 +27,8 @@ const logoHeight = computed<number>(() => {
 </script>
 
 <template>
-    <div class="coach-branding" v-once>
-        <h1 class="coach-branding__logo text-5xl">
+    <div class="" v-once>
+        <h1 class=" text-5xl">
             <router-link :to="props.location" class="inline-block"
                 ><img
                     :width="logoWidth"
