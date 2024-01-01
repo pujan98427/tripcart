@@ -10,6 +10,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import { useRouter } from "vue-router";
 
 const toast = createToaster();
@@ -57,13 +58,12 @@ function addActivity() {
 
 <template>
     <Layout>
-        <main class="flex h-full relative">
+        <Header />
+        <main class="">
             <AsideMenu />
-            <div class="flex-1 h-full">
-                <Header  class="border-l border-[#f4f4f4] justify-end"/>
-                <section class="pl-8  relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
-                        <div class="bg-white  rounded-lg p-8">
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                       
                             <div class=" flex items-center justify-between">
                                 <h1 class="inline-flex items-center gap-2">Activities
                                     <span
@@ -97,10 +97,10 @@ function addActivity() {
                                                     class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
-
-                                            <span class="align-middle"
-                                            >Activities</span
-                                            >
+                                            <span class="align-middle inline-flex items-center gap-1">Activities <span class="inline-block">
+                                                        <ArrowDownSvg />
+                                                    </span>
+                                                </span>
                                         </th>
                                         <th
                                             class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs "
@@ -177,10 +177,12 @@ function addActivity() {
                                                 class="px-6 py-4 text-sm   "
 
                                             >
-                                                <span class="line-clamp-2"
-                                                >
-                                                    {{activity.is_active == true ? 'Active' : 'Inactive'}}
-                                                </span>
+                                                
+                                                <span class="inline-block text-xs font-medium px-3 py-0.5  rounded-2xl capitalize "
+                                                    :class="activity.is_active == true ? 'text-primary-100 bg-primary-10' : 'bg-red-100 text-red-800'"
+                                                    >
+                                                        {{ activity.is_active == true ? 'Active ' : 'Inactive ' }}
+                                                    </span>
 
                                             </td>
 
@@ -226,10 +228,10 @@ function addActivity() {
                                     </tbody>
                                 </table>
                             </div>
-                        </div>
+                     
                     </div>
             </section>
-            </div>
+         
         </main>
     </Layout>
 </template>
