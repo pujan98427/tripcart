@@ -28,6 +28,7 @@ class Trip extends Model implements HasMedia
         'video_url',
         'itinerary_title',
         'user_id',
+        'difficulty_level_id',
         'initial_factory'
     ];
 
