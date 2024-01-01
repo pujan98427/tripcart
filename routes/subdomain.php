@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Organization\HomeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,7 +11,5 @@ use Illuminate\Support\Facades\Route;
 
 $domain = env('HOSTING_DOMAIN');
 Route::group(['domain' => "{account}.$domain"], function () {
-    Route::get('/', function ($account) {
-        return $account;
-    });
+    Route::get('/', [HomeController::class, 'index']);
 });
