@@ -74,10 +74,10 @@ const expandItinerary = ref(false);
 
                                     </div>
                                     <button
-                                        class="absolute bottom-6 right-20  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 "
+                                        class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 "
                                         @click="toggler = !toggler">
                                         <span>
-                                            10
+                                            +10
                                         </span>
                                         photos
                                     </button>
