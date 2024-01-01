@@ -5,7 +5,6 @@ import Editor from '@/components/Editor.vue';
 import Input from '@/components/Input.vue';
 import Modal from '@/components/Modal.vue';
 import SelectField from '@/components/SelectField.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
 import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
@@ -809,25 +808,25 @@ const saveDescriptionNote = (note) => {
                                 clearable
                                 selectOnTab
                                 multiple
-                                taggable
+                                :appendToBody="true"
                                 placeholder="select trip activities"
                             >
-                                <template #append>
-                                    <Button>Your Button</Button>
+                                <template #list-footer>
+                                    <div class="custom-dropdown-footer">
+                                        <Button
+                                            classes="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            @click="toggleActivityModal"
+                                        >
+                                            <!--                        Plus Icon to be added-->
+                                            Add New Actitvity
+                                        </Button>
+                                    </div>
                                 </template>
                             </v-select>
                             <ValidationError
                                 :errors="validationErrors.activities"
                             />
                         </div>
-
-                        <button
-                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                            @click="toggleActivityModal"
-                        >
-                            <!--                        Plus Icon to be added-->
-                            Add New Actitvity
-                        </button>
                     </div>
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -847,22 +846,24 @@ const saveDescriptionNote = (note) => {
                                 :options="difficultyLevelsData"
                                 clearable
                                 selectOnTab
-                                taggable
                                 placeholder="Select difficulty level"
-                            ></v-select>
+                            >
+                                <template #list-footer>
+                                    <div class="custom-dropdown-footer">
+                                        <Button
+                                            classes="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            @click="toggleDifficultyModal"
+                                        >
+                                            <!--                        Plus Icon to be added-->
+                                            Add New Difficulty
+                                        </Button>
+                                    </div>
+                                </template>
+                            </v-select>
                             <ValidationError
                                 :errors="validationErrors.difficulty_level"
                             />
                         </div>
-
-                        <button
-                            type="button"
-                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                            @click="toggleDifficultyModal"
-                        >
-                            <!--                        Plus Icon to be added-->
-                            Add New Difficulty
-                        </button>
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -1384,3 +1385,7 @@ const saveDescriptionNote = (note) => {
         ></DifficultyCreateModal>
     </Modal>
 </template>
+<style scoped>
+.custom-dropdown-footer {
+}
+</style>
