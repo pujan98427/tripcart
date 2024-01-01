@@ -31,7 +31,7 @@ defineEmits(['update:icon']);
                 <span>{{option.label}}</span>
             </div>
         </template>
-        <template #option="option">
+        <template #option="option" >
             <i :class="`fas fa-${option.label}`"></i>
         </template>
     </v-select>

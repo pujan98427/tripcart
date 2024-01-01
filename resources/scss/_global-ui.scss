@@ -626,6 +626,7 @@ option[disabled]:not([value="null"]) {
 
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #31B4C4;
+    @apply overflow-x-hidden;
 
     li {
         @apply text-sm font-medium;
