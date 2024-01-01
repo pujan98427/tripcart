@@ -4,7 +4,6 @@ import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
@@ -216,20 +215,6 @@ const saveNote = (note) => {
                                         </div>
                                     </div>
 
-                                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                                        <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
-                                                Status
-                                            </label>
-                                            <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
-                                            </span>
-                                        </div>
-
-                                        <SwitchToggle v-model="formData.is_active" />
-
-                                        <ValidationError :errors="validationErrors.is_active" />
-                                    </div>
                                     <div class="">
                                         <div class="basis-[165px] inline-flex items-center gap-1.5">
                                             <label for="email_address" class="text-sm font-semibold text-base-500">

@@ -3,7 +3,7 @@ import Button from '@/components/Button.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
+import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
@@ -22,6 +22,7 @@ const slug = ref(null);
 const btnText = ref('Create');
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
+const isActivityDraft = ref(false);
 
 interface FormDataInterface {
     name: string;
@@ -100,23 +101,39 @@ const fetchActivity = (slug: string): void => {
 };
 
 const createActivity = (): void => {
-    axios
-        .post('/api/v1/trip/activities', formData.value)
-        .then((response: AxiosResponse) => {
-            toast.success('Activity created successfully');
-            router.push({ name: 'activity' });
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response.data.errors;
-            }
-        });
+    const form = new FormData();
+    form.append('name', formData.value.name);
+    form.append('slug', formData.value.slug);
+    form.append('description', JSON.stringify(formData.value.description));
+    form.append('is_active', isActivityDraft.value ? '0' : '1');
+
+    axios({
+        method: 'POST',
+        url: '/api/v1/trip/activities',
+        data: form,
+        headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    .then((response: AxiosResponse) => {
+        toast.success('Activity created successfully');
+        router.push({ name: 'activity' });
+    })
+    .catch((error: AxiosError) => {
+        if (error.response?.status === 422) {
+            // @ts-expect-error
+            validationErrors.value = error.response.data.errors;
+        }
+    });
 };
 
 const updateActivity = (): void => {
+    const form = new FormData();
+    form.append('name', formData.value.name);
+    form.append('slug', formData.value.slug);
+    form.append('description', JSON.stringify(formData.value.description));
+    form.append('is_active', isActivityDraft.value ? '0' : '1');
+
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, formData.value)
+        .put(`/api/v1/trip/activities/${slug.value}`, form)
         .then((response: AxiosResponse) => {
             toast.success('Activity updated successfully');
             router.push({ name: 'activity' });
@@ -144,12 +161,11 @@ const saveNote = (note) => {
 
 <template>
     <Layout>
-        <main class="flex h-full relative">
+        <Header />
+        <main class="">
             <AsideMenu />
-            <div class="flex-1 h-full">
-                <Header class="border-l border-[#f4f4f4] justify-end" />
-                <section class="pl-8 relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]   p-8  bg-white  ml-auto laptop-xl:mx-auto">
                         <div
                             class="text-left shadow-3 bg-white p-8 rounded-2xl"
                         >
@@ -212,28 +228,6 @@ const saveNote = (note) => {
                                                     "
                                                 />
                                             </div>
-                                        </div>
-                                        <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
-                                        >
-                                            <div
-                                                class="basis-[165px] inline-flex items-center gap-1.5"
-                                            >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
-                                                >
-                                                    Status
-                                                </label>
-                                                <span
-                                                    class="inline-block text-base-50"
-                                                >
-                                                    <HelpToolSvg />
-                                                </span>
-                                            </div>
-                                            <SwitchToggle
-                                                v-model="formData.is_active"
-                                            />
                                         </div>
                                         <div class="">
                                             <div
@@ -338,17 +332,21 @@ const saveNote = (note) => {
 
                                 <div class="border-b border-base-20 my-8"></div>
 
-                                <Button
-                                    @click.prevent="clickHandler"
-                                    classes="py-[11px] px-6 mt-8"
-                                >
-                                    {{ btnText }} Activity
-                                </Button>
+                                <div class="flex gap-4">
+
+                                    <ButtonOutlinePrimary type="submit" @click="isActivityDraft = true"
+                                        class="py-[7px] px-6">
+                                        Draft
+                                    </ButtonOutlinePrimary>
+
+                                    <Button type="submit" @click="isActivityDraft = false" class="py-[7px] px-6">
+                                        Publish
+                                    </Button>
+                                </div>
                             </form>
                         </div>
                     </div>
                 </section>
-            </div>
         </main>
     </Layout>
 </template>
