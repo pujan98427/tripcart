@@ -89,7 +89,7 @@ onMounted(() => {
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -115,7 +115,7 @@ onMounted(() => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -147,7 +147,7 @@ onMounted(() => {
 
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -173,7 +173,7 @@ onMounted(() => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"

@@ -70,7 +70,7 @@ const steps = [
                 style="display: none"
             >
                 <div
-                    class="p-4 h-48 bg-gray-50 flex justify-center items-center border border-dashed border-gray-200 rounded-xl dark:bg-gray-800 dark:border-gray-700"
+                    class="p-4 h-48 bg-gray-50 flex justify-center items-center border border-dashed border-base-20 rounded-xl dark:bg-gray-800 dark:border-gray-700"
                 >
                     <h3 class="text-gray-500">Second content</h3>
                 </div>
@@ -85,7 +85,7 @@ const steps = [
                 style="display: none"
             >
                 <div
-                    class="p-4 h-48 bg-gray-50 flex justify-center items-center border border-dashed border-gray-200 rounded-xl dark:bg-gray-800 dark:border-gray-700"
+                    class="p-4 h-48 bg-gray-50 flex justify-center items-center border border-dashed border-base-20 rounded-xl dark:bg-gray-800 dark:border-gray-700"
                 >
                     <h3 class="text-gray-500">Third content</h3>
                 </div>

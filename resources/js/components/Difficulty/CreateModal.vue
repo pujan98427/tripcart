@@ -86,7 +86,7 @@ const computeIcon = (label): void => {
         <div class="space-y-4 mt-8">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="title"
                         class="text-sm font-semibold text-base-500"
@@ -105,7 +105,7 @@ const computeIcon = (label): void => {
                 </div>
             </div>
             <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="icon"
                         class="text-sm font-semibold text-base-500"
@@ -146,7 +146,7 @@ const computeIcon = (label): void => {
             <!-- field -->
 
             <div class="">
-                <div class="basis-[165px] inline-flex items-center gap-1.5">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="description"
                         class="text-sm font-semibold text-base-500"

@@ -79,13 +79,13 @@ function addActivity() {
                                 </ButtonOutline>
                             </div>
                             <div
-                                class="text-left bg-white mt-8 border border-gray-200 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                                class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
 
                                 <table class="w-full rounded-lg">
                                     <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-gray-25">
+                                    <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl  border-gray-200 text-base-70  text-left font-normal text-xs"
+                                            class="px-6 py-3 border-b rounded-t-2xl  border-base-20 text-base-70  text-left font-normal text-xs"
                                         >
                                             <span class="mr-3 inline-block">
                                                 <input
@@ -103,25 +103,25 @@ function addActivity() {
                                                 </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs "
+                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
                                         >
                                             Description
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs "
+                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
                                         >
                                             Status
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center"
+                                            class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs text-center"
 
                                         >
                                             Trip
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs"
+                                            class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs"
                                         >
                                             Actions
                                         </th>

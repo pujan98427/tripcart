@@ -19,12 +19,9 @@ const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const slug = ref(null);
-const btnText = ref('Create');
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
-const isActivityDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
-
 interface FormDataInterface {
     name: string;
     slug: string;
@@ -57,7 +54,6 @@ onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
     if (typeof slug.value != 'undefined') {
-        btnText.value = 'Update';
         fetchActivity(slug.value);
     } else {
         loaded.value = true;
@@ -72,18 +68,12 @@ const generateSlug = (name) => {
         .replace(/[^a-z0-9-]/g, '');
 };
 
-if (loaded.value == true) {
     watch(
         () => formData.value.name,
         debounce((newName) => {
             formData.value.slug = generateSlug(newName);
         }, 600),
     );
-}
-
-const clickHandler = computed(() => {
-    return btnText.value == 'Update' ? updateActivity : createActivity;
-});
 
 const fetchActivity = (slug: string): void => {
     loaded.value = false;
@@ -102,42 +92,27 @@ const fetchActivity = (slug: string): void => {
 };
 
 const createActivity = (): void => {
-    const form = new FormData();
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', isActivityDraft.value ? '0' : '1');
-
-    axios({
-        method: 'POST',
-        url: '/api/v1/trip/activities',
-        data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
-    })
+    formData.value.description = JSON.stringify(formData.value.description);
+    axios
+        .post('/api/v1/trip/activities', { ...formData.value })
         .then((response: AxiosResponse) => {
-            toast.success('Activity created successfully');
-            router.push({ name: 'activity' });
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response.data.errors;
-            }
-        });
+        toast.success('Activity created successfully');
+        router.push({ name: 'activity' });
+    })
+    .catch((error: AxiosError) => {
+        if (error.response?.status === 422) {
+            // @ts-expect-error
+            validationErrors.value = error.response.data.errors;
+        }
+    });
 };
 
 const updateActivity = (): void => {
-    const form = new FormData();
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', isActivityDraft.value ? '0' : '1');
-
+    formData.value.description = JSON.stringify(formData.value.description);
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, form)
+        .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success('Activity updated successfully');
-            router.push({ name: 'activity' });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -158,6 +133,14 @@ const fetchSeo = (): void => {
 const saveNote = (note) => {
     formData.value.description = note;
 };
+
+const getFormName = () =>{
+    if(typeof route.params.slug != 'undefined'){
+        updateActivity();
+    } else{
+        createActivity();
+    }
+}
 </script>
 
 <template>
@@ -165,24 +148,24 @@ const saveNote = (note) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
-                >
-                    <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
-                        <form @submit.prevent="createActivity" v-if="loaded">
-                            <div>
-                                <input
-                                    type="text"
-                                    class="text-4xl text-base-100 font-medium p-1 w-full"
-                                    placeholder="Activity Name"
-                                    v-model="formData.name"
-                                />
-                                <ValidationError
-                                    :errors="validationErrors.name"
-                                />
-                            </div>
-                            <div class="border-b border-base-20 pt-4"></div>
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px]   p-8  bg-white  ml-auto laptop-xl:mx-auto">
+                            <form
+                                @submit.prevent="getFormName"
+                                v-if="loaded"
+                            >
+                                <div>
+                                    <input
+                                        type="text"
+                                        class="text-4xl text-base-100 font-medium p-1 w-full"
+                                        placeholder="Activity Name"
+                                        v-model="formData.name"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.name"
+                                    />
+                                </div>
+                                <div class="border-b border-base-20 pt-4"></div>
 
                             <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
@@ -190,7 +173,7 @@ const saveNote = (note) => {
                                         class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -226,7 +209,7 @@ const saveNote = (note) => {
                                     </div>
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -255,7 +238,7 @@ const saveNote = (note) => {
                                     <!-- field  -->
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -328,25 +311,18 @@ const saveNote = (note) => {
                             <div class="border-b border-base-20 my-8"></div>
 
                             <div class="flex gap-4">
-                                <ButtonOutlinePrimary
-                                    type="submit"
-                                    @click="isActivityDraft = true"
-                                    class="py-[7px] px-6"
-                                >
-                                    Draft
-                                </ButtonOutlinePrimary>
 
-                                <Button
-                                    type="submit"
-                                    @click="isActivityDraft = false"
-                                    class="py-[7px] px-6"
-                                >
-                                    Publish
-                                </Button>
-                            </div>
-                        </form>
+                                    <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
+                                        class="py-[7px] px-6">
+                                        Draft
+                                    </ButtonOutlinePrimary>
+
+                                    <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
+                                        Publish
+                                    </Button>
+                                </div>
+                            </form>
                     </div>
-                </div>
             </section>
         </main>
     </Layout>
