@@ -171,7 +171,7 @@ const computeIcon = (label):void=>{
                                         Icon
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs  lg:w-[527px]">
+                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs  lg:w-[450px]">
                                         Description
                                     </th>
 
