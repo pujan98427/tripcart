@@ -29,7 +29,7 @@ class DifficultyController extends Controller
             ], [
                 'title' => $difficulty_level['title'],
                 'slug' => $difficulty_level['slug'] ?: Str::slug($difficulty_level['title']),
-                'icon' => $difficulty_level['icon'],
+                'icon' => $difficulty_level['icon']['IconName'],
                 'description' => $difficulty_level['description'],
                 'user_id' => auth()->user()->id
             ]);
@@ -65,7 +65,7 @@ class DifficultyController extends Controller
             'slug' => Str::slug($request->title),
             'title' => $request->title,
             'description' => $request->description,
-            'icon' => $request->icon,
+            'icon' => $request->icon['IconName'],
             'user_id' => auth()->user()->id,
         ]);
         return ApiResponse::success([

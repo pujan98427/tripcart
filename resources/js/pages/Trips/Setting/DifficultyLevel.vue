@@ -6,13 +6,13 @@ import Input from '@/components/Input.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EasyIconSvg from '@/svgs/EasyIconSvg.vue'
-import MediumIconSvg from '@/svgs/MediumIconSvg.vue'
-import HardIconSvg from '@/svgs/HardIconSvg.vue'
-import ChallengingIconSvg from '@/svgs/ChallengingIconSvg.vue'
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
+import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
+import ChallengingIconSvg from '@/svgs/ChallengingIconSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import EasyIconSvg from '@/svgs/EasyIconSvg.vue';
+import HardIconSvg from '@/svgs/HardIconSvg.vue';
+import MediumIconSvg from '@/svgs/MediumIconSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
@@ -123,8 +123,23 @@ const  selectDifficultyIcon = ref(
         },
     ]
 
-    
+
 )
+const computeIcon = (label):void=>{
+    switch (label) {
+        case 'Easy':
+            return EasyIconSvg;
+        case 'Medium':
+            return MediumIconSvg;
+        case 'Hard':
+            return HardIconSvg;
+        case 'Challenging':
+            return ChallengingIconSvg;
+        default:
+        return EasyIconSvg;
+            break;
+    }
+}
 </script>
 <template>
     <Layout>
@@ -185,13 +200,12 @@ const  selectDifficultyIcon = ref(
 
                                         <td class="px-6 py-4 text-sm">
                                             
-                                            <v-select :options="selectDifficultyIcon"  class="w-full" v-model="difficultyLevel.icon" clearable select-on-tab
-                                                taggable 
-                                               >
+                                            <v-select :options="selectDifficultyIcon"  class="w-full" v-model="difficultyLevel.icon" clearable select-on-tab>
                                                 <template #selected-option="option">
                                                     <div class="flex gap-1.5 items-center">
-                                                        <component :is="option.__icon"  class="opacity-60"/>
-                                                        <span >{{ option.IconName }}</span>
+
+                                                        <component :is="computeIcon(option.label)"  class="opacity-60"/>
+                                                        <span>{{ option.label?option.label:option.IconName }}</span>
                                                     </div>
                                                 </template>
                                                 <template #option="option">

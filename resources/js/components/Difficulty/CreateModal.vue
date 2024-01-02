@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { ref } from 'vue';
-import { createToaster } from '@/toast';
 import Button from '@/components/Button.vue';
 import Input from '@/components/Input.vue';
 import ValidationError from '@/components/ValidationError.vue';
+import ChallengingIconSvg from '@/svgs/ChallengingIconSvg.vue';
+import EasyIconSvg from '@/svgs/EasyIconSvg.vue';
+import HardIconSvg from '@/svgs/HardIconSvg.vue';
+import MediumIconSvg from '@/svgs/MediumIconSvg.vue';
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { ref } from 'vue';
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
 const toast = createToaster();
 
 interface DifficultyInterface {
@@ -39,6 +45,39 @@ const saveDifficulty = () => {
             difficultyError.value = error.response.data.errors;
             toast.error('Error while storing Difficulty Level');
         });
+};
+const selectDifficultyIcon = ref([
+    {
+        IconName: 'Easy',
+        __icon: EasyIconSvg,
+    },
+    {
+        IconName: 'Medium',
+        __icon: MediumIconSvg,
+    },
+    {
+        IconName: 'Hard',
+        __icon: HardIconSvg,
+    },
+    {
+        IconName: 'Challenging',
+        __icon: ChallengingIconSvg,
+    },
+]);
+const computeIcon = (label): void => {
+    switch (label) {
+        case 'Easy':
+            return EasyIconSvg;
+        case 'Medium':
+            return MediumIconSvg;
+        case 'Hard':
+            return HardIconSvg;
+        case 'Challenging':
+            return ChallengingIconSvg;
+        default:
+            return EasyIconSvg;
+            break;
+    }
 };
 </script>
 <template>
@@ -75,13 +114,33 @@ const saveDifficulty = () => {
                     >
                 </div>
                 <div class="flex-1">
-                    <select v-model="formData.icon">
-                        <option value="easy-icon">Easy</option>
-                        <option value="medium-icon">Medium</option>
-                        <option value="hard-icon">Hard</option>
-                        <option value="challenging-icon">Challenging</option>
-                    </select>
-                    <ValidationError :errors="difficultyError.title" />
+                    <v-select
+                        :options="selectDifficultyIcon"
+                        class="w-full"
+                        v-model="formData.icon"
+                        clearable
+                        select-on-tab
+                    >
+                        <template #selected-option="option">
+                            <div class="flex gap-1.5 items-center">
+                                <component
+                                    :is="computeIcon(option.label)"
+                                    class="opacity-60"
+                                />
+                                <span>{{ option.label?option.label:option.IconName }}</span>
+                            </div>
+                        </template>
+                        <template #option="option">
+                            <span class="flex items-center gap-1.5">
+                                <component
+                                    :is="option.__icon"
+                                    class="opacity-60"
+                                />
+                                <span>{{ option.IconName }}</span>
+                            </span>
+                        </template>
+                    </v-select>
+                    <ValidationError :errors="difficultyError.icon" />
                 </div>
             </div>
             <!-- field -->

@@ -1,14 +1,14 @@
 <script setup>
 import AppMenuItem from '@/layouts/aside/components/AppMenuItem.vue';
+import ActivitiesSvg from '@/svgs/ActivitiesSvg.vue';
+import AppearanceSvg from '@/svgs/AppearanceSvg.vue';
+import BookingSvg from '@/svgs/BookingSvg.vue';
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import DestinationSvg from '@/svgs/DestinationSvg.vue';
-import ActivitiesSvg from '@/svgs/ActivitiesSvg.vue';
-import TripSvg from '@/svgs/TripSvg.vue';
-import BookingSvg from '@/svgs/BookingSvg.vue';
 import IntegrationSvg from '@/svgs/IntegrationSvg.vue';
-import AppearanceSvg from '@/svgs/AppearanceSvg.vue';
-import SiteSettingsSvg from '@/svgs/SiteSettingsSvg.vue';
 import SettingSvg from '@/svgs/SettingSvg.vue';
+import SiteSettingsSvg from '@/svgs/SiteSettingsSvg.vue';
+import TripSvg from '@/svgs/TripSvg.vue';
 import { ref } from 'vue';
 
 const model = ref([
