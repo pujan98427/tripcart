@@ -25,7 +25,6 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
-// import Editor from '@/components/Editor.vue';
 
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
@@ -81,7 +80,7 @@ interface createDestinationInterface {
     is_active: boolean;
     slug: string;
     parent_id?: string | number | null;
-    description: string;
+    description: object;
     image: string | null;
 }
 
@@ -97,7 +96,7 @@ interface createActivityInterface {
     name: string;
     slug: string;
     is_active: boolean;
-    description: string;
+    description: object;
     image: string | null;
 }
 
@@ -428,6 +427,7 @@ const createDestination = (): void => {
             newDestinationModal.value = false;
             destinationFormData.value = [];
             getParentAndChildDestinations();
+            fetchParentDestinations();
             toast.success('Destination created successfully');
         })
         .catch((error: AxiosError) => {
@@ -521,6 +521,10 @@ const saveNote = (note) => {
 
 const saveDescriptionNote = (note) => {
     destinationFormData.value.description = note;
+};
+
+const saveActivityNote = (note) => {
+    activityFormData.value.description = note;
 };
 </script>
 
@@ -779,7 +783,7 @@ const saveDescriptionNote = (note) => {
                 Description</label>
         </div>
 
-        
+
 
         <!-- <Input
                 type="text"
@@ -854,13 +858,11 @@ const saveDescriptionNote = (note) => {
                         </label>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                        <!--                            <Editor-->
-                        <!--                                :note="destinationFormData.description"-->
-                        <!--                                class=""-->
-                        <!--                                @save-note="saveDescriptionNote"-->
-                        <!--                            />-->
-                        <textarea class="w-full border border-base-20 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            v-model="destinationFormData.description"></textarea>
+                        <Editor
+                            :note="destinationFormData.description"
+                            class=""
+                            @save-note="saveDescriptionNote"
+                        />
                     </div>
                 </div>
 
@@ -960,13 +962,11 @@ const saveDescriptionNote = (note) => {
                         </label>
                     </div>
                     <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                        <!--                            <Editor-->
-                        <!--                                :note="destinationFormData.description"-->
-                        <!--                                class=""-->
-                        <!--                                @save-note="saveDescriptionNote"-->
-                        <!--                            />-->
-                        <textarea class="w-full border border-base-20 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            v-model="activityFormData.description"></textarea>
+                        <Editor
+                            :note="activityFormData.description"
+                            class=""
+                            @save-note="saveActivityNote"
+                        />
                         <ValidationError :errors="activityValidationErrors.description" />
                     </div>
                 </div>
