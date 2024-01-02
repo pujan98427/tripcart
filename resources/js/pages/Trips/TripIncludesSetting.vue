@@ -78,13 +78,13 @@ onMounted(() => {
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2 p-8">
+        <div class="  ">
             <form @submit.prevent="createIncludeExcludes">
                 <div class=" ">
-                    <h2 class="text-xl text-base-90 mb-4">
+                    <h2 class="text-xl text-base-90 ">
                         Includes & Excludes
                     </h2>
-                    <div class="border-b border-base-20 mb-4"></div>
+                    <div class="border-b border-base-20 mt-4 mb-6"></div>
                 </div>
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -126,7 +126,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <div
-                                class="border border-base-30 rounded-lg p-6 min-h-[230px]"
+                                class="  min-h-[230px]"
                             >
                                 <Editor
                                     :node="includesExcludes.includes_list"
@@ -184,7 +184,7 @@ onMounted(() => {
                         </div>
                         <div class="flex-1">
                             <div
-                                class="border border-base-30 rounded-lg p-6 min-h-[230px]"
+                                class=" min-h-[230px]"
                             >
                                 <Editor
                                     :note="includesExcludes.excludes_list"

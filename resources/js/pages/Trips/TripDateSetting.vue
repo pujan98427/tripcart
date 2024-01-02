@@ -72,9 +72,8 @@ const { dates }: Array<DateInterface> = storeToRefs(useTrip);
 const datesError = ref<DateErrorInterface>({});
 
 function __formatFromDatepicker(selectedDate: Date): string {
-    return `${selectedDate.getFullYear()}-${
-        selectedDate.getMonth() + 1
-    }-${selectedDate.getDate()}`;
+    return `${selectedDate.getFullYear()}-${selectedDate.getMonth() + 1
+        }-${selectedDate.getDate()}`;
 }
 
 function __formatLocalDate(selectedDate: string): string {
@@ -178,7 +177,7 @@ function warningIfRepeatDateExceeds(
 
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
+        <div class="">
             <div class=" ">
                 <h2 class="text-xl text-base-90 mb-4">Departure Dates</h2>
                 <div class="border-b border-base-20 mb-6"></div>
@@ -187,35 +186,19 @@ function warningIfRepeatDateExceeds(
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Starting Dates</label
-                        >
+                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                            Starting Dates</label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <vue-date-picker
-                            :min-date="new Date()"
-                            placeholder="Select starting date..."
-                            :enable-time-picker="false"
-                            class="w-full max-w-[336px]"
-                            v-model="localDate"
-                            format="yyyy-MM-dd"
-                            @update:model-value="createDate"
-                        />
+                        <vue-date-picker :min-date="new Date()" placeholder="Select starting date..."
+                            :enable-time-picker="false" class="w-full max-w-[336px]" v-model="localDate" format="yyyy-MM-dd"
+                            @update:model-value="createDate" />
                     </div>
                 </div>
                 <!-- field -->
                 <template v-if="dates.length">
-                    <div
-                        class="flex items-start gap-4"
-                        v-for="(date, index) in dates"
-                        :key="index"
-                    >
-                        <div
-                            class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                        >
+                    <div class="flex items-start gap-4" v-for="(date, index) in dates" :key="index">
+                        <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5">
                             <Accordion>
                                 <template #AccodionTitle>
                                     <RadioToggle class="gap-3">
@@ -230,253 +213,126 @@ function warningIfRepeatDateExceeds(
                                     <div class="space-y-6">
                                         <!-- field -->
                                         <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
-                                            >
-                                                <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                                >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
-                                                        >Starting Dates</label
-                                                    >
+                                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                    <label for="email_address"
+                                                        class="text-sm font-semibold text-base-500">Starting Dates</label>
                                                 </div>
-                                                <div
-                                                    class="flex items-center gap-1.5 flex-1"
-                                                >
-                                                    <vue-date-picker
-                                                        :min-date="new Date()"
-                                                        :placeholder="
-                                                            date.startingDate
-                                                        "
-                                                        :enable-time-picker="
-                                                            false
-                                                        "
-                                                        class="w-full max-w-[336px]"
-                                                        v-model="
-                                                            date.startingDate
-                                                        "
-                                                        format="yyyy-MM-dd"
-                                                        @update:model-value="
-                                                            (date: Date) =>
-                                                                formatSelectedDate(
-                                                                    date,
-                                                                    index,
-                                                                )
-                                                        "
-                                                    />
+                                                <div class="flex items-center gap-1.5 flex-1">
+                                                    <vue-date-picker :min-date="new Date()" :placeholder="date.startingDate
+                                                        " :enable-time-picker="false
+        " class="w-full max-w-[336px]" v-model="date.startingDate
+        " format="yyyy-MM-dd" @update:model-value="(date: Date) =>
+            formatSelectedDate(
+                date,
+                index,
+            )
+        " />
                                                 </div>
                                             </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'startingDate',
-                                                    )
-                                                "
-                                            />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'startingDate',
+                                            )
+                                                " />
                                         </div>
                                         <!-- field -->
                                         <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
-                                            >
-                                                <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                                >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
-                                                    >
-                                                        No. of Pax</label
-                                                    >
+                                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                        No. of Pax</label>
                                                 </div>
-                                                <div
-                                                    class="flex items-center gap-1.5 flex-1"
-                                                >
-                                                    <Input
-                                                        type="number"
-                                                        class="w-full max-w-[152px]"
-                                                        v-model.number="
-                                                            date.totalPax
-                                                        "
-                                                        min="0"
-                                                        placeholder="Unlimited"
-                                                    />
+                                                <div class="flex items-center gap-1.5 flex-1">
+                                                    <Input type="number" class="w-full max-w-[152px]" v-model.number="date.totalPax
+                                                        " min="0" placeholder="Unlimited" />
                                                 </div>
                                             </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'totalPax',
-                                                    )
-                                                "
-                                            />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'totalPax',
+                                            )
+                                                " />
                                         </div>
                                         <!-- field -->
                                         <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
-                                            >
-                                                <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                                >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
-                                                    >
-                                                        Selling Price</label
-                                                    >
+                                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                        Selling Price</label>
                                                 </div>
-                                                <div
-                                                    class="flex items-center gap-1.5 flex-1"
-                                                >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="$ 250"
-                                                        class="w-full"
-                                                        v-model="
-                                                            date.sellingPrice
-                                                        "
-                                                    />
-                                                    <SelectField
-                                                        :lists="duration"
-                                                        valueKey="slug"
-                                                        nameKey="title"
-                                                        class="w-full"
-                                                        v-model="
-                                                            date.sellingType
-                                                        "
-                                                    />
+                                                <div class="flex items-center gap-1.5 flex-1">
+                                                    <Input type="text" placeholder="$ 250" class="w-full" v-model="date.sellingPrice
+                                                        " />
+                                                    <SelectField :lists="duration" valueKey="slug" nameKey="title"
+                                                        class="w-full" v-model="date.sellingType
+                                                            " />
                                                 </div>
                                             </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingPrice',
-                                                    )
-                                                "
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingType',
-                                                    )
-                                                "
-                                            />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'sellingPrice',
+                                            )
+                                                " />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'sellingType',
+                                            )
+                                                " />
                                         </div>
                                         <!-- field -->
 
-                                        <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
-                                        >
-                                            <div
-                                                class="basis-[248px] inline-flex items-center gap-1.5"
-                                            >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
-                                                >
-                                                    Enable Repeat</label
-                                                >
+                                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                                            <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                    Enable Repeat</label>
                                             </div>
-                                            <div
-                                                class="flex items-center gap-1.5 flex-1"
-                                            >
-                                                <SwitchToggle
-                                                    v-model="date.enableRepeat"
-                                                />
+                                            <div class="flex items-center gap-1.5 flex-1">
+                                                <SwitchToggle v-model="date.enableRepeat" />
                                             </div>
                                         </div>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'enableRepeat',
-                                                )
-                                            "
-                                        />
+                                        <ValidationError :errors="errorMessage(
+                                            index,
+                                            'enableRepeat',
+                                        )
+                                            " />
                                         <template v-if="date.enableRepeat">
                                             <!-- field -->
                                             <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6"
-                                            >
-                                                <RadioToggle
-                                                    class="gap-3"
-                                                    name="repeat_condition"
-                                                    value="daily"
-                                                    v-model="date.repeatIn"
-                                                >
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
+                                                <RadioToggle class="gap-3" name="repeat_condition" value="daily"
+                                                    v-model="date.repeatIn">
                                                     Daily
                                                 </RadioToggle>
                                             </div>
                                             <!-- field -->
                                             <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6"
-                                            >
-                                                <RadioToggle
-                                                    class="gap-3"
-                                                    name="repeat_condition"
-                                                    value="weekly"
-                                                    v-model="date.repeatIn"
-                                                >
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
+                                                <RadioToggle class="gap-3" name="repeat_condition" value="weekly"
+                                                    v-model="date.repeatIn">
                                                     Weekly
                                                 </RadioToggle>
-                                                <template
-                                                    v-if="
-                                                        date.repeatIn ===
-                                                        'weekly'
-                                                    "
-                                                >
-                                                    <div
-                                                        class="border border-primary-60 mt-4 mb-6"
-                                                    ></div>
-                                                    <label
-                                                        for=""
-                                                        class="text-primary-100 text-sm font-medium"
-                                                        >Select Weekdays:</label
-                                                    >
-                                                    <div
-                                                        class="flex items-center gap-8 mt-4"
-                                                    >
-                                                        <div
-                                                            class="inline-flex items-center"
-                                                            v-for="week in weeks"
-                                                            :key="week.value"
-                                                        >
-                                                            <span
-                                                                class="inline-flex items-center"
-                                                            >
-                                                                <input
-                                                                    class="hidden simple-checkbox1"
-                                                                    type="checkbox"
-                                                                    :id="
-                                                                        week.value
+                                                <template v-if="date.repeatIn ===
+                                                    'weekly'
+                                                    ">
+                                                    <div class="border border-primary-60 mt-4 mb-6"></div>
+                                                    <label for="" class="text-primary-100 text-sm font-medium">Select
+                                                        Weekdays:</label>
+                                                    <div class="flex items-center gap-8 mt-4">
+                                                        <div class="inline-flex items-center" v-for="week in weeks"
+                                                            :key="week.value">
+                                                            <span class="inline-flex items-center">
+                                                                <input class="hidden simple-checkbox1" type="checkbox" :id="week.value
+                                                                    " :value="week.value
+        " v-model="date.repeatSpecific
+        " />
+                                                                <label :for="week.value
                                                                     "
-                                                                    :value="
-                                                                        week.value
-                                                                    "
-                                                                    v-model="
-                                                                        date.repeatSpecific
-                                                                    "
-                                                                />
-                                                                <label
-                                                                    :for="
-                                                                        week.value
-                                                                    "
-                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
-                                                                ></label>
+                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                                             </span>
-                                                            <label
-                                                                :for="
-                                                                    week.value
+                                                            <label :for="week.value
                                                                 "
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
-                                                            >
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                 {{ week.name }}
                                                             </label>
                                                         </div>
@@ -485,131 +341,80 @@ function warningIfRepeatDateExceeds(
                                             </div>
                                             <!-- field -->
                                             <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6"
-                                            >
-                                                <RadioToggle
-                                                    class="gap-3"
-                                                    name="repeat_condition"
-                                                    value="monthly"
-                                                    v-model="date.repeatIn"
-                                                >
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
+                                                <RadioToggle class="gap-3" name="repeat_condition" value="monthly"
+                                                    v-model="date.repeatIn">
                                                     Monthly
                                                 </RadioToggle>
                                             </div>
                                             <!-- field -->
                                             <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6"
-                                            >
-                                                <RadioToggle
-                                                    class="gap-3"
-                                                    name="repeat_condition"
-                                                    value="yearly"
-                                                    v-model="date.repeatIn"
-                                                >
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
+                                                <RadioToggle class="gap-3" name="repeat_condition" value="yearly"
+                                                    v-model="date.repeatIn">
                                                     Yearly
                                                 </RadioToggle>
                                             </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'repeatIn',
-                                                    )
-                                                "
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'repeatSpecific',
-                                                    )
-                                                "
-                                            />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'repeatIn',
+                                            )
+                                                " />
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'repeatSpecific',
+                                            )
+                                                " />
 
                                             <!-- field -->
                                             <div>
-                                                <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                                >
-                                                    <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
-                                                            >Repeat Until</label
-                                                        >
+                                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                        <label for="email_address"
+                                                            class="text-sm font-semibold text-base-500">Repeat Until</label>
                                                     </div>
-                                                    <div
-                                                        class="flex items-center gap-1.5 flex-1"
-                                                    >
-                                                        <vue-date-picker
-                                                            :min-date="
-                                                                new Date()
-                                                            "
-                                                            :max-date="
-                                                                maxDateForRepeatUntil(
-                                                                    date.startingDate,
-                                                                )
-                                                            "
-                                                            :placeholder="
-                                                                date.startingDate
-                                                            "
-                                                            :enable-time-picker="
-                                                                false
-                                                            "
-                                                            class="w-full max-w-[336px]"
-                                                            v-model="
-                                                                date.repeatUntil
-                                                            "
-                                                            format="yyyy-MM-dd"
-                                                            @update:model-value="
-                                                                (date: Date) =>
-                                                                    formatSelectedDate(
-                                                                        date,
-                                                                        index,
-                                                                        'repeatUntil',
-                                                                    )
-                                                            "
-                                                        />
+                                                    <div class="flex items-center gap-1.5 flex-1">
+                                                        <vue-date-picker :min-date="new Date()
+                                                            " :max-date="maxDateForRepeatUntil(
+        date.startingDate,
+    )
+        " :placeholder="date.startingDate
+        " :enable-time-picker="false
+        " class="w-full max-w-[336px]" v-model="date.repeatUntil
+        " format="yyyy-MM-dd" @update:model-value="(date: Date) =>
+            formatSelectedDate(
+                date,
+                index,
+                'repeatUntil',
+            )
+        " />
                                                     </div>
                                                 </div>
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'repeatUntil',
-                                                        )
-                                                    "
-                                                />
+                                                <ValidationError :errors="errorMessage(
+                                                    index,
+                                                    'repeatUntil',
+                                                )
+                                                    " />
                                             </div>
-                                            <Warning
-                                                v-if="
-                                                    warningIfRepeatDateExceeds(
-                                                        date.startingDate,
-                                                        date.repeatUntil,
-                                                    )
+                                            <Warning v-if="warningIfRepeatDateExceeds(
+                                                date.startingDate,
+                                                date.repeatUntil,
+                                            )
                                                 "
-                                                title="You cannot set the repeat until date for more than 2 years."
-                                            />
+                                                title="You cannot set the repeat until date for more than 2 years." />
                                         </template>
                                     </div>
                                 </div>
                             </Accordion>
                         </div>
-                        <button
-                            class="text-base-50 hover:text-primary-100 mt-6"
-                        >
+                        <button class="text-base-50 hover:text-primary-100 mt-6">
                             <DeleteSvg />
                         </button>
                     </div>
                 </template>
             </div>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button
-                @button-clicked="saveDate"
-                classes="py-[7px] px-6 px-6 mt-8"
-            >
+            <Button @button-clicked="saveDate" classes="py-[7px] px-6 px-6 mt-8">
                 Save & Continue
             </Button>
         </div>

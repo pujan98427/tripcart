@@ -189,10 +189,10 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2 p-8">
+        <div class="">
             <div class=" ">
-                <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
-                <div class="border-b border-base-20 mb-4"></div>
+                <h2 class="text-xl text-base-90 ">{{ t('title') }}</h2>
+                <div class="border-b border-base-20 my-4"></div>
             </div>
             <div class="space-y-6" v-if="pricing.length">
                 <!-- field -->
