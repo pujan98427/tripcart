@@ -92,6 +92,7 @@ const fetchActivity = (slug: string): void => {
 };
 
 const createActivity = (): void => {
+    formData.value.description = JSON.stringify(formData.value.description);
     axios
         .post('/api/v1/trip/activities', { ...formData.value })
         .then((response: AxiosResponse) => {
@@ -107,6 +108,7 @@ const createActivity = (): void => {
 };
 
 const updateActivity = (): void => {
+    formData.value.description = JSON.stringify(formData.value.description);
     axios
         .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
