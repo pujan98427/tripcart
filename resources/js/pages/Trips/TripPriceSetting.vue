@@ -213,7 +213,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
                             >
-                                Selling Price</label
+                                {{ t('selling_price') }}</label
                             >
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
@@ -246,7 +246,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
                         >
-                            Crossed Price
+                            {{ t('crossed_price') }}
                         </label>
                     </div>
                     <div class="flex-1">
@@ -267,7 +267,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
                         >
-                            Min Pax.</label
+                            {{ t('max_pax') }}</label
                         >
                     </div>
                     <div
@@ -288,7 +288,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                                     for="email_address"
                                     class="text-sm font-semibold text-base-500"
                                 >
-                                    Max Pax.</label
+                                    {{ t('min_pax') }}</label
                                 >
                             </div>
                             <div class="flex-1">
@@ -313,7 +313,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
                             >
-                                Group Discount</label
+                                {{ t('group_discount') }}</label
                             >
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
@@ -323,8 +323,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                         </div>
                     </div>
                     <p class="mt-4 text-sm text-base-70">
-                        Check this if you want to enable Group Discount. You can
-                        add prices for the different groups.
+                        {{ t('group_discount_info') }}
                     </p>
                 </div>
                 <div
@@ -336,7 +335,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Number of Person</label
+                                >{{ t('no_of_person') }}</label
                             >
                         </div>
                         <div
@@ -375,7 +374,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Price/person</label
+                                >{{ t('price_person') }}</label
                             >
                         </div>
                         <div
@@ -398,7 +397,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
             </div>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
-                Save & Continue
+                {{ t('save') }}
             </Button>
         </div>
     </div>
