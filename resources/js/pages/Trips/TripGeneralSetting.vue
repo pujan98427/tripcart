@@ -539,7 +539,7 @@ const saveDescriptionNote = (note) => {
                 <div class="space-y-6 flex-1">
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">URL</label>
                         </div>
                         <div class="flex-1">
@@ -560,7 +560,7 @@ const saveDescriptionNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Duration</label>
                         </div>
                         <div class="">
@@ -581,7 +581,7 @@ const saveDescriptionNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Age Range</label>
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -597,12 +597,12 @@ const saveDescriptionNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Destination</label>
                         </div>
                         <div class="flex-1 relative">
                             <button type="button" @click="toggleDropdown"
-                                class="w-full border border-gray-200 destinationInput rounded text-left customFocus" :class="generalTrip.destinations.length <= 0
+                                class="w-full border border-base-20 destinationInput rounded text-left customFocus" :class="generalTrip.destinations.length <= 0
                                     ? 'p-3'
                                     : 'p-1'
                                     ">
@@ -627,11 +627,11 @@ const saveDescriptionNote = (note) => {
                             </button>
 
                             <div v-if="showDropdown"
-                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-gray-200 mt-1 w-full rounded-md z-[9999]">
+                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]">
                                 <div class="" v-for="destination in savedDestinations">
                                     <div class="flex items-center p-4 hover:bg-gray-50 rounded-t-md" :class="destination.child_destinations
                                         .length > 0
-                                        ? 'border-b border-gray-200'
+                                        ? 'border-b border-base-20'
                                         : ''
                                         ">
                                         <span class="inline-flex items-center">
@@ -662,7 +662,7 @@ const saveDescriptionNote = (note) => {
                                     </div>
                                 </div>
                                 <div
-                                    class="text-right pt-2.5 pb-4 px-2 border-t border-gray-200 bg-white sticky bottom-0 left-0 w-full">
+                                    class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                                     <button
                                         class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                         @click="toggleDestinationModal">
@@ -675,7 +675,7 @@ const saveDescriptionNote = (note) => {
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Activities</label>
                         </div>
                         <div class="flex-1">
@@ -683,7 +683,7 @@ const saveDescriptionNote = (note) => {
                                 selectOnTab multiple placeholder="select trip activities">
                                 <template #list-footer>
                                     <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t border-gray-200 bg-white sticky bottom-0 left-0 w-full">
+                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                                         <button
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             @click="toggleActivityModal">
@@ -697,7 +697,7 @@ const saveDescriptionNote = (note) => {
                     </div>
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">Difficulty Level</label>
                         </div>
                         <div class="flex-1">
@@ -706,7 +706,7 @@ const saveDescriptionNote = (note) => {
                                 <template #list-footer>
 
                                     <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-gray-200 bg-white  w-full">
+                                        class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white  w-full">
                                         <button
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             @click="toggleDifficultyModal">
@@ -720,7 +720,7 @@ const saveDescriptionNote = (note) => {
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">
                                 Video URL</label>
                         </div>
@@ -803,7 +803,7 @@ const saveDescriptionNote = (note) => {
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="name" class="text-sm font-semibold text-base-500">
                             Name</label>
                     </div>
@@ -814,7 +814,7 @@ const saveDescriptionNote = (note) => {
                 </div>
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="url" class="text-sm font-semibold text-base-500">
                             URL</label>
                     </div>
@@ -828,13 +828,13 @@ const saveDescriptionNote = (note) => {
 
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="parent_dest" class="text-sm font-semibold text-base-500">
                             Select Parent</label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
                         <select name="name" id="name" v-model="destinationFormData.parent_id"
-                            class="w-1/2 border border-gray-200 p-3 rounded">
+                            class="w-1/2 border border-base-20 p-3 rounded">
                             <option disabled>
                                 __Select Parent Destination__
                             </option>
@@ -848,7 +848,7 @@ const saveDescriptionNote = (note) => {
                 </div>
                 <!-- field -->
                 <div class="">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
                             Description
                         </label>
@@ -867,7 +867,7 @@ const saveDescriptionNote = (note) => {
                 <!-- field  -->
                 <div class="max-w-[352px]">
                     <div class="">
-                        <div class="basis-[165px] inline-flex items-center gap-1.5">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-500">
                                 Featured Image</label>
                         </div>
@@ -924,7 +924,7 @@ const saveDescriptionNote = (note) => {
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
                             Name</label>
                     </div>
@@ -936,7 +936,7 @@ const saveDescriptionNote = (note) => {
                 </div>
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="url" class="text-sm font-semibold text-base-500">
                             URL</label>
                     </div>
@@ -954,7 +954,7 @@ const saveDescriptionNote = (note) => {
                 <!-- field -->
 
                 <div class="">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
                             Description
                         </label>
@@ -973,7 +973,7 @@ const saveDescriptionNote = (note) => {
 
                 <!-- field -->
                 <div class="flex flex-col items-start tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
                             Add Image</label>
                     </div>

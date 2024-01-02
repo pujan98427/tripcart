@@ -207,7 +207,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                 <div>
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
@@ -241,7 +241,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                 </div>
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -262,7 +262,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                 <!-- field -->
 
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -307,7 +307,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                 <div class="">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"

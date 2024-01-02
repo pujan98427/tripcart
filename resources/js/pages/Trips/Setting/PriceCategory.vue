@@ -28,15 +28,15 @@ import FilledStar from '@/components/FilledStar.vue';
                     </subdued>
                     <div class="border-t border-base-20 my-6"></div>
                     <div
-                        class="text-left mt-8 border border-gray-200 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                     >
                         <table
                             class="w-full rounded-lg border-collapse table-fixed"
                         >
                             <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-gray-25">
+                                <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
@@ -47,7 +47,7 @@ import FilledStar from '@/components/FilledStar.vue';
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-gray-200 w-24 text-base-70 font-medium text-xs text-center"
+                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 w-24 text-base-70 font-medium text-xs text-center"
                                     >
                                         Action
                                     </th>

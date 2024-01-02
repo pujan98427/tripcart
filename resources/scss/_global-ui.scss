@@ -154,7 +154,7 @@ input.toggle-checkbox {
         width: 36px;
         height: 20px;
         border-radius: 12px;
-        @apply bg-gray-200;
+        @apply bg-base-20;
         vertical-align: middle;
         position: relative;
         cursor: pointer;
@@ -352,7 +352,7 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-gray-200 rounded-e-md;
+        @apply bg-base-20 rounded-e-md;
     }
 
     &::-webkit-scrollbar-thumb {
@@ -366,7 +366,7 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-gray-200 rounded-e-md;
+        @apply bg-base-20 rounded-e-md;
     }
 
     &::-webkit-scrollbar-thumb {

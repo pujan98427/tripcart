@@ -132,7 +132,7 @@ function saveDescription(index: number | string, data: object): void {
             <div class="space-y-6">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -174,7 +174,7 @@ function saveDescription(index: number | string, data: object): void {
                                                     class="flex flex-col tablet-md:flex-row gap-4"
                                                 >
                                                     <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
@@ -210,7 +210,7 @@ function saveDescription(index: number | string, data: object): void {
                                                     class="flex flex-col items-start tablet-md:flex-row gap-4"
                                                 >
                                                     <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"

@@ -124,7 +124,7 @@ function changePassword(): void {
                                 </div>
                             </div>
                         </div>
-                        <div class="separator my-6 border-t border-gray-200"></div>
+                        <div class="separator my-6 border-t border-base-20"></div>
                         <div
                             class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4"
                         >
@@ -175,7 +175,7 @@ function changePassword(): void {
                                 </div>
                             </div>
                         </div>
-                        <div class="separator my-6 border-t border-gray-200"></div>
+                        <div class="separator my-6 border-t border-base-20"></div>
                         <div
                             class="flex tablet-md:items-center flex-col tablet-md:flex-row gap-4"
                         >

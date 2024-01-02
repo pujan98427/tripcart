@@ -108,25 +108,25 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
                         <h1 class="text-3xl">Trip Info</h1>
                         <div class="border-t border-base-20 mt-6 mb-8"></div>
-                    <div class="text-left  mt-8 border border-gray-200 rounded-lg  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    <div class="text-left  mt-8 border border-base-20 rounded-lg  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="tripinfos.length">
                         <table class="w-full rounded-lg ">
                             <thead class="w-full rounded-lg">
-                                <tr class="rounded-t-2xl bg-gray-25">
+                                <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 gap-1 w-full rounded-t-2xl inline-flex items-center border-b text-left border-gray-200 text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 gap-1 w-full rounded-t-2xl inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-xs">
                                         Title
                                         <span>
                                             <ArrowDownSvg />
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs">
                                         Icon
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-medium text-xs text-right">
+                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-medium text-xs text-right">
                                         Action
                                     </th>
                                 </tr>

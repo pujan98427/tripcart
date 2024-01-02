@@ -228,7 +228,7 @@ const saveNote = (note) => {
                                         class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -273,7 +273,7 @@ const saveNote = (note) => {
                                         v-if="formData.parent_id"
                                     >
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -304,7 +304,7 @@ const saveNote = (note) => {
 
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -334,7 +334,7 @@ const saveNote = (note) => {
                                     <!-- field  -->
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"

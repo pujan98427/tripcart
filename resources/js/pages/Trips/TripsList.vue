@@ -50,17 +50,17 @@ function addNewTrips() {
                             <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">
                                 <thead class="w-full">
                                 <tr class="text-xs text-gray-700 uppercase bg-gray-50">
-                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Name
+                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Name
                                     </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Edit
+                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Edit
                                     </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-gray-200 font-medium">Delete
+                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Delete
                                     </th>
                                 </tr>
                                 </thead>
                                 <tbody class="w-full">
                                 <template v-for="(trip, index) in trips" :key="index">
-                                    <tr class="odd:bg-base-150 border-b border-gray-200 odd:rounded-lg last:border-b-0">
+                                    <tr class="odd:bg-base-150 border-b border-base-20 odd:rounded-lg last:border-b-0">
                                         <td class="px-6 py-3 text-center">{{ trip.name }}</td>
                                         <td class="px-6 py-3 text-center">
                                             <router-link :to="{name: 'trips-edit', params: {slug: trip.slug}}">Edit</router-link>
@@ -101,13 +101,13 @@ function addNewTrips() {
 
                     </div>
                     <div
-                        class="text-left bg-white mt-8 border border-gray-200 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
 
                         <table class="w-full rounded-lg">
                             <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-gray-25">
+                                <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl  border-gray-200 text-base-70  text-left font-normal text-xs">
+                                        class="px-6 py-3 border-b rounded-t-2xl  border-base-20 text-base-70  text-left font-normal text-xs">
                                         <span class="mr-3 inline-block">
                                             <input class="hidden select-all-checkbox" type="checkbox" />
                                             <label for="selectSubmissionBulk"
@@ -117,7 +117,7 @@ function addNewTrips() {
                                         <span class="align-middle">Trips</span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-gray-200 text-base-70 font-normal text-xs ">
+                                        class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs ">
                                         Description
                                     </th>
 
@@ -125,7 +125,7 @@ function addNewTrips() {
 
 
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs">
                                         Actions
                                     </th>
                                 </tr>
