@@ -8,6 +8,7 @@ function importFromTripsDir(dir, pageName) {
             (m) => m.default || m,
         );
 }
+
 function importFromTrips(pageName) {
     return () =>
         import(`../pages/Trips/${pageName}.vue`).then((m) => m.default || m);
@@ -15,7 +16,7 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: '/settings/trip-info',
+        path: '/trip/settings/info',
         name: 'tripinfo',
         component: importFromTripsDir('TripInfo', 'Index'),
         meta: {
@@ -71,7 +72,7 @@ export default [
         },
     },
     {
-        path: '/settings/difficulty-level',
+        path: '/trip/settings/difficulties',
         name: 'difficulty-level',
         component: importFromTripsDir('Setting', 'DifficultyLevel'),
         meta: {
@@ -127,7 +128,7 @@ export default [
         },
     },
     {
-        path: '/settings/seo',
+        path: '/trip/settings/seo',
         name: 'seo',
         component: importFromTripsDir('Setting', 'Seo'),
         meta: {
@@ -140,6 +141,15 @@ export default [
         component: importFromTrips('TripDetail'),
         meta: {
             title: 'Trip Detail',
+        },
+    },
+    {
+        path: '/trip/settings/pricing-categories',
+        name: 'trip-pricing-category',
+        component: importFromTripsDir('Setting', 'PriceCategory'),
+        meta: {
+            title: 'Pricing Category',
+            auth: true,
         },
     },
 ];
