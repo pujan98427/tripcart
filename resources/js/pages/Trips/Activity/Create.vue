@@ -21,7 +21,7 @@ const router = useRouter();
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
-
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 interface FormDataInterface {
     name: string;
     slug: string;
