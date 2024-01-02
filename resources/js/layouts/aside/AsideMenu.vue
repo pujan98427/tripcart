@@ -68,17 +68,22 @@ const model = ref([
                     {
                         label: 'SEO',
                         icon: false,
-                        to: '/settings/seo',
+                        to: '/trip/settings/seo',
                     },
                     {
                         label: 'Trip Info',
                         icon: false,
-                        to: 'trip-info',
+                        to: '/trip/settings/info',
                     },
                     {
                         label: 'Difficulty Level',
                         icon: false,
-                        to: 'difficulty-level',
+                        to: '/trip/settings/difficulties',
+                    },
+                    {
+                        label: 'Pricing Category',
+                        icon: false,
+                        to: '/trip/settings/pricing-categories',
                     },
                 ],
             },

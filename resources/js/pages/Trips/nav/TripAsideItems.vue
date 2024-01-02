@@ -11,7 +11,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <li class="relative cursor-pointer font-semibold text-sm hyphen mt-1 ml-4 text-base-50 transition-all duration-300 rounded-tl-md rounded-bl-md ease-in-out hover:bg-white hover:text-primary-100">
+  <li class="relative cursor-pointer font-semibold text-sm hyphen mt-1 mx-4 text-base-50 transition-all duration-300 rounded  ease-in-out  hover:text-primary-100 hover:bg-primary-10">
     <a href="javascript:void(0)"
       class=" block px-6 py-3   "
     >

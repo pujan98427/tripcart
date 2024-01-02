@@ -16,7 +16,9 @@ class Agency extends Model
         'user_id',
         'title',
         'description',
-        'travel_category_id'
+        'travel_category_id',
+        'has_custom_domain',
+        'domain', // ! the domain is not unique in database level
     ];
 
     public function category(): HasOne

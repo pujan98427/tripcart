@@ -25,6 +25,7 @@ const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const isDestinationDraft = ref(false);
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 interface FormDataInterface {
     name: string;
     slug: string;
@@ -201,9 +202,11 @@ const saveNote = (note) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]   p-8  bg-white    ml-auto laptop-xl:mx-auto">
-                    <div class="text-left ">
+            <section class="pl-[298px]">
+                <div
+                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                >
+                    <div class="text-left">
                         <form @submit.prevent="updateDestination" v-if="loaded">
                             <div>
                                 <input
@@ -243,7 +246,7 @@ const saveNote = (note) => {
                                                 <Input
                                                     type="url"
                                                     class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`https://travelsaas.com/${
+                                                    :value="`${redirectUrl}/${
                                                         seoData.destination ??
                                                         ''
                                                     }`"

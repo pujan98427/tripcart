@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
+import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
@@ -165,153 +165,150 @@ const getFormName = () =>{
                                 </div>
                                 <div class="border-b border-base-20 pt-4"></div>
 
-                                <div class="flex gap-8 mt-6">
-                                    <div class="space-y-6 flex-1">
+                            <div class="flex gap-8 mt-6">
+                                <div class="space-y-6 flex-1">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                    >
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
                                         >
-                                            <div
-                                                class="basis-[165px] inline-flex items-center gap-1.5"
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >URL</label
                                             >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
-                                                    >URL</label
-                                                >
-                                                <span
-                                                    class="inline-block text-base-50"
-                                                >
-                                                    <HelpToolSvg />
-                                                </span>
-                                            </div>
-                                            <div class="flex-1">
-                                                <div class="flex items-center">
-                                                    <Input
-                                                        type="url"
-                                                        class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                        :value="`https://travelsaas.com/${
-                                                            seoData.activity ??
-                                                            ''
-                                                        }`"
-                                                        readonly
-                                                    />
-                                                    <Input
-                                                        type="text"
-                                                        class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                        v-model="formData.slug"
-                                                    />
-                                                </div>
-                                                <ValidationError
-                                                    :errors="
-                                                        validationErrors.slug
-                                                    "
-                                                />
-                                            </div>
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
+                                                <HelpToolSvg />
+                                            </span>
                                         </div>
-                                        <div class="">
-                                            <div
-                                                class="basis-[165px] inline-flex items-center gap-1.5"
-                                            >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
-                                                >
-                                                    Description
-                                                </label>
-                                                <span
-                                                    class="inline-block text-base-50"
-                                                >
-                                                    <HelpToolSvg />
-                                                </span>
-                                            </div>
-                                            <div
-                                                class="border-t border-base-20 mt-4 pt-6"
-                                            >
-                                                <Editor
-                                                    :note="formData.description"
-                                                    class=""
-                                                    @save-note="saveNote"
+                                        <div class="flex-1">
+                                            <div class="flex items-center">
+                                                <Input
+                                                    type="url"
+                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                    :value="`${redirectUrl}/${
+                                                        seoData.activity ?? ''
+                                                    }`"
+                                                    readonly
+                                                />
+                                                <Input
+                                                    type="text"
+                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                    v-model="formData.slug"
                                                 />
                                             </div>
+                                            <ValidationError
+                                                :errors="validationErrors.slug"
+                                            />
                                         </div>
                                     </div>
-                                    <div class="max-w-[352px]">
-                                        <!-- field  -->
-                                        <div class="">
-                                            <div
-                                                class="basis-[165px] inline-flex items-center gap-1.5"
+                                    <div class="">
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
                                             >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
-                                                >
-                                                    Featured Image</label
-                                                >
-                                                <span
-                                                    class="inline-block text-base-50"
-                                                >
-                                                    <HelpToolSvg />
-                                                </span>
-                                            </div>
-                                            <div class="mt-4">
-                                                <input
-                                                    class="hidden"
-                                                    type="file"
-                                                    name="gallery-upload"
-                                                    ref="imageElement"
-                                                    id="gallery-upload"
-                                                    multiple
-                                                    accept="image/*"
-                                                />
-                                                <label for="gallery-upload">
-                                                    <div
-                                                        class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                    >
-                                                        <span
-                                                            class="inline-block text-center text-primary-100"
-                                                        >
-                                                            <UploadSvg />
-                                                        </span>
-                                                        <p class="text-sm mt-3">
-                                                            <span
-                                                                class="font-semibold text-primary-100"
-                                                                >Click to
-                                                                upload</span
-                                                            >
-                                                            or drag and drop
-                                                        </p>
-                                                        <p class="text-xs mt-1">
-                                                            PNG, JPG, Max upload
-                                                            size 2MB.
-                                                        </p>
-                                                    </div>
-                                                </label>
-                                            </div>
-                                            <div
-                                                class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                                Description
+                                            </label>
+                                            <span
+                                                class="inline-block text-base-50"
                                             >
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div
+                                            class="border-t border-base-20 mt-4 pt-6"
+                                        >
+                                            <Editor
+                                                :note="formData.description"
+                                                class=""
+                                                @save-note="saveNote"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="max-w-[352px]">
+                                    <!-- field  -->
+                                    <div class="">
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
+                                                Featured Image</label
+                                            >
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
+                                                <HelpToolSvg />
+                                            </span>
+                                        </div>
+                                        <div class="mt-4">
+                                            <input
+                                                class="hidden"
+                                                type="file"
+                                                name="gallery-upload"
+                                                ref="imageElement"
+                                                id="gallery-upload"
+                                                multiple
+                                                accept="image/*"
+                                            />
+                                            <label for="gallery-upload">
                                                 <div
-                                                    class="w-[82px] h-[82px] mx-auto relative w-full"
+                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                 >
-                                                    <img
-                                                        class="rounded-full w-full h-full object-cover"
-                                                        src="https://placehold.co/400"
-                                                    />
-                                                    <button
-                                                        type="button"
-                                                        class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
                                                     >
-                                                        <DeleteSvg />
-                                                    </button>
+                                                        <UploadSvg />
+                                                    </span>
+                                                    <p class="text-sm mt-3">
+                                                        <span
+                                                            class="font-semibold text-primary-100"
+                                                            >Click to
+                                                            upload</span
+                                                        >
+                                                        or drag and drop
+                                                    </p>
+                                                    <p class="text-xs mt-1">
+                                                        PNG, JPG, Max upload
+                                                        size 2MB.
+                                                    </p>
                                                 </div>
+                                            </label>
+                                        </div>
+                                        <div
+                                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                        >
+                                            <div
+                                                class="w-[82px] h-[82px] mx-auto relative w-full"
+                                            >
+                                                <img
+                                                    class="rounded-full w-full h-full object-cover"
+                                                    src="https://placehold.co/400"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                >
+                                                    <DeleteSvg />
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div class="border-b border-base-20 my-8"></div>
+                            <div class="border-b border-base-20 my-8"></div>
 
-                                <div class="flex gap-4">
+                            <div class="flex gap-4">
 
                                     <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
                                         class="py-[7px] px-6">
@@ -324,7 +321,7 @@ const getFormName = () =>{
                                 </div>
                             </form>
                     </div>
-                </section>
+            </section>
         </main>
     </Layout>
 </template>
