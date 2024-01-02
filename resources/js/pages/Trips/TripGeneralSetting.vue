@@ -51,6 +51,7 @@ const parentDestinations = ref<Array<any>>([]);
 const isReadonly = ref(true);
 const isDestinationDraft = ref(false);
 const isActivityDraft = ref(false);
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 
 onMounted(() => {
     getDurations();
@@ -557,9 +558,7 @@ const saveDescriptionNote = (note) => {
                             <Input
                                 type="url"
                                 class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                :value="`https://travelsaas.com/${
-                                    seoData.trip ?? ''
-                                }`"
+                                :value="`${redirectUrl}/${seoData.trip ?? ''}`"
                                 readonly
                             />
                             <Input

@@ -23,6 +23,7 @@ const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 interface FormDataInterface {
     name: string;
     is_active: boolean;
@@ -157,103 +158,190 @@ const saveNote = (note) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+            <section class="pl-[298px]">
+                <div
+                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                >
                     <div class="text-left">
                         <form @submit.prevent="createDestination">
                             <div>
-                                <input type="text" class="text-4xl text-base-100 font-medium p-1 w-full"
-                                    placeholder="Destination Name" contenteditable="" v-model="formData.name" />
-                                <ValidationError :errors="validationErrors.name" />
+                                <input
+                                    type="text"
+                                    class="text-4xl text-base-100 font-medium p-1 w-full"
+                                    placeholder="Destination Name"
+                                    contenteditable=""
+                                    v-model="formData.name"
+                                />
+                                <ValidationError
+                                    :errors="validationErrors.name"
+                                />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
 
                             <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
-                                    <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
-                                        <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                            <label for="email_address"
-                                                class="text-sm font-semibold text-base-500">URL</label>
-                                            <span class="inline-block text-base-50">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                    >
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >URL</label
+                                            >
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
                                         <div class="flex-1">
                                             <div class="flex items-center">
-                                                <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`https://travelsaas.com/${seoData.destination ??
+                                                <Input
+                                                    type="url"
+                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                    :value="`${redirectUrl}/${
+                                                        seoData.destination ??
                                                         ''
-                                                        }`" readonly />
-                                                <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    v-model="formData.slug" />
+                                                    }`"
+                                                    readonly
+                                                />
+                                                <Input
+                                                    type="text"
+                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                    v-model="formData.slug"
+                                                />
                                             </div>
 
                                             <div>
-                                                <ValidationError :errors="validationErrors.slug
-                                                    " />
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors.slug
+                                                    "
+                                                />
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                                        <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
                                                 Select Parent
                                             </label>
-                                            <span class="inline-block text-base-50">
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
-                                            <select name="name" id="name" v-model="formData.parent_id"
-                                                class="w-1/2 border border-gray-200 p-3 rounded-lg max-h-11">
-                                                <option disabled>__Select Parent Destination__</option>
-                                                <option :value="destination.name"
-                                                    v-for="(destination, index) in parentDestinations" :key="index"
-                                                    class="py-2">{{ destination.name }}
+                                        <div
+                                            class="flex items-center gap-1.5 flex-1"
+                                        >
+                                            <select
+                                                name="name"
+                                                id="name"
+                                                v-model="formData.parent_id"
+                                                class="w-1/2 border border-gray-200 p-3 rounded-lg max-h-11"
+                                            >
+                                                <option disabled>
+                                                    __Select Parent
+                                                    Destination__
+                                                </option>
+                                                <option
+                                                    :value="destination.name"
+                                                    v-for="(
+                                                        destination, index
+                                                    ) in parentDestinations"
+                                                    :key="index"
+                                                    class="py-2"
+                                                >
+                                                    {{ destination.name }}
                                                 </option>
                                             </select>
                                         </div>
                                     </div>
 
                                     <div class="">
-                                        <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
                                                 Description
                                             </label>
-                                            <span class="inline-block text-base-50">
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <div
+                                            class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
+                                        >
                                             <!--                                            <Editor class="" />-->
                                             <!-- <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model=""/> -->
 
-                                            <Editor :note="formData.description" class="" @save-note="saveNote" />
+                                            <Editor
+                                                :note="formData.description"
+                                                class=""
+                                                @save-note="saveNote"
+                                            />
                                         </div>
                                     </div>
                                 </div>
                                 <div class="max-w-[352px]">
                                     <!-- field  -->
                                     <div class="">
-                                        <div class="basis-[165px] inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
-                                                Featured Image</label>
-                                            <span class="inline-block text-base-50">
+                                        <div
+                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
+                                                Featured Image</label
+                                            >
+                                            <span
+                                                class="inline-block text-base-50"
+                                            >
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
                                         <div class="mt-4">
-                                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement"
-                                                id="gallery-upload" accept="image/*" @change="handleImageUpload" />
+                                            <input
+                                                class="hidden"
+                                                type="file"
+                                                name="gallery-upload"
+                                                ref="imageElement"
+                                                id="gallery-upload"
+                                                accept="image/*"
+                                                @change="handleImageUpload"
+                                            />
                                             <label for="gallery-upload">
                                                 <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                                    <span class="inline-block text-center text-primary-100">
+                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                >
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
+                                                    >
                                                         <UploadSvg />
                                                     </span>
                                                     <p class="text-sm mt-3">
-                                                        <span class="font-semibold text-primary-100">Click to
-                                                            upload</span>
+                                                        <span
+                                                            class="font-semibold text-primary-100"
+                                                            >Click to
+                                                            upload</span
+                                                        >
                                                         or drag and drop
                                                     </p>
                                                     <p class="text-xs mt-1">
@@ -263,16 +351,28 @@ const saveNote = (note) => {
                                                 </div>
                                             </label>
                                         </div>
-                                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div v-if="formData.image" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                                <img class="rounded-full w-full h-full object-cover"
-                                                    :src="formData.image" />
-                                                <button type="button" @click="removeImage"
-                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                        <div
+                                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                        >
+                                            <div
+                                                v-if="formData.image"
+                                                class="w-[82px] h-[82px] mx-auto relative w-full"
+                                            >
+                                                <img
+                                                    class="rounded-full w-full h-full object-cover"
+                                                    :src="formData.image"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    @click="removeImage"
+                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                >
                                                     <DeleteSvg />
                                                 </button>
                                             </div>
-                                            <ValidationError :errors="validationErrors.image" />
+                                            <ValidationError
+                                                :errors="validationErrors.image"
+                                            />
                                         </div>
                                     </div>
                                 </div>
@@ -281,12 +381,19 @@ const saveNote = (note) => {
                             <div class="border-b border-base-20 my-8"></div>
 
                             <div class="flex gap-4">
-                                <ButtonOutlinePrimary type="submit" @click="isDestinationDraft = true"
-                                    class="py-[7px] px-6">
+                                <ButtonOutlinePrimary
+                                    type="submit"
+                                    @click="isDestinationDraft = true"
+                                    class="py-[7px] px-6"
+                                >
                                     Draft
                                 </ButtonOutlinePrimary>
 
-                                <Button type="submit" @click="isDestinationDraft = false" class="py-[7px] px-6">
+                                <Button
+                                    type="submit"
+                                    @click="isDestinationDraft = false"
+                                    class="py-[7px] px-6"
+                                >
                                     Publish
                                 </Button>
                             </div>
@@ -294,9 +401,6 @@ const saveNote = (note) => {
                     </div>
                 </div>
             </section>
-
-
-
         </main>
     </Layout>
 </template>
