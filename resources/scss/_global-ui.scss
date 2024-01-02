@@ -555,7 +555,7 @@ option[disabled]:not([value="null"]) {
 
 .dp__input_wrap {
     --dp-border-color: #d0d5dd;
-    --dp-border-color-hover: #1a9393;
+    --dp-border-color-hover: #2A85FF;
 }
 
 .dp__input:hover {
@@ -568,14 +568,14 @@ option[disabled]:not([value="null"]) {
 }
 
 .dp__menu.dp__theme_light {
-    --dp-primary-color: #1a9393;
+    --dp-primary-color: #2A85FF;
     --dp-hover-color: #f3fafa;
 }
 
 .dp__input_wrap .dp__input {
     @apply h-11 py-2.5 text-[inherit] rounded-lg;
     font-size: inherit !important;
-    font-weight: 600;
+    
 }
 
 .dp__action_button {

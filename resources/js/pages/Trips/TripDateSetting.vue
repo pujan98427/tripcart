@@ -223,10 +223,10 @@ function warningIfRepeatDateExceeds(
                                                         " :enable-time-picker="false
         " class="w-full max-w-[336px]" v-model="date.startingDate
         " format="yyyy-MM-dd" @update:model-value="(date: Date) =>
-            formatSelectedDate(
-                date,
-                index,
-            )
+        formatSelectedDate(
+            date,
+            index,
+        )
         " />
                                                 </div>
                                             </div>
@@ -265,7 +265,7 @@ function warningIfRepeatDateExceeds(
                                                     <Input type="text" placeholder="$ 250" class="w-full" v-model="date.sellingPrice
                                                         " />
                                                     <SelectField :lists="duration" valueKey="slug" nameKey="title"
-                                                        class="w-full" v-model="date.sellingType
+                                                        class="max-w-[144px] w-full" v-model="date.sellingType
                                                             " />
                                                 </div>
                                             </div>
@@ -382,11 +382,11 @@ function warningIfRepeatDateExceeds(
         " :enable-time-picker="false
         " class="w-full max-w-[336px]" v-model="date.repeatUntil
         " format="yyyy-MM-dd" @update:model-value="(date: Date) =>
-            formatSelectedDate(
-                date,
-                index,
-                'repeatUntil',
-            )
+        formatSelectedDate(
+            date,
+            index,
+            'repeatUntil',
+        )
         " />
                                                     </div>
                                                 </div>

@@ -271,9 +271,9 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                         >
                     </div>
                     <div
-                        class="flex items-center gap-4 tablet-md:gap-60 flex-1"
+                        class="flex items-center gap-4 tablet-md:gap-20  flex-1"
                     >
-                        <div class="flex-1">
+                        <div class="w-full max-w-[294px]">
                             <Input
                                 type="number"
                                 placeholder="1"
