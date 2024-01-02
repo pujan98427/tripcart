@@ -15,7 +15,7 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: '/trip-info',
+        path: '/settings/trip-info',
         name: 'tripinfo',
         component: importFromTripsDir('TripInfo', 'Index'),
         meta: {
@@ -71,7 +71,7 @@ export default [
         },
     },
     {
-        path: '/difficulty-level',
+        path: '/settings/difficulty-level',
         name: 'difficulty-level',
         component: importFromTripsDir('Setting', 'DifficultyLevel'),
         meta: {
