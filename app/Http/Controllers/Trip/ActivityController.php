@@ -34,6 +34,8 @@ class ActivityController extends Controller
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
 
+        $validatedData['is_active'] = $request->is_active ? 1 : 0;
+
         auth()->user()?->activities()->create($validatedData);
 
         return ApiResponse::created('Activity created successfully');
@@ -56,6 +58,8 @@ class ActivityController extends Controller
         if (in_array($request->slug, $userActivitySlugs)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
+
+        $validatedData['is_active'] = $request->is_active ? 1 : 0;
 
         $activity->update($validatedData);
 

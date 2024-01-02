@@ -19,10 +19,8 @@ const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const slug = ref(null);
-const btnText = ref('Create');
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
-const isActivityDraft = ref(false);
 
 interface FormDataInterface {
     name: string;
@@ -56,7 +54,6 @@ onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
     if (typeof slug.value != 'undefined') {
-        btnText.value = 'Update';
         fetchActivity(slug.value);
     } else {
         loaded.value = true;
@@ -71,18 +68,12 @@ const generateSlug = (name) => {
         .replace(/[^a-z0-9-]/g, '');
 };
 
-if (loaded.value == true) {
     watch(
         () => formData.value.name,
         debounce((newName) => {
             formData.value.slug = generateSlug(newName);
         }, 600),
     );
-}
-
-const clickHandler = computed(() => {
-    return btnText.value == 'Update' ? updateActivity : createActivity;
-});
 
 const fetchActivity = (slug: string): void => {
     loaded.value = false;
@@ -101,19 +92,9 @@ const fetchActivity = (slug: string): void => {
 };
 
 const createActivity = (): void => {
-    const form = new FormData();
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', isActivityDraft.value ? '0' : '1');
-
-    axios({
-        method: 'POST',
-        url: '/api/v1/trip/activities',
-        data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
-    })
-    .then((response: AxiosResponse) => {
+    axios
+        .post('/api/v1/trip/activities', { ...formData.value })
+        .then((response: AxiosResponse) => {
         toast.success('Activity created successfully');
         router.push({ name: 'activity' });
     })
@@ -126,17 +107,10 @@ const createActivity = (): void => {
 };
 
 const updateActivity = (): void => {
-    const form = new FormData();
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', isActivityDraft.value ? '0' : '1');
-
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, form)
+        .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success('Activity updated successfully');
-            router.push({ name: 'activity' });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -157,6 +131,14 @@ const fetchSeo = (): void => {
 const saveNote = (note) => {
     formData.value.description = note;
 };
+
+const getFormName = () =>{
+    if(typeof route.params.slug != 'undefined'){
+        updateActivity();
+    } else{
+        createActivity();
+    }
+}
 </script>
 
 <template>
@@ -166,11 +148,8 @@ const saveNote = (note) => {
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]   p-8  bg-white  ml-auto laptop-xl:mx-auto">
-                        <div
-                            class="text-left shadow-3 bg-white p-8 rounded-2xl"
-                        >
                             <form
-                                @submit.prevent="createActivity"
+                                @submit.prevent="getFormName"
                                 v-if="loaded"
                             >
                                 <div>
@@ -334,17 +313,16 @@ const saveNote = (note) => {
 
                                 <div class="flex gap-4">
 
-                                    <ButtonOutlinePrimary type="submit" @click="isActivityDraft = true"
+                                    <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
                                         class="py-[7px] px-6">
                                         Draft
                                     </ButtonOutlinePrimary>
 
-                                    <Button type="submit" @click="isActivityDraft = false" class="py-[7px] px-6">
+                                    <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
                                         Publish
                                     </Button>
                                 </div>
                             </form>
-                        </div>
                     </div>
                 </section>
         </main>
