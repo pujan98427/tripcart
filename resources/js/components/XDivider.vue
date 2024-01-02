@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 <template>
     <span
         v-if="props.separator"
-        class="separator block border-t border-gray-200 my-6 mx-4"
+        class="separator block border-t border-base-20 my-6 mx-4"
     ></span>
     <div
         v-else

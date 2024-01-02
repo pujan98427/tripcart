@@ -144,7 +144,7 @@ export default [
         },
     },
     {
-        path: '/trip/settings/pricing-categories',
+        path: '/trip/settings/price-categories',
         name: 'trip-pricing-category',
         component: importFromTripsDir('Setting', 'PriceCategory'),
         meta: {

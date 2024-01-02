@@ -184,7 +184,7 @@ const saveNote = (note) => {
                                         class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -228,7 +228,7 @@ const saveNote = (note) => {
                                         class="flex flex-col tablet-md:flex-row gap-4"
                                     >
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -249,7 +249,7 @@ const saveNote = (note) => {
                                                 name="name"
                                                 id="name"
                                                 v-model="formData.parent_id"
-                                                class="w-1/2 border border-gray-200 p-3 rounded-lg max-h-11"
+                                                class="w-1/2 border border-base-20 p-3 rounded-lg max-h-11"
                                             >
                                                 <option disabled>
                                                     __Select Parent
@@ -271,7 +271,7 @@ const saveNote = (note) => {
 
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -303,7 +303,7 @@ const saveNote = (note) => {
                                     <!-- field  -->
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"

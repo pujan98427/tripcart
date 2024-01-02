@@ -83,7 +83,7 @@ const model = ref([
                     {
                         label: 'Pricing Category',
                         icon: false,
-                        to: '/trip/settings/pricing-categories',
+                        to: '/trip/settings/price-categories',
                     },
                 ],
             },

@@ -16,7 +16,7 @@ defineEmits(['update:modelValue']);
 
 <template>
     <input
-        class="rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+        class="rounded  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
         :class="inputPadding? '' : 'py-2.5 px-4'"
         :type="props.type"
         :placeholder="props.placeholder"
