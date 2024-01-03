@@ -11,6 +11,7 @@ import { createToaster } from '@/toast';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
+import RadioToggle from '@/components/RadioToggle.vue';
 
 const toast = createToaster();
 
@@ -105,7 +106,7 @@ const removeImage = () => {
 <template>
     <div class="">
         <form @submit.prevent="createMapSetting">
-            <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
+            <div class="">
                 <div class=" ">
                     <h2 class="text-xl text-base-90 mb-4">Map</h2>
                     <div class="border-b border-base-20 mb-4"></div>
@@ -148,14 +149,22 @@ const removeImage = () => {
                         </label>
                         <SwitchToggle v-model="map.is_image" />
                     </div>
-
+                    <!-- v-if="map.is_image" -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        v-if="map.is_image"
+                       
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
                         >
+                        <RadioToggle
+                            class="gap-3"
+                            name="map_image"
+                            v-model="map.is_image"
+                        >
+                        
+                        </RadioToggle>
+                       
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
@@ -216,10 +225,34 @@ const removeImage = () => {
                             <ValidationError :errors="validationError.image" />
                         </div>
                     </div>
-
+                    <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        v-else
+                   
+                    >
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                        <RadioToggle name="map_iframe" v-model="map.is_image"  class="gap-3 font-semibold text-sm"></RadioToggle>
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Map Iframe</label
+                            >
+                            
+                        </div>
+                        <div class="flex-1">
+                            <textarea
+                                class="min-h-[100px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
+                                v-model="map.iframe"
+                            />
+                        </div>
+                    </div>
+                    <ValidationError :errors="validationError.iframe" />
+                    <div
+                        class="flex flex-col items-start tablet-md:flex-row gap-4"
+                       
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -238,7 +271,6 @@ const removeImage = () => {
                             />
                         </div>
                     </div>
-                    <ValidationError :errors="validationError.iframe" />
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
                 <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">

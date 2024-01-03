@@ -187,6 +187,17 @@ function warningIfRepeatDateExceeds(
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-500">
+                            Buffer Time</label>
+                    </div>
+                    <div class="flex items-center gap-1.5  max-w-[336px]">
+                        <Input type="text" placeholder="Buffer Time" class="w-full"  />
+                        <SelectField :lists="duration" valueKey="slug" nameKey="title" class="max-w-[124px] w-full"  />
+                    </div>
+                </div>
+                <!-- field -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <label for="email_address" class="text-sm font-semibold text-base-500">
                             Starting Dates</label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
