@@ -16,19 +16,16 @@ class DestinationController extends Controller
 {
     use MediaLibraryHelper;
 
-    public function index(): JsonResponse
+    public function index(Request $request)
     {
-        $totalDestinations = TripDestination::where('user_id', auth()->id())->count();
-        return ApiResponse::success([
-            'destinations' => DestinationResource::collection(TripDestination::query()
-                ->select(['id', 'name', 'slug', 'description', 'is_active'])
-                ->with('media', 'childDestinations.media')
-                ->whereUserId(auth()->id())
-                ->whereNull('parent_id')
-                ->latest()
-                ->get()),
-            'totalDestinations' => $totalDestinations,
-        ], 'Destinations fetched successfully');
+        $destinations = DestinationResource::collection(TripDestination::query()
+            ->select(['id', 'name', 'slug', 'description', 'is_active'])
+            ->with('media', 'childDestinations.media')
+            ->whereUserId(auth()->id())
+            ->whereNull('parent_id')
+            ->latest()
+            ->paginate($request->perPage));
+        return $destinations;
     }
 
     public function store(DestinationRequest $request): JsonResponse

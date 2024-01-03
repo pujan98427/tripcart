@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Header from '@/components/Header.vue';
+import Pagination from '@/components/Pagination.vue';
 import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
@@ -10,8 +11,9 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
 import { createToaster } from '@/toast';
+import { useDebounceFn } from '@vueuse/core';
 import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
 const toast = createToaster();
@@ -24,13 +26,15 @@ const router = useRouter();
 onMounted(() => {
     fetchDestinations();
 });
-
+const debounceFn = useDebounceFn(() => {
+    fetchDestinations();
+}, 500);
 const fetchDestinations = (): void => {
     axios
-        .get('/api/v1/trip/destinations')
+        .get('/api/v1/trip/destinations', { params: filters.value })
         .then((response: AxiosResponse) => {
-            destinations.value = response.data.data.destinations;
-            totalDestinations.value = response.data.data.totalDestinations;
+            destinations.value = response.data;
+            totalDestinations.value = response.data.meta.total;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -57,6 +61,34 @@ function addDestination() {
         name: 'create-destination',
     });
 }
+const filters = ref({
+    perPage: 10,
+    page: 1,
+});
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case 'prev':
+            filters.value.page = filters.value.page - 1;
+            break;
+        case 'page':
+            filters.value.page = page_no;
+            break;
+        case 'next':
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
 </script>
 
 <template>
@@ -68,7 +100,10 @@ function addDestination() {
                 <div
                     class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
                 >
-                    <div class="flex items-center justify-between">
+                    <div
+                        class="flex items-center justify-between"
+                        v-if="destinations"
+                    >
                         <h1 class="inline-flex items-center gap-2">
                             Destinations
                             <span
@@ -145,7 +180,9 @@ function addDestination() {
                             </thead>
                             <tbody class="w-full">
                                 <template
-                                    v-for="(destination, index) in destinations"
+                                    v-for="(
+                                        destination, index
+                                    ) in destinations.data"
                                     :key="index"
                                 >
                                     <tr
@@ -432,6 +469,16 @@ function addDestination() {
                             </tbody>
                         </table>
                     </div>
+                    <Pagination
+                        v-if="
+                            destinations.meta &&
+                            destinations.meta.total > filters.perPage
+                        "
+                        :meta="destinations.meta"
+                        :class="'pb-0'"
+                        :links="destinations.links"
+                        @buttonClicked="paginationData"
+                    ></Pagination>
                 </div>
                 <!-- <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
         <div class="mt-4 border-t border-base-20"></div>
