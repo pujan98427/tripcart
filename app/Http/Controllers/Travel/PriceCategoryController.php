@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers\Travel;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\Travel\PriceCategoryResource;
+use App\Models\TripPriceCategory;
+use App\Response\ApiResponse;
+use Egulias\EmailValidator\Result\Reason\UnableToGetDNSRecord;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
+
+class PriceCategoryController extends Controller
+{
+    public function index()
+    {
+        return Cache::remember('travel_price_category' . auth()->user()->slug, 1 * 24 * 60 * 60, function () {
+            return PriceCategoryResource::collection(TripPriceCategory::where('user_id', auth()->id())->get());
+        });
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:25']
+        ]);
+
+        TripPriceCategory::create([
+            'user_id' => auth()->id(),
+            'label' => $request->name,
+            'localized' => $request->name,
+            'slug' => Str::slugify(TripPriceCategory::class, $request->name),
+            'is_default' => 0,
+            'is_system_populated' => 0,
+            'status' => 1
+        ]);
+
+        Cache::forget('travel_price_category' . auth()->user()->slug);
+
+        return ApiResponse::created('Price category created successfully');
+    }
+
+    public function update(Request $request, string $slug)
+    {
+        $category = TripPriceCategory::where('user_id', auth()->id())->where('slug', $slug)->first();
+
+        if (!$category) {
+            return ApiResponse::error(message: 'Price category not found');
+        }
+
+        $message = '';
+
+        if ($request->query('change', 'status') === 'field') {
+            $request->validate([
+                'name' => ['required', 'string', 'min:2', 'max:25']
+            ]);
+
+            $category->label = $request->name;
+            $category->localization = $request->name;
+
+            $message = 'Price category updated successfully';
+        }
+
+        if ($request->query('change', 'status') === 'status') {
+            $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('status', 1)->first();
+            if ($previousActive) {
+                $previousActive->status = 0;
+                $previousActive->save();
+            }
+
+            $category->status = 1;
+            $message = 'Price category status changed';
+        }
+
+        if ($request->query('change', 'status') === 'default') {
+            $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('is_default', 1)->first();
+            if ($previousActive && $previousActive->slug !== $category->slug) {
+                $previousActive->is_default = 0;
+                $previousActive->save();
+            }
+
+            $category->is_default = 1;
+            $message = 'Price category is set as default';
+        }
+
+        $category->save();
+
+        Cache::forget('travel_price_category' . auth()->user()->slug);
+
+        return ApiResponse::created($message);
+    }
+
+    public function destroy(string $slug)
+    {
+        $category = TripPriceCategory::where('user_id', auth()->id())->where('slug', $slug)->first();
+
+        if (!$category) {
+            return ApiResponse::error(message: 'Price category not found');
+        }
+
+        $category->delete();
+
+        Cache::forget('travel_price_category' . auth()->user()->slug);
+
+        return ApiResponse::noContent();
+    }
+}
