@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\TripPriceCategory;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+
+class ProcessTripPriceCategoryJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Create a new job instance.
+     */
+    public function __construct(public int $id)
+    {
+    }
+
+    /**
+     * Execute the job.
+     */
+    public function handle(): void
+    {
+        $categories = ['Adult', 'Child'];
+        foreach ($categories as $category) {
+            TripPriceCategory::create([
+                'user_id' => $this->id,
+                'label' => $category,
+                'slug' => strtolower($category),
+                'is_default' => 1,
+                'is_system_populated' => 1,
+                'status' => 1
+            ]);
+        }
+    }
+}
