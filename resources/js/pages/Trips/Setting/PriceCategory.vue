@@ -11,7 +11,6 @@ import SwitchToggle from '@/components/SwitchToggle.vue';
 import StarSvg from '@/svgs/StarSvg.vue';
 import FilledStar from '@/components/FilledStar.vue';
 import Input from '@/components/Input.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import { onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
@@ -132,6 +131,11 @@ function deleteCategory(slug: string): void {
             toast.error('Price category deleted successfully');
         });
 }
+
+function orderCategories(): void {
+    sorting.value = sorting.value === 'asc' ? 'desc' : 'asc';
+    sortCategories(categories.value);
+}
 </script>
 
 <template>
@@ -161,9 +165,17 @@ function deleteCategory(slug: string): void {
                                         class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         <span
-                                            class="align-middle inline-flex items-center gap-1"
+                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                            @click="orderCategories"
                                             >Category
-                                            <span class="inline-block">
+                                            <span
+                                                class="inline-block transition-all"
+                                                :class="
+                                                    sorting === 'asc'
+                                                        ? 'rotate-0'
+                                                        : 'rotate-180'
+                                                "
+                                            >
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
@@ -179,6 +191,7 @@ function deleteCategory(slug: string): void {
                                 <tr
                                     class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                     v-for="category in categories"
+                                    :key="category.slug"
                                 >
                                     <td
                                         class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-500 text-left align-middle"
@@ -209,8 +222,8 @@ function deleteCategory(slug: string): void {
                                                 v-if="category.canDelete"
                                                 :class="[
                                                     category.status
-                                                        ? 'bg-[#ECFDF3] text-[#027A48]'
-                                                        : 'bg-red-100',
+                                                        ? 'bg-[#12B76A1A] text-[#12B76A]'
+                                                        : 'bg-[#F044381A] text-[#F04438]',
                                                     'py-0.5 px-2.5 rounded-2xl text-sm',
                                                 ]"
                                                 v-text="
