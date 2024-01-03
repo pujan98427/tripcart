@@ -8,22 +8,20 @@ use App\Http\Resources\Trip\ActivityResource;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class ActivityController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request)
     {
-        $totalActivities = TripActivity::where('user_id', auth()->id())->count();
-        return ApiResponse::success([
-            'activities' => TripActivity::query()
-                ->select(['id', 'name', 'slug', 'is_active', 'description'])
-                ->whereUserId(auth()->id())
-                ->latest()
-                ->get(),
-            'totalActivities' => $totalActivities,
-        ], 'Activity fetched successfully');
+        $activities = ActivityResource::collection(TripActivity::query()
+            ->select(['id', 'name', 'slug', 'is_active', 'description'])
+            ->whereUserId(auth()->id())
+            ->latest()
+            ->paginate($request->perPage));
+        return $activities;
     }
 
     public function store(ActivityRequest $request): JsonResponse
