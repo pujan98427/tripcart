@@ -13,26 +13,28 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'first_name' => 'Jon',
-            'last_name' => 'Doe',
-            'slug' => 'jon-doe',
-            'email' => 'jon@doe.io',
-            'password' => bcrypt('password'),
-            'email_verified_at' => now(),
-            'user_type' => UserType::TRAVELADMIN->value,
-            'is_active' => 1
-        ]);
+        User::withoutEvents(function () {
+            User::create([
+                'first_name' => 'Jon',
+                'last_name' => 'Doe',
+                'slug' => 'jon-doe',
+                'email' => 'jon@doe.io',
+                'password' => bcrypt('password'),
+                'email_verified_at' => now(),
+                'user_type' => UserType::TRAVELADMIN->value,
+                'is_active' => 1
+            ]);
 
-        User::create([
-            'first_name' => 'Jane',
-            'last_name' => 'Doe',
-            'slug' => 'jane-doe',
-            'email' => 'jane@doe.io',
-            'password' => bcrypt('password'),
-            'email_verified_at' => now(),
-            'user_type' => UserType::TRAVELADMIN->value,
-            'is_active' => 1
-        ]);
+            User::create([
+                'first_name' => 'Jane',
+                'last_name' => 'Doe',
+                'slug' => 'jane-doe',
+                'email' => 'jane@doe.io',
+                'password' => bcrypt('password'),
+                'email_verified_at' => now(),
+                'user_type' => UserType::TRAVELADMIN->value,
+                'is_active' => 1
+            ]);
+        });
     }
 }
