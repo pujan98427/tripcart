@@ -19,8 +19,8 @@ import Button from '@/components/Button.vue'
     <Header />
     <Gallery />
     <div class="container-1320 mx-auto">
-        <Breadcrumb class="mt-8" />
-        <div class="mt-4 flex flex-col md:flex-row gap-10 ">
+        <Breadcrumb class="mt-8 hidden lg:block " />
+        <div class="lg:mt-4 flex flex-col md:flex-row gap-10 ">
             <div class="">
                 <h1 class="text-6xl">Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days</h1>
                 

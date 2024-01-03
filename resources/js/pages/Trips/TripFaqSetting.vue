@@ -123,8 +123,8 @@ function saveDescription(index: number | string, data: object): void {
 }
 </script>
 <template>
-    <div class="">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
+
+        <div class="">
             <div class=" ">
                 <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
                 <div class="border-b border-base-20 mb-6"></div>
@@ -299,5 +299,5 @@ function saveDescription(index: number | string, data: object): void {
                 Save & Continue
             </Button>
         </div>
-    </div>
+  
 </template>
