@@ -341,9 +341,9 @@ function updateDescription(index: string | number, data: object) {
                                                 >
                                                     <template
                                                         v-for="(
-                                                            meal, index
+                                                            meal, keyindex
                                                         ) in mealList"
-                                                        :key="index"
+                                                        :key="keyindex"
                                                     >
                                                         <span
                                                             class="inline-flex items-center"
@@ -351,19 +351,37 @@ function updateDescription(index: string | number, data: object) {
                                                             <input
                                                                 class="hidden simple-checkbox1"
                                                                 type="checkbox"
-                                                                :id="meal.id"
+                                                                :id="
+                                                                    meal.id +
+                                                                    '-' +
+                                                                    index +
+                                                                    '-' +
+                                                                    keyindex
+                                                                "
                                                                 :value="meal.id"
                                                                 v-model="
                                                                     itinerary.meals
                                                                 "
                                                             />
                                                             <label
-                                                                :for="meal.id"
+                                                                :for="
+                                                                    meal.id +
+                                                                    '-' +
+                                                                    index +
+                                                                    '-' +
+                                                                    keyindex
+                                                                "
                                                                 class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
                                                             ></label>
                                                         </span>
                                                         <label
-                                                            :for="meal.id"
+                                                            :for="
+                                                                meal.id +
+                                                                '-' +
+                                                                index +
+                                                                '-' +
+                                                                keyindex
+                                                            "
                                                             class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
                                                         >
                                                             {{ meal.name }}
