@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Organization;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agency;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -11,9 +12,10 @@ class HomeController extends Controller
     {
         $domain = $request->route('account');
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
-        // if ($domain) {
-        //
-        // }
-        return view('organization.home', compact('domain'));
+        if ($subdomain = Agency::whereDomain($domain)->first()) {
+            return view('organization.home', compact('domain'));
+        } else {
+            return redirect('/dashboard');
+        }
     }
 }
