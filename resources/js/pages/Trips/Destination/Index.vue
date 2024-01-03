@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { createToaster } from '@/toast';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import Header from '@/components/Header.vue';
+import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import Header from '@/components/Header.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import Modal from '@/components/Modal.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
+import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const toast = createToaster();
@@ -200,7 +200,16 @@ function addDestination() {
 
                                         <td class="px-6 py-4 text-sm">
                                             <span class="line-clamp-2">
-                                                {{ destination.description }}
+                                                <editorjs-render
+                                                    v-if="
+                                                        destination.description
+                                                    "
+                                                    :blocks="[
+                                                        destination.description
+                                                            .blocks[0],
+                                                    ]"
+                                                />
+                                                <!-- {{ destination.description }} -->
                                             </span>
                                         </td>
 
@@ -336,7 +345,13 @@ function addDestination() {
                                                 class="px-6 py-4 text-sm hoverElement relative"
                                             >
                                                 <span class="line-clamp-2">
-                                                    {{ child.description }}
+                                                    <editorjs-render
+                                                        v-if="child.description"
+                                                        :blocks="[
+                                                            child.description
+                                                                .blocks[0],
+                                                        ]"
+                                                    />
                                                 </span>
                                             </td>
 

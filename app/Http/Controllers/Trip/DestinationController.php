@@ -20,13 +20,13 @@ class DestinationController extends Controller
     {
         $totalDestinations = TripDestination::where('user_id', auth()->id())->count();
         return ApiResponse::success([
-            'destinations' => TripDestination::query()
+            'destinations' => DestinationResource::collection(TripDestination::query()
                 ->select(['id', 'name', 'slug', 'description', 'is_active'])
                 ->with('media', 'childDestinations.media')
                 ->whereUserId(auth()->id())
                 ->whereNull('parent_id')
                 ->latest()
-                ->get(),
+                ->get()),
             'totalDestinations' => $totalDestinations,
         ], 'Destinations fetched successfully');
     }

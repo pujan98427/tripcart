@@ -22,6 +22,7 @@ class DestinationResource extends JsonResource
             'media' => $this->media,
             'is_active' => $this->is_active ? true : false,
             'description' => json_decode($this->description),
+            'child_destinations' => DestinationResource::collection($this->childDestinations)
         ];
     }
 }
