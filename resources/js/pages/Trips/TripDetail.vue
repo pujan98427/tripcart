@@ -18,6 +18,8 @@ import Button from '@/components/Button.vue'
 <template>
     <Header />
     <Gallery />
+<div class="">
+    
     <div class="container-1320 mx-auto">
         <Breadcrumb class="mt-8 hidden lg:block " />
         <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
@@ -66,12 +68,13 @@ import Button from '@/components/Button.vue'
                     <TripFaq />
                 </section>
             </div>
-            <div class="flex-[0_0_380px]  ">
+            <div class="flex-[0_0_380px] hidden lg:block ">
                 <TripBookingWidget />
             </div>
         </div>
+      
     </div>
-    <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  fixed bottom-0 w-full shadow-7 z-[9999] bg-white">
+    <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9999] bg-white">
         <div class="flex py-4 px-5 items-center justify-between "> 
             <div class="">
                 <span class="text-sm font-semibold mb-1"> From <del class="text-base-40">US$3000</del></span>
@@ -83,4 +86,7 @@ import Button from '@/components/Button.vue'
 
         </div>
     </div>
+</div>
+ 
+   
 </template>

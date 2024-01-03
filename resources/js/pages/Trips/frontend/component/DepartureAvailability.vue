@@ -3,31 +3,32 @@ import { ref } from "vue"
 import Button from '@/components/Button.vue';
 import ArrowCircleRightSvg from '@/svgs/ArrowCircleRightSvg.vue';
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
-
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
 
 const navigation = ref([
-    { name: 'Jan 2024', href: '#jan2024', current: false },
-    { name: 'Feb 2024', href: '#feb2024', current: false },
-    { name: 'Mar 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: true },
-    { name: 'Jan 2024', href: '#', current: false },
-    { name: 'Feb 2024', href: '#', current: false },
-    { name: 'Mar 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false },
-    { name: 'Jan 2024', href: '#', current: false },
-    { name: 'Feb 2024', href: '#', current: false },
-    { name: 'Mar 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false },
-    { name: 'Jan 2024', href: '#', current: false },
-    { name: 'Feb 2024', href: '#', current: false },
-    { name: 'Mar 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false },
-    { name: 'Jan 2024', href: '#', current: false },
-    { name: 'Feb 2024', href: '#', current: false },
-    { name: 'Mar 2024', href: '#', current: false },
-    { name: 'Apr 2024', href: '#', current: false }
+    { label: 'Jan 2024', href: '#jan2024', current: false },
+    { label: 'Feb 2024', href: '#feb2024', current: false },
+    { label: 'Mar 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: true },
+    { label: 'Jan 2024', href: '#', current: false },
+    { label: 'Feb 2024', href: '#', current: false },
+    { label: 'Mar 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false },
+    { label: 'Jan 2024', href: '#', current: false },
+    { label: 'Feb 2024', href: '#', current: false },
+    { label: 'Mar 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false },
+    { label: 'Jan 2024', href: '#', current: false },
+    { label: 'Feb 2024', href: '#', current: false },
+    { label: 'Mar 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false },
+    { label: 'Jan 2024', href: '#', current: false },
+    { label: 'Feb 2024', href: '#', current: false },
+    { label: 'Mar 2024', href: '#', current: false },
+    { label: 'Apr 2024', href: '#', current: false }
 ]);
 
 function toggleHandler(index) {
@@ -41,16 +42,18 @@ function toggleHandler(index) {
     <div class="">
         <h2 class="text-5xl ">Departures & Availability</h2>
         <div class="mt-8">
-            <div class="flex items-center flex-wrap gap-4">
-                <button v-for="(item, index) in navigation" :key="item.name"
+            <div class="lg:flex items-center flex-wrap gap-4 hidden">
+                <button v-for="(item, index) in navigation" :key="item.label"
                     :class="[item.current ? 'bg-primary-100 text-white' : ' border-base-30 hover:bg-primary-100 hover:text-white text-base-50', 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium']"
-                    @click="toggleHandler(index)" :aria-current="item.current ? 'page' : undefined">{{ item.name }}
+                    @click="toggleHandler(index)" :aria-current="item.current ? 'page' : undefined">{{ item.label }}
                 </button>
             </div>
-            
+            <v-select class="w-full block lg:hidden"  :options="navigation" clearable selectOnTab
+                placeholder="Select Departure Dates">
+            </v-select>
 
             <div class="mt-14 space-y-6 lg:space-y-10">
-                <template v-for="(item, index) in navigation" :key="item.name">
+                <template v-for="(item, index) in navigation" :key="item.label">
 
                     <TransitionGroup name="fency-fade">
                         <div class="shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl"
@@ -80,7 +83,8 @@ function toggleHandler(index) {
 
                                     </div>
                                 </div>
-                                <div class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
+                                <div
+                                    class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                                     <div class="space-y-1 text-center">
                                         <strong class="text-3xl block  ">USD $1459</strong>
                                         <span
