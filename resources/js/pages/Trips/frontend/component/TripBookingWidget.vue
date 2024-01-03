@@ -16,8 +16,8 @@ import CheckCicleBrokenSvg from '@/svgs/CheckCicleBrokenSvg.vue';
                 </span>Best Price Guaranteed
             </li>
         </ul>
-        <Button class="rounded-lg py-4 w-full px-4 mt-6 ">CHOOSE YOUR DATE</Button>
-        <ButtonOutlinePrimary class="rounded-lg py-4 w-full px-4 mt-4 ">INQUIRE NOW</ButtonOutlinePrimary>
+        <Button class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  ">Choose your date</Button>
+        <ButtonOutlinePrimary class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Inquire Now</ButtonOutlinePrimary>
        
 
     </div>

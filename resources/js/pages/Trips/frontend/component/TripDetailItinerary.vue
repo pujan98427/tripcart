@@ -8,7 +8,7 @@ const expandItinerary = ref(false);
 </script>
 <template>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-4xl ">Trip Itinerary</h2>
+        <h2 class="text-5xl ">Trip Itinerary</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
             <SwitchToggle v-model="expandItinerary" />
@@ -16,18 +16,19 @@ const expandItinerary = ref(false);
     </div>
 
     <div
-        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_28px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
+        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
         <template v-for="(items, index) in itineraryAccordion" :key="index">
             
             <div class="pl-16 relative">
                 <Accordion :is-active="expandItinerary">
                     <template #AccodionTitle>
                         <h3
-                            class="relative before:content-[''] before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5">
+                            class="relative"
+                            :class="index === 0 || (index === itineraryAccordion.length - 1) ? 'location-icon' : ' before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5'"
+                            >
                             Day 1: Kathmandu to Pokhara (By flight or Bus), the city of Lakes, adventures and
                             serenity.
-                            <span v-if="index === 0 || (index === itineraryAccordion.length - 1)"
-                                class="location-icon absolute -left-[63px] "></span>
+                           
                         </h3>
                     </template>
 
@@ -121,5 +122,24 @@ const expandItinerary = ref(false);
         </div>
 
     </template>
-</div></template>
+</div>
+</template>
+<style lang="scss">
+.itineraryAccordion .location-icon {
+    &:after {
+        @apply content-[''] absolute  top-1.5  lg:top-0.5 w-5 h-5 lg:w-6 lg:h-6 bg-center text-primary-100  bg-white  z-[1] -left-[49px] lg:-left-[51px];
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size:contain;
+        mask-size:contain;
+    }
+   
+}
+
+.itineraryAccordion .location-icon {
+    @apply before:content-[''] before:absolute before:top-0 lg:before:-top-2.5 before:w-8  before:h-8 lg:before:w-12 lg:before:h-12 before:bg-center before:bg-no-repeat before:rounded-full before:bg-primary-100 before:bg-contain before:z-[1] before:-left-[55px] lg:before:-left-[63px];
+}
+</style>
 

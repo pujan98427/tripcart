@@ -123,181 +123,120 @@ function saveDescription(index: number | string, data: object): void {
 }
 </script>
 <template>
-
-        <div class="">
-            <div class=" ">
-                <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
-                <div class="border-b border-base-20 mb-6"></div>
-            </div>
-            <div class="space-y-6">
-                <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            {{ t('section_title') }}</label
-                        >
-                    </div>
-                    <div class="flex-1">
-                        <Input type="text" value="FAQs" class="w-full" />
-                    </div>
+    <div class="">
+        <div class=" ">
+            <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
+            <div class="border-b border-base-20 mb-6"></div>
+        </div>
+        <div class="space-y-6">
+            <!-- field -->
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                        {{ t('section_title') }}</label>
                 </div>
-                <!-- field -->
-                <template v-if="faqs.length">
-                    <draggable
-                        item-key="faq-list"
-                        v-bind="dragConfig"
-                        class="space-y-4"
-                        v-model="faqs"
-                    >
-                        <template #item="{ element, index }">
-                            <div class="flex items-start gap-4">
-                                <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                                >
-                                    <Accordion v-if="element.type === 'faq'">
-                                        <template #AccodionTitle>
-                                            <h3 class="flex items-center gap-3">
-                                                <span
-                                                    class="text-base-50 faq-drag"
-                                                >
-                                                    <DragSvg /> </span
-                                                >{{ element.title }}
-                                            </h3>
-                                        </template>
-                                        <div class="mt-6 space-y-4">
-                                            <!-- field -->
-                                            <div>
-                                                <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                                >
-                                                    <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
-                                                        >
-                                                            {{
-                                                                t('question')
-                                                            }}</label
-                                                        >
-                                                    </div>
-                                                    <div class="flex-1">
-                                                        <Input
-                                                            type="text"
-                                                            class="w-full"
-                                                            v-model="
-                                                                element.title
-                                                            "
-                                                        />
-                                                        <ValidationError
-                                                            :errors="
-                                                                errorMessage(
-                                                                    index,
-                                                                    'title',
-                                                                )
-                                                            "
-                                                        />
-                                                    </div>
+                <div class="flex-1">
+                    <Input type="text" value="FAQs" class="w-full" />
+                </div>
+            </div>
+            <!-- field -->
+            <template v-if="faqs.length">
+                <draggable item-key="faq-list" v-bind="dragConfig" class="space-y-4" v-model="faqs">
+                    <template #item="{ element, index }">
+                        <div class="flex items-start gap-4">
+                            <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5">
+                                <Accordion v-if="element.type === 'faq'">
+                                    <template #AccodionTitle>
+                                        <h3 class="flex items-center gap-3">
+                                            <span class="text-base-50 faq-drag">
+                                                <DragSvg />
+                                            </span>{{ element.title }}
+                                        </h3>
+                                    </template>
+                                    <div class="mt-6 space-y-4">
+                                        <!-- field -->
+                                        <div>
+                                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                        {{
+                                                            t('question')
+                                                        }}</label>
                                                 </div>
-                                            </div>
-                                            <!-- field -->
-                                            <div>
-                                                <div
-                                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
-                                                >
-                                                    <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                                    >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
-                                                        >
-                                                            {{ t('answer') }}
-                                                        </label>
-                                                    </div>
-                                                    <div class="flex-1">
-                                                        <Editor
-                                                            :note="
-                                                                element.description
-                                                            "
-                                                            placeholder="Provide an answer"
-                                                            @saveNote="
-                                                                (data) =>
-                                                                    saveDescription(
-                                                                        index,
-                                                                        data,
-                                                                    )
-                                                            "
-                                                        />
-                                                        <ValidationError
-                                                            :errors="
-                                                                errorMessage(
-                                                                    index,
-                                                                    'description',
-                                                                )
-                                                            "
-                                                        />
-                                                    </div>
+                                                <div class="flex-1">
+                                                    <Input type="text" class="w-full" v-model="element.title
+                                                            " />
+                                                    <ValidationError :errors="errorMessage(
+                                                        index,
+                                                        'title',
+                                                    )
+                                                        " />
                                                 </div>
                                             </div>
                                         </div>
-                                    </Accordion>
-                                    <div v-else class="flex items-center gap-3">
-                                        <span
-                                            class="text-base-50 cursor-pointer faq-drag"
-                                        >
-                                            <DragSvg />
-                                        </span>
-                                        <h3
-                                            class="min-h-[28px] min-w-[150px]"
-                                            contenteditable="true"
-                                            @input.lazy="
-                                                updateSpecificSubtitle(
-                                                    index,
-                                                    $event.target.textContent,
-                                                )
-                                            "
-                                        >
-                                            {{ element.title }}
-                                        </h3>
+                                        <!-- field -->
+                                        <div>
+                                            <div class="flex flex-col items-start tablet-md:flex-row gap-4">
+                                                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                        {{ t('answer') }}
+                                                    </label>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <Editor :note="element.description
+                                                        " placeholder="Provide an answer" @saveNote="(data) =>
+            saveDescription(
+                index,
+                data,
+            )
+        " />
+                                                    <ValidationError :errors="errorMessage(
+                                                        index,
+                                                        'description',
+                                                    )
+                                                        " />
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
+                                </Accordion>
+                                <div v-else class="flex items-center gap-3">
+                                    <span class="text-base-50 cursor-pointer faq-drag">
+                                        <DragSvg />
+                                    </span>
+                                    <h3 class="min-h-[28px] min-w-[150px]" contenteditable="true" @input.lazy="
+                                        updateSpecificSubtitle(
+                                            index,
+                                            $event.target.textContent,
+                                        )
+                                        ">
+                                        {{ element.title }}
+                                    </h3>
                                 </div>
-                                <button
-                                    class="text-alert-red hover:text-alert-red/80 mt-6"
-                                >
-                                    <DeleteSvg />
-                                </button>
                             </div>
-                        </template>
-                    </draggable>
-                </template>
-            </div>
-            <ButtonOutline
-                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
-                @click="addNewFaq"
-            >
-                <span class="inline-flex">
-                    <AddSvg />
-                </span>
-                {{ t('add_faq') }}
-            </ButtonOutline>
-            <ButtonOutline
-                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm"
-                @click="addSubtitle"
-            >
-                <span class="inline-flex">
-                    <AddSvg />
-                </span>
-                {{ t('add_subtitle') }}
-            </ButtonOutline>
-            <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
-                Save & Continue
-            </Button>
+                            <button class="text-alert-red hover:text-alert-red/80 mt-6">
+                                <DeleteSvg />
+                            </button>
+                        </div>
+                    </template>
+                </draggable>
+            </template>
         </div>
-  
+        <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm" @click="addNewFaq">
+            <span class="inline-flex">
+                <AddSvg />
+            </span>
+            {{ t('add_faq') }}
+        </ButtonOutline>
+        <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm" @click="addSubtitle">
+            <span class="inline-flex">
+                <AddSvg />
+            </span>
+            {{ t('add_subtitle') }}
+        </ButtonOutline>
+        <div class="border-b border-base-20 mt-6"></div>
+        <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
+            Save & Continue
+        </Button>
+    </div>
 </template>

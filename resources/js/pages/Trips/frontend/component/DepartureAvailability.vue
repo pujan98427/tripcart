@@ -2,6 +2,7 @@
 import { ref } from "vue"
 import Button from '@/components/Button.vue';
 import ArrowCircleRightSvg from '@/svgs/ArrowCircleRightSvg.vue';
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 
 
 const navigation = ref([
@@ -38,7 +39,7 @@ function toggleHandler(index) {
 </script>
 <template>
     <div class="">
-        <h2 class="text-4xl ">Departures & Availability</h2>
+        <h2 class="text-5xl ">Departures & Availability</h2>
         <div class="mt-8">
             <div class="flex items-center flex-wrap gap-4">
                 <button v-for="(item, index) in navigation" :key="item.name"
@@ -46,8 +47,9 @@ function toggleHandler(index) {
                     @click="toggleHandler(index)" :aria-current="item.current ? 'page' : undefined">{{ item.name }}
                 </button>
             </div>
+            
 
-            <div class="mt-14 space-y-10">
+            <div class="mt-14 space-y-6 lg:space-y-10">
                 <template v-for="(item, index) in navigation" :key="item.name">
 
                     <TransitionGroup name="fency-fade">
@@ -59,8 +61,8 @@ function toggleHandler(index) {
                             <span
                                 class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">$436
                                 off</span>
-                            <div class="flex md:gap-12 items-center">
-                                <div class="flex gap-8">
+                            <div class="flex flex-col lg:flex-row lg:items-center lg:gap-12 ">
+                                <div class="flex justify-between gap-8">
                                     <div class=" pr-14 relative">
                                         <div class="space-y-1 ">
                                             <span class="text-base-70 block font-semibold ">Wednesday</span>
@@ -78,18 +80,22 @@ function toggleHandler(index) {
 
                                     </div>
                                 </div>
-                                <div class="space-y-1 text-center">
-                                    <strong class="text-3xl block  ">USD $1459</strong>
-                                    <span
-                                        class=" inline-block text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
-                                        $1895</span>
-                                </div>
-                                <div class="space-y-1 text-center">
-                                    <span class="text-base-70 block  font-semibold ">10</span>
-                                    <span class="block  ">Available</span>
+                                <div class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
+                                    <div class="space-y-1 text-center">
+                                        <strong class="text-3xl block  ">USD $1459</strong>
+                                        <span
+                                            class=" inline-block text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
+                                            $1895</span>
+                                    </div>
+                                    <div class="space-y-1 md:text-center">
+                                        <span class="text-base-70 block  font-semibold ">10</span>
+                                        <span class="block  ">Available</span>
+                                    </div>
+
+
                                 </div>
                                 <div class="">
-                                    <Button class="px-6 py-2.5">Book Now</Button>
+                                    <Button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</Button>
 
                                 </div>
 
@@ -104,7 +110,7 @@ function toggleHandler(index) {
 
         </div>
         <div class="text-center">
-            <Button class="mt-8 py-4  px-10">Show More Upcoming Dates</Button>
+            <ButtonOutlinePrimary class="mt-6 lg:mt-8 py-3  px-10">Show More Upcoming Dates</ButtonOutlinePrimary>
         </div>
 
     </div>
