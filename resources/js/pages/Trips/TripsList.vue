@@ -181,22 +181,6 @@ function addNewTrips() {
                                                 {{ trip.description }}
                                             </span>
                                         </td>
-
-                                        <td class="px-6 py-4 text-sm">
-                                            <span class="line-clamp-2">
-                                                {{
-                                                    trip.is_active == true
-                                                        ? 'Active'
-                                                        : 'Inactive'
-                                                }}
-                                            </span>
-                                        </td>
-
-                                        <td
-                                            class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
-                                        >
-                                            -
-                                        </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <span class="space-x-6">
                                                 <router-link
