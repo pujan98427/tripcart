@@ -6,8 +6,8 @@ const expandFaq = ref(false);
 </script>
 <template>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-4xl ">Frequently Asked Questions (FAQs)</h2>
-        <div class="flex items-center gap-2">
+        <h2 class="text-5xl ">Frequently Asked Questions</h2>
+        <div class="lg:flex items-center gap-2 hidden">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
             <SwitchToggle v-model="expandFaq"/>
         </div>

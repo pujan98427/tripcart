@@ -20,7 +20,7 @@ import Button from '@/components/Button.vue'
     <Gallery />
     <div class="container-1320 mx-auto">
         <Breadcrumb class="mt-8 hidden lg:block " />
-        <div class="lg:mt-4 flex flex-col md:flex-row gap-10 ">
+        <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
             <div class="">
                 <h1 class="text-6xl">Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days</h1>
                 
@@ -42,7 +42,7 @@ import Button from '@/components/Button.vue'
                         </div>
                     </div>
                     
-                    <TripBookingWidget class="lg:hidden -mt-16 relative z-10 bg-white"/>
+                    <TripBookingWidget class="lg:hidden mt-6  "/>
                 </div>
                 <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                     <TripDetailNav />

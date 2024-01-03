@@ -95,7 +95,7 @@ const toggler = ref(false);
 }
 .swiper-pagination{
     &.swiper-pagination-fraction{
-        @apply bg-base-100/60 text-white left-2/4 -translate-x-2/4 px-4 rounded-[32px] text-sm leading-6;
+        @apply bg-base-100/60 text-white w-auto left-2/4 -translate-x-2/4 px-4 rounded-[32px] text-sm leading-6;
         --swiper-pagination-bottom:37px;
     }
 }
