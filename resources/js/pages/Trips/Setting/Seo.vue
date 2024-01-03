@@ -19,6 +19,7 @@ import LinkSvg from "@/svgs/LinkSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 interface seoDataInterface {
     trip: string
     destination: string
@@ -126,13 +127,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://travelsaas.com/${seoData.trip ?? ''}`" readonly />
+                                                :value="`${redirectUrl}/${seoData.trip ?? ''}`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`https://travelsaas.com/${seoData.trip ?? ''}`" target="_blank">
+                                            :href="`${redirectUrl}/${seoData.trip ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -153,13 +154,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://travelsaas.com/${seoData.destination ?? ''}`" readonly />
+                                                :value="`${redirectUrl}/${seoData.destination ?? ''}`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.destination"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`https://travelsaas.com/${seoData.destination ?? ''}`" target="_blank">
+                                            :href="`${redirectUrl}/${seoData.destination ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -180,13 +181,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://travelsaas.com/${seoData.activity ?? ''}`" readonly />
+                                                :value="`${redirectUrl}/${seoData.activity ?? ''}`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.activity"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`https://travelsaas.com/${seoData.activity ?? ''}`" target="_blank">
+                                            :href="`${redirectUrl}/${seoData.activity ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -266,7 +267,7 @@ const updateSeo = (): void => {
                                 for
                                 improved user engagement.</p>
                             </div>
-                          
+
 
                             <!--    field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -315,7 +316,7 @@ const updateSeo = (): void => {
                                 <Button type="submit" classes="py-[7px] px-6 ">
                                     Save
                                 </Button>
-                          
+
                         </form>
                     </div>
                 </div>
