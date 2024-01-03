@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -23,12 +24,18 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $firstName = fake()->firstName();
         return [
-            'name' => fake()->name(),
+            'first_name' => $firstName,
+            'last_name' => fake()->lastName(),
+            'slug' => Str::random(12),
+            'avatar' => fake()->imageUrl(240, 240, randomize: false, word: strtolower($firstName), gray: true),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'user_type' => UserType::TRAVELADMIN->value,
             'remember_token' => Str::random(10),
+            'is_active' => 1
         ];
     }
 
@@ -37,7 +44,7 @@ class UserFactory extends Factory
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn(array $attributes) => [
             'email_verified_at' => null,
         ]);
     }

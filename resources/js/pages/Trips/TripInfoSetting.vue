@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
 import Input from '@/components/Input.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import { useTripStore } from '@/store/useTripStore.js';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import DragSvg from '@/svgs/DragSvg.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
@@ -78,13 +79,11 @@ function save(): void {
         });
 }
 
-function delteteInfo(index) {
-    infos.value[index].value = null;
-}
+
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
+        <div class=" ">
             <div class=" ">
                 <h2 class="text-xl text-base-90 mb-4">Trip Info</h2>
                 <div class="border-b border-base-20 mb-4"></div>
@@ -105,14 +104,10 @@ function delteteInfo(index) {
                         >
                             {{ info.name }}</label
                         >
-                        <!--                        <span class="inline-block text-base-50">-->
-                        <!--                            <HelpToolSvg />-->
-                        <!--                        </span>-->
+                    
                     </div>
                     <div class="flex items-center gap-4 flex-1">
-                        <span class="text-base-50 info-drag">
-                            <DragSvg />
-                        </span>
+                    
                         <Input
                             v-model="info.value"
                             type="text"
@@ -122,15 +117,16 @@ function delteteInfo(index) {
                         <ValidationError
                             :errors="errorMessage(index, 'value')"
                         />
-                        <span
-                            class="text-base-50 cursor-pointer hover:text-primary-100"
-                            @click="delteteInfo(index)"
-                        >
-                            <DeleteSvg />
-                        </span>
+                     
                     </div>
                 </div>
             </div>
+            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm mt-6" @click="save">
+                <span class="inline-flex">
+                        <AddSvg />
+                    </span>
+                    Add TripInfo
+            </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">
                 Save & Continue
