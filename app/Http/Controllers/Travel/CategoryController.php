@@ -15,7 +15,7 @@ class CategoryController extends Controller
      */
     public function __invoke(Request $request)
     {
-        return Cache::remember('travel_category', 6 * 60, function () {
+        return Cache::remember('travel_category', 1 * 24 * 60 * 60, function () {
             return CategoryResource::collection(TravelCategory::select(['title', 'slug'])->where('disabled', 0)->get());
         });
     }
