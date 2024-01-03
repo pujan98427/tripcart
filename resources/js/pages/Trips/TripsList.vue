@@ -178,14 +178,14 @@ function addNewTrips() {
 
                                         <td class="px-6 py-4 text-sm">
                                             <span class="line-clamp-2">
-                                                {{ activity.description }}
+                                                {{ trip.description }}
                                             </span>
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
                                             <span class="line-clamp-2">
                                                 {{
-                                                    activity.is_active == true
+                                                    trip.is_active == true
                                                         ? 'Active'
                                                         : 'Inactive'
                                                 }}
