@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import Input from '@/components/Input.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Button from '@/components/Button.vue';
-import { storeToRefs } from 'pinia';
-import { useTripStore } from '@/store/useTripStore';
-import ValidationError from '@/components/ValidationError.vue';
-import { createToaster } from '@/toast';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
+import Input from '@/components/Input.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
+import ValidationError from '@/components/ValidationError.vue';
+import { useTripStore } from '@/store/useTripStore';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import UploadSvg from '@/svgs/UploadSvg.vue';
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { storeToRefs } from 'pinia';
+import { onMounted, ref } from 'vue';
 
 const toast = createToaster();
 
@@ -139,32 +137,19 @@ const removeImage = () => {
                     </div>
 
                     <div
-                        class="basis-[248px] inline-flex items-center gap-1.5 my-5"
-                    >
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Is Image
-                        </label>
-                        <SwitchToggle v-model="map.is_image" />
-                    </div>
-                    <!-- v-if="map.is_image" -->
-                    <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                       
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
                         >
-                        <RadioToggle
-                            class="gap-3"
-                            name="map_image"
-                            v-model="map.is_image"
-                        >
-                        
-                        </RadioToggle>
-                       
+                            <RadioToggle
+                                class="gap-3"
+                                name="map_type"
+                                v-model="map.is_image"
+                                value="image"
+                            >
+                            </RadioToggle>
+
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
@@ -228,19 +213,22 @@ const removeImage = () => {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                   
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
                         >
-                        <RadioToggle name="map_iframe" v-model="map.is_image"  class="gap-3 font-semibold text-sm"></RadioToggle>
+                            <RadioToggle
+                                name="map_type"
+                                v-model="map.is_image"
+                                value="iframe"
+                                class="gap-3 font-semibold text-sm"
+                            ></RadioToggle>
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
                             >
                                 Map Iframe</label
                             >
-                            
                         </div>
                         <div class="flex-1">
                             <textarea
@@ -250,27 +238,6 @@ const removeImage = () => {
                         </div>
                     </div>
                     <ValidationError :errors="validationError.iframe" />
-                    <div
-                        class="flex flex-col items-start tablet-md:flex-row gap-4"
-                       
-                    >
-                        <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                Map Iframe</label
-                            >
-                        </div>
-                        <div class="flex-1">
-                            <textarea
-                                class="min-h-[100px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                v-model="map.iframe"
-                            />
-                        </div>
-                    </div>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
                 <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
