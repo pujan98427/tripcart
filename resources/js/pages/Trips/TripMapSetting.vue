@@ -147,15 +147,9 @@ const removeImage = () => {
                                 name="map_type"
                                 v-model="map.is_image"
                                 value="image"
+                                label="Map Image"
                             >
                             </RadioToggle>
-
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                Map Image</label
-                            >
                         </div>
 
                         <div class="flex-1">
@@ -222,13 +216,8 @@ const removeImage = () => {
                                 v-model="map.is_image"
                                 value="iframe"
                                 class="gap-3 font-semibold text-sm"
+                                label="Map Iframe"
                             ></RadioToggle>
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                Map Iframe</label
-                            >
                         </div>
                         <div class="flex-1">
                             <textarea
