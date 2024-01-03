@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { onBeforeRouteLeave } from 'vue-router';
+import Header from '@/components/Header.vue';
+import Layout from '@/layouts/Layout.vue';
 import TripAside from '@/pages/Trips/nav/TripAside.vue';
-import TripGeneralSetting from './TripGeneralSetting.vue';
-import TripItinerarySetting from './TripItinerarySetting.vue';
-import TripIncludesSetting from './TripIncludesSetting.vue';
-import TripPriceSetting from './TripPriceSetting.vue';
-import TripDateSetting from './TripDateSetting.vue';
-import TripInfoSetting from './TripInfoSetting.vue';
-import TripMapSetting from './TripMapSetting.vue';
-import TripFaqSetting from './TripFaqSetting.vue';
-import TripOthersSetting from './TripOthersSetting.vue';
-import TripTopHeader from './nav/TripTopHeader.vue';
 import { useTripStore } from '@/store/useTripStore';
 import axios from 'axios';
-import Layout from '@/layouts/Layout.vue';
-import Header from '@/components/Header.vue';
+import { computed, ref } from 'vue';
+import { onBeforeRouteLeave, useRouter } from 'vue-router';
+import TripDateSetting from './TripDateSetting.vue';
+import TripFaqSetting from './TripFaqSetting.vue';
+import TripGeneralSetting from './TripGeneralSetting.vue';
+import TripIncludesSetting from './TripIncludesSetting.vue';
+import TripInfoSetting from './TripInfoSetting.vue';
+import TripItinerarySetting from './TripItinerarySetting.vue';
+import TripMapSetting from './TripMapSetting.vue';
+import TripOthersSetting from './TripOthersSetting.vue';
+import TripPriceSetting from './TripPriceSetting.vue';
 import GoBackButton from './nav/GoBackButton.vue';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);
 const useTrip = useTripStore();
+const router = useRouter();
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
@@ -84,32 +84,52 @@ onBeforeRouteLeave((to, from, next) => {
     }
     return;
 });
+const goBack = (): void => {
+    router.push({ name: 'trips-list' });
+};
 </script>
 <template>
     <Layout>
         <Header />
         <main class="">
-            <div class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
-            <aside class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out">
+            <div
+                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+            ></div>
+            <aside
+                class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+            >
                 <div class="pt-[104px]">
-                    <div class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3">
-                        <GoBackButton />
+                    <div
+                        class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3"
+                    >
+                        <GoBackButton @back="goBack" />
                     </div>
-                    <TripAside :active="currentSection" @click="selectedMenu" @toggle-control="toggleProfileControl" />
+                    <TripAside
+                        :active="currentSection"
+                        @click="selectedMenu"
+                        @toggle-control="toggleProfileControl"
+                    />
                 </div>
             </aside>
-            <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
-                    <div v-if="customizeField" class="transition-all duration-100">
+            <section class="pl-[298px]">
+                <div
+                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                >
+                    <div
+                        v-if="customizeField"
+                        class="transition-all duration-100"
+                    >
                         <Transition name="fade">
-                            <component :is="customizeField" @saved="showNextComponent"></component>
+                            <component
+                                :is="customizeField"
+                                @saved="showNextComponent"
+                            ></component>
                         </Transition>
                     </div>
                 </div>
             </section>
         </main>
     </Layout>
-
 
     <!-- <div class="min-h-full h-auto bg-base-20">
         <TripTopHeader />
