@@ -36,18 +36,18 @@ import FilledStar from '@/components/FilledStar.vue';
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
-                                            >Destinations
+                                            >Category
                                             <span class="inline-block">
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 w-24 text-base-70 font-medium text-xs text-center"
+                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-xs text-center"
                                     >
                                         Action
                                     </th>

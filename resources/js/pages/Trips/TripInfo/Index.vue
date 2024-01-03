@@ -114,19 +114,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <thead class="w-full rounded-lg">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 gap-1 w-full rounded-t-2xl inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 gap-1 w-full inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-xs">
                                         Title
                                         <span>
                                             <ArrowDownSvg />
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs">
                                         Icon
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-medium text-xs text-right">
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-right">
                                         Action
                                     </th>
                                 </tr>
@@ -196,13 +196,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         </span>
                         Add Trip Fact
                     </ButtonOutline>
-                   
+
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
                         <Button classes="py-[7px] px-6" @click="saveInfo">
                             Save
                         </Button>
 
-                    
+
                 </div>
             </section>
 

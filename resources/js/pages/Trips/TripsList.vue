@@ -107,7 +107,7 @@ function addNewTrips() {
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl  border-base-20 text-base-70  text-left font-normal text-xs">
+                                        class="px-6 py-3 border-b  border-base-20 text-base-70  text-left font-normal text-xs">
                                         <span class="mr-3 inline-block">
                                             <input class="hidden select-all-checkbox" type="checkbox" />
                                             <label for="selectSubmissionBulk"
@@ -117,15 +117,11 @@ function addNewTrips() {
                                         <span class="align-middle">Trips</span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs ">
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs ">
                                         Description
                                     </th>
-
-
-
-
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs">
                                         Actions
                                     </th>
                                 </tr>

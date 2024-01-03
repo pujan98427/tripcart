@@ -63,7 +63,7 @@ function addActivity() {
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
-                       
+
                             <div class=" flex items-center justify-between">
                                 <h1 class="inline-flex items-center gap-2">Activities
                                     <span
@@ -85,7 +85,7 @@ function addActivity() {
                                     <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl  border-base-20 text-base-70  text-left font-normal text-xs"
+                                            class="px-6 py-3 border-b  border-base-20 text-base-70  text-left font-normal text-xs"
                                         >
                                             <span class="mr-3 inline-block">
                                                 <input
@@ -103,25 +103,25 @@ function addActivity() {
                                                 </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
                                         >
                                             Description
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 rounded-t-2xl border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs "
                                         >
                                             Status
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs text-center"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center"
 
                                         >
                                             Trip
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b rounded-t-2xl border-base-20 text-base-70 font-normal text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
                                         >
                                             Actions
                                         </th>
@@ -177,7 +177,7 @@ function addActivity() {
                                                 class="px-6 py-4 text-sm   "
 
                                             >
-                                                
+
                                                 <span class="inline-block text-xs font-medium px-3 py-0.5  rounded-2xl capitalize "
                                                     :class="activity.is_active == true ? 'text-primary-100 bg-primary-10' : 'bg-red-100 text-red-800'"
                                                     >
@@ -228,10 +228,10 @@ function addActivity() {
                                     </tbody>
                                 </table>
                             </div>
-                     
+
                     </div>
             </section>
-         
+
         </main>
     </Layout>
 </template>

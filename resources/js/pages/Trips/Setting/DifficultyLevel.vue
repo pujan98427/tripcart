@@ -146,7 +146,7 @@ const computeIcon = (label):void=>{
         <Header />
         <main class="">
             <AsideMenu />
-          
+
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
                     <h2 class="text-3xl">
@@ -159,29 +159,29 @@ const computeIcon = (label):void=>{
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs ">
-                                        <span class="align-middle inline-flex items-center gap-1">Destinations <span
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs ">
+                                        <span class="align-middle inline-flex items-center gap-1">Level <span
                                                 class="inline-block">
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs">
                                         Icon
                                     </th>
                                     <th
-                                        class="px-6 py-3 rounded-t-2xl border-b text-left border-base-20 text-base-70 font-medium text-xs  lg:w-[450px]">
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs  lg:w-[450px]">
                                         Description
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b rounded-t-2xl border-base-20  w-24 text-base-70 font-medium text-xs text-center">
+                                        class="px-6 py-3 border-b border-base-20  w-24 text-base-70 font-medium text-xs text-center">
                                         Action
                                     </th>
                                 </tr>
                             </thead>
-                            
+
                             <tbody class="w-full">
                                 <template v-for="(
                                             difficultyLevel, index
@@ -199,7 +199,7 @@ const computeIcon = (label):void=>{
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
-                                            
+
                                             <v-select :options="selectDifficultyIcon"  class="w-full" v-model="difficultyLevel.icon" clearable select-on-tab>
                                                 <template #selected-option="option">
                                                     <div class="flex gap-1.5 items-center">
@@ -215,7 +215,7 @@ const computeIcon = (label):void=>{
                                                     </span>
                                                 </template>
                                             </v-select>
-                                           
+
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'icon',
