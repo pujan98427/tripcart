@@ -32,7 +32,7 @@ class ProcessTripPriceCategoryJob implements ShouldQueue
                 'user_id' => $this->id,
                 'label' => $category,
                 'slug' => strtolower($category),
-                'is_default' => 1,
+                'is_default' => $category === 'Adult',
                 'is_system_populated' => 1,
                 'status' => 1
             ]);

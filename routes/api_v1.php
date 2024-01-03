@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
+use App\Http\Controllers\Travel\PriceCategoryController;
 use App\Http\Controllers\Trip\{
     ActivityController,
     DateController as TripDateController,
@@ -37,6 +38,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);
+        Route::apiResource('price-categories', PriceCategoryController::class);
     });
 
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);

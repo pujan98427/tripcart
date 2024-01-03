@@ -3,17 +3,17 @@ import { ref, watch } from 'vue';
 import { Switch } from '@headlessui/vue';
 
 interface propsInterface {
-    modelValue?: boolean;
+    modelValue?: boolean | 0 | 1;
 }
 
 const props = withDefaults(defineProps<propsInterface>(), {
     modelValue: false,
 });
 
-const switchEnabled = ref<boolean>(props.modelValue);
+const switchEnabled = ref<boolean | 0 | 1>(props.modelValue);
 
 const emit = defineEmits<{
-    (event: 'update:modelValue', value: boolean): void;
+    (event: 'update:modelValue', value: boolean | 0 | 1): void;
 }>();
 
 watch(switchEnabled, (newValue) => {
