@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Organization;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 
 class HomeController extends Controller
 {
@@ -15,7 +16,7 @@ class HomeController extends Controller
         if ($subdomain = Agency::whereDomain($domain)->first()) {
             return view('organization.home', compact('domain'));
         } else {
-            return redirect('/dashboard');
+            return Redirect::to(env('APP_URL'));
         }
     }
 }
