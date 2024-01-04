@@ -25,6 +25,7 @@ const parentDestinationsList = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+
 interface FormDataInterface {
     name: string;
     is_active: boolean;
@@ -62,6 +63,8 @@ const validationErrors = ref<ValidationErrorsInterface>({
 onMounted(() => {
     fetchParentDestinations();
     fetchSeo();
+
+  
 });
 
 const generateSlug = (name) => {
@@ -152,6 +155,8 @@ const removeImage = () => {
 const saveNote = (note) => {
     formData.value.description = note;
 };
+
+
 </script>
 
 <template>
@@ -168,10 +173,10 @@ const saveNote = (note) => {
                             <div>
                                 <input
                                     type="text"
-                                    class="text-4xl text-base-100 font-medium p-1 w-full"
+                                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
                                     placeholder="Destination Name"
-                                    contenteditable=""
                                     v-model="formData.name"
+                                    autofocus
                                 />
                                 <ValidationError
                                     :errors="validationErrors.name"

@@ -27,6 +27,7 @@ const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const isDestinationDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+
 interface FormDataInterface {
     name: string;
     slug: string;
@@ -66,6 +67,8 @@ onMounted(() => {
     fetchParentDestinations();
     fetchSingleDestination();
     fetchSeo();
+
+    
 });
 
 const generateSlug = (name): string => {
@@ -212,9 +215,9 @@ const saveNote = (note) => {
                             <div>
                                 <input
                                     type="text"
-                                    class="text-4xl text-base-100 font-medium p-1 w-full"
+                                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
                                     placeholder="Destination Name"
-                                    contenteditable=""
+                                    autofocus
                                     v-model="formData.name"
                                 />
                                 <ValidationError

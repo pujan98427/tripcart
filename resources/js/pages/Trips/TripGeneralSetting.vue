@@ -532,8 +532,8 @@ const saveActivityNote = (note) => {
     <form @submit.prevent="updateTrip">
         <div class="  ">
             <div>
-                <input type="text" class="text-4xl text-base-100 font-medium p-1 w-full" placeholder="Add trip title"
-                    v-model="generalTrip.name" />
+                <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full" placeholder="Add trip title"
+                    v-model="generalTrip.name" autofocus />
                 <ValidationError :errors="validationErrors.name" />
                 <ValidationErrorVue :property="v$.name" />
             </div>
