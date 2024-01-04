@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
+import IconList from '@/components/IconList.vue';
 import Input from '@/components/Input.vue';
+import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import { useTripStore } from '@/store/useTripStore.js';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 
@@ -24,7 +25,7 @@ interface Info {
 }
 
 const { infos }: Info = storeToRefs(useTrip);
-
+const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
 });
@@ -78,8 +79,45 @@ function save(): void {
             }
         });
 }
-
-
+function toggleTripInfoModal() {
+    newTripInfoModal.value = !newTripInfoModal.value;
+}
+function closeModal() {
+    document.body.classList.remove('overflow-hidden');
+    newTripInfoModal.value = false;
+}
+interface newInfoInterface {
+    name?: string;
+    icon?: string;
+}
+const newInfo = ref<newInfoInterface>({
+    name: '',
+    icon: '',
+});
+interface infoValidationErrorsInterface {
+    name: Array<string>;
+    icon: Array<string>;
+}
+const infoValidationErrors = ref<infoValidationErrorsInterface>({
+    name: [],
+    icon: [],
+});
+const createTripInfo = (): void => {
+    infoValidationErrors.value = [];
+    axios
+        .post(`/api/v1/trip/create-trip-infos/${useTrip.getOldSlug}`, {
+            ...newInfo.value,
+        })
+        .then((response: AxiosResponse) => {
+            toast.success('Trip Info added successfully');
+            infos.value.push(response.data.data);
+            closeModal();
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Please, validate your data before saving');
+            infoValidationErrors.value = error.response.data.errors;
+        });
+};
 </script>
 <template>
     <div class="">
@@ -102,12 +140,11 @@ function save(): void {
                             for="name"
                             class="text-sm font-semibold text-base-500"
                         >
+                            <i :class="`fas fa-${info.trip_info.icon}`"></i>
                             {{ info.name }}</label
                         >
-                    
                     </div>
                     <div class="flex items-center gap-4 flex-1">
-                    
                         <Input
                             v-model="info.value"
                             type="text"
@@ -117,20 +154,89 @@ function save(): void {
                         <ValidationError
                             :errors="errorMessage(index, 'value')"
                         />
-                     
                     </div>
                 </div>
             </div>
-            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm mt-6" @click="save">
+            <ButtonOutline
+                classes="py-[11px] gap-2 inline-flex  px-6  text-sm mt-6"
+                button-type="button"
+                @click="toggleTripInfoModal"
+            >
                 <span class="inline-flex">
-                        <AddSvg />
-                    </span>
-                    Add TripInfo
+                    <AddSvg />
+                </span>
+                Add TripInfo
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">
                 Save & Continue
             </Button>
         </div>
+        <Modal
+            v-if="newTripInfoModal"
+            title="Add New Trip Info"
+            @closeModal="closeModal"
+        >
+            <form @submit.prevent="createTripInfo">
+                <div class="mt-4 border-t border-base-20"></div>
+                <div class="space-y-4 mt-8">
+                    <!-- field -->
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="name"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Name</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                type="text"
+                                class="text-sm font-medium flex-1"
+                                placeholder="Enter info text"
+                                v-model="newInfo.name"
+                                id="name"
+                            />
+                            <ValidationError
+                                :errors="infoValidationErrors.name"
+                            />
+                        </div>
+                    </div>
+                    <!-- field -->
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="icon"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Icon</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <IconList
+                                v-model="newInfo.icon"
+                                style="--vs-border-radius: 8px"
+                            />
+                            <ValidationError
+                                :errors="infoValidationErrors.icon"
+                            />
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <button
+                            type="submit"
+                            class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white"
+                        >
+                            Create
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </Modal>
     </div>
 </template>

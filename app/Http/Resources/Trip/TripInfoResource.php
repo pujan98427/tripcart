@@ -17,9 +17,9 @@ class TripInfoResource extends JsonResource
         return [
             'slug' => $this->slug,
             'name' => $this->name,
-            'trip_info'=>['id'=>$this->id,'slug'=>$this->slug,'name'=>$this->name,'placeholder'=>$this->placeholder,'type'=>$this->type],
+            'trip_info' => ['id' => $this->id, 'slug' => $this->slug, 'name' => $this->name, 'placeholder' => $this->placeholder, 'type' => $this->type, 'icon' => $this->icon],
             'order' => $this->order,
-            'value'=>null,
+            'value' => null,
         ];
     }
 }

@@ -7,6 +7,7 @@ use App\Http\Requests\Trip\TripInfoRequest;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripInfo;
+use Illuminate\Support\Str;
 use App\Models\UserTripInfo;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
@@ -69,5 +70,39 @@ class TripInfoController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function createTripInfo(Request $request, string $slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
+
+        $request->validate([
+            'name' => 'required|min:2',
+            'icon' => 'nullable'
+        ]);
+        $order = auth()->user()->custom_trip_infos()->count();
+        $info = CustomTripInfo::create([
+            'slug' => Str::slug($request->name),
+            'user_id' => auth()->user()->id,
+            'name' => $request->name,
+            'order' => $order,
+            'icon' => $request->icon,
+        ]);
+        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
+
+        if (UserTripInfo::where('trip_id', $trip->id)->count() > 0) {
+            $user_trip_info = UserTripInfo::updateOrCreate([
+                'trip_id' => $trip->id,
+                'infoable_id' => $info->id,
+                'infoable_type' => CustomTripInfo::class,
+            ], [
+                'trip_id' => $trip->id,
+                'infoable_id' => $info->id,
+                'infoable_type' => CustomTripInfo::class,
+                'order' => $order,
+                'value' => null,
+            ]);
+        }
+        return ApiResponse::successObject(new TripInfoResource($info), 'Trip Info stored', Response::HTTP_OK);
     }
 }

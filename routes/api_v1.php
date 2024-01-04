@@ -63,6 +63,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+        Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
         Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
