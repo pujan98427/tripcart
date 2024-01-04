@@ -1,5 +1,19 @@
 <?php
 
 return [
+    /**
+     * Application security code or signature to encrypt the data
+     */
     'signature' => env('VITE_TRAVEL_SASS_SIGNATURE', 'hsYhHvdHHbd'),
+
+    /**
+     * Cache system
+     */
+    'max_cache_timing' => 7 * 24 * 60 * 60,
+    'cache_timing' => 1 * 24 * 60 * 60,
+
+    /**
+     * Subdomain domain
+     */
+    'subdomain_url' => env('SUBDOMAIN_URL', 'localhost:8000')
 ];
