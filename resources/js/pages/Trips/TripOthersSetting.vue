@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
-import Editor from '@/components/Editor.vue';
 
 const emits = defineEmits<{
     (event: 'saved', menu: string);
@@ -15,13 +14,17 @@ function saveOthers(): void {
         <div>
 
             <div class=" ">
-                <h2 class="text-xl text-base-90   mb-4">Price & Discount
+                <h2 class="text-xl text-base-90   mb-4">Others
 
                 </h2>
                
             </div>
-            <div class="border-t border-b border-base-20  py-6 min-h-[230px] ">
-                <Editor class="" />
+            <div class="  ">
+                
+                <textarea
+                                class="min-h-[200px] small-scroll text-sm  py-3 border-t border-b text-base-100 border-base-30 w-full openInput px-3.5 inline-block"
+                               placeholder="Enter description"
+                            />
 
             </div>
          

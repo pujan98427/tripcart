@@ -13,6 +13,7 @@ export const useAuthStore = defineStore('useAuthStore', () => {
         avatar: '',
         agency_configured: false,
         signature: '',
+        domain:'',
     });
 
     const isAuthenticated = computed(() => {

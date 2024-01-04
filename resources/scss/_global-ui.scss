@@ -32,7 +32,7 @@ input:not(.openInput),
 select,
 .customFocus,
 // [contenteditable]:not(.cdx-block),
-textarea {
+textarea:not(.openInput) {
 
     &:focus,
     &:focus-visible {

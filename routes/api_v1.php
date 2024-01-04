@@ -38,6 +38,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);
+        Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
 

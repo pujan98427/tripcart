@@ -26,7 +26,7 @@ const props = defineProps<PropsInterface>();
 <template>
     <template v-for="block in props.blocks">
         <heading
-            v-if="block.type === 'heading'"
+            v-if="block.type === 'header'"
             :level="block.data.level"
             :text="block.data.text"
         />

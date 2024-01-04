@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Travel;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Travel\PriceCategoryResource;
+use App\Http\Resources\Travel\SwiftPriceCategoryResource;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Egulias\EmailValidator\Result\Reason\UnableToGetDNSRecord;
@@ -18,6 +19,16 @@ class PriceCategoryController extends Controller
         return Cache::remember('travel_price_category' . auth()->user()->slug, 1 * 24 * 60 * 60, function () {
             return PriceCategoryResource::collection(TripPriceCategory::where('user_id', auth()->id())->get());
         });
+    }
+
+    public function pricing()
+    {
+        $category = TripPriceCategory::where('user_id', auth()->id())
+            ->where('status', 1)
+            ->orderBy('is_default', 'DESC')
+            ->get(['label', 'localized', 'slug']);
+
+        return SwiftPriceCategoryResource::collection($category);
     }
 
     public function store(Request $request)
@@ -51,7 +62,7 @@ class PriceCategoryController extends Controller
 
         $message = '';
 
-        if ($request->query('change', 'status') === 'field') {
+        if ($request->query('change') === 'field') {
             $request->validate([
                 'name' => ['required', 'string', 'min:2', 'max:25']
             ]);
@@ -62,18 +73,12 @@ class PriceCategoryController extends Controller
             $message = 'Price category updated successfully';
         }
 
-        if ($request->query('change', 'status') === 'status') {
-            $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('status', 1)->first();
-            if ($previousActive) {
-                $previousActive->status = 0;
-                $previousActive->save();
-            }
-
+        if ($request->query('change') === 'status') {
             $category->status = 1;
             $message = 'Price category status changed';
         }
 
-        if ($request->query('change', 'status') === 'default') {
+        if ($request->query('change') === 'default') {
             $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('is_default', 1)->first();
             if ($previousActive && $previousActive->slug !== $category->slug) {
                 $previousActive->is_default = 0;
