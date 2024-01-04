@@ -77,35 +77,19 @@ const rules = {
 
 interface createDestinationInterface {
     name: string;
-    is_active: boolean;
-    slug: string;
     parent_id?: string | number | null;
-    description: object;
-    image: string | null;
 }
 
 interface destinationValidationErrorsInterface {
     name: Array<string>;
-    is_active: Array<string>;
-    description: Array<string>;
-    slug: Array<string>;
-    image: Array<string>;
 }
 
 interface createActivityInterface {
     name: string;
-    slug: string;
-    is_active: boolean;
-    description: object;
-    image: string | null;
 }
 
 interface activityValidationErrorsInterface {
     name: Array<string>;
-    slug: Array<string>;
-    is_active: Array<string>;
-    description: Array<string>;
-    image: Array<string>;
 }
 
 interface activityInterface {
@@ -145,35 +129,18 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const destinationFormData = ref<createDestinationInterface>({
     name: '',
-    is_active: true,
-    slug: '',
-    parent_id: '',
-    description: '',
-    image: null,
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
     name: [],
-    is_active: [],
-    description: [],
-    slug: [],
-    image: [],
 });
 
 const activityFormData = ref<createActivityInterface>({
     name: '',
-    slug: '',
-    is_active: true,
-    description: '',
-    image: null,
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
     name: [],
-    slug: [],
-    is_active: [],
-    description: [],
-    image: [],
 });
 const getDurations = () => {
     axios
@@ -382,16 +349,6 @@ const removeImage = (index) => {
     validationErrors.value.images = [];
 };
 
-const removeDestinationImage = () => {
-    destinationFormData.value.image = '';
-    destinationValidationErrors.value.image = [];
-};
-
-const removeActivityImage = () => {
-    activityFormData.value.image = '';
-    activityValidationErrors.value.image = [];
-};
-
 const fetchSeo = (): void => {
     axios
         .get('/api/v1/get-seo')
@@ -406,16 +363,7 @@ const fetchSeo = (): void => {
 const createDestination = (): void => {
     const form = new FormData();
     form.append('name', destinationFormData.value.name);
-    form.append('slug', destinationFormData.value.slug);
-    form.append(
-        'description',
-        JSON.stringify(destinationFormData.value.description),
-    );
-    form.append('is_active', isDestinationDraft.value ? '0' : '1');
     form.append('parent_id', destinationFormData.value.parent_id);
-    if (destinationFormData.value.image) {
-        form.append('image', destinationFormData.value.image);
-    }
 
     axios({
         method: 'POST',
@@ -439,15 +387,6 @@ const createDestination = (): void => {
 const createActivity = (): void => {
     const form = new FormData();
     form.append('name', activityFormData.value.name);
-    form.append('slug', activityFormData.value.slug);
-    form.append(
-        'description',
-        JSON.stringify(activityFormData.value.description),
-    );
-    form.append('is_active', isActivityDraft.value ? '0' : '1');
-    if (activityFormData.value.image) {
-        form.append('image', activityFormData.value.image);
-    }
 
     axios({
         method: 'POST',
@@ -519,13 +458,6 @@ const saveNote = (note) => {
     generalTrip.value.description = note;
 };
 
-const saveDescriptionNote = (note) => {
-    destinationFormData.value.description = note;
-};
-
-const saveActivityNote = (note) => {
-    activityFormData.value.description = note;
-};
 </script>
 
 <template>
@@ -819,19 +751,6 @@ const saveActivityNote = (note) => {
                             v-model="destinationFormData.name" />
                     </div>
                 </div>
-                <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="url" class="text-sm font-semibold text-base-500">
-                            URL</label>
-                    </div>
-                    <div class="pl-8 flex items-center w-full">
-                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://travelsaas.com/${seoData.destination ?? ''
-                            }`" readonly />
-                        <Input type="text" class="w-1/2 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            v-model="destinationFormData.slug" />
-                    </div>
-                </div>
 
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -853,68 +772,11 @@ const saveActivityNote = (note) => {
                         </select>
                     </div>
                 </div>
-                <!-- field -->
-                <div class="">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="email_address" class="text-sm font-semibold text-base-500">
-                            Description
-                        </label>
-                    </div>
-                    <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                        <Editor
-                            :note="destinationFormData.description"
-                            class=""
-                            @save-note="saveDescriptionNote"
-                        />
-                    </div>
-                </div>
 
-                <!-- field  -->
-                <div class="max-w-[352px]">
-                    <div class="">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">
-                                Featured Image</label>
-                        </div>
-                        <div class="mt-4">
-                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload"
-                                accept="image/*" @change="handleImageUpload" />
-                            <label for="gallery-upload">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
-                                    </span>
-                                    <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
-                                        or drag and drop
-                                    </p>
-                                    <p class="text-xs mt-1">
-                                        PNG, JPG, Max upload size 2MB.
-                                    </p>
-                                </div>
-                            </label>
-                        </div>
-                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-if="destinationFormData.image" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="destinationFormData.image" />
-                                <button type="button" @click="removeDestinationImage"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg />
-                                </button>
-                            </div>
-                            <ValidationError :errors="destinationValidationErrors.image" />
-                        </div>
-                    </div>
-                </div>
                 <div class="flex gap-4">
-                    <button type="submit" @click="isDestinationDraft = true"
-                        class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white">
-                        Draft
-                    </button>
-
-                    <button type="submit" @click="isDestinationDraft = false"
+                    <button type="submit"
                         class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white">
-                        Publish
+                        Add
                     </button>
                 </div>
             </div>
@@ -939,85 +801,11 @@ const saveActivityNote = (note) => {
                         <ValidationError :errors="activityValidationErrors.name" />
                     </div>
                 </div>
-                <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="url" class="text-sm font-semibold text-base-500">
-                            URL</label>
-                    </div>
-                    <div class="pl-8 flex items-center w-full">
-                        <Input type="url" class="w-1/2 text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://travelsaas.com/${seoData.activity ?? ''
-                            }`" readonly />
-                        <Input type="text" class="w-1/2 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            v-model="activityFormData.slug" />
-                    </div>
-                    <div>
-                        <ValidationError :errors="activityValidationErrors.slug" />
-                    </div>
-                </div>
 
-                <!-- field -->
-
-                <div class="">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="email_address" class="text-sm font-semibold text-base-500">
-                            Description
-                        </label>
-                    </div>
-                    <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                        <Editor
-                            :note="activityFormData.description"
-                            class=""
-                            @save-note="saveActivityNote"
-                        />
-                        <ValidationError :errors="activityValidationErrors.description" />
-                    </div>
-                </div>
-
-                <!-- field -->
-                <div class="flex flex-col items-start tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="email_address" class="text-sm font-semibold text-base-500">
-                            Add Image</label>
-                    </div>
-                    <div class="flex-1">
-                        <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload"
-                            multiple accept="image/*" @change="handleImageUpload" />
-                        <label for="gallery-upload">
-                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                <span class="inline-block text-center text-primary-100">
-                                    <UploadSvg />
-                                </span>
-                                <p class="text-sm mt-3">
-                                    <span class="font-semibold text-primary-100">Click to upload</span>
-                                    or drag and drop
-                                </p>
-                                <p class="text-xs mt-1">
-                                    PNG, JPG, Max upload size 2MB.
-                                </p>
-                            </div>
-                        </label>
-                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-if="activityFormData.image" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="activityFormData.image" />
-                                <button type="button" @click="removeActivityImage"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg />
-                                </button>
-                            </div>
-                            <ValidationError :errors="activityValidationErrors.image" />
-                        </div>
-                    </div>
-                </div>
                 <div class="flex gap-4">
-                    <button type="submit" @click="isActivityDraft = true"
-                        class="px-4 py-2 border border-primary-100 rounded-2xl flex items-center justify-center text-primary-100 active:bg-blue-100 active:text-white">
-                        Draft
-                    </button>
-
-                    <button type="submit" @click="isActivityDraft = false"
+                    <button type="submit"
                         class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white">
-                        Publish
+                        Add
                     </button>
                 </div>
             </div>

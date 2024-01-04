@@ -8,7 +8,6 @@ import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import LinkSvg from '@/svgs/LinkSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
@@ -68,7 +67,7 @@ onMounted(() => {
     fetchSingleDestination();
     fetchSeo();
 
-    
+
 });
 
 const generateSlug = (name): string => {
@@ -239,11 +238,6 @@ const saveNote = (note) => {
                                                 class="text-sm font-semibold text-base-500"
                                                 >URL</label
                                             >
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
                                         <div class="flex-1">
                                             <div class="flex items-center">
@@ -289,11 +283,6 @@ const saveNote = (note) => {
                                             >
                                                 Select Parent
                                             </label>
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
                                         <div
                                             class="flex items-center gap-1.5 flex-1"
@@ -320,11 +309,6 @@ const saveNote = (note) => {
                                             >
                                                 Description
                                             </label>
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
                                         <div
                                             class="border-t border-base-20 mt-4 pt-6"
@@ -350,11 +334,6 @@ const saveNote = (note) => {
                                             >
                                                 Featured Image</label
                                             >
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
                                         <div class="mt-4">
                                             <input

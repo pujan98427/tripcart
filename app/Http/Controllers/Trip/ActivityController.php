@@ -27,12 +27,18 @@ class ActivityController extends Controller
     public function store(ActivityRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
-        if (in_array($request->slug, $userActivitySlugs)) {
-            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
+        $validatedData['slug'] = Str::slugify(TripActivity::class,$validatedData['name']);
+
+        if($request->hasFile('slug')){
+            $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
+            if (in_array($request->slug, $userActivitySlugs)) {
+                return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
+            }
         }
 
-        $validatedData['is_active'] = $request->is_active ? 1 : 0;
+        if($request->has('is_active')){
+            $validatedData['is_active'] = $request->is_active ? 1 : 0;
+        }
 
         auth()->user()?->activities()->create($validatedData);
 

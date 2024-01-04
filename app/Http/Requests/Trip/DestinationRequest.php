@@ -17,7 +17,7 @@ class DestinationRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string','min:1'],
+            'slug' => ['string','min:1'],
             'parent_id' => ['nullable'],
             'description' => ['nullable', 'string'],
             'is_active' => ['boolean'],

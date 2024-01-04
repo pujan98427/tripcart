@@ -10,6 +10,7 @@ use App\Response\ApiResponse;
 use App\Traits\MediaLibraryHelper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class DestinationController extends Controller
@@ -31,9 +32,13 @@ class DestinationController extends Controller
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
-        if (in_array($request->slug, $userDestinationSlugs)) {
-            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
+        $validatedData['slug'] = Str::slugify(TripDestination::class,$validatedData['name']);
+
+        if($request->has('slug')){
+            $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
+            if (in_array($validatedData['slug'], $userDestinationSlugs)) {
+                return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
+            }
         }
 
         if ($request->has('parent_id') && $request->parent_id != 'null') {
