@@ -112,6 +112,7 @@ const createTripInfo = (): void => {
             toast.success('Trip Info added successfully');
             infos.value.push(response.data.data);
             closeModal();
+            newInfo.value = {};
         })
         .catch((error: AxiosError) => {
             toast.error('Please, validate your data before saving');
