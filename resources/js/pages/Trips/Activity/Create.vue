@@ -9,6 +9,7 @@ import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
+import LinkSvg from '@/svgs/LinkSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { debounce } from 'lodash';
@@ -201,6 +202,10 @@ const getFormName = () =>{
                                                     class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                     v-model="formData.slug"
                                                 />
+                                                <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                                    >
+                                                    <LinkSvg />
+                                                </span>
                                             </div>
                                             <ValidationError
                                                 :errors="validationErrors.slug"
