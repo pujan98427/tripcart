@@ -668,6 +668,7 @@ const saveActivityNote = (note) => {
                                 <div
                                     class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                                     <button
+                                        type="button"
                                         class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                         @click="toggleDestinationModal">
                                         Add New Destination
@@ -689,6 +690,7 @@ const saveActivityNote = (note) => {
                                     <div
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                                         <button
+                                            type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             @click="toggleActivityModal">
                                             Add New Actitvity
@@ -712,6 +714,7 @@ const saveActivityNote = (note) => {
                                     <div
                                         class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white  w-full">
                                         <button
+                                            type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             @click="toggleDifficultyModal">
                                             Add New Difficulty Level
