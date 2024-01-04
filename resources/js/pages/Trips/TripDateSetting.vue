@@ -4,6 +4,7 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
+import Checkbox from '@/components/Checkbox.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
@@ -101,7 +102,13 @@ function createDate(date: string): void {
 
     localDate.value = '';
 }
-
+function selectOption(option) {
+    const radioInput = document.querySelector(`#${option}`);
+    console.log(radioInput);
+      if (radioInput) {
+        radioInput.click();
+      }
+}
 function saveDate(): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
@@ -173,6 +180,7 @@ function warningIfRepeatDateExceeds(
     }
     return false;
 }
+
 </script>
 
 <template>
@@ -189,9 +197,9 @@ function warningIfRepeatDateExceeds(
                         <label for="email_address" class="text-sm font-semibold text-base-500">
                             Buffer Time</label>
                     </div>
-                    <div class="flex items-center gap-1.5  max-w-[336px]">
-                        <Input type="text" placeholder="Buffer Time" class="w-full"  />
-                        <SelectField :lists="duration" valueKey="slug" nameKey="title" class="max-w-[124px] w-full"  />
+                    <div class="flex items-center gap-1.5 w-full  max-w-[336px]">
+                        <Input type="text" placeholder="Buffer Time" class="flex-1" />
+                        <SelectField :lists="duration" valueKey="slug" nameKey="title" class="max-w-[124px] w-full" />
                     </div>
                 </div>
                 <!-- field -->
@@ -212,13 +220,8 @@ function warningIfRepeatDateExceeds(
                         <div class="border border-base-30 flex-1 shadow-1 rounded-xl p-5">
                             <Accordion>
                                 <template #AccodionTitle>
-                                    <RadioToggle class="gap-3">
-                                        {{
-                                            monthToReadableLabel(
-                                                date.startingDate,
-                                            )
-                                        }}
-                                    </RadioToggle>
+                                    <Checkbox class="gap-3" :label="monthToReadableLabel(date.startingDate,)" />
+
                                 </template>
                                 <div class="mt-6">
                                     <div class="space-y-6">
@@ -309,20 +312,43 @@ function warningIfRepeatDateExceeds(
                                             " />
                                         <template v-if="date.enableRepeat">
                                             <!-- field -->
-                                            <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
-                                                <RadioToggle class="gap-3" name="repeat_condition" value="daily"
-                                                    v-model="date.repeatIn">
-                                                    Daily
-                                                </RadioToggle>
+                                            <div @click="selectOption('dateDaily')"
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer">
+                                                
+                                                <span class="inline-flex items-center gap-3">
+                                                    <input type="radio" 
+                                                        v-model="date.repeatIn"
+                                                        value="daily"
+                                                        id="dateDaily"
+                                                        
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        />
+                                                    <label for="dateDaily"
+                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100">
+                                                        Daily
+                                                    </label>
+                                                </span>
                                             </div>
                                             <!-- field -->
-                                            <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
-                                                <RadioToggle class="gap-3" name="repeat_condition" value="weekly"
+                                            <div @click="selectOption('dateWeekly')"
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer">
+                                                <!-- <RadioToggle class="gap-3" name="repeat_condition" value="weekly"
                                                     v-model="date.repeatIn">
                                                     Weekly
-                                                </RadioToggle>
+                                                </RadioToggle> -->
+                                                <span class="inline-flex items-center gap-3">
+                                                    <input type="radio" 
+                                                        value="weekly"
+                                                        v-model="date.repeatIn"
+                                                        id="dateWeekly"
+                                                      
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                       />
+                                                    <label for="dateWeekly"
+                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100">
+                                                        Weekly
+                                                    </label>
+                                                </span>
                                                 <template v-if="date.repeatIn ===
                                                     'weekly'
                                                     ">
@@ -351,20 +377,46 @@ function warningIfRepeatDateExceeds(
                                                 </template>
                                             </div>
                                             <!-- field -->
-                                            <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
-                                                <RadioToggle class="gap-3" name="repeat_condition" value="monthly"
+                                            <div @click="selectOption('dateMonthly')"
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer">
+                                                <!-- <RadioToggle class="gap-3" name="repeat_condition" value="monthly"
                                                     v-model="date.repeatIn">
                                                     Monthly
-                                                </RadioToggle>
+                                                </RadioToggle> -->
+                                                <span class="inline-flex items-center gap-3">
+                                                    <input type="radio" 
+                                                     
+                                                        v-model="date.repeatIn"
+                                                        value="monthly"
+                                                        id="dateMonthly"
+                                                        
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                    />
+                                                    <label for="dateMonthly"
+                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100">
+                                                        Monthly
+                                                    </label>
+                                                </span>
                                             </div>
                                             <!-- field -->
                                             <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6">
-                                                <RadioToggle class="gap-3" name="repeat_condition" value="yearly"
-                                                    v-model="date.repeatIn">
-                                                    Yearly
-                                                </RadioToggle>
+                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                @click="selectOption('dateYearl')"
+                                                >
+                                            
+                                                <span class="inline-flex items-center gap-3">
+                                                    <input type="radio" 
+                                                     
+                                                        v-model="date.repeatIn"
+                                                        value="yearly"
+                                                        id="dateYearly"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                    />
+                                                    <label for="dateMonthly"
+                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100">
+                                                        Yearly
+                                                    </label>
+                                                </span>
                                             </div>
                                             <ValidationError :errors="errorMessage(
                                                 index,
