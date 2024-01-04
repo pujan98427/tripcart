@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted, watch, computed, ref } from 'vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
@@ -10,7 +9,7 @@ import sellingTypes from '@/config/sellingTypes.js';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
-import { AxiosError, AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosResponse } from 'axios';
 import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
 import { useDebounceFn } from '@vueuse/core';
@@ -21,6 +20,29 @@ const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
 
 const discountIndex = ref<number>(0);
+
+/**
+ * Price category
+ */
+interface PriceCategoryInterface {
+    name: string;
+    slug: string;
+}
+
+const categories = ref<Array<PriceCategoryInterface>>([]);
+const selectedPriceCategory = ref<string>('');
+
+function fetchPriceCategory(): void {
+    axios
+        .get('/api/v1/travel/swift/price-categories')
+        .then((response: AxiosResponse) => {
+            categories.value = response.data.data;
+            populateAdultField();
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Price category not found');
+        });
+}
 
 /**
  * Pricing
@@ -68,6 +90,7 @@ const {
 } = storeToRefs(useTrip);
 
 function populateAdultField(): void {
+    selectedPriceCategory.value = categories.value[0].slug;
     pricing.value.push({
         label: 'Adult',
         sellingPrice: 0,
@@ -91,7 +114,7 @@ function populateAdultField(): void {
     ]);
 }
 
-onMounted(populateAdultField);
+onMounted(fetchPriceCategory);
 
 const emits = defineEmits<{
     (event: 'saved', menu: string);
@@ -141,20 +164,6 @@ const discountDebounced = useDebounceFn(provisionDiscounts, 500);
 
 watch(pricing.value, discountDebounced);
 
-/**
- * when discount value changes
- */
-function provisionDiscountsChange(): void {
-    let maxPax = pricing.value[0].maxPax;
-    let minPax = pricing.value[0].minPax;
-
-    for (let i = 0; i <= discounts.value[0].length; i++) {
-        console.log(i);
-    }
-}
-
-// watch(discounts.value, provisionDiscountsChange, { deep: true });
-
 function updatedValue(index: string | number): void {
     const currentMinValue = Number(discounts.value[0][index].min);
     const currentMaxValue = Number(discounts.value[0][index].max);
@@ -181,34 +190,27 @@ function updatedValue(index: string | number): void {
         }
     }
 }
-
-const provisionDiscountsChangeDebounced = useDebounceFn(
-    provisionDiscountsChange,
-    500,
-);
 </script>
 <template>
-  
     <div class="">
         <div class=" ">
-            <h2 class="text-xl text-base-90 ">{{ t('title') }}</h2>
+            <h2 class="text-xl text-base-90">{{ t('title') }}</h2>
             <div class="border-b border-base-20 my-4"></div>
         </div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <RadioToggle
+                v-for="category in categories"
                 class="gap-3"
-                v-model="pricing[0].label"
-                :value="pricing[0].label"
+                v-model="selectedPriceCategory"
+                :value="category.slug"
             >
-                {{ pricing[0].label }}
+                {{ category.name }}
             </RadioToggle>
             <!-- field -->
             <div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div
-                        class="basis-[248px] inline-flex items-center gap-1.5"
-                    >
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -267,12 +269,10 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                         for="email_address"
                         class="text-sm font-semibold text-base-500"
                     >
-                        {{ t('max_pax') }}</label
+                        {{ t('min_pax') }}</label
                     >
                 </div>
-                <div
-                    class="flex items-center gap-4 tablet-md:gap-20  flex-1"
-                >
+                <div class="flex items-center gap-4 tablet-md:gap-20 flex-1">
                     <div class="w-full max-w-[294px]">
                         <Input
                             type="number"
@@ -288,7 +288,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
                             >
-                                {{ t('min_pax') }}</label
+                                {{ t('max_pax') }}</label
                             >
                         </div>
                         <div class="flex-1">
@@ -306,9 +306,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
             <!-- field -->
             <div class="">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div
-                        class="basis-[248px] inline-flex items-center gap-1.5"
-                    >
+                    <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
                             class="text-sm font-semibold text-base-500"
@@ -362,9 +360,7 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
                                 type="number"
                                 min="0"
                                 placeholder="Unlimited"
-                                @update:model-value="
-                                    updatedValue(index, 'max')
-                                "
+                                @update:model-value="updatedValue(index, 'max')"
                             />
                         </div>
                     </div>
@@ -400,5 +396,4 @@ const provisionDiscountsChangeDebounced = useDebounceFn(
             {{ t('save') }}
         </Button>
     </div>
-    
 </template>
