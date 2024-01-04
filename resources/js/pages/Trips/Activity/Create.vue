@@ -150,7 +150,7 @@ const getFormName = () =>{
         <main class="">
             <AsideMenu />
             <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]   p-8  bg-white  ml-auto laptop-xl:mx-auto">
+                <div class="max-w-[1139px]   p-8  bg-white  ml-auto 2xl:mx-auto">
                             <form
                                 @submit.prevent="getFormName"
                                 v-if="loaded"

@@ -148,7 +148,7 @@ const computeIcon = (label):void=>{
             <AsideMenu />
 
             <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">
                         Difficulty Level
                     </h2>

@@ -87,7 +87,7 @@ function addNewTrips() {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div
-                    class="max-w-[1200px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                    class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto"
                 >
                     <div class="flex items-center justify-between">
                         <h1 class="inline-flex items-center gap-2">

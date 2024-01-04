@@ -103,7 +103,7 @@ const updateSeo = (): void => {
         <main class="">
             <AsideMenu />
             <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]    p-8  bg-white    ml-auto laptop-xl:mx-auto">
+                <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
                     <div class="text-left  " v-if="isSeoDataFetched">
                         <h2 class="text-2xl text-base-90">SEO</h2>
                         <div class="border-t border-base-20 my-6"></div>
