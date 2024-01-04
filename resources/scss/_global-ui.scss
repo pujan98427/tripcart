@@ -26,7 +26,7 @@ body {
 input:not(.openInput),
 select,
 .customFocus,
-[contenteditable]:not(.cdx-block),
+// [contenteditable]:not(.cdx-block),
 textarea {
 
     &:focus,
@@ -378,83 +378,28 @@ button[disabled] {
     width: min(calc(100% - 30px), 1320px);
 }
 
-// // rich text
-// .ql-toolbar.ql-snow {
-//     @apply rounded-tl-lg
-//     rounded-tr-lg;
-// }
-// .ql-container.ql-snow {
-//     @apply rounded-bl-lg
-//     rounded-br-lg
-//     shadow-3
-//     text-base
-//     not-italic
-//     font-normal
-//     bg-white;
-//     .ql-editor {
-//         @apply min-h-[inherit];
-//     }
-// }
-// .ql-container .ql-editor.ql-blank::before {
-//     @apply not-italic font-normal text-base-100;
-// }
+.ce-block {
+    word-break: break-word;
+    h1 {
+        @apply text-5xl;
+    }
+    h2 {
+        @apply text-3xl;
+    }
+    h3 {
+        @apply text-xl;
+    }
+    h4 {
+        @apply text-lg;
+    }
+    h5 {
+        @apply text-base;
+    }
+    h6 {
+        @apply text-sm;
+    }
+}
 
-// .quill-editor ul,
-// .quill-editor ol {
-//     @apply pl-[1.5rem] ml-[1.5rem];
-// }
-// .word-break {
-//     word-break: break-word;
-// }
-// .ql-snow a {
-//     color: #556575 !important;
-// }
-// .quill-editor {
-//     word-break: break-word;
-//     ul {
-//         @apply list-disc;
-//     }
-//     ol {
-//         @apply list-decimal;
-//     }
-//     h1 {
-//         @apply text-[2rem];
-//     }
-//     h2 {
-//         @apply text-[1.5rem];
-//     }
-//     h3 {
-//         @apply text-[1.17rem];
-//     }
-//     h4 {
-//         @apply text-[1rem];
-//     }
-//     h5 {
-//         @apply text-[0.83rem];
-//     }
-//     h6 {
-//         @apply text-[0.67rem];
-//     }
-// }
-// .quill-editor .ql-align-center {
-//     @apply text-center;
-// }
-// .ql-align-right {
-//     @apply text-right;
-// }
-// .ql-align-left {
-//     @apply text-left;
-// }
-// .ql-align-justify {
-//     @apply text-justify;
-// }
-
-// br {
-//     content: "";
-//     line-height: 1.6;
-//     display: inline-block;
-//     // height: 15px;
-// }
 
 .svg-full {
     >svg {

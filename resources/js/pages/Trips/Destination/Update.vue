@@ -205,7 +205,7 @@ const saveNote = (note) => {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                    class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto"
                 >
                     <div class="text-left">
                         <form @submit.prevent="updateDestination" v-if="loaded">

@@ -161,7 +161,7 @@ const saveNote = (note) => {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto laptop-xl:mx-auto"
+                    class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto"
                 >
                     <div class="text-left">
                         <form @submit.prevent="createDestination">
@@ -276,7 +276,7 @@ const saveNote = (note) => {
 
                                     <div class="">
                                         <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                            class=" inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -293,9 +293,6 @@ const saveNote = (note) => {
                                         <div
                                             class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
                                         >
-                                            <!--                                            <Editor class="" />-->
-                                            <!-- <Input type="text" class="rounded-tl-[0]  flex-1 rounded-bl-[0]" v-model=""/> -->
-
                                             <Editor
                                                 :note="formData.description"
                                                 class=""
