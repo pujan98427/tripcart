@@ -45,6 +45,8 @@ const validationTitleErrors = ref<validationTitleErrorInterface>({
 });
 
 const mealList = ref([]);
+const itineraryTitle =  ref();
+
 
 /**
  * Mounted hooks
@@ -90,8 +92,11 @@ const fetchMeals = () => {
 onMounted(() => {
     fetchMeals();
     fetchTripItineraries();
+    const itineraryTitle = document.getElementById('itinerary_title');
+    itineraryTitle.focus();
+    console.log(itineraryTitle);
+    
 });
-
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
     const newKey = itinerariesListLength + 1;
@@ -199,193 +204,104 @@ function updateDescription(index: string | number, data: object) {
         <form @submit.prevent="saveItineraries">
             <div class="">
                 <div class=" ">
-                    <input
-                        type="text"
-                        class="text-4xl text-base-100 font-medium p-1 w-full"
-                        v-model="generalTrip.itinerary_title"
-                    />
-                    <ValidationError
-                        :errors="validationTitleErrors.itinerary_title"
-                    />
+                    <input type="text" id="itinerary_title" ref="itineraryTitle" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                        v-model="generalTrip.itinerary_title" autofocus />
+                    <ValidationError :errors="validationTitleErrors.itinerary_title" />
 
                     <div class="border-b border-base-20 my-4"></div>
                 </div>
-                <div
-                    class=""
-                    v-for="(itinerary, index) in itinerariesList"
-                    :key="itinerary.key"
-                >
+                <div class="" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
                     <div class="flex items-start">
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]"
-                        >
+                        <div class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]">
                             <div class="inline-flex items-center gap-1.5">
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-500"
-                                    >Day</label
-                                >
+                                <label for="email_address" class="text-sm font-semibold text-base-500">Day</label>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <div class="border-b border-base-20 pb-4"></div>
                                 <div class="">
                                     <div class="">
-                                        <Input
-                                            type="text"
-                                            class="max-w-[100px]"
-                                            v-model="itinerariesList[index].day"
-                                        />
-                                        <ValidationError
-                                            :errors="getError(index, 'day')"
-                                            field="day"
-                                        />
+                                        <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day" />
+                                        <ValidationError :errors="getError(index, 'day')" field="day" />
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div
-                            class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4"
-                        >
+                        <div class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4">
                             <div class="flex gap-4">
                                 <div class="w-full">
-                                    <input
-                                        class="text-base text-base-100 font-medium h-[unset] w-full px-2 py-1"
-                                        contenteditable=""
-                                        placeholder="Title goes here..."
-                                        v-model="itinerariesList[index].title"
-                                    />
-                                    <ValidationError
-                                        :errors="getError(index, 'title')"
-                                        field="title"
-                                    />
+                                    <input class="text-base text-base-100 openInput font-medium h-[unset] w-full px-2 py-1"
+                                         placeholder="Enter Itinerary Title"
+                                        v-model="itinerariesList[index].title" />
+                                    <ValidationError :errors="getError(index, 'title')" field="title" />
                                 </div>
 
-                                <button
-                                    type="button"
-                                    @click="removeItinerary(itinerary.key)"
-                                    class="text-alert-red hover:text-alert-red/80"
-                                    v-if="index !== 0"
-                                >
+                                <button type="button" @click="removeItinerary(itinerary.key)"
+                                    class="text-alert-red hover:text-alert-red/80" v-if="index !== 0">
                                     <DeleteSvg />
                                 </button>
                             </div>
 
-                            <div
-                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
-                            >
-                                <Editor
-                                    class=""
-                                    :note="itinerariesList[index].description"
-                                    @saveNote="
-                                        (data) => updateDescription(index, data)
-                                    "
-                                />
+                            <div class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]">
+                                <Editor class="" :note="itinerariesList[index].description" @saveNote="(data) => updateDescription(index, data)
+                                    " />
                             </div>
 
                             <div class="space-y-6 mt-6">
                                 <!-- field -->
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Accommodation</label
-                                        >
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Accommodation</label>
                                     </div>
-                                    <div
-                                        class="flex items-center gap-1.5 flex-1"
-                                    >
-                                        <Input
-                                            type="text"
-                                            placeholder="Write you text..."
-                                            class="w-full"
-                                            v-model="
-                                                itinerariesList[index]
-                                                    .accommodation
-                                            "
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                getError(index, 'accommodation')
-                                            "
-                                            field="accommodation"
-                                        />
+                                    <div class="flex items-center gap-1.5 flex-1">
+                                        <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index]
+                                                .accommodation
+                                            " />
+                                        <ValidationError :errors="getError(index, 'accommodation')
+                                            " field="accommodation" />
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Meals</label
-                                        >
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Meals</label>
                                     </div>
-                                    <div
-                                        class="flex items-center gap-1.5 flex-1"
-                                    >
+                                    <div class=" flex-1">
                                         <fieldset>
                                             <div class="space-y-5">
-                                                <div
-                                                    class="flex gap-4 items-center"
-                                                >
-                                                    <template
-                                                        v-for="(
+                                                <div class="flex gap-8 items-center">
+                                                    <template v-for="(
                                                             meal, keyindex
-                                                        ) in mealList"
-                                                        :key="keyindex"
-                                                    >
-                                                        <span
-                                                            class="inline-flex items-center"
-                                                        >
-                                                            <input
-                                                                class="hidden simple-checkbox1"
-                                                                type="checkbox"
-                                                                :id="
-                                                                    meal.id +
+                                                        ) in mealList" :key="keyindex">
+                                                        <span class="flex items-center">
+                                                            <span class="inline-flex items-center">
+                                                                <input class="hidden simple-checkbox1" type="checkbox" :id="meal.id +
                                                                     '-' +
                                                                     index +
                                                                     '-' +
                                                                     keyindex
-                                                                "
-                                                                :value="meal.id"
-                                                                v-model="
-                                                                    itinerary.meals
-                                                                "
-                                                            />
-                                                            <label
-                                                                :for="
-                                                                    meal.id +
+                                                                    " :value="meal.id" v-model="itinerary.meals
+        " />
+                                                                <label :for="meal.id +
                                                                     '-' +
                                                                     index +
                                                                     '-' +
                                                                     keyindex
-                                                                "
-                                                                class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
-                                                            ></label>
-                                                        </span>
-                                                        <label
-                                                            :for="
-                                                                meal.id +
+                                                                    "
+                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                            </span>
+                                                            <label :for="meal.id +
                                                                 '-' +
                                                                 index +
                                                                 '-' +
                                                                 keyindex
-                                                            "
-                                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
-                                                        >
-                                                            {{ meal.name }}
-                                                        </label>
+                                                                "
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                {{ meal.name }}
+                                                            </label>
+                                                        </span>
+
                                                     </template>
 
                                                     <!-- <CustomCheckbox
@@ -404,31 +320,23 @@ function updateDescription(index: string | number, data: object) {
                                                                 )
                                                         "
                                                     />  -->
-                                                    <ValidationError
-                                                        :errors="
-                                                            getError(
-                                                                index,
-                                                                'meals',
-                                                            )
-                                                        "
-                                                        field="meals"
-                                                    />
+                                                    <ValidationError :errors="getError(
+                                                        index,
+                                                        'meals',
+                                                    )
+                                                        " field="meals" />
 
-                                                    <Button
-                                                        classes="px-6"
-                                                        @click="
-                                                            () =>
-                                                                toggleSelectAll(
-                                                                    itinerary,
-                                                                )
-                                                        "
-                                                    >
+                                                    <ButtonOutline classes="py-2 px-4 text-sm rounded-lg" @click="() =>
+                                                            toggleSelectAll(
+                                                                itinerary,
+                                                            )
+                                                        ">
                                                         {{
                                                             getButtonLabel(
                                                                 itinerary,
                                                             )
                                                         }}
-                                                    </Button>
+                                                    </ButtonOutline>
                                                 </div>
                                             </div>
                                         </fieldset>
@@ -453,17 +361,11 @@ gallery feature!</p>
                             </div>
                         </div>
                     </div>
-                    <div
-                        class="border-b border-base-20 my-6"
-                        v-if="index !== itinerariesList.length - 1"
-                    ></div>
+                    <div class="border-b border-base-20 my-6" v-if="index !== itinerariesList.length - 1"></div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>
 
-                <ButtonOutline
-                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                    @click="addItinerary"
-                >
+                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addItinerary">
                     <span class="inline-flex">
                         <AddSvg />
                     </span>
