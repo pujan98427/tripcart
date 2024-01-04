@@ -13,7 +13,7 @@ const props = defineProps<PropsInterface>();
     <div
         class="login-area__wrapper max-w-[610px] w-full bg-white p-10 rounded-lg my-10 mx-4"
     >
-        <SiteBranding class="mb-8" />
+        <SiteBranding class="mb-8" main />
         <h2 class="font-medium" v-if="props.title">
             {{ props.title }}
         </h2>

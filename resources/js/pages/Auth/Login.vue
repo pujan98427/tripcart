@@ -143,7 +143,7 @@ const passwordType = computed(() => {
             <div class="space-y-6 mt-10">
                 <SocialButton
                     @clicked="authLogin('google')"
-                    label="Sign up with Google"
+                    label="Continue with Google"
                 >
                     <GoogleSvg />
                 </SocialButton>

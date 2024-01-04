@@ -42,7 +42,6 @@ const emitElseSubmit = (): void => {
         :class="classes"
         @click="emitElseSubmit"
     >
-    <span class="absolute inset-0 rounded border-0 border-white transition-all duration-100 ease-linear group-hover:border-[25px] group-hover:z-[1]"></span>
-        <span class="relative z-[1]"><slot></slot></span>
+   <slot></slot>
     </button>
 </template>

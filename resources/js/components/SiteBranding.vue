@@ -3,7 +3,7 @@ import { computed } from 'vue';
 
 type NameType = string | { name: string };
 interface PropsInterface {
-    white?: boolean;
+    main?: boolean;
     location?: NameType;
 }
 
@@ -12,17 +12,17 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const logoURL = computed<string>(() => {
-    get: return props.white
-        ? '/images/coachpodiumLogoWhite.svg'
+    get: return props.main
+        ? '/images/TravelSassLogoMain.svg'
         : '/images/TravelSassLogo.svg';
 });
 
 const logoWidth = computed<number>(() => {
-    return props.white ? 165 : 248;
+    return props.main ? 246 : 175;
 });
 
 const logoHeight = computed<number>(() => {
-    return props.white ? 32 : 48;
+    return props.main ? 56 : 40;
 });
 </script>
 
