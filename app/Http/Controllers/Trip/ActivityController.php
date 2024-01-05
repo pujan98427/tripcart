@@ -5,76 +5,108 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ActivityRequest;
 use App\Http\Resources\Trip\ActivityResource;
+use App\Models\Galleryable;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class ActivityController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $activities = ActivityResource::collection(TripActivity::query()
+        return ActivityResource::collection(TripActivity::query()
             ->select(['id', 'name', 'slug', 'is_active', 'description'])
+            ->with('galleries')
             ->whereUserId(auth()->id())
             ->latest()
             ->paginate($request->perPage));
-        return $activities;
     }
 
     public function store(ActivityRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripActivity::class,$validatedData['name']);
+        $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
 
-        if($request->hasFile('slug')){
+        if ($request->has('slug')) {
             $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
-            if (in_array($request->slug, $userActivitySlugs)) {
+            if (in_array($request->slug, $userActivitySlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
             }
         }
 
-        if($request->has('is_active')){
+        if ($request->has('is_active')) {
             $validatedData['is_active'] = $request->is_active ? 1 : 0;
         }
 
-        auth()->user()?->activities()->create($validatedData);
+        $activity = auth()->user()?->activities()->create($validatedData);
+
+        if ($request->filled('gallery_id')) {
+            GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
+        }
 
         return ApiResponse::created('Created successfully');
     }
 
     public function show(string $slug): JsonResponse
     {
-        $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first()->load('media');
-        $activity = new ActivityResource($activity);
         return ApiResponse::success([
-            'activity' => $activity,
+            'activity' => new ActivityResource(
+                TripActivity::query()
+                    ->with('galleries')
+                    ->whereSlug($slug)
+                    ->whereUserId(auth()->id())
+                    ->first()
+            )
         ]);
     }
 
     public function update(ActivityRequest $request, string $slug): JsonResponse
     {
-        $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first();
+        $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->id())->first();
         $validatedData = $request->validated();
         $userActivitySlugs = TripActivity::where('user_id', auth()->id())->whereNot('id', $activity->id)->pluck('slug')->toArray();
-        if (in_array($request->slug, $userActivitySlugs)) {
+
+        if (in_array($request->slug, $userActivitySlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
         }
 
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
-
         $activity->update($validatedData);
 
-        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
+        if ($request->has('previous_image_id')) {
+            GalleryService::removeGalleryAssociations($request->previous_image_id, $activity->id, TripActivity::class);
+        }
+        if ($request->filled('gallery_id')) {
+            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
+        }
+
+        return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse
     {
         if ($activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+            Galleryable::where([
+                ['galleryable_id', $activity->id],
+                ['galleryable_type', TripActivity::class],
+            ])->delete();
+
             $activity->delete();
         }
         return ApiResponse::noContent();
+    }
+
+    public function deleteActivityImage(Request $request): void
+    {
+        if ($galleryableId = TripActivity::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripActivity::class);
+        }
+
+        ApiResponse::noContent();
     }
 }
