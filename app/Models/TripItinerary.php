@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class TripItinerary extends Model
 {
@@ -36,5 +37,10 @@ class TripItinerary extends Model
     public function meals(): BelongsToMany
     {
         return $this->belongsToMany(TripMeal::class,'trip_itinerary_trip_meal','itinerary_id','meal_id');
+    }
+
+    public function galleries(): MorphToMany
+    {
+        return $this->morphToMany(Gallery::class, 'galleryable');
     }
 }

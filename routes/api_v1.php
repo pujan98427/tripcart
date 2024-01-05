@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\GalleryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
@@ -54,11 +55,19 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
 
+    Route::prefix('gallery')->group(function () {
+        Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
+        Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
+        Route::post('upload-image', [GalleryController::class, 'uploadImage']);
+        Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
+        Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+    });
+
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
-        Route::delete('delete-destination-image/{destination}', [DestinationController::class, 'deleteDestinationImage']);
+        Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
         Route::apiResource('destinations', DestinationController::class);
 
         Route::apiResource('activities', ActivityController::class);
