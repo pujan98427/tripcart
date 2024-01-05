@@ -112,7 +112,7 @@ class DestinationController extends Controller
     {
         return ApiResponse::success([
             'destinations' => TripDestination::query()
-                ->select(['id', 'name', 'slug'])
+                ->select(['id', 'name as label', 'slug'])
                 ->whereUserId(auth()->id())
                 ->whereIsActive(true)
                 ->whereNull('parent_id')

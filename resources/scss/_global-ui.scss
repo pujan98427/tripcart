@@ -553,6 +553,7 @@ option[disabled]:not([value="null"]) {
 }
 .vs__dropdown-toggle {
     padding: 0 !important;
+    height: 44px;
 }
 
 .vs__search,
@@ -573,8 +574,9 @@ option[disabled]:not([value="null"]) {
     line-height: 1.2 !important;
     margin: 0.25rem !important;
     display: inline-flex;
+    font-size: 14px !important;
 
-    @apply text-xs gap-1 font-medium hover:bg-primary-100 hover:text-white;
+    @apply  gap-1 font-medium hover:bg-primary-100 hover:text-white;
 
     &:hover {
         .vs__deselect {

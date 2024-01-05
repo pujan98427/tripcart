@@ -46,7 +46,7 @@ const newDestinationModal = ref(false);
 const newActivityModal = ref(false);
 const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
-const parentDestinations = ref<Array<any>>([]);
+const parentDestinations = ref([]);
 const isReadonly = ref(true);
 const isDestinationDraft = ref(false);
 const isActivityDraft = ref(false);
@@ -759,7 +759,7 @@ const saveNote = (note) => {
                             Select Parent</label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <select name="name" id="name" v-model="destinationFormData.parent_id"
+                        <!-- <select name="name" id="name" v-model="destinationFormData.parent_id"
                             class="w-1/2 border border-base-20 p-3 rounded">
                             <option disabled>
                                 __Select Parent Destination__
@@ -769,15 +769,18 @@ const saveNote = (note) => {
                                 ) in parentDestinations" :key="index" class="py-2">
                                 {{ destination.name }}
                             </option>
-                        </select>
+                        </select> -->
+                      
+                        <v-select class="w-full" v-model="destinationFormData.parent_id" :options="parentDestinations" clearable
+                                selectOnTab  placeholder="__Select Parent Destination__">
+                            </v-select>
                     </div>
                 </div>
 
-                <div class="flex gap-4">
-                    <button type="submit"
-                        class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white">
+                <div class="">
+                    <Button class="py-[7px] px-6 inline-flex ">
                         Add
-                    </button>
+                    </Button>
                 </div>
             </div>
         </form>
@@ -816,6 +819,3 @@ const saveNote = (note) => {
         <DifficultyCreateModal @save-modal="saveDifficulty" @close-modal="closeModal"></DifficultyCreateModal>
     </Modal>
 </template>
-<style scoped>
-.custom-dropdown-footer {}
-</style>
