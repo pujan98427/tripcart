@@ -290,6 +290,13 @@ const toggleImageModalActivity = (): void => {
                                         />
                                     </div>
                                 </div>
+<<<<<<< HEAD
+                                <div class="max-w-[352px] w-full">
+                                    <!-- field  -->
+                                    <div class="">
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+=======
                                 <div class="">
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
@@ -297,6 +304,7 @@ const toggleImageModalActivity = (): void => {
                                         <label
                                             for="email_address"
                                             class="text-sm font-semibold text-base-500"
+>>>>>>> a85913de25051045b98e4010f86c7c2199831c5e
                                         >
                                             Description
                                         </label>

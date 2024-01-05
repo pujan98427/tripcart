@@ -362,7 +362,7 @@ const fetchSeo = (): void => {
 const createDestination = (): void => {
     const form = new FormData();
     form.append('name', destinationFormData.value.name);
-    form.append('parent_id', destinationFormData.value.parent_id.label);
+    form.append('parent_id', destinationFormData.value.parent_id.label ?? '');
 
     axios({
         method: 'POST',

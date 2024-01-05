@@ -41,7 +41,6 @@ class DestinationController extends Controller
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
             }
         }
-
         if ($request->filled('parent_id')) {
             $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
 
