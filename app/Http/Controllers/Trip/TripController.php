@@ -18,8 +18,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
-    use MediaLibraryHelper;
-
     public function index(): JsonResponse
     {
         $trips = Trip::query()

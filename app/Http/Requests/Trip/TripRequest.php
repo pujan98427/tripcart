@@ -28,7 +28,7 @@ class TripRequest extends FormRequest
             'is_active' => ['boolean'],
             'video_url' => ['nullable', 'string', 'url'],
             'activities' => ['nullable'],
-            'images' => ['nullable', new CheckBase64ImageSize(2 * 1024 * 1024), new CheckBase64ImageMimeInGallery()],
+            'images' => ['nullable'],
         ];
     }
 }
