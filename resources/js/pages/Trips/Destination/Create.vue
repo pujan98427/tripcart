@@ -99,7 +99,7 @@ const createDestination = (): void => {
     form.append('slug', formData.value.slug);
     form.append('description', JSON.stringify(formData.value.description));
     form.append('is_active', isDestinationDraft.value ? '0' : '1');
-    form.append('parent_id', formData.value.parent_id);
+    form.append('parent_id', formData.value.parent_id.label);
     if (formData.value.image) {
         form.append('image', formData.value.image);
     }

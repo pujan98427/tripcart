@@ -42,7 +42,7 @@ class DestinationController extends Controller
         }
 
         if ($request->has('parent_id') && $request->parent_id != 'null') {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->pluck('id')->first();
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
             $validatedData['parent_id'] = $parentDestination;
         }
         $destination = auth()->user()?->destinations()->create($validatedData);
@@ -69,7 +69,7 @@ class DestinationController extends Controller
     public function update(DestinationRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
-        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media');
+        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->id())->first()->load('media');
 
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug, $userDestinationSlugs)) {
@@ -78,7 +78,7 @@ class DestinationController extends Controller
 
         $validatedData['parent_id'] = null;
         if ($request->has('parent_id') && $request->parent_id !== 'null') {
-            $parentId = TripDestination::where('name', $request->parent_id)->first()->id;
+            $parentId = TripDestination::where('name', $request->parent_id)->where('user_id',auth()->id())->first()->id;
             $validatedData['parent_id'] = $parentId;
         }
 
