@@ -14,6 +14,8 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
 import AddSvg from '@/svgs/AddSvg.vue'
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
+import ToolTip from '@/components/ToolTip.vue';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -84,11 +86,11 @@ const addTripInfo = (): void => {
     });
     setTimeout(() => {
         const tripInfoTitle = document.querySelectorAll('.tripInfoTitle');
-    if (tripInfoTitle.length > 0) {
-        const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
-        lastElement.classList.add('lastElementStyle');
-        lastElement.focus();
-    }
+        if (tripInfoTitle.length > 0) {
+            const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
+            lastElement.classList.add('lastElementStyle');
+            lastElement.focus();
+        }
     }, 100);
 
     // console.log(itineraryTitle);
@@ -158,12 +160,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <td class="px-6 py-4 text-sm">
                                             <IconList v-model="info.icon" v-if="info.slug !==
                                                 'difficulty'
-                                                " class="rounded-lg w-full"  />
+                                                " class="rounded-lg w-full" />
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'icon',
                                             )
                                                 " />
+
+                                            <span v-if="info.slug == 'difficulty'"
+                                                class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                                <HelpToolSvg />
+                                                <ToolTip>Enable clear navigation paths for users by setting up and
+                                                    customizing breadcrumb trails</ToolTip>
+                                            </span>
                                         </td>
 
                                         <td class="px-6 py-4 text-right  whitespace-nowrap">
