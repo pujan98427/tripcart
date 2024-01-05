@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\GalleryInfoRequest;
+use App\Http\Requests\ImageGalleryRequest;
+use App\Http\Resources\GalleryImageResource;
+use App\Http\Resources\GalleryResource;
+use App\Models\Gallery;
+use App\Response\ApiResponse;
+use App\Services\GalleryService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+
+class GalleryController extends Controller
+{
+    public function uploadImage(ImageGalleryRequest $request): JsonResponse
+    {
+        if ($request->hasfile('images')) {
+            GalleryService::storeBlobImages($request);
+        }
+        return ApiResponse::noContent();
+    }
+
+    public function getImages(): AnonymousResourceCollection
+    {
+        return GalleryImageResource::collection(
+            Gallery::query()->select(['id', 'image'])->where('user_id', auth()->id())->get()
+        );
+    }
+
+    public function getImagesForGallery(): AnonymousResourceCollection
+    {
+        return GalleryResource::collection(
+            Gallery::query()->select(['id', 'image', 'title', 'caption'])->where('user_id', auth()->id())->get()
+        );
+    }
+
+    public function deleteImage($id): JsonResponse
+    {
+        Gallery::query()->where('user_id', auth()->id())->where('id', $id)->delete();
+        return ApiResponse::noContent();
+    }
+
+    public function updateImageInfo(GalleryInfoRequest $request, $id): JsonResponse
+    {
+        Gallery::query()->where('user_id', auth()->id())->where('id', $id)->update([
+            'title' => $request->title,
+            'caption' => $request->caption
+        ]);
+
+        return ApiResponse::created();
+    }
+}

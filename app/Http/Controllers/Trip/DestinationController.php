@@ -5,110 +5,114 @@ namespace App\Http\Controllers\Trip;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Trip\DestinationResource;
+use App\Models\Galleryable;
 use App\Models\TripDestination;
 use App\Response\ApiResponse;
-use App\Traits\MediaLibraryHelper;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class DestinationController extends Controller
 {
-    use MediaLibraryHelper;
-
-    public function index(Request $request)
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $destinations = DestinationResource::collection(TripDestination::query()
-            ->select(['id', 'name', 'slug', 'description', 'is_active'])
-            ->with('media', 'childDestinations.media')
-            ->whereUserId(auth()->id())
-            ->whereNull('parent_id')
-            ->latest()
-            ->paginate($request->perPage));
-        return $destinations;
+        return DestinationResource::collection(
+            TripDestination::query()
+                ->select(['id', 'name', 'slug', 'description', 'is_active'])
+                ->with('galleries', 'childDestinations.galleries')
+                ->whereUserId(auth()->id())
+                ->whereNull('parent_id')
+                ->latest()
+                ->paginate($request->perPage)
+        );
     }
 
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripDestination::class,$validatedData['name']);
+        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
-        if($request->has('slug')){
+        if ($request->has('slug')) {
             $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
-            if (in_array($validatedData['slug'], $userDestinationSlugs)) {
+            if (in_array($validatedData['slug'], $userDestinationSlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
             }
         }
 
-        if ($request->has('parent_id') && $request->parent_id != 'null') {
+        if ($request->filled('parent_id')) {
             $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
             $validatedData['parent_id'] = $parentDestination;
         }
+
         $destination = auth()->user()?->destinations()->create($validatedData);
 
-        if ($request->has('image') && $request->image != 'null') {
-            $destination->addMediaFromBase64($request->image)
-                ->usingFileName('destination-image-' . $destination->id . '-' . random_int(1, 99999) . '.png')
-                ->toMediaCollection($this->getMediaCollectionName());
+        if ($request->filled('gallery_id')) {
+            GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
 
         return ApiResponse::created('Destination created successfully');
     }
 
-    public function show(string $slug)
+    public function show(string $slug): JsonResponse
     {
-        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media');
-        $destination = new DestinationResource($destination);
+        $destination = TripDestination::query()
+            ->with('galleries')
+            ->whereSlug($slug)
+            ->where('user_id', auth()->id())
+            ->first();
 
         return ApiResponse::success([
-            'destination' => $destination
+            'destination' => new DestinationResource($destination)
         ]);
     }
 
     public function update(DestinationRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
-        $destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media');
+        $destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->first();
 
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();
-        if (in_array($request->slug, $userDestinationSlugs)) {
+        if (in_array($request->slug, $userDestinationSlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
 
         $validatedData['parent_id'] = null;
-        if ($request->has('parent_id') && $request->parent_id !== 'null') {
+
+        if ($request->filled('parent_id')) {
             $parentId = TripDestination::where('name', $request->parent_id)->first()->id;
             $validatedData['parent_id'] = $parentId;
         }
 
-        if ($request->has('image') && $request->image != "undefined" && $this->isBase64($request->image)) {
+        $destination->update($validatedData);
 
-            $oldMedia = $destination->getMedia($this->getMediaCollectionName())->first();
-            if ($oldMedia) {
-                $oldMedia->delete();
-            }
-
-            $destination->addMediaFromBase64($request->image)
-                ->usingFileName('destination-image-' . $destination->id . '-' . random_int(1, 99999) . '.png')
-                ->toMediaCollection($this->getMediaCollectionName());
+        if ($request->has('previous_image_id')) {
+            GalleryService::removeGalleryAssociations($request->previous_image_id, $destination->id, TripDestination::class);
         }
 
-        $destination->update($validatedData);
+        if ($request->has('gallery_id')) {
+            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id,'galleryable_id' => $destination->id,'galleryable_type' => TripDestination::class]);
+        }
 
         return ApiResponse::created('Destination updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($destination = TripDestination::whereSlug($slug)->where('user_id', auth()->user()->id)->first()->load('media')) {
+        if ($destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->first()) {
+            Galleryable::where([
+                ['galleryable_id', $destination->id],
+                ['galleryable_type', TripDestination::class],
+            ])->delete();
             $destination->delete();
         }
 
         return ApiResponse::noContent();
     }
 
-    public function getParentDestinations()
+    public function getParentDestinations(): JsonResponse
     {
         return ApiResponse::success([
             'destinations' => TripDestination::query()
@@ -133,20 +137,12 @@ class DestinationController extends Controller
             ->get();
     }
 
-    public function deleteDestinationImage(TripDestination $destination)
+    public function deleteDestinationImage(Request $request): void
     {
-        $oldMedia = $destination->getMedia($this->getMediaCollectionName())->first();
-        if ($oldMedia) {
-            $oldMedia->delete();
+        if ($galleryableId = TripDestination::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-        return ApiResponse::noContent();
-    }
 
-    public function isBase64($data): bool
-    {
-        if (str_starts_with($data, 'data:')) {
-            return true;
-        }
-        return false;
+        ApiResponse::noContent();
     }
 }

@@ -4,7 +4,7 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
-import Checkbox from '@/components/Checkbox.vue';
+// import Checkbox from '@/components/Checkbox.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';

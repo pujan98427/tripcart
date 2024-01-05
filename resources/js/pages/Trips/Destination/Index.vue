@@ -202,28 +202,11 @@ function paginationData(pagination_param, page_no) {
                                                     class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
-                                            <span
-                                                class="align-middle pl-8 inline-block mr-3"
-                                            >
-                                                <img
-                                                    v-if="
-                                                        destination.media &&
-                                                        destination.media
-                                                            .length > 0
-                                                    "
-                                                    :src="
-                                                        destination.media[0]
-                                                            .original_url
-                                                    "
-                                                    alt="Destination image"
-                                                    height="100px"
-                                                    width="100px"
-                                                />
+                                            <span class="align-middle pl-8 inline-block mr-3">
+                                                <img v-if="destination.image" :src="destination.image" alt="Destination image" class="w-10 h-10 rounded-lg">
 
-                                                <PlaceholderSvg
-                                                    v-else
-                                                    class="w-10 h-10 rounded-lg"
-                                                />
+                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
+
                                             </span>
 
                                             <span
@@ -345,28 +328,11 @@ function paginationData(pagination_param, page_no) {
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
-                                                >
-                                                    <img
-                                                        v-if="
-                                                            child.media &&
-                                                            child.media.length >
-                                                                0
-                                                        "
-                                                        :src="
-                                                            child.media[0]
-                                                                .original_url
-                                                        "
-                                                        alt="Destination image"
-                                                        height="100px"
-                                                        width="100px"
-                                                    />
+                                                <span class="align-middle pl-8 inline-block mr-3">
+                                                    <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
 
-                                                    <PlaceholderSvg
-                                                        v-else
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
+                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
+
                                                 </span>
 
                                                 <span
