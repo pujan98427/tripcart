@@ -220,10 +220,12 @@ const removeImage = () => {
                             ></RadioToggle>
                         </div>
                         <div class="flex-1">
+                         
                             <textarea
-                                class="min-h-[100px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
-                                v-model="map.iframe"
-                            />
+                            v-model="map.iframe"
+                        class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                        placeholder="Enter Description" />
+             
                         </div>
                     </div>
                     <ValidationError :errors="validationError.iframe" />

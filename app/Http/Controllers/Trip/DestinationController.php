@@ -43,7 +43,8 @@ class DestinationController extends Controller
         }
 
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
+
             $validatedData['parent_id'] = $parentDestination;
         }
 
@@ -82,7 +83,7 @@ class DestinationController extends Controller
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentId = TripDestination::where('name', $request->parent_id)->first()->id;
+            $parentId = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
             $validatedData['parent_id'] = $parentId;
         }
 
@@ -93,7 +94,7 @@ class DestinationController extends Controller
         }
 
         if ($request->has('gallery_id')) {
-            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id,'galleryable_id' => $destination->id,'galleryable_type' => TripDestination::class]);
+            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
 
         return ApiResponse::created('Destination updated successfully', Response::HTTP_OK);

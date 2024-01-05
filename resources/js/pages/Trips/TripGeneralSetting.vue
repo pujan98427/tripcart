@@ -48,8 +48,6 @@ const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref([]);
 const isReadonly = ref(true);
-const isDestinationDraft = ref(false);
-const isActivityDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 
 onMounted(() => {
@@ -129,6 +127,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const destinationFormData = ref<createDestinationInterface>({
     name: '',
+    parent_id: ''
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
@@ -363,7 +362,7 @@ const fetchSeo = (): void => {
 const createDestination = (): void => {
     const form = new FormData();
     form.append('name', destinationFormData.value.name);
-    form.append('parent_id', destinationFormData.value.parent_id);
+    form.append('parent_id', destinationFormData.value.parent_id.label);
 
     axios({
         method: 'POST',
@@ -759,18 +758,6 @@ const saveNote = (note) => {
                             Select Parent</label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <!-- <select name="name" id="name" v-model="destinationFormData.parent_id"
-                            class="w-1/2 border border-base-20 p-3 rounded">
-                            <option disabled>
-                                __Select Parent Destination__
-                            </option>
-                            <option :value="destination.name" v-for="(
-                                    destination, index
-                                ) in parentDestinations" :key="index" class="py-2">
-                                {{ destination.name }}
-                            </option>
-                        </select> -->
-                      
                         <v-select class="w-full" v-model="destinationFormData.parent_id" :options="parentDestinations" clearable
                                 selectOnTab  placeholder="__Select Parent Destination__">
                             </v-select>
@@ -778,7 +765,8 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="">
-                    <Button class="py-[7px] px-6 inline-flex ">
+                    <Button type="submit"
+                            class="px-4 py-2 ">
                         Add
                     </Button>
                 </div>
@@ -806,10 +794,10 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="flex gap-4">
-                    <button type="submit"
-                        class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white">
+                    <Button type="submit"
+                        class="px-4 py-2 ">
                         Add
-                    </button>
+                    </Button>
                 </div>
             </div>
         </form>

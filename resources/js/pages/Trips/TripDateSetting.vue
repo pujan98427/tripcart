@@ -201,7 +201,7 @@ function warningIfRepeatDateExceeds(
                             Buffer Time</label
                         >
                     </div>
-                    <div class="flex items-center gap-1.5 max-w-[336px]">
+                    <div class="flex items-center gap-1.5 w-full max-w-[336px]">
                         <Input
                             type="text"
                             placeholder="Buffer Time"
@@ -211,7 +211,7 @@ function warningIfRepeatDateExceeds(
                             :lists="duration"
                             valueKey="slug"
                             nameKey="title"
-                            class="max-w-[124px] w-full"
+                            class="max-w-[124px] w-full "
                         />
                     </div>
                 </div>

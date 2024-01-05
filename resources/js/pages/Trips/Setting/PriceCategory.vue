@@ -4,6 +4,7 @@ import Heading from '@/components/Header.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Subdued from '@/components/Subdued.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
+import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import Button from '@/components/Button.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
@@ -258,22 +259,26 @@ function orderCategories(): void {
                                     <td
                                         class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-500 text-left align-middle"
                                     >
+                                    <div class="flex gap-4 ">
                                         <Input
                                             v-model="newCategory.name"
                                             placeholder="Adult"
-                                            class="w-[205px]"
+                                            class="max-w-[205px]"
                                         />
+                                        <button-outline-primary
+                                            @button-clicked="saveNewCategory"
+                                            classes="py-2 px-4"
+                                        >
+                                            Add
+                                        </button-outline-primary>
+
+                                    </div>
                                         <ValidationError
                                             :errors="categoryError.name ?? []"
                                         />
                                     </td>
                                     <td class="px-6 py-4 text-center w-16">
-                                        <button-outline
-                                            @button-clicked="saveNewCategory"
-                                            classes="p-2"
-                                        >
-                                            Add
-                                        </button-outline>
+                                       
                                     </td>
                                 </tr>
                             </tbody>

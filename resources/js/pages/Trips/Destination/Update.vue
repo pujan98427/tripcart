@@ -95,7 +95,7 @@ const fetchParentDestinations = (): void => {
         .get('/api/v1/trip/get-parent-destinations')
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations.map(
-                (_destination) => _destination.name,
+                (_destination) => _destination.label,
             );
         })
         .catch((error: AxiosError) => {
@@ -305,6 +305,7 @@ const saveNote = (note) => {
                                         <div
                                             class="flex items-center gap-1.5 flex-1"
                                         >
+                                            <p>{{parentDestinations}}</p>
                                             <v-select
                                                 class="w-full"
                                                 v-model="formData.parent_id"
