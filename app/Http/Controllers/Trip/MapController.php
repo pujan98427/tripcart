@@ -34,7 +34,7 @@ class MapController extends Controller
                 ->toMediaCollection($this->getMediaCollectionName());
         }
 
-        return ApiResponse::created('Map created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function getTripMap(string $tripSlug): JsonResponse
@@ -43,7 +43,7 @@ class MapController extends Controller
 
         return ApiResponse::success([
             'map' => new TripMapSingleResource($trip->map)
-        ], 'Map fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function isBase64($data): bool

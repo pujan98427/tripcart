@@ -95,7 +95,7 @@ onMounted(() => {
     const itineraryTitle = document.getElementById('itinerary_title');
     itineraryTitle.focus();
     console.log(itineraryTitle);
-    
+
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -172,7 +172,7 @@ const saveItineraries = (): void => {
                     itineraries: itinerariesList.value,
                 })
                 .then((response: AxiosResponse) => {
-                    toast.success('Itineraries saved successfully');
+                    toast.success('Saved successfully');
                     emits('saved', 'IncludesSetting');
                 })
                 .catch((error: AxiosError) => {

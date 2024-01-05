@@ -72,7 +72,7 @@ const deleteDifficultyLevel = (index, slug = null): void => {
         axios
             .delete(`/api/v1/difficulty-levels/${slug}`)
             .then((response: AxiosResponse) => {
-                toast.success('Difficulty Level deleted successfully');
+                toast.success('Deleted successfully');
             })
             .catch((error: AxiosError) => {
                 difficultyError.value = error.response.data.errors;
@@ -87,7 +87,7 @@ const storeDifficultyLevel = (): void => {
             difficulty_levels: difficultyLevelDatas.value,
         })
         .then((response: AxiosResponse) => {
-            toast.success('Difficulty Level saved successfully');
+            toast.success('Saved successfully');
         })
         .catch((error: AxiosError) => {
             difficultyError.value = error.response.data.errors;

@@ -42,7 +42,7 @@ const deleteActivity = (slug: string): void => {
     axios
         .delete(`/api/v1/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
-            toast.success('Activity deleted successfully');
+            toast.success('Deleted successfully');
             fetchActivities();
         })
         .catch((error: AxiosError) => {

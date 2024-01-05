@@ -45,7 +45,7 @@ class DateController extends Controller
             ]);
         }
 
-        return ApiResponse::created('Trip date created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     /**

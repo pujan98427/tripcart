@@ -49,7 +49,7 @@ class PriceCategoryController extends Controller
 
         Cache::forget('travel_price_category' . auth()->user()->slug);
 
-        return ApiResponse::created('Price category created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function update(Request $request, string $slug)
@@ -70,7 +70,7 @@ class PriceCategoryController extends Controller
             $category->label = $request->name;
             $category->localization = $request->name;
 
-            $message = 'Price category updated successfully';
+            $message = 'Updated successfully';
         }
 
         if ($request->query('change') === 'status') {

@@ -126,10 +126,10 @@ function deleteCategory(slug: string): void {
         .delete(`/api/v1/travel/price-categories/${slug}`)
         .then((response: AxiosResponse) => {
             fetchPriceCategories();
-            toast.success('Price category deleted successfully');
+            toast.success('Deleted successfully');
         })
         .catch((error: AxiosError) => {
-            toast.error('Price category deleted successfully');
+            toast.error('Deleted successfully');
         });
 }
 
@@ -278,7 +278,7 @@ function orderCategories(): void {
                                         />
                                     </td>
                                     <td class="px-6 py-4 text-center w-16">
-                                       
+
                                     </td>
                                 </tr>
                             </tbody>

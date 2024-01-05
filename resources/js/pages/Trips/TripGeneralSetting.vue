@@ -255,8 +255,8 @@ const updateTrip = async (): Promise<void> => {
         })
             .then((response: AxiosResponse) => {
                 const message = tripStore.isInitialTrip
-                    ? 'Trip created successfully'
-                    : 'Trip updated successfully';
+                    ? 'Created successfully'
+                    : 'Updated successfully';
 
                 tripStore.setOldSlug(generalTrip.value.slug);
                 tripStore.setInitialTripSaved();
@@ -375,7 +375,7 @@ const createDestination = (): void => {
             destinationFormData.value = [];
             getParentAndChildDestinations();
             fetchParentDestinations();
-            toast.success('Destination created successfully');
+            toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -397,7 +397,7 @@ const createActivity = (): void => {
             newActivityModal.value = false;
             activityFormData.value = [];
             getActivities();
-            toast.success('Activity created successfully');
+            toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {

@@ -111,7 +111,7 @@ const createDestination = (): void => {
         headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
-            toast.success('Destination created successfully');
+            toast.success('Created successfully');
             router.push({ name: 'destination' });
         })
         .catch((error: AxiosError) => {

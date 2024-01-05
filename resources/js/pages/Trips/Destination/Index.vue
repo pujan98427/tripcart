@@ -47,7 +47,7 @@ const deleteDestination = (slug: string): void => {
     axios
         .delete(`/api/v1/trip/destinations/${slug}`)
         .then((response: AxiosResponse) => {
-            toast.success('Destination deleted successfully');
+            toast.success('Deleted successfully');
             fetchDestinations();
         })
         .catch((error: AxiosError) => {

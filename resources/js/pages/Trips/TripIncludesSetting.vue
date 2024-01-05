@@ -49,7 +49,7 @@ const createIncludeExcludes = (): void => {
         )
         .then((response: AxiosResponse) => {
             emits('saved', 'PriceSetting');
-            toast.success('Includes-Excludes saved successfully');
+            toast.success('Saved successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

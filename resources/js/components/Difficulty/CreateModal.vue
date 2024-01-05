@@ -39,7 +39,7 @@ const saveDifficulty = () => {
         .then((response: AxiosResponse) => {
             emit('save-modal', response.data.data.difficulty);
             emit('closeModal');
-            toast.success('Difficulty Level saved successfully');
+            toast.success('Saved successfully');
         })
         .catch((error: AxiosError) => {
             difficultyError.value = error.response.data.errors;
@@ -164,7 +164,7 @@ const computeIcon = (label): void => {
             </div>
             <!-- field -->
 
-     
+
 
             <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
                 Add</Button

@@ -37,6 +37,6 @@ class SeoController extends Controller
             'is_faq_schema_enabled' => $request->is_faq_schema_enabled ? 1 : 0,
         ]);
 
-        return ApiResponse::created("SEO updated successfully", 200);
+        return ApiResponse::created("Updated successfully", 200);
     }
 }

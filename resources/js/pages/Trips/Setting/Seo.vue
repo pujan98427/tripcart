@@ -88,7 +88,7 @@ const updateSeo = (): void => {
     axios
         .put('/api/v1/seo', seoData.value)
         .then((response: AxiosResponse) => {
-            toast.success("SEO updated successfully");
+            toast.success('Updated successfully');
         })
         .catch((error: AxiosError) => {
             validationErrors.value = error.response.data.errors;

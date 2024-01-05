@@ -30,7 +30,7 @@ class TripInfoController extends Controller
                 }
             }
         }
-        return ApiResponse::successObject($tripInfos, 'Trip Info fetched successfully');
+        return ApiResponse::successObject($tripInfos, 'Fetched successfully');
     }
     public function store(string $slug, TripInfoRequest $request)
     {
@@ -56,7 +56,7 @@ class TripInfoController extends Controller
             $index++;
         }
 
-        return ApiResponse::created('Trip Info created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function update(Request $request, string $id)

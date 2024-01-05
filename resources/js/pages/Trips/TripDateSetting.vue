@@ -122,7 +122,7 @@ function saveDate(): void {
         })
         .then((response: AxiosResponse) => {
             datesError.value = {};
-            toast.success('Trip date saved successfully');
+            toast.success('Saved successfully');
             emits('saved', 'TripInfoSetting');
         })
         .catch((error: AxiosError) => {

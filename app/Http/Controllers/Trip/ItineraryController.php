@@ -24,7 +24,7 @@ class ItineraryController extends Controller
                 ->whereTripId(request('trip_id'))
                 ->latest()
                 ->get()
-        ], 'Itinerary fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
@@ -52,7 +52,7 @@ class ItineraryController extends Controller
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
-        return ApiResponse::created('Itinerary created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function update(ItineraryRequest $request, TripItinerary $itinerary): JsonResponse
@@ -65,7 +65,7 @@ class ItineraryController extends Controller
 
         $itinerary->update($validated);
 
-        return ApiResponse::created('Itinerary updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(TripItinerary $itinerary): JsonResponse
@@ -92,7 +92,7 @@ class ItineraryController extends Controller
 
         $trip->update(['itinerary_title' => $request->itinerary_title]);
 
-        return ApiResponse::created('Itinerary title updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function getTripItineraries(string $tripSlug): JsonResponse

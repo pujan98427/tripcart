@@ -134,7 +134,7 @@ const updateDestination = (): void => {
         headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
-            toast.success('Destination updated successfully');
+            toast.success('Updated successfully');
             // router.push({ name: 'destination' });
         })
         .catch((error: AxiosError) => {
@@ -178,7 +178,7 @@ const removeImage = (): void => {
             .delete(`/api/v1/trip/delete-destination-image/${routeSlug.value}`)
             .then((response: AxiosResponse) => {
                 formData.value.image = '';
-                toast.success('Image deleted successfully');
+                toast.success('Deleted successfully');
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error

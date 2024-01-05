@@ -96,7 +96,7 @@ const createActivity = (): void => {
     axios
         .post('/api/v1/trip/activities', { ...formData.value })
         .then((response: AxiosResponse) => {
-        toast.success('Activity created successfully');
+        toast.success('Created successfully');
         router.push({ name: 'activity' });
     })
     .catch((error: AxiosError) => {
@@ -112,7 +112,7 @@ const updateActivity = (): void => {
     axios
         .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            toast.success('Activity updated successfully');
+            toast.success('Updated successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

@@ -42,7 +42,7 @@ class ActivityController extends Controller
 
         auth()->user()?->activities()->create($validatedData);
 
-        return ApiResponse::created('Activity created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function show(string $slug): JsonResponse
@@ -67,7 +67,7 @@ class ActivityController extends Controller
 
         $activity->update($validatedData);
 
-        return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse

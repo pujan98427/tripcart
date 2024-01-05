@@ -51,7 +51,7 @@ const deleteTripInfo = (slug: string, index?: number): void => {
         axios
             .delete(`/api/v1/trip/trip-infos/${slug}`)
             .then((response: AxiosResponse) => {
-                toast.success('Trip Info deleted successfully');
+                toast.success('Deleted successfully');
                 fetchTripInfos();
             })
             .catch((error: AxiosError) => {
@@ -67,7 +67,7 @@ const saveInfo = (): void => {
     axios
         .post(`/api/v1/trip/trip-infos`, { infos: tripinfos.value })
         .then((response: AxiosResponse) => {
-            toast.success('Trip Info saved successfully');
+            toast.success('Saved successfully');
             fetchTripInfos();
         })
         .catch((error: AxiosError) => {
@@ -90,7 +90,7 @@ const addTripInfo = (): void => {
         lastElement.focus();
     }
     }, 100);
-   
+
     // console.log(itineraryTitle);
 };
 interface InfoError {
