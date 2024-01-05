@@ -55,7 +55,7 @@ const createMapSetting = (): void => {
         headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
-            toast.success('Map saved successfully');
+            toast.success('Saved successfully');
             emits('saved', 'TripFaqSetting');
         })
         .catch((error: AxiosError) => {
@@ -220,12 +220,12 @@ const removeImage = () => {
                             ></RadioToggle>
                         </div>
                         <div class="flex-1">
-                         
+
                             <textarea
                             v-model="map.iframe"
                         class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                         placeholder="Enter Description" />
-             
+
                         </div>
                     </div>
                     <ValidationError :errors="validationError.iframe" />

@@ -54,7 +54,7 @@ class DestinationController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
 
-        return ApiResponse::created('Destination created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function show(string $slug): JsonResponse
@@ -97,7 +97,7 @@ class DestinationController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
 
-        return ApiResponse::created('Destination updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse
@@ -123,7 +123,7 @@ class DestinationController extends Controller
                 ->whereNull('parent_id')
                 ->latest()
                 ->get()
-        ], 'Parent destinations fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function getParentWithChildDestination()

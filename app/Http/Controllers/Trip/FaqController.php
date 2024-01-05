@@ -21,7 +21,7 @@ class FaqController extends Controller
                 ->whereTripId(request('trip_id'))
                 ->latest()
                 ->get()
-        ], 'Faq fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
@@ -50,14 +50,14 @@ class FaqController extends Controller
         }
 
 
-        return ApiResponse::created('Faq created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function update(FaqRequest $request, TripFaq $faq): JsonResponse
     {
         $faq->update($request->validated());
 
-        return ApiResponse::created('Faq updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(TripFaq $faq): JsonResponse

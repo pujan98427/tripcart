@@ -29,7 +29,7 @@ class TripController extends Controller
 
         return ApiResponse::success([
             'trips' => TripResource::collection($trips)
-        ], 'Trips fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function default(): JsonResponse
@@ -58,7 +58,7 @@ class TripController extends Controller
         try {
             auth()->user()?->trips()->create($validatedData);
 
-            return ApiResponse::created('Trip created successfully');
+            return ApiResponse::created('Created successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
@@ -105,7 +105,7 @@ class TripController extends Controller
                 }
             }
             $trip->update($validatedData);
-            return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
+            return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
@@ -130,7 +130,7 @@ class TripController extends Controller
     {
         $trip->restore();
 
-        return ApiResponse::created('Trip restored successfully', Response::HTTP_OK);
+        return ApiResponse::created('Restored successfully', Response::HTTP_OK);
     }
 
     public function forceDelete(Trip $trip): JsonResponse

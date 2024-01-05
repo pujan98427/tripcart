@@ -65,7 +65,7 @@ class GlobalTripInfoController extends Controller
         ];
         if ($info = CustomTripInfo::whereSlug($slug)->whereUserId(auth()->user()->id)->whereNotIn('slug', $const_infos)->first()) {
             $info->delete();
-            return ApiResponse::created('Info deleted successfully', Response::HTTP_OK);
+            return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
         }
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }

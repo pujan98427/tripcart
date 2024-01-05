@@ -114,7 +114,7 @@ const createDestination = (): void => {
         data: form,
     })
         .then((response: AxiosResponse) => {
-            toast.success('Destination created successfully');
+            toast.success('Created successfully');
             router.push({ name: 'destination' });
         })
         .catch((error: AxiosError) => {

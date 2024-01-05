@@ -10,6 +10,7 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import StarSvg from '@/svgs/StarSvg.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
 import FilledStar from '@/components/FilledStar.vue';
 import Input from '@/components/Input.vue';
 import ValidationError from '@/components/ValidationError.vue';
@@ -90,6 +91,14 @@ const categoryError = ref<CategoryErrorInterface>({
 
 function addNewCategory(): void {
     newCategory.value.name = 'Adult';
+    setTimeout(() => {
+        const tripInfoTitle = document.querySelectorAll('.tripCategoryTitle');
+    if (tripInfoTitle.length > 0) {
+        const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
+        lastElement.classList.add('lastElementStyle');
+        lastElement.focus();
+    }
+    }, 100);
 }
 
 function saveNewCategory(): void {
@@ -126,10 +135,10 @@ function deleteCategory(slug: string): void {
         .delete(`/api/v1/travel/price-categories/${slug}`)
         .then((response: AxiosResponse) => {
             fetchPriceCategories();
-            toast.success('Price category deleted successfully');
+            toast.success('Deleted successfully');
         })
         .catch((error: AxiosError) => {
-            toast.error('Price category deleted successfully');
+            toast.error('Deleted successfully');
         });
 }
 
@@ -158,12 +167,12 @@ function orderCategories(): void {
                         class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                     >
                         <table
-                            class="w-full rounded-lg border-collapse table-fixed"
+                            class="w-full rounded-lg "
                         >
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-left  text-base-70 font-medium text-xs "
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -182,6 +191,11 @@ function orderCategories(): void {
                                         </span>
                                     </th>
                                     <th
+                                        class="px-6 py-3 border-b border-base-20"
+                                    >
+                                 
+                                    </th>
+                                    <th
                                         class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-xs text-center"
                                     >
                                         Action
@@ -190,36 +204,41 @@ function orderCategories(): void {
                             </thead>
                             <tbody class="w-full">
                                 <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    class="  border-b border-light last:border-b-0 "
                                     v-for="category in categories"
                                     :key="category.slug"
                                 >
                                     <td
-                                        class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-500 text-left align-middle"
+                                        class="px-6 py-4  font-medium text-sm text-base-500 text-left align-middle xl:w-[50%]"
                                     >
+                                            <span class="flex items-center"
+                                                >{{ category.name }} ―
+                                                <!-- <filled-star
+                                                    @click="
+                                                        updateCategory(
+                                                            category.slug,
+                                                            'default',
+                                                        )
+                                                    "
+                                                    v-if="category.isDefault" /> -->
+                                                    <span class="ml-3">
+                                                        <star-svg  :class="category.isDefault?'text-primary-100':'text-base-50'"
+                                                                @click="
+                                                                    updateCategory(
+                                                                        category.slug,
+                                                                        'default',
+                                                                    )
+                                                                "
+                                                                class="cursor-pointer"
+                                                        /> 
+                                                    </span>
+                                                
+                                        </span>
+                                          
+                                  
+                                    </td>
+                                    <td>
                                         <span
-                                            class="flex items-center justify-between"
-                                            ><span class="flex items-center"
-                                                >{{ category.name }} -
-                                                <filled-star
-                                                    @click="
-                                                        updateCategory(
-                                                            category.slug,
-                                                            'default',
-                                                        )
-                                                    "
-                                                    v-if="category.isDefault" />
-                                                <star-svg
-                                                    @click="
-                                                        updateCategory(
-                                                            category.slug,
-                                                            'default',
-                                                        )
-                                                    "
-                                                    class="cursor-pointer"
-                                                    v-else
-                                            /></span>
-                                            <span
                                                 v-if="category.canDelete"
                                                 :class="[
                                                     category.status
@@ -233,11 +252,10 @@ function orderCategories(): void {
                                                         : 'Inactive'
                                                 "
                                             />
-                                        </span>
                                     </td>
-                                    <td class="px-6 py-4 text-center w-16">
+                                    <td class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90">
                                         <delete-svg
-                                            class="cursor-pointer"
+                                            class="cursor-pointer inline-block"
                                             @click="
                                                 deleteCategory(category.slug)
                                             "
@@ -253,24 +271,30 @@ function orderCategories(): void {
                                     </td>
                                 </tr>
                                 <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    class=" border-b border-light last:border-b-0"
                                     v-if="newCategory.name"
                                 >
                                     <td
-                                        class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-500 text-left align-middle"
+                                        class="px-6 py-4  "
                                     >
-                                    <div class="flex gap-4 ">
-                                        <Input
+                                        <input
                                             v-model="newCategory.name"
                                             placeholder="Adult"
-                                            class="max-w-[205px]"
+                                            class="w-full tripCategoryTitle openInput"
                                         />
+                                        <ValidationError
+                                            :errors="categoryError.name ?? []"
+                                        />
+                                    </td>
+                                    <td class="px-6 py-4 "></td>
+                                    <td class="px-6 py-4">
                                         <button-outline-primary
                                             @button-clicked="saveNewCategory"
-                                            classes="py-2 px-4"
+                                            classes="py-2 px-6"
                                         >
                                             Add
                                         </button-outline-primary>
+<<<<<<< Updated upstream
 
                                     </div>
                                         <ValidationError
@@ -278,7 +302,9 @@ function orderCategories(): void {
                                         />
                                     </td>
                                     <td class="px-6 py-4 text-center w-16">
-                                       
+
+=======
+>>>>>>> Stashed changes
                                     </td>
                                 </tr>
                             </tbody>
@@ -288,7 +314,9 @@ function orderCategories(): void {
                         classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
                         @button-clicked="addNewCategory"
                     >
-                        + Add Price Category
+                        <span>
+                            <AddSvg />
+                        </span> Add Price Category
                     </button-outline>
                     <div class="border-t border-base-20 my-6"></div>
                     <Button classes="py-[7px] px-6">Save</Button>

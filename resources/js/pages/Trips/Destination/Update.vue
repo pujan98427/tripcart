@@ -145,7 +145,7 @@ const updateDestination = (): void => {
         data: form,
     })
         .then((response: AxiosResponse) => {
-            toast.success('Destination updated successfully');
+            toast.success('Updated successfully');
             router.push({name: 'destination'});
         })
         .catch((error: AxiosError) => {
@@ -176,8 +176,8 @@ const removeImageFromGallery = (id): void => {
         axios
             .post(`/api/v1/trip/delete-destination-image`, {'image_id': id, 'slug': routeSlug.value})
             .then((response: AxiosResponse) => {
-                removeSelectedImage();
-                toast.success('Image deleted successfully');
+                formData.value.image = '';
+                toast.success('Deleted successfully');
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error

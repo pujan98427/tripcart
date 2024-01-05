@@ -16,7 +16,7 @@ class DifficultyController extends Controller
     public function index()
     {
         $difficultyLevels = auth()->user()->difficulty_levels()->get();
-        return ApiResponse::successObject(DifficultyLevelResource::collection($difficultyLevels), 'Difficulty Level loaded successfully', Response::HTTP_OK);
+        return ApiResponse::successObject(DifficultyLevelResource::collection($difficultyLevels), 'Loaded successfully', Response::HTTP_OK);
     }
 
     public function store(DifficultyRequest $request)
@@ -34,14 +34,14 @@ class DifficultyController extends Controller
                 'user_id' => auth()->user()->id
             ]);
         }
-        return ApiResponse::created('Difficulty Level created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function destroy(string $slug)
     {
         if ($difficulty = auth()->user()->difficulty_levels()->whereSlug($slug)->first()) {
             $difficulty->delete();
-            return ApiResponse::created('Difficulty Level deleted successfully');
+            return ApiResponse::created('Deleted successfully');
         } else {
             return ApiResponse::error([], 'Difficulty Level not found', Response::HTTP_NOT_FOUND);
         }

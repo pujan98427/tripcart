@@ -109,7 +109,7 @@ const createTripInfo = (): void => {
             ...newInfo.value,
         })
         .then((response: AxiosResponse) => {
-            toast.success('Trip Info added successfully');
+            toast.success('Added successfully');
             infos.value.push(response.data.data);
             closeModal();
             newInfo.value = {};
