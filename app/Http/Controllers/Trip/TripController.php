@@ -40,7 +40,7 @@ class TripController extends Controller
         $trip = Trip::create([
             'name' => 'Add trip title',
             'slug' => Str::random(12),
-            'duration_type' => DurationType::DAY->value,
+            'duration_type' => DurationType::Day->value,
             'initial_factory' => 1,
             'is_active' => 0,
             'user_id' => auth()->id()
