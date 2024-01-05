@@ -554,6 +554,7 @@ option[disabled]:not([value="null"]) {
 .vs__dropdown-toggle {
     padding: 0 !important;
     height: 44px;
+    @apply shadow-1;
 }
 
 .vs__search,
@@ -576,7 +577,7 @@ option[disabled]:not([value="null"]) {
     display: inline-flex;
     font-size: 14px !important;
 
-    @apply  gap-1 font-medium hover:bg-primary-100 hover:text-white;
+    @apply  gap-1 font-medium hover:bg-primary-100 hover:text-white ;
 
     &:hover {
         .vs__deselect {

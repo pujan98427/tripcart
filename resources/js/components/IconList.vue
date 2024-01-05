@@ -26,8 +26,8 @@ defineEmits(['update:icon']);
     >
         <!-- <font-awesome-icon :icon="options" /> -->
         <template #selected-option="option">
-            <div class="flex gap-1.5 items-center">
-                <i :class="`fas fa-${option.label}`"></i>
+            <div class="flex gap-2 items-center">
+                <i :class="`text-lg fas fa-${option.label}`"></i>
                 <span>{{option.label}}</span>
             </div>
         </template>
@@ -36,4 +36,13 @@ defineEmits(['update:icon']);
         </template>
     </v-select>
 </template>
+<style lang="scss">
+.vs__dropdown-toggle{
+    --vs-border-radius:8px;
+}
+.vs__selected{
+    
+     --vs-selected-color:#4A5578;
+}
+</style>
 

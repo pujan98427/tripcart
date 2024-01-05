@@ -82,6 +82,16 @@ const addTripInfo = (): void => {
         icon: '',
         status: 1,
     });
+    setTimeout(() => {
+        const tripInfoTitle = document.querySelectorAll('.tripInfoTitle');
+    if (tripInfoTitle.length > 0) {
+        const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
+        lastElement.classList.add('lastElementStyle');
+        lastElement.focus();
+    }
+    }, 100);
+   
+    // console.log(itineraryTitle);
 };
 interface InfoError {
     name?: Array<string>;
@@ -106,8 +116,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
-                        <h1 class="text-3xl">Trip Info</h1>
-                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+                    <h1 class="text-3xl">Trip Info</h1>
+                    <div class="border-t border-base-20 mt-6 mb-8"></div>
                     <div class="text-left  mt-8 border border-base-20 rounded-lg  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="tripinfos.length">
                         <table class="w-full rounded-lg ">
@@ -136,7 +146,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-base-500 text-left align-middle">
-                                            <Input type="text" class="   text-sm font-medium flex-1"
+                                            <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" />
                                             <ValidationError :errors="errorMessage(
                                                 index,
@@ -148,7 +158,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <td class="px-6 py-4 text-sm">
                                             <IconList v-model="info.icon" v-if="info.slug !==
                                                 'difficulty'
-                                                " class="rounded-lg w-full" style="--vs-border-radius:8px" />
+                                                " class="rounded-lg w-full" style="--vs-border-radius:8px; --vs-selected-color:#4A5578;" />
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'icon',
@@ -166,7 +176,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             </span>
                                             <span class="space-x-6 min-w-[48px] mx-auto text-center inline-block" v-else>
                                                 <span
-                                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                    class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
                                                         deleteTripInfo(
                                                             info.slug,
@@ -198,9 +208,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     </ButtonOutline>
 
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
-                        <Button classes="py-[7px] px-6" @click="saveInfo">
-                            Save
-                        </Button>
+                    <Button classes="py-[7px] px-6" @click="saveInfo">
+                        Save
+                    </Button>
 
 
                 </div>
