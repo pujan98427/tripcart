@@ -577,15 +577,18 @@ option[disabled]:not([value="null"]) {
     display: inline-flex;
     font-size: 14px !important;
 
-    @apply  gap-1 font-medium hover:bg-primary-100 hover:text-white ;
+    @apply  gap-1 font-medium hover:bg-primary-100  ;
 
     &:hover {
         .vs__deselect {
             --vs-controls-color: #fff;
+            
         }
     }
 }
-
+.vs__selected-options{
+    padding: 0 !important;
+}
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2A85FF;
     --vs-border-color:#EAECF0;

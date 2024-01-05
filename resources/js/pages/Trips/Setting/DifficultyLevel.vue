@@ -101,6 +101,14 @@ const addDifficultyLevel = (): void => {
         icon: '',
         description: '',
     });
+    setTimeout(() => {
+        const tripInfoTitle = document.querySelectorAll('.tripDifficultyTitle');
+    if (tripInfoTitle.length > 0) {
+        const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
+        lastElement.classList.add('lastElementStyle');
+        lastElement.focus();
+    }
+    }, 100);
 };
 
 const  selectDifficultyIcon = ref(
@@ -189,7 +197,7 @@ const computeIcon = (label):void=>{
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 max-w-[208px]  font-medium text-sm text-base-500 text-left align-middle">
-                                            <Input type="text" placeholder="Enter info text" v-model="difficultyLevel.title
+                                            <input type="text" placeholder="Enter info text" class="openInput tripDifficultyTitle" v-model="difficultyLevel.title
                                                 " />
                                             <ValidationError :errors="errorMessage(
                                                 index,
@@ -235,7 +243,7 @@ const computeIcon = (label):void=>{
                                         <td class="px-6 py-4 text-center  w-16">
                                             <span class="space-x-6">
                                                 <span
-                                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                    class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
                                                         deleteDifficultyLevel(
                                                             index,

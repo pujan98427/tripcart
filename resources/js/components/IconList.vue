@@ -44,5 +44,11 @@ defineEmits(['update:icon']);
     
      --vs-selected-color:#4A5578;
 }
+.vs__dropdown-menu {
+
+    li {
+        @apply  border-b-0 px-4 py-2 text-center;
+    }
+}
 </style>
 
