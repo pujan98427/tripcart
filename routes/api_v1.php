@@ -70,6 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
         Route::apiResource('destinations', DestinationController::class);
 
+        Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);

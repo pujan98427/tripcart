@@ -8,7 +8,7 @@ class ActivityRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return auth()->check();
     }
 
     public function rules(): array
@@ -18,6 +18,7 @@ class ActivityRequest extends FormRequest
             'slug' => ['string', 'min:1'],
             'description' => ['nullable'],
             'is_active' => ['boolean'],
+            'gallery_id' => ['nullable'],
         ];
     }
 }

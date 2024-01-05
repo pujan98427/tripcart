@@ -139,9 +139,67 @@ function paginationData(pagination_param, page_no) {
                                                 <label for="selectSubmissionBulk"
                                                     class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                             </span>
-                                            <span class="align-middle inline-flex items-center gap-1">Activities
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
+                                        </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
+                                    >
+                                        Description
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
+                                    >
+                                        Status
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center"
+                                    >
+                                        Trip
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <template
+                                    v-for="(activity, index) in activities.data"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    >
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
+                                        >
+                                            <span
+                                                class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox"
+                                                    type="checkbox"
+                                                />
+                                                <label
+                                                    class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
+                                                ></label>
+                                            </span>
+                                            <span
+                                                class="align-middle pl-8 inline-block mr-3"
+                                            >
+                                                <img v-if="activity.image" :src="activity.image" alt="Activity image" class="w-10 h-10 rounded-lg">
+
+                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
+                                            </span>
+
+                                            <span
+                                                class="align-middle inline-block overflow-hidden"
+                                            >
+                                                <span class="line-clamp-1">
+                                                    {{ activity.name }}
                                                 </span>
                                             </span>
                                         </th>

@@ -258,7 +258,7 @@ const saveNote = (note) => {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="max-w-[352px]">
+                                <div class="max-w-[352px] w-full">
                                     <!-- field  -->
                                     <div class="">
                                         <div

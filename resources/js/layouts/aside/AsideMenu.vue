@@ -29,15 +29,16 @@ const model = ref([
                 icon: TripSvg,
                 items: [
                     {
-                        label: 'Add New',
-                        icon: false,
-                        to: '/trips/create',
-                    },
-                    {
                         label: 'All Trips',
                         icon: false,
                         to: '/trips',
                     },
+                    {
+                        label: 'Add New',
+                        icon: false,
+                        to: '/trips/create',
+                    },
+                   
                 ],
             },
         ],
