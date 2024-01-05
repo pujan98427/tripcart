@@ -11,15 +11,12 @@ use App\Models\DifficultyLevel;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Response\ApiResponse;
-use App\Traits\MediaLibraryHelper;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
-    use MediaLibraryHelper;
-
     public function index(): JsonResponse
     {
         $trips = Trip::query()

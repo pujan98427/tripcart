@@ -48,6 +48,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         itinerary_title: 'Itinerary',
         is_active: '1',
         images: [],
+        selectedImages: [],
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -74,6 +75,7 @@ export const useTripStore = defineStore('useTripStore', () => {
             description: '',
             accommodation: '',
             meals: [],
+            selectedImages: [],
         },
     ]);
 
@@ -94,7 +96,8 @@ export const useTripStore = defineStore('useTripStore', () => {
         title: '',
         iframe: '',
         is_image: false,
-        image: '',
+        selectedImage : null,
+        originalImageId: null,
     });
 
     /**
@@ -202,6 +205,7 @@ export const useTripStore = defineStore('useTripStore', () => {
             itinerary_title: 'Itinerary',
             is_active: '1',
             images: [],
+            selectedImages: [],
         };
         itinerariesList.value = [
             {
@@ -212,13 +216,15 @@ export const useTripStore = defineStore('useTripStore', () => {
                 description: '',
                 accommodation: '',
                 meals: [],
+                selectedImages: [],
             },
         ];
         map.value = {
             title: '',
             iframe: '',
             is_image: false,
-            image: '',
+            selectedImage : null,
+            originalImageId: null,
         };
         faqs.value = [
             {

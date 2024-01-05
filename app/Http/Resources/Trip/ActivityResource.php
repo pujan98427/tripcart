@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,13 +15,16 @@ class ActivityResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $firstGallery = $this->galleries()->first();
+
         return [
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => json_decode($this->description),
-            'is_active' => $this->is_active ? true : false,
-            'media' => $this->media,
+            'is_active' => (bool) $this->is_active,
+            'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }
 }

@@ -198,9 +198,9 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
                                             >
-                                                <PlaceholderSvg
-                                                    class="w-10 h-10 rounded-lg"
-                                                />
+                                                <img v-if="activity.image" :src="activity.image" alt="Activity image" class="w-10 h-10 rounded-lg">
+
+                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
                                             </span>
 
                                             <span

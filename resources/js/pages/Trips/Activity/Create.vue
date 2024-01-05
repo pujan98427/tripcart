@@ -9,11 +9,17 @@ import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import LinkSvg from '@/svgs/LinkSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { debounce } from 'lodash';
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import {createToaster} from '@/toast';
+import axios, {AxiosError, AxiosResponse} from 'axios';
+import {debounce} from 'lodash';
+import {computed, onMounted, ref, watch} from 'vue';
+import {useRoute, useRouter} from 'vue-router';
+import Modal from '@/components/Modal.vue';
+import useImageModal from '@/composables/useImageModal.js';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+
+const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
+const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
 
 const toast = createToaster();
 const route = useRoute();
@@ -22,11 +28,13 @@ const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+
 interface FormDataInterface {
     name: string;
     slug: string;
     is_active: boolean;
     description: object;
+    gallery_id: string;
 }
 
 interface ValidationErrorsInterface {
@@ -34,6 +42,7 @@ interface ValidationErrorsInterface {
     slug: Array<string>;
     is_active: Array<string>;
     description: Array<string>;
+    images: Array<string>;
 }
 
 const formData = ref<FormDataInterface>({
@@ -41,6 +50,7 @@ const formData = ref<FormDataInterface>({
     slug: '',
     is_active: true,
     description: '',
+    gallery_id: '',
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -48,11 +58,13 @@ const validationErrors = ref<ValidationErrorsInterface>({
     slug: [],
     is_active: [],
     description: [],
+    images: [],
 });
 
 onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
+    getGalleryImages();
     if (typeof slug.value != 'undefined') {
         fetchActivity(slug.value);
     } else {
@@ -68,12 +80,12 @@ const generateSlug = (name) => {
         .replace(/[^a-z0-9-]/g, '');
 };
 
-    watch(
-        () => formData.value.name,
-        debounce((newName) => {
-            formData.value.slug = generateSlug(newName);
-        }, 600),
-    );
+watch(
+    () => formData.value.name,
+    debounce((newName) => {
+        formData.value.slug = generateSlug(newName);
+    }, 600),
+);
 
 const fetchActivity = (slug: string): void => {
     loaded.value = false;
@@ -83,6 +95,14 @@ const fetchActivity = (slug: string): void => {
             console.log(response.data);
             formData.value = response.data.data.activity;
             loaded.value = true;
+            if (response.data.data.activity.image_id) {
+                const imageId = response.data.data.activity.image_id;
+                selectedImage.value = {
+                    id: imageId,
+                    path: response.data.data.activity.image
+                }
+                originalImageId.value = imageId;
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -93,26 +113,32 @@ const fetchActivity = (slug: string): void => {
 
 const createActivity = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
+    formData.value.gallery_id = selectedImage.value?.id ?? '';
     axios
-        .post('/api/v1/trip/activities', { ...formData.value })
+        .post('/api/v1/trip/activities', {...formData.value})
         .then((response: AxiosResponse) => {
-        toast.success('Activity created successfully');
-        router.push({ name: 'activity' });
-    })
-    .catch((error: AxiosError) => {
-        if (error.response?.status === 422) {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        }
-    });
+            toast.success('Activity created successfully');
+            router.push({name: 'activity'});
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status === 422) {
+                // @ts-expect-error
+                validationErrors.value = error.response.data.errors;
+            }
+        });
 };
 
 const updateActivity = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
+    formData.value.gallery_id = selectedImage.value?.id ?? '';
+    if (originalImageId.value && originalImageId.value != selectedImage.value?.id) {
+        formData.value.previous_image_id = originalImageId.value ?? '';
+    }
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
+        .put(`/api/v1/trip/activities/${slug.value}`, {...formData.value})
         .then((response: AxiosResponse) => {
             toast.success('Activity updated successfully');
+            router.push({name: 'activity'});
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -134,184 +160,311 @@ const saveNote = (note) => {
     formData.value.description = note;
 };
 
-const getFormName = () =>{
-    if(typeof route.params.slug != 'undefined'){
+const getFormName = () => {
+    if (typeof route.params.slug != 'undefined') {
         updateActivity();
-    } else{
+    } else {
         createActivity();
     }
+}
+
+/**
+ * Activity image handling
+ */
+
+const originalImageId = ref(null);
+
+const removeUploadedImageActivity = (index): void => {
+    removeUploadedImage(index);
+    validationErrors.value.images = [];
+};
+
+const removeImageFromGallery = (id): void => {
+    if (originalImageId.value && originalImageId.value == id) {
+        axios
+            .post(`/api/v1/trip/delete-activity-image`, {'image_id': id, 'slug': slug.value})
+            .then((response: AxiosResponse) => {
+                selectedImage.value = null;
+                originalImageId.value = null;
+                toast.success('Image deleted successfully');
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error('Unable to delete image');
+            });
+    }
+    selectedImage.value = null;
+    validationErrors.value.images = [];
+};
+
+const removeSelectedImageActivity = (id): void => {
+    if (btnText.value == 'Update') {
+        removeImageFromGallery(id);
+    } else {
+        removeSelectedImage();
+    }
+};
+
+const uploadInGalleryActivity = (): void => {
+    uploadInGallery().then(response => {
+        getGalleryImages();
+        validationErrors.value.images = [];
+        toast.success('Image uploaded successfully');
+    }).catch(error => {
+        validationErrors.value.images = error.response.data.errors
+        toast.error('Unable to upload images');
+    });
+}
+
+/**
+ * Modal functions
+ */
+
+const toggleImageModalActivity = (): void => {
+    imageUrls.value = [];
+    validationErrors.value.images = [];
+    toggleImageModal();
 }
 </script>
 
 <template>
     <Layout>
-        <Header />
+        <Header/>
         <main class="">
-            <AsideMenu />
+            <AsideMenu/>
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]   p-8  bg-white  ml-auto 2xl:mx-auto">
-                            <form
-                                @submit.prevent="getFormName"
-                                v-if="loaded"
-                            >
-                                <div>
-                                    <input
-                                        type="text"
-                                        class="text-4xl text-base-100 font-medium p-1 w-full"
-                                        placeholder="Activity Name"
-                                        v-model="formData.name"
-                                    />
-                                    <ValidationError
-                                        :errors="validationErrors.name"
-                                    />
-                                </div>
-                                <div class="border-b border-base-20 pt-4"></div>
+                    <form
+                        @submit.prevent="getFormName"
+                        v-if="loaded"
+                    >
+                        <div>
+                            <input
+                                type="text"
+                                class="text-4xl text-base-100 font-medium p-1 w-full"
+                                placeholder="Activity Name"
+                                v-model="formData.name"
+                            />
+                            <ValidationError
+                                :errors="validationErrors.name"
+                            />
+                        </div>
+                        <div class="border-b border-base-20 pt-4"></div>
 
-                            <div class="flex gap-8 mt-6">
-                                <div class="space-y-6 flex-1">
+                        <div class="flex gap-8 mt-6">
+                            <div class="space-y-6 flex-1">
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                >
                                     <div
-                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >URL</label
                                         >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                                >URL</label
-                                            >
-                                        </div>
-                                        <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <Input
-                                                    type="url"
-                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${redirectUrl}/${
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center">
+                                            <Input
+                                                type="url"
+                                                class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                :value="`${redirectUrl}/${
                                                         seoData.activity ?? ''
                                                     }`"
-                                                    readonly
-                                                />
-                                                <Input
-                                                    type="text"
-                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    v-model="formData.slug"
-                                                />
-                                                <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                    >
-                                                    <LinkSvg />
-                                                </span>
-                                            </div>
-                                            <ValidationError
-                                                :errors="validationErrors.slug"
+                                                readonly
                                             />
-                                        </div>
-                                    </div>
-                                    <div class="">
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
+                                            <Input
+                                                type="text"
+                                                class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                v-model="formData.slug"
+                                            />
+                                            <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                             >
-                                                Description
-                                            </label>
+                                                    <LinkSvg/>
+                                                </span>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
-                                            <Editor
-                                                :note="formData.description"
-                                                class=""
-                                                @save-note="saveNote"
-                                            />
-                                        </div>
+                                        <ValidationError
+                                            :errors="validationErrors.slug"
+                                        />
                                     </div>
                                 </div>
-                                <div class="max-w-[352px]">
-                                    <!-- field  -->
-                                    <div class="">
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                <div class="">
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
                                         >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
-                                                Featured Image</label
-                                            >
-                                        </div>
-                                        <div class="mt-4">
-                                            <input
-                                                class="hidden"
-                                                type="file"
-                                                name="gallery-upload"
-                                                ref="imageElement"
-                                                id="gallery-upload"
-                                                multiple
-                                                accept="image/*"
-                                            />
-                                            <label for="gallery-upload">
-                                                <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                >
-                                                    <span
-                                                        class="inline-block text-center text-primary-100"
-                                                    >
-                                                        <UploadSvg />
-                                                    </span>
-                                                    <p class="text-sm mt-3">
-                                                        <span
-                                                            class="font-semibold text-primary-100"
-                                                            >Click to
-                                                            upload</span
-                                                        >
-                                                        or drag and drop
-                                                    </p>
-                                                    <p class="text-xs mt-1">
-                                                        PNG, JPG, Max upload
-                                                        size 2MB.
-                                                    </p>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div
-                                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                        >
-                                            <div
-                                                class="w-[82px] h-[82px] mx-auto relative w-full"
-                                            >
-                                                <img
-                                                    class="rounded-full w-full h-full object-cover"
-                                                    src="https://placehold.co/400"
-                                                />
-                                                <button
-                                                    type="button"
-                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
-                                            </div>
-                                        </div>
+                                            Description
+                                        </label>
+                                    </div>
+                                    <div
+                                        class="border-t border-base-20 mt-4 pt-6"
+                                    >
+                                        <Editor
+                                            :note="formData.description"
+                                            class=""
+                                            @save-note="saveNote"
+                                        />
                                     </div>
                                 </div>
                             </div>
+                            <div class="max-w-[352px]">
+                                <!-- field  -->
+                                <div class="">
+                                    <div
+                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            Featured Image</label
+                                        >
+                                        <span
+                                            class="inline-block text-base-50"
+                                        >
+                                                <HelpToolSvg/>
+                                            </span>
+                                    </div>
+                                    <div class="mt-1">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                        >
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
+                                                    >
+                                                        <UploadSvg/>
+                                                    </span>
+                                            <p class="text-sm">
+                                                        <span
+                                                            @click="toggleImageModalActivity"
+                                                            class="font-semibold text-primary-100"
+                                                        >Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
 
-                            <div class="border-b border-base-20 my-8"></div>
+                                    <div
+                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                    >
+                                        <div
+                                            v-if="selectedImage"
+                                            class="w-[82px] h-[82px] mx-auto relative w-full"
+                                        >
+                                            <img
+                                                class="rounded-full w-full h-full object-cover"
+                                                :src="selectedImage.path"
+                                            />
+                                            <button
+                                                type="button"
+                                                @click="removeSelectedImage"
+                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                            >
+                                                <DeleteSvg/>
+                                            </button>
+                                        </div>
+                                    </div>
 
-                            <div class="flex gap-4">
-
-                                    <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
-                                        class="py-[7px] px-6">
-                                        Draft
-                                    </ButtonOutlinePrimary>
-
-                                    <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
-                                        Publish
-                                    </Button>
                                 </div>
-                            </form>
-                    </div>
+                            </div>
+                        </div>
+
+                        <div class="border-b border-base-20 my-8"></div>
+
+                        <div class="flex gap-4">
+
+                            <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
+                                                  class="py-[7px] px-6">
+                                Draft
+                            </ButtonOutlinePrimary>
+
+                            <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
+                                Publish
+                            </Button>
+                        </div>
+                    </form>
+                </div>
+                <Modal
+                    v-if="imageModal"
+                    title="Add image(s) to gallery"
+                    @closeModal="closeModal"
+                >
+                    <form @submit.prevent="uploadInGallery">
+                        <div class="">
+                            <div class="">
+                                <div class="mt-4">
+                                    <input
+                                        type="file"
+                                        name="gallery-upload"
+                                        ref="fileInput"
+                                        id="gallery-upload"
+                                        accept="image/*"
+                                        style="display: none;"
+                                        multiple
+                                        @change="previewImages"
+                                    />
+
+                                    <label for="gallery-upload">
+                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg/>
+                                            </span>
+                                            <p class="text-sm mt-3">
+                                                <span class="font-semibold text-primary-100">Click to upload</span>
+                                                or drag and drop
+                                            </p>
+                                            <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                    <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
+                                        <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                                        <button
+                                            type="button"
+                                            @click="removeUploadedImage(index)"
+                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                        >
+                                            <DeleteSvg/>
+                                        </button>
+                                    </div>
+
+                                    <span
+                                        class="text-alert-red text-sm flex items-start my-2"
+                                        v-for="(errors, index, position) in validationErrors.images" :key="index"
+                                    >
+                                    <span v-for="error in errors" :key="error">
+                                        <span class="inline-block mr-2 align-middle">
+                                             <ErrorSvg/>
+                                        </span>
+                                         {{ error }}
+                                    </span>
+                                </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Button type="submit" classes="py-[7px] px-6 my-2">
+                            Upload Image
+                        </Button>
+                    </form>
+                    <hr>
+
+                    <template v-if="images.length > 0">
+                        <div v-for="(image, key) in images" :key="key">
+                            <input type="radio" :id="image.id" :value="image" v-model="selectedImage"/>
+                            <label :for="image.id">
+                                <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                            </label>
+                        </div>
+                    </template>
+
+                </Modal>
             </section>
         </main>
     </Layout>
