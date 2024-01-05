@@ -36,12 +36,11 @@ defineEmits(['update:icon']);
         </template>
     </v-select>
 </template>
-<style lang="scss" scoped>
+<style lang="scss" >
 .iconList .vs__dropdown-toggle{
     --vs-border-radius:8px;
 }
 .iconList .vs__selected{
-    
      --vs-selected-color:#4A5578;
 }
 .iconList .vs__dropdown-menu {
