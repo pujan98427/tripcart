@@ -341,7 +341,7 @@ const saveNote = (note) => {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="max-w-[352px]">
+                                <div class="max-w-[352px] w-full">
                                     <div class="">
                                         <div
                                             class="basis-[165px] inline-flex items-center gap-1.5"

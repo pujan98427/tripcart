@@ -157,27 +157,12 @@ function paginationData(pagination_param, page_no) {
                                                     class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
-<<<<<<< Updated upstream
-                                            <span class="align-middle pl-8 inline-block mr-3">
-                                                <img v-if="destination.image" :src="destination.image" alt="Destination image" class="w-10 h-10 rounded-lg">
-
-                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
-
-                                            </span>
-
-                                            <span
-                                                class="align-middle inline-block overflow-hidden"
-                                            >
-                                                <span class="line-clamp-1">
-                                                    {{ destination.name }}
-=======
     
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                                 >Destinations
                                                 <span class="inline-block">
                                                     <ArrowDownSvg />
->>>>>>> Stashed changes
                                                 </span>
                                             </span>
                                         </th>
@@ -229,13 +214,6 @@ function paginationData(pagination_param, page_no) {
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
-<<<<<<< Updated upstream
-                                                <span class="align-middle pl-8 inline-block mr-3">
-                                                    <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
-
-                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
-
-=======
                                                 <span
                                                     class="align-middle pl-8 inline-block mr-3"
                                                 >
@@ -258,7 +236,6 @@ function paginationData(pagination_param, page_no) {
                                                         v-else
                                                         class="w-10 h-10 rounded-lg"
                                                     />
->>>>>>> Stashed changes
                                                 </span>
     
                                                 <span
