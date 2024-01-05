@@ -778,7 +778,8 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="">
-                    <Button class="py-[7px] px-6 inline-flex ">
+                    <Button type="submit"
+                        class="px-4 py-2 ">
                         Add
                     </Button>
                 </div>
@@ -806,10 +807,10 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="flex gap-4">
-                    <button type="submit"
-                        class="px-4 py-2 bg-primary-100 rounded-2xl flex items-center justify-center text-white">
+                    <Button type="submit"
+                        class="px-4 py-2 ">
                         Add
-                    </button>
+                    </Button>
                 </div>
             </div>
         </form>

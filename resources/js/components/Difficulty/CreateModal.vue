@@ -144,24 +144,27 @@ const computeIcon = (label): void => {
                 </div>
             </div>
             <!-- field -->
-
-            <div class="">
+            <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
-                        for="description"
+                        for="  Description"
                         class="text-sm font-semibold text-base-500"
                     >
-                        Description
-                    </label>
+                    Description</label
+                    >
                 </div>
-                <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                <div class="flex-1">
                     <textarea
                         v-model="formData.description"
-                        class="w-full border border-base-20 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                        class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                        placeholder="Enter Description"
                     ></textarea>
                     <ValidationError :errors="difficultyError.description" />
                 </div>
             </div>
+            <!-- field -->
+
+     
 
             <Button classes="py-[7px] px-6 inline-flex mt-8" type="submit">
                 Add</Button

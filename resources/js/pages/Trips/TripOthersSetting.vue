@@ -19,12 +19,14 @@ function saveOthers(): void {
 
         </div>
         <div class="  ">
-
-            <textarea
-                class="min-h-[200px] small-scroll text-sm  py-3 border-t border-b text-base-100 border-base-30 w-full openInput px-3.5 inline-block"
-                placeholder="Enter description" />
+        
+                <textarea
+                         
+                        class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                        placeholder="Enter Description" />
 
         </div>
+
 
         <Button classes="py-[7px] px-6 px-6 mt-8">
             Save & Continue
