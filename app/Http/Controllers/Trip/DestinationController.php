@@ -42,7 +42,7 @@ class DestinationController extends Controller
         }
 
         if ($request->has('parent_id') && $request->parent_id != 'null') {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->pluck('id')->first();
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->pluck('id')->first();
             $validatedData['parent_id'] = $parentDestination;
         }
         $destination = auth()->user()?->destinations()->create($validatedData);
