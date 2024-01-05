@@ -109,8 +109,8 @@ function paginationData(pagination_param, page_no) {
                                 {{ totalActivities }}
                                 {{
                                     totalActivities > 1
-                                    ? 'Activities'
-                                    : 'Activity'
+                                        ? 'Activities'
+                                        : 'Activity'
                                 }}
                             </span>
                         </h1>
@@ -126,133 +126,75 @@ function paginationData(pagination_param, page_no) {
                     </div>
                     <template v-else>
                         <EmptyCase v-if="activities.data.length < 1" title="You don't have any Activity  yet">
-                        </EmptyCase> 
+                        </EmptyCase>
                         <div class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                        v-else   >
+                             v-else   >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs">
                                             <span class="mr-3 inline-block">
                                                 <input class="hidden select-all-checkbox" type="checkbox" />
                                                 <label for="selectSubmissionBulk"
-                                                    class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
+                                                       class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                             </span>
-                                        </span>
+                                        <span class="align-middle inline-flex items-center gap-1">Activities
+                                                <span class="inline-block">
+                                                    <ArrowDownSvg />
+                                                </span>
+                                            </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
-                                    >
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
                                         Description
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
-                                    >
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
                                         Status
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center"
-                                    >
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center">
                                         Trip
                                     </th>
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
-                                    >
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs">
                                         Actions
                                     </th>
                                 </tr>
-                            </thead>
-                            <tbody class="w-full">
-                                <template
-                                    v-for="(activity, index) in activities.data"
-                                    :key="index"
-                                >
-                                    <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                    >
-                                        <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
-                                        >
-                                            <span
-                                                class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                            >
-                                                <input
-                                                    class="hidden simple-checkbox"
-                                                    type="checkbox"
-                                                />
-                                                <label
-                                                    class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                ></label>
-                                            </span>
-                                            <span
-                                                class="align-middle pl-8 inline-block mr-3"
-                                            >
-                                                <img v-if="activity.image" :src="activity.image" alt="Activity image" class="w-10 h-10 rounded-lg">
-
-                                                <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
-                                            </span>
-
-                                            <span
-                                                class="align-middle inline-block overflow-hidden"
-                                            >
-                                                <span class="line-clamp-1">
-                                                    {{ activity.name }}
-                                                </span>
-                                            </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
-                                            Description
-                                        </th>
-
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
-                                            Status
-                                        </th>
-
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center">
-                                            Trip
-                                        </th>
-                                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs">
-                                            Actions
-                                        </th>
-                                    </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="(activity, index) in activities.data" :key="index">
-                                        <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
+                                <template v-for="(activity, index) in activities.data" :key="index">
+                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
                                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                                     <input class="hidden simple-checkbox" type="checkbox" />
                                                     <label
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                                 </span>
-                                                <span class="align-middle pl-8 inline-block mr-3">
+                                            <span class="align-middle pl-8 inline-block mr-3">
                                                     <PlaceholderSvg class="w-10 h-10 rounded-lg" />
                                                 </span>
 
-                                                <span class="align-middle inline-block overflow-hidden">
+                                            <span class="align-middle inline-block overflow-hidden">
                                                     <span class="line-clamp-1">
                                                         {{ activity.name }}
                                                     </span>
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render v-if="activity.description" :blocks="[
                                                         activity.description
                                                             .blocks[0],
                                                     ]" />
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <span
                                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                     :class="activity.is_active == true
@@ -261,16 +203,16 @@ function paginationData(pagination_param, page_no) {
                                                         ">
                                                     {{
                                                         activity.is_active == true
-                                                        ? 'Active '
-                                                        : 'Inactive '
+                                                            ? 'Active '
+                                                            : 'Inactive '
                                                     }}
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
-                                                -
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap">
+                                        <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
+                                            -
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="space-x-6">
                                                     <router-link
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
@@ -305,16 +247,16 @@ function paginationData(pagination_param, page_no) {
                                                         </span>
                                                     </span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </template>
+                                        </td>
+                                    </tr>
+                                </template>
                                 </tbody>
                             </table>
                         </div>
                         <Pagination v-if="activities.meta &&
                             activities.meta.total > filters.perPage
                             " :meta="activities.meta" :class="'pb-0'" :links="activities.links"
-                            @buttonClicked="paginationData"></Pagination>
+                                    @buttonClicked="paginationData"></Pagination>
                     </template>
 
                 </div>
