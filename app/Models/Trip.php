@@ -25,6 +25,7 @@ class Trip extends Model
         'is_active',
         'video_url',
         'itinerary_title',
+        'buffer_time',
         'user_id',
         'difficulty_level_id',
         'initial_factory'
@@ -89,11 +90,6 @@ class Trip extends Model
         return $this->hasMany(TripPrice::class);
     }
 
-    public function trip_destination_trips(): HasMany
-    {
-        return $this->hasMany(TripDestinationTrip::class);
-    }
-
     public function dates(): HasMany
     {
         return $this->hasMany(TripDate::class);
@@ -102,5 +98,13 @@ class Trip extends Model
     public function difficulty_level(): BelongsTo
     {
         return $this->belongsTo(DifficultyLevel::class);
+    }
+
+    public function defaultBufferTime(): \stdClass
+    {
+        return json_encode([
+            'time' => 2,
+            'duration' => 'day'
+        ]);
     }
 }

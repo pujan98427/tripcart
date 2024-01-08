@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
@@ -17,7 +17,9 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import { debounce } from 'lodash';
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
+const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
 const {
@@ -37,7 +39,9 @@ const router = useRouter();
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
+const btnText = ref("Create");
 
 interface FormDataInterface {
     name: string;
@@ -77,6 +81,7 @@ onMounted(() => {
     getGalleryImages();
     if (typeof slug.value != 'undefined') {
         fetchActivity(slug.value);
+        btnText.value = "Update";
     } else {
         loaded.value = true;
     }
@@ -283,9 +288,9 @@ const toggleImageModalActivity = (): void => {
                                             <Input
                                                 type="url"
                                                 class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${redirectUrl}/${
+                                                :value="`https://${domain}.${redirectUrl}/${
                                                     seoData.activity ?? ''
-                                                }`"
+                                                }/`"
                                                 readonly
                                             />
                                             <Input
@@ -293,11 +298,6 @@ const toggleImageModalActivity = (): void => {
                                                 class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                 v-model="formData.slug"
                                             />
-                                            <span
-                                                class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                            >
-                                                <LinkSvg />
-                                            </span>
                                         </div>
                                         <ValidationError
                                             :errors="validationErrors.slug"
@@ -397,21 +397,26 @@ const toggleImageModalActivity = (): void => {
                         <div class="border-b border-base-20 my-8"></div>
 
                         <div class="flex gap-4">
-                            <ButtonOutlinePrimary
-                                type="submit"
-                                @click="formData.is_active = false"
-                                class="py-[7px] px-6"
-                            >
-                                Draft
-                            </ButtonOutlinePrimary>
-
                             <Button
                                 type="submit"
                                 @click="formData.is_active = true"
                                 class="py-[7px] px-6"
                             >
-                                Publish
+                                {{btnText}}
                             </Button>
+
+                            <router-link
+                                class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                :to="{
+                                    name: 'activity',
+                                }"
+                                >
+                                    <ButtonOutline
+                                        class="py-[7px] px-6"
+                                    >
+                                        Cancel
+                                    </ButtonOutline>
+                            </router-link>
                         </div>
                     </form>
                 </div>

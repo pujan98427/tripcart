@@ -1,29 +1,40 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
+import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
+import { useAuthStore } from '@/store/useAuthStore.js';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import LinkSvg from '@/svgs/LinkSvg.vue';
-import {createToaster} from '@/toast';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {debounce} from 'lodash';
-import {onMounted, ref, watch} from 'vue';
-import {useRoute, useRouter} from 'vue-router';
-import vSelect from 'vue-select';
-import ErrorSvg from "@/svgs/EmailErrorSvg.vue";
+import ErrorSvg from '@/svgs/EmailErrorSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { debounce } from 'lodash';
+import { onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
-import Modal from '@/components/Modal.vue';
-import useImageModal from '@/composables/useImageModal.js';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 
-const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
+const authStore = useAuthStore();
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+    useImageModal();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    removeSelectedImage,
+    uploadInGallery,
+} = useGalleryFunctions();
 
 const toast = createToaster();
 const route = useRoute();
@@ -33,7 +44,9 @@ const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const isDestinationDraft = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
+const isParentDestination = ref(false);
 
 interface FormDataInterface {
     name: string;
@@ -111,12 +124,14 @@ const fetchSingleDestination = (): void => {
         .then((response: AxiosResponse) => {
             loaded.value = true;
             formData.value = response.data.data.destination;
+            isParentDestination.value =
+                response.data.data.destination.parent_id == null ? true : false;
             if (response.data.data.destination.image_id) {
                 const imageId = response.data.data.destination.image_id;
                 selectedImage.value = {
                     id: imageId,
-                    path: response.data.data.destination.image
-                }
+                    path: response.data.data.destination.image,
+                };
                 originalImageId.value = imageId;
             }
         })
@@ -135,7 +150,10 @@ const updateDestination = (): void => {
     form.append('parent_id', formData.value.parent_id);
     form.append('gallery_id', selectedImage.value?.id ?? '');
 
-    if (originalImageId.value && originalImageId.value != selectedImage.value?.id) {
+    if (
+        originalImageId.value &&
+        originalImageId.value != selectedImage.value?.id
+    ) {
         form.append('previous_image_id', originalImageId.value ?? '');
     }
 
@@ -146,7 +164,7 @@ const updateDestination = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success('Updated successfully');
-            router.push({name: 'destination'});
+            router.push({ name: 'destination' });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -174,7 +192,10 @@ const originalImageId = ref(null);
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/trip/delete-destination-image`, {'image_id': id, 'slug': routeSlug.value})
+            .post(`/api/v1/trip/delete-destination-image`, {
+                image_id: id,
+                slug: routeSlug.value,
+            })
             .then((response: AxiosResponse) => {
                 formData.value.image = '';
                 toast.success('Deleted successfully');
@@ -194,14 +215,16 @@ const removeUploadedImageDestination = (index): void => {
 };
 
 const uploadInGalleryDestination = (): void => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        validationErrors.value.images = error.response.data.errors
-        toast.error('Unable to upload images');
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            toast.success('Image uploaded successfully');
+        })
+        .catch((error) => {
+            validationErrors.value.images = error.response.data.errors;
+            toast.error('Unable to upload images');
+        });
+};
 
 /**
  * Modal functions
@@ -211,7 +234,7 @@ const toggleImageModalDestination = (): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
-}
+};
 
 const saveNote = (note) => {
     formData.value.description = note;
@@ -220,13 +243,11 @@ const saveNote = (note) => {
 
 <template>
     <Layout>
-        <Header/>
+        <Header />
         <main class="">
-            <AsideMenu/>
+            <AsideMenu />
             <section class="pl-[298px]">
-                <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto"
-                >
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="text-left">
                         <form @submit.prevent="updateDestination" v-if="loaded">
                             <div>
@@ -254,7 +275,7 @@ const saveNote = (note) => {
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-500"
-                                            >URL</label
+                                                >URL</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -262,10 +283,10 @@ const saveNote = (note) => {
                                                 <Input
                                                     type="url"
                                                     class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${redirectUrl}/${
+                                                    :value="`https://${domain}.${redirectUrl}/${
                                                         seoData.destination ??
                                                         ''
-                                                    }`"
+                                                    }/`"
                                                     readonly
                                                 />
 
@@ -274,10 +295,6 @@ const saveNote = (note) => {
                                                     class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                     v-model="formData.slug"
                                                 />
-                                                <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                >
-                                                    <LinkSvg/>
-                                                </span>
                                             </div>
                                             <div>
                                                 <ValidationError
@@ -290,7 +307,7 @@ const saveNote = (note) => {
                                     </div>
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4"
-                                        v-if="formData.parent_id"
+                                        v-if="!isParentDestination"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -305,7 +322,6 @@ const saveNote = (note) => {
                                         <div
                                             class="flex items-center gap-1.5 flex-1"
                                         >
-                                            <p>{{parentDestinations}}</p>
                                             <v-select
                                                 class="w-full"
                                                 v-model="formData.parent_id"
@@ -355,23 +371,27 @@ const saveNote = (note) => {
                                             <span
                                                 class="inline-block text-base-50"
                                             >
-                                                <HelpToolSvg/>
+                                                <HelpToolSvg />
                                             </span>
                                         </div>
                                         <div class="mt-1">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                             >
-                                                    <span
-                                                        class="inline-block text-center text-primary-100"
-                                                    >
-                                                        <UploadSvg/>
-                                                    </span>
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
+                                                >
+                                                    <UploadSvg />
+                                                </span>
                                                 <p class="text-sm">
-                                                        <span
-                                                            @click="toggleImageModalDestination"
-                                                            class="font-semibold text-primary-100"
-                                                        >Open Image Gallery</span>
+                                                    <span
+                                                        @click="
+                                                            toggleImageModalDestination
+                                                        "
+                                                        class="font-semibold text-primary-100"
+                                                        >Open Image
+                                                        Gallery</span
+                                                    >
                                                 </p>
                                             </div>
                                         </div>
@@ -389,37 +409,42 @@ const saveNote = (note) => {
                                                 />
                                                 <button
                                                     type="button"
-                                                    @click="removeImageFromGallery(selectedImage.id)"
+                                                    @click="
+                                                        removeImageFromGallery(
+                                                            selectedImage.id,
+                                                        )
+                                                    "
                                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                                 >
-                                                    <DeleteSvg/>
+                                                    <DeleteSvg />
                                                 </button>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
-
                             </div>
 
                             <div class="border-b border-base-20 my-8"></div>
 
                             <div class="flex gap-4">
-                                <ButtonOutlinePrimary
-                                    type="submit"
-                                    @click="isDestinationDraft = true"
-                                    class="py-[7px] px-6"
-                                >
-                                    Draft
-                                </ButtonOutlinePrimary>
-
                                 <Button
                                     type="submit"
                                     @click="isDestinationDraft = false"
                                     class="py-[7px] px-6"
                                 >
-                                    Publish
+                                    Update
                                 </Button>
+
+                                <router-link
+                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                    :to="{
+                                        name: 'destination',
+                                    }"
+                                >
+                                    <ButtonOutline class="py-[7px] px-6">
+                                        Cancel
+                                    </ButtonOutline>
+                                </router-link>
                             </div>
                         </form>
                     </div>
@@ -439,48 +464,80 @@ const saveNote = (note) => {
                                             ref="fileInput"
                                             id="gallery-upload"
                                             accept="image/*"
-                                            style="display: none;"
+                                            style="display: none"
                                             multiple
                                             @change="previewImages"
                                         />
 
                                         <label for="gallery-upload">
-                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                                    <span class="inline-block text-center text-primary-100">
-                                                        <UploadSvg/>
-                                                    </span>
+                                            <div
+                                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                            >
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
+                                                >
+                                                    <UploadSvg />
+                                                </span>
                                                 <p class="text-sm mt-3">
-                                                    <span class="font-semibold text-primary-100">Click to upload</span>
+                                                    <span
+                                                        class="font-semibold text-primary-100"
+                                                        >Click to upload</span
+                                                    >
                                                     or drag and drop
                                                 </p>
-                                                <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                                <p class="text-xs mt-1">
+                                                    PNG, JPG, Max upload size
+                                                    2MB.
+                                                </p>
                                             </div>
                                         </label>
                                     </div>
 
-                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                        <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                            <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                                    <div
+                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                    >
+                                        <div
+                                            v-for="(url, index) in imageUrls"
+                                            :key="url"
+                                            class="w-[82px] h-[82px] mx-auto relative w-full"
+                                        >
+                                            <img
+                                                class="rounded-full w-full h-full object-cover"
+                                                :src="url"
+                                                alt="Preview"
+                                                width="100"
+                                                height="100px"
+                                            />
                                             <button
                                                 type="button"
-                                                @click="removeUploadedImage(index)"
+                                                @click="
+                                                    removeUploadedImage(index)
+                                                "
                                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                             >
-                                                <DeleteSvg/>
+                                                <DeleteSvg />
                                             </button>
                                         </div>
 
                                         <span
                                             class="text-alert-red text-sm flex items-start my-2"
-                                            v-for="(errors, index, position) in validationErrors.images" :key="index"
+                                            v-for="(
+                                                errors, index, position
+                                            ) in validationErrors.images"
+                                            :key="index"
                                         >
-                                                <span v-for="error in errors" :key="error">
-                                                    <span class="inline-block mr-2 align-middle">
-                                                         <ErrorSvg/>
-                                                    </span>
-                                                     {{ error }}
+                                            <span
+                                                v-for="error in errors"
+                                                :key="error"
+                                            >
+                                                <span
+                                                    class="inline-block mr-2 align-middle"
+                                                >
+                                                    <ErrorSvg />
                                                 </span>
+                                                {{ error }}
                                             </span>
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -489,13 +546,23 @@ const saveNote = (note) => {
                                 Upload Image
                             </Button>
                         </form>
-                        <hr>
+                        <hr />
 
                         <template v-if="images.length > 0">
                             <div v-for="(image, key) in images" :key="key">
-                                <input type="radio" :id="image.id" :value="image" v-model="selectedImage"/>
+                                <input
+                                    type="radio"
+                                    :id="image.id"
+                                    :value="image"
+                                    v-model="selectedImage"
+                                />
                                 <label :for="image.id">
-                                    <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                                    <img
+                                        :src="image.path"
+                                        :alt="key"
+                                        height="100px"
+                                        width="100px"
+                                    />
                                 </label>
                             </div>
                         </template>

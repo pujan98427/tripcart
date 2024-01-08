@@ -25,7 +25,9 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
+const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
@@ -48,7 +50,8 @@ const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref([]);
 const isReadonly = ref(true);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
 
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
@@ -508,7 +511,7 @@ const saveNote = (note) => {
                         <div class="flex-1">
                             <div class="flex items-center ">
                                 <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                    :value="`${redirectUrl}/${seoData.trip ?? ''}`" readonly />
+                                    :value="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''}`" readonly />
                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
                                     placeholder="add-trip-slug" :readonly="isReadonly" />
                                 <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"

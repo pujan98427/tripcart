@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
@@ -22,7 +22,9 @@ import Modal from '@/components/Modal.vue';
 import ErrorSvg from "@/svgs/EmailErrorSvg.vue";
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
+const authStore = useAuthStore();
 const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
 const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
 
@@ -33,7 +35,8 @@ const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
 
 interface FormDataInterface {
     name: string;
@@ -195,15 +198,11 @@ const saveNote = (note) => {
                                         <div class="flex-1">
                                             <div class="flex items-center">
                                                 <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${redirectUrl}/${seoData.destination ??
+                                                    :value="`https://${domain}.${redirectUrl}/${seoData.destination ??
                                                         ''
-                                                        }`" readonly />
+                                                        }/`" readonly />
                                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                     v-model="formData.slug" />
-                                                <span
-                                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer">
-                                                    <LinkSvg />
-                                                </span>
                                             </div>
 
                                             <div>
@@ -242,7 +241,7 @@ const saveNote = (note) => {
                                             </select> -->
                                             <v-select class="w-full" v-model="formData.parent_id"
                                                 :options="parentDestinations" clearable selectOnTab
-                                                placeholder="__Select Parent Destination__">
+                                                placeholder="Select Parent Destination">
                                             </v-select>
                                         </div>
                                     </div>
@@ -322,14 +321,23 @@ const saveNote = (note) => {
                             <div class="border-b border-base-20 my-8"></div>
 
                             <div class="flex gap-4">
-                                <ButtonOutlinePrimary type="submit" @click="isDestinationDraft = true"
-                                    class="py-[7px] px-6">
-                                    Draft
-                                </ButtonOutlinePrimary>
-
                                 <Button type="submit" @click="isDestinationDraft = false" class="py-[7px] px-6">
-                                    Publish
+                                    Add
                                 </Button>
+
+                                <router-link
+                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                    :to="{
+                                        name: 'destination',
+                                    }"
+                                    >
+                                        <ButtonOutline
+                                            class="py-[7px] px-6"
+                                        >
+                                            Cancel
+                                        </ButtonOutline>
+                                </router-link>
+
                             </div>
                         </form>
 

@@ -17,9 +17,14 @@ import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
+import { useAuthStore } from '@/store/useAuthStore.js';
+
+const authStore = useAuthStore();
 const toast = createToaster();
 const isSeoDataFetched = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
+const finalUrl = ref("");
 interface seoDataInterface {
     trip: string
     destination: string
@@ -70,6 +75,7 @@ const validationErrors = ref<validationErrorInterface>({
 
 onMounted(() => {
     fetchSeo();
+    getRedirectUrlWithSubdomain();
 })
 
 const fetchSeo = (): void => {
@@ -94,6 +100,10 @@ const updateSeo = (): void => {
             validationErrors.value = error.response.data.errors;
             toast.error("Error while updating SEO");
         })
+}
+
+const getRedirectUrlWithSubdomain = () => {
+    finalUrl.value = 'https://' + domain + '.' + redirectUrl;
 }
 
 </script>
@@ -127,13 +137,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${redirectUrl}/${seoData.trip ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${redirectUrl}/${seoData.trip ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.trip ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -154,13 +164,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${redirectUrl}/${seoData.destination ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.destination"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${redirectUrl}/${seoData.destination ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.destination ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -181,13 +191,13 @@ const updateSeo = (): void => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${redirectUrl}/${seoData.activity ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.activity"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${redirectUrl}/${seoData.activity ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.activity ?? ''}`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
