@@ -29,6 +29,13 @@ class DateController extends Controller
 
         $trip->dates()->delete();
 
+        $trip->buffer_time = json_encode([
+            'time' => $request->bufferTime,
+            'duration' => $request->bufferDuration
+        ]);
+
+        $trip->save();
+
         foreach ($request->dates as $date) {
             TripDate::create([
                 'trip_id' => $trip->id,

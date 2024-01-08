@@ -4,7 +4,7 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
-// import Checkbox from '@/components/Checkbox.vue';
+import Checkbox from '@/components/CheckBox.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
@@ -24,12 +24,16 @@ import monthToReadableLabel from '@/helpers/monthProvider';
 
 const duration = ref([
     {
-        title: 'Per person',
-        slug: 'per_person',
+        title: 'Select a time duration',
+        slug: '',
     },
     {
-        title: 'Per group',
-        slug: 'per_group',
+        title: 'Day(s)',
+        slug: 'day',
+    },
+    {
+        title: 'Hour(s)',
+        slug: 'hour',
     },
 ]);
 
@@ -69,7 +73,7 @@ interface DateErrorInterface {
     repeatUntil?: string[];
 }
 
-const { dates }: Array<DateInterface> = storeToRefs(useTrip);
+const { dates, generalTrip }: Array<DateInterface> = storeToRefs(useTrip);
 const datesError = ref<DateErrorInterface>({});
 
 function __formatFromDatepicker(selectedDate: Date): string {
@@ -103,6 +107,7 @@ function createDate(date: string): void {
 
     localDate.value = '';
 }
+
 function selectOption(option) {
     const radioInput = document.querySelector(`#${option}`);
     console.log(radioInput);
@@ -110,6 +115,7 @@ function selectOption(option) {
         radioInput.click();
     }
 }
+
 function saveDate(): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
@@ -118,6 +124,8 @@ function saveDate(): void {
 
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/dates`, {
+            bufferTime: generalTrip.value.bufferTime.time,
+            bufferDuration: generalTrip.value.bufferTime.duration,
             dates: dates.value,
         })
         .then((response: AxiosResponse) => {
@@ -203,15 +211,17 @@ function warningIfRepeatDateExceeds(
                     </div>
                     <div class="flex items-center gap-1.5 w-full max-w-[336px]">
                         <Input
-                            type="text"
-                            placeholder="Buffer Time"
+                            type="number"
+                            placeholder="2"
                             class="w-full"
+                            v-model="generalTrip.bufferTime.time"
                         />
                         <SelectField
                             :lists="duration"
                             valueKey="slug"
                             nameKey="title"
-                            class="max-w-[124px] w-full "
+                            class="max-w-[124px] w-full"
+                            v-model="generalTrip.bufferTime.duration"
                         />
                     </div>
                 </div>
@@ -466,9 +476,9 @@ function warningIfRepeatDateExceeds(
                                                 class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <!-- <RadioToggle class="gap-3" name="repeat_condition" value="weekly"
-                                                    v-model="date.repeatIn">
-                                                    Weekly
-                                                </RadioToggle> -->
+v-model="date.repeatIn">
+Weekly
+</RadioToggle> -->
                                                 <span
                                                     class="inline-flex items-center gap-3"
                                                 >
@@ -551,9 +561,9 @@ function warningIfRepeatDateExceeds(
                                                 class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <!-- <RadioToggle class="gap-3" name="repeat_condition" value="monthly"
-                                                    v-model="date.repeatIn">
-                                                    Monthly
-                                                </RadioToggle> -->
+v-model="date.repeatIn">
+Monthly
+</RadioToggle> -->
                                                 <span
                                                     class="inline-flex items-center gap-3"
                                                 >

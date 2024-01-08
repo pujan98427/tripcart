@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Trip;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class DateStoreRequest extends FormRequest
 {
@@ -22,6 +23,8 @@ class DateStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'bufferDuration' => ['nullable', Rule::in('day', 'hour')],
+            'bufferTime' => ['nullable', 'integer', 'min:0', 'max:23'],
             'dates.*.startingDate' => ['required', 'date_format:Y-m-d', 'after:yesterday'],
             'dates.*.totalPax' => ['nullable', 'integer'],
             'dates.*.sellingPrice' => ['nullable', 'string'],
@@ -36,6 +39,8 @@ class DateStoreRequest extends FormRequest
     public function attributes()
     {
         return [
+            'bufferDuration' => 'buffer duration',
+            'bufferTime' => 'buffer time',
             'dates.*.startingDate' => 'starting date',
             'dates.*.totalPax' => 'no of pax',
             'dates.*.sellingPrice' => 'selling price',

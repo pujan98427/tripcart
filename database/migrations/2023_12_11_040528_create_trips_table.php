@@ -5,8 +5,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -24,6 +23,7 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->boolean('is_active')->default(true);
             $table->string('itinerary_title')->nullable();
+            $table->json('buffer_time')->nullable();
             $table->boolean('initial_factory')->default(true);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('difficulty_level_id')->nullable()->constrained('difficulty_levels')->onDelete('set null');
