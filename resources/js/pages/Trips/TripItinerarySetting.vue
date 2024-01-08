@@ -12,13 +12,22 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import Modal from '@/components/Modal.vue';
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import UploadSvg from '@/svgs/UploadSvg.vue';
+
+import useImageModal from '@/composables/useImageModal.js';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+
+const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
+const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
 
 const toast = createToaster();
 const tripStore = useTripStore();
 const { itinerariesList, generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
-
 const router = useRouter();
+const selectedItineraryIndex = ref(null);
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -26,6 +35,7 @@ interface validationErrorInterface {
     accommodation: Array<string>;
     description: Array<string>;
     meals: Array<string>;
+    images: Array<string>;
 }
 
 const validationErrors = ref<validationErrorInterface>({
@@ -34,6 +44,7 @@ const validationErrors = ref<validationErrorInterface>({
     accommodation: [],
     description: [],
     meals: [],
+    images: [],
 });
 
 interface validationTitleErrorInterface {
@@ -67,6 +78,7 @@ const fetchTripItineraries = (): void => {
                         description: '',
                         accommodation: '',
                         meals: [],
+                        selectedImages: [],
                     },
                 ];
             } else {
@@ -92,9 +104,9 @@ const fetchMeals = () => {
 onMounted(() => {
     fetchMeals();
     fetchTripItineraries();
+    getGalleryImages();
     const itineraryTitle = document.getElementById('itinerary_title');
     itineraryTitle.focus();
-    console.log(itineraryTitle);
 
 });
 const addItinerary = (): void => {
@@ -109,6 +121,7 @@ const addItinerary = (): void => {
         description: '',
         accommodation: '',
         meals: [],
+        selectedImages: [],
     });
 };
 
@@ -127,6 +140,7 @@ const resetValidationErrors = () => {
         accommodation: [],
         description: [],
         meals: [],
+        images: [],
     };
 };
 
@@ -196,6 +210,50 @@ const getButtonLabel = (itinerary) => {
 
 function updateDescription(index: string | number, data: object) {
     itinerariesList.value[index].description = data;
+}
+
+/**
+ * Itinerary image handling
+ */
+
+const uploadInGalleryItinerary = () => {
+    uploadInGallery().then(response => {
+        getGalleryImages();
+        validationErrors.value.images = [];
+        toast.success('Image uploaded successfully');
+    }).catch(error => {
+        validationErrors.value.images = error.response.data.errors
+        toast.error('Unable to upload images');
+    });
+}
+
+const removeUploadedImageGeneral = (index): void => {
+    removeUploadedImage(index);
+    validationErrors.value.images = [];
+};
+
+const removeSelectedImage = (itiIndex, imgIndex): void => {
+    itinerariesList.value[itiIndex].selectedImages.splice(imgIndex, 1);
+};
+
+const updateSelectedImages = (image, itiIndex): void => {
+    const imageId = image.id;
+    if (itinerariesList.value[itiIndex].selectedImages.map(img => img.id).includes(imageId)) {
+        itinerariesList.value[itiIndex].selectedImages = generalTrip.value.selectedImages.filter(sImg => sImg.id !== imageId);
+    } else {
+        itinerariesList.value[itiIndex].selectedImages.push(image);
+    }
+}
+
+/**
+ * Modal functions
+ */
+
+const toggleImageModalItinerary = (index): void => {
+    imageUrls.value = [];
+    validationErrors.value.images = [];
+    toggleImageModal();
+    selectedItineraryIndex.value = index;
 }
 </script>
 
@@ -281,8 +339,7 @@ function updateDescription(index: string | number, data: object) {
                                                                     index +
                                                                     '-' +
                                                                     keyindex
-                                                                    " :value="meal.id" v-model="itinerary.meals
-        " />
+                                                                    " :value="meal.id" v-model="itinerary.meals" />
                                                                 <label :for="meal.id +
                                                                     '-' +
                                                                     index +
@@ -342,22 +399,57 @@ function updateDescription(index: string | number, data: object) {
                                         </fieldset>
                                     </div>
                                 </div>
-                                <!--    <div class="">
-<div class="flex flex-col  tablet-md:flex-row gap-4">
-<div class="basis-[248px] inline-flex items-center gap-1.5 ">
-    <label for="email_address" class="text-sm font-semibold text-base-500"> Add
-        Gallery</label>
-    <span class="inline-block text-base-50">
-        <HelpToolSvg />
-    </span>
-</div>
-<div class="flex items-center gap-1.5 flex-1">
-    <SwitchToggle />
-</div>
-</div>
-<p class="mt-4 text-sm text-base-70">Enable this if you want to add photos. Explore our dynamic
-gallery feature!</p>
-</div>-->
+                                <div class="">
+                                    <div
+                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            Add Gallery</label
+                                        >
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg/>
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-4">
+                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                        <span class="inline-block text-center text-primary-100">
+                                            <UploadSvg/>
+                                        </span>
+                                        <p class="text-sm">
+                                            <span
+                                                @click="toggleImageModalItinerary(index)"
+                                                class="font-semibold text-primary-100"
+                                            >Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                        v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0"
+                                    >
+                                        <div
+                                            v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages" :key="index"
+                                            class="w-[82px] h-[82px] mx-auto relative"
+                                        >
+                                            <img
+                                                class="rounded-full w-full h-full object-cover"
+                                                :src="selectedImage.path"
+                                            />
+                                            <button
+                                                type="button"
+                                                @click="() => removeSelectedImage(index,imgIndex)"
+                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                            >
+                                                <DeleteSvg/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -377,6 +469,86 @@ gallery feature!</p>
                 </Button>
             </div>
         </form>
+
+        <Modal
+            v-if="imageModal"
+            title="Add image(s) to gallery"
+            @closeModal="closeModal"
+        >
+            <form @submit.prevent="uploadInGalleryItinerary">
+                <div class="">
+                    <div class="">
+                        <div class="mt-4">
+                            <input
+                                type="file"
+                                name="gallery-upload"
+                                ref="fileInput"
+                                id="gallery-upload"
+                                accept="image/*"
+                                style="display: none;"
+                                multiple
+                                @change="previewImages"
+                            />
+
+                            <label for="gallery-upload">
+                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                <span class="inline-block text-center text-primary-100">
+                                    <UploadSvg/>
+                                </span>
+                                    <p class="text-sm mt-3">
+                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        or drag and drop
+                                    </p>
+                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                            <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
+                                <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                                <button
+                                    type="button"
+                                    @click="removeUploadedImageGeneral(index)"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg/>
+                                </button>
+                            </div>
+
+                            <span
+                                class="text-alert-red text-sm flex items-start my-2"
+                                v-for="(errors, index, position) in validationErrors.images" :key="index"
+                            >
+                            <span v-for="error in errors" :key="error">
+                                <span class="inline-block mr-2 align-middle">
+                                     <ErrorSvg/>
+                                </span>
+                                 {{ error }}
+                            </span>
+                        </span>
+                        </div>
+                    </div>
+                </div>
+
+                <Button type="submit" classes="py-[7px] px-6 my-2">
+                    Upload Image
+                </Button>
+            </form>
+            <hr>
+
+            <template v-if="images.length > 0">
+                <div v-for="(image, key) in images" :key="key">
+                    <input type="checkbox" :id="image.id" :value="image"
+                           :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
+                           @change="updateSelectedImages(image,selectedItineraryIndex)"/>
+                    <label :for="image.id">
+                        <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                    </label>
+                </div>
+            </template>
+
+        </Modal>
     </div>
 </template>
 

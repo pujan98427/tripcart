@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
+use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
 use App\Response\ApiResponse;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,14 +32,20 @@ class ItineraryController extends Controller
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
         try {
-            $trip = Trip::whereSlug($tripSlug)->first();
+            $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->first();
 
             if (!$trip) {
                 ApiResponse::error([], 'Trip not found');
             }
 
             if ($trip->itineraries()->count() > 0) {
-                $trip->itineraries()->delete();
+                $trip->itineraries()->get()->each(function ($tripItinerary) {
+                    Galleryable::where([
+                        ['galleryable_type', TripItinerary::class],
+                        ['galleryable_id', $tripItinerary->id],
+                    ])->delete();
+                    $tripItinerary->delete();
+                });
             }
 
             $validatedData = $request->validated()['itineraries'];
@@ -47,6 +55,16 @@ class ItineraryController extends Controller
                 $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
+
+                $selectedImageIds = array_map(function ($image) {
+                    return $image['id'];
+                }, $data['selectedImages'] ?? []);
+
+                if (!empty($selectedImageIds)) {
+                    foreach ($selectedImageIds as $imageId) {
+                        GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $imageId, 'galleryable_id' => $tripItinerary->id, 'galleryable_type' => TripItinerary::class]);
+                    }
+                }
             }
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
