@@ -49,6 +49,10 @@ export const useTripStore = defineStore('useTripStore', () => {
         is_active: '1',
         images: [],
         selectedImages: [],
+        bufferTime: {
+            time: '',
+            duration: '',
+        },
     });
 
     const getGeneralTripSlug = computed(() => {
@@ -96,7 +100,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         title: '',
         iframe: '',
         is_image: false,
-        selectedImage : null,
+        selectedImage: null,
         originalImageId: null,
     });
 
@@ -223,7 +227,7 @@ export const useTripStore = defineStore('useTripStore', () => {
             title: '',
             iframe: '',
             is_image: false,
-            selectedImage : null,
+            selectedImage: null,
             originalImageId: null,
         };
         faqs.value = [
