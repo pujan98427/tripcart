@@ -380,7 +380,10 @@ button[disabled] {
 }
 
 .container-1320 {
-    width: min(calc(100% - 30px), 1320px);
+    width: min(calc(100% - 32px), 1320px);
+}
+.container-1200 {
+    width: min(calc(100% - 32px), 1200px);
 }
 
 .ce-block {

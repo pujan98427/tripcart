@@ -89,6 +89,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::apiResource('faqs', FaqController::class)->except('show');
 
+        Route::post('delete-map-image', [MapController::class, 'deleteMapImage']);
         Route::get('get-trip-map', [MapController::class, 'getTripMap']);
         Route::put('update-trip-map', [MapController::class, 'update']);
 

@@ -11,6 +11,8 @@ use App\Models\DifficultyLevel;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripActivity;
+use App\Models\TripDestination;
+use App\Models\TripDestinationTrip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -69,6 +71,28 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
+            if($request->has('destinations')) {
+                $destinations = explode(',', $request->destinations);
+
+                $destinationIds = [];
+
+                foreach ($destinations as $destination){
+                    $destiny = TripDestination::where('name', $destination)->where('user_id', auth()->id())->first();
+
+                    if(isset($destiny->id)){
+                        $destinationIds[] = $destiny->id;
+                    } else {
+                        $newDestination = TripDestinationTrip::firstOrCreate(
+                            ['trip_destination_id' => $destiny->id],
+                            ['trip_id' => $trip->id],
+                        );
+                        $destinationIds[] = $newDestination->id;
+                    }
+                    $trip->destinations()->sync($destinationIds);
+                }
+
+            }
+
             if ($request->has('activities')) {
                 $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
 

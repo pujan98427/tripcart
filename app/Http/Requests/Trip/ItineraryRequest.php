@@ -24,9 +24,9 @@ class ItineraryRequest extends FormRequest
             $rules["itineraries.{$key}.description"] = ['nullable', new EditorJsRule()];
             $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
             $rules["itineraries.{$key}.meals"] = 'nullable|array';
+            $rules["itineraries.{$key}.selectedImages"] = 'nullable|array';
         }
 
         return $rules;
-
     }
 }
