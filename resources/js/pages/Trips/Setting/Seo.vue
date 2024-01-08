@@ -137,7 +137,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${finalUrl}/${seoData.trip ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.trip"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
@@ -164,7 +164,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${finalUrl}/${seoData.destination ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.destination"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
@@ -191,7 +191,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="flex items-center flex-1">
                                             <Input type="url"
                                                 class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${finalUrl}/${seoData.activity ?? ''}`" readonly />
+                                                :value="`${finalUrl}/`" readonly />
                                             <Input type="text" placeholder="permalink of trip" v-model="seoData.activity"
                                                 class="w-1/4 rounded-tl-[0]  flex-1 rounded-bl-[0]" />
                                         </div>
