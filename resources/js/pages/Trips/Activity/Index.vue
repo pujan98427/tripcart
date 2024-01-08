@@ -175,7 +175,8 @@ function paginationData(pagination_param, page_no) {
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                             <span class="align-middle pl-8 inline-block mr-3">
-                                                    <PlaceholderSvg class="w-10 h-10 rounded-lg" />
+                                                 <img v-if="activity.image" :src="activity.image" alt="Activity image" class="w-10 h-10 rounded-lg">
+                                                    <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
                                                 </span>
 
                                             <span class="align-middle inline-block overflow-hidden">

@@ -117,15 +117,15 @@ const createActivity = (): void => {
     axios
         .post('/api/v1/trip/activities', {...formData.value})
         .then((response: AxiosResponse) => {
-        toast.success('Created successfully');
-        router.push({ name: 'activity' });
-    })
-    .catch((error: AxiosError) => {
-        if (error.response?.status === 422) {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        }
-    });
+            toast.success('Created successfully');
+            router.push({ name: 'activity' });
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status === 422) {
+                // @ts-expect-error
+                validationErrors.value = error.response.data.errors;
+            }
+        });
 };
 
 const updateActivity = (): void => {
@@ -198,7 +198,7 @@ const removeImageFromGallery = (id): void => {
 };
 
 const removeSelectedImageActivity = (id): void => {
-    if (btnText.value == 'Update') {
+    if (typeof route.params.slug != 'undefined') {
         removeImageFromGallery(id);
     } else {
         removeSelectedImage();
@@ -290,13 +290,6 @@ const toggleImageModalActivity = (): void => {
                                         />
                                     </div>
                                 </div>
-<<<<<<< HEAD
-                                <div class="max-w-[352px] w-full">
-                                    <!-- field  -->
-                                    <div class="">
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-=======
                                 <div class="">
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
@@ -304,7 +297,6 @@ const toggleImageModalActivity = (): void => {
                                         <label
                                             for="email_address"
                                             class="text-sm font-semibold text-base-500"
->>>>>>> a85913de25051045b98e4010f86c7c2199831c5e
                                         >
                                             Description
                                         </label>
@@ -369,7 +361,7 @@ const toggleImageModalActivity = (): void => {
                                             />
                                             <button
                                                 type="button"
-                                                @click="removeSelectedImage"
+                                                @click="removeSelectedImageActivity(selectedImage.id)"
                                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                             >
                                                 <DeleteSvg/>
