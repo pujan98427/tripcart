@@ -63,6 +63,15 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: '/checkout',
+        name: 'checkout',
+        component: importPage('Checkout'),
+        meta: {
+            title: 'Checkout',
+            auth: true,
+        },
+    },
 
 ];
 
