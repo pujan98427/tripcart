@@ -21,7 +21,9 @@ import 'vue-select/dist/vue-select.css';
 import Modal from '@/components/Modal.vue';
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
+const authStore = useAuthStore();
 const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
 const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
 
@@ -33,7 +35,8 @@ const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const isDestinationDraft = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
 
 interface FormDataInterface {
     name: string;
@@ -262,7 +265,7 @@ const saveNote = (note) => {
                                                 <Input
                                                     type="url"
                                                     class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${redirectUrl}/${
+                                                    :value="`https://${domain}.${redirectUrl}/${
                                                         seoData.destination ??
                                                         ''
                                                     }`"

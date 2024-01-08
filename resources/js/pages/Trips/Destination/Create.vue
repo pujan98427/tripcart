@@ -22,7 +22,9 @@ import Modal from '@/components/Modal.vue';
 import ErrorSvg from "@/svgs/EmailErrorSvg.vue";
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import { useAuthStore } from '@/store/useAuthStore.js';
 
+const authStore = useAuthStore();
 const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
 const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
 
@@ -33,7 +35,8 @@ const parentDestinations = ref<Array<any>>([]);
 const parentDestinationsList = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
+const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
+const domain = authStore.user.domain;
 
 interface FormDataInterface {
     name: string;
@@ -195,7 +198,7 @@ const saveNote = (note) => {
                                         <div class="flex-1">
                                             <div class="flex items-center">
                                                 <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${redirectUrl}/${seoData.destination ??
+                                                    :value="`https://${domain}.${redirectUrl}/${seoData.destination ??
                                                         ''
                                                         }`" readonly />
                                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
