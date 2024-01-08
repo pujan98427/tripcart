@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import EmptyCase from '@/components/EmptyCase.vue';
 import Header from '@/components/Header.vue';
 import Pagination from '@/components/Pagination.vue';
 import TableLoader from '@/components/TableLoader.vue';
+import EditorjsRender from '@/editorjs/EditorjsRender.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
@@ -226,9 +226,7 @@ function paginationData(pagination_param, page_no) {
                                             <td class="px-6 py-4 text-sm">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
-                                                        v-if="
-                                                            trip.description
-                                                        "
+                                                        v-if="trip.description"
                                                         :blocks="[
                                                             trip.description
                                                                 .blocks[0],
