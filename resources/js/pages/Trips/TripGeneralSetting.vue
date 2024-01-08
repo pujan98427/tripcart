@@ -250,7 +250,9 @@ const updateTrip = async (): Promise<void> => {
         form.append('activities', JSON.stringify(generalTrip.value.activities));
         form.append('destinations', generalTrip.value.destinations);
         form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-        form.append('images', JSON.stringify(generalTrip.value.images));
+        if (Array.isArray(generalTrip.value.selectedImages)) {
+            form.append('gallery_ids', JSON.stringify(generalTrip.value.selectedImages.map(image => image.id)));
+        }
 
         const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
         axios({
