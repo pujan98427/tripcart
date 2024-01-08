@@ -14,12 +14,13 @@ use App\Models\TripActivity;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $request)
     {
         $trips = Trip::query()
             ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range'])
@@ -27,11 +28,8 @@ class TripController extends Controller
             ->whereIsActive(true)
             ->whereInitialFactory(false)
             ->latest()
-            ->get();
-
-        return ApiResponse::success([
-            'trips' => TripResource::collection($trips)
-        ], 'Fetched successfully');
+            ->paginate($request->perPage);
+        return TripResource::collection($trips);
     }
 
     public function default(): JsonResponse
@@ -91,7 +89,7 @@ class TripController extends Controller
             }
 
             if ($request->filled('gallery_ids')) {
-                Galleryable::where([['galleryable_id', $trip->id],['galleryable_type', Trip::class],])->delete();
+                Galleryable::where([['galleryable_id', $trip->id], ['galleryable_type', Trip::class],])->delete();
 
                 foreach (json_decode($request->gallery_ids, true) as $galleryId) {
                     GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $galleryId, 'galleryable_id' => $trip->id, 'galleryable_type' => Trip::class]);
