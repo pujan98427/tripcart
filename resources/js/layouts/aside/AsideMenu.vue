@@ -114,6 +114,11 @@ const model = ref([
                 icon: AppearanceSvg,
             },
             {
+                label: 'checkout',
+                icon: AppearanceSvg,
+                to: '/checkout',
+            },
+            {
                 label: 'Site Settings',
                 icon: SiteSettingsSvg,
             },
