@@ -50,6 +50,12 @@ const parentDestinations = ref([]);
 const isReadonly = ref(true);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN;
 
+import useImageModal from '@/composables/useImageModal.js';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+
+const {imageModal, images, toggleImageModal, getGalleryImages} = useImageModal();
+const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
+
 onMounted(() => {
     getDurations();
     getActivities();
@@ -244,7 +250,9 @@ const updateTrip = async (): Promise<void> => {
         form.append('activities', JSON.stringify(generalTrip.value.activities));
         form.append('destinations', generalTrip.value.destinations);
         form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-        form.append('images', JSON.stringify(generalTrip.value.images));
+        if (Array.isArray(generalTrip.value.selectedImages)) {
+            form.append('gallery_ids', JSON.stringify(generalTrip.value.selectedImages.map(image => image.id)));
+        }
 
         const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
         axios({
@@ -312,24 +320,36 @@ watch(() => activityFormData.value.name, debouncedSlugGenerator);
  * Trip image handling
  */
 
-const handleImageUpload = (event: Event) => {
-    const input = event.target as HTMLInputElement;
-    const files = input.files;
+const uploadInGalleryGeneralTrip = () => {
+    uploadInGallery().then(response => {
+        getGalleryImages();
+        validationErrors.value.images = [];
+        toast.success('Image uploaded successfully');
+    }).catch(error => {
+        validationErrors.value.images = error.response.data.errors
+        toast.error('Unable to upload images');
+    });
+}
 
-    if (!Array.isArray(generalTrip.value.images)) {
-        generalTrip.value.images = [];
-    }
+const selectedImages = ref([]);
 
-    if (files && files.length > 0) {
-        Array.from(files).forEach((file) => {
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                generalTrip.value.images.push({ url: reader.result as string });
-            };
-            reader.readAsDataURL(file);
-        });
-    }
+const removeUploadedImageGeneral = (index): void => {
+    removeUploadedImage(index);
+    validationErrors.value.images = [];
 };
+
+const removeSelectedImage = (index): void => {
+    generalTrip.value.selectedImages.splice(index, 1);
+};
+
+const updateSelectedImages = (image): void => {
+    const imageId = image.id;
+    if (generalTrip.value.selectedImages.map(img => img.id).includes(imageId)) {
+        generalTrip.value.selectedImages = generalTrip.value.selectedImages.filter(sImg => sImg.id !== imageId);
+    } else {
+        generalTrip.value.selectedImages.push(image);
+    }
+}
 
 const fetchParentDestinations = () => {
     axios
@@ -430,11 +450,18 @@ function eachHandleDestination() {
 /**
  * Modal functions
  */
+const toggleImageModalGeneral = (): void => {
+    imageUrls.value = [];
+    validationErrors.value.images = [];
+    toggleImageModal();
+}
+
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
+    imageModal.value = false;
 }
 
 const emitAfterClickOutside = (event) => {
@@ -447,6 +474,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onMounted(() => {
+    getGalleryImages();
     window.addEventListener('click', emitAfterClickOutside, false);
 });
 
@@ -673,39 +701,56 @@ const saveNote = (note) => {
                 <div class="max-w-[352px] w-full">
                     <!-- field  -->
                     <div class="">
-                        <div class=" ">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">
-                                Add Gallery</label>
+                        <div
+                            class="basis-[165px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Add Gallery</label
+                            >
+                            <span class="inline-block text-base-50">
+                                <HelpToolSvg/>
+                            </span>
                         </div>
                         <div class="mt-4">
-                            <input class="hidden" type="file" name="gallery-upload" ref="imageElement" id="gallery-upload"
-                                multiple accept="image/*" @change="handleImageUpload" />
-                            <label for="gallery-upload">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
-                                    </span>
-                                    <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
-                                        or drag and drop
-                                    </p>
-                                    <p class="text-xs mt-1">
-                                        PNG, JPG, Max upload size 2MB.
-                                    </p>
-                                </div>
-                            </label>
+                            <div
+                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                            >
+                                <span
+                                    class="inline-block text-center text-primary-100"
+                                >
+                                    <UploadSvg/>
+                                </span>
+                                <p class="text-sm">
+                                    <span
+                                        @click="toggleImageModalGeneral"
+                                        class="font-semibold text-primary-100"
+                                    >Open Image Gallery</span>
+                                </p>
+                            </div>
                         </div>
-                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-for="(image, index) in generalTrip.images" :key="index"
-                                class="h-[82px] mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="image.url"
-                                    :alt="`Trip image ${index}`" />
-                                <button @click="removeImage(index)" type="button"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                    <DeleteSvg />
+                        <div
+                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                            v-if="generalTrip.selectedImages && generalTrip.selectedImages.length > 0"
+                        >
+                            <div
+                                v-for="(selectedImage, index) in generalTrip.selectedImages" :key="index"
+                                class="w-[82px] h-[82px] mx-auto relative"
+                            >
+                                <img
+                                    class="rounded-full w-full h-full object-cover"
+                                    :src="selectedImage.path"
+                                />
+                                <button
+                                    type="button"
+                                    @click="() => removeSelectedImage(index)"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg/>
                                 </button>
                             </div>
-                            <ValidationError :errors="validationErrors.images" />
                         </div>
                     </div>
                 </div>
@@ -805,5 +850,87 @@ const saveNote = (note) => {
     <!-- Difficulty Modal -->
     <Modal v-if="newDifficultyModal" title="Add New Difficulty" @close-modal="closeModal">
         <DifficultyCreateModal @save-modal="saveDifficulty" @close-modal="closeModal"></DifficultyCreateModal>
+    </Modal>
+
+    <!--    Image Modal -->
+
+    <Modal
+        v-if="imageModal"
+        title="Add image(s) to gallery"
+        @closeModal="closeModal"
+    >
+        <form @submit.prevent="uploadInGalleryGeneralTrip">
+            <div class="">
+                <div class="">
+                    <div class="mt-4">
+                        <input
+                            type="file"
+                            name="gallery-upload"
+                            ref="fileInput"
+                            id="gallery-upload"
+                            accept="image/*"
+                            style="display: none;"
+                            multiple
+                            @change="previewImages"
+                        />
+
+                        <label for="gallery-upload">
+                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                <span class="inline-block text-center text-primary-100">
+                                    <UploadSvg/>
+                                </span>
+                                <p class="text-sm mt-3">
+                                    <span class="font-semibold text-primary-100">Click to upload</span>
+                                    or drag and drop
+                                </p>
+                                <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                        <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
+                            <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                            <button
+                                type="button"
+                                @click="removeUploadedImageGeneral(index)"
+                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                            >
+                                <DeleteSvg/>
+                            </button>
+                        </div>
+
+                        <span
+                            class="text-alert-red text-sm flex items-start my-2"
+                            v-for="(errors, index, position) in validationErrors.images" :key="index"
+                        >
+                            <span v-for="error in errors" :key="error">
+                                <span class="inline-block mr-2 align-middle">
+                                     <ErrorSvg/>
+                                </span>
+                                 {{ error }}
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <Button type="submit" classes="py-[7px] px-6 my-2">
+                Upload Image
+            </Button>
+        </form>
+        <hr>
+
+        <template v-if="images.length > 0">
+            <div v-for="(image, key) in images" :key="key">
+                <input type="checkbox" :id="image.id" :value="image"
+                       :checked="Array.isArray(generalTrip.selectedImages) && generalTrip.selectedImages.map(img => img.id).includes(image.id)"
+                       @change="updateSelectedImages(image)"/>
+                <label :for="image.id">
+                    <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                </label>
+            </div>
+        </template>
+
     </Modal>
 </template>

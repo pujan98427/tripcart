@@ -214,7 +214,7 @@ const removeImageFromGallery = (id): void => {
 };
 
 const removeSelectedImageActivity = (id): void => {
-    if (btnText.value == 'Update') {
+    if (typeof route.params.slug != 'undefined') {
         removeImageFromGallery(id);
     } else {
         removeSelectedImage();
@@ -379,7 +379,11 @@ const toggleImageModalActivity = (): void => {
                                             />
                                             <button
                                                 type="button"
-                                                @click="removeSelectedImage"
+                                                @click="
+                                                    removeSelectedImageActivity(
+                                                        selectedImage.id,
+                                                    )
+                                                "
                                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                             >
                                                 <DeleteSvg />

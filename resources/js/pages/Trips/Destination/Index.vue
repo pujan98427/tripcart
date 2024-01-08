@@ -137,7 +137,7 @@ function paginationData(pagination_param, page_no) {
                     </div>
                     <template v-else>
                         <EmptyCase v-if="destinations.data.length < 1" title="You don't have any Destination  yet">
-                        </EmptyCase> 
+                        </EmptyCase>
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                        v-else >
@@ -157,7 +157,7 @@ function paginationData(pagination_param, page_no) {
                                                     class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
-    
+
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                                 >Destinations
@@ -171,13 +171,13 @@ function paginationData(pagination_param, page_no) {
                                         >
                                             Description
                                         </th>
-    
+
                                         <th
                                             class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
                                         >
                                             Status
                                         </th>
-    
+
                                         <th
                                             class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs text-center"
                                         >
@@ -217,27 +217,11 @@ function paginationData(pagination_param, page_no) {
                                                 <span
                                                     class="align-middle pl-8 inline-block mr-3"
                                                 >
-                                                    <img
-                                                        v-if="
-                                                            destination.media &&
-                                                            destination.media
-                                                                .length > 0
-                                                        "
-                                                        :src="
-                                                            destination.media[0]
-                                                                .original_url
-                                                        "
-                                                        alt="Destination image"
-                                                        height="100px"
-                                                        width="100px"
-                                                    />
-    
-                                                    <PlaceholderSvg
-                                                        v-else
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
+                                                     <img v-if="destination.image" :src="destination.image" alt="Destination image" class="w-10 h-10 rounded-lg">
+
+                                                        <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
                                                 </span>
-    
+
                                                 <span
                                                     class="align-middle inline-block overflow-hidden"
                                                 >
@@ -246,7 +230,7 @@ function paginationData(pagination_param, page_no) {
                                                     </span>
                                                 </span>
                                             </td>
-    
+
                                             <td class="px-6 py-4 text-sm">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
@@ -261,7 +245,7 @@ function paginationData(pagination_param, page_no) {
                                                     <!-- {{ destination.description }} -->
                                                 </span>
                                             </td>
-    
+
                                             <td class="px-6 py-4 text-sm">
                                                 <span
                                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
@@ -280,7 +264,7 @@ function paginationData(pagination_param, page_no) {
                                                     }}
                                                 </span>
                                             </td>
-    
+
                                             <td
                                                 class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                             >
@@ -307,7 +291,7 @@ function paginationData(pagination_param, page_no) {
                                                             Edit
                                                         </span>
                                                     </router-link>
-    
+
                                                     <span
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                                         @click="
@@ -357,30 +341,13 @@ function paginationData(pagination_param, page_no) {
                                                             class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
-                                                    <span
-                                                        class="align-middle pl-8 inline-block mr-3"
-                                                    >
-                                                        <img
-                                                            v-if="
-                                                                child.media &&
-                                                                child.media.length >
-                                                                    0
-                                                            "
-                                                            :src="
-                                                                child.media[0]
-                                                                    .original_url
-                                                            "
-                                                            alt="Destination image"
-                                                            height="100px"
-                                                            width="100px"
-                                                        />
-    
-                                                        <PlaceholderSvg
-                                                            v-else
-                                                            class="w-10 h-10 rounded-lg"
-                                                        />
-                                                    </span>
-    
+                                                    <span class="align-middle pl-8 inline-block mr-3">
+                                                         <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
+
+                                                        <PlaceholderSvg v-else class="w-10 h-10 rounded-lg" />
+
+                                                        </span>
+
                                                     <span
                                                         class="align-middle inline-block overflow-hidden"
                                                     >
@@ -389,7 +356,7 @@ function paginationData(pagination_param, page_no) {
                                                         </span>
                                                     </span>
                                                 </td>
-    
+
                                                 <td
                                                     class="px-6 py-4 text-sm hoverElement relative"
                                                 >
@@ -403,7 +370,7 @@ function paginationData(pagination_param, page_no) {
                                                         />
                                                     </span>
                                                 </td>
-    
+
                                                 <td
                                                     class="px-6 py-4 text-sm hoverElement relative"
                                                 >
@@ -422,7 +389,7 @@ function paginationData(pagination_param, page_no) {
                                                         }}
                                                     </span>
                                                 </td>
-    
+
                                                 <td
                                                     class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                                 >
@@ -454,7 +421,7 @@ function paginationData(pagination_param, page_no) {
                                                                 Edit
                                                             </span>
                                                         </span>
-    
+
                                                         <span
                                                             class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                                             @click="
