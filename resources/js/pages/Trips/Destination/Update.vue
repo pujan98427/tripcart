@@ -308,7 +308,6 @@ const saveNote = (note) => {
                       </label>
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                      <p>{{ parentDestinations }}</p>
                       <v-select
                         class="w-full"
                         v-model="formData.parent_id"
@@ -397,7 +396,7 @@ const saveNote = (note) => {
                   @click="isDestinationDraft = false"
                   class="py-[7px] px-6"
                 >
-                  Publish
+                  Update
                 </Button>
 
                 <router-link

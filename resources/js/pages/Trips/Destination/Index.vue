@@ -393,7 +393,7 @@ function paginationData(pagination_param, page_no) {
                                                 <td
                                                     class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                                 >
-                                                    date
+                                                    -
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap"

@@ -82,8 +82,8 @@ class DestinationController extends Controller
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentId = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
-            $validatedData['parent_id'] = $parentId;
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first();
+            $validatedData['parent_id'] = $parentDestination->id;
         }
 
         $destination->update($validatedData);

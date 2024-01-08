@@ -41,6 +41,7 @@ const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
+const btnText = ref("Create");
 
 interface FormDataInterface {
     name: string;
@@ -80,6 +81,7 @@ onMounted(() => {
     getGalleryImages();
     if (typeof slug.value != 'undefined') {
         fetchActivity(slug.value);
+        btnText.value = "Update";
     } else {
         loaded.value = true;
     }
@@ -400,7 +402,7 @@ const toggleImageModalActivity = (): void => {
                                 @click="formData.is_active = true"
                                 class="py-[7px] px-6"
                             >
-                                Publish
+                                {{btnText}}
                             </Button>
 
                             <router-link

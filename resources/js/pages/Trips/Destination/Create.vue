@@ -241,7 +241,7 @@ const saveNote = (note) => {
                                             </select> -->
                                             <v-select class="w-full" v-model="formData.parent_id"
                                                 :options="parentDestinations" clearable selectOnTab
-                                                placeholder="__Select Parent Destination__">
+                                                placeholder="Select Parent Destination">
                                             </v-select>
                                         </div>
                                     </div>
@@ -322,7 +322,7 @@ const saveNote = (note) => {
 
                             <div class="flex gap-4">
                                 <Button type="submit" @click="isDestinationDraft = false" class="py-[7px] px-6">
-                                    Publish
+                                    Add
                                 </Button>
 
                                 <router-link
