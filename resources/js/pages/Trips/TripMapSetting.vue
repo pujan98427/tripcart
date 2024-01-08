@@ -3,18 +3,25 @@ import Button from '@/components/Button.vue';
 import Input from '@/components/Input.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import { useTripStore } from '@/store/useTripStore';
+import {useTripStore} from '@/store/useTripStore';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, ref } from 'vue';
+import {createToaster} from '@/toast';
+import axios, {AxiosError, AxiosResponse} from 'axios';
+import {storeToRefs} from 'pinia';
+import {onMounted, ref} from 'vue';
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import Modal from '@/components/Modal.vue';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
+
+const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
+const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
 
 const toast = createToaster();
 
 const tripStore = useTripStore();
-const { map } = storeToRefs(tripStore);
+const {map} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 interface validationErrorInterface {
@@ -35,24 +42,28 @@ const emits = defineEmits<{
 
 onMounted(() => {
     fetchTripMap();
+    getGalleryImages();
 });
 
 const createMapSetting = (): void => {
-    if (['', null, undefined].includes(tripSlug))
-        return toast.error('Please save trip first before saving map');
+    //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
 
     const form = new FormData();
     form.append('_method', 'PUT');
     form.append('title', map.value.title);
     form.append('iframe', map.value.iframe);
     form.append('is_image', map.value.is_image);
-    form.append('image', map.value.image);
+    form.append('gallery_id', map.value.selectedImage?.id ?? '');
+
+    if (map.value.originalImageId && map.value.originalImageId != map.value.selectedImage?.id) {
+        form.append('previous_image_id', map.value.originalImageId ?? '');
+    }
 
     axios({
         method: 'POST',
         url: `/api/v1/trip/${tripSlug}/update-trip-map`,
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: {'Content-Type': 'multipart/form-data'},
     })
         .then((response: AxiosResponse) => {
             toast.success('Saved successfully');
@@ -70,7 +81,17 @@ const fetchTripMap = (): void => {
         .then((response: AxiosResponse) => {
             const res = response.data.data.map;
             if (res !== null) {
-                map.value = response.data.data.map;
+                map.value = response.data.data.map
+
+                if (response.data.data.map.image_id) {
+                    const imageId = response.data.data.map.image_id;
+
+                    map.value.selectedImage = {
+                        id: imageId,
+                        path: response.data.data.map.image
+                    }
+                    map.value.originalImageId = imageId;
+                }
             }
         })
         .catch((error: AxiosError) => {
@@ -83,23 +104,59 @@ const toggleCheckbox = (): void => {
     map.value.is_image = !map.value.is_image;
 };
 
-const handleImageUpload = (event: Event) => {
-    const input = event.target as HTMLInputElement;
-    const file = input.files[0];
+/**
+ * Image handling
+ */
 
-    if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            map.value.image = reader.result as string;
-        };
-        reader.readAsDataURL(file);
-    }
-};
+const originalImageId = ref(null);
 
-const removeImage = () => {
-    map.value.image = '';
+const removeUploadedImageMap = (index) => {
+    removeUploadedImage(index);
     validationError.value.image = [];
 };
+
+const removeSelectedImage = () => {
+    map.value.selectedImage = null;
+};
+
+const uploadInGalleryMap = (): void => {
+    uploadInGallery().then(response => {
+        getGalleryImages();
+        validationError.value.image = [];
+        toast.success('Image uploaded successfully');
+    }).catch(error => {
+        validationError.value.image = error.response.data.errors
+        toast.error('Unable to upload images');
+    });
+}
+
+const removeImageFromGallery = (id) => {
+    if (map.value.originalImageId && map.value.originalImageId == id) {
+        axios
+            .post(`/api/v1/trip/${tripSlug}/delete-map-image`, {'image_id': id, 'map_id': map.value.id})
+            .then((response: AxiosResponse) => {
+                removeSelectedImage();
+                toast.success('Image deleted successfully');
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error('Unable to delete image');
+            });
+    }
+    removeSelectedImage();
+    validationError.value.image = [];
+};
+
+/**
+ * Modal functions
+ */
+
+function toggleImageModalMap() {
+    imageUrls.value = [];
+    validationError.value.image = [];
+    toggleImageModal();
+}
+
 </script>
 <template>
     <div class="">
@@ -132,7 +189,7 @@ const removeImage = () => {
                                 The section title will be displayed in the Map
                                 Tab.
                             </p>
-                            <ValidationError :errors="validationError.title" />
+                            <ValidationError :errors="validationError.title"/>
                         </div>
                     </div>
 
@@ -153,55 +210,48 @@ const removeImage = () => {
                         </div>
 
                         <div class="flex-1">
-                            <input
-                                class="hidden"
-                                type="file"
-                                name="gallery-upload"
-                                ref="imageElement"
-                                id="gallery-upload"
-                                accept="image/*"
-                                @change="handleImageUpload"
-                            />
-                            <label for="gallery-upload">
-                                <div
-                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                >
-                                    <span
-                                        class="inline-block text-center text-primary-100"
-                                    >
-                                        <UploadSvg />
-                                    </span>
-                                    <p class="text-sm mt-3">
-                                        <span
-                                            class="font-semibold text-primary-100"
-                                            >Click to upload</span
-                                        >
-                                        or drag and drop
-                                    </p>
-                                    <p class="text-xs mt-1">
-                                        PNG, JPG, Max upload size 2MB.
-                                    </p>
-                                </div>
-                            </label>
-                        </div>
-                        <div class="">
-                            <div
-                                v-if="map.image"
-                                class="w-[82px] h-[82px] mx-auto relative w-full"
-                            >
-                                <img
-                                    class="rounded-full w-full h-full object-cover"
-                                    :src="map.image"
-                                />
-                                <button
-                                    type="button"
-                                    @click="removeImage"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                >
-                                    <DeleteSvg />
-                                </button>
+                            <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                                <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
+                                <span class="inline-block text-base-50">
+                            <HelpToolSvg/>
+                        </span>
                             </div>
-                            <ValidationError :errors="validationError.image" />
+
+                            <div class="flex-1">
+                                <!-- field  -->
+                                <div class="">
+
+                                    <div class="mt-1">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                        >
+                                        <span
+                                            class="inline-block text-center text-primary-100"
+                                        >
+                                            <UploadSvg/>
+                                        </span>
+                                            <p class="text-sm">
+                                            <span
+                                                @click="toggleImageModalMap"
+                                                class="font-semibold text-primary-100"
+                                            >Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="">
+                                <div v-if="map.selectedImage"
+                                     class="w-[82px] h-[82px]  mx-auto relative">
+
+                                    <img class="rounded-full w-full h-full object-cover" :src="map.selectedImage.path"/>
+                                    <button type="button"
+                                            @click="removeImageFromGallery(map.selectedImage.id)"
+                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                        <DeleteSvg/>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <!-- v-else -->
@@ -222,13 +272,13 @@ const removeImage = () => {
                         <div class="flex-1">
 
                             <textarea
-                            v-model="map.iframe"
-                        class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
-                        placeholder="Enter Description" />
+                                v-model="map.iframe"
+                                class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                                placeholder="Enter Description"/>
 
                         </div>
                     </div>
-                    <ValidationError :errors="validationError.iframe" />
+                    <ValidationError :errors="validationError.iframe"/>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
                 <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
@@ -236,5 +286,83 @@ const removeImage = () => {
                 </Button>
             </div>
         </form>
+
+        <Modal
+            v-if="imageModal"
+            title="Add image(s) to gallery"
+            @closeModal="closeModal"
+        >
+            <form @submit.prevent="uploadInGalleryMap">
+                <div class="">
+                    <div class="">
+                        <div class="mt-4">
+                            <input
+                                type="file"
+                                name="gallery-upload"
+                                ref="fileInput"
+                                id="gallery-upload"
+                                accept="image/*"
+                                style="display: none;"
+                                multiple
+                                @change="previewImages"
+                            />
+
+                            <label for="gallery-upload">
+                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                    <span class="inline-block text-center text-primary-100">
+                                        <UploadSvg/>
+                                    </span>
+                                    <p class="text-sm mt-3">
+                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        or drag and drop
+                                    </p>
+                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                            <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
+                                <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                                <button
+                                    type="button"
+                                    @click="removeUploadedImageMap(index)"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg/>
+                                </button>
+                            </div>
+
+                            <span
+                                class="text-alert-red text-sm flex items-start my-2"
+                                v-for="(errors, index, position) in validationError.image" :key="index"
+                            >
+                                <span v-for="error in errors" :key="error">
+                                    <span class="inline-block mr-2 align-middle">
+                                         <ErrorSvg/>
+                                    </span>
+                                     {{ error }}
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <Button type="submit" classes="py-[7px] px-6 my-2">
+                    Upload Image
+                </Button>
+            </form>
+            <hr>
+
+            <template v-if="images.length > 0">
+                <div v-for="(image, key) in images" :key="key">
+                    <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage"/>
+                    <label :for="image.id">
+                        <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                    </label>
+                </div>
+            </template>
+
+        </Modal>
     </div>
 </template>
