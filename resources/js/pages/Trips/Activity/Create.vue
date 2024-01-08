@@ -4,22 +4,32 @@ import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
 import Editor from '@/components/Editor.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
+import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import LinkSvg from '@/svgs/LinkSvg.vue';
-import {createToaster} from '@/toast';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {debounce} from 'lodash';
-import {computed, onMounted, ref, watch} from 'vue';
-import {useRoute, useRouter} from 'vue-router';
-import Modal from '@/components/Modal.vue';
-import useImageModal from '@/composables/useImageModal.js';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { debounce } from 'lodash';
+import { onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
-const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, removeSelectedImage, uploadInGallery} = useGalleryFunctions();
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+    useImageModal();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    removeSelectedImage,
+    uploadInGallery,
+} = useGalleryFunctions();
 
 const toast = createToaster();
 const route = useRoute();
@@ -99,8 +109,8 @@ const fetchActivity = (slug: string): void => {
                 const imageId = response.data.data.activity.image_id;
                 selectedImage.value = {
                     id: imageId,
-                    path: response.data.data.activity.image
-                }
+                    path: response.data.data.activity.image,
+                };
                 originalImageId.value = imageId;
             }
         })
@@ -115,29 +125,32 @@ const createActivity = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? '';
     axios
-        .post('/api/v1/trip/activities', {...formData.value})
+        .post('/api/v1/trip/activities', { ...formData.value })
         .then((response: AxiosResponse) => {
-        toast.success('Created successfully');
-        router.push({ name: 'activity' });
-    })
-    .catch((error: AxiosError) => {
-        if (error.response?.status === 422) {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        }
-    });
+            toast.success('Created successfully');
+            router.push({ name: 'activity' });
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status === 422) {
+                // @ts-expect-error
+                validationErrors.value = error.response.data.errors;
+            }
+        });
 };
 
 const updateActivity = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? '';
-    if (originalImageId.value && originalImageId.value != selectedImage.value?.id) {
+    if (
+        originalImageId.value &&
+        originalImageId.value != selectedImage.value?.id
+    ) {
         formData.value.previous_image_id = originalImageId.value ?? '';
     }
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, {...formData.value})
+        .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            router.push({name: 'activity'});
+            router.push({ name: 'activity' });
             toast.success('Updated successfully');
         })
         .catch((error: AxiosError) => {
@@ -166,7 +179,7 @@ const getFormName = () => {
     } else {
         createActivity();
     }
-}
+};
 
 /**
  * Activity image handling
@@ -182,7 +195,10 @@ const removeUploadedImageActivity = (index): void => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/trip/delete-activity-image`, {'image_id': id, 'slug': slug.value})
+            .post(`/api/v1/trip/delete-activity-image`, {
+                image_id: id,
+                slug: slug.value,
+            })
             .then((response: AxiosResponse) => {
                 selectedImage.value = null;
                 originalImageId.value = null;
@@ -206,15 +222,17 @@ const removeSelectedImageActivity = (id): void => {
 };
 
 const uploadInGalleryActivity = (): void => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        validationErrors.value.images = [];
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        validationErrors.value.images = error.response.data.errors
-        toast.error('Unable to upload images');
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            validationErrors.value.images = [];
+            toast.success('Image uploaded successfully');
+        })
+        .catch((error) => {
+            validationErrors.value.images = error.response.data.errors;
+            toast.error('Unable to upload images');
+        });
+};
 
 /**
  * Modal functions
@@ -224,20 +242,17 @@ const toggleImageModalActivity = (): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
-}
+};
 </script>
 
 <template>
     <Layout>
-        <Header/>
+        <Header />
         <main class="">
-            <AsideMenu/>
-            <section class="pl-[298px]  ">
-                <div class="max-w-[1139px]   p-8  bg-white  ml-auto 2xl:mx-auto">
-                    <form
-                        @submit.prevent="getFormName"
-                        v-if="loaded"
-                    >
+            <AsideMenu />
+            <section class="pl-[298px]">
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <form @submit.prevent="getFormName" v-if="loaded">
                         <div>
                             <input
                                 type="text"
@@ -245,9 +260,7 @@ const toggleImageModalActivity = (): void => {
                                 placeholder="Activity Name"
                                 v-model="formData.name"
                             />
-                            <ValidationError
-                                :errors="validationErrors.name"
-                            />
+                            <ValidationError :errors="validationErrors.name" />
                         </div>
                         <div class="border-b border-base-20 pt-4"></div>
 
@@ -262,7 +275,7 @@ const toggleImageModalActivity = (): void => {
                                         <label
                                             for="email_address"
                                             class="text-sm font-semibold text-base-500"
-                                        >URL</label
+                                            >URL</label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -271,8 +284,8 @@ const toggleImageModalActivity = (): void => {
                                                 type="url"
                                                 class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                                 :value="`${redirectUrl}/${
-                                                        seoData.activity ?? ''
-                                                    }`"
+                                                    seoData.activity ?? ''
+                                                }`"
                                                 readonly
                                             />
                                             <Input
@@ -280,34 +293,30 @@ const toggleImageModalActivity = (): void => {
                                                 class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                 v-model="formData.slug"
                                             />
-                                            <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                            <span
+                                                class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                             >
-                                                    <LinkSvg/>
-                                                </span>
+                                                <LinkSvg />
+                                            </span>
                                         </div>
                                         <ValidationError
                                             :errors="validationErrors.slug"
                                         />
                                     </div>
                                 </div>
-<<<<<<< HEAD
                                 <div class="max-w-[352px] w-full">
                                     <!-- field  -->
                                     <div class="">
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
-=======
-                                <div class="">
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
->>>>>>> a85913de25051045b98e4010f86c7c2199831c5e
                                         >
-                                            Description
-                                        </label>
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
+                                                Description
+                                            </label>
+                                        </div>
                                     </div>
                                     <div
                                         class="border-t border-base-20 mt-4 pt-6"
@@ -332,26 +341,27 @@ const toggleImageModalActivity = (): void => {
                                         >
                                             Featured Image</label
                                         >
-                                        <span
-                                            class="inline-block text-base-50"
-                                        >
-                                                <HelpToolSvg/>
-                                            </span>
+                                        <span class="inline-block text-base-50">
+                                            <HelpToolSvg />
+                                        </span>
                                     </div>
                                     <div class="mt-1">
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                         >
-                                                    <span
-                                                        class="inline-block text-center text-primary-100"
-                                                    >
-                                                        <UploadSvg/>
-                                                    </span>
+                                            <span
+                                                class="inline-block text-center text-primary-100"
+                                            >
+                                                <UploadSvg />
+                                            </span>
                                             <p class="text-sm">
-                                                        <span
-                                                            @click="toggleImageModalActivity"
-                                                            class="font-semibold text-primary-100"
-                                                        >Open Image Gallery</span>
+                                                <span
+                                                    @click="
+                                                        toggleImageModalActivity
+                                                    "
+                                                    class="font-semibold text-primary-100"
+                                                    >Open Image Gallery</span
+                                                >
                                             </p>
                                         </div>
                                     </div>
@@ -372,11 +382,10 @@ const toggleImageModalActivity = (): void => {
                                                 @click="removeSelectedImage"
                                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                             >
-                                                <DeleteSvg/>
+                                                <DeleteSvg />
                                             </button>
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -384,13 +393,19 @@ const toggleImageModalActivity = (): void => {
                         <div class="border-b border-base-20 my-8"></div>
 
                         <div class="flex gap-4">
-
-                            <ButtonOutlinePrimary type="submit" @click="formData.is_active = false"
-                                                  class="py-[7px] px-6">
+                            <ButtonOutlinePrimary
+                                type="submit"
+                                @click="formData.is_active = false"
+                                class="py-[7px] px-6"
+                            >
                                 Draft
                             </ButtonOutlinePrimary>
 
-                            <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
+                            <Button
+                                type="submit"
+                                @click="formData.is_active = true"
+                                class="py-[7px] px-6"
+                            >
                                 Publish
                             </Button>
                         </div>
@@ -411,48 +426,77 @@ const toggleImageModalActivity = (): void => {
                                         ref="fileInput"
                                         id="gallery-upload"
                                         accept="image/*"
-                                        style="display: none;"
+                                        style="display: none"
                                         multiple
                                         @change="previewImages"
                                     />
 
                                     <label for="gallery-upload">
-                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                            <span class="inline-block text-center text-primary-100">
-                                                <UploadSvg/>
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                        >
+                                            <span
+                                                class="inline-block text-center text-primary-100"
+                                            >
+                                                <UploadSvg />
                                             </span>
                                             <p class="text-sm mt-3">
-                                                <span class="font-semibold text-primary-100">Click to upload</span>
+                                                <span
+                                                    class="font-semibold text-primary-100"
+                                                    >Click to upload</span
+                                                >
                                                 or drag and drop
                                             </p>
-                                            <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                            <p class="text-xs mt-1">
+                                                PNG, JPG, Max upload size 2MB.
+                                            </p>
                                         </div>
                                     </label>
                                 </div>
 
-                                <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                    <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                        <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                                <div
+                                    class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                                >
+                                    <div
+                                        v-for="(url, index) in imageUrls"
+                                        :key="url"
+                                        class="w-[82px] h-[82px] mx-auto relative w-full"
+                                    >
+                                        <img
+                                            class="rounded-full w-full h-full object-cover"
+                                            :src="url"
+                                            alt="Preview"
+                                            width="100"
+                                            height="100px"
+                                        />
                                         <button
                                             type="button"
                                             @click="removeUploadedImage(index)"
                                             class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                         >
-                                            <DeleteSvg/>
+                                            <DeleteSvg />
                                         </button>
                                     </div>
 
                                     <span
                                         class="text-alert-red text-sm flex items-start my-2"
-                                        v-for="(errors, index, position) in validationErrors.images" :key="index"
+                                        v-for="(
+                                            errors, index, position
+                                        ) in validationErrors.images"
+                                        :key="index"
                                     >
-                                    <span v-for="error in errors" :key="error">
-                                        <span class="inline-block mr-2 align-middle">
-                                             <ErrorSvg/>
+                                        <span
+                                            v-for="error in errors"
+                                            :key="error"
+                                        >
+                                            <span
+                                                class="inline-block mr-2 align-middle"
+                                            >
+                                                <ErrorSvg />
+                                            </span>
+                                            {{ error }}
                                         </span>
-                                         {{ error }}
                                     </span>
-                                </span>
                                 </div>
                             </div>
                         </div>
@@ -461,17 +505,26 @@ const toggleImageModalActivity = (): void => {
                             Upload Image
                         </Button>
                     </form>
-                    <hr>
+                    <hr />
 
                     <template v-if="images.length > 0">
                         <div v-for="(image, key) in images" :key="key">
-                            <input type="radio" :id="image.id" :value="image" v-model="selectedImage"/>
+                            <input
+                                type="radio"
+                                :id="image.id"
+                                :value="image"
+                                v-model="selectedImage"
+                            />
                             <label :for="image.id">
-                                <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                                <img
+                                    :src="image.path"
+                                    :alt="key"
+                                    height="100px"
+                                    width="100px"
+                                />
                             </label>
                         </div>
                     </template>
-
                 </Modal>
             </section>
         </main>
