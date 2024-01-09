@@ -90,7 +90,7 @@ class DestinationController extends Controller
             GalleryService::removeGalleryAssociations($request->previous_image_id, $destination->id, TripDestination::class);
         }
 
-        if ($request->has('gallery_id')) {
+        if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
 
