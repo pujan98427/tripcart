@@ -6,6 +6,7 @@ import ItinerarySvg from '@/svgs/ItinerarySvg.vue';
 import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
 import DollarSvg from '@/svgs/DollarSvg.vue';
 import DateSvg from '@/svgs/DateSvg.vue';
+import ShieldPlusSvg from '@/svgs/ShieldPlusSvg.vue';
 import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
@@ -57,6 +58,11 @@ const asideMenus = [
         name: 'Date',
         icon: DateSvg,
         event: 'DateSetting',
+    },
+    {
+        name: 'Extra Services',
+        icon: ShieldPlusSvg,
+        event: 'ExtraService',
     },
     {
         name: 'Trip Info',
