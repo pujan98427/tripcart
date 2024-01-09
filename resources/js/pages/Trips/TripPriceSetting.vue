@@ -5,6 +5,7 @@ import Button from '@/components/Button.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
+import Accordion from '@/components/Accordion.vue';
 import sellingTypes from '@/config/sellingTypes.js';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
@@ -14,6 +15,7 @@ import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
 import { useDebounceFn } from '@vueuse/core';
 import ValidationError from '@/components/ValidationError.vue';
+import Checkbox from '@/components/CheckBox.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -30,14 +32,13 @@ interface PriceCategoryInterface {
 }
 
 const categories = ref<Array<PriceCategoryInterface>>([]);
-const selectedPriceCategory = ref<string>('');
 
 function fetchPriceCategory(): void {
     axios
         .get('/api/v1/travel/swift/price-categories')
         .then((response: AxiosResponse) => {
             categories.value = response.data.data;
-            populateAdultField();
+            populatePriceAndDiscount();
         })
         .catch((error: AxiosError) => {
             toast.error('Price category not found');
@@ -48,6 +49,12 @@ function fetchPriceCategory(): void {
  * Pricing
  */
 
+interface DiscountInterface {
+    min?: number;
+    max?: number;
+    amount: number;
+}
+
 interface PricingInterface {
     label: string;
     sellingPrice: number;
@@ -56,12 +63,7 @@ interface PricingInterface {
     minPax: number;
     maxPax?: number;
     groupDiscountEnabled: boolean;
-}
-
-interface DiscountInterface {
-    min?: number;
-    max?: number;
-    amount: number;
+    discounts: Array<DiscountInterface>;
 }
 
 interface PriceErrorInterface {
@@ -83,35 +85,34 @@ const priceError = ref<PriceErrorInterface>({});
 
 const {
     pricing,
-    discounts,
 }: {
     pricing: Array<PricingInterface>;
-    discounts: Array<DiscountInterface>;
 } = storeToRefs(useTrip);
 
-function populateAdultField(): void {
-    selectedPriceCategory.value = categories.value[0].slug;
-    pricing.value.push({
-        label: 'Adult',
-        sellingPrice: 0,
-        sellingType: 'per_person',
-        crossedPrice: null,
-        minPax: 1,
-        maxPax: null,
-        groupDiscountEnabled: false,
+function populatePriceAndDiscount(): void {
+    categories.value.forEach((category) => {
+        pricing.value.push({
+            for: category.slug,
+            sellingPrice: 0,
+            sellingType: 'per_person',
+            crossedPrice: null,
+            minPax: 1,
+            maxPax: null,
+            groupDiscountEnabled: false,
+            discounts: [
+                {
+                    min: 1,
+                    max: 6,
+                    amount: 0,
+                },
+                {
+                    min: 7,
+                    max: null,
+                    amount: 0,
+                },
+            ],
+        });
     });
-    discounts.value.push([
-        {
-            min: 1,
-            max: 6,
-            amount: 0,
-        },
-        {
-            min: 7,
-            max: null,
-            amount: 0,
-        },
-    ]);
 }
 
 onMounted(fetchPriceCategory);
@@ -141,52 +142,41 @@ function savePricing(): void {
  * Group discount
  */
 
-function provisionDiscounts(): void {
-    let maxPax = pricing.value[0].maxPax;
-    let minPax = pricing.value[0].minPax;
+function updateDiscounts(
+    pricingIndex: number | string,
+    discountIndex: string | number,
+): void {
+    const currentMinValue = Number(
+        pricing.value[pricingIndex].discounts[discountIndex].min,
+    );
+    const currentMaxValue = Number(
+        pricing.value[pricingIndex].discounts[discountIndex].max,
+    );
 
-    if (discounts.value[discountIndex.value].length) {
-        discounts.value[discountIndex.value][0].min = minPax;
-        discounts.value[discountIndex.value][
-            discounts.value[discountIndex.value].length - 1
-        ].max = maxPax;
-        return;
-    }
-    discounts.value[discountIndex.value].push({
-        min: minPax,
-        max: maxPax,
-        amount: pricing.value[0].sellingPrice,
-    });
-    return;
-}
-
-const discountDebounced = useDebounceFn(provisionDiscounts, 500);
-
-watch(pricing.value, discountDebounced);
-
-function updatedValue(index: string | number): void {
-    const currentMinValue = Number(discounts.value[0][index].min);
-    const currentMaxValue = Number(discounts.value[0][index].max);
-
-    if (index === 0) {
-        discounts.value[0][index].min = 1;
+    if (discountIndex === 0) {
+        pricing.value[pricingIndex].discounts[discountIndex].min = 1;
         if (currentMaxValue < 1) {
-            discounts.value[0][index + 1].min = 2;
+            pricing.value[pricingIndex].discounts[discountIndex].max = 2;
         } else {
-            discounts.value[0][index + 1].min = currentMaxValue + 1;
+            pricing.value[pricingIndex].discounts[discountIndex + 1].min =
+                currentMaxValue + 1;
         }
         return;
     }
 
     if (currentMaxValue > currentMinValue) {
-        if (discounts.value[0].length - 1 === index) {
-            discounts.value[0].push({
+        if (
+            pricing.value[pricingIndex].discounts.length - 1 ===
+            discountIndex
+        ) {
+            pricing.value[pricingIndex].discounts.push({
                 min: currentMaxValue + 1,
                 max: null,
                 price: 0,
             });
         } else {
-            discounts.value[0][index + 1].min = currentMaxValue + 1;
+            pricing.value[pricingIndex].discounts[discountIndex + 1].min =
+                currentMaxValue + 1;
         }
     }
 }
@@ -199,197 +189,258 @@ function updatedValue(index: string | number): void {
         </div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
-            <RadioToggle
-                v-for="category in categories"
-                class="gap-3"
-                v-model="selectedPriceCategory"
-                :value="category.slug"
-            >
-                {{ category.name }}
-            </RadioToggle>
-            <!-- field -->
-            <div>
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            {{ t('selling_price') }}</label
-                        >
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <div class="w-full">
-                            <Input
-                                type="number"
-                                placeholder="$ 250"
-                                class="w-full"
-                                min="1"
-                                v-model="pricing[0].sellingPrice"
-                            />
-                        </div>
-                        <div>
-                            <SelectField
-                                :lists="sellingTypes"
-                                valueKey="slug"
-                                nameKey="title"
-                                class="w-full"
-                                v-model="pricing[0].sellingType"
-                            />
-                        </div>
-                    </div>
-                </div>
-                <ValidationError errors="" />
-            </div>
-            <!-- field -->
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
+            <template v-if="categories.length">
+                <div
+                    class="flex items-start gap-4"
+                    v-for="(category, index) in categories"
+                    :key="category.slug"
+                >
+                    <div
+                        class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
                     >
-                        {{ t('crossed_price') }}
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        type="number"
-                        placeholder="$ 320"
-                        class="w-full"
-                        min="1"
-                        v-model="pricing[0].crossedPrice"
-                    />
-                </div>
-            </div>
-            <!-- field -->
+                        <Accordion>
+                            <template #AccodionTitle>
+                                <Checkbox
+                                    class="gap-3"
+                                    :label="category.name"
+                                />
+                            </template>
+                            <div class="mt-6 space-y-6">
+                                <div>
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
+                                                {{ t('selling_price') }}</label
+                                            >
+                                        </div>
+                                        <div
+                                            class="flex items-center gap-1.5 flex-1"
+                                        >
+                                            <div class="w-full">
+                                                <Input
+                                                    type="number"
+                                                    placeholder="$ 250"
+                                                    class="w-full"
+                                                    min="1"
+                                                    v-model="
+                                                        pricing[index]
+                                                            .sellingPrice
+                                                    "
+                                                />
+                                            </div>
+                                            <div>
+                                                <SelectField
+                                                    :lists="sellingTypes"
+                                                    valueKey="slug"
+                                                    nameKey="title"
+                                                    class="w-full"
+                                                    v-model="
+                                                        pricing[index]
+                                                            .sellingType
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <ValidationError :errors="[]" />
+                                </div>
+                                <!-- field -->
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            {{ t('crossed_price') }}
+                                        </label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            type="number"
+                                            placeholder="$ 320"
+                                            class="w-full"
+                                            min="1"
+                                            v-model="
+                                                pricing[index].crossedPrice
+                                            "
+                                        />
+                                    </div>
+                                </div>
+                                <!-- field -->
 
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label
-                        for="email_address"
-                        class="text-sm font-semibold text-base-500"
-                    >
-                        {{ t('min_pax') }}</label
-                    >
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-500"
+                                        >
+                                            {{ t('min_pax') }}</label
+                                        >
+                                    </div>
+                                    <div
+                                        class="flex items-center gap-4 tablet-md:gap-20 flex-1"
+                                    >
+                                        <div class="w-full max-w-[294px]">
+                                            <Input
+                                                type="number"
+                                                placeholder="1"
+                                                class="w-full"
+                                                min="1"
+                                                v-model.number="
+                                                    pricing[index].minPax
+                                                "
+                                            />
+                                        </div>
+                                        <div
+                                            class="inline-flex items-center gap-1.5 flex-1"
+                                        >
+                                            <div
+                                                class="flex items-center basis-[164px] w-full"
+                                            >
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-500"
+                                                >
+                                                    {{ t('max_pax') }}</label
+                                                >
+                                            </div>
+                                            <div class="flex-1">
+                                                <Input
+                                                    type="number"
+                                                    placeholder="Unlimited"
+                                                    class="w-full"
+                                                    min="1"
+                                                    v-model="
+                                                        pricing[index].maxPax
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- field -->
+                                <div>
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                            >
+                                                {{ t('group_discount') }}</label
+                                            >
+                                        </div>
+                                        <div
+                                            class="flex items-center gap-1.5 flex-1"
+                                        >
+                                            <SwitchToggle
+                                                v-model="
+                                                    pricing[index]
+                                                        .groupDiscountEnabled
+                                                "
+                                            />
+                                        </div>
+                                    </div>
+                                    <p class="mt-4 text-sm text-base-70">
+                                        {{ t('group_discount_info') }}
+                                    </p>
+                                </div>
+                                <div
+                                    class="max-w-[527px] flex gap-5"
+                                    v-if="pricing[index].groupDiscountEnabled"
+                                >
+                                    <div class="">
+                                        <div
+                                            class="inline-flex items-center gap-1.5 mb-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >{{ t('no_of_person') }}</label
+                                            >
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div
+                                                class="flex items-center"
+                                                v-for="(
+                                                    discount, discountIndex
+                                                ) in pricing[index].discounts"
+                                            >
+                                                <Input
+                                                    v-model="discount.min"
+                                                    type="number"
+                                                    min="0"
+                                                    readonly
+                                                />
+                                                <span
+                                                    class="text-black inline-block mx-3"
+                                                >
+                                                    -
+                                                </span>
+                                                <Input
+                                                    v-model="discount.max"
+                                                    type="number"
+                                                    min="0"
+                                                    placeholder="Unlimited"
+                                                    @update:model-value="
+                                                        updateDiscounts(
+                                                            index,
+                                                            discountIndex,
+                                                        )
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <div
+                                            class="inline-flex items-center gap-1.5 mb-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >{{ t('price_person') }}</label
+                                            >
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div
+                                                class="flex items-center"
+                                                v-for="discount in pricing[
+                                                    index
+                                                ].discounts"
+                                            >
+                                                <Input
+                                                    v-model="discount.amount"
+                                                    type="number"
+                                                    min="0"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </Accordion>
+                    </div>
                 </div>
-                <div class="flex items-center gap-4 tablet-md:gap-20 flex-1">
-                    <div class="w-full max-w-[294px]">
-                        <Input
-                            type="number"
-                            placeholder="1"
-                            class="w-full"
-                            min="1"
-                            v-model.number="pricing[0].minPax"
-                        />
-                    </div>
-                    <div class="inline-flex items-center gap-1.5 flex-1">
-                        <div class="flex items-center basis-[164px] w-full">
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                {{ t('max_pax') }}</label
-                            >
-                        </div>
-                        <div class="flex-1">
-                            <Input
-                                type="number"
-                                placeholder="Unlimited"
-                                class="w-full"
-                                min="1"
-                                v-model="pricing[0].maxPax"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- field -->
-            <div class="">
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            {{ t('group_discount') }}</label
-                        >
-                    </div>
-                    <div class="flex items-center gap-1.5 flex-1">
-                        <SwitchToggle
-                            v-model="pricing[0].groupDiscountEnabled"
-                        />
-                    </div>
-                </div>
-                <p class="mt-4 text-sm text-base-70">
-                    {{ t('group_discount_info') }}
-                </p>
-            </div>
-            <div
-                class="max-w-[527px] flex gap-5"
-                v-if="pricing[0].groupDiscountEnabled"
-            >
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                            >{{ t('no_of_person') }}</label
-                        >
-                    </div>
-                    <div
-                        class="space-y-4"
-                        v-if="discounts[discountIndex].length"
-                    >
-                        <div
-                            class="flex items-center"
-                            v-for="(discount, index) in discounts[
-                                discountIndex
-                            ]"
-                        >
-                            <Input
-                                v-model="discount.min"
-                                type="number"
-                                min="0"
-                                readonly
-                            />
-                            <span class="text-black inline-block mx-3">
-                                -
-                            </span>
-                            <Input
-                                v-model="discount.max"
-                                type="number"
-                                min="0"
-                                placeholder="Unlimited"
-                                @update:model-value="updatedValue(index, 'max')"
-                            />
-                        </div>
-                    </div>
-                </div>
-                <div class="">
-                    <div class="inline-flex items-center gap-1.5 mb-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                            >{{ t('price_person') }}</label
-                        >
-                    </div>
-                    <div
-                        class="space-y-4"
-                        v-if="discounts[discountIndex].length"
-                    >
-                        <div
-                            class="flex items-center"
-                            v-for="discount in discounts[0]"
-                        >
-                            <Input
-                                v-model="discount.amount"
-                                type="number"
-                                min="0"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </template>
         </div>
         <div class="border-b border-base-20 mt-6"></div>
         <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">

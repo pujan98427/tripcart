@@ -133,14 +133,12 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Pricing
      */
     const pricing = ref([]);
-    const discounts = ref([]);
 
     function savePricing(discounts) {
         return new Promise((resolve, reject) => {
             try {
                 axios.post(`/api/v1/trip/${oldSlug.value}/prices`, {
-                    ...pricing.value[0],
-                    discounts,
+                    pricing: pricing.value,
                 });
 
                 resolve(true);
@@ -268,7 +266,6 @@ export const useTripStore = defineStore('useTripStore', () => {
         setOldSlug,
         getOldSlug,
         pricing,
-        discounts,
         savePricing,
         infos,
         saveInfo,
