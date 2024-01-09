@@ -41,6 +41,7 @@ module.exports = {
                 'dark': '#D0D5DD',
                 'alert-green': '#12B76A',
                 'alert-red': '#E93D3D',
+                'alert-error': '#F04438',
                 'white': '#ffff',
             },
             fontSize: {
@@ -73,7 +74,7 @@ module.exports = {
                 7: '  0px -40px 40px -40px rgba(0, 0, 0, 0.40)',
                 8: '0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08)',
                 9: ['0px 0px 10px rgba(0, 0, 0, 0.1)', '0px 60px 50px -30px rgba(0, 0, 0, 0.2)'],
-                10: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+                10: '0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)',
                 11: '0px 2px 8px rgba(0, 0, 0, 0.2)',
                 12: '4px 0px 16px 0px rgba(0, 0, 0, 0.08)',
             },

@@ -150,6 +150,29 @@ input.radioUI {
         @apply border-primary-100;
     }
 }
+input.radioUIBlack {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply border border-dark inline-flex items-center justify-center rounded-full;
+
+    &::before {
+        @apply bg-base-100 scale-0 w-2 h-2 rounded-full content-[''];
+        transition: 120ms transform ease-in-out;
+    }
+
+    &:checked {
+        @apply border-base-100;
+
+        &::before {
+            @apply scale-100;
+        }
+    }
+
+    &:focus {
+        @apply border-base-100 outline-base-100;
+        
+    }
+}
 
 //check box :toggle check box
 input.toggle-checkbox {
