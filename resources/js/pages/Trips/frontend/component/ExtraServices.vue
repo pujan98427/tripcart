@@ -26,7 +26,10 @@ const chooseXtraServices = ref([
 function toggleXtraServicesModal() {
     newXtraModal.value = !newXtraModal.value;
 }
-
+function closeModal() {
+    document.body.classList.remove('overflow-hidden');
+    newXtraModal.value = false;
+}
 </script>
 <template>
     <div class=" ">
@@ -111,7 +114,7 @@ function toggleXtraServicesModal() {
         <div class="border-t border-base-20 my-6"></div>
         <Button classes="py-[7px] px-6">Save</Button>
 
-        <Modal v-if="newXtraModal" title="Add New Extra Services" @closeModal="closeModal">
+        <Modal v-if="newXtraModal" title="Add New Extra Services" maxWidth="max-w-[1139px]" @closeModal="closeModal">
             <p class="text-base-70 mt-1 text-sm">Add one or more of this extra service. Traveller will be able to selecct
                 one of the option.</p>
             <div class="border-t border-base-20 my-6"></div>
@@ -120,7 +123,7 @@ function toggleXtraServicesModal() {
             <div class="border-t border-base-20 mb-6 mt-3"></div>
             <div
                 class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
-                <table class="w-full border-collapse table-fixed rounded-lg">
+                <table class="w-full  rounded-lg">
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
                             <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
