@@ -147,7 +147,7 @@ const updateDestination = (): void => {
     form.append('slug', formData.value.slug);
     form.append('description', JSON.stringify(formData.value.description));
     form.append('is_active', isDestinationDraft.value ? '0' : '1');
-    form.append('parent_id', formData.value.parent_id);
+    form.append('parent_id', formData.value.parent_id ?? '');
     form.append('gallery_id', selectedImage.value?.id ?? '');
 
     if (
