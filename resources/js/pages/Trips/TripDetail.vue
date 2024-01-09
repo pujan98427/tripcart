@@ -13,19 +13,18 @@ import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 import Header from "./frontend/component/Header.vue";
 import Button from '@/components/Button.vue'
 
-
 </script>
 <template>
     <Header />
     <Gallery />
 <div class="">
-    
+
     <div class="container-1320 mx-auto">
         <Breadcrumb class="mt-8 hidden lg:block " />
         <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
             <div class="">
                 <h1 class="text-6xl">Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days</h1>
-                
+
                 <div class="">
                     <div class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl flex flex-wrap gap-10 mt-8">
                         <div class="flex gap-3 flex-[1_0_30%]" v-for="items in 12">
@@ -43,7 +42,7 @@ import Button from '@/components/Button.vue'
 
                         </div>
                     </div>
-                    
+
                     <TripBookingWidget class="lg:hidden mt-6  "/>
                 </div>
                 <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
@@ -72,10 +71,10 @@ import Button from '@/components/Button.vue'
                 <TripBookingWidget />
             </div>
         </div>
-      
+
     </div>
     <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9999] bg-white">
-        <div class="flex py-4 px-5 items-center justify-between "> 
+        <div class="flex py-4 px-5 items-center justify-between ">
             <div class="">
                 <span class="text-sm font-semibold mb-1"> From <del class="text-base-40">US$3000</del></span>
                 <strong class="text-xl block">US$ 2,700</strong>
@@ -87,6 +86,6 @@ import Button from '@/components/Button.vue'
         </div>
     </div>
 </div>
- 
-   
+
+
 </template>

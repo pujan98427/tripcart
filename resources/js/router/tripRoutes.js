@@ -152,4 +152,12 @@ export default [
             auth: true,
         },
     },
+    {
+        path: '/user-gallery',
+        name: 'user-gallery',
+        component: importFromTripsDir('Gallery', 'Index'),
+        meta: {
+            title: 'User Gallery',
+        },
+    },
 ];

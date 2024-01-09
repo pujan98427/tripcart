@@ -220,7 +220,7 @@ function warningIfRepeatDateExceeds(
                             :lists="duration"
                             valueKey="slug"
                             nameKey="title"
-                            class="max-w-[124px] w-full"
+                            class="max-w-[205px] w-full"
                             v-model="generalTrip.bufferTime.duration"
                         />
                     </div>
