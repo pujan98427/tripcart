@@ -86,8 +86,6 @@ class DestinationController extends Controller
             $validatedData['parent_id'] = $parentDestination->id;
         }
 
-        $destination->update($validatedData);
-
         if ($request->has('previous_image_id')) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $destination->id, TripDestination::class);
         }
@@ -95,6 +93,8 @@ class DestinationController extends Controller
         if ($request->has('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
+
+        $destination->update($validatedData);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
