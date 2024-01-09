@@ -38,7 +38,7 @@ const model = ref([
                         icon: false,
                         to: '/trips/create',
                     },
-                   
+
                 ],
             },
         ],
@@ -121,6 +121,11 @@ const model = ref([
             {
                 label: 'Site Settings',
                 icon: SiteSettingsSvg,
+            },
+            {
+                label: 'User Gallery',
+                icon: DashboardSvg,
+                to: '/user-gallery',
             },
         ],
     },
