@@ -22,7 +22,7 @@ class TripInfoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'infos.*.value' => ['nullable', 'string', 'max:255','min:3'],
+            'infos.*.value' => ['nullable', 'string', 'max:255','min:1'],
             'infos.*.order' => ['nullable', 'integer'],
         ];
     }

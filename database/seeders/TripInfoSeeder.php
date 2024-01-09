@@ -15,70 +15,52 @@ class TripInfoSeeder extends Seeder
     {
         $globalInfos = [
             [
-                'name' => 'Trip Duration',
-                'slug' => 'trip-duration',
+                'name' => 'Age Range',
+                'slug' => 'age-range',
                 'order' => 1,
-                'icon' => 'plane-up'
-            ],
-            [
-                'name' => 'Maximum Altitude',
-                'slug' => 'maximum-altitude',
-                'order' => 2,
-                'icon' => 'mountain'
-            ],
-            [
-                'name' => 'Best Season',
-                'slug' => 'best-season',
-                'order' => 5,
-                'icon' => 'sun'
-            ],
-            [
-                'name' => 'Tour Type',
-                'slug' => 'tour-type',
-                'order' => 6,
-                'icon' => 'person-hiking'
-            ],
-            [
-                'name' => 'Meals',
-                'slug' => 'meals',
-                'order' => 7,
-                'icon' => 'utensils'
-            ],
-            [
-                'name' => 'Language',
-                'slug' => 'language',
-                'order' => 8,
-                'icon' => 'language'
-            ],
-            [
-                'name' => 'Minimum Age',
-                'slug' => 'minimum-age',
-                'order' => 9,
                 'icon' => 'child'
             ],
             [
-                'name' => 'Maximum Age',
-                'slug' => 'maximum-age',
-                'order' => 10,
-                'icon' => 'male'
-            ],
-            [
-                'name' => 'Group Size',
-                'slug' => 'group-size',
-                'order' => 11,
-                'icon' => 'people-group'
+                'name' => 'Destination',
+                'slug' => 'destination',
+                'order' => 2,
+                'icon' => 'map-location'
             ],
             [
                 'name' => 'Activities',
                 'slug' => 'activities',
-                'order' => 12,
+                'order' => 3,
                 'icon' => 'person-hiking'
+            ],
+            [
+                'name' => 'Best Seasons',
+                'slug' => 'best-seasons',
+                'order' => 4,
+                'icon' => 'cloud-sun'
+            ],
+            [
+                'name' => 'Group Size',
+                'slug' => 'group-size',
+                'order' => 5,
+                'icon' => 'people-group'
             ],
             [
                 'name' => 'Difficulty',
                 'slug' => 'difficulty',
-                'order' => 13,
+                'order' => 6,
                 'icon' => ''
+            ],
+            [
+                'name' => 'Accomodation',
+                'slug' => 'accomodation',
+                'order' => 7,
+                'icon' => 'bed'
+            ],
+            [
+                'name' => 'Transportation',
+                'slug' => 'transportation',
+                'order' => 8,
+                'icon' => 'bus'
             ],
         ];
 

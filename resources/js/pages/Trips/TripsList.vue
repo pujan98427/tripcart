@@ -150,6 +150,7 @@ function paginationData(pagination_param, page_no) {
                         </EmptyCase>
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            v-else
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">

@@ -119,6 +119,14 @@ const createTripInfo = (): void => {
             infoValidationErrors.value = error.response.data.errors;
         });
 };
+const globalInfos = ref([
+    'age-range',
+    'destination',
+    'group-size',
+    'activities',
+    'difficulty',
+    'best-seasons',
+]);
 </script>
 <template>
     <div class="">
@@ -141,16 +149,27 @@ const createTripInfo = (): void => {
                             for="name"
                             class="text-sm font-semibold text-base-500"
                         >
-                            <i :class="`fas fa-${info.trip_info.icon}`"></i>
+                            <i
+                                :class="`fas fa-${info.trip_info.icon}`"
+                                v-if="info.trip_info && info.trip_info.icon"
+                            ></i>
                             {{ info.name }}</label
                         >
                     </div>
                     <div class="flex items-center gap-4 flex-1">
                         <Input
+                            v-if="globalInfos.indexOf(info.slug) === -1"
                             v-model="info.value"
                             type="text"
                             placeholder="Write you text..."
                             class="w-full"
+                        />
+                        <input
+                            v-else
+                            type="text"
+                            disabled
+                            placeholder="Write you text..."
+                            class="rounded shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40 py-2.5 px-4"
                         />
                         <ValidationError
                             :errors="errorMessage(index, 'value')"
