@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Models\Trip;
 use App\Models\TripPrice;
+use App\Models\TripPriceCategory;
 use App\Models\TripPriceGroup;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -23,24 +24,38 @@ class PriceController extends Controller
             return ApiResponse::error('Trip not found');
         }
 
-        $price = TripPrice::create([
-            'trip_id' => $trip->id,
-            'selling_price' => $request->sellingPrice,
-            'selling_type' => $request->sellingType,
-            'crossed_price' => $request->crossedPrice,
-            'min_pax' => $request->minPax,
-            'max_pax' => $request->maxPax,
-            'has_group_discount' => $request->groupDiscountEnabled
-        ]);
+        $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
+            return [$category->slug => $category->id];
+        })
+            ->all();
 
-        foreach ($request->discounts as $discount) {
-            TripPriceGroup::create([
-                'trip_price_id' => $price->id,
-                'min_person' => $discount['min'],
-                'max_person' => $discount['max'],
-                'price' => $discount['amount']
+        foreach ($request->pricing as $price) {
+            if (!array_key_exists($price['for'], $categoryArray)) {
+                continue;
+            }
+            $tripPrice = TripPrice::create([
+                'trip_id' => $trip->id,
+                'trip_price_category_id' => $categoryArray[$price['for']],
+                'selling_price' => $price['sellingPrice'],
+                'selling_type' => $price['sellingType'],
+                'crossed_price' => $price['crossedPrice'],
+                'min_pax' => $price['minPax'],
+                'max_pax' => $price['maxPax'],
+                'has_group_discount' => $price['groupDiscountEnabled']
             ]);
+
+            if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
+                foreach ($price['discounts'] as $discount) {
+                    TripPriceGroup::create([
+                        'trip_price_id' => $tripPrice->id,
+                        'min_person' => $discount['min'],
+                        'max_person' => $discount['max'],
+                        'price' => $discount['amount']
+                    ]);
+                }
+            }
         }
+
 
         return ApiResponse::created('Trip price and discount created');
     }
