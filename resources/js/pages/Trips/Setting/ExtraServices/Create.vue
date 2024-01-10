@@ -7,7 +7,7 @@ import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
+import Subdued from '@/components/Subdued.vue';
 </script>
 
 <template>
@@ -17,77 +17,83 @@ import EditSvg from '@/svgs/EditSvg.vue';
             <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-2xl text-base-90">Extra Services</h2>
-                        <Button class="py-[11px] gap-2 inline-flex  px-6   text-sm" >
-                            <span>
-                                <AddSvg />
-                            </span>
-                            Add New Services
-                        </Button>
-                    </div>
-                
                    
+                    <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                        placeholder="Untitled" autofocus />
+                        <subdued>
+                        Organize and categorize your listings based on pricing
+                        tiers.
+                    </subdued>
+                    
+
+                    
+                    <div class="border-t border-base-20 mb-6 mt-3"></div>
                     <div
-                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                    >
-                        <table class="w-full rounded-lg">
+                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                        <table class="w-full  rounded-lg">
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-xs"
-                                    >
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                         
-                                            >Name
-                                            <span
-                                                class="inline-block transition-all"
-                                                
-                                            >
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
+
+
+                                        <span class="align-middle inline-flex items-center gap-1">Title
+                                            <span class="inline-block">
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
                                     </th>
-                               
                                     <th
-                                        class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-xs "
-                                    >
-                                        Action
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">
+                                        Price
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs">
+                                        Description
+                                    </th>
+
+
+                                    <th class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs">
+                                        Actions
                                     </th>
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <tr
-                                    class="border-b border-light last:border-b-0"
-                                   
-                                >
+
+                                <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
-                                        class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle "
-                                    >
-                                    Airport Pickup
+                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
+                                        <input type="text" class="XtraTitle openInput  text-sm font-medium "
+                                            placeholder="Title here" />
                                     </td>
-                                   
-                                    <td
-                                        class="px-6 py-4 text-center inline-flex items-center gap-4 "
-                                    >
-                                   
-                                        <switch-toggle
-                                        />
-                                        <EditSvg
-                                            class="cursor-pointer text-base-50 hover:text-primary-100 inline-block"
-                                            />
-                                        <delete-svg
-                                            class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
-                                        />
-                                        
+
+                                    <td class="px-6 py-4 text-sm">
+                                        <input type="text" class=" openInput  text-sm font-medium "
+                                            placeholder="Cost here" />
+                                    </td>
+
+                                    <td class="px-6 py-4 text-sm">
+                                        <input type="text" class=" openInput  text-sm font-medium "
+                                            placeholder="Description here" />
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer">
+                                            <DeleteSvg />
+                                            <span
+                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300">
+                                                <span
+                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"></span>
+                                                Delete
+                                            </span>
+                                        </span>
                                     </td>
                                 </tr>
-                            
                             </tbody>
                         </table>
                     </div>
-                   
+
                 </div>
             </section>
         </main>
