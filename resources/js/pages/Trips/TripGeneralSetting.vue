@@ -890,7 +890,6 @@ const saveNote = (note) => {
                             multiple
                             @change="previewImages"
                         />
-
                         <label for="gallery-upload">
                             <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
                                 <span class="inline-block text-center text-primary-100">

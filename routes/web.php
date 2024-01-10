@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/trip/trip-detail', [TripFrontController::class, 'tripDetailTest'])->name('trip.detail');
+Route::get('/trip/trip-detail-page-test', [TripFrontController::class, 'tripDetailPageTest']);
 
 
 Route::get('/{capture_route?}', function () {

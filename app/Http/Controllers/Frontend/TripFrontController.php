@@ -11,10 +11,6 @@ use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
-    public function tripDetailTest()
-    {
-        return view('frontend.trip_detail');
-    }
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
@@ -33,5 +29,10 @@ class TripFrontController extends Controller
         } else {
             return 404;
         }
+    }
+
+    public function tripDetailPageTest()
+    {
+        return view('frontend.trip_detail');
     }
 }
