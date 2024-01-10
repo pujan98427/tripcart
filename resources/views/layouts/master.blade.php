@@ -10,6 +10,8 @@
 
     @livewireStyles
     @vite('resources/scss/app.scss')
+    @stack('styles')
+
 </head>
 
 <body class="antialiased">
@@ -19,6 +21,7 @@
 
     @livewireScripts
     @vite('resources/js/app.js')
+    @stack('scripts')
 </body>
 </html>
 
