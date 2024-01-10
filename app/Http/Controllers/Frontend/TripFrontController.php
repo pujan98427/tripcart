@@ -11,10 +11,11 @@ use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
-    public function tripDetail(Request $request, $trip_url, $slug)
+    public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
-        Log::info($slug);
+        Log::info($domain);
         Log::info($trip_url);
+        Log::info($slug);
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
