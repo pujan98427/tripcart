@@ -8,6 +8,7 @@ import { onMounted, ref } from "vue";
 import CheckBox from '@/components/CheckBox.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Button from '@/components/Button.vue';
+import MultiDelete from '@/components/MultiDelete.vue';
 import { createToaster } from '@/toast';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
@@ -17,13 +18,14 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
+import TableLoader from '@/components/TableLoader.vue';
 
 import axios, { AxiosError, AxiosResponse } from "axios";
 
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
-
+const loading = ref(true);
 onMounted(() => {
     getGalleryImages();
 });
@@ -32,6 +34,7 @@ const images = ref<Array<any>>([]);
 const imageId = ref(null);
 
 interface formDataInterface {
+    id: number | null;
     title: string;
     caption: string;
 }
@@ -55,6 +58,7 @@ const ValidationErrors = ref<ValidationErrorsInterface>({
 });
 
 const formData = ref<formDataInterface>({
+    id: null,
     title: '',
     caption: '',
 });
@@ -80,6 +84,7 @@ const deleteImageFromGallery = (imageId): void => {
         .delete(`/api/v1/gallery/delete-image/${imageId}`)
         .then((response: AxiosResponse) => {
             getGalleryImages();
+            toggleImageModal();
             toast.success('Image deleted successfully');
         })
         .catch((error: AxiosError) => {
@@ -124,6 +129,9 @@ const getGalleryImages = () => {
         .catch((error) => {
             // @ts-expect-error
             toast.error("Unable to fetch gallery images");
+        })
+        .finally(() => {
+            loading.value=false
         });
 }
 
@@ -191,85 +199,30 @@ const getGalleryImages = () => {
                         </Button>
                         <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
                     </form>
-                    <template v-if="images.length > 0">
-
-                        <ul class="flex flex-wrap gap-4 mt-16">
+                    <div class="mt-8 " v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                        <ul class="flex flex-wrap gap-4 mt-16"  v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
                                 class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30" @click="toggleModalGallery(image)">
                                 <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
                                     <CheckBox />
-                                   
+
                                 </div>
                                 <div class="p-2">
                                     <img :src="image.path" :alt="key" width="172px" height="172px" class="  rounded-lg " />
                                 </div>
-
-
                             </li>
                         </ul>
-
                     </template>
 
                 </div>
+                <MultiDelete />
             </section>
         </main>
     </layout>
-    <Layout>
-        <main class="flex h-full relative">
-            <AsideMenu />
-            <div class="flex-1 h-full">
-                <Header class="border-l border-[#f4f4f4] justify-end" />
-                <section class="pl-8 relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
-
-                    </div>
-                </section>
-
-                <Modal v-if="imageModal" title="Edit Image Detail" @closeModal="closeModal">
-                    <form @submit.prevent="updateImageInfo">
-                        <div class="mt-4 border-t border-base-20"></div>
-                        <div class=" mt-8">
-                            <div class="space-y-6">
-                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="title" class="text-sm font-semibold text-base-500">Alt Text</label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input type="text" placeholder="Enter Image Alt Text" class="w-full"
-                                            v-model="formData.title" />
-                                        <ValidationError :errors="ValidationErrors.title" />
-                                    </div>
-                                </div>
-                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="caption" class="text-sm font-semibold text-base-500">Caption</label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <Input type="text" placeholder="Enter Image Caption" class="w-full"
-                                            v-model="formData.caption" />
-                                        <ValidationError :errors="ValidationErrors.caption" />
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                            <div class="flex items-center gap-4 mt-8">
-                                <Button classes="py-[7px] px-6 inline-flex " type="submit">Save</Button>
-                               
-                                        <ButtonOutline @click="deleteImageFromGallery(image.id)"
-                                            class="py-[7px] px-6"
-                                        >
-                                            Delete
-                                        </ButtonOutline>
-                            </div>
-                        </div>
-                    </form>
-
-                </Modal>
-            </div>
-        </main>
-    </Layout>
+ 
 </template>
 
 <style scoped></style>

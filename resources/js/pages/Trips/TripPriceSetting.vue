@@ -21,8 +21,6 @@ const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
 
-const discountIndex = ref<number>(0);
-
 /**
  * Price category
  */
@@ -31,18 +29,9 @@ interface PriceCategoryInterface {
     slug: string;
 }
 
-const categories = ref<Array<PriceCategoryInterface>>([]);
-
 function fetchPriceCategory(): void {
-    axios
-        .get('/api/v1/travel/swift/price-categories')
-        .then((response: AxiosResponse) => {
-            categories.value = response.data.data;
-            populatePriceAndDiscount();
-        })
-        .catch((error: AxiosError) => {
-            toast.error('Price category not found');
-        });
+    useTrip.fetchCategories();
+    populatePriceAndDiscount();
 }
 
 /**
@@ -85,12 +74,14 @@ const priceError = ref<PriceErrorInterface>({});
 
 const {
     pricing,
+    priceCategories,
 }: {
     pricing: Array<PricingInterface>;
+    priceCategories: Array<PriceCategoryInterface>;
 } = storeToRefs(useTrip);
 
 function populatePriceAndDiscount(): void {
-    categories.value.forEach((category) => {
+    priceCategories.value.forEach((category) => {
         pricing.value.push({
             for: category.slug,
             sellingPrice: 0,
@@ -99,18 +90,7 @@ function populatePriceAndDiscount(): void {
             minPax: 1,
             maxPax: null,
             groupDiscountEnabled: false,
-            discounts: [
-                {
-                    min: 1,
-                    max: 6,
-                    amount: 0,
-                },
-                {
-                    min: 7,
-                    max: null,
-                    amount: 0,
-                },
-            ],
+            discounts: [],
         });
     });
 }
@@ -158,8 +138,16 @@ function updateDiscounts(
         if (currentMaxValue < 1) {
             pricing.value[pricingIndex].discounts[discountIndex].max = 2;
         } else {
-            pricing.value[pricingIndex].discounts[discountIndex + 1].min =
-                currentMaxValue + 1;
+            if (pricing.value[pricingIndex].discounts.length === 1) {
+                pricing.value[pricingIndex].discounts.push({
+                    min: currentMaxValue + 1,
+                    max: pricing.value[pricingIndex].maxPax ?? null,
+                    amount: pricing.value[pricingIndex].sellingPrice,
+                });
+            } else {
+                pricing.value[pricingIndex].discounts[discountIndex + 1].min =
+                    currentMaxValue + 1;
+            }
         }
         return;
     }
@@ -171,14 +159,25 @@ function updateDiscounts(
         ) {
             pricing.value[pricingIndex].discounts.push({
                 min: currentMaxValue + 1,
-                max: null,
-                price: 0,
+                max: pricing.value[pricingIndex].maxPax ?? null,
+                amount: pricing.value[pricingIndex].sellingPrice,
             });
         } else {
             pricing.value[pricingIndex].discounts[discountIndex + 1].min =
                 currentMaxValue + 1;
         }
     }
+}
+
+function populateDiscountField(pricingIndex: number | string): void {
+    if (pricing.value[pricingIndex].discounts.length) {
+        return;
+    }
+    pricing.value[pricingIndex].discounts.push({
+        min: pricing.value[pricingIndex].minPax,
+        max: pricing.value[pricingIndex].maxPax,
+        amount: pricing.value[pricingIndex].sellingPrice,
+    });
 }
 </script>
 <template>
@@ -189,10 +188,10 @@ function updateDiscounts(
         </div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
-            <template v-if="categories.length">
+            <template v-if="priceCategories.length">
                 <div
                     class="flex items-start gap-4"
-                    v-for="(category, index) in categories"
+                    v-for="(category, index) in priceCategories"
                     :key="category.slug"
                 >
                     <div
@@ -355,6 +354,9 @@ function updateDiscounts(
                                                 v-model="
                                                     pricing[index]
                                                         .groupDiscountEnabled
+                                                "
+                                                @update:model-value="
+                                                    populateDiscountField(index)
                                                 "
                                             />
                                         </div>

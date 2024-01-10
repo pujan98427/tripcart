@@ -494,29 +494,20 @@ const saveNote = (note) => {
                                         </label>
                                     </div>
 
-                                    <div
-                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                    >
-                                        <div
-                                            v-for="(url, index) in imageUrls"
-                                            :key="url"
-                                            class="w-[82px] h-[82px] mx-auto relative w-full"
-                                        >
-                                            <img
-                                                class="rounded-full w-full h-full object-cover"
-                                                :src="url"
-                                                alt="Preview"
-                                                width="100"
-                                                height="100px"
-                                            />
-                                            <button
-                                                type="button"
-                                                @click="removeUploadedImageDestination(index)"
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                            >
-                                                <DeleteSvg />
-                                            </button>
-                                        </div>
+                                        <template v-if="imageUrls.length > 0">
+                                            <ul class="flex flex-wrap gap-4 mt-4 ">
+                                                <li v-for="(url, index) in imageUrls" :key="url"
+                                                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                                    <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
+                                                         width="172px" height="172px">
+                                                    <button type="button" @click="removeUploadedImageDestination(index)"
+                                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                        <DeleteSvg/>
+                                                    </button>
+                                                </li>
+
+                                            </ul>
+                                        </template>
 
                                         <span
                                             class="text-alert-red text-sm flex items-start my-2"
@@ -537,33 +528,26 @@ const saveNote = (note) => {
                                                 {{ error }}
                                             </span>
                                         </span>
-                                    </div>
                                 </div>
                             </div>
 
-                            <Button type="submit" classes="py-[7px] px-6 my-2">
+                            <Button type="submit" classes="py-[7px] px-6 my-2" v-if="imageUrls.length > 0">
                                 Upload Image
                             </Button>
                         </form>
                         <hr />
 
                         <template v-if="images.length > 0">
-                            <div v-for="(image, key) in images" :key="key">
-                                <input
-                                    type="radio"
-                                    :id="image.id"
-                                    :value="image"
-                                    v-model="selectedImage"
-                                />
-                                <label :for="image.id">
-                                    <img
-                                        :src="image.path"
-                                        :alt="key"
-                                        height="100px"
-                                        width="100px"
-                                    />
-                                </label>
-                            </div>
+                            <ul class="flex flex-wrap gap-4 mt-4 ">
+                                <li v-for="(image, key) in images" :key="key" class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                    <div class="absolute top-0 left-0 p-4">
+                                        <input type="radio" :id="image.id" :value="image" v-model="selectedImage" class="openInput"/>
+                                    </div>
+                                    <label :for="image.id">
+                                        <img :src="image.path" :alt="key" class=" w-full rounded-lg h-full object-cover"/>
+                                    </label>
+                                </li>
+                            </ul>
                         </template>
                     </Modal>
                 </div>

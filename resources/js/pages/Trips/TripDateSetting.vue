@@ -22,7 +22,7 @@ import { storeToRefs } from 'pinia';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 
-const duration = ref([
+const bufferTime = ref([
     {
         title: 'Select a time duration',
         slug: '',
@@ -34,6 +34,17 @@ const duration = ref([
     {
         title: 'Hour(s)',
         slug: 'hour',
+    },
+]);
+
+const duration = ref([
+    {
+        title: 'Per Person',
+        slug: 'per_person',
+    },
+    {
+        title: 'Per Group',
+        slug: 'per_group',
     },
 ]);
 
@@ -73,7 +84,20 @@ interface DateErrorInterface {
     repeatUntil?: string[];
 }
 
-const { dates, generalTrip }: Array<DateInterface> = storeToRefs(useTrip);
+interface GeneralTripDestructedInterface {
+    bufferTime: {
+        time: string;
+        duration: string;
+    };
+}
+
+const {
+    dates,
+    generalTrip,
+}: {
+    dates: Array<DateInterface>;
+    generalTrip: GeneralTripDestructedInterface;
+} = storeToRefs(useTrip);
 const datesError = ref<DateErrorInterface>({});
 
 function __formatFromDatepicker(selectedDate: Date): string {
@@ -97,8 +121,8 @@ function createDate(date: string): void {
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
-        sellingPrice: '',
-        sellingType: 'per_group',
+        sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
+        sellingType: 'per_person',
         enableRepeat: false,
         repeatIn: 'daily',
         repeatSpecific: [],
@@ -217,7 +241,7 @@ function warningIfRepeatDateExceeds(
                             v-model="generalTrip.bufferTime.time"
                         />
                         <SelectField
-                            :lists="duration"
+                            :lists="bufferTime"
                             valueKey="slug"
                             nameKey="title"
                             class="max-w-[205px] w-full"

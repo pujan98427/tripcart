@@ -191,6 +191,7 @@ function toggleImageModalMap() {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        :class="map.map_type=='iframe'? 'opacity-40 disabled' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -206,12 +207,12 @@ function toggleImageModalMap() {
                         </div>
 
                         <div class="flex-1">
-                            <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <!-- <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
                                 <span class="inline-block text-base-50">
                             <HelpToolSvg/>
                         </span>
-                            </div>
+                            </div> -->
 
                             <div class="flex-1">
                                 <!-- field  -->
@@ -236,7 +237,7 @@ function toggleImageModalMap() {
                                     </div>
                                 </div>
                             </div>
-                            <div class="">
+                            <div class="" >
                                 <div v-if="map.selectedImage"
                                      class="w-[82px] h-[82px]  mx-auto relative">
 
@@ -253,6 +254,7 @@ function toggleImageModalMap() {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        :class="map.map_type=='image'? 'opacity-40 disabled' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -317,18 +319,21 @@ function toggleImageModalMap() {
                             </label>
                         </div>
 
-                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                            <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
-                                <button
-                                    type="button"
-                                    @click="removeUploadedImageMap(index)"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                >
-                                    <DeleteSvg/>
-                                </button>
-                            </div>
+                        <template v-if="imageUrls.length > 0">
+                            <ul class="flex flex-wrap gap-4 mt-4 ">
+                                <li v-for="(url, index) in imageUrls" :key="url"
+                                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                    <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
+                                         width="172px" height="172px">
+                                        <button type="button" @click="removeUploadedImageMap(index)"
+                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                            <DeleteSvg/>
+                                        </button>
+                                </li>
+                            </ul>
+                        </template>
 
+                        <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
                             <span
                                 class="text-alert-red text-sm flex items-start my-2"
                                 v-for="(errors, index, position) in validationError.image" :key="index"
@@ -344,19 +349,23 @@ function toggleImageModalMap() {
                     </div>
                 </div>
 
-                <Button type="submit" classes="py-[7px] px-6 my-2">
+                <Button type="submit" classes="py-[7px] px-6 my-2" v-if="imageUrls.length > 0">
                     Upload Image
                 </Button>
             </form>
             <hr>
 
             <template v-if="images.length > 0">
-                <div v-for="(image, key) in images" :key="key">
-                    <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage"/>
-                    <label :for="image.id">
-                        <img :src="image.path" :alt="key" height="100px" width="100px"/>
-                    </label>
-                </div>
+                <ul class="flex flex-wrap gap-4 mt-4 ">
+                    <li v-for="(image, key) in images" :key="key" class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                        <div class="absolute top-0 left-0 p-4">
+                            <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage" class="openInput"/>
+                        </div>
+                        <label :for="image.id">
+                            <img :src="image.path" :alt="key" class=" w-full rounded-lg h-full object-cover"/>
+                        </label>
+                    </li>
+                </ul>
             </template>
 
         </Modal>

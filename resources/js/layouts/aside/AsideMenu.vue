@@ -129,9 +129,9 @@ const model = ref([
                 icon: SiteSettingsSvg,
             },
             {
-                label: 'User Gallery',
+                label: 'Media',
                 icon: MediaSvg,
-                to: '/user-gallery',
+                to: '/media',
             },
         ],
     },

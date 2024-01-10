@@ -177,11 +177,11 @@ export default [
         },
     },
     {
-        path: '/user-gallery',
-        name: 'user-gallery',
+        path: '/media',
+        name: 'media',
         component: importFromTripsDir('Gallery', 'Index'),
         meta: {
-            title: 'User Gallery',
+            title: 'Media',
         },
     },
 ];
