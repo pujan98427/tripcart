@@ -28,6 +28,7 @@ class TripRequest extends FormRequest
             'is_active' => ['boolean'],
             'video_url' => ['nullable', 'string', 'url'],
             'activities' => ['nullable'],
+            'destinations' => ['nullable'],
             'images' => ['nullable'],
         ];
     }
