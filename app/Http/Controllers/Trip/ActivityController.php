@@ -78,7 +78,7 @@ class ActivityController extends Controller
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
         $activity->update($validatedData);
 
-        if ($request->has('previous_image_id')) {
+        if ($request->filled('previous_image_id')) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $activity->id, TripActivity::class);
         }
         if ($request->filled('gallery_id')) {
