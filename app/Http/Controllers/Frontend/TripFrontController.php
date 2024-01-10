@@ -7,11 +7,13 @@ use App\Models\Agency;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
     public function tripDetail(Request $request, $trip_url, $slug)
     {
+        Log::info($slug, $trip_url);
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
