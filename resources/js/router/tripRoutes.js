@@ -8,6 +8,12 @@ function importFromTripsDir(dir, pageName) {
             (m) => m.default || m,
         );
 }
+function importFromTripsSettingDir(dir, pageName) {
+    return () =>
+        import(`../pages/Trips/Setting/${dir}/${pageName}.vue`).then(
+            (m) => m.default || m,
+        );
+}
 
 function importFromTrips(pageName) {
     return () =>
@@ -149,6 +155,24 @@ export default [
         component: importFromTripsDir('Setting', 'PriceCategory'),
         meta: {
             title: 'Pricing Category',
+            auth: true,
+        },
+    },
+    {
+        path: '/trip/settings/extra-services/index',
+        name: 'trip-extra-services',
+        component: importFromTripsSettingDir('ExtraServices', 'Index'),
+        meta: {
+            title: 'Extra Services',
+            auth: true,
+        },
+    },
+    {
+        path: '/trip/settings/extra-services/create',
+        name: 'trip-extra-services',
+        component: importFromTripsSettingDir('ExtraServices', 'Create'),
+        meta: {
+            title: 'Extra Services',
             auth: true,
         },
     },

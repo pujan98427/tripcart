@@ -86,6 +86,11 @@ const model = ref([
                         icon: false,
                         to: '/trip/settings/price-categories',
                     },
+                    {
+                        label: 'Extra Services',
+                        icon: false,
+                        to: '/trip/settings/extra-services/index',
+                    },
                 ],
             },
 

@@ -127,7 +127,7 @@ function closeModal() {
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
                             <th class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
-                               
+
 
                                 <span class="align-middle inline-flex items-center gap-1">Title
                                     <span class="inline-block">
@@ -145,7 +145,7 @@ function closeModal() {
                                 Description
                             </th>
 
-                           
+
                             <th class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs">
                                 Actions
                             </th>
@@ -157,46 +157,33 @@ function closeModal() {
                             <td
                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
                                 <input type="text" class="XtraTitle openInput  text-sm font-medium "
-                                                placeholder="Title here"  />
+                                    placeholder="Title here" />
+                            </td>
+
+                            <td class="px-6 py-4 text-sm">
+                                <input type="text" class=" openInput  text-sm font-medium " placeholder="Cost here" />
                             </td>
 
                             <td class="px-6 py-4 text-sm">
                                 <input type="text" class=" openInput  text-sm font-medium "
-                                                placeholder="Cost here"  />
-                            </td>
-
-                            <td class="px-6 py-4 text-sm">
-                                <input type="text" class=" openInput  text-sm font-medium "
-                                                placeholder="Description here"  />
+                                    placeholder="Description here" />
                             </td>
                             <td class="px-6 py-4">
                                 <span
-                                        class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer">
-                                        <DeleteSvg />
+                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer">
+                                    <DeleteSvg />
+                                    <span
+                                        class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300">
                                         <span
-                                            class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300">
-                                            <span
-                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"></span>
-                                            Delete
-                                        </span>
+                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"></span>
+                                        Delete
                                     </span>
+                                </span>
                             </td>
                         </tr>
-
-
                     </tbody>
                 </table>
             </div>
-            <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6 mt-6  text-sm" @click="addTripInfo">
-                        <span class="inline-flex">
-                            <AddSvg />
-                        </span>
-                        Add More Options
-                    </ButtonOutline>
-                    <div class="border-t border-base-20 mt-6 mb-8"></div>
-                    <Button classes="py-[7px] px-6" @click="saveInfo">
-                        Save
-                    </Button>
         </Modal>
     </div>
 </template>
