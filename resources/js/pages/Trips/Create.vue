@@ -16,6 +16,7 @@ import TripMapSetting from './TripMapSetting.vue';
 import TripOthersSetting from './TripOthersSetting.vue';
 import TripPriceSetting from './TripPriceSetting.vue';
 import GoBackButton from './nav/GoBackButton.vue';
+import ExtraServices from './frontend/component/ExtraServices.vue';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);
@@ -34,6 +35,8 @@ const customizeField = computed(() => {
             return TripPriceSetting;
         case 'DateSetting':
             return TripDateSetting;
+        case 'ExtraService':
+            return ExtraServices;
         case 'TripInfoSetting':
             return TripInfoSetting;
         case 'TripMapSetting':

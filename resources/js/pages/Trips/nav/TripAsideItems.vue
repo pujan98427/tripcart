@@ -20,9 +20,9 @@ const props = defineProps({
           <slot></slot>
         </span>
         <span class="align-middle">{{ props.label }}</span>
-        <button class="absolute right-0 top-1.5 rotate-180 text-inherit">
+        <!-- <button class="absolute right-0 top-1.5 rotate-180 text-inherit">
           <ChevronDownSvg />
-        </button>
+        </button> -->
       </div>
     </a>
   </li>

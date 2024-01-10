@@ -58,9 +58,9 @@ function autoSave(): void {
         <!--editorjs id-->
         <div :id="'editorjs' + editorId" class />
     </div>
-    <div class="editorx_body">
+    <!-- <div class="editorx_body">
         <pre>{{ notes }}</pre>
-    </div>
+    </div> -->
     <editorjs-render v-if="notes" :blocks="notes.blocks" />
 </template>
 <style scoped>

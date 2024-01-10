@@ -20,11 +20,12 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
 const globalInfos = ref([
-    'minimum-age',
-    'maximum-age',
+    'age-range',
+    'destination',
     'group-size',
     'activities',
     'difficulty',
+    'best-seasons',
 ]);
 interface TripInfoInterface {
     name?: string;
