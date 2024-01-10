@@ -1,0 +1,95 @@
+<script setup lang="ts">
+import Button from '@/components/Button.vue';
+import Heading from '@/components/Header.vue';
+import SwitchToggle from '@/components/SwitchToggle.vue';
+import Layout from '@/layouts/Layout.vue';
+import AsideMenu from '@/layouts/aside/AsideMenu.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
+import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import EditSvg from '@/svgs/EditSvg.vue';
+</script>
+
+<template>
+    <layout>
+        <heading />
+        <main>
+            <aside-menu />
+            <section class="pl-[298px]">
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl text-base-90">Extra Services</h2>
+                        <Button class="py-[11px] gap-2 inline-flex  px-6   text-sm" >
+                            <span>
+                                <AddSvg />
+                            </span>
+                            Add New Services
+                        </Button>
+                    </div>
+                
+                   
+                    <div
+                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
+                            <thead class="w-full">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-xs"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1 cursor-pointer"
+                                         
+                                            >Name
+                                            <span
+                                                class="inline-block transition-all"
+                                                
+                                            >
+                                                <ArrowDownSvg />
+                                            </span>
+                                        </span>
+                                    </th>
+                               
+                                    <th
+                                        class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-xs "
+                                    >
+                                        Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <tr
+                                    class="border-b border-light last:border-b-0"
+                                   
+                                >
+                                    <td
+                                        class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle "
+                                    >
+                                    Airport Pickup
+                                    </td>
+                                   
+                                    <td
+                                        class="px-6 py-4 text-center inline-flex items-center gap-4 "
+                                    >
+                                   
+                                        <switch-toggle
+                                        />
+                                        <EditSvg
+                                            class="cursor-pointer text-base-50 hover:text-primary-100 inline-block"
+                                            /> 
+                                        <delete-svg
+                                            class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
+                                        />
+                                        
+                                    </td>
+                                </tr>
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                   
+                </div>
+            </section>
+        </main>
+    </layout>
+</template>

@@ -205,8 +205,8 @@ const removeImageFromGallery = (id): void => {
                 slug: slug.value,
             })
             .then((response: AxiosResponse) => {
-                selectedImage.value = null;
-                originalImageId.value = null;
+                removeSelectedImage();
+                originalImageId.value = '';
                 toast.success('Image deleted successfully');
             })
             .catch((error: AxiosError) => {
@@ -214,7 +214,7 @@ const removeImageFromGallery = (id): void => {
                 toast.error('Unable to delete image');
             });
     }
-    selectedImage.value = null;
+    removeSelectedImage();
     validationErrors.value.images = [];
 };
 
