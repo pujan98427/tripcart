@@ -191,6 +191,7 @@ function toggleImageModalMap() {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        :class="map.map_type=='iframe'? 'opacity-40 disabled' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -204,14 +205,14 @@ function toggleImageModalMap() {
                             >
                             </RadioToggle>
                         </div>
-
+                      
                         <div class="flex-1">
-                            <div class="basis-[165px] inline-flex items-center gap-1.5 ">
+                            <!-- <div class="basis-[165px] inline-flex items-center gap-1.5 ">
                                 <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
                                 <span class="inline-block text-base-50">
                             <HelpToolSvg/>
                         </span>
-                            </div>
+                            </div> -->
 
                             <div class="flex-1">
                                 <!-- field  -->
@@ -236,7 +237,7 @@ function toggleImageModalMap() {
                                     </div>
                                 </div>
                             </div>
-                            <div class="">
+                            <div class="" >
                                 <div v-if="map.selectedImage"
                                      class="w-[82px] h-[82px]  mx-auto relative">
 
@@ -253,6 +254,7 @@ function toggleImageModalMap() {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        :class="map.map_type=='image'? 'opacity-40 disabled' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
