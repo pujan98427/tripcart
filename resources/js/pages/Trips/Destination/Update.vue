@@ -197,7 +197,7 @@ const removeImageFromGallery = (id): void => {
                 slug: routeSlug.value,
             })
             .then((response: AxiosResponse) => {
-                formData.value.image = '';
+                originalImageId.value = '';
                 toast.success('Deleted successfully');
             })
             .catch((error: AxiosError) => {
@@ -210,6 +210,7 @@ const removeImageFromGallery = (id): void => {
 };
 
 const removeUploadedImageDestination = (index): void => {
+    removeSelectedImage();
     removeUploadedImage(index);
     validationErrors.value.images = [];
 };
@@ -510,9 +511,7 @@ const saveNote = (note) => {
                                             />
                                             <button
                                                 type="button"
-                                                @click="
-                                                    removeUploadedImage(index)
-                                                "
+                                                @click="removeUploadedImageDestination(index)"
                                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                             >
                                                 <DeleteSvg />
