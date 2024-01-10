@@ -53,13 +53,20 @@ const isReadonly = ref(true);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 
-
-
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 
-const {imageModal, images, toggleImageModal, getGalleryImages} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
+const { imageModal, images, toggleImageModal, getGalleryImages } =
+    useImageModal();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+} = useGalleryFunctions();
 
 onMounted(() => {
     getDurations();
@@ -73,17 +80,18 @@ onMounted(() => {
        // fetchTripData();
     }
     fetchParentDestinations();
+    tripStore.fetchCategories(true);
 });
 
 const rules = {
     name: { required$: requiredWithCustomMessage('name') },
     slug: { required$: requiredWithCustomMessage('slug') },
     /* images: {
-        $each: helpers.forEach({
-            isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
-            isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
-        })
-    }*/
+      $each: helpers.forEach({
+          isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
+          isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
+      })
+  }*/
 };
 
 interface createDestinationInterface {
@@ -140,7 +148,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const destinationFormData = ref<createDestinationInterface>({
     name: '',
-    parent_id: ''
+    parent_id: '',
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
@@ -257,7 +265,10 @@ const updateTrip = async (): Promise<void> => {
         form.append('slug', generalTrip.value.slug);
         form.append('duration_type', generalTrip.value.duration_type);
         form.append('duration_value_day', generalTrip.value.duration_value_day);
-        form.append('description', JSON.stringify(generalTrip.value.description));
+        form.append(
+            'description',
+            JSON.stringify(generalTrip.value.description),
+        );
         form.append('video_url', generalTrip.value.video_url);
         form.append(
             'difficulty_level',
@@ -269,7 +280,12 @@ const updateTrip = async (): Promise<void> => {
         form.append('destinations', generalTrip.value.destinations);
         form.append('is_active', generalTrip.value.is_active ? '1' : '0');
         if (Array.isArray(generalTrip.value.selectedImages)) {
-            form.append('gallery_ids', JSON.stringify(generalTrip.value.selectedImages.map(image => image.id)));
+            form.append(
+                'gallery_ids',
+                JSON.stringify(
+                    generalTrip.value.selectedImages.map((image) => image.id),
+                ),
+            );
         }
 
         const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
@@ -338,15 +354,17 @@ watch(() => activityFormData.value.name, debouncedSlugGenerator);
  */
 
 const uploadInGalleryGeneralTrip = () => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        validationErrors.value.images = [];
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        validationErrors.value.images = error.response.data.errors
-        toast.error('Unable to upload images');
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            validationErrors.value.images = [];
+            toast.success('Image uploaded successfully');
+        })
+        .catch((error) => {
+            validationErrors.value.images = error.response.data.errors;
+            toast.error('Unable to upload images');
+        });
+};
 
 const selectedImages = ref([]);
 
@@ -361,12 +379,17 @@ const removeSelectedImage = (index): void => {
 
 const updateSelectedImages = (image): void => {
     const imageId = image.id;
-    if (generalTrip.value.selectedImages.map(img => img.id).includes(imageId)) {
-        generalTrip.value.selectedImages = generalTrip.value.selectedImages.filter(sImg => sImg.id !== imageId);
+    if (
+        generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
+    ) {
+        generalTrip.value.selectedImages =
+            generalTrip.value.selectedImages.filter(
+                (sImg) => sImg.id !== imageId,
+            );
     } else {
         generalTrip.value.selectedImages.push(image);
     }
-}
+};
 
 const fetchParentDestinations = () => {
     axios
@@ -471,7 +494,7 @@ const toggleImageModalGeneral = (): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
-}
+};
 
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
@@ -501,15 +524,19 @@ onUnmounted(() => {
 const saveNote = (note) => {
     generalTrip.value.description = note;
 };
-
 </script>
 
 <template>
     <form @submit.prevent="updateTrip">
         <div class="  ">
             <div>
-                <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full" placeholder="Add trip title"
-                    v-model="generalTrip.name" autofocus />
+                <input
+                    type="text"
+                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                    placeholder="Add trip title"
+                    v-model="generalTrip.name"
+                    autofocus
+                />
                 <ValidationError :errors="validationErrors.name" />
                 <ValidationErrorVue :property="v$.name" />
             </div>
@@ -519,17 +546,36 @@ const saveNote = (note) => {
                 <div class="space-y-6 flex-1">
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">URL</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >URL</label
+                            >
                         </div>
                         <div class="flex-1">
-                            <div class="flex items-center ">
-                                <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                    :value="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''}`" readonly />
-                                <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
-                                    placeholder="add-trip-slug" :readonly="isReadonly" />
-                                <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                    @click="isReadonly = !isReadonly">
+                            <div class="flex items-center">
+                                <Input
+                                    type="url"
+                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                    :value="`https://${domain}.${redirectUrl}/${
+                                        seoData.trip ?? ''
+                                    }`"
+                                    readonly
+                                />
+                                <Input
+                                    type="text"
+                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                    v-model="generalTrip.slug"
+                                    placeholder="add-trip-slug"
+                                    :readonly="isReadonly"
+                                />
+                                <span
+                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                    @click="isReadonly = !isReadonly"
+                                >
                                     <EditSvg />
                                 </span>
                             </div>
@@ -540,53 +586,105 @@ const saveNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Duration</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >Duration</label
+                            >
                         </div>
                         <div class="">
                             <div class="flex items-center gap-1.5">
                                 <div class="">
-                                    <Input type="text" class="max-w-[100px]" v-model="generalTrip.duration_value_day" />
+                                    <Input
+                                        type="text"
+                                        class="max-w-[100px]"
+                                        v-model="generalTrip.duration_value_day"
+                                    />
                                 </div>
 
                                 <div class="">
-                                    <SelectField :lists="duration" valueKey="slug" nameKey="title"
-                                        v-model="generalTrip.duration_type" class="min-w-[100px] w-full" />
-                                    <ValidationError :errors="validationErrors.duration_type" />
+                                    <SelectField
+                                        :lists="duration"
+                                        valueKey="slug"
+                                        nameKey="title"
+                                        v-model="generalTrip.duration_type"
+                                        class="min-w-[100px] w-full"
+                                    />
+                                    <ValidationError
+                                        :errors="validationErrors.duration_type"
+                                    />
                                 </div>
                             </div>
-                            <ValidationError :errors="validationErrors.duration_value_day" class="w-full" />
+                            <ValidationError
+                                :errors="validationErrors.duration_value_day"
+                                class="w-full"
+                            />
                         </div>
                     </div>
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Age Range</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >Age Range</label
+                            >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
-                            <Input type="number"
+                            <Input
+                                type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
-                                :inputPadding="true" v-model="generalTrip.age_range[0]" />
-                            <Slider id="title-size" :tooltips="false" v-model="generalTrip.age_range"></Slider>
-                            <Input type="number"
+                                :inputPadding="true"
+                                v-model="generalTrip.age_range[0]"
+                            />
+                            <Slider
+                                id="title-size"
+                                :tooltips="false"
+                                v-model="generalTrip.age_range"
+                            ></Slider>
+                            <Input
+                                type="number"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                :inputPadding="true" v-model="generalTrip.age_range[1]" />
+                                :inputPadding="true"
+                                v-model="generalTrip.age_range[1]"
+                            />
                         </div>
                     </div>
 
                     <!-- field  -->
-                    <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-100">Destination</label>
+                    <div
+                        class="flex flex-col items-center tablet-md:flex-row gap-4"
+                    >
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                                >Destination</label
+                            >
                         </div>
                         <div class="flex-1 relative">
-                            <button type="button" @click="toggleDropdown"
-                                class="w-full border border-base-20 destinationInput rounded text-left customFocus" :class="generalTrip.destinations.length <= 0
-                                    ? 'p-3'
-                                    : 'p-1'
-                                    ">
-                                <p v-if="generalTrip.destinations.length <= 0" class="text-base-40 text-sm font-normal">
+                            <button
+                                type="button"
+                                @click="toggleDropdown"
+                                class="w-full border border-base-20 destinationInput rounded text-left customFocus"
+                                :class="
+                                    generalTrip.destinations.length <= 0
+                                        ? 'p-3'
+                                        : 'p-1'
+                                "
+                            >
+                                <p
+                                    v-if="generalTrip.destinations.length <= 0"
+                                    class="text-base-40 text-sm font-normal"
+                                >
                                     Choose Destination
                                 </p>
                                 <p v-else class="">
@@ -594,59 +692,103 @@ const saveNote = (note) => {
                                         class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[3px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         v-for="(
                                             destination, index
-                                        ) in generalTrip.destinations" @click="eachHandleDestination">{{ destination }}
-                                        <CrossSvg class="text-base-50 inheritHoverColorWhite w-3 inline-block" />
+                                        ) in generalTrip.destinations"
+                                        @click="eachHandleDestination"
+                                        >{{ destination }}
+                                        <CrossSvg
+                                            class="text-base-50 inheritHoverColorWhite w-3 inline-block"
+                                        />
                                     </span>
                                 </p>
                                 <span
                                     class="absolute transition-all duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
-                                    :class="showDropdown ? 'rotate-0' : 'rotate-180'
-                                        ">
+                                    :class="
+                                        showDropdown ? 'rotate-0' : 'rotate-180'
+                                    "
+                                >
                                     <ChevronDownSvg />
                                 </span>
                             </button>
 
-                            <div v-if="showDropdown"
-                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]">
-                                <div class="" v-for="destination in savedDestinations">
-                                    <div class="flex items-center p-4 hover:bg-gray-50 rounded-t-md" :class="destination.child_destinations
-                                        .length > 0
-                                        ? 'border-b border-base-20'
-                                        : ''
-                                        ">
+                            <div
+                                v-if="showDropdown"
+                                class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]"
+                            >
+                                <div
+                                    class=""
+                                    v-for="destination in savedDestinations"
+                                >
+                                    <div
+                                        class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
+                                        :class="
+                                            destination.child_destinations
+                                                .length > 0
+                                                ? 'border-b border-base-20'
+                                                : ''
+                                        "
+                                    >
                                         <span class="inline-flex items-center">
-                                            <input class="hidden simple-checkbox" type="checkbox" v-model="generalTrip.destinations
-                                                " :value="destination.name" :id="destination.slug" />
-                                            <label :for="destination.slug"
-                                                class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
+                                            <input
+                                                class="hidden simple-checkbox"
+                                                type="checkbox"
+                                                v-model="
+                                                    generalTrip.destinations
+                                                "
+                                                :value="destination.name"
+                                                :id="destination.slug"
+                                            />
+                                            <label
+                                                :for="destination.slug"
+                                                class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                            ></label>
                                         </span>
-                                        <label :for="destination.slug"
-                                            class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
+                                        <label
+                                            :for="destination.slug"
+                                            class="text-base-500 ml-2 text-sm cursor-pointer font-medium"
+                                        >
                                             {{ destination.name }}
                                         </label>
                                     </div>
 
-                                    <div class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md" v-if="destination.child_destinations
-                                        .length > 0
-                                        " v-for="child in destination.child_destinations">
+                                    <div
+                                        class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md"
+                                        v-if="
+                                            destination.child_destinations
+                                                .length > 0
+                                        "
+                                        v-for="child in destination.child_destinations"
+                                    >
                                         <span class="flex items-center">
-                                            <input class="hidden simple-checkbox" type="checkbox" v-model="generalTrip.destinations
-                                                " :value="child.name" :id="child.slug" />
-                                            <label :for="child.slug"
-                                                class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"></label>
+                                            <input
+                                                class="hidden simple-checkbox"
+                                                type="checkbox"
+                                                v-model="
+                                                    generalTrip.destinations
+                                                "
+                                                :value="child.name"
+                                                :id="child.slug"
+                                            />
+                                            <label
+                                                :for="child.slug"
+                                                class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                            ></label>
                                         </span>
-                                        <label :for="child.slug"
-                                            class="text-base-500 ml-2 text-sm cursor-pointer font-medium">
+                                        <label
+                                            :for="child.slug"
+                                            class="text-base-500 ml-2 text-sm cursor-pointer font-medium"
+                                        >
                                             {{ child.name }}
                                         </label>
                                     </div>
                                 </div>
                                 <div
-                                    class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
+                                    class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
+                                >
                                     <button
                                         type="button"
                                         class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                                        @click="toggleDestinationModal">
+                                        @click="toggleDestinationModal"
+                                    >
                                         Add New Destination
                                     </button>
                                 </div>
@@ -656,61 +798,105 @@ const saveNote = (note) => {
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Activities</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >Activities</label
+                            >
                         </div>
                         <div class="flex-1">
-                            <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable
-                                selectOnTab multiple placeholder="select trip activities">
+                            <v-select
+                                class="w-full"
+                                v-model="generalTrip.activities"
+                                :options="activitiesData"
+                                clearable
+                                selectOnTab
+                                multiple
+                                placeholder="select trip activities"
+                            >
                                 <template #list-footer>
                                     <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
+                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
+                                    >
                                         <button
                                             type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                                            @click="toggleActivityModal">
+                                            @click="toggleActivityModal"
+                                        >
                                             Add New Actitvity
                                         </button>
                                     </div>
                                 </template>
                             </v-select>
-                            <ValidationError :errors="validationErrors.activities" />
+                            <ValidationError
+                                :errors="validationErrors.activities"
+                            />
                         </div>
                     </div>
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">Difficulty Level</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                                >Difficulty Level</label
+                            >
                         </div>
                         <div class="flex-1">
-                            <v-select class="w-full" v-model="generalTrip.difficulty_level" :options="difficultyLevelsData"
-                                clearable selectOnTab placeholder="Select difficulty level">
+                            <v-select
+                                class="w-full"
+                                v-model="generalTrip.difficulty_level"
+                                :options="difficultyLevelsData"
+                                clearable
+                                selectOnTab
+                                placeholder="Select difficulty level"
+                            >
                                 <template #list-footer>
-
                                     <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white  w-full">
+                                        class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full"
+                                    >
                                         <button
                                             type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                                            @click="toggleDifficultyModal">
+                                            @click="toggleDifficultyModal"
+                                        >
                                             Add New Difficulty Level
                                         </button>
                                     </div>
                                 </template>
                             </v-select>
-                            <ValidationError :errors="validationErrors.difficulty_level" />
+                            <ValidationError
+                                :errors="validationErrors.difficulty_level"
+                            />
                         </div>
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-500">
-                                Video URL</label>
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-500"
+                            >
+                                Video URL</label
+                            >
                         </div>
                         <div class="flex-1">
-                            <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url"
-                                class="w-full" />
-                            <ValidationError :errors="validationErrors.video_url" />
+                            <Input
+                                type="url"
+                                placeholder="Paste your link here..."
+                                v-model="generalTrip.video_url"
+                                class="w-full"
+                            />
+                            <ValidationError
+                                :errors="validationErrors.video_url"
+                            />
                         </div>
                     </div>
                 </div>
@@ -728,7 +914,7 @@ const saveNote = (note) => {
                                 Add Gallery</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg/>
+                                <HelpToolSvg />
                             </span>
                         </div>
                         <div class="mt-4">
@@ -738,22 +924,29 @@ const saveNote = (note) => {
                                 <span
                                     class="inline-block text-center text-primary-100"
                                 >
-                                    <UploadSvg/>
+                                    <UploadSvg />
                                 </span>
                                 <p class="text-sm">
                                     <span
                                         @click="toggleImageModalGeneral"
                                         class="font-semibold text-primary-100"
-                                    >Open Image Gallery</span>
+                                        >Open Image Gallery</span
+                                    >
                                 </p>
                             </div>
                         </div>
                         <div
                             class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                            v-if="generalTrip.selectedImages && generalTrip.selectedImages.length > 0"
+                            v-if="
+                                generalTrip.selectedImages &&
+                                generalTrip.selectedImages.length > 0
+                            "
                         >
                             <div
-                                v-for="(selectedImage, index) in generalTrip.selectedImages" :key="index"
+                                v-for="(
+                                    selectedImage, index
+                                ) in generalTrip.selectedImages"
+                                :key="index"
                                 class="w-[82px] h-[82px] mx-auto relative"
                             >
                                 <img
@@ -765,7 +958,7 @@ const saveNote = (note) => {
                                     @click="() => removeSelectedImage(index)"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg/>
+                                    <DeleteSvg />
                                 </button>
                             </div>
                         </div>
@@ -775,62 +968,86 @@ const saveNote = (note) => {
         </div>
 
         <div class="mt-6 inline-flex items-center gap-1.5">
-            <label for="email_address" class="text-sm font-semibold text-base-500">
-                Description</label>
+            <label
+                for="email_address"
+                class="text-sm font-semibold text-base-500"
+            >
+                Description</label
+            >
         </div>
 
-
-
         <!-- <Input
-                type="text"
-                class="w-full min-h-[253px]"
-                v-model="generalTrip.description"
-            /> -->
-        <div class="border-t border-b border-base-20 mt-4  p-6 min-h-[230px]">
-            <Editor :note="generalTrip.description" class="" @save-note="saveNote" />
+            type="text"
+            class="w-full min-h-[253px]"
+            v-model="generalTrip.description"
+        /> -->
+        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px]">
+            <Editor
+                :note="generalTrip.description"
+                class=""
+                @save-note="saveNote"
+            />
         </div>
         <ValidationError :errors="validationErrors.description" />
 
         <Button classes="py-[7px] px-6 inline-flex mt-8" button-type="submit">
             Save & Continue
         </Button>
-
     </form>
 
-    <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
+    <Modal
+        v-if="newDestinationModal"
+        title="Add New Destinations"
+        @closeModal="closeModal"
+    >
         <form @submit.prevent="createDestination">
             <div class="mt-4 border-t border-base-20"></div>
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="name" class="text-sm font-semibold text-base-500">
-                            Name</label>
+                        <label
+                            for="name"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Name</label
+                        >
                     </div>
                     <div class="flex-1">
-                        <Input type="text" placeholder="Enter Destination Name" class="w-full"
-                            v-model="destinationFormData.name" />
+                        <Input
+                            type="text"
+                            placeholder="Enter Destination Name"
+                            class="w-full"
+                            v-model="destinationFormData.name"
+                        />
                     </div>
                 </div>
 
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="parent_dest" class="text-sm font-semibold text-base-500">
-                            Select Parent</label>
+                        <label
+                            for="parent_dest"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Select Parent</label
+                        >
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
-                        <v-select class="w-full" v-model="destinationFormData.parent_id" :options="parentDestinations" clearable
-                                selectOnTab  placeholder="__Select Parent Destination__">
-                            </v-select>
+                        <v-select
+                            class="w-full"
+                            v-model="destinationFormData.parent_id"
+                            :options="parentDestinations"
+                            clearable
+                            selectOnTab
+                            placeholder="__Select Parent Destination__"
+                        >
+                        </v-select>
                     </div>
                 </div>
 
                 <div class="">
-                    <Button type="submit"
-                            class="px-4 py-2 ">
-                        Add
-                    </Button>
+                    <Button type="submit" class="px-4 py-2"> Add </Button>
                 </div>
             </div>
         </form>
@@ -838,35 +1055,53 @@ const saveNote = (note) => {
 
     <!--    Activity-->
 
-    <Modal v-if="newActivityModal" title="Add New Activity" @closeModal="closeModal">
+    <Modal
+        v-if="newActivityModal"
+        title="Add New Activity"
+        @closeModal="closeModal"
+    >
         <form @submit.prevent="createActivity">
             <div class="mt-4 border-t border-base-20"></div>
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                        <label for="email_address" class="text-sm font-semibold text-base-500">
-                            Name</label>
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                        >
+                            Name</label
+                        >
                     </div>
                     <div class="flex-1">
-                        <Input type="text" placeholder="Enter Activity Name" class="w-full"
-                            v-model="activityFormData.name" />
-                        <ValidationError :errors="activityValidationErrors.name" />
+                        <Input
+                            type="text"
+                            placeholder="Enter Activity Name"
+                            class="w-full"
+                            v-model="activityFormData.name"
+                        />
+                        <ValidationError
+                            :errors="activityValidationErrors.name"
+                        />
                     </div>
                 </div>
 
                 <div class="flex gap-4">
-                    <Button type="submit"
-                        class="px-4 py-2 ">
-                        Add
-                    </Button>
+                    <Button type="submit" class="px-4 py-2"> Add </Button>
                 </div>
             </div>
         </form>
     </Modal>
     <!-- Difficulty Modal -->
-    <Modal v-if="newDifficultyModal" title="Add New Difficulty" @close-modal="closeModal">
-        <DifficultyCreateModal @save-modal="saveDifficulty" @close-modal="closeModal"></DifficultyCreateModal>
+    <Modal
+        v-if="newDifficultyModal"
+        title="Add New Difficulty"
+        @close-modal="closeModal"
+    >
+        <DifficultyCreateModal
+            @save-modal="saveDifficulty"
+            @close-modal="closeModal"
+        ></DifficultyCreateModal>
     </Modal>
 
     <!--    Image Modal -->
@@ -886,45 +1121,66 @@ const saveNote = (note) => {
                             ref="fileInput"
                             id="gallery-upload"
                             accept="image/*"
-                            style="display: none;"
+                            style="display: none"
                             multiple
                             @change="previewImages"
                         />
                         <label for="gallery-upload">
-                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                <span class="inline-block text-center text-primary-100">
-                                    <UploadSvg/>
+                            <div
+                                class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                            >
+                                <span
+                                    class="inline-block text-center text-primary-100"
+                                >
+                                    <UploadSvg />
                                 </span>
                                 <p class="text-sm mt-3">
-                                    <span class="font-semibold text-primary-100">Click to upload</span>
+                                    <span class="font-semibold text-primary-100"
+                                        >Click to upload</span
+                                    >
                                     or drag and drop
                                 </p>
-                                <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                <p class="text-xs mt-1">
+                                    PNG, JPG, Max upload size 2MB.
+                                </p>
                             </div>
                         </label>
                     </div>
 
                     <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                        <div v-for="(url,index) in imageUrls" :key="url" class="w-[82px] h-[82px] mx-auto relative w-full">
-                            <img class="rounded-full w-full h-full object-cover" :src="url" alt="Preview" width="100" height="100px">
+                        <div
+                            v-for="(url, index) in imageUrls"
+                            :key="url"
+                            class="w-[82px] h-[82px] mx-auto relative w-full"
+                        >
+                            <img
+                                class="rounded-full w-full h-full object-cover"
+                                :src="url"
+                                alt="Preview"
+                                width="100"
+                                height="100px"
+                            />
                             <button
                                 type="button"
                                 @click="removeUploadedImageGeneral(index)"
                                 class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                             >
-                                <DeleteSvg/>
+                                <DeleteSvg />
                             </button>
                         </div>
 
                         <span
                             class="text-alert-red text-sm flex items-start my-2"
-                            v-for="(errors, index, position) in validationErrors.images" :key="index"
+                            v-for="(
+                                errors, index, position
+                            ) in validationErrors.images"
+                            :key="index"
                         >
                             <span v-for="error in errors" :key="error">
                                 <span class="inline-block mr-2 align-middle">
-                                     <ErrorSvg/>
+                                    <ErrorSvg />
                                 </span>
-                                 {{ error }}
+                                {{ error }}
                             </span>
                         </span>
                     </div>
@@ -935,18 +1191,31 @@ const saveNote = (note) => {
                 Upload Image
             </Button>
         </form>
-        <hr>
+        <hr />
 
         <template v-if="images.length > 0">
             <div v-for="(image, key) in images" :key="key">
-                <input type="checkbox" :id="image.id" :value="image"
-                       :checked="Array.isArray(generalTrip.selectedImages) && generalTrip.selectedImages.map(img => img.id).includes(image.id)"
-                       @change="updateSelectedImages(image)"/>
+                <input
+                    type="checkbox"
+                    :id="image.id"
+                    :value="image"
+                    :checked="
+                        Array.isArray(generalTrip.selectedImages) &&
+                        generalTrip.selectedImages
+                            .map((img) => img.id)
+                            .includes(image.id)
+                    "
+                    @change="updateSelectedImages(image)"
+                />
                 <label :for="image.id">
-                    <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                    <img
+                        :src="image.path"
+                        :alt="key"
+                        height="100px"
+                        width="100px"
+                    />
                 </label>
             </div>
         </template>
-
     </Modal>
 </template>
