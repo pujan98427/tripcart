@@ -128,7 +128,7 @@ function savePricing(): void {
     }
 
     useTrip
-        .savePricing(discounts.value[0])
+        .savePricing()
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             emits('saved', 'DateSetting');
