@@ -11,11 +11,12 @@ use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
+    public function tripDetailTest()
+    {
+        return view('frontend.trip_detail');
+    }
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
-        Log::info($domain);
-        Log::info($trip_url);
-        Log::info($slug);
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
@@ -32,7 +33,5 @@ class TripFrontController extends Controller
         } else {
             return 404;
         }
-
-        return view('frontend.trip_detail');
     }
 }
