@@ -21,7 +21,8 @@ class TripSingleResource extends JsonResource
             'duration_value_day' => $this->duration_value_day,
             'duration_type' => $this->duration_type,
             'age_range' => $this->age_range ?? [0, 0],
-            'destinations' => [],
+            'difficulty_level' => ['id' => $this->difficulty_level_id, 'slug' => $this->difficulty_level->slug, 'label' => $this->difficulty_level->title],
+            'destinations' => $this->destinations ? $this->destinations->pluck('name')->toArray() : [],
             'activities' => $this->activities->map(function ($activity) {
                 return [
                     'id' => $activity->id,
@@ -29,15 +30,15 @@ class TripSingleResource extends JsonResource
                 ];
             }),
             'video_url' => $this->video_url,
-            'description' => $this->description,
+            'description' => json_decode($this->description),
             'itinerary_title' => $this->itinerary_title,
             'is_active' => $this->is_active,
-            'selectedImages' => $this->galleries()->get()->map((function ($image) {
+            'selectedImages' => $this->galleries ? $this->galleries()->get()->map((function ($image) {
                 return [
                     'id' => $image->id,
                     'path' => GalleryService::getFullImagePath($image->image)
                 ];
-            })),
+            })) : null,
         ];
     }
 }
