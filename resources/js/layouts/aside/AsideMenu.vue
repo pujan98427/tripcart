@@ -6,6 +6,7 @@ import BookingSvg from '@/svgs/BookingSvg.vue';
 import DashboardSvg from '@/svgs/DashboardSvg.vue';
 import DestinationSvg from '@/svgs/DestinationSvg.vue';
 import IntegrationSvg from '@/svgs/IntegrationSvg.vue';
+import MediaSvg from '@/svgs/MediaSvg.vue';
 import SettingSvg from '@/svgs/SettingSvg.vue';
 import SiteSettingsSvg from '@/svgs/SiteSettingsSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
@@ -129,7 +130,7 @@ const model = ref([
             },
             {
                 label: 'User Gallery',
-                icon: DashboardSvg,
+                icon: MediaSvg,
                 to: '/user-gallery',
             },
         ],
