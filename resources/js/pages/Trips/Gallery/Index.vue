@@ -32,6 +32,7 @@ const images = ref<Array<any>>([]);
 const imageId = ref(null);
 
 interface formDataInterface {
+    id: number | null;
     title: string;
     caption: string;
 }
@@ -55,6 +56,7 @@ const ValidationErrors = ref<ValidationErrorsInterface>({
 });
 
 const formData = ref<formDataInterface>({
+    id: null,
     title: '',
     caption: '',
 });
@@ -80,6 +82,7 @@ const deleteImageFromGallery = (imageId): void => {
         .delete(`/api/v1/gallery/delete-image/${imageId}`)
         .then((response: AxiosResponse) => {
             getGalleryImages();
+            toggleImageModal();
             toast.success('Image deleted successfully');
         })
         .catch((error: AxiosError) => {
@@ -198,13 +201,11 @@ const getGalleryImages = () => {
                                 class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30" @click="toggleModalGallery(image)">
                                 <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
                                     <CheckBox />
-                                   
+
                                 </div>
                                 <div class="p-2">
                                     <img :src="image.path" :alt="key" width="172px" height="172px" class="  rounded-lg " />
                                 </div>
-
-
                             </li>
                         </ul>
 
@@ -256,12 +257,11 @@ const getGalleryImages = () => {
 
                             <div class="flex items-center gap-4 mt-8">
                                 <Button classes="py-[7px] px-6 inline-flex " type="submit">Save</Button>
-                               
-                                        <ButtonOutline @click="deleteImageFromGallery(image.id)"
-                                            class="py-[7px] px-6"
-                                        >
-                                            Delete
-                                        </ButtonOutline>
+                                    <ButtonOutline @click="deleteImageFromGallery(imageId)"
+                                        class="py-[7px] px-6"
+                                    >
+                                        Delete
+                                    </ButtonOutline>
                             </div>
                         </div>
                     </form>
