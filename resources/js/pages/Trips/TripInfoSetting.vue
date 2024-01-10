@@ -67,7 +67,7 @@ function save(): void {
     useTrip
         .saveInfo()
         .then((response) => {
-            toast.success(response.data.message);
+            toast.success('Infos saved successfully');
             emits('saved', 'TripMapSetting');
         })
         .catch((error) => {
