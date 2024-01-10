@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('trip_prices', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('trip_id');
-            $table->string('label')->default('Adult');
+            $table->unsignedBigInteger('trip_price_category_id');
             $table->string('selling_price')->nullable();
             $table->string('selling_type')->default(\App\Enums\SellingType::PER_PERSON->value);
             $table->string('crossed_price')->nullable();
@@ -23,6 +23,7 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->foreign('trip_id')->references('id')->on('trips')->onDelete('cascade');
+            $table->foreign('trip_price_category_id')->references('id')->on('trip_price_categories')->cascadeOnDelete();
         });
     }
 
