@@ -97,9 +97,10 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Map
      */
     const map = ref({
+        id: '',
         title: '',
         iframe: '',
-        is_image: false,
+        map_type: 'iframe',
         selectedImage: null,
         originalImageId: null,
     });
@@ -134,17 +135,14 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const pricing = ref([]);
 
-    function savePricing(discounts) {
+    function savePricing() {
         return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/api/v1/trip/${oldSlug.value}/prices`, {
+            axios
+                .post(`/api/v1/trip/${oldSlug.value}/prices`, {
                     pricing: pricing.value,
-                });
-
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
+                })
+                .then((response) => resolve(response))
+                .catch((error) => reject(error));
         });
     }
 
@@ -222,9 +220,10 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         map.value = {
+            id: '',
             title: '',
             iframe: '',
-            is_image: false,
+            map_type: 'iframe',
             selectedImage: null,
             originalImageId: null,
         };

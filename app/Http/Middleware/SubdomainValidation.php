@@ -6,7 +6,6 @@ use App\Models\Agency;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -25,7 +24,6 @@ class SubdomainValidation
             $available_domains = Agency::pluck('domain')->toArray();
             Cache::put('available_domains', $available_domains);
         }
-        Log::info($available_domains);
         $domain = $request->route('account');
         if (in_array($domain, $available_domains)) {
             return $next($request);

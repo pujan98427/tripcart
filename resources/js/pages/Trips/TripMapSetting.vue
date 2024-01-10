@@ -51,8 +51,8 @@ const createMapSetting = (): void => {
     const form = new FormData();
     form.append('_method', 'PUT');
     form.append('title', map.value.title);
-    form.append('iframe', map.value.iframe);
-    form.append('is_image', map.value.is_image);
+    form.append('iframe', map.value.iframe ?? '');
+    form.append('map_type', map.value.map_type);
     form.append('gallery_id', map.value.selectedImage?.id ?? '');
 
     if (map.value.originalImageId && map.value.originalImageId != map.value.selectedImage?.id) {
@@ -98,10 +98,6 @@ const fetchTripMap = (): void => {
             // @ts-expect-error
             console.log(error);
         });
-};
-
-const toggleCheckbox = (): void => {
-    map.value.is_image = !map.value.is_image;
 };
 
 /**
@@ -202,7 +198,7 @@ function toggleImageModalMap() {
                             <RadioToggle
                                 class="gap-3"
                                 name="map_type"
-                                v-model="map.is_image"
+                                v-model="map.map_type"
                                 value="image"
                                 label="Map Image"
                             >
@@ -263,7 +259,7 @@ function toggleImageModalMap() {
                         >
                             <RadioToggle
                                 name="map_type"
-                                v-model="map.is_image"
+                                v-model="map.map_type"
                                 value="iframe"
                                 class="gap-3 font-semibold text-sm"
                                 label="Map Iframe"

@@ -209,7 +209,7 @@ const getButtonLabel = (itinerary) => {
 };
 
 function updateDescription(index: string | number, data: object) {
-    itinerariesList.value[index].description = data;
+    itinerariesList.value[index].description = JSON.stringify(data);
 }
 
 /**

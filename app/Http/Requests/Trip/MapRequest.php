@@ -16,15 +16,8 @@ class MapRequest extends FormRequest
         return [
             'title' => ['nullable', 'string'],
             'iframe' => ['nullable', 'string'],
-            'is_image' => ['nullable'],
+            'map_type' => ['nullable'],
             'gallery_id' => ['nullable', 'exists:galleries,id'],
         ];
-    }
-
-    public function prepareForValidation(): void
-    {
-        $this->merge([
-            'is_image' => filter_var($this->input('is_image'), FILTER_VALIDATE_BOOLEAN)
-        ]);
     }
 }
