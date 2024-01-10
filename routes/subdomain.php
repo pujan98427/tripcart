@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Controllers\Organization\HomeController;
 use App\Http\Middleware\SubdomainValidation;
 use Illuminate\Support\Facades\Route;
@@ -13,4 +14,5 @@ use Illuminate\Support\Facades\Route;
 $domain = env('HOSTING_DOMAIN');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
+    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
 })->middleware(SubdomainValidation::class);
