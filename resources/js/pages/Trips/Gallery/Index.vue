@@ -17,13 +17,14 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
+import TableLoader from '@/components/TableLoader.vue';
 
 import axios, { AxiosError, AxiosResponse } from "axios";
 
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
-
+const loading = ref(true);
 onMounted(() => {
     getGalleryImages();
 });
@@ -127,6 +128,9 @@ const getGalleryImages = () => {
         .catch((error) => {
             // @ts-expect-error
             toast.error("Unable to fetch gallery images");
+        })
+        .finally(() => {
+            loading.value=false
         });
 }
 
@@ -194,9 +198,11 @@ const getGalleryImages = () => {
                         </Button>
                         <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
                     </form>
-                    <template v-if="images.length > 0">
-
-                        <ul class="flex flex-wrap gap-4 mt-16">
+                    <div class="mt-8 " v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                        <ul class="flex flex-wrap gap-4 mt-16"  v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
                                 class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30" @click="toggleModalGallery(image)">
                                 <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
