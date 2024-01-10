@@ -104,7 +104,7 @@ export default [
     {
         path: '/trips/edit/:slug',
         name: 'trips-edit',
-        component: importFromTrips('TripGeneralSetting'),
+        component: importFromTrips('Edit'),
         meta: {
             title: 'Edit Trips',
         },

@@ -8,6 +8,7 @@ import SelectField from '@/components/SelectField.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
 import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
+import { useAuthStore } from '@/store/useAuthStore.js';
 import { useTripStore } from '@/store/useTripStore';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
@@ -25,7 +26,6 @@ import { onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
-import { useAuthStore } from '@/store/useAuthStore.js';
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -53,8 +53,8 @@ const isReadonly = ref(true);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 
-import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
 
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
@@ -69,15 +69,19 @@ const {
 } = useGalleryFunctions();
 
 onMounted(() => {
+    tripStore.setOldSlug(route.params.slug);
+    generalTrip.slug = route.params.slug;
     getDurations();
     getActivities();
     getDifficultyLevels();
     getParentAndChildDestinations();
     fetchSeo();
     if (tripStore.getOldSlug == '') {
+        console.log('Creating static');
         createInitialTrip();
-    }else{
-       // fetchTripData();
+    } else {
+        console.log('loading');
+        fetchTripData();
     }
     fetchParentDestinations();
     tripStore.fetchCategories(true);
@@ -164,14 +168,15 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
 });
 
 const fetchTripData = () => {
-    axios.get(`/api/v1/trips/${generalTrip.slug}`)
+    axios
+        .get(`/api/v1/trips/${generalTrip.slug}`)
         .then((response: AxiosResponse) => {
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
             toast.error('Unable to fetch trip data');
         });
-}
+};
 
 const getDurations = () => {
     axios
@@ -1147,36 +1152,46 @@ const saveNote = (note) => {
                         </label>
                     </div>
 
-                        <template v-if="imageUrls.length > 0">
-                            <ul class="flex flex-wrap gap-4 mt-4 ">
-                                <li v-for="(url, index) in imageUrls" :key="url"
-                                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                                    <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
-                                         width="172px" height="172px">
-                                    <button type="button" @click="removeUploadedImageGeneral(index)"
-                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                        <DeleteSvg/>
-                                    </button>
-                                </li>
+                    <template v-if="imageUrls.length > 0">
+                        <ul class="flex flex-wrap gap-4 mt-4">
+                            <li
+                                v-for="(url, index) in imageUrls"
+                                :key="url"
+                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
+                            >
+                                <img
+                                    class="w-full rounded-lg h-full object-cover"
+                                    :src="url"
+                                    alt="Preview"
+                                    width="172px"
+                                    height="172px"
+                                />
+                                <button
+                                    type="button"
+                                    @click="removeUploadedImageGeneral(index)"
+                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                >
+                                    <DeleteSvg />
+                                </button>
+                            </li>
+                        </ul>
+                    </template>
 
-                            </ul>
-                        </template>
-
-                        <span
-                            class="text-alert-red text-sm flex items-start my-2"
-                            v-for="(
-                                errors, index, position
-                            ) in validationErrors.images"
-                            :key="index"
-                        >
-                            <span v-for="error in errors" :key="error">
-                                <span class="inline-block mr-2 align-middle">
-                                    <ErrorSvg />
-                                </span>
-                                {{ error }}
+                    <span
+                        class="text-alert-red text-sm flex items-start my-2"
+                        v-for="(
+                            errors, index, position
+                        ) in validationErrors.images"
+                        :key="index"
+                    >
+                        <span v-for="error in errors" :key="error">
+                            <span class="inline-block mr-2 align-middle">
+                                <ErrorSvg />
                             </span>
+                            {{ error }}
                         </span>
-                    </div>
+                    </span>
+                </div>
             </div>
 
             <Button type="submit" classes="py-[7px] px-6 my-2">
@@ -1185,7 +1200,7 @@ const saveNote = (note) => {
         </form>
         <hr />
 
-<!--       <template v-if="images.length > 0">
+        <!--       <template v-if="images.length > 0">
             <div v-for="(image, key) in images" :key="key">
                 <input
                     type="checkbox"
@@ -1211,15 +1226,34 @@ const saveNote = (note) => {
         </template>-->
 
         <template v-if="images.length > 0">
-            <ul class="flex flex-wrap gap-4 mt-4 ">
-                <li v-for="(image, index) in images" :key="image"
-                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                         <input type="checkbox" :id="image.id" :value="image" :checked="Array.isArray(generalTrip.selectedImages) && generalTrip.selectedImages.map((img) => img.id).includes(image.id)"
-                                @change="updateSelectedImages(image)"/>
+            <ul class="flex flex-wrap gap-4 mt-4">
+                <li
+                    v-for="(image, index) in images"
+                    :key="image"
+                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
+                >
+                    <input
+                        type="checkbox"
+                        :id="image.id"
+                        :value="image"
+                        :checked="
+                            Array.isArray(generalTrip.selectedImages) &&
+                            generalTrip.selectedImages
+                                .map((img) => img.id)
+                                .includes(image.id)
+                        "
+                        @change="updateSelectedImages(image)"
+                    />
 
-                        <label :for="image.id">
-                            <img :src="image.path" :alt="index" class=" w-full rounded-lg h-full object-cover" width="172px" height="172px"/>
-                        </label>
+                    <label :for="image.id">
+                        <img
+                            :src="image.path"
+                            :alt="index"
+                            class="w-full rounded-lg h-full object-cover"
+                            width="172px"
+                            height="172px"
+                        />
+                    </label>
                 </li>
             </ul>
         </template>
