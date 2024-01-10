@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Trip;
 
-use App\Rules\EditorJsRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ItineraryRequest extends FormRequest
@@ -21,7 +20,7 @@ class ItineraryRequest extends FormRequest
         foreach ($itineraries as $key => $itinerary) {
             $rules["itineraries.{$key}.day"] = 'nullable|string|max:255';
             $rules["itineraries.{$key}.title"] = 'nullable|string|max:255';
-            $rules["itineraries.{$key}.description"] = ['nullable', new EditorJsRule()];
+            $rules["itineraries.{$key}.description"] = ['nullable'];
             $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
             $rules["itineraries.{$key}.meals"] = 'nullable|array';
             $rules["itineraries.{$key}.selectedImages"] = 'nullable|array';

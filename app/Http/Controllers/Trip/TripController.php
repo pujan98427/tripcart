@@ -53,19 +53,6 @@ class TripController extends Controller
         ], 200);
     }
 
-    public function store(TripRequest $request): JsonResponse
-    {
-        $validatedData = $request->validated();
-
-        try {
-            auth()->user()?->trips()->create($validatedData);
-
-            return ApiResponse::created('Created successfully');
-        } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
-        }
-    }
-
     public function update(TripRequest $request, Trip $trip): JsonResponse
     {
         $validatedData = $request->validated();
@@ -121,10 +108,11 @@ class TripController extends Controller
             }
 
             if ($request->has('difficulty_level')) {
-                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->whereUserId(auth()->user()->id)->first()) {
+                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->whereUserId(auth()->id())->first()) {
                     $validatedData['difficulty_level_id'] = $difficulty->id;
                 }
             }
+            $validatedData['initial_factory'] = false;
             $trip->update($validatedData);
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {

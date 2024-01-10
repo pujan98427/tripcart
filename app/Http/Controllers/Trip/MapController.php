@@ -41,7 +41,7 @@ class MapController extends Controller
 
     public function getTripMap(string $tripSlug): JsonResponse
     {
-        $trip = Trip::with(['map', 'map.media'])->whereSlug($tripSlug)->first();
+        $trip = Trip::with(['map'])->whereUserId(auth()->id())->whereSlug($tripSlug)->first();
 
         return ApiResponse::success([
             'map' => new TripMapSingleResource($trip->map)
