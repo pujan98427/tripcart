@@ -97,9 +97,10 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Map
      */
     const map = ref({
+        id: '',
         title: '',
         iframe: '',
-        is_image: false,
+        map_type: 'iframe',
         selectedImage: null,
         originalImageId: null,
     });
@@ -222,9 +223,10 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         map.value = {
+            id: '',
             title: '',
             iframe: '',
-            is_image: false,
+            map_type: 'iframe',
             selectedImage: null,
             originalImageId: null,
         };

@@ -69,6 +69,8 @@ onMounted(() => {
     fetchSeo();
     if (tripStore.getOldSlug == '') {
         createInitialTrip();
+    }else{
+       // fetchTripData();
     }
     fetchParentDestinations();
 });
@@ -152,6 +154,17 @@ const activityFormData = ref<createActivityInterface>({
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
     name: [],
 });
+
+const fetchTripData = () => {
+    axios.get(`/api/v1/trips/${generalTrip.slug}`)
+        .then((response: AxiosResponse) => {
+            generalTrip.value = response.data.data.trip;
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Unable to fetch trip data');
+        });
+}
+
 const getDurations = () => {
     axios
         .get('/api/v1/get-durations')
@@ -264,7 +277,6 @@ const updateTrip = async (): Promise<void> => {
             method: 'POST',
             url: url,
             data: form,
-            headers: { 'Content-Type': 'multipart/form-data' },
         })
             .then((response: AxiosResponse) => {
                 const message = tripStore.isInitialTrip
