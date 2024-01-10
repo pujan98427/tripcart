@@ -31,4 +31,9 @@ class TripFrontController extends Controller
 
         return view('frontend.trip_detail');
     }
+
+    public function tripDetailPageTest()
+    {
+        return view('frontend.trip_detail');
+    }
 }
