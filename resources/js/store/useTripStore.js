@@ -249,6 +249,21 @@ export const useTripStore = defineStore('useTripStore', () => {
         dates.value.info.length = 0;
     }
 
+    const priceCategories = ref([]);
+
+    function fetchCategories(immediate = false) {
+        if (immediate || priceCategories.value.length < 1) {
+            axios
+                .get('/api/v1/travel/swift/price-categories')
+                .then((response) => {
+                    priceCategories.value = response.data.data;
+                })
+                .catch((error) => {
+                    console.log(error);
+                });
+        }
+    }
+
     return {
         isInitialTrip,
         setInitialTripSaved,
@@ -270,6 +285,8 @@ export const useTripStore = defineStore('useTripStore', () => {
         saveInfo,
         fetchInfos,
         dates,
+        priceCategories,
+        fetchCategories,
         $reset,
     };
 });

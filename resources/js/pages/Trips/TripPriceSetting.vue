@@ -21,8 +21,6 @@ const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
 
-const discountIndex = ref<number>(0);
-
 /**
  * Price category
  */
@@ -31,18 +29,9 @@ interface PriceCategoryInterface {
     slug: string;
 }
 
-const categories = ref<Array<PriceCategoryInterface>>([]);
-
 function fetchPriceCategory(): void {
-    axios
-        .get('/api/v1/travel/swift/price-categories')
-        .then((response: AxiosResponse) => {
-            categories.value = response.data.data;
-            populatePriceAndDiscount();
-        })
-        .catch((error: AxiosError) => {
-            toast.error('Price category not found');
-        });
+    useTrip.fetchCategories();
+    populatePriceAndDiscount();
 }
 
 /**
@@ -85,12 +74,14 @@ const priceError = ref<PriceErrorInterface>({});
 
 const {
     pricing,
+    priceCategories,
 }: {
     pricing: Array<PricingInterface>;
+    priceCategories: Array<PriceCategoryInterface>;
 } = storeToRefs(useTrip);
 
 function populatePriceAndDiscount(): void {
-    categories.value.forEach((category) => {
+    priceCategories.value.forEach((category) => {
         pricing.value.push({
             for: category.slug,
             sellingPrice: 0,
@@ -189,10 +180,10 @@ function updateDiscounts(
         </div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
-            <template v-if="categories.length">
+            <template v-if="priceCategories.length">
                 <div
                     class="flex items-start gap-4"
-                    v-for="(category, index) in categories"
+                    v-for="(category, index) in priceCategories"
                     :key="category.slug"
                 >
                     <div
