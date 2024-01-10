@@ -71,7 +71,7 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
-            if($request->has('destinations')) {
+            if($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);
 
                 $destinationIds = [];
