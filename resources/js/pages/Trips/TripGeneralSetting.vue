@@ -244,7 +244,7 @@ const updateTrip = async (): Promise<void> => {
         form.append('slug', generalTrip.value.slug);
         form.append('duration_type', generalTrip.value.duration_type);
         form.append('duration_value_day', generalTrip.value.duration_value_day);
-        form.append('description', generalTrip.value.description);
+        form.append('description', JSON.stringify(generalTrip.value.description));
         form.append('video_url', generalTrip.value.video_url);
         form.append(
             'difficulty_level',
