@@ -404,7 +404,7 @@ const saveNote = (note) => {
                                     </div>
                                 </div>
 
-                                <Button type="submit" classes="py-[7px] px-6 my-2">
+                                <Button type="submit" classes="py-[7px] px-6 my-2" v-if="imageUrls.length > 0">
                                     Upload Image
                                 </Button>
                             </form>
@@ -412,29 +412,16 @@ const saveNote = (note) => {
 
                             <template v-if="images.length > 0">
                                 <ul class="flex flex-wrap gap-4 mt-4 ">
-                                <div v-for="(image, key) in images" :key="key">
-                                    <input type="radio" :id="image.id" :value="image" v-model="selectedImage"/>
+                                <li v-for="(image, key) in images" :key="key" class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                    <div class="absolute top-0 left-0 p-4">
+                                        <input type="radio" :id="image.id" :value="image" v-model="selectedImage" class="openInput"/>
+                                    </div>
                                     <label :for="image.id">
-                                        <img :src="image.path" :alt="key" height="100px" width="100px"/>
+                                        <img :src="image.path" :alt="key" class=" w-full rounded-lg h-full object-cover"/>
                                     </label>
-                                </div>
+                                </li>
                                 </ul>
                             </template>
-
-<!--                            <template v-if="imageUrls.length > 0">
-                                <ul class="flex flex-wrap gap-4 mt-4 ">
-                                    <li v-for="(url, index) in images" :key="key"
-                                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                                        <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
-                                             width="172px" height="172px">
-                                        <button type="button" @click="removeUploadedImageIndex(index)"
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                            <DeleteSvg />
-                                        </button>
-                                    </li>
-
-                                </ul>
-                            </template>-->
 
                         </Modal>
                     </div>
