@@ -8,6 +8,15 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+function handleNewExtraService() {
+    router.push({
+        name: 'trip-extra-services-create',
+    });
+}
+
 </script>
 
 <template>
@@ -19,7 +28,7 @@ import EditSvg from '@/svgs/EditSvg.vue';
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
                         <h2 class="text-2xl text-base-90">Extra Services</h2>
-                        <Button class="py-[11px] gap-2 inline-flex  px-6   text-sm" >
+                        <Button class="py-[11px] gap-2 inline-flex  px-6   text-sm" @click="handleNewExtraService">
                             <span>
                                 <AddSvg />
                             </span>
