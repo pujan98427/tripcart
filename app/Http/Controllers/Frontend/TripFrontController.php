@@ -7,10 +7,11 @@ use App\Models\Agency;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
-    public function tripDetail(Request $request, $trip_url, $slug)
+    public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
@@ -28,8 +29,6 @@ class TripFrontController extends Controller
         } else {
             return 404;
         }
-
-        return view('frontend.trip_detail');
     }
 
     public function tripDetailPageTest()
