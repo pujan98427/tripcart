@@ -14,7 +14,7 @@ class TripPrice extends Model
 
     protected $fillable = [
         'trip_id',
-        'label',
+        'trip_price_category_id',
         'selling_price',
         'selling_type',
         'crossed_price',

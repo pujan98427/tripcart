@@ -169,7 +169,7 @@ export default [
     },
     {
         path: '/trip/settings/extra-services/create',
-        name: 'trip-extra-services',
+        name: 'trip-extra-services-create',
         component: importFromTripsSettingDir('ExtraServices', 'Create'),
         meta: {
             title: 'Extra Services',
