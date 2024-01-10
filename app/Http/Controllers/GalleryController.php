@@ -10,6 +10,7 @@ use App\Models\Gallery;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class GalleryController extends Controller
@@ -49,6 +50,12 @@ class GalleryController extends Controller
             'caption' => $request->caption
         ]);
 
+        return ApiResponse::created();
+    }
+
+    public function deleteSelectedImages(Request $request): JsonResponse
+    {
+        Gallery::query()->where('user_id', auth()->id())->whereIn('id', $request->image_ids)->delete();
         return ApiResponse::created();
     }
 }

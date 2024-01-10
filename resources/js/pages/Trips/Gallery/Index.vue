@@ -4,12 +4,12 @@ import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Input from '@/components/Input.vue';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import useImageModal from '@/composables/useImageModal.js';
-import { onMounted, ref } from "vue";
+import {onMounted, ref} from "vue";
 import CheckBox from '@/components/CheckBox.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Button from '@/components/Button.vue';
 import MultiDelete from '@/components/MultiDelete.vue';
-import { createToaster } from '@/toast';
+import {createToaster} from '@/toast';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
@@ -20,11 +20,11 @@ import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
 import TableLoader from '@/components/TableLoader.vue';
 
-import axios, { AxiosError, AxiosResponse } from "axios";
+import axios, {AxiosError, AxiosResponse} from "axios";
 
 const toast = createToaster();
-const { imageModal, closeModal, toggleImageModal } = useImageModal();
-const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
+const {imageModal, closeModal, toggleImageModal} = useImageModal();
+const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
 const loading = ref(true);
 onMounted(() => {
     getGalleryImages();
@@ -131,17 +131,40 @@ const getGalleryImages = () => {
             toast.error("Unable to fetch gallery images");
         })
         .finally(() => {
-            loading.value=false
+            loading.value = false
         });
+}
+/*
+    Bulk Delete Action
+ */
+
+const checkedImages = ref([]);
+
+const cancelDelete = () => {
+    checkedImages.value = [];
+}
+
+const deleteSelected = () => {
+    axios
+        .post('/api/v1/gallery/delete-selected-images', {
+            image_ids: checkedImages.value
+        })
+        .then(() => {
+            getGalleryImages();
+            toast.error("Image(s) to deleted successfully");
+        })
+        .catch((error) => {
+            toast.error("Unable to delete images");
+        })
 }
 
 </script>
 
 <template>
     <layout>
-        <heading />
+        <heading/>
         <main>
-            <aside-menu />
+            <aside-menu/>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
 
@@ -154,13 +177,13 @@ const getGalleryImages = () => {
                         <div class="">
                             <div class="mt-8">
                                 <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload"
-                                    accept="image/*" style="display: none;" multiple @change="previewImages" />
+                                       accept="image/*" style="display: none;" multiple @change="previewImages"/>
 
                                 <label for="gallery-upload">
                                     <div
                                         class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
                                         <span class="inline-block text-center text-primary-100">
-                                            <UploadSvg />
+                                            <UploadSvg/>
                                         </span>
                                         <p class="text-sm mt-3">
                                             <span class="font-semibold text-primary-100">Click to upload</span>
@@ -175,20 +198,20 @@ const getGalleryImages = () => {
                                     <li v-for="(url, index) in imageUrls" :key="url"
                                         class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
                                         <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
-                                            width="172px" height="172px">
+                                             width="172px" height="172px">
                                         <button type="button" @click="removeUploadedImageIndex(index)"
-                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                            <DeleteSvg />
+                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                            <DeleteSvg/>
                                         </button>
                                     </li>
 
                                 </ul>
                             </template>
                             <span class="text-alert-red text-sm flex items-start mt-4"
-                                v-for="(errors, index, position) in ImageValidationErrors.images" :key="index">
+                                  v-for="(errors, index, position) in ImageValidationErrors.images" :key="index">
                                 <span v-for="error in errors" :key="error">
                                     <span class="inline-block mr-2 align-middle">
-                                        <ErrorSvg />
+                                        <ErrorSvg/>
                                     </span>
                                     {{ error }}
                                 </span>
@@ -200,29 +223,41 @@ const getGalleryImages = () => {
                         <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
                     </form>
                     <div class="mt-8 " v-if="loading">
-                        <TableLoader />
+                        <TableLoader/>
                     </div>
                     <template v-else>
-                        <ul class="flex flex-wrap gap-4 mt-16"  v-if="images.length > 0">
+                        <ul class="flex flex-wrap gap-4 mt-16" v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
                                 class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30" @click="toggleModalGallery(image)">
                                 <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
-                                    <CheckBox />
+                                    <!--                                    <CheckBox />-->
+                                    <input
+                                        class="simple-checkbox"
+                                        type="checkbox"
+                                        v-model="checkedImages"
+                                        :value="image.id"
+                                        :id="image.id"
+                                    />
 
                                 </div>
                                 <div class="p-2">
-                                    <img :src="image.path" :alt="key" width="172px" height="172px" class="  rounded-lg " />
+                                    <img :src="image.path" :alt="key" width="172px" height="172px" class="  rounded-lg "/>
                                 </div>
                             </li>
                         </ul>
                     </template>
 
                 </div>
-                <MultiDelete />
+                <MultiDelete
+                    v-if="checkedImages.length > 1"
+                    :imageIds="checkedImages"
+                    @deleteClicked="deleteSelected"
+                    @deleteCancelled="cancelDelete"
+                ></MultiDelete>
             </section>
         </main>
     </layout>
- 
+
 </template>
 
 <style scoped></style>
