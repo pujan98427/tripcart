@@ -235,7 +235,6 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         pricing.value.length = 0;
-        discounts.value.length = 0;
         infos.value = [
             {
                 name: '',
