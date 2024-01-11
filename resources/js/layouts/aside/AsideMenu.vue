@@ -130,6 +130,8 @@ const model = ref([
             },
             {
                 label: 'Media',
+
+                
                 icon: MediaSvg,
                 to: '/media',
             },
