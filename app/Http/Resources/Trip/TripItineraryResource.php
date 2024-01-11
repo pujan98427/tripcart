@@ -26,7 +26,7 @@ class TripItineraryResource extends JsonResource
             'index' => self::$index,
             'key' => self::$incrementedKey,
             'day' => $this->day,
-            'description' => $this->description,
+            'description' => json_decode($this->description),
             'accomodation' => $this->accommodation,
             'title' => $this->title,
             'meals' => $this->meals->pluck('id'),
