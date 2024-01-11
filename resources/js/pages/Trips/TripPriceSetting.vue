@@ -224,7 +224,7 @@ function populateDiscountField(pricingIndex: number | string): void {
                                                 placeholder="$ 250"
                                                 class="w-full"
                                                 min="1"
-                                                v-model="
+                                                v-model.number="
                                                     pricing[index].sellingPrice
                                                 "
                                             />
