@@ -193,17 +193,33 @@ const deleteSelected = () => {
                             </div>
                             <template v-if="imageUrls.length > 0">
                                 <ul class="flex flex-wrap gap-4 mt-4 ">
+                                
                                     <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="max-w-[172px]  w-full relative p-2 rounded-xl border border-base-30">
-                                        <img class=" max-h-[172px]    rounded-lg  object-cover" :src="url" alt="Preview"
-                                            width="172px" height="172px">
-                                        <button type="button" @click="removeUploadedImageIndex(index)"
-                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                        >
+                                        <div class=" relative bg-base-20 rounded-lg">
+                                            <button type="button" @click="removeUploadedImageIndex(index)"
+                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
-                                        </button>
-                                    </li>
+                                            </button>
+                                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                <div
+                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
+                                                    <div
+                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                        <img :src="url" alt="Preview"
+                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </li>
                                 </ul>
+
                             </template>
                             <span class="text-alert-red text-sm flex items-start mt-4"
                                 v-for="(errors, index, position) in ImageValidationErrors.images" :key="index">
@@ -230,14 +246,11 @@ const deleteSelected = () => {
                                 @click="toggleModalGallery(image)">
                                 <div class=" relative bg-base-20 rounded-lg">
                                     <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
-                                        <!-- <CheckBox />
-                                    <input class="simple-checkbox" type="checkbox" v-model="checkedImages" :value="image.id"
-                                        :id="image.id" /> -->
                                         <span class="flex items-center">
                                             <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox1" type="checkbox" :id="image.id +'-' +key
+                                                <input class="hidden simple-checkbox1" type="checkbox" :id="image.id + '-' + key
                                                     " :value="image.id" v-model="checkedImages" />
-                                                <label :for="image.id +'-' +key"
+                                                <label :for="image.id + '-' + key"
                                                     class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
 
@@ -245,11 +258,12 @@ const deleteSelected = () => {
                                     </div>
                                     <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
                                         <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-    
-                                            <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                <img :src="image.path" :alt="key" 
+
+                                            <div
+                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                <img :src="image.path" :alt="key"
                                                     class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-    
+
                                             </div>
                                         </div>
 
