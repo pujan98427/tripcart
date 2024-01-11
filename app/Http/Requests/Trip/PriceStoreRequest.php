@@ -24,31 +24,32 @@ class PriceStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'label' => ['required', 'string'],
-            'sellingPrice' => ['required', 'numeric', 'min:0'],
-            'sellingType' => ['required', 'string', Rule::in(SellingType::PER_PERSON->value, SellingType::PER_GROUP->value)],
-            'crossedPrice' => ['nullable', 'decimal', 'min:0'],
-            'minPax' => ['required', 'integer', 'min:1'],
-            'maxPax' => ['nullable'],
-            'groupDiscountEnabled' => ['required', 'boolean'],
-            'discounts.*.min' => ['required', 'integer', 'min:1'],
-            'discounts.*.max' => ['nullable', 'integer', 'min:2'],
-            'discounts.*.amount' => ['nullable', 'numeric', 'min:0'],
+            'pricing.*.for' => ['required', 'string'],
+            'pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
+            'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::PER_PERSON->value, SellingType::PER_GROUP->value)],
+            'pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
+            'pricing.*.minPax' => ['required', 'integer', 'min:1'],
+            'pricing.*.maxPax' => ['nullable'],
+            'pricing.*.groupDiscountEnabled' => ['required', 'boolean'],
+            'pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
+            'pricing.*.discounts.*.max' => ['nullable', 'integer', 'min:2'],
+            'pricing.*.discounts.*.amount' => ['nullable', 'numeric', 'min:0'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'sellingPrice' => 'selling price',
-            'sellingType' => 'selling type',
-            'crossedPrice' => 'crossed price',
-            'minPax' => 'min pax',
-            'maxPax' => 'max pax',
-            'groupDiscountEnabled' => 'group discount',
-            'discounts.*.min' => 'minimum number of person',
-            'discounts.*.max' => 'maximum number of person',
-            'discounts.*.amount' => 'amount'
+            'pricing.*.for' => 'price category',
+            'pricing.*.sellingPrice' => 'selling price',
+            'pricing.*.sellingType' => 'selling type',
+            'pricing.*.crossedPrice' => 'crossed price',
+            'pricing.*.minPax' => 'min pax',
+            'pricing.*.maxPax' => 'max pax',
+            'pricing.*.groupDiscountEnabled' => 'group discount',
+            'pricing.*.discounts.*.min' => 'minimum number of person',
+            'pricing.*.discounts.*.max' => 'maximum number of person',
+            'pricing.*.discounts.*.amount' => 'amount'
         ];
     }
 }

@@ -17,9 +17,10 @@ class TripMapSingleResource extends JsonResource
     {
         $firstGallery = $this->galleries()->first();
         return [
-            'title' => $this->title,
-            'iframe' => $this->iframe,
-            'is_image' => $this->is_image,
+            'id' => $this->id,
+            'title' => $this->title ?? null,
+            'iframe' => $this->iframe ?? null,
+            'map_type' => $this->map_type ?? 'iframe',
             'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
         ];

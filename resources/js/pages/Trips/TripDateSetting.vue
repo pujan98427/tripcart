@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
@@ -22,7 +22,7 @@ import { storeToRefs } from 'pinia';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 
-const duration = ref([
+const bufferTime = ref([
     {
         title: 'Select a time duration',
         slug: '',
@@ -34,6 +34,17 @@ const duration = ref([
     {
         title: 'Hour(s)',
         slug: 'hour',
+    },
+]);
+
+const duration = ref([
+    {
+        title: 'Per Person',
+        slug: 'per_person',
+    },
+    {
+        title: 'Per Group',
+        slug: 'per_group',
     },
 ]);
 
@@ -55,6 +66,7 @@ interface DateInterface {
     totalPax: number;
     sellingPrice?: string;
     sellingType?: 'per_person' | 'per_group';
+    crossedPrice: string;
     enableRepeat: boolean;
     repeatIn?: 'daily' | 'weekly' | 'monthly' | 'yearly';
     repeatSpecific: string[];
@@ -73,7 +85,27 @@ interface DateErrorInterface {
     repeatUntil?: string[];
 }
 
-const { dates, generalTrip }: Array<DateInterface> = storeToRefs(useTrip);
+interface GeneralTripDestructedInterface {
+    bufferTime: {
+        time: string;
+        duration: string;
+    };
+}
+
+interface PriceCategoryInterface {
+    name: string;
+    slug: string;
+}
+
+const {
+    dates,
+    generalTrip,
+    priceCategories,
+}: {
+    dates: Array<DateInterface>;
+    generalTrip: GeneralTripDestructedInterface;
+    priceCategories: Array<PriceCategoryInterface>;
+} = storeToRefs(useTrip);
 const datesError = ref<DateErrorInterface>({});
 
 function __formatFromDatepicker(selectedDate: Date): string {
@@ -97,8 +129,9 @@ function createDate(date: string): void {
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
-        sellingPrice: '',
-        sellingType: 'per_group',
+        sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
+        sellingType: 'per_person',
+        crossedPrice: useTrip?.pricing[0]?.crossedPrice ?? null,
         enableRepeat: false,
         repeatIn: 'daily',
         repeatSpecific: [],
@@ -189,6 +222,15 @@ function warningIfRepeatDateExceeds(
     }
     return false;
 }
+
+onMounted(useTrip.fetchCategories);
+
+/**
+ * Remove date
+ */
+function removeDateFromList(index: string | number) {
+    dates.value = dates.value.filter((date, __index) => index !== __index);
+}
 </script>
 
 <template>
@@ -217,7 +259,7 @@ function warningIfRepeatDateExceeds(
                             v-model="generalTrip.bufferTime.time"
                         />
                         <SelectField
-                            :lists="duration"
+                            :lists="bufferTime"
                             valueKey="slug"
                             nameKey="title"
                             class="max-w-[205px] w-full"
@@ -357,10 +399,10 @@ function warningIfRepeatDateExceeds(
                                                 "
                                             />
                                         </div>
-                                        <!-- field -->
+
                                         <div>
                                             <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
+                                                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                             >
                                                 <div
                                                     class="basis-[248px] inline-flex items-center gap-1.5"
@@ -369,8 +411,8 @@ function warningIfRepeatDateExceeds(
                                                         for="email_address"
                                                         class="text-sm font-semibold text-base-500"
                                                     >
-                                                        Selling Price</label
-                                                    >
+                                                        Selling Price
+                                                    </label>
                                                 </div>
                                                 <div
                                                     class="flex items-center gap-1.5 flex-1"
@@ -411,8 +453,54 @@ function warningIfRepeatDateExceeds(
                                                 "
                                             />
                                         </div>
-                                        <!-- field -->
 
+                                        <div>
+                                            <div
+                                                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                            >
+                                                <div
+                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                                >
+                                                    <label
+                                                        for="email_address"
+                                                        class="text-sm font-semibold text-base-500"
+                                                    >
+                                                        Crossed Price
+                                                    </label>
+                                                </div>
+                                                <div
+                                                    class="flex items-center gap-1.5 flex-1"
+                                                >
+                                                    <Input
+                                                        type="text"
+                                                        placeholder="$ 250"
+                                                        class="w-full"
+                                                        v-model="
+                                                            date.crossedPrice
+                                                        "
+                                                    />
+                                                </div>
+                                            </div>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'sellingPrice',
+                                                    )
+                                                "
+                                            />
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'sellingType',
+                                                    )
+                                                "
+                                            />
+                                        </div>
+                                        <div
+                                            class="border-b border-base-20 my-4"
+                                        ></div>
                                         <div
                                             class="flex flex-col tablet-md:flex-row gap-4"
                                         >
@@ -697,6 +785,7 @@ Monthly
                         </div>
                         <button
                             class="text-base-50 hover:text-primary-100 mt-6"
+                            @click="removeDateFromList(index)"
                         >
                             <DeleteSvg />
                         </button>

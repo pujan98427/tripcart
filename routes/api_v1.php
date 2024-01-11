@@ -52,6 +52,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('trips', TripController::class)->except('show');
     Route::post('extra-services', [ExtraServiceController::class, 'store']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
+//    Route::get('trips/', [TripController::class, 'getSingleTrip']);
+    Route::apiResource('trips', TripController::class)->except( 'store');
+
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
@@ -63,6 +66,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
         Route::post('upload-image', [GalleryController::class, 'uploadImage']);
         Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
+        Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
         Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
     });
 

@@ -97,9 +97,10 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Map
      */
     const map = ref({
+        id: '',
         title: '',
         iframe: '',
-        is_image: false,
+        map_type: 'iframe',
         selectedImage: null,
         originalImageId: null,
     });
@@ -134,17 +135,14 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const pricing = ref([]);
 
-    function savePricing(discounts) {
+    function savePricing() {
         return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/api/v1/trip/${oldSlug.value}/prices`, {
-                    pricing: pricing.value,
-                });
-
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
+            axios
+                .post(`/api/v1/trip/${oldSlug.value}/prices`, {
+                    pricing: pricing.value.filter((p) => p.sellingPrice),
+                })
+                .then((response) => resolve(response))
+                .catch((error) => reject(error));
         });
     }
 
@@ -222,9 +220,10 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         map.value = {
+            id: '',
             title: '',
             iframe: '',
-            is_image: false,
+            map_type: 'iframe',
             selectedImage: null,
             originalImageId: null,
         };
@@ -236,7 +235,6 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         pricing.value.length = 0;
-        discounts.value.length = 0;
         infos.value = [
             {
                 name: '',
@@ -248,6 +246,21 @@ export const useTripStore = defineStore('useTripStore', () => {
             },
         ];
         dates.value.info.length = 0;
+    }
+
+    const priceCategories = ref([]);
+
+    function fetchCategories(immediate = false) {
+        if (immediate || priceCategories.value.length < 1) {
+            axios
+                .get('/api/v1/travel/swift/price-categories')
+                .then((response) => {
+                    priceCategories.value = response.data.data;
+                })
+                .catch((error) => {
+                    console.log(error);
+                });
+        }
     }
 
     return {
@@ -271,6 +284,8 @@ export const useTripStore = defineStore('useTripStore', () => {
         saveInfo,
         fetchInfos,
         dates,
+        priceCategories,
+        fetchCategories,
         $reset,
     };
 });

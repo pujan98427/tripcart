@@ -78,6 +78,9 @@ module.exports = {
                 11: '0px 2px 8px rgba(0, 0, 0, 0.2)',
                 12: '4px 0px 16px 0px rgba(0, 0, 0, 0.08)',
             },
+            dropShadow: {
+                '1': '0px 0px 40px rgba(0, 0, 0, 0.16)'
+            },
 
             screens: {
                 'tablet-md': '992px',

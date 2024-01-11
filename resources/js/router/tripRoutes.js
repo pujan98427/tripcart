@@ -104,7 +104,7 @@ export default [
     {
         path: '/trips/edit/:slug',
         name: 'trips-edit',
-        component: importFromTrips('TripGeneralSetting'),
+        component: importFromTrips('Edit'),
         meta: {
             title: 'Edit Trips',
         },
@@ -177,11 +177,11 @@ export default [
         },
     },
     {
-        path: '/user-gallery',
-        name: 'user-gallery',
+        path: '/media',
+        name: 'media',
         component: importFromTripsDir('Gallery', 'Index'),
         meta: {
-            title: 'User Gallery',
+            title: 'Media',
         },
     },
 ];
