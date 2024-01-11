@@ -229,26 +229,12 @@ const deleteSelected = () => {
                                 class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30"
                                 @click="toggleModalGallery(image)">
                                 <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
-                                    <!-- <CheckBox />
-                                    <input class="simple-checkbox" type="checkbox" v-model="checkedImages" :value="image.id"
-                                        :id="image.id" /> -->
                                     <span class="flex items-center">
                                         <span class="inline-flex items-center">
-                                            <input class="hidden simple-checkbox1" type="checkbox" :id="image.id +
-                                                '-' +
-                                                index +
-                                                '-' +
-                                                keyindex
-                                                " :value="image.id" v-model="checkedImages" />
-                                            <label :for="image.id +
-                                                '-' +
-                                                index +
-                                                '-' +
-                                                keyindex
-                                                "
+                                            <input class="hidden simple-checkbox1" type="checkbox" :id="image.id +'-' +key" :value="image.id" v-model="checkedImages" />
+                                            <label :for="image.id +'-' +key"
                                                 class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                         </span>
-                                     
                                     </span>
                                 </div>
                                 <div class="p-2">

@@ -52,6 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('trips', TripController::class)->except('show');
     Route::post('extra-services', [ExtraServiceController::class, 'store']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
+    Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
     Route::apiResource('trips', TripController::class)->except( 'store');
 
     Route::get('get-seo', [SeoController::class, 'index']);
