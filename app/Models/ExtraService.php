@@ -22,7 +22,7 @@ class ExtraService extends Model
 
     public function extra_service_items() : HasMany
     {
-        return $this->hasMany(ExtraServiceItem::class, 'trip_extra_services', 'trip_id', 'extra_service_id');
+        return $this->hasMany(ExtraServiceItem::class);
     }
 
 }

@@ -177,6 +177,15 @@ export default [
         },
     },
     {
+        path: '/trip/settings/extra-services/edit/:slug',
+        name: 'trip-extra-services-edit',
+        component: importFromTripsSettingDir('ExtraServices', 'Update'),
+        meta: {
+            title: 'Update - Extra Services',
+            auth: true,
+        },
+    },
+    {
         path: '/media',
         name: 'media',
         component: importFromTripsDir('Gallery', 'Index'),

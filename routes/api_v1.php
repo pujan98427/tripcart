@@ -50,8 +50,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('trips', TripController::class)->except('show');
+    Route::apiResource('extra-services', ExtraServiceController::class);
     Route::post('extra-services', [ExtraServiceController::class, 'store']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
+    Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
 //    Route::get('trips/', [TripController::class, 'getSingleTrip']);
     Route::apiResource('trips', TripController::class)->except( 'store');
 
