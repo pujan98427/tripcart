@@ -18,6 +18,7 @@ import { storeToRefs } from 'pinia';
 import duration from '@/config/sellingTypes';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
+import { DateInterface } from '@/helpers/tripDateTypes.ts';
 
 const bufferTime = ref([
     {
@@ -41,19 +42,6 @@ const emits = defineEmits<{
 const useTrip = useTripStore();
 const toast = createToaster();
 const localDate = ref<string>('');
-
-interface DateInterface {
-    id?: number;
-    startingDate: string;
-    totalPax: number;
-    sellingPrice?: string;
-    sellingType?: 'per_person' | 'per_group';
-    crossedPrice: string;
-    enableRepeat: boolean;
-    repeatIn?: 'daily' | 'weekly' | 'monthly' | 'yearly';
-    repeatSpecific: string[];
-    repeatUntil: string;
-}
 
 interface DateErrorInterface {
     id?: string[];
@@ -109,11 +97,25 @@ function createDate(date: string): void {
         repeatIn: 'daily',
         repeatSpecific: [],
         repeatUntil: '',
+        isSellingPriceDifferent: false,
+        additionalPrice: useTrip.priceCategories.map(function (category) {
+            return {
+                for: category.slug,
+                crossedPrice: useTrip?.pricing[0]?.crossedPrice ?? null,
+                sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
+                sellingType: 'per_person',
+                isGroupDiscountEnabled: false,
+                discounts: [],
+            };
+        }),
     });
 
     localDate.value = '';
 }
 
+/**
+ * Store date
+ */
 function saveDate(): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
@@ -150,6 +152,11 @@ function formatSelectedDate(
     ).padStart(2, '0')}-${selectedDate.getDate()}`;
 }
 
+/**
+ * Show validation error
+ * @param index
+ * @param field
+ */
 function errorMessage(
     index: number | string,
     field: string,
@@ -160,6 +167,10 @@ function errorMessage(
     return [];
 }
 
+/**
+ * Maximum date to repeat the trip
+ * @param startPoint
+ */
 function maxDateForRepeatUntil(startPoint: string): Date {
     const startDate = new Date(startPoint);
 
@@ -203,7 +214,7 @@ function removeDateFromList(index: string | number) {
 }
 
 /**
- *
+ * When changing the selling price allow to change other factors as well
  */
 function dateChangeSellingPrice(index: string | number): void {
     console.log(prices[0]);
@@ -377,109 +388,237 @@ function dateChangeSellingPrice(index: string | number): void {
                                             />
                                         </div>
 
-                                        <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                        <template
+                                            v-if="!date.isSellingPriceDifferent"
+                                        >
+                                            <div>
+                                                <div
+                                                    class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                                >
+                                                    <div
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    >
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-500"
+                                                        >
+                                                            Selling Price
+                                                        </label>
+                                                    </div>
+                                                    <div
+                                                        class="flex items-center gap-1.5 flex-1"
+                                                    >
+                                                        <Input
+                                                            type="text"
+                                                            placeholder="$ 250"
+                                                            class="w-full"
+                                                            v-model.number="
+                                                                date.sellingPrice
+                                                            "
+                                                            @update:model-value="
+                                                                dateChangeSellingPrice(
+                                                                    index,
+                                                                )
+                                                            "
+                                                        />
+                                                        <SelectField
+                                                            :lists="duration"
+                                                            valueKey="slug"
+                                                            nameKey="title"
+                                                            class="max-w-[144px] w-full"
+                                                            v-model="
+                                                                date.sellingType
+                                                            "
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'sellingPrice',
+                                                        )
+                                                    "
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'sellingType',
+                                                        )
+                                                    "
+                                                />
+                                            </div>
+
+                                            <div>
+                                                <div
+                                                    class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                                                >
+                                                    <div
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    >
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-500"
+                                                        >
+                                                            Crossed Price
+                                                        </label>
+                                                    </div>
+                                                    <div
+                                                        class="flex items-center gap-1.5 flex-1"
+                                                    >
+                                                        <Input
+                                                            type="text"
+                                                            placeholder="$ 250"
+                                                            class="w-full"
+                                                            v-model="
+                                                                date.crossedPrice
+                                                            "
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'sellingPrice',
+                                                        )
+                                                    "
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'sellingType',
+                                                        )
+                                                    "
+                                                />
+                                            </div>
+                                        </template>
+                                        <template v-else>
+                                            <template
+                                                v-for="(
+                                                    category, index
+                                                ) in useTrip.priceCategories"
                                             >
                                                 <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                                >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                    v-if="index !== 0"
+                                                    class="border-b border-base-20 my-4"
+                                                ></div>
+                                                <div>
+                                                    <div
+                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                                     >
-                                                        Selling Price
-                                                    </label>
-                                                </div>
-                                                <div
-                                                    class="flex items-center gap-1.5 flex-1"
-                                                >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="$ 250"
-                                                        class="w-full"
-                                                        v-model.number="
-                                                            date.sellingPrice
-                                                        "
-                                                        @update:model-value="
-                                                            dateChangeSellingPrice(
+                                                        <div
+                                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        >
+                                                            <label
+                                                                for="email_address"
+                                                                class="text-sm font-semibold text-base-500"
+                                                            >
+                                                                {{
+                                                                    category.name
+                                                                }}
+                                                                Selling Price
+                                                            </label>
+                                                        </div>
+                                                        <div
+                                                            class="flex items-center gap-1.5 flex-1"
+                                                        >
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="$ 250"
+                                                                class="w-full"
+                                                                v-model.number="
+                                                                    date.sellingPrice
+                                                                "
+                                                                @update:model-value="
+                                                                    dateChangeSellingPrice(
+                                                                        index,
+                                                                    )
+                                                                "
+                                                            />
+                                                            <SelectField
+                                                                :lists="
+                                                                    duration
+                                                                "
+                                                                valueKey="slug"
+                                                                nameKey="title"
+                                                                class="max-w-[144px] w-full"
+                                                                v-model="
+                                                                    date.sellingType
+                                                                "
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
                                                                 index,
+                                                                'sellingPrice',
                                                             )
                                                         "
                                                     />
-                                                    <SelectField
-                                                        :lists="duration"
-                                                        valueKey="slug"
-                                                        nameKey="title"
-                                                        class="max-w-[144px] w-full"
-                                                        v-model="
-                                                            date.sellingType
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'sellingType',
+                                                            )
                                                         "
                                                     />
                                                 </div>
-                                            </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingPrice',
-                                                    )
-                                                "
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingType',
-                                                    )
-                                                "
-                                            />
-                                        </div>
 
-                                        <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                                            >
-                                                <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                                >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                <div>
+                                                    <div
+                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                                     >
-                                                        Crossed Price
-                                                    </label>
-                                                </div>
-                                                <div
-                                                    class="flex items-center gap-1.5 flex-1"
-                                                >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="$ 250"
-                                                        class="w-full"
-                                                        v-model="
-                                                            date.crossedPrice
+                                                        <div
+                                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        >
+                                                            <label
+                                                                for="email_address"
+                                                                class="text-sm font-semibold text-base-500"
+                                                            >
+                                                                {{
+                                                                    category.name
+                                                                }}
+                                                                Crossed Price
+                                                            </label>
+                                                        </div>
+                                                        <div
+                                                            class="flex items-center gap-1.5 flex-1"
+                                                        >
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="$ 250"
+                                                                class="w-full"
+                                                                v-model="
+                                                                    date.crossedPrice
+                                                                "
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'sellingPrice',
+                                                            )
+                                                        "
+                                                    />
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'sellingType',
+                                                            )
                                                         "
                                                     />
                                                 </div>
-                                            </div>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingPrice',
-                                                    )
-                                                "
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
-                                                        index,
-                                                        'sellingType',
-                                                    )
-                                                "
-                                            />
-                                        </div>
+                                            </template>
+                                        </template>
+
                                         <div
                                             class="border-b border-base-20 my-4"
                                         ></div>
