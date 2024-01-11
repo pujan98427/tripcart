@@ -11,6 +11,7 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
+import MultiDelete from '@/components/MultiDelete.vue';
 import {createToaster} from '@/toast';
 import {useDebounceFn} from '@vueuse/core';
 import axios, {AxiosError, AxiosResponse} from 'axios';
@@ -87,52 +88,32 @@ const deleteTrip = (tripSlug): void => {
             toast.error(error.response.data.message);
         })
 }
+
+/*
+    Bulk Delete Action
+ */
+
+const checkedTrips = ref([]);
+
+const cancelDelete = () => {
+    checkedTrips.value = [];
+}
+
+const deleteSelected = () => {
+    axios
+        .post('/api/v1/gallery/delete-selected-images', {
+            trip_slugs: checkedTrips.value
+        })
+        .then(() => {
+            fetchTripList();
+            toast.error("Deleted successfully");
+        })
+        .catch((error) => {
+            toast.error("Unable to delete");
+        })
+}
 </script>
 
-<!-- <template>
-    <Layout>
-        <Header/>
-        <main class="flex h-full relative">
-            <AsideMenu/>
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
-                <div class="max-w-[1200px] ml-auto mr-auto">
-                    <div>
-                        <h1>Destinations</h1>
-                        <div class="py-8">
-
-                            <table class="w-full rounded text-sm text-left text-gray-500 border border-dark">
-                                <thead class="w-full">
-                                <tr class="text-xs text-gray-700 uppercase bg-gray-50">
-                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Name
-                                    </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Edit
-                                    </th>
-                                    <th class="px-6 py-3 text-sm text-center border-b border-base-20 font-medium">Delete
-                                    </th>
-                                </tr>
-                                </thead>
-                                <tbody class="w-full">
-                                <template v-for="(trip, index) in trips" :key="index">
-                                    <tr class="odd:bg-base-150 border-b border-base-20 odd:rounded-lg last:border-b-0">
-                                        <td class="px-6 py-3 text-center">{{ trip.name }}</td>
-                                        <td class="px-6 py-3 text-center">
-                                            <router-link :to="{name: 'trips-edit', params: {slug: trip.slug}}">Edit</router-link>
-                                        </td>
-                                        <td class="px-6 py-3 text-center">
-                                            <button>Delete</button>
-                                        </td>
-                                    </tr>
-
-                                </template>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </Layout>
-</template> -->
 <template>
     <Layout>
         <Header/>
@@ -215,7 +196,10 @@ const deleteTrip = (tripSlug): void => {
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
                                                     <input
-                                                        class="hidden simple-checkbox"
+                                                        v-model="checkedTrips"
+                                                        :value="trip.slug"
+                                                        :id="trip.slug"
+                                                        class="simple-checkbox"
                                                         type="checkbox"
                                                     />
                                                     <label
@@ -304,6 +288,13 @@ const deleteTrip = (tripSlug): void => {
                             :links="trips.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
+
+                        <MultiDelete
+                            v-if="checkedTrips.length > 1"
+                            :imageIds="checkedTrips"
+                            @deleteClicked="deleteSelected"
+                            @deleteCancelled="cancelDelete"
+                        ></MultiDelete>
                     </div>
                 </div>
             </section>

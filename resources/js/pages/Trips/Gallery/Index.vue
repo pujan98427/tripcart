@@ -12,9 +12,7 @@ import MultiDelete from '@/components/MultiDelete.vue';
 import {createToaster} from '@/toast';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
-import EditSvg from "@/svgs/EditSvg.vue";
 import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
@@ -102,7 +100,6 @@ const updateImageInfo = (): void => {
             toast.success('Image Info updated successfully');
         })
         .catch((error: AxiosError) => {
-            console.log(error.response)
             // @ts-expect-error
             ValidationErrors.value = error.response.data.errors;
             console.log(ValidationErrors.value)
@@ -151,7 +148,7 @@ const deleteSelected = () => {
         })
         .then(() => {
             getGalleryImages();
-            toast.error("Image(s) to deleted successfully");
+            toast.error("Images deleted successfully");
         })
         .catch((error) => {
             toast.error("Unable to delete images");
@@ -257,6 +254,63 @@ const deleteSelected = () => {
             </section>
         </main>
     </layout>
+
+    <Layout>
+        <main class="flex h-full relative">
+            <AsideMenu />
+            <div class="flex-1 h-full">
+                <Header class="border-l border-[#f4f4f4] justify-end" />
+                <section class="pl-8 relative p-8 overflow-hidden">
+                    <div class="max-w-[1200px] ml-auto mr-auto">
+
+                    </div>
+                </section>
+
+                <Modal v-if="imageModal" title="Edit Image Detail" @closeModal="closeModal">
+                    <form @submit.prevent="updateImageInfo">
+                        <div class="mt-4 border-t border-base-20"></div>
+                        <div class=" mt-8">
+                            <div class="space-y-6">
+                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px]  items-center gap-1.5">
+                                        <label for="title" class="text-sm font-semibold text-base-500">Alt Text</label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input type="text" placeholder="Enter Image Alt Text" class="w-full"
+                                               v-model="formData.title" />
+                                        <ValidationError :errors="ValidationErrors.title" />
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                                    <div class="basis-[165px]  items-center gap-1.5">
+                                        <label for="caption" class="text-sm font-semibold text-base-500">Caption</label>
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input type="text" placeholder="Enter Image Caption" class="w-full"
+                                               v-model="formData.caption" />
+                                        <ValidationError :errors="ValidationErrors.caption" />
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="flex items-center gap-4 mt-8">
+                                <Button classes="py-[7px] px-6 inline-flex" type="submit">Save</Button>
+
+                                <ButtonOutline @click="deleteImageFromGallery(imageId)"
+                                               class="py-[7px] px-6"
+                                >
+                                    Delete
+                                </ButtonOutline>
+                            </div>
+                        </div>
+                    </form>
+
+                </Modal>
+            </div>
+        </main>
+    </Layout>
 
 </template>
 
