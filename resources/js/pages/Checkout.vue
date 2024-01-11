@@ -10,7 +10,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
-const newXtraModal = ref(false)
+
 const chooseXtraServices = ref([
     {
         label: 'Nepal',

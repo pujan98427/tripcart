@@ -8,11 +8,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Trip extends Model
 {
     use HasFactory, SoftDeletes;
+
+    protected $casts = [
+        'age_range' => 'array',
+    ];
 
     protected $fillable = [
         'name',
@@ -98,6 +103,11 @@ class Trip extends Model
     public function difficulty_level(): BelongsTo
     {
         return $this->belongsTo(DifficultyLevel::class);
+    }
+
+    public function galleries(): MorphToMany
+    {
+        return $this->morphToMany(Gallery::class, 'galleryable');
     }
 
     public function defaultBufferTime(): \stdClass

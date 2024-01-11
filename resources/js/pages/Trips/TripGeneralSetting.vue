@@ -6,30 +6,30 @@ import Input from '@/components/Input.vue';
 import Modal from '@/components/Modal.vue';
 import SelectField from '@/components/SelectField.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
-import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
-import { useAuthStore } from '@/store/useAuthStore.js';
-import { useTripStore } from '@/store/useTripStore';
+import {useAuthStore} from '@/store/useAuthStore.js';
+import {useTripStore} from '@/store/useTripStore';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
-import { createToaster } from '@/toast';
+import {createToaster} from '@/toast';
 import Slider from '@vueform/slider';
 import '@vueform/slider/themes/default.css';
 import useVuelidate from '@vuelidate/core';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import {useDebounceFn} from '@vueuse/core';
+import axios, {AxiosError, AxiosResponse} from 'axios';
+import {storeToRefs} from 'pinia';
+import {onMounted, onUnmounted, ref, watch} from 'vue';
+import {useRoute, useRouter} from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
-const { generalTrip } = storeToRefs(tripStore);
+const {generalTrip} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 const router = useRouter();
@@ -53,11 +53,7 @@ const isReadonly = ref(true);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import useImageModal from '@/composables/useImageModal.js';
-
-const { imageModal, images, toggleImageModal, getGalleryImages } =
-    useImageModal();
+const {imageModal, images, toggleImageModal, getGalleryImages} = useImageModal();
 const {
     selectedImage,
     fileInput,
@@ -76,7 +72,7 @@ onMounted(() => {
     getDifficultyLevels();
     getParentAndChildDestinations();
     fetchSeo();
-    if (!tripStore.getOldSlug) {
+    if (tripStore.getOldSlug == '' || typeof (tripStore.getOldSlug) == 'undefined') {
         createInitialTrip();
     } else {
         fetchTripData();
@@ -84,17 +80,6 @@ onMounted(() => {
     fetchParentDestinations();
     tripStore.fetchCategories(true);
 });
-
-const rules = {
-    name: { required$: requiredWithCustomMessage('name') },
-    slug: { required$: requiredWithCustomMessage('slug') },
-    /* images: {
-  $each: helpers.forEach({
-      isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
-      isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
-  })
-}*/
-};
 
 interface createDestinationInterface {
     name: string;
@@ -169,6 +154,7 @@ const fetchTripData = () => {
     axios
         .get(`/api/v1/trips/${generalTrip.slug}`)
         .then((response: AxiosResponse) => {
+            console.log(response.data.data)
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
@@ -240,8 +226,6 @@ const emits = defineEmits<{
     (event: 'saved', menu: string): void;
 }>();
 
-const v$ = useVuelidate(rules, generalTrip.value);
-
 const resetValidationErrors = () => {
     validationErrors.value = {
         name: [],
@@ -257,71 +241,53 @@ const resetValidationErrors = () => {
     };
 };
 
-const updateTrip = async (): Promise<void> => {
-    const isValid = await v$.value.$validate();
-
-    if (isValid) {
-        resetValidationErrors();
-        const form = new FormData();
-        form.append('_method', 'PUT');
-        form.append('name', generalTrip.value.name);
-        form.append('slug', generalTrip.value.slug);
-        form.append('duration_type', generalTrip.value.duration_type);
-        form.append('duration_value_day', generalTrip.value.duration_value_day);
-        form.append(
-            'description',
-            JSON.stringify(generalTrip.value.description),
-        );
-        form.append('video_url', generalTrip.value.video_url);
-        form.append(
-            'difficulty_level',
-            generalTrip.value.difficulty_level
-                ? generalTrip.value.difficulty_level.slug
-                : null,
-        );
-        form.append('activities', JSON.stringify(generalTrip.value.activities));
-        form.append('destinations', generalTrip.value.destinations);
-        form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-        if (Array.isArray(generalTrip.value.selectedImages)) {
-            form.append(
-                'gallery_ids',
-                JSON.stringify(
-                    generalTrip.value.selectedImages.map((image) => image.id),
-                ),
-            );
-        }
-
-        const url: string = `/api/v1/trips/${tripStore.getOldSlug}`;
-        axios({
-            method: 'POST',
-            url: url,
-            data: form,
-        })
-            .then((response: AxiosResponse) => {
-                const message = tripStore.isInitialTrip
-                    ? 'Created successfully'
-                    : 'Updated successfully';
-
-                tripStore.setOldSlug(generalTrip.value.slug);
-                tripStore.setInitialTripSaved();
-                tripStore.markTripAsSaved();
-
-                validationErrors.value = {};
-                toast.success(message);
-                emits('saved', 'ItinerarySetting');
-            })
-            .catch((error: AxiosError) => {
-                if (error.response.status === 422) {
-                    // @ts-expect-error
-                    validationErrors.value = error.response?.data?.errors;
-                }
-
-                const errorMessage = tripStore.isInitialTrip
-                    ? 'Unable to create trip'
-                    : 'Unable to update trip';
-                toast.error(errorMessage);
-            });
+const updateTrip = (): void => {
+    resetValidationErrors();
+    const form = new FormData();
+    form.append('_method', 'PUT');
+    form.append('name', generalTrip.value.name);
+    form.append('slug', generalTrip.value.slug);
+    form.append('duration_type', generalTrip.value.duration_type);
+    form.append('duration_value_day', generalTrip.value.duration_value_day);
+    form.append('description', JSON.stringify(generalTrip.value.description));
+    form.append('video_url', generalTrip.value.video_url ?? '');
+    form.append('difficulty_level', generalTrip.value.difficulty_level ? generalTrip.value.difficulty_level.slug : null,);
+    form.append('activities', JSON.stringify(generalTrip.value.activities));
+    form.append('destinations', generalTrip.value.destinations);
+    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
+    form.append('age_range', JSON.stringify(generalTrip.value.age_range));
+    if (Array.isArray(generalTrip.value.selectedImages)) {
+        form.append('gallery_ids', JSON.stringify(generalTrip.value.selectedImages.map((image) => image.id)));
     }
+
+    axios({
+        method: 'POST',
+        url: `/api/v1/trips/${tripStore.getOldSlug}`,
+        data: form,
+    })
+        .then((response: AxiosResponse) => {
+            const message = tripStore.isInitialTrip
+                ? 'Created successfully'
+                : 'Updated successfully';
+
+            tripStore.setOldSlug(generalTrip.value.slug);
+            tripStore.setInitialTripSaved();
+            tripStore.markTripAsSaved();
+
+            resetValidationErrors();
+            toast.success(message);
+            emits('saved', 'ItinerarySetting');
+        })
+        .catch((error: AxiosError) => {
+            if (error.response.status === 422) {
+                // @ts-expect-error
+                validationErrors.value = error.response?.data?.errors;
+            }
+            const errorMessage = tripStore.isInitialTrip
+                ? 'Unable to create trip'
+                : 'Unable to update trip';
+            toast.error(errorMessage);
+        });
 };
 
 /**
@@ -345,7 +311,7 @@ const debouncedSlugGenerator = useDebounceFn(
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
-    { maxWait: 1000 },
+    {maxWait: 1000},
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -431,7 +397,7 @@ const createDestination = (): void => {
         method: 'POST',
         url: '/api/v1/trip/destinations',
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: {'Content-Type': 'multipart/form-data'},
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
@@ -454,7 +420,7 @@ const createActivity = (): void => {
         method: 'POST',
         url: '/api/v1/trip/activities',
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: {'Content-Type': 'multipart/form-data'},
     })
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
@@ -540,8 +506,7 @@ const saveNote = (note) => {
                     v-model="generalTrip.name"
                     autofocus
                 />
-                <ValidationError :errors="validationErrors.name" />
-                <ValidationErrorVue :property="v$.name" />
+                <ValidationError :errors="validationErrors.name"/>
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -555,7 +520,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >URL</label
+                            >URL</label
                             >
                         </div>
                         <div class="flex-1">
@@ -579,11 +544,10 @@ const saveNote = (note) => {
                                     class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                     @click="isReadonly = !isReadonly"
                                 >
-                                    <EditSvg />
+                                    <EditSvg/>
                                 </span>
                             </div>
-                            <ValidationError :errors="validationErrors.slug" />
-                            <ValidationErrorVue :property="v$.slug" />
+                            <ValidationError :errors="validationErrors.slug"/>
                         </div>
                     </div>
 
@@ -595,7 +559,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Duration</label
+                            >Duration</label
                             >
                         </div>
                         <div class="">
@@ -636,7 +600,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Age Range</label
+                            >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -670,7 +634,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Destination</label
+                            >Destination</label
                             >
                         </div>
                         <div class="flex-1 relative">
@@ -697,7 +661,7 @@ const saveNote = (note) => {
                                             destination, index
                                         ) in generalTrip.destinations"
                                         @click="eachHandleDestination"
-                                        >{{ destination }}
+                                    >{{ destination }}
                                         <CrossSvg
                                             class="text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
@@ -709,7 +673,7 @@ const saveNote = (note) => {
                                         showDropdown ? 'rotate-0' : 'rotate-180'
                                     "
                                 >
-                                    <ChevronDownSvg />
+                                    <ChevronDownSvg/>
                                 </span>
                             </button>
 
@@ -807,7 +771,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Activities</label
+                            >Activities</label
                             >
                         </div>
                         <div class="flex-1">
@@ -847,7 +811,7 @@ const saveNote = (note) => {
                             <label
                                 for="email_address"
                                 class="text-sm font-semibold text-base-500"
-                                >Difficulty Level</label
+                            >Difficulty Level</label
                             >
                         </div>
                         <div class="flex-1">
@@ -917,7 +881,7 @@ const saveNote = (note) => {
                                 Add Gallery</label
                             >
                             <span class="inline-block text-base-50">
-                                <HelpToolSvg />
+                                <HelpToolSvg/>
                             </span>
                         </div>
                         <div class="mt-4">
@@ -927,13 +891,13 @@ const saveNote = (note) => {
                                 <span
                                     class="inline-block text-center text-primary-100"
                                 >
-                                    <UploadSvg />
+                                    <UploadSvg/>
                                 </span>
                                 <p class="text-sm">
                                     <span
                                         @click="toggleImageModalGeneral"
                                         class="font-semibold text-primary-100"
-                                        >Open Image Gallery</span
+                                    >Open Image Gallery</span
                                     >
                                 </p>
                             </div>
@@ -961,7 +925,7 @@ const saveNote = (note) => {
                                     @click="() => removeSelectedImage(index)"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg />
+                                    <DeleteSvg/>
                                 </button>
                             </div>
                         </div>
@@ -979,11 +943,6 @@ const saveNote = (note) => {
             >
         </div>
 
-        <!-- <Input
-    type="text"
-    class="w-full min-h-[253px]"
-    v-model="generalTrip.description"
-/> -->
         <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px]">
             <Editor
                 :note="generalTrip.description"
@@ -991,7 +950,7 @@ const saveNote = (note) => {
                 @save-note="saveNote"
             />
         </div>
-        <ValidationError :errors="validationErrors.description" />
+        <ValidationError :errors="validationErrors.description"/>
 
         <Button classes="py-[7px] px-6 inline-flex mt-8" button-type="submit">
             Save & Continue
@@ -1135,11 +1094,11 @@ const saveNote = (note) => {
                                 <span
                                     class="inline-block text-center text-primary-100"
                                 >
-                                    <UploadSvg />
+                                    <UploadSvg/>
                                 </span>
                                 <p class="text-sm mt-3">
                                     <span class="font-semibold text-primary-100"
-                                        >Click to upload</span
+                                    >Click to upload</span
                                     >
                                     or drag and drop
                                 </p>
@@ -1169,7 +1128,7 @@ const saveNote = (note) => {
                                     @click="removeUploadedImageGeneral(index)"
                                     class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
-                                    <DeleteSvg />
+                                    <DeleteSvg/>
                                 </button>
                             </li>
                         </ul>
@@ -1184,7 +1143,7 @@ const saveNote = (note) => {
                     >
                         <span v-for="error in errors" :key="error">
                             <span class="inline-block mr-2 align-middle">
-                                <ErrorSvg />
+                                <ErrorSvg/>
                             </span>
                             {{ error }}
                         </span>
@@ -1192,36 +1151,11 @@ const saveNote = (note) => {
                 </div>
             </div>
 
-            <Button type="submit" classes="py-[7px] px-6 my-2">
+            <Button type="submit" classes="py-[7px] px-6 my-2" v-if="imageUrls.length > 0">
                 Upload Image
             </Button>
         </form>
-        <hr />
-
-        <!--       <template v-if="images.length > 0">
-    <div v-for="(image, key) in images" :key="key">
-        <input
-            type="checkbox"
-            :id="image.id"
-            :value="image"
-            :checked="
-                Array.isArray(generalTrip.selectedImages) &&
-                generalTrip.selectedImages
-                    .map((img) => img.id)
-                    .includes(image.id)
-            "
-            @change="updateSelectedImages(image)"
-        />
-        <label :for="image.id">
-            <img
-                :src="image.path"
-                :alt="key"
-                height="100px"
-                width="100px"
-            />
-        </label>
-    </div>
-</template>-->
+        <hr/>
 
         <template v-if="images.length > 0">
             <ul class="flex flex-wrap gap-4 mt-4">

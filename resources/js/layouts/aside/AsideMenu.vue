@@ -114,6 +114,7 @@ const model = ref([
             {
                 label: 'Integration',
                 icon: IntegrationSvg,
+                to: '/integration',
             },
             {
                 label: 'Appearance',

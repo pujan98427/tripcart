@@ -17,12 +17,13 @@ use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): AnonymousResourceCollection
     {
         $trips = Trip::query()
             ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range'])
@@ -113,6 +114,7 @@ class TripController extends Controller
                 }
             }
             $validatedData['initial_factory'] = false;
+            $validatedData['age_range'] = json_decode($request->age_range, JSON_THROW_ON_ERROR, 512, JSON_THROW_ON_ERROR);
             $trip->update($validatedData);
             return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
@@ -122,7 +124,7 @@ class TripController extends Controller
 
     public function show(Trip $trip): JsonResponse
     {
-        $trip->load(['activities', 'destinations']);
+        $trip->load(['activities', 'destinations', 'galleries']);
         return ApiResponse::success([
             'trip' => new TripSingleResource($trip)
         ]);
@@ -142,8 +144,12 @@ class TripController extends Controller
         return ApiResponse::created('Restored successfully', Response::HTTP_OK);
     }
 
-    public function forceDelete(Trip $trip): JsonResponse
+    public function forceDelete(string $tripSlug): JsonResponse
     {
+        if(!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()){
+            return ApiResponse::error([], 'Trip not found');
+        }
+
         $trip->forceDelete();
 
         return ApiResponse::noContent();
@@ -166,5 +172,12 @@ class TripController extends Controller
         return ApiResponse::success([
             'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->get()
         ]);
+    }
+
+    public function deleteSelectedTrips(Request $request): JsonResponse
+    {
+        Trip::where('user_id', auth()->id())->whereIn('slug', $request->trip_slugs)->forceDelete();
+
+        return ApiResponse::noContent();
     }
 }
