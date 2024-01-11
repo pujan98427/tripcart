@@ -36,10 +36,10 @@ const emits = defineEmits<{
 }>();
 
 const createIncludeExcludes = (): void => {
-    if (!tripStore.isTripSaved) {
+    /*if (!tripStore.isTripSaved) {
         toast.warning('Please save the trip first');
         return;
-    }
+    }*/
 
     axios
         .post(

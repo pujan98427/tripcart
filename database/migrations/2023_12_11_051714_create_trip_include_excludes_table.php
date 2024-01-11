@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('trip_include_excludes', function (Blueprint $table) {
             $table->id();
-            $table->string('includes_title');
-            $table->text('includes_list');
-            $table->string('excludes_title');
-            $table->text('excludes_list');
+            $table->string('includes_title')->nullable();
+            $table->text('includes_list')->nullable();
+            $table->string('excludes_title')->nullable();
+            $table->text('excludes_list')->nullable();
             $table->foreignId('trip_id')->constrained('trips')->onDelete('cascade');
             $table->timestamps();
         });
