@@ -44,7 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
-    Route::post('trips/{trip}/force-delete', [TripController::class, 'forceDelete']);
+    Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('trips', TripController::class)->except( 'store');

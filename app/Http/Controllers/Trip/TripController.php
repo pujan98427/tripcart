@@ -144,8 +144,12 @@ class TripController extends Controller
         return ApiResponse::created('Restored successfully', Response::HTTP_OK);
     }
 
-    public function forceDelete(Trip $trip): JsonResponse
+    public function forceDelete(string $tripSlug): JsonResponse
     {
+        if(!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()){
+            return ApiResponse::error([], 'Trip not found');
+        }
+
         $trip->forceDelete();
 
         return ApiResponse::noContent();

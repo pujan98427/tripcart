@@ -11,11 +11,12 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import { createToaster } from '@/toast';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import {createToaster} from '@/toast';
+import {useDebounceFn} from '@vueuse/core';
+import axios, {AxiosError, AxiosResponse} from 'axios';
+import {onMounted, ref, watch} from 'vue';
+import {useRouter} from 'vue-router';
+
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
 const router = useRouter();
@@ -26,7 +27,7 @@ onMounted(() => {
 
 const fetchTripList = (): void => {
     axios
-        .get('/api/v1/trips', { params: filters.value })
+        .get('/api/v1/trips', {params: filters.value})
         .then((response: AxiosResponse) => {
             trips.value = response.data;
             loading.value = false;
@@ -36,11 +37,13 @@ const fetchTripList = (): void => {
             toast.error(error.response.data.message);
         });
 };
+
 function addNewTrips() {
     router.push({
         name: 'trips-create',
     });
 }
+
 const debounceFn = useDebounceFn(() => {
     fetchTripList();
 }, 500);
@@ -57,6 +60,7 @@ watch(
         deep: true,
     },
 );
+
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
         case 'prev':
@@ -71,6 +75,17 @@ function paginationData(pagination_param, page_no) {
         default:
             break;
     }
+}
+
+const deleteTrip = (tripSlug): void => {
+    axios.post(`/api/v1/trips/${tripSlug}/force-delete`)
+        .then((response: AxiosResponse) => {
+            fetchTripList();
+            toast.success("Deleted Successfully !");
+        })
+        .catch((error: AxiosError) => {
+            toast.error(error.response.data.message);
+        })
 }
 </script>
 
@@ -120,13 +135,13 @@ function paginationData(pagination_param, page_no) {
 </template> -->
 <template>
     <Layout>
-        <Header />
+        <Header/>
         <main class="">
-            <AsideMenu />
+            <AsideMenu/>
             <section class="pl-[298px]">
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="mt-8" v-if="loading">
-                        <TableLoader />
+                        <TableLoader/>
                     </div>
                     <div v-else>
                         <div class="flex items-center justify-between">
@@ -138,14 +153,14 @@ function paginationData(pagination_param, page_no) {
                                 @click="addNewTrips"
                             >
                                 <span class="inline-flex">
-                                    <AddSvg />
+                                    <AddSvg/>
                                 </span>
                                 Add New Trips
                             </ButtonOutline>
                         </div>
                         <EmptyCase
                             v-if="trips.data.length < 1"
-                            title="You don't have any Trip  yet"
+                            title="Your trip list is empty at the moment."
                         >
                         </EmptyCase>
                         <div
@@ -154,10 +169,10 @@ function paginationData(pagination_param, page_no) {
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs"
-                                        >
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs"
+                                    >
                                             <span class="mr-3 inline-block">
                                                 <input
                                                     class="hidden select-all-checkbox"
@@ -169,33 +184,33 @@ function paginationData(pagination_param, page_no) {
                                                 ></label>
                                             </span>
 
-                                            <span class="align-middle"
-                                                >Trips</span
-                                            >
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
+                                        <span class="align-middle"
+                                        >Trips</span
                                         >
-                                            Description
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
+                                    >
+                                        Description
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template
-                                        v-for="(trip, index) in trips.data"
-                                        :key="index"
+                                <template
+                                    v-for="(trip, index) in trips.data"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                     >
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
                                         >
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
-                                            >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
@@ -207,24 +222,24 @@ function paginationData(pagination_param, page_no) {
                                                         class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
-                                                >
+                                            <span
+                                                class="align-middle pl-8 inline-block mr-3"
+                                            >
                                                     <PlaceholderSvg
                                                         class="w-10 h-10 rounded-lg"
                                                     />
                                                 </span>
 
-                                                <span
-                                                    class="align-middle inline-block overflow-hidden"
-                                                >
+                                            <span
+                                                class="align-middle inline-block overflow-hidden"
+                                            >
                                                     <span class="line-clamp-1">
                                                         {{ trip.name }}
                                                     </span>
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                         v-if="trip.description"
@@ -234,10 +249,10 @@ function paginationData(pagination_param, page_no) {
                                                         ]"
                                                     />
                                                 </span>
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap"
-                                            >
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap"
+                                        >
                                                 <span class="space-x-6">
                                                     <router-link
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
@@ -248,7 +263,7 @@ function paginationData(pagination_param, page_no) {
                                                             },
                                                         }"
                                                     >
-                                                        <EditSvg />
+                                                        <EditSvg/>
                                                         <span
                                                             class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                                         >
@@ -261,8 +276,9 @@ function paginationData(pagination_param, page_no) {
 
                                                     <span
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        @click="deleteTrip(trip.slug)"
                                                     >
-                                                        <DeleteSvg />
+                                                        <DeleteSvg/>
                                                         <span
                                                             class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
                                                         >
@@ -273,9 +289,9 @@ function paginationData(pagination_param, page_no) {
                                                         </span>
                                                     </span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </template>
+                                        </td>
+                                    </tr>
+                                </template>
                                 </tbody>
                             </table>
                         </div>
