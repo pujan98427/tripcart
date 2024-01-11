@@ -35,7 +35,7 @@ class TripSingleResource extends JsonResource
             }),
             'video_url' => $this->video_url,
             'description' => json_decode($this->description, false, 512, JSON_THROW_ON_ERROR),
-            'itinerary_title' => $this->itinerary_title,
+            'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
             'selectedImages' => $this->galleries ? $this->galleries()->get()->map((function ($image) {
                 return [
