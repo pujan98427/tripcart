@@ -7,11 +7,25 @@ import Button from '@/components/Button.vue';
 import RadioButton from "@/components/RadioButton.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import CheckBox from "@/components/CheckBox.vue";
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
 
+const chooseXtraServices = ref([
+    {
+        label: 'Nepal',
+    },
+    {
+        label: 'India',
+    },
+    {
+        label: 'China',
+    },
+]);
 </script>
 <template>
     <div class="bg-base-20 min-h-full ">
-        <div class="py-4 px-4 border-b border-base-30">
+        <div class="py-4  border-b border-base-20 bg-white">
             <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
                 <SiteBranding main class="inline-flex" />
                 <div class=" text-lg text-alert-green inline-flex gap-2">
@@ -29,7 +43,7 @@ import CheckBox from "@/components/CheckBox.vue";
         </div>
         <div class="container-1200 pb-16 mx-auto mt-8">
             <h2 class="text-5xl ">Confirm & Pay</h2>
-            <div class="flex flex-col lg:flex-row gap-8 mt-6">
+            <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
 
 
@@ -40,18 +54,56 @@ import CheckBox from "@/components/CheckBox.vue";
                         <div class="border-b border-base-30 my-4"></div>
                         <div class="flex items-center justify-between">
                             <span>No. of Travelers</span>
-                            <div>
-                                <button class="font-normal hover:text-primary-100 text-base-50 text-sm">Group
-                                    Discount</button>
-                                <div></div>
-                            </div>
+
+                            <Menu as="div" class="relative inline-block text-left">
+                                <div>
+                                    <MenuButton class="font-normal hover:text-primary-100 text-base-50 text-sm">
+                                        Group Discount
+                                    </MenuButton>
+                                </div>
+
+                                <transition enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95">
+                                    <MenuItems
+                                        class="absolute left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96 origin-top-right rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none">
+                                        <span
+                                            class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
+                                        <div class="py-5 px-6">
+                                            <div class="flex items-center justify-between">
+                                                <strong class="font-medium">No. of Travellers</strong>
+                                                <strong class="font-medium">Price/Person</strong>
+                                            </div>
+                                            <div class="border-b border-base-30 my-4  "></div>
+                                            <div class="space-y-4    ">
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </MenuItems>
+                                </transition>
+                            </Menu>
                             <div class="flex items-center gap-4">
                                 <button
-                                    class="border-primary-30 text-primary-30 border flex items-center justify-center rounded-full w-10 h-10 hover:text-primary-100 hover:border-primary-100">―</button>
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">―</button>
                                 <span>2</span>
                                 <button
-                                    class="border-primary-30 text-primary-30 border flex items-center justify-center rounded-full w-10 h-10 hover:text-primary-100 hover:border-primary-100">
-                                    <AddSvg />
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
+                                    <AddSvg class="w-4 h-4 md:w-6 md:h-6"/>
                                 </button>
                             </div>
                         </div>
@@ -80,7 +132,7 @@ import CheckBox from "@/components/CheckBox.vue";
                                 </div>
 
                             </div>
-                            <div class="flex gap-6">
+                            <div class="flex gap-6 flex-col md:flex-row">
                                 <div class="space-y-3">
                                     <label class="font-semibold ">Email Address <span
                                             class="text-alert-red">*</span></label>
@@ -93,30 +145,25 @@ import CheckBox from "@/components/CheckBox.vue";
 
 
                             </div>
-                            <div class="flex gap-6">
+                            <div class="flex gap-6 flex-col md:flex-row">
                                 <div class="space-y-3 flex-1">
-                                    <label class="font-semibold ">Email Address <span
+                                    <label class="font-semibold ">Date of Birth* <span
                                             class="text-alert-red">*</span></label>
                                     <div class="flex gap-4 items-center mt-3">
-                                        <select
-                                            class="rounded px-4 shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
-                                            <option value="">DD</option>
-                                        </select>
-                                        <select
-                                            class="rounded px-4  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
-                                            <option value="">MM</option>
-                                        </select>
-                                        <select
-                                            class="rounded px-4 shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
-                                            <option value="">YYYY</option>
-                                        </select>
+                                        <Input type="text" placeholder="DD" class="w-full" />
+                                        <Input type="text" placeholder="MM" class="w-full" />
+                                        <Input type="text" placeholder="YYYY" class="w-full" />
                                     </div>
 
                                 </div>
 
-                                <div class="space-y-3">
+                                <div class="space-y-3 flex-1">
                                     <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
-                                    <Input type="Email" placeholder="Full name" class="w-full" />
+                                   
+                                    <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                        placeholder="Select nationality">
+                                       
+                                    </v-select>
                                 </div>
                             </div>
 
@@ -125,7 +172,7 @@ import CheckBox from "@/components/CheckBox.vue";
                     </div>
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Add
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
                             Payment Details
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
@@ -142,51 +189,47 @@ import CheckBox from "@/components/CheckBox.vue";
                                 safe!</span>
                         </div>
                         <div class="mt-8">
-                            <label class="font-semibold ">Choose Payment Option <span class="text-alert-red">*</span></label>
+                            <label class="font-semibold ">Choose Payment Option </label>
                             <div class=" mt-3">
                                 <div class=" gap-4  relative">
-                                    <input
-                                        type="radio"
-                                        id="pay-deposit"
-                                        class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]"
-                                    />
-                            
-                                        <label
-                                            for="pay-deposit"
-                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 w-full cursor-pointer text-sm font-semibold text-base-100"
-                                        >
+                                    <input type="radio" id="pay-deposit"
+                                        class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+
+                                    <label for="pay-deposit"
+                                        class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
                                         Pay in full
                                         <span class="block font-normal mt-2">Pay the total ($6000).</span>
-                                        </label>
+                                    </label>
                                 </div>
                                 <div class=" gap-4  relative">
-                                    <input
-                                        type="radio"
-                                        id="pay-deposit"
-                                        class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]"
-                                    />
-                            
-                                        <label
-                                            for="pay-deposit"
-                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 w-full cursor-pointer text-sm font-semibold text-base-100"
-                                        >
+                                    <input type="radio" id="pay-deposit"
+                                        class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+
+                                    <label for="pay-deposit"
+                                        class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
                                         Pay part now, part later
-                                        <span class="block font-normal mt-2">$4,800  due today, pay it on Feb 23, 2024. No extra fees.</span>
-                                        </label>
-                                        <button class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2">More info</button>
-                                        
+                                        <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23, 2024. No
+                                            extra fees.</span>
+                                    </label>
+                                    <button
+                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2">More
+                                        info</button>
+
                                 </div>
-                            
+
                             </div>
                         </div>
                         <div class="mt-8">
-                            <label class="font-semibold ">Select Your Payment Method<span class="text-alert-red">*</span></label>
+                            <label class="font-semibold ">Select Your Payment Method<span
+                                    class="text-alert-red">*</span></label>
                             <div class=" gap-4 space-y-4  mt-3">
-                                <span class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
+                                <span
+                                    class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
                                     <RadioToggle class="gap-4">Pay by card</RadioToggle>
                                     <img src="/images/payByCard.png" alt="">
                                 </span>
-                                <span class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
+                                <span
+                                    class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
                                     <RadioToggle class="gap-4">Pay with PayPal</RadioToggle>
                                     <img src="/images/paypal.png" alt="">
                                 </span>
@@ -194,19 +237,20 @@ import CheckBox from "@/components/CheckBox.vue";
 
                         </div>
                         <div class="mt-6">
-                           
-                            <CheckBox label="I accept the terms of use and data policy and the tour's terms and conditions."/>
+
+                            <CheckBox
+                                label="I accept the terms of use and data policy and the tour's terms and conditions." />
 
                         </div>
                         <div class="mt-6">
-                           
+
                             <Button :classes="' py-3 px-4  w-full uppercase'">Confirm Booking</Button>
 
                         </div>
                     </div>
                 </div>
-                <div class="flex-[0_0_380px] hidden lg:block ">
-                    <div class="bg-white shadow-6 p-6  rounded-2xl">
+                <div class="flex-[0_0_380px]  ">
+                    <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
                         <div class="flex gap-4">
                             <figure class="max-w-[120px]">
                                 <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
@@ -215,34 +259,34 @@ import CheckBox from "@/components/CheckBox.vue";
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="space-y-4  ">
-                            
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Duration:</label>
-                                    <span class="flex-1 font-semibold">14 Days</span>
-                                </div>
-                            
-                            
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
-                                </div>
-                            
-                        
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
-                                </div>
-                           
-                           
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                                    <span class="flex-1 font-semibold">2</span>
-                                </div>
-                         
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Duration:</label>
+                                <span class="flex-1 font-semibold">14 Days</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Ends on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
+                                <span class="flex-1 font-semibold">2</span>
+                            </div>
+
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="space-y-4  ">
-                            
+
                             <div class="flex r justify-between gap-4 ">
                                 <label class="max-w-[160px] w-full" for="">
                                     Base Price
@@ -266,24 +310,30 @@ import CheckBox from "@/components/CheckBox.vue";
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="flex r justify-between gap-4 ">
-                                <label class="font-semibold  text-lg" for="">
-                                    Total Price
-                                </label>
-                                <span class=" font-semibold text-xl">$2,240</span>
-                            </div>
+                            <label class="font-semibold  text-lg" for="">
+                                Total Price
+                            </label>
+                            <span class=" font-semibold text-xl">$2,240</span>
+                        </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="flex r justify-between gap-4 ">
-                                <label class="font-semibold  text-lg" for="">
-                                    Deposit Today:
-                                </label>
-                                <span class=" font-semibold ">US$ 1,200</span>
-                            </div>
+                            <label class="font-semibold  text-lg" for="">
+                                Deposit Today:
+                            </label>
+                            <span class=" font-semibold ">US$ 1,200</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            
+
         </div>
         <footer class="bg-base-70 text-white text-center py-6 px-4">
             <p>Copyright © WP Travel Engine. All Rights Reserved.</p>
         </footer>
-    </div></template>
+    </div>
+</template>
+<style>
+button[data-headlessui-state="open"]{
+    @apply text-primary-100;
+}
+</style>

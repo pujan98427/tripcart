@@ -81,10 +81,8 @@ onMounted(() => {
     tripStore.fetchCategories(true);
 });
 
-interface createDestinationInterface {
-    name: string;
-    parent_id?: string | number | null;
-}
+const rules = {
+    name: { required$: requiredWithCustomMessage('name') },
 
 interface destinationValidationErrorsInterface {
     name: Array<string>;
@@ -944,10 +942,10 @@ const saveNote = (note) => {
         </div>
 
         <!-- <Input
-            type="text"
-            class="w-full min-h-[253px]"
-            v-model="generalTrip.description"
-        /> -->
+    type="text"
+    class="w-full min-h-[253px]"
+    v-model="generalTrip.description"
+/> -->
         <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px]">
             <Editor
                 :note="generalTrip.description"
@@ -1163,29 +1161,29 @@ const saveNote = (note) => {
         <hr/>
 
         <!--       <template v-if="images.length > 0">
-            <div v-for="(image, key) in images" :key="key">
-                <input
-                    type="checkbox"
-                    :id="image.id"
-                    :value="image"
-                    :checked="
-                        Array.isArray(generalTrip.selectedImages) &&
-                        generalTrip.selectedImages
-                            .map((img) => img.id)
-                            .includes(image.id)
-                    "
-                    @change="updateSelectedImages(image)"
-                />
-                <label :for="image.id">
-                    <img
-                        :src="image.path"
-                        :alt="key"
-                        height="100px"
-                        width="100px"
-                    />
-                </label>
-            </div>
-        </template>-->
+    <div v-for="(image, key) in images" :key="key">
+        <input
+            type="checkbox"
+            :id="image.id"
+            :value="image"
+            :checked="
+                Array.isArray(generalTrip.selectedImages) &&
+                generalTrip.selectedImages
+                    .map((img) => img.id)
+                    .includes(image.id)
+            "
+            @change="updateSelectedImages(image)"
+        />
+        <label :for="image.id">
+            <img
+                :src="image.path"
+                :alt="key"
+                height="100px"
+                width="100px"
+            />
+        </label>
+    </div>
+</template>-->
 
         <template v-if="images.length > 0">
             <ul class="flex flex-wrap gap-4 mt-4">

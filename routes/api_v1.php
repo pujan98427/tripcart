@@ -22,6 +22,8 @@ use App\Http\Controllers\Trip\{
     TripInfoController
 };
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\ExtraServiceController;
+use App\Http\Controllers\ExtraServiceItemController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +49,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::apiResource('trips', TripController::class)->except('show');
+    Route::post('extra-services', [ExtraServiceController::class, 'store']);
+    Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
     Route::apiResource('trips', TripController::class)->except( 'store');
 
     Route::get('get-seo', [SeoController::class, 'index']);
