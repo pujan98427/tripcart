@@ -64,6 +64,24 @@ let routes = [
         },
     },
     {
+        path: '/integration',
+        name: 'integration',
+        component: importPage('Integration'),
+        meta: {
+            title: 'Integration',
+            auth: true,
+        },
+    },
+    {
+        path: '/integration/integration-detail',
+        name: 'integration-detail',
+        component: importPage('IntegrationDetail'),
+        meta: {
+            title: 'Integration Detail',
+            auth: true,
+        },
+    },
+    {
         path: '/checkout',
         name: 'checkout',
         component: importPage('Checkout'),

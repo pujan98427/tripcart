@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\IncludeExcludeRequest;
+use App\Http\Resources\Trip\IncludeExcludeSingleResource;
 use App\Models\Trip;
 use App\Models\TripIncludeExclude;
 use App\Response\ApiResponse;
@@ -23,6 +24,9 @@ class IncludeExcludeController extends Controller
         ], 'Fetched successfully');
     }
 
+    /**
+     * @throws \JsonException
+     */
     public function store(string $tripSlug, IncludeExcludeRequest $request): JsonResponse
     {
         $trip = Trip::whereSlug($tripSlug)->where('user_id', auth()->id())->first();
@@ -34,31 +38,29 @@ class IncludeExcludeController extends Controller
         TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
             'trip_id' => $trip->id,
             'includes_title' => $request->includes_title,
-            'includes_list' => json_encode($request->includes_list),
+            'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
             'excludes_title' => $request->excludes_title,
-            'excludes_list' => json_encode($request->excludes_list)
+            'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
         ]);
 
         return ApiResponse::created('Created successfully');
     }
 
-    public function update(IncludeExcludeRequest $request, TripIncludeExclude $includeExclude): JsonResponse
-    {
-        $includeExclude->update($request->validated());
-
-        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
-    }
-
     public function getTripIncludeExclude(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
 
-        if (!$trip) {
+        if (!$trip = Trip::whereSlug($tripSlug)->first()) {
             return ApiResponse::error([], 'Trip not found');
         }
 
+        if(!$includes_excludes = $trip->include_excludes()->first()){
+            return ApiResponse::success([
+                'includes_excludes' => null
+            ]);
+        }
+
         return ApiResponse::success([
-            'includes_excludes' => $trip->include_excludes()->first()
+            'includes_excludes' => new IncludeExcludeSingleResource($includes_excludes)
         ]);
     }
 

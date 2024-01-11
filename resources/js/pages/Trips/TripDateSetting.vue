@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
-import RadioToggle from '@/components/RadioToggle.vue';
 import Checkbox from '@/components/CheckBox.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import ValidationError from '@/components/ValidationError.vue';
@@ -19,6 +15,7 @@ import { weeks, months } from '@/helpers/dateProvider.ts';
 import { useTripStore } from '@/store/useTripStore';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
+import duration from '@/config/sellingTypes';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 
@@ -36,21 +33,6 @@ const bufferTime = ref([
         slug: 'hour',
     },
 ]);
-
-const duration = ref([
-    {
-        title: 'Per Person',
-        slug: 'per_person',
-    },
-    {
-        title: 'Per Group',
-        slug: 'per_group',
-    },
-]);
-
-/**
- * Date selection from first
- */
 
 const emits = defineEmits<{
     (event: 'saved', menu: string);
@@ -92,27 +74,18 @@ interface GeneralTripDestructedInterface {
     };
 }
 
-interface PriceCategoryInterface {
-    name: string;
-    slug: string;
-}
-
 const {
     dates,
     generalTrip,
-    priceCategories,
 }: {
     dates: Array<DateInterface>;
     generalTrip: GeneralTripDestructedInterface;
-    priceCategories: Array<PriceCategoryInterface>;
 } = storeToRefs(useTrip);
 const datesError = ref<DateErrorInterface>({});
 
-function __formatFromDatepicker(selectedDate: Date): string {
-    return `${selectedDate.getFullYear()}-${
-        selectedDate.getMonth() + 1
-    }-${selectedDate.getDate()}`;
-}
+/**
+ * Create date from date picker
+ */
 
 function __formatLocalDate(selectedDate: string): string {
     const date = new Date(selectedDate);
@@ -139,14 +112,6 @@ function createDate(date: string): void {
     });
 
     localDate.value = '';
-}
-
-function selectOption(option) {
-    const radioInput = document.querySelector(`#${option}`);
-    console.log(radioInput);
-    if (radioInput) {
-        radioInput.click();
-    }
 }
 
 function saveDate(): void {
@@ -223,13 +188,25 @@ function warningIfRepeatDateExceeds(
     return false;
 }
 
-onMounted(useTrip.fetchCategories);
+let prices = [];
+
+onMounted(() => {
+    useTrip.fetchCategories();
+    prices = useTrip.pricing.filter((p) => p.sellingPrice);
+});
 
 /**
  * Remove date
  */
 function removeDateFromList(index: string | number) {
     dates.value = dates.value.filter((date, __index) => index !== __index);
+}
+
+/**
+ *
+ */
+function dateChangeSellingPrice(index: string | number): void {
+    console.log(prices[0]);
 }
 </script>
 
@@ -421,8 +398,13 @@ function removeDateFromList(index: string | number) {
                                                         type="text"
                                                         placeholder="$ 250"
                                                         class="w-full"
-                                                        v-model="
+                                                        v-model.number="
                                                             date.sellingPrice
+                                                        "
+                                                        @update:model-value="
+                                                            dateChangeSellingPrice(
+                                                                index,
+                                                            )
                                                         "
                                                     />
                                                     <SelectField
@@ -532,11 +514,9 @@ function removeDateFromList(index: string | number) {
                                         />
                                         <template v-if="date.enableRepeat">
                                             <!-- field -->
-                                            <div
-                                                @click="
-                                                    selectOption('dateDaily')
-                                                "
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                            <label
+                                                for="dateDaily"
+                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -555,18 +535,12 @@ function removeDateFromList(index: string | number) {
                                                         Daily
                                                     </label>
                                                 </span>
-                                            </div>
+                                            </label>
                                             <!-- field -->
-                                            <div
-                                                @click="
-                                                    selectOption('dateWeekly')
-                                                "
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                            <label
+                                                for="dateWeekly"
+                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
-                                                <!-- <RadioToggle class="gap-3" name="repeat_condition" value="weekly"
-v-model="date.repeatIn">
-Weekly
-</RadioToggle> -->
                                                 <span
                                                     class="inline-flex items-center gap-3"
                                                 >
@@ -593,10 +567,9 @@ Weekly
                                                     <div
                                                         class="border border-primary-60 mt-4 mb-6"
                                                     ></div>
-                                                    <label
-                                                        for=""
+                                                    <span
                                                         class="text-primary-100 text-sm font-medium"
-                                                        >Select Weekdays:</label
+                                                        >Select Weekdays:</span
                                                     >
                                                     <div
                                                         class="flex items-center gap-8 mt-4"
@@ -640,18 +613,12 @@ Weekly
                                                         </div>
                                                     </div>
                                                 </template>
-                                            </div>
+                                            </label>
                                             <!-- field -->
-                                            <div
-                                                @click="
-                                                    selectOption('dateMonthly')
-                                                "
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                            <label
+                                                for="dateMonthly"
+                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
-                                                <!-- <RadioToggle class="gap-3" name="repeat_condition" value="monthly"
-v-model="date.repeatIn">
-Monthly
-</RadioToggle> -->
                                                 <span
                                                     class="inline-flex items-center gap-3"
                                                 >
@@ -669,13 +636,11 @@ Monthly
                                                         Monthly
                                                     </label>
                                                 </span>
-                                            </div>
+                                            </label>
                                             <!-- field -->
-                                            <div
-                                                class="border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
-                                                @click="
-                                                    selectOption('dateYearl')
-                                                "
+                                            <label
+                                                for="dateYearly"
+                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
                                                     class="inline-flex items-center gap-3"
@@ -694,7 +659,7 @@ Monthly
                                                         Yearly
                                                     </label>
                                                 </span>
-                                            </div>
+                                            </label>
                                             <ValidationError
                                                 :errors="
                                                     errorMessage(
