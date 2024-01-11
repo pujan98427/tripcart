@@ -16,9 +16,9 @@ class IncludeExcludeRequest extends FormRequest
     {
         return [
             'includes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'includes_list' => ['required', new EditorJsRule()],
+            'includes_list' => ['required'],
             'excludes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'excludes_list' => ['required', new EditorJsRule()],
+            'excludes_list' => ['required'],
         ];
     }
 }

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import { storeToRefs } from 'pinia';
@@ -44,8 +43,12 @@ const createIncludeExcludes = (): void => {
 
     axios
         .post(
-            `/api/v1/trip/${tripSlug}/includes-excludes`,
-            includesExcludes.value,
+            `/api/v1/trip/${tripSlug}/includes-excludes`,{
+                includes_title: includesExcludes.value.includes_title,
+                includes_list: includesExcludes.value.includes_list,
+                excludes_title: includesExcludes.value.excludes_title,
+                excludes_list: includesExcludes.value.excludes_list,
+            }
         )
         .then((response: AxiosResponse) => {
             emits('saved', 'PriceSetting');
@@ -63,7 +66,7 @@ const getIncludesExcludes = (): void => {
         .then((response: AxiosResponse) => {
             const res = response.data.data.includes_excludes;
             if (res !== null) {
-                includesExcludes.value = response.data.data.includes_excludes;
+                includesExcludes.value = res;
             }
         })
         .catch((error: AxiosError) => {

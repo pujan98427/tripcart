@@ -249,8 +249,8 @@ const updateTrip = (): void => {
     form.append('slug', generalTrip.value.slug);
     form.append('duration_type', generalTrip.value.duration_type);
     form.append('duration_value_day', generalTrip.value.duration_value_day);
-    form.append('description', JSON.stringify(generalTrip.value.description),);
-    form.append('video_url', generalTrip.value.video_url);
+    form.append('description', JSON.stringify(generalTrip.value.description));
+    form.append('video_url', generalTrip.value.video_url ?? '');
     form.append('difficulty_level', generalTrip.value.difficulty_level ? generalTrip.value.difficulty_level.slug : null,);
     form.append('activities', JSON.stringify(generalTrip.value.activities));
     form.append('destinations', generalTrip.value.destinations);
