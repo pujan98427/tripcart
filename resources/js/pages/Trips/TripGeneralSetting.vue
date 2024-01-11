@@ -76,11 +76,9 @@ onMounted(() => {
     getDifficultyLevels();
     getParentAndChildDestinations();
     fetchSeo();
-    if (tripStore.getOldSlug == '') {
-        console.log('Creating static');
+    if (!tripStore.getOldSlug) {
         createInitialTrip();
     } else {
-        console.log('loading');
         fetchTripData();
     }
     fetchParentDestinations();
@@ -91,11 +89,11 @@ const rules = {
     name: { required$: requiredWithCustomMessage('name') },
     slug: { required$: requiredWithCustomMessage('slug') },
     /* images: {
-      $each: helpers.forEach({
-          isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
-          isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
-      })
-  }*/
+  $each: helpers.forEach({
+      isValidFileSize: isValidFileSize({maxFileSizeInKB: 2048}),
+      isValidImageType: isValidImageType({allowedTypes: ['image/jpg', 'image/jpeg', 'image/png']})
+  })
+}*/
 };
 
 interface createDestinationInterface {
@@ -982,10 +980,10 @@ const saveNote = (note) => {
         </div>
 
         <!-- <Input
-            type="text"
-            class="w-full min-h-[253px]"
-            v-model="generalTrip.description"
-        /> -->
+    type="text"
+    class="w-full min-h-[253px]"
+    v-model="generalTrip.description"
+/> -->
         <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px]">
             <Editor
                 :note="generalTrip.description"
@@ -1052,7 +1050,7 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="">
-                    <Button type="submit" class="px-4 py-2"> Add </Button>
+                    <Button type="submit" class="px-4 py-2"> Add</Button>
                 </div>
             </div>
         </form>
@@ -1092,7 +1090,7 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="flex gap-4">
-                    <Button type="submit" class="px-4 py-2"> Add </Button>
+                    <Button type="submit" class="px-4 py-2"> Add</Button>
                 </div>
             </div>
         </form>
@@ -1201,29 +1199,29 @@ const saveNote = (note) => {
         <hr />
 
         <!--       <template v-if="images.length > 0">
-            <div v-for="(image, key) in images" :key="key">
-                <input
-                    type="checkbox"
-                    :id="image.id"
-                    :value="image"
-                    :checked="
-                        Array.isArray(generalTrip.selectedImages) &&
-                        generalTrip.selectedImages
-                            .map((img) => img.id)
-                            .includes(image.id)
-                    "
-                    @change="updateSelectedImages(image)"
-                />
-                <label :for="image.id">
-                    <img
-                        :src="image.path"
-                        :alt="key"
-                        height="100px"
-                        width="100px"
-                    />
-                </label>
-            </div>
-        </template>-->
+    <div v-for="(image, key) in images" :key="key">
+        <input
+            type="checkbox"
+            :id="image.id"
+            :value="image"
+            :checked="
+                Array.isArray(generalTrip.selectedImages) &&
+                generalTrip.selectedImages
+                    .map((img) => img.id)
+                    .includes(image.id)
+            "
+            @change="updateSelectedImages(image)"
+        />
+        <label :for="image.id">
+            <img
+                :src="image.path"
+                :alt="key"
+                height="100px"
+                width="100px"
+            />
+        </label>
+    </div>
+</template>-->
 
         <template v-if="images.length > 0">
             <ul class="flex flex-wrap gap-4 mt-4">

@@ -84,7 +84,7 @@ function populatePriceAndDiscount(): void {
     priceCategories.value.forEach((category) => {
         pricing.value.push({
             for: category.slug,
-            sellingPrice: 0,
+            sellingPrice: null,
             sellingType: 'per_person',
             crossedPrice: null,
             minPax: 1,
