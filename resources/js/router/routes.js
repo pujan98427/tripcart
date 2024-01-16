@@ -1,8 +1,5 @@
 import tripRoutes from './tripRoutes.js';
-import {
-    importPage,
-    importPageFromDir,
-} from '@/composables/useRouteImporter.js';
+import { importPage, importPageFromDir } from '@/composables/useRouteImporter.js';
 
 // function importPage(pageName) {
 //     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
@@ -87,6 +84,24 @@ let routes = [
         component: importPage('Checkout'),
         meta: {
             title: 'Checkout',
+            auth: true,
+        },
+    },
+    {
+        path: '/payment-gateways',
+        name: 'payment-gateways',
+        component: importPageFromDir('PaymentGateway', 'Index'),
+        meta: {
+            title: 'Payment Gateway',
+            auth: true,
+        },
+    },
+    {
+        path: '/payment-gateways/configure/:paymentGatewayType',
+        name: 'payment-gateways-configure',
+        component: importPageFromDir('PaymentGateway', 'Configure'),
+        meta: {
+            title: 'Payment Gateway Configure',
             auth: true,
         },
     },

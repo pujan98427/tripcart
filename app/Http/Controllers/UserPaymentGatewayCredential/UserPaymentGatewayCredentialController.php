@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Http\Controllers\UserPaymentGatewayCredential;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\UserPaymentGatewayCredential\UserPaymentGatewayCredentialRequest;
+use App\Http\Resources\UserPaymentGatewayCredential\UserPaymentGatewayCredentialResource;
+use App\Response\ApiResponse;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
+use Illuminate\Http\JsonResponse;
+
+class UserPaymentGatewayCredentialController extends Controller
+{
+    public function __construct(
+        private readonly UserPaymentGatewayCredentialService $userPaymentGatewayCredentialService
+    ) {
+    }
+
+    public function show(string $paymentGatewayType): JsonResponse
+    {
+        return ApiResponse::success(
+            UserPaymentGatewayCredentialResource::collection(
+                $this->userPaymentGatewayCredentialService->getCredentials($paymentGatewayType)
+            )->resolve()
+        );
+    }
+
+    public function store(
+        UserPaymentGatewayCredentialRequest $request,
+        string $paymentGatewayType
+    ): JsonResponse {
+        $credentials = $request->validated();
+        $this->userPaymentGatewayCredentialService->storeCredentials($paymentGatewayType, $credentials);
+
+        return ApiResponse::created("Payment gateway configuration saved successfully", 200);
+    }
+
+    public function destroy(string $paymentGatewayType): JsonResponse
+    {
+        $this->userPaymentGatewayCredentialService->deleteCredentials($paymentGatewayType);
+
+        return ApiResponse::noContent();
+    }
+}
