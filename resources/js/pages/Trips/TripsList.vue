@@ -2,6 +2,7 @@
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import EmptyCase from '@/components/EmptyCase.vue';
 import Header from '@/components/Header.vue';
+import MultiDelete from '@/components/MultiDelete.vue';
 import Pagination from '@/components/Pagination.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import EditorjsRender from '@/editorjs/EditorjsRender.vue';
@@ -11,13 +12,12 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import {createToaster} from '@/toast';
-import {useDebounceFn} from '@vueuse/core';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {onMounted, ref, watch} from 'vue';
-import {useRouter} from 'vue-router';
-import {computed} from "@vue/reactivity";
+import { createToaster } from '@/toast';
+import { computed } from "@vue/reactivity";
+import { useDebounceFn } from '@vueuse/core';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -158,7 +158,7 @@ const isAllChecked = computed(() => {
                         </div>
                         <EmptyCase
                             v-if="trips.data.length < 1"
-                            title="Your trip list is empty at the moment."
+                            title="You haven't created any trips yet."
                         >
                         </EmptyCase>
                         <div

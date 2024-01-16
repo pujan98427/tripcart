@@ -11,6 +11,7 @@ use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Symfony\Component\HttpFoundation\Response;
 
 class ExtraServiceController extends Controller
 {
@@ -97,6 +98,16 @@ class ExtraServiceController extends Controller
             }
 
             return ApiResponse::created('Updated successfully');
+        }
+    }
+
+    public function updateStatus(string $slug)
+    {
+        if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
+            $extraService->update(['status' => !$extraService->status]);
+            return ApiResponse::noContent();
+        } else {
+            return ApiResponse::error([], 'Extra Service not found', Response::HTTP_NOT_FOUND);
         }
     }
 }
