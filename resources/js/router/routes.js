@@ -99,6 +99,15 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: '/payment-successful',
+        name: 'payment-successful',
+        component: importPage('PaymentSuccessful'),
+        meta: {
+            title: 'Checkout Successful',
+            auth: true,
+        },
+    },
 
 ];
 

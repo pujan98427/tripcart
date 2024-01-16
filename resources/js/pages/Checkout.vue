@@ -24,9 +24,15 @@ const chooseXtraServices = ref([
         label: 'China',
     },
 ]);
+
 function goToPaymentUnsuccessfull() {
     router.push({
         name: 'payment-unsuccessful',
+    });
+}
+function showSuccessfulInfo(){
+    router.push({
+        name: 'payment-successful',
     });
 }
 </script>
@@ -219,7 +225,7 @@ function goToPaymentUnsuccessfull() {
                                             extra fees.</span>
                                     </label>
                                     <button
-                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2">More
+                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2" @click="showSuccessfulInfo">More
                                         info</button>
 
                                 </div>

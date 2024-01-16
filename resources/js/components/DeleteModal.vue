@@ -9,16 +9,7 @@ const props = defineProps({
     type: String,
     required: true,
   },
-  client_delete: {
-    type: Boolean,
-    required: false,
-    default: false,
-  },
-  client_email: {
-    type: String,
-    required: false,
-    default: "",
-  },
+
 });
 
 </script>
@@ -55,8 +46,7 @@ const props = defineProps({
             <div class="mt-6">
               <label
                 class="text-sm text-base-500 font-medium mb-1.5 inline-block"
-                for=""
-                >Your Client Email</label
+                for="">Your Client Email</label
               >
               <Input
                 inputType="email"
