@@ -90,6 +90,15 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: '/payment-unsuccessful',
+        name: 'payment-unsuccessful',
+        component: importPage('PaymentUnsuccessful'),
+        meta: {
+            title: 'Checkout Unsuccessful',
+            auth: true,
+        },
+    },
 
 ];
 

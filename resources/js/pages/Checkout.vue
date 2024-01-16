@@ -9,8 +9,10 @@ import RadioToggle from "@/components/RadioToggle.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue'
+import { useRouter } from 'vue-router';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 
+const router = useRouter();
 const chooseXtraServices = ref([
     {
         label: 'Nepal',
@@ -22,12 +24,17 @@ const chooseXtraServices = ref([
         label: 'China',
     },
 ]);
+function goToPaymentUnsuccessfull() {
+    router.push({
+        name: 'payment-unsuccessful',
+    });
+}
 </script>
 <template>
     <div class="bg-base-20 min-h-full ">
         <div class="py-4  border-b border-base-20 bg-white">
             <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
-                <SiteBranding main class="inline-flex" />
+                <SiteBranding class="inline-flex" main />
                 <div class=" text-lg text-alert-green inline-flex gap-2">
                     <span>
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -103,7 +110,7 @@ const chooseXtraServices = ref([
                                 <span>2</span>
                                 <button
                                     class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
-                                    <AddSvg class="w-4 h-4 md:w-6 md:h-6"/>
+                                    <AddSvg class="w-4 h-4 md:w-6 md:h-6" />
                                 </button>
                             </div>
                         </div>
@@ -159,10 +166,10 @@ const chooseXtraServices = ref([
 
                                 <div class="space-y-3 flex-1">
                                     <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
-                                   
+
                                     <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                         placeholder="Select nationality">
-                                       
+
                                     </v-select>
                                 </div>
                             </div>
@@ -244,7 +251,8 @@ const chooseXtraServices = ref([
                         </div>
                         <div class="mt-6">
 
-                            <Button :classes="' py-3 px-4  w-full uppercase'">Confirm Booking</Button>
+                            <Button :classes="' py-3 px-4  w-full uppercase'" @click="goToPaymentUnsuccessfull">Confirm
+                                Booking</Button>
 
                         </div>
                     </div>
@@ -333,7 +341,7 @@ const chooseXtraServices = ref([
     </div>
 </template>
 <style>
-button[data-headlessui-state="open"]{
+button[data-headlessui-state="open"] {
     @apply text-primary-100;
 }
 </style>
