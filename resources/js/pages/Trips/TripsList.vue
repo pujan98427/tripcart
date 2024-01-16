@@ -2,6 +2,7 @@
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import EmptyCase from '@/components/EmptyCase.vue';
 import Header from '@/components/Header.vue';
+import MultiDelete from '@/components/MultiDelete.vue';
 import Pagination from '@/components/Pagination.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import EditorjsRender from '@/editorjs/EditorjsRender.vue';
@@ -11,12 +12,12 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import {createToaster} from '@/toast';
-import {useDebounceFn} from '@vueuse/core';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {onMounted, ref, watch} from 'vue';
-import {useRouter} from 'vue-router';
+import { createToaster } from '@/toast';
+import { computed } from "@vue/reactivity";
+import { useDebounceFn } from '@vueuse/core';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { onMounted, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -92,16 +93,18 @@ const deleteTrip = (tripSlug): void => {
 /*
     Bulk Delete Action
  */
+const isAllSelected = ref(false);
 
 const checkedTrips = ref([]);
 
 const cancelDelete = () => {
     checkedTrips.value = [];
+    isAllSelected.value = false;
 }
 
 const deleteSelected = () => {
     axios
-        .post('/api/v1/gallery/delete-selected-images', {
+        .post('/api/v1/trips/delete-selected-trips', {
             trip_slugs: checkedTrips.value
         })
         .then(() => {
@@ -112,6 +115,20 @@ const deleteSelected = () => {
             toast.error("Unable to delete");
         })
 }
+
+const checkAllTrips = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedTrips.value = trips.value.data.map(trip => trip.slug);
+    } else {
+        checkedTrips.value = [];
+    }
+}
+
+const isAllChecked = computed(() => {
+    return checkedTrips.value.length === trips.value.data.length;
+});
 </script>
 
 <template>
@@ -141,7 +158,7 @@ const deleteSelected = () => {
                         </div>
                         <EmptyCase
                             v-if="trips.data.length < 1"
-                            title="Your trip list is empty at the moment."
+                            title="You haven't created any trips yet."
                         >
                         </EmptyCase>
                         <div
@@ -154,16 +171,12 @@ const deleteSelected = () => {
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs"
                                     >
-                                            <span class="mr-3 inline-block">
-                                                <input
-                                                    class="hidden select-all-checkbox"
-                                                    type="checkbox"
-                                                />
-                                                <label
-                                                    for="selectSubmissionBulk"
-                                                    class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                ></label>
+                                        <span class="mr-3 inline-block">
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox1" type="checkbox" id="checkAllTrips" :checked="isAllChecked" @click="checkAllTrips" v-model="isAllSelected"/>
+                                                <label for="checkAllTrips" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
+                                        </span>
 
                                         <span class="align-middle"
                                         >Trips</span
@@ -192,20 +205,12 @@ const deleteSelected = () => {
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
                                         >
-                                                <span
-                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                                >
-                                                    <input
-                                                        v-model="checkedTrips"
-                                                        :value="trip.slug"
-                                                        :id="trip.slug"
-                                                        class="simple-checkbox"
-                                                        type="checkbox"
-                                                    />
-                                                    <label
-                                                        class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                    ></label>
+                                            <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
+                                                <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox1" type="checkbox" :id="trip.slug" :value="trip.slug" v-model="checkedTrips"/>
+                                                    <label :for="trip.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                                 </span>
+                                            </span>
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
                                             >

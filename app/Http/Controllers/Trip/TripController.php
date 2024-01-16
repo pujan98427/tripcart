@@ -173,4 +173,11 @@ class TripController extends Controller
             'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->get()
         ]);
     }
+
+    public function deleteSelectedTrips(Request $request): JsonResponse
+    {
+        Trip::where('user_id', auth()->id())->whereIn('slug', $request->trip_slugs)->forceDelete();
+
+        return ApiResponse::noContent();
+    }
 }

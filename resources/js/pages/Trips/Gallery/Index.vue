@@ -4,12 +4,12 @@ import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Input from '@/components/Input.vue';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import useImageModal from '@/composables/useImageModal.js';
-import {onMounted, ref} from "vue";
+import { onMounted, ref } from "vue";
 import CheckBox from '@/components/CheckBox.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Button from '@/components/Button.vue';
 import MultiDelete from '@/components/MultiDelete.vue';
-import {createToaster} from '@/toast';
+import { createToaster } from '@/toast';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
@@ -18,11 +18,11 @@ import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
 import TableLoader from '@/components/TableLoader.vue';
 
-import axios, {AxiosError, AxiosResponse} from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 
 const toast = createToaster();
-const {imageModal, closeModal, toggleImageModal} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
+const { imageModal, closeModal, toggleImageModal } = useImageModal();
+const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
 const loading = ref(true);
 onMounted(() => {
     getGalleryImages();
@@ -148,6 +148,7 @@ const deleteSelected = () => {
         })
         .then(() => {
             getGalleryImages();
+            cancelDelete();
             toast.error("Images deleted successfully");
         })
         .catch((error) => {
@@ -159,9 +160,9 @@ const deleteSelected = () => {
 
 <template>
     <layout>
-        <heading/>
+        <heading />
         <main>
-            <aside-menu/>
+            <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
 
@@ -174,13 +175,13 @@ const deleteSelected = () => {
                         <div class="">
                             <div class="mt-8">
                                 <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload"
-                                       accept="image/*" style="display: none;" multiple @change="previewImages"/>
+                                    accept="image/*" style="display: none;" multiple @change="previewImages" />
 
                                 <label for="gallery-upload">
                                     <div
                                         class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
                                         <span class="inline-block text-center text-primary-100">
-                                            <UploadSvg/>
+                                            <UploadSvg />
                                         </span>
                                         <p class="text-sm mt-3">
                                             <span class="font-semibold text-primary-100">Click to upload</span>
@@ -192,23 +193,39 @@ const deleteSelected = () => {
                             </div>
                             <template v-if="imageUrls.length > 0">
                                 <ul class="flex flex-wrap gap-4 mt-4 ">
+                                
                                     <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                                        <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
-                                             width="172px" height="172px">
-                                        <button type="button" @click="removeUploadedImageIndex(index)"
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                            <DeleteSvg/>
-                                        </button>
-                                    </li>
+                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                        >
+                                        <div class=" relative bg-base-20 rounded-lg">
+                                            <button type="button" @click="removeUploadedImageIndex(index)"
+                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
+                                            <DeleteSvg />
+                                            </button>
+                                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                <div
+                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
+                                                    <div
+                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                        <img :src="url" alt="Preview"
+                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </li>
                                 </ul>
+
                             </template>
                             <span class="text-alert-red text-sm flex items-start mt-4"
-                                  v-for="(errors, index, position) in ImageValidationErrors.images" :key="index">
+                                v-for="(errors, index, position) in ImageValidationErrors.images" :key="index">
                                 <span v-for="error in errors" :key="error">
                                     <span class="inline-block mr-2 align-middle">
-                                        <ErrorSvg/>
+                                        <ErrorSvg />
                                     </span>
                                     {{ error }}
                                 </span>
@@ -220,37 +237,46 @@ const deleteSelected = () => {
                         <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
                     </form>
                     <div class="mt-8 " v-if="loading">
-                        <TableLoader/>
+                        <TableLoader />
                     </div>
                     <template v-else>
                         <ul class="flex flex-wrap gap-4 mt-16" v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
-                                class="max-w-[172px]  relative cursor-pointer  rounded-xl border border-base-30" @click="toggleModalGallery(image)">
-                                <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
-                                    <!--                                    <CheckBox />-->
-                                    <input
-                                        class="simple-checkbox"
-                                        type="checkbox"
-                                        v-model="checkedImages"
-                                        :value="image.id"
-                                        :id="image.id"
-                                    />
+                                class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                @click="toggleModalGallery(image)">
+                                <div class=" relative bg-base-20 rounded-lg">
+                                    <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                                        <span class="flex items-center">
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox1" type="checkbox" :id="image.id + '-' + key
+                                                    " :value="image.id" v-model="checkedImages" />
+                                                <label :for="image.id + '-' + key"
+                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                            </span>
 
+                                        </span>
+                                    </div>
+                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
+
+                                            <div
+                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                <img :src="image.path" :alt="key"
+                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                            </div>
+                                        </div>
+
+                                    </div>
                                 </div>
-                                <div class="p-2">
-                                    <img :src="image.path" :alt="key" width="172px" height="172px" class="  rounded-lg "/>
-                                </div>
+
                             </li>
                         </ul>
                     </template>
 
                 </div>
-                <MultiDelete
-                    v-if="checkedImages.length > 1"
-                    :imageIds="checkedImages"
-                    @deleteClicked="deleteSelected"
-                    @deleteCancelled="cancelDelete"
-                ></MultiDelete>
+                <MultiDelete v-if="checkedImages.length > 1" :imageIds="checkedImages" @deleteClicked="deleteSelected"
+                    @deleteCancelled="cancelDelete"></MultiDelete>
             </section>
         </main>
     </layout>
@@ -277,7 +303,7 @@ const deleteSelected = () => {
                                     </div>
                                     <div class="flex-1">
                                         <Input type="text" placeholder="Enter Image Alt Text" class="w-full"
-                                               v-model="formData.title" />
+                                            v-model="formData.title" />
                                         <ValidationError :errors="ValidationErrors.title" />
                                     </div>
                                 </div>
@@ -287,7 +313,7 @@ const deleteSelected = () => {
                                     </div>
                                     <div class="flex-1">
                                         <Input type="text" placeholder="Enter Image Caption" class="w-full"
-                                               v-model="formData.caption" />
+                                            v-model="formData.caption" />
                                         <ValidationError :errors="ValidationErrors.caption" />
                                     </div>
 
@@ -298,9 +324,7 @@ const deleteSelected = () => {
                             <div class="flex items-center gap-4 mt-8">
                                 <Button classes="py-[7px] px-6 inline-flex" type="submit">Save</Button>
 
-                                <ButtonOutline @click="deleteImageFromGallery(imageId)"
-                                               class="py-[7px] px-6"
-                                >
+                                <ButtonOutline @click="deleteImageFromGallery(imageId)" class="py-[7px] px-6">
                                     Delete
                                 </ButtonOutline>
                             </div>
@@ -311,7 +335,6 @@ const deleteSelected = () => {
             </div>
         </main>
     </Layout>
-
 </template>
 
 <style scoped></style>
