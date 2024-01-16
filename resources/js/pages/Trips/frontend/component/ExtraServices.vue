@@ -1,5 +1,6 @@
 <script setup >
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
+import axios, { AxiosResponse, AxiosError } from 'axios';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue'
 import DeleteSvg from '@/svgs/DeleteSvg.vue'
 import EditSvg from '@/svgs/EditSvg.vue'
@@ -12,6 +13,7 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import Modal from '@/components/Modal.vue';
 
 const newXtraModal = ref(false)
+const extraService = ref([]);
 const chooseXtraServices = ref([
     {
         label: 'Service Name 1',
@@ -23,6 +25,23 @@ const chooseXtraServices = ref([
         label: 'Service Name 3',
     },
 ]);
+
+onMounted(() => {
+    fetchExtraServices();
+})
+
+const fetchExtraServices = () => {
+    axios
+        .get('/api/v1/extra-services')
+        .then((response) => {
+            log(response);
+            // console.log("Extra Services Fetched Successfully");
+        })
+        .catch((error) => {
+            console.log("Error in fetching extra services");
+        })
+}
+
 function toggleXtraServicesModal() {
     newXtraModal.value = !newXtraModal.value;
 }

@@ -9,12 +9,32 @@ import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import { useRouter } from 'vue-router';
+import axios, { AxiosResponse, AxiosError } from 'axios';
+import { onMounted, ref } from "vue";
 
 const router = useRouter();
+const extraService = ref([]);
 function handleNewExtraService() {
     router.push({
         name: 'trip-extra-services-create',
     });
+}
+
+onMounted(() => {
+    fetchExtraServices();
+})
+
+const fetchExtraServices = () => {
+    axios
+        .get('/api/v1/extra-services')
+        .then((response) => {
+            console.log(response.data.data);
+            extraService.value = response.data.data;
+            // console.log("Extra Services Fetched Successfully");
+        })
+        .catch((error) => {
+            console.log("Error in fetching extra services");
+        })
 }
 
 </script>
@@ -35,8 +55,8 @@ function handleNewExtraService() {
                             Add New Services
                         </Button>
                     </div>
-                
-                   
+
+
                     <div
                         class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                     >
@@ -48,17 +68,17 @@ function handleNewExtraService() {
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                         
+
                                             >Name
                                             <span
                                                 class="inline-block transition-all"
-                                                
+
                                             >
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
                                     </th>
-                               
+
                                     <th
                                         class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-xs "
                                     >
@@ -69,34 +89,45 @@ function handleNewExtraService() {
                             <tbody class="w-full">
                                 <tr
                                     class="border-b border-light last:border-b-0"
-                                   
+                                    v-for="(service, index) in extraService" :key="index"
                                 >
                                     <td
                                         class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle "
                                     >
-                                    Airport Pickup
+                                    {{service.title}}
                                     </td>
-                                   
+
                                     <td
                                         class="px-6 py-4 text-center inline-flex items-center gap-4 "
                                     >
-                                   
+
                                         <switch-toggle
                                         />
-                                        <EditSvg
-                                            class="cursor-pointer text-base-50 hover:text-primary-100 inline-block"
-                                            /> 
+                                        <router-link
+                                            :to="{
+                                                name: 'trip-extra-services-edit',
+                                                params: {
+                                                    slug: service.slug,
+                                                },
+                                            }"
+                                            class=""
+                                        >
+    <!--                                      TODO: update to edit page-->
+                                            <EditSvg
+                                                class="cursor-pointer text-base-50 hover:text-primary-100 inline-block"
+                                                />
+                                        </router-link>
                                         <delete-svg
                                             class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
                                         />
-                                        
+
                                     </td>
                                 </tr>
-                            
+
                             </tbody>
                         </table>
                     </div>
-                   
+
                 </div>
             </section>
         </main>
