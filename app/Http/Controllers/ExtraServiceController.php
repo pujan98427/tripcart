@@ -30,11 +30,11 @@ class ExtraServiceController extends Controller
 
         $extraServiceNames = ExtraService::where('user_id', auth()->id())->pluck('title')->toArray();
 
-        if(in_array($validatedData['title'], $extraServiceNames, true)){
+        if (in_array($validatedData['title'], $extraServiceNames, true)) {
             return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
         }
 
-        $slug = Str::slugify(ExtraService::class,$validatedData['title']);
+        $slug = Str::slugify(ExtraService::class, $validatedData['title']);
 
         $extraService = auth()->user()?->extra_services()->create([
             'title' => $validatedData['title'],
@@ -42,7 +42,7 @@ class ExtraServiceController extends Controller
             'status' => 1,
         ]);
 
-        foreach ($itemRequest->serviceItems as $item){
+        foreach ($itemRequest->serviceItems as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
             auth()->user()?->extra_service_items()->create([
@@ -55,7 +55,6 @@ class ExtraServiceController extends Controller
         }
 
         return ApiResponse::created('Created successfully');
-
     }
 
     public function show(string $slug)
@@ -67,38 +66,37 @@ class ExtraServiceController extends Controller
             ->first();
     }
 
-    public function update(ExtraServiceRequest $request, ExtraServiceItemRequest $itemRequest, string $name)
+    public function update(ExtraServiceRequest $request, ExtraServiceItemRequest $itemRequest, string $slug)
     {
         $validatedData = $request->validated();
+        if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
+            $extraServiceNames = ExtraService::where('user_id', auth()->id())->whereNot('slug', $slug)->pluck('title')->toArray();
+            if (in_array($validatedData['title'], $extraServiceNames, true)) {
+                return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
+            }
 
-        $extraService = ExtraService::where('user_id', auth()->id())->where('title', $name)->first();
-        $extraServiceNames = ExtraService::where('user_id', auth()->id())->whereNot('title', $name)->pluck('title')->toArray();
-
-        if(in_array($validatedData['title'], $extraServiceNames, true)){
-            return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
-        }
-
-//      TODO: during update a new data is being created so need to fix this
-        $extraService->updateOrCreate([
-            'title' => $validatedData['title'],
-        ]);
-
-        foreach ($itemRequest->serviceItems as $item){
-            $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
-
-            auth()->user()->extra_services()->extra_service_items()->updateOrCreate([
-                'extra_service_id' => $extraService
-                ],
-                [
-                'title' => $item['title'],
-                'slug' => $slug,
-                'price' => $item['price'],
-                'description' => $item['description'
-                ],
+            //      TODO: during update a new data is being created so need to fix this
+            $extraService->updateOrCreate([
+                'slug' => $slug
+            ], [
+                'title' => $validatedData['title'],
             ]);
+
+            $extraService->extra_service_items()->delete();
+            foreach ($itemRequest->serviceItems as $item) {
+                $item_slug = Str::slugify(ExtraServiceItem::class, $item['title']);
+                $extraService->extra_service_items()->create(
+                    [
+                        'title' => $item['title'],
+                        'slug' => $slug,
+                        'price' => $item['price'],
+                        'user_id' => auth()->user()->id,
+                        'description' => $item['description'],
+                    ]
+                );
+            }
+
+            return ApiResponse::created('Updated successfully');
         }
-
-        return ApiResponse::created('Updated successfully');
-
     }
 }

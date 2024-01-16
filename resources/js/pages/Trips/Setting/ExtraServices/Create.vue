@@ -75,6 +75,9 @@ const createExtraService = () => {
             toast.error('Error while creating extra service');
         });
 };
+const deleteServiceItem = (index) => {
+    formData.value.splice(index, 1);
+}
 </script>
 
 <template>
@@ -178,6 +181,7 @@ const createExtraService = () => {
                                             <td class="px-6 py-4">
                                                 <span
                                                     class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    @click="deleteServiceItem(index)"
                                                 >
                                                     <DeleteSvg />
                                                     <span
