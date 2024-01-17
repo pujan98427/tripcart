@@ -212,16 +212,13 @@ function paginationData(pagination_param, page_no) {
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                     >
-                                            <span class="inline-flex items-center">
-                                               <input class="hidden simple-checkbox1" type="checkbox" id="checkAllDestination" :checked="isAllChecked" @click="checkAllDestinations"
-                                                      v-model="isAllSelected"/>
-                                                <label for="checkAllDestination" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
-                                            </span>
+                                        <span class="inline-flex items-center">
+                                           <input class="hidden simple-checkbox1" type="checkbox" id="checkAllDestination" :checked="isAllChecked" @click="checkAllDestinations"
+                                                  v-model="isAllSelected"/>
+                                            <label for="checkAllDestination" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                        </span>
 
-                                        <span
-                                            class="align-middle inline-flex items-center gap-1"
-                                        >Destinations
-                                            </span>
+                                        <span class="align-middle inline-flex items-center gap-1">Destinations</span>
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
@@ -396,9 +393,9 @@ function paginationData(pagination_param, page_no) {
                                                 <span class="align-middle pl-8 inline-block mr-3">
                                                          <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
 
-                                                        <PlaceholderSvg v-else class="w-10 h-10 rounded-lg"/>
+                                                    <PlaceholderSvg v-else class="w-10 h-10 rounded-lg"/>
 
-                                                        </span>
+                                                   </span>
 
                                                 <span
                                                     class="align-middle inline-block overflow-hidden"

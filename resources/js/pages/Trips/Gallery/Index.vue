@@ -17,6 +17,7 @@ import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Heading from '@/components/Header.vue';
 import TableLoader from '@/components/TableLoader.vue';
+import DeleteModal from "@/components/DeleteModal.vue";
 
 import axios, { AxiosError, AxiosResponse } from "axios";
 
@@ -30,6 +31,7 @@ onMounted(() => {
 
 const images = ref<Array<any>>([]);
 const imageId = ref(null);
+const show_delete_modal = ref(false);
 
 interface formDataInterface {
     id: number | null;
@@ -137,8 +139,12 @@ const getGalleryImages = () => {
 
 const checkedImages = ref([]);
 
-const cancelDelete = () => {
+const cancelDeleteSelected = () => {
     checkedImages.value = [];
+}
+
+const toggleDeleteModal = (slug: string): void => {
+    show_delete_modal.value = !show_delete_modal.value
 }
 
 const deleteSelected = () => {
@@ -154,6 +160,18 @@ const deleteSelected = () => {
         .catch((error) => {
             toast.error("Unable to delete images");
         })
+}
+
+const cancelDelete = (): void => {
+    show_delete_modal.value = false;
+}
+
+const confirmDelete = (): void => {
+    show_delete_modal.value = false;
+    if (checkedImages.value.length > 0) {
+        deleteSelected()
+        checkedImages.value = [];
+    }
 }
 
 </script>
@@ -193,7 +211,7 @@ const deleteSelected = () => {
                             </div>
                             <template v-if="imageUrls.length > 0">
                                 <ul class="flex flex-wrap gap-4 mt-4 ">
-                                
+
                                     <li v-for="(url, index) in imageUrls" :key="url"
                                         class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
                                         >
@@ -275,8 +293,11 @@ const deleteSelected = () => {
                     </template>
 
                 </div>
-                <MultiDelete v-if="checkedImages.length > 1" :imageIds="checkedImages" @deleteClicked="deleteSelected"
-                    @deleteCancelled="cancelDelete"></MultiDelete>
+                <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+
+                <MultiDelete v-if="checkedImages.length > 1" :imageIds="checkedImages" @deleteClicked="toggleDeleteModal"
+                    @deleteCancelled="cancelDeleteSelected"></MultiDelete>
+
             </section>
         </main>
     </layout>
