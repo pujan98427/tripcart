@@ -65,7 +65,7 @@ const deleteDestination = (slug: string): void => {
         });
 };
 
-const toggleDeleteModal = (slug): void => {
+const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value
     deleteSlug.value = slug;
 }
