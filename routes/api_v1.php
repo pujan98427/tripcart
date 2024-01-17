@@ -55,7 +55,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
     Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
-    //    Route::get('trips/', [TripController::class, 'getSingleTrip']);
     Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
     Route::apiResource('trips', TripController::class)->except('store');
 
@@ -83,6 +82,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('destinations', DestinationController::class);
 
         Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
+        Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);

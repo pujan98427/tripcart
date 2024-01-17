@@ -18,11 +18,14 @@ import { useDebounceFn } from '@vueuse/core';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
 const router = useRouter();
 const loading = ref(true);
+const show_delete_modal = ref(false);
+const deleteSlug = ref("");
 onMounted(() => {
     fetchTripList();
 });
@@ -97,9 +100,28 @@ const isAllSelected = ref(false);
 
 const checkedTrips = ref([]);
 
-const cancelDelete = () => {
+const cancelDeleteSelected = () => {
     checkedTrips.value = [];
     isAllSelected.value = false;
+}
+
+const toggleDeleteModal = (slug: string): void => {
+    show_delete_modal.value = !show_delete_modal.value
+    deleteSlug.value = slug;
+}
+
+const confirmDelete = (): void => {
+    show_delete_modal.value = false;
+    if(checkedTrips.value.length > 0) {
+        deleteSelected()
+        checkedTrips.value = [];
+    }else {
+        deleteTrip(deleteSlug.value);
+    }
+}
+
+const cancelDelete = (): void => {
+    show_delete_modal.value = false;
 }
 
 const deleteSelected = () => {
@@ -265,7 +287,7 @@ const isAllChecked = computed(() => {
 
                                                     <span
                                                         class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                                        @click="deleteTrip(trip.slug)"
+                                                        @click="toggleDeleteModal(trip.slug)"
                                                     >
                                                         <DeleteSvg/>
                                                         <span
@@ -294,11 +316,13 @@ const isAllChecked = computed(() => {
                             @buttonClicked="paginationData"
                         ></Pagination>
 
+                        <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+
                         <MultiDelete
                             v-if="checkedTrips.length > 1"
                             :imageIds="checkedTrips"
-                            @deleteClicked="deleteSelected"
-                            @deleteCancelled="cancelDelete"
+                            @deleteClicked="toggleDeleteModal"
+                            @deleteCancelled="cancelDeleteSelected"
                         ></MultiDelete>
                     </div>
                 </div>
