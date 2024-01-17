@@ -3,12 +3,14 @@ import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Header from '@/components/Header.vue';
 import Button from '@/components/Button.vue';
+import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
+import EyeSvg from '@/svgs/EyeSvg.vue';
 import Input from '@/components/Input.vue';
 import { useRoute, useRouter } from 'vue-router';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref,computed } from 'vue';
 import TableLoader from '@/components/TableLoader.vue';
 import ValidationError from '@/components/ValidationError.vue';
 
@@ -80,6 +82,11 @@ const deleteConfiguration = (): void => {
       toast.error(error.response.data.message);
     });
 };
+let passwordTypePassword = ref([true,true]);
+const passwordType = computed(() => {
+    return passwordTypePassword.value ? 'password' : 'text';
+});
+
 </script>
 
 <template>
@@ -90,7 +97,7 @@ const deleteConfiguration = (): void => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                   <form @submit.prevent="saveConfiguration">
-                    <h1 class="text-3xl">Payment Gateway Configure</h1>
+                    <h1 class="text-3xl">{PaymentName} Payment - Integration</h1>
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
                     <div v-if="loading" class="mt-8">
                       <TableLoader />
@@ -104,7 +111,26 @@ const deleteConfiguration = (): void => {
 
                           </div>
                           <div class="flex-1">
-                            <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  w-full flex-1" type="text" />
+                            <div class="relative">
+                                <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1" 
+                                :type="passwordType"
+                                 />
+                                <span
+                                    class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                    v-if="!passwordTypePassword[index]"
+                                    @click="passwordTypePassword[index] = !passwordTypePassword[index]"
+                                >
+                                    <EyeSvg class="stroke-base-50 w-5" />
+                                </span>
+                                <span
+                                    class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                                    @click="passwordTypePassword[index] = !passwordTypePassword[index]"
+                                    v-else
+                                >
+                                    <EyeOffSvg class="stroke-base-50 w-5" />
+                                </span>
+                            </div>
+
                             <ValidationError :errors="validationErrors[credential.field_name]"/>
                           </div>
                         </div>
