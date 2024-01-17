@@ -217,7 +217,21 @@ function removeDateFromList(index: string | number) {
  * When changing the selling price allow to change other factors as well
  */
 function dateChangeSellingPrice(index: string | number): void {
-    console.log(prices[0]);
+    if (!prices.length) {
+        return;
+    }
+
+    if (prices[0].sellingType !== dates.value[index].sellingType) {
+        return;
+    }
+
+    if (dates.value[index].sellingPrice < 0) {
+        return;
+    }
+
+    if (prices[0].sellingPrice !== dates.value[index].sellingPrice) {
+        dates.value[index].isSellingPriceDifferent = true;
+    }
 }
 </script>
 
@@ -412,10 +426,10 @@ function dateChangeSellingPrice(index: string | number): void {
                                                             type="text"
                                                             placeholder="$ 250"
                                                             class="w-full"
-                                                            v-model.number="
+                                                            v-model.number.lazy="
                                                                 date.sellingPrice
                                                             "
-                                                            @update:model-value="
+                                                            @change="
                                                                 dateChangeSellingPrice(
                                                                     index,
                                                                 )
@@ -532,11 +546,6 @@ function dateChangeSellingPrice(index: string | number): void {
                                                                 v-model.number="
                                                                     date.sellingPrice
                                                                 "
-                                                                @update:model-value="
-                                                                    dateChangeSellingPrice(
-                                                                        index,
-                                                                    )
-                                                                "
                                                             />
                                                             <SelectField
                                                                 :lists="
@@ -599,6 +608,16 @@ function dateChangeSellingPrice(index: string | number): void {
                                                             />
                                                         </div>
                                                     </div>
+                                                    <p
+                                                        class="font-normal text-sm mt-1.5 text-base-70"
+                                                    >
+                                                        Create group discount
+                                                        for the changed price
+                                                        <span
+                                                            class="text-primary-100"
+                                                            >from here.</span
+                                                        >
+                                                    </p>
                                                     <ValidationError
                                                         :errors="
                                                             errorMessage(
