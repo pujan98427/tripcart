@@ -77,16 +77,20 @@ const updateExtraServiceItem = () => {
             toast.error('Error while creating extra service');
         });
 };
-const deleteServiceItem = (slug, index) => {
-    axios
-        .delete(`/api/v1/extra-services-item/${slug}`)
-        .then((response: AxiosResponse) => {
-            extraService.value.extra_service_items.splice(index, 1);
-            toast.success('Deleted Successfully');
-        })
-        .catch((error) => {
-            toast.error('Error while deleting extra service item');
-        });
+const deleteServiceItem = (index,slug= null) => {
+    if (slug) {
+        axios
+            .delete(`/api/v1/extra-services-item/${slug}`)
+            .then((response: AxiosResponse) => {
+                extraService.value.extra_service_items.splice(index, 1);
+                toast.success('Deleted Successfully');
+            })
+            .catch((error) => {
+                toast.error('Error while deleting extra service item');
+            });
+    }else{
+        extraService.value.extra_service_items.splice(index, 1);
+    }
 };
 </script>
 
@@ -195,8 +199,8 @@ const deleteServiceItem = (slug, index) => {
                                                     class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
                                                         deleteServiceItem(
-                                                            service.slug,
                                                             index,
+                                                            service.slug,
                                                         )
                                                     "
                                                 >
