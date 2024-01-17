@@ -17,7 +17,9 @@ import {useDebounceFn} from '@vueuse/core';
 import axios, {AxiosError, AxiosResponse} from 'axios';
 import {onMounted, ref, watch} from 'vue';
 import {useRouter} from 'vue-router';
+import {computed} from "@vue/reactivity";
 import DeleteModal from "@/components/DeleteModal.vue";
+import MultiDelete from '@/components/MultiDelete.vue';
 
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
@@ -40,7 +42,6 @@ const fetchActivities = (): void => {
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
-            console.log(error);
         })
         .finally(() => {
             loading.value = false;
@@ -98,6 +99,13 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
+/*
+    Bulk Delete Action
+ */
+const isAllSelected = ref(false);
+
+const checkedActivities = ref([]);
+
 const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value
     deleteSlug.value = slug;
@@ -105,13 +113,50 @@ const toggleDeleteModal = (slug: string): void => {
 
 const confirmDelete = (): void => {
     show_delete_modal.value = false;
-    deleteActivity(deleteSlug.value);
+    if(checkedActivities.value.length > 0) {
+        deleteSelected()
+        checkedActivities.value = [];
+    }else {
+        deleteActivity(deleteSlug.value);
+    }
+}
+
+const deleteSelected = () => {
+    axios
+        .post('/api/v1/trip/delete-selected-activities', {
+            activity_slugs: checkedActivities.value
+        })
+        .then(() => {
+            fetchActivities();
+            toast.error("Deleted successfully");
+        })
+        .catch((error) => {
+            toast.error("Unable to delete");
+        })
 }
 
 const cancelDelete = (): void => {
     show_delete_modal.value = false;
 }
 
+const cancelDeleteSelected = () => {
+    checkedActivities.value = [];
+    isAllSelected.value = false;
+}
+
+const checkAllActivities = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedActivities.value = activities.value.data.map(activity => activity.slug);
+    } else {
+        checkedActivities.value = [];
+    }
+}
+
+const isAllChecked = computed(() => {
+    return checkedActivities.value.length === activities.value.data.length;
+});
 </script>
 
 <template>
@@ -154,16 +199,12 @@ const cancelDelete = (): void => {
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs">
-                                            <span class="mr-3 inline-block">
-                                                <input class="hidden select-all-checkbox" type="checkbox"/>
-                                                <label for="selectSubmissionBulk"
-                                                       class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox1" type="checkbox" id="checkAllActivities" :checked="isAllChecked" @click="checkAllActivities"
+                                                       v-model="isAllSelected"/>
+                                                <label for="checkAllActivities" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
-                                        <span class="align-middle inline-flex items-center gap-1">Activities
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg/>
-                                                </span>
-                                            </span>
+                                        <span class="align-middle inline-flex items-center gap-1">Activities</span>
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
@@ -190,9 +231,10 @@ const cancelDelete = (): void => {
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
                                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
-                                                    <input class="hidden simple-checkbox" type="checkbox"/>
-                                                    <label
-                                                        class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"></label>
+                                                    <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox1" type="checkbox" :id="activity.slug" :value="activity.slug" v-model="checkedActivities"/>
+                                                    <label :for="activity.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                    </span>
                                                 </span>
                                             <span class="align-middle pl-8 inline-block mr-3">
                                                  <img v-if="activity.image" :src="activity.image" alt="Activity image" class="w-10 h-10 rounded-lg">
@@ -270,6 +312,13 @@ const cancelDelete = (): void => {
                                 </template>
                                 </tbody>
                                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+
+                                <MultiDelete
+                                    v-if="checkedActivities.length > 1"
+                                    :imageIds="checkedActivities"
+                                    @deleteClicked="toggleDeleteModal"
+                                    @deleteCancelled="cancelDeleteSelected"
+                                ></MultiDelete>
 
                             </table>
                         </div>

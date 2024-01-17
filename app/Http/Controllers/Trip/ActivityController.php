@@ -109,4 +109,11 @@ class ActivityController extends Controller
 
         ApiResponse::noContent();
     }
+
+    public function deleteSelectedActivities(Request $request): void
+    {
+        TripActivity::whereUserId(auth()->id())->whereIn('slug', $request->activity_slugs)->delete();
+
+        ApiResponse::noContent();
+    }
 }
