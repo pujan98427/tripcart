@@ -48,6 +48,18 @@ const fetchExtraServices = () => {
             console.log('Error in fetching extra services');
         });
 };
+
+const deleteExtraService = (slug) => {
+    console.log(slug);
+    axios
+        .delete(`/api/v1/extra-service/${slug}`)
+        .then((response) => {
+            toast.success("Deleted Successfully");
+        })
+        .catch((error) => {
+            toast.error("Error while deleting extra service");
+        })
+}
 </script>
 
 <template>
@@ -82,11 +94,6 @@ const fetchExtraServices = () => {
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
                                             >Name
-                                            <span
-                                                class="inline-block transition-all"
-                                            >
-                                                <ArrowDownSvg />
-                                            </span>
                                         </span>
                                     </th>
 
@@ -133,6 +140,7 @@ const fetchExtraServices = () => {
                                             />
                                         </router-link>
                                         <delete-svg
+                                            @click="deleteExtraService(service.slug)"
                                             class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
                                         />
                                     </td>
