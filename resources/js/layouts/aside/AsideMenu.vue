@@ -112,6 +112,11 @@ const model = ref([
         icon: DashboardSvg,
         items: [
             {
+                label: 'Payment Gateways',
+                icon: IntegrationSvg,
+                to: '/payment-gateways',
+            },
+            {
                 label: 'Integration',
                 icon: IntegrationSvg,
                 to: '/integration',
@@ -150,8 +155,8 @@ const model = ref([
             <template v-for="(item, i) in model" :key="item">
                 <app-menu-item
                     v-if="!item.separator"
-                    :item="item"
                     :index="i"
+                    :item="item"
                 ></app-menu-item>
                 <li v-if="item.separator" class="menu-separator"></li>
             </template>

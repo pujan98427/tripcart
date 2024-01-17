@@ -1,0 +1,10 @@
+<?php
+
+namespace App\Enums;
+
+enum PaymentGatewayType: string
+{
+    case PAYPAL = 'paypal';
+    case STRIPE = 'stripe';
+    case BOOK_NOW_AND_PAY_LATER = 'book_now_and_pay_later';
+}
