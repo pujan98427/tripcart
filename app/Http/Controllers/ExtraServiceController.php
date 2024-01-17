@@ -76,7 +76,6 @@ class ExtraServiceController extends Controller
                 return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
             }
 
-            //      TODO: during update a new data is being created so need to fix this
             $extraService->updateOrCreate([
                 'slug' => $slug
             ], [
@@ -89,7 +88,7 @@ class ExtraServiceController extends Controller
                 $extraService->extra_service_items()->create(
                     [
                         'title' => $item['title'],
-                        'slug' => Str::slugify(ExtraServiceItem::class,$item['title']),
+                        'slug' => $item_slug,
                         'price' => $item['price'],
                         'user_id' => auth()->user()->id,
                         'description' => $item['description'],
