@@ -181,8 +181,24 @@ Trip Details
                     </div>
                 </div>
             </section>
+            <section id="faq" class="mt-16">
+                <div class="flex items-center justify-between mb-10">
+                    <h2 class="text-5xl ">Frequently Asked Questions</h2>
+                    <div class="lg:flex items-center gap-2 hidden">
+                        <span class="text-base-70 text-sm font-medium">Expand all</span>
+                        <SwitchToggle v-model="expandFaq" />
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    @for ($i = 0; $i < 4; $i++) <div class="border-b border-base-20-16 hidden md:block ">
+                        <livewire:accordion :isActive="$i==0?true:false" :question="'accordionTitle'" />
+                </div>
+                @endfor
         </div>
+        </section>
     </div>
+</div>
 </div>
 
 </div>

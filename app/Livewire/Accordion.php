@@ -7,11 +7,13 @@ use Livewire\Component;
 class Accordion extends Component
 {
     public $isActive = false;
+    public $question = '';
     public $activeAccordion = false;
 
-    public function mount($isActive): void
+    public function mount($isActive, $question): void
     {
         $this->isActive = $isActive;
+        $this->question = $question;
         $this->activeAccordion = $isActive;
     }
 
