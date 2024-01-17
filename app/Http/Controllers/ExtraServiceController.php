@@ -89,7 +89,7 @@ class ExtraServiceController extends Controller
                 $extraService->extra_service_items()->create(
                     [
                         'title' => $item['title'],
-                        'slug' => $slug,
+                        'slug' => Str::slugify(ExtraServiceItem::class,$item['title']),
                         'price' => $item['price'],
                         'user_id' => auth()->user()->id,
                         'description' => $item['description'],
