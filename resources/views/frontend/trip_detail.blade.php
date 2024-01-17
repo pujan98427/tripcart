@@ -186,7 +186,7 @@ Trip Details
                     <h2 class="text-5xl ">Frequently Asked Questions</h2>
                     <div class="lg:flex items-center gap-2 hidden">
                         <span class="text-base-70 text-sm font-medium">Expand all</span>
-                        <SwitchToggle v-model="expandFaq" />
+                        @livewire('switch-toggle')
                     </div>
                 </div>
 
