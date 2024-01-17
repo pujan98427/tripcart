@@ -1,15 +1,17 @@
 <?php
 
-use App\Http\Controllers\GalleryController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DifficultyController;
+use App\Http\Controllers\ExtraServiceController;
+use App\Http\Controllers\ExtraServiceItemController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -17,13 +19,11 @@ use App\Http\Controllers\Trip\{
     IncludeExcludeController,
     ItineraryController,
     MapController,
-    TripController,
     PriceController,
-    TripInfoController
-};
-use App\Http\Controllers\SeoController;
-use App\Http\Controllers\ExtraServiceController;
-use App\Http\Controllers\ExtraServiceItemController;
+    TripController,
+    TripInfoController};
+use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -76,7 +76,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
-        Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']);
+        Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']
+        );
         Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
         Route::apiResource('destinations', DestinationController::class);
 
@@ -109,6 +110,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::apiResource('prices', PriceController::class);
         Route::apiResource('dates', TripDateController::class);
+    });
+
+    Route::get('payment-gateways', [PaymentGatewayController::class, 'index']);
+
+    Route::prefix('user-payment-gateway-credentials')->group(function () {
+        Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
+        Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
+        Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
 });
 

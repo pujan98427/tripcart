@@ -91,6 +91,24 @@ let routes = [
         },
     },
     {
+        path: '/payment-gateways',
+        name: 'payment-gateways',
+        component: importPageFromDir('PaymentGateway', 'Index'),
+        meta: {
+            title: 'Payment Gateway',
+            auth: true,
+        },
+    },
+    {
+        path: '/payment-gateways/configure/:paymentGatewayType',
+        name: 'payment-gateways-configure',
+        component: importPageFromDir('PaymentGateway', 'Configure'),
+        meta: {
+            title: 'Payment Gateway Configure',
+            auth: true,
+        },
+    },
+    {
         path: '/payment-unsuccessful',
         name: 'payment-unsuccessful',
         component: importPage('PaymentUnsuccessful'),
