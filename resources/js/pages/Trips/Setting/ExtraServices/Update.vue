@@ -70,7 +70,7 @@ const updateExtraServiceItem = () => {
         })
         .then((response: AxiosResponse) => {
             // console.log('extra services created successfully');
-            toast.success('Created Successfully');
+            toast.success('Updated Successfully');
         })
         .catch((error) => {
             console.log('error' + error);
