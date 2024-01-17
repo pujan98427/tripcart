@@ -145,4 +145,11 @@ class DestinationController extends Controller
 
         ApiResponse::noContent();
     }
+
+    public function deleteSelectedDestinations(Request $request): void
+    {
+        TripDestination::whereUserId(auth()->id())->whereIn('slug', $request->destination_slugs)->delete();
+
+        ApiResponse::noContent();
+    }
 }

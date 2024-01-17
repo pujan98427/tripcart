@@ -18,6 +18,9 @@ import axios, {AxiosError, AxiosResponse} from 'axios';
 import {onMounted, ref, watch} from 'vue';
 import {useRouter} from 'vue-router';
 import DeleteModal from "@/components/DeleteModal.vue";
+import {computed} from "@vue/reactivity";
+import MultiDelete from '@/components/MultiDelete.vue';
+
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -29,6 +32,7 @@ const deleteSlug = ref("");
 const router = useRouter();
 
 // const newDestinationModal = ref(false);
+
 onMounted(() => {
     fetchDestinations();
 });
@@ -72,12 +76,54 @@ const toggleDeleteModal = (slug: string): void => {
 
 const confirmDelete = (): void => {
     show_delete_modal.value = false;
-    deleteDestination(deleteSlug.value);
+    if (checkedDestination.value.length > 0) {
+        deleteSelected()
+        checkedDestination.value = [];
+    } else {
+        deleteDestination(deleteSlug.value);
+    }
+}
+
+const deleteSelected = ():void => {
+    axios
+        .post('/api/v1/trip/delete-selected-destinations', {
+            destination_slugs: checkedDestination.value
+        })
+        .then(() => {
+            fetchDestinations();
+            toast.error("Deleted successfully");
+        })
+        .catch((error) => {
+            toast.error("Unable to delete");
+        })
 }
 
 const cancelDelete = (): void => {
     show_delete_modal.value = false;
 }
+
+const cancelDeleteSelected = () => {
+    checkedDestination.value = [];
+    isAllSelected.value = false;
+}
+
+const isAllSelected = ref(false);
+
+const checkedDestination = ref([]);
+
+const checkAllDestinations = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedDestination.value = destinations.value.data.map(destination => destination.slug);
+    } else {
+        checkedDestination.value = [];
+    }
+}
+
+const isAllChecked = computed(() => {
+    return checkedDestination.value.length === destinations.value.data.length;
+});
 
 function addDestination() {
     router.push({
@@ -166,23 +212,15 @@ function paginationData(pagination_param, page_no) {
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                     >
-                                            <span class="mr-3 inline-block">
-                                                <input
-                                                    class="hidden select-all-checkbox"
-                                                    type="checkbox"
-                                                />
-                                                <label
-                                                    for="selectSubmissionBulk"
-                                                    class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                ></label>
+                                            <span class="inline-flex items-center">
+                                               <input class="hidden simple-checkbox1" type="checkbox" id="checkAllDestination" :checked="isAllChecked" @click="checkAllDestinations"
+                                                      v-model="isAllSelected"/>
+                                                <label for="checkAllDestination" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
 
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
                                         >Destinations
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg/>
-                                                </span>
                                             </span>
                                     </th>
                                     <th
@@ -225,13 +263,11 @@ function paginationData(pagination_param, page_no) {
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
-                                                    <input
-                                                        class="hidden simple-checkbox"
-                                                        type="checkbox"
-                                                    />
-                                                    <label
-                                                        class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                    ></label>
+                                                     <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox1" type="checkbox" :id="destination.slug" :value="destination.slug"
+                                                           v-model="checkedDestination"/>
+                                                    <label :for="destination.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                     </span>
                                                 </span>
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
@@ -459,6 +495,13 @@ function paginationData(pagination_param, page_no) {
                                 </template>
                                 </tbody>
                                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+
+                                <MultiDelete
+                                    v-if="checkedDestination.length > 1"
+                                    :imageIds="checkedDestination"
+                                    @deleteClicked="toggleDeleteModal"
+                                    @deleteCancelled="cancelDeleteSelected"
+                                ></MultiDelete>
                             </table>
                         </div>
                         <Pagination
