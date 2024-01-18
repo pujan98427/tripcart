@@ -1049,7 +1049,7 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="flex gap-4">
-                    <Button type="submit" class="px-4 py-2"> Add</Button>
+                    <Button type="submit" class="px-6 py-2"> Add</Button>
                 </div>
             </div>
         </form>

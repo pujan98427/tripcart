@@ -109,4 +109,11 @@ class ExtraServiceController extends Controller
             return ApiResponse::error([], 'Extra Service not found', Response::HTTP_NOT_FOUND);
         }
     }
+
+    public function delete(string $slug): void
+    {
+        ExtraService::where('user_id', auth()->id())->where('slug', $slug)->delete();
+
+        ApiResponse::noContent();
+    }
 }
