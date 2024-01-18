@@ -84,7 +84,6 @@ const deleteConfiguration = (): void => {
     });
 };
 let passwordTypePassword = ref<boolean[]>([true, true]);
-// const passwordType = ref(passwordTypePassword.value ? 'password' : 'text');
 </script>
 
 <template>
