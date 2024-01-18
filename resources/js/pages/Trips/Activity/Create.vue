@@ -263,9 +263,10 @@ const toggleImageModalActivity = (): void => {
                         <div>
                             <input
                                 type="text"
-                                class="text-4xl text-base-100 font-medium p-1 w-full"
+                                class="text-4xl text-base-100 openInput font-medium p-1 w-full"
                                 placeholder="Activity Name"
                                 v-model="formData.name"
+                                autofocus
                             />
                             <ValidationError :errors="validationErrors.name" />
                         </div>
