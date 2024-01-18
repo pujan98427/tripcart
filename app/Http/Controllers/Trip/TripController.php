@@ -8,6 +8,7 @@ use App\Http\Requests\Trip\TripRequest;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\DifficultyLevel;
+use App\Models\ExtraService;
 use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripActivity;
@@ -15,6 +16,7 @@ use App\Models\TripDestination;
 use App\Models\TripDestinationTrip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
+use DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -59,15 +61,15 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
-            if($request->filled('destinations')) {
+            if ($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);
 
                 $destinationIds = [];
 
-                foreach ($destinations as $destination){
+                foreach ($destinations as $destination) {
                     $destiny = TripDestination::where('name', $destination)->where('user_id', auth()->id())->first();
 
-                    if(isset($destiny->id)){
+                    if (isset($destiny->id)) {
                         $destinationIds[] = $destiny->id;
                     } else {
                         $newDestination = TripDestinationTrip::firstOrCreate(
@@ -78,7 +80,6 @@ class TripController extends Controller
                     }
                     $trip->destinations()->sync($destinationIds);
                 }
-
             }
 
             if ($request->has('activities')) {
@@ -146,7 +147,7 @@ class TripController extends Controller
 
     public function forceDelete(string $tripSlug): JsonResponse
     {
-        if(!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()){
+        if (!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()) {
             return ApiResponse::error([], 'Trip not found');
         }
 
@@ -179,5 +180,21 @@ class TripController extends Controller
         Trip::where('user_id', auth()->id())->whereIn('slug', $request->trip_slugs)->forceDelete();
 
         return ApiResponse::noContent();
+    }
+
+    public function saveTripExtraService(string $trip, string $service)
+    {
+        $tripId = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+
+        $services = explode(',', $service);
+
+        foreach ($services as $serviceSlug) {
+            $serviceId = ExtraService::where('user_id', auth()->id())->where('slug', $serviceSlug)->first();
+            DB::table('trip_extra_services')->insert([
+                'trip_id' => $tripId->id,
+                'extra_service_id' => $serviceId->id,
+            ]);
+        }
+        return ApiResponse::created('Created successfully', Response::HTTP_OK);
     }
 }

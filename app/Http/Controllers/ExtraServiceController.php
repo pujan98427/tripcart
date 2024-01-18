@@ -121,9 +121,21 @@ class ExtraServiceController extends Controller
     {
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
-                ->select(['id','title', 'slug'])
+                ->select(['id', 'title', 'slug'])
                 ->where('user_id', auth()->id())
                 ->get()
         ], 'Fetched successfully');
+    }
+
+    public function getExtraServicesWithItems(string $slug): JsonResponse
+    {
+        $extraServiceSlugs = explode(',', $slug);
+        return ApiResponse::success([
+            'extraServices' => ExtraService::query()
+                ->with('extra_service_items')
+                ->where('user_id', auth()->id())
+                ->whereIn('slug', $extraServiceSlugs)
+                ->get()
+        ]);
     }
 }

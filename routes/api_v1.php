@@ -11,7 +11,8 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{ActivityController,
+use App\Http\Controllers\Trip\{
+    ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -21,8 +22,10 @@ use App\Http\Controllers\Trip\{ActivityController,
     MapController,
     PriceController,
     TripController,
-    TripInfoController};
+    TripInfoController
+};
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
+use App\Models\ExtraService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -52,11 +55,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('trips', TripController::class)->except('show');
     Route::apiResource('extra-services', ExtraServiceController::class);
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
+    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
     Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
     Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
     Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
     Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
+    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
     Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
     Route::apiResource('trips', TripController::class)->except('store');
 
@@ -78,7 +83,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
-        Route::get('get-parent-and-child-destinations', [DestinationController::class, 'getParentWithChildDestination']
+        Route::get(
+            'get-parent-and-child-destinations',
+            [DestinationController::class, 'getParentWithChildDestination']
         );
         Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
         Route::post('delete-selected-destinations', [DestinationController::class, 'deleteSelectedDestinations']);
