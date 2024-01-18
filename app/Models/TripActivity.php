@@ -26,7 +26,7 @@ class TripActivity extends Model
 
     public function trips(): BelongsToMany
     {
-        return $this->belongsToMany(Trip::class, 'trip_activities_trips', 'trip_activity_id', 'trip_id');
+        return $this->belongsToMany(Trip::class, 'trip_activity_trip', 'trip_activity_id', 'trip_id');
     }
 
     public function galleries(): MorphToMany
