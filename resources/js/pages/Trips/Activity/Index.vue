@@ -289,7 +289,7 @@ const isAllChecked = computed(() => {
                                         </td>
 
                                         <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
-                                            -
+                                            {{ activity.trips_count>0? activity.trips_count:'-'}}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="space-x-6">

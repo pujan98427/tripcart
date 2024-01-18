@@ -16,7 +16,7 @@ import TripMapSetting from './TripMapSetting.vue';
 import TripOthersSetting from './TripOthersSetting.vue';
 import TripPriceSetting from './TripPriceSetting.vue';
 import GoBackButton from './nav/GoBackButton.vue';
-import ExtraServices from './frontend/component/ExtraServices.vue';
+import ExtraServices from './TripExtraServiceSetting.vue';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);

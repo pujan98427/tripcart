@@ -116,4 +116,14 @@ class ExtraServiceController extends Controller
 
         ApiResponse::noContent();
     }
+
+    public function getExtraService(): JsonResponse
+    {
+        return ApiResponse::success([
+            'extraServices' => ExtraService::query()
+                ->select(['id','title', 'slug'])
+                ->where('user_id', auth()->id())
+                ->get()
+        ], 'Fetched successfully');
+    }
 }
