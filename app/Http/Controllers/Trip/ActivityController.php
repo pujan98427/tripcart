@@ -22,6 +22,7 @@ class ActivityController extends Controller
         return ActivityResource::collection(TripActivity::query()
             ->select(['id', 'name', 'slug', 'is_active', 'description'])
             ->with('galleries')
+            ->withCount('trips')
             ->whereUserId(auth()->id())
             ->latest()
             ->paginate($request->perPage));

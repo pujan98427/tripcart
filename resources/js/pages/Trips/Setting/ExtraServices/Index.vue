@@ -12,7 +12,11 @@ import { createToaster } from '@/toast';
 import axios from 'axios';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import DeleteModal from "@/components/DeleteModal.vue";
 
+const showModal = ref(false);
+const serviceSlug = ref([]);
+const serviceIndex = ref([]);
 const router = useRouter();
 const toast = createToaster();
 const extraService = ref([]);
@@ -48,6 +52,31 @@ const fetchExtraServices = () => {
             console.log('Error in fetching extra services');
         });
 };
+
+const deleteExtraService = () => {
+    axios
+        .delete(`/api/v1/extra-service/${serviceSlug.value}`)
+        .then((response) => {
+            extraService.value.splice(serviceIndex.value,1);
+            showModal.value = false;
+            toast.success("Deleted Successfully");
+        })
+        .catch((error) => {
+            toast.error("Error while deleting extra service");
+        })
+}
+
+const modalShow = (slug, index) => {
+    showModal.value = true;
+    serviceSlug.value = slug;
+    serviceIndex.value = index;
+}
+
+const cancelModal = () => {
+    showModal.value = false;
+    serviceSlug.value = [];
+    serviceIndex.value = [];
+}
 </script>
 
 <template>
@@ -82,11 +111,6 @@ const fetchExtraServices = () => {
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
                                             >Name
-                                            <span
-                                                class="inline-block transition-all"
-                                            >
-                                                <ArrowDownSvg />
-                                            </span>
                                         </span>
                                     </th>
 
@@ -106,7 +130,7 @@ const fetchExtraServices = () => {
                                     <td
                                         class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle"
                                     >
-                                        {{ service.title }}
+                                      {{ service.title }}
                                     </td>
 
                                     <td
@@ -127,12 +151,13 @@ const fetchExtraServices = () => {
                                             }"
                                             class=""
                                         >
-                                            <!--                                      TODO: update to edit page-->
+
                                             <EditSvg
                                                 class="cursor-pointer text-base-50 hover:text-primary-100 inline-block"
                                             />
                                         </router-link>
                                         <delete-svg
+                                            @click="modalShow(service.slug, index)"
                                             class="cursor-pointer text-alert-red hover:text-alert-red/90 inline-block"
                                         />
                                     </td>
@@ -142,6 +167,7 @@ const fetchExtraServices = () => {
                     </div>
                 </div>
             </section>
+            <DeleteModal v-if="showModal" @confirmDelete="deleteExtraService()" @cancelDelete="cancelModal"/>
         </main>
     </layout>
 </template>

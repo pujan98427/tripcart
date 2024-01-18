@@ -76,7 +76,6 @@ class ExtraServiceController extends Controller
                 return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
             }
 
-            //      TODO: during update a new data is being created so need to fix this
             $extraService->updateOrCreate([
                 'slug' => $slug
             ], [
@@ -89,7 +88,7 @@ class ExtraServiceController extends Controller
                 $extraService->extra_service_items()->create(
                     [
                         'title' => $item['title'],
-                        'slug' => $slug,
+                        'slug' => $item_slug,
                         'price' => $item['price'],
                         'user_id' => auth()->user()->id,
                         'description' => $item['description'],
@@ -109,5 +108,22 @@ class ExtraServiceController extends Controller
         } else {
             return ApiResponse::error([], 'Extra Service not found', Response::HTTP_NOT_FOUND);
         }
+    }
+
+    public function delete(string $slug): void
+    {
+        ExtraService::where('user_id', auth()->id())->where('slug', $slug)->delete();
+
+        ApiResponse::noContent();
+    }
+
+    public function getExtraService(): JsonResponse
+    {
+        return ApiResponse::success([
+            'extraServices' => ExtraService::query()
+                ->select(['id','title', 'slug'])
+                ->where('user_id', auth()->id())
+                ->get()
+        ], 'Fetched successfully');
     }
 }

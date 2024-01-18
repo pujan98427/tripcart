@@ -21,6 +21,7 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import {computed} from "@vue/reactivity";
 import MultiDelete from '@/components/MultiDelete.vue';
 
+
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
 const totalDestinations = ref<Number>(0);
@@ -29,6 +30,8 @@ const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 
 const router = useRouter();
+
+// const newDestinationModal = ref(false);
 
 onMounted(() => {
     fetchDestinations();
@@ -81,7 +84,7 @@ const confirmDelete = (): void => {
     }
 }
 
-const deleteSelected = (): void => {
+const deleteSelected = ():void => {
     axios
         .post('/api/v1/trip/delete-selected-destinations', {
             destination_slugs: checkedDestination.value
@@ -207,15 +210,22 @@ function paginationData(pagination_param, page_no) {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                     >
+                                    
                                         <span class="inline-flex items-center">
-                                           <input class="hidden simple-checkbox1" type="checkbox" id="checkAllDestination" :checked="isAllChecked" @click="checkAllDestinations"
+                                           <input class="hidden select-all-checkbox" type="checkbox" id="checkAllDestination" :checked="isAllChecked" @click="checkAllDestinations"
                                                   v-model="isAllSelected"/>
                                             <label for="checkAllDestination" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                         </span>
 
-                                        <span class="align-middle inline-flex items-center gap-1">Destinations</span>
+                                        <span class="align-middle inline-flex items-center gap-1">Destinations
+                                            <span
+                                                class="inline-block transition-all"
+                                            >
+                                                <ArrowDownSvg />
+                                            </span>
+                                        </span>
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
@@ -257,11 +267,11 @@ function paginationData(pagination_param, page_no) {
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
-                                                    <span class="inline-flex items-center">
+                                                     <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox1" type="checkbox" :id="destination.slug" :value="destination.slug"
                                                            v-model="checkedDestination"/>
                                                     <label :for="destination.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
-                                                    </span>
+                                                     </span>
                                                 </span>
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
@@ -274,9 +284,15 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="align-middle inline-block overflow-hidden"
                                             >
-                                                    <span class="line-clamp-1">
-                                                        {{ destination.name }}
-                                                    </span>
+                                                    <router-link class="line-clamp-1 hover:text-primary-100"
+                                                    :to="{
+                                                            name: 'update-destination',
+                                                            params: {
+                                                                slug: destination.slug,
+                                                            },
+                                                        }">
+                                                         {{ destination.parent_id?'-':''}}{{ destination.name }}
+                                                    </router-link>
                                                 </span>
                                         </td>
 
@@ -317,7 +333,7 @@ function paginationData(pagination_param, page_no) {
                                         <td
                                             class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                         >
-                                            -
+                                            {{destination.trips_count>0?destination.trips_count:'-'}}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="space-x-6">
@@ -359,129 +375,6 @@ function paginationData(pagination_param, page_no) {
                                                 </span>
                                         </td>
                                     </tr>
-                                    <template
-                                        v-if="
-                                                destination.child_destinations &&
-                                                destination.child_destinations
-                                                    .length
-                                            "
-                                    >
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                            v-for="(
-                                                    child, childIndex
-                                                ) in destination.child_destinations"
-                                            :key="childIndex"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
-                                            >
-                                                   <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
-                                                    <span class="inline-flex items-center">
-                                                    <input class="hidden simple-checkbox1" type="checkbox" :id="child.slug" :value="child.slug"
-                                                           v-model="checkedDestination"/>
-                                                    <label :for="child.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
-                                                    </span>
-                                                </span>
-                                                <span class="align-middle pl-8 inline-block mr-3">
-                                                         <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
-
-                                                    <PlaceholderSvg v-else class="w-10 h-10 rounded-lg"/>
-
-                                                   </span>
-
-                                                <span
-                                                    class="align-middle inline-block overflow-hidden"
-                                                >
-                                                        <span class="line-clamp-1">
-                                                            — {{ child.name }}
-                                                        </span>
-                                                    </span>
-                                            </td>
-
-                                            <td
-                                                class="px-6 py-4 text-sm hoverElement relative"
-                                            >
-                                                    <span class="line-clamp-2">
-                                                        <editorjs-render
-                                                            v-if="child.description"
-                                                            :blocks="[
-                                                                child.description
-                                                                    .blocks[0],
-                                                            ]"
-                                                        />
-                                                    </span>
-                                            </td>
-
-                                            <td
-                                                class="px-6 py-4 text-sm hoverElement relative"
-                                            >
-                                                    <span
-                                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                                                        :class="
-                                                            child.is_active == true
-                                                                ? 'text-primary-100 bg-primary-10'
-                                                                : 'bg-red-100 text-red-800'
-                                                        "
-                                                    >
-                                                        {{
-                                                            child.is_active == true
-                                                                ? 'Active '
-                                                                : 'Inactive '
-                                                        }}
-                                                    </span>
-                                            </td>
-
-                                            <td
-                                                class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
-                                            >
-                                                -
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap"
-                                            >
-                                                    <span class="space-x-6">
-                                                        <span
-                                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                                        >
-                                                            <router-link
-                                                                :to="{
-                                                                    name: 'update-destination',
-                                                                    params: {
-                                                                        slug: child.slug,
-                                                                    },
-                                                                }"
-                                                            >
-                                                                <EditSvg/>
-                                                            </router-link>
-                                                            <span
-                                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
-                                                                ></span>
-                                                                Edit
-                                                            </span>
-                                                        </span>
-
-                                                        <span
-                                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                                            @click="toggleDeleteModal(child.slug)"
-                                                        >
-                                                            <DeleteSvg/>
-                                                            <span
-                                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
-                                                                ></span>
-                                                                Delete
-                                                            </span>
-                                                        </span>
-                                                    </span>
-                                            </td>
-                                        </tr>
-                                    </template>
                                 </template>
                                 </tbody>
                                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>

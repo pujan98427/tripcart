@@ -198,29 +198,37 @@ const isAllChecked = computed(() => {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs">
+                                        class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
                                             <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox1" type="checkbox" id="checkAllActivities" :checked="isAllChecked" @click="checkAllActivities"
+                                                <input class="hidden select-all-checkbox" type="checkbox" id="checkAllActivities" :checked="isAllChecked" @click="checkAllActivities"
                                                        v-model="isAllSelected"/>
                                                 <label for="checkAllActivities" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
-                                        <span class="align-middle inline-flex items-center gap-1">Activities</span>
+                                        <span class="align-middle inline-flex items-center gap-1">Activities
+
+                                            <span
+                                                class="inline-block transition-all"
+                                             
+                                            >
+                                                <ArrowDownSvg />
+                                            </span>
+                                        </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">
                                         Description
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs">
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">
                                         Status
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs text-center">
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center">
                                         Trip
                                     </th>
-                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs">
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs">
                                         Actions
                                     </th>
                                 </tr>
@@ -229,7 +237,7 @@ const isAllChecked = computed(() => {
                                 <template v-for="(activity, index) in activities.data" :key="index">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
-                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                                     <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox1" type="checkbox" :id="activity.slug" :value="activity.slug" v-model="checkedActivities"/>
@@ -242,9 +250,17 @@ const isAllChecked = computed(() => {
                                                 </span>
 
                                             <span class="align-middle inline-block overflow-hidden">
-                                                    <span class="line-clamp-1">
-                                                        {{ activity.name }}
-                                                    </span>
+                                                 
+                                                    <router-link class="line-clamp-1 hover:text-primary-100"
+                                                    :to="{
+                                                        name: 'update-activity',
+                                                        params: {
+                                                            slug: activity.slug,
+                                                        },
+                                                    }"
+                                                    >
+                                                    {{ activity.name }}
+                                                    </router-link>
                                                 </span>
                                         </td>
 
@@ -273,7 +289,7 @@ const isAllChecked = computed(() => {
                                         </td>
 
                                         <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
-                                            -
+                                            {{ activity.trips_count>0? activity.trips_count:'-'}}
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="space-x-6">

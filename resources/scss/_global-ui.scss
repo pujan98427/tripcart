@@ -82,10 +82,10 @@ input.select-all-checkbox {
         @apply accent-primary-100;
 
         &+label {
-            @apply border-primary-100 bg-primary-100;
+            @apply border-primary-100 bg-primary-10;
 
             &:after {
-                @apply content-[''] relative top-[-4.5px] left-[5px] bg-primary-100 w-[8.17px] h-[2px] inline-block text-sm text-primary-100;
+                @apply content-[''] relative top-[-3.5px] left-[5px] bg-primary-100 w-[8.17px] h-[2px] inline-block text-sm text-primary-100;
             }
         }
     }

@@ -26,8 +26,9 @@ class DestinationResource extends JsonResource
             'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
             'image_id' => $firstGallery ? $firstGallery->id : null,
             'is_active' => (bool) $this->is_active,
+            'trips_count'=>$this->trips_count,
             'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
-            'child_destinations' => self::collection($this->childDestinations)
+            'created_at'=>$this->created_at,
         ];
     }
 }

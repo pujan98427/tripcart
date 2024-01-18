@@ -21,11 +21,11 @@ class DestinationController extends Controller
     {
         return DestinationResource::collection(
             TripDestination::query()
-                ->select(['id', 'name', 'slug', 'description', 'is_active'])
-                ->with('galleries', 'childDestinations.galleries')
+                ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
+                ->with('galleries', 'childDestinations.galleries','parentDestination')
+                ->withCount('trips')
                 ->whereUserId(auth()->id())
-                ->whereNull('parent_id')
-                ->latest()
+                ->orderBy('created_at','asc')
                 ->paginate($request->perPage)
         );
     }

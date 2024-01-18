@@ -12,7 +12,9 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosResponse } from 'axios';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const toast = createToaster();
 const formData = ref<extraServiceItemInterface>([]);
 
@@ -68,6 +70,7 @@ const createExtraService = () => {
         })
         .then((response: AxiosResponse) => {
             // console.log('extra services created successfully');
+            router.push({name:'trip-extra-services'});
             toast.success('Created Successfully');
         })
         .catch((error) => {

@@ -42,7 +42,7 @@ onMounted(() => {
 
             </div>
             <!-- flex items-center justify-center -->
-            <div class="  min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] pt-14 pb-[calc(56px_+__(var(--checkoutFooterHeight)))]">
+            <div class="  min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] pt-14 px-4 pb-[calc(56px_+__(var(--checkoutFooterHeight)))]">
                 <div class="text-center max-w-[332px] m-auto">
                     <span class="inline-block">
                         <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">

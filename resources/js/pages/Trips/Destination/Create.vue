@@ -261,7 +261,7 @@ const saveNote = (note) => {
                                     <!-- field  -->
                                     <div class="">
                                         <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
+                                            class=" inline-flex items-center gap-1.5"
                                         >
                                             <label
                                                 for="email_address"
@@ -278,6 +278,7 @@ const saveNote = (note) => {
                                         <div class="mt-1">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                @click="toggleImageModalDestination"
                                             >
                                                     <span
                                                         class="inline-block text-center text-primary-100"
@@ -286,7 +287,7 @@ const saveNote = (note) => {
                                                     </span>
                                                 <p class="text-sm">
                                                         <span
-                                                            @click="toggleImageModalDestination"
+                                                          
                                                             class="font-semibold text-primary-100"
                                                         >Open Image Gallery</span>
                                                 </p>

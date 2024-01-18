@@ -63,24 +63,7 @@ let routes = [
             auth: true,
         },
     },
-    {
-        path: '/integration',
-        name: 'integration',
-        component: importPage('Integration'),
-        meta: {
-            title: 'Integration',
-            auth: true,
-        },
-    },
-    {
-        path: '/integration/integration-detail',
-        name: 'integration-detail',
-        component: importPage('IntegrationDetail'),
-        meta: {
-            title: 'Integration Detail',
-            auth: true,
-        },
-    },
+ 
     {
         path: '/checkout',
         name: 'checkout',
@@ -91,16 +74,16 @@ let routes = [
         },
     },
     {
-        path: '/payment-gateways',
+        path: '/integration',
         name: 'payment-gateways',
         component: importPageFromDir('PaymentGateway', 'Index'),
         meta: {
-            title: 'Payment Gateway',
+            title: 'Integration',
             auth: true,
         },
     },
     {
-        path: '/payment-gateways/configure/:paymentGatewayType',
+        path: '/integration/configure/:paymentGatewayType',
         name: 'payment-gateways-configure',
         component: importPageFromDir('PaymentGateway', 'Configure'),
         meta: {

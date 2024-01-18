@@ -18,6 +18,8 @@ import UploadSvg from '@/svgs/UploadSvg.vue';
 
 import useImageModal from '@/composables/useImageModal.js';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import CheckBox from '@/components/CheckBox.vue';
+import SwitchToggle from '@/components/SwitchToggle.vue';
 
 const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
 const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
@@ -57,6 +59,7 @@ const validationTitleErrors = ref<validationTitleErrorInterface>({
 
 const mealList = ref([]);
 const itineraryTitle =  ref();
+const ItineraryGallery =  ref(false);
 
 
 /**
@@ -399,38 +402,27 @@ const toggleImageModalItinerary = (index): void => {
                                         </fieldset>
                                     </div>
                                 </div>
-                                <div class="">
-                                    <div
-                                        class="basis-[165px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Add Gallery</label
-                                        >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg/>
-                                        </span>
+                                 <!-- field -->
+                                 <div class="flex items-start flex-col tablet-md:flex-row gap-4">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Add Gallery</label>
                                     </div>
-
-                                    <div class="mt-4">
-                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                    <div class=" flex-1">
+                                      <SwitchToggle v-model="ItineraryGallery" />
+                                      <div class="rounded-lg mt-4  p-4 cursor-pointer text-center border border-base-30 w-full"  @click="toggleImageModalItinerary(index)" v-if="ItineraryGallery">
                                         <span class="inline-block text-center text-primary-100">
                                             <UploadSvg/>
                                         </span>
                                         <p class="text-sm">
                                             <span
-                                                @click="toggleImageModalItinerary(index)"
                                                 class="font-semibold text-primary-100"
                                             >Open Image Gallery</span>
                                             </p>
                                         </div>
-                                    </div>
-
-                                    <div
-                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                        v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0"
+                                        <div
+                                        class="grid tablet-md:grid-cols-6 mt-4 gap-2"
+                                        v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 && ItineraryGallery"
                                     >
                                         <div
                                             v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages" :key="index"
@@ -449,6 +441,14 @@ const toggleImageModalItinerary = (index): void => {
                                             </button>
                                         </div>
                                     </div>
+                                    </div>
+                                </div>
+                                <div class="">
+                                    
+
+                                   
+
+                                  
 
                                 </div>
                             </div>

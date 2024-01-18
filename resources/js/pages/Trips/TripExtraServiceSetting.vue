@@ -1,17 +1,24 @@
-<script setup>
+<script setup lang="ts">
 import Button from '@/components/Button.vue';
 import Modal from '@/components/Modal.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
-import axios from 'axios';
+import axios, { AxiosResponse } from "axios";
 import { onMounted, ref } from 'vue';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import { createToaster } from '@/toast';
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
+const toast = createToaster();
 const newXtraModal = ref(false);
 const extraService = ref([]);
+const extraServiceWithItems = ref([]);
+const formData = ref<extraServiceItemInterface>([]);
 const chooseXtraServices = ref([
     {
         label: 'Service Name 1',
@@ -24,19 +31,71 @@ const chooseXtraServices = ref([
     },
 ]);
 
-onMounted(() => {
-    fetchExtraServices();
+interface ExtraServiceInterface {
+    title: string;
+}
+
+const formExtraServiceTitle = ref<ExtraServiceInterface>({
+    title: '',
 });
 
-const fetchExtraServices = () => {
+interface extraServiceItemInterface {
+    title?: string;
+    price?: number;
+    description?: string;
+}
+
+const addExtraService = (): void => {
+    formData.value.push({
+        title: '',
+        price: '',
+        description: '',
+    });
+};
+
+onMounted(() => {
+    fetchExtraServiceWithItems();
+    fetchExtraService();
+});
+
+const fetchExtraService = () => {
+    axios
+        .get('/api/v1/extra-services-parent')
+        .then((response) => {
+            extraService.value = response.data.data.extraServices.map((data) => ({ 'label': data.title, 'slug': data.slug }));
+        })
+        .catch((error) => {
+            console.log('Error in fetching extra services');
+        });
+}
+
+const fetchExtraServiceWithItems = () => {
     axios
         .get('/api/v1/extra-services')
         .then((response) => {
-            log(response);
+            extraServiceWithItems.value = response.data.data;
             // console.log("Extra Services Fetched Successfully");
         })
         .catch((error) => {
             console.log('Error in fetching extra services');
+        });
+};
+
+const createExtraService = () => {
+    axios
+        .post('/api/v1/extra-services', {
+            title: formExtraServiceTitle.value.title,
+            serviceItems: formData.value,
+        })
+        .then((response: AxiosResponse) => {
+            newXtraModal.value = false;
+            fetchExtraService();
+            fetchExtraServiceWithItems();
+            toast.success('Created Successfully');
+        })
+        .catch((error) => {
+            newXtraModal.value = false;
+            toast.error('Error while creating extra service');
         });
 };
 
@@ -47,6 +106,10 @@ function closeModal() {
     document.body.classList.remove('overflow-hidden');
     newXtraModal.value = false;
 }
+
+const deleteServiceItem = (index) => {
+    formData.value.splice(index, 1);
+}
 </script>
 <template>
     <div class=" ">
@@ -55,7 +118,7 @@ function closeModal() {
 
         <v-select
             class="w-full max-w-[448px]"
-            :options="chooseXtraServices"
+            :options="extraService"
             clearable
             select-on-tab
             placeholder="Choose Services"
@@ -170,9 +233,11 @@ function closeModal() {
             max-width="max-w-[1139px]"
             @close-modal="closeModal"
         >
+            <form @submit.prevent="createExtraService">
+
             <p class="text-base-70 mt-1 text-sm">
                 Add one or more of this extra service. Traveller will be able to
-                selecct one of the option.
+                select one of the option.
             </p>
             <div class="border-t border-base-20 my-6"></div>
             <input
@@ -180,6 +245,7 @@ function closeModal() {
                 class="text-4xl openInput text-base-100 font-medium p-1 w-full"
                 placeholder="Untitled"
                 autofocus
+                v-model="formExtraServiceTitle.title"
             />
             <div class="border-t border-base-20 mb-6 mt-3"></div>
             <div
@@ -219,6 +285,7 @@ function closeModal() {
                         </tr>
                     </thead>
                     <tbody class="w-full">
+                    <template v-for="(service, index) in formData" :key="index">
                         <tr
                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                         >
@@ -229,6 +296,7 @@ function closeModal() {
                                     type="text"
                                     class="XtraTitle openInput text-sm font-medium"
                                     placeholder="Title here"
+                                    v-model="service.title"
                                 />
                             </td>
 
@@ -237,19 +305,20 @@ function closeModal() {
                                     type="text"
                                     class="openInput text-sm font-medium"
                                     placeholder="Cost here"
+                                    v-model="service.price"
                                 />
                             </td>
 
                             <td class="px-6 py-4 text-sm">
-                                <input
-                                    type="text"
-                                    class="openInput text-sm font-medium"
-                                    placeholder="Description here"
-                                />
+                                <textarea
+                                    v-model="service.description"
+                                    class="w-full border p-2"
+                                ></textarea>
                             </td>
                             <td class="px-6 py-4">
                                 <span
                                     class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                    @click="deleteServiceItem(index)"
                                 >
                                     <DeleteSvg />
                                     <span
@@ -263,9 +332,27 @@ function closeModal() {
                                 </span>
                             </td>
                         </tr>
+                    </template>
                     </tbody>
                 </table>
             </div>
+                <ButtonOutline
+                    class="py-[7px] px-6 mt-4"
+                    @click="addExtraService"
+                >
+                    Add More Options
+                </ButtonOutline>
+
+                <div class="flex gap-4 mt-4">
+                    <Button type="submit" class="py-[7px] px-6">
+                        Save
+                    </Button>
+
+                    <ButtonOutline class="py-[7px] px-6" @click="closeModal">
+                        Cancel
+                    </ButtonOutline>
+                </div>
+            </form>
         </Modal>
     </div>
 </template>
