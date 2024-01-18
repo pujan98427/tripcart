@@ -19,6 +19,7 @@ import duration from '@/config/sellingTypes';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 import { DateInterface } from '@/helpers/tripDateTypes.ts';
+import TheDiscountModal from '@/pages/Trips/components/TheDiscountModal.vue';
 
 const bufferTime = ref([
     {
@@ -84,6 +85,23 @@ function __formatLocalDate(selectedDate: string): string {
     )}-${date.getDate()}`;
 }
 
+function additionalDiscountGenerator(): object {
+    const tempObject = {};
+    useTrip.priceCategories.forEach(function (categories) {
+        Object.assign(tempObject, {
+            [categories.slug]: [
+                {
+                    min: 1,
+                    max: prices[0].totalPax,
+                    amount: prices[0].sellingPrice,
+                },
+            ],
+        });
+    });
+
+    return JSON.parse(JSON.stringify(tempObject));
+}
+
 function createDate(date: string): void {
     const selectedDate = __formatLocalDate(date);
 
@@ -105,7 +123,7 @@ function createDate(date: string): void {
                 sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
                 sellingType: 'per_person',
                 isGroupDiscountEnabled: false,
-                discounts: [],
+                discounts: additionalDiscountGenerator(),
             };
         }),
     });
@@ -216,6 +234,13 @@ function removeDateFromList(index: string | number) {
 /**
  * When changing the selling price allow to change other factors as well
  */
+
+const showDiscountModel = ref<boolean>(false);
+const discountModalTitle = ref<string>('Adult - Group Discount');
+const selectedDateIndex = ref<string | number>(0);
+const selectedAdditionalPriceIndex = ref<string | number>(0);
+const selectedGroupDiscountSlug = ref<string>('');
+
 function dateChangeSellingPrice(index: string | number): void {
     if (!prices.length) {
         return;
@@ -231,6 +256,92 @@ function dateChangeSellingPrice(index: string | number): void {
 
     if (prices[0].sellingPrice !== dates.value[index].sellingPrice) {
         dates.value[index].isSellingPriceDifferent = true;
+    }
+}
+
+function groupDiscountInDate(
+    slug: string,
+    dateIndex: string | number,
+    priceIndex: string | number,
+): void {
+    showDiscountModel.value = true;
+    selectedGroupDiscountSlug.value = slug;
+    selectedDateIndex.value = dateIndex;
+    selectedAdditionalPriceIndex.value = priceIndex;
+    const __category = useTrip.priceCategories.filter(
+        (c) => c.slug === slug,
+    )[0];
+    discountModalTitle.value = __category.name;
+}
+
+function calculatePriceDiscount(discountIndex: string | number): void {
+    const currentMinValue = Number(
+        dates.value[selectedDateIndex.value].additionalPrice[
+            selectedAdditionalPriceIndex.value
+        ].discounts[selectedGroupDiscountSlug.value][discountIndex].min,
+    );
+    const currentMaxValue = Number(
+        dates.value[selectedDateIndex.value].additionalPrice[
+            selectedAdditionalPriceIndex.value
+        ].discounts[selectedGroupDiscountSlug.value][discountIndex].max,
+    );
+
+    if (discountIndex === 0) {
+        dates.value[selectedDateIndex.value].additionalPrice[
+            selectedAdditionalPriceIndex.value
+        ].discounts[selectedGroupDiscountSlug.value][0].min = 1;
+        if (currentMaxValue < 1) {
+            dates.value[selectedDateIndex.value].additionalPrice[
+                selectedAdditionalPriceIndex.value
+            ].discounts[selectedGroupDiscountSlug.value][0].max = 2;
+        } else {
+            if (
+                dates.value[selectedDateIndex.value].additionalPrice[
+                    selectedAdditionalPriceIndex.value
+                ].discounts[selectedGroupDiscountSlug.value].length === 1
+            ) {
+                dates.value[selectedDateIndex.value].additionalPrice[
+                    selectedAdditionalPriceIndex.value
+                ].discounts[selectedGroupDiscountSlug.value].push({
+                    min: currentMaxValue + 1,
+                    max: dates.value[selectedDateIndex.value].totalPax ?? null,
+                    amount:
+                        dates.value[selectedDateIndex.value].sellingPrice ??
+                        null,
+                });
+            } else {
+                dates.value[selectedDateIndex.value].additionalPrice[
+                    selectedAdditionalPriceIndex.value
+                ].discounts[selectedGroupDiscountSlug.value][
+                    discountIndex + 1
+                ].min = currentMaxValue + 1;
+            }
+        }
+        return;
+    }
+
+    if (currentMinValue < currentMaxValue) {
+        if (
+            dates.value[selectedDateIndex.value].additionalPrice[
+                selectedAdditionalPriceIndex.value
+            ].discounts[selectedGroupDiscountSlug.value].length -
+                1 ===
+            discountIndex
+        ) {
+            dates.value[selectedDateIndex.value].additionalPrice[
+                selectedAdditionalPriceIndex.value
+            ].discounts[selectedGroupDiscountSlug.value].push({
+                min: currentMaxValue + 1,
+                max: dates.value[selectedDateIndex.value].totalPax,
+                amount: dates.value[selectedDateIndex.value].sellingPrice,
+            });
+        } else {
+            dates.value[selectedDateIndex.value].additionalPrice[
+                selectedAdditionalPriceIndex.value
+            ].discounts[selectedGroupDiscountSlug.value][
+                discountIndex + 1
+            ].min = currentMaxValue + 1;
+        }
     }
 }
 </script>
@@ -512,11 +623,11 @@ function dateChangeSellingPrice(index: string | number): void {
                                         <template v-else>
                                             <template
                                                 v-for="(
-                                                    category, index
+                                                    category, __index
                                                 ) in useTrip.priceCategories"
                                             >
                                                 <div
-                                                    v-if="index !== 0"
+                                                    v-if="__index !== 0"
                                                     class="border-b border-base-20 my-4"
                                                 ></div>
                                                 <div>
@@ -544,7 +655,11 @@ function dateChangeSellingPrice(index: string | number): void {
                                                                 placeholder="$ 250"
                                                                 class="w-full"
                                                                 v-model.number="
-                                                                    date.sellingPrice
+                                                                    date
+                                                                        .additionalPrice[
+                                                                        __index
+                                                                    ]
+                                                                        .sellingPrice
                                                                 "
                                                             />
                                                             <SelectField
@@ -555,7 +670,11 @@ function dateChangeSellingPrice(index: string | number): void {
                                                                 nameKey="title"
                                                                 class="max-w-[144px] w-full"
                                                                 v-model="
-                                                                    date.sellingType
+                                                                    date
+                                                                        .additionalPrice[
+                                                                        __index
+                                                                    ]
+                                                                        .sellingType
                                                                 "
                                                             />
                                                         </div>
@@ -603,7 +722,11 @@ function dateChangeSellingPrice(index: string | number): void {
                                                                 placeholder="$ 250"
                                                                 class="w-full"
                                                                 v-model="
-                                                                    date.crossedPrice
+                                                                    date
+                                                                        .additionalPrice[
+                                                                        __index
+                                                                    ]
+                                                                        .crossedPrice
                                                                 "
                                                             />
                                                         </div>
@@ -614,7 +737,14 @@ function dateChangeSellingPrice(index: string | number): void {
                                                         Create group discount
                                                         for the changed price
                                                         <span
-                                                            class="text-primary-100"
+                                                            class="text-primary-100 cursor-pointer"
+                                                            @click="
+                                                                groupDiscountInDate(
+                                                                    category.slug,
+                                                                    index,
+                                                                    __index,
+                                                                )
+                                                            "
                                                             >from here.</span
                                                         >
                                                     </p>
@@ -923,5 +1053,72 @@ function dateChangeSellingPrice(index: string | number): void {
                 Save & Continue
             </Button>
         </div>
+        <the-discount-modal
+            :price-category-title="discountModalTitle"
+            :toggle="showDiscountModel"
+            @close-modal="showDiscountModel = !showDiscountModel"
+        >
+            <div class="max-w-[527px] flex gap-5">
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Number of {{ discountModalTitle }}</label
+                        >
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, index) in dates[selectedDateIndex]
+                                .additionalPrice[selectedAdditionalPriceIndex]
+                                .discounts[selectedGroupDiscountSlug]"
+                        >
+                            <Input
+                                v-model="discount.min"
+                                type="number"
+                                min="0"
+                                readonly
+                            />
+                            <span class="text-black inline-block mx-3">
+                                -
+                            </span>
+                            <Input
+                                v-model="discount.max"
+                                type="number"
+                                min="0"
+                                placeholder="Unlimited"
+                                @update:model-value="
+                                    calculatePriceDiscount(index)
+                                "
+                            />
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <div class="inline-flex items-center gap-1.5 mb-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-500"
+                            >Price/Person</label
+                        >
+                    </div>
+                    <div class="space-y-4">
+                        <div
+                            class="flex items-center"
+                            v-for="(discount, index) in dates[selectedDateIndex]
+                                .additionalPrice[selectedAdditionalPriceIndex]
+                                .discounts[selectedGroupDiscountSlug]"
+                        >
+                            <Input
+                                v-model="discount.amount"
+                                type="number"
+                                min="0"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </the-discount-modal>
     </div>
 </template>
