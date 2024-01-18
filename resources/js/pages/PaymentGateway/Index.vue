@@ -77,7 +77,7 @@ function closeModal() {
                             <div class=" flex  items-center py-4">
                                 <div class="flex gap-4 flex-1">
                                     <figure>
-                                        <img class="rounded-8" src="/images/stripe.png" alt="" />
+                                        <img class="rounded-8" :src="`/images/${paymentGateway.name}.png`" alt="" />
                                     </figure>
                                     <div class="">
                                         <h3 class="text-base-100 text-lg ">

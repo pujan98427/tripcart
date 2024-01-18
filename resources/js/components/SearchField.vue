@@ -9,9 +9,6 @@ const props = defineProps({
         required: false,
         default: "Search",
     },
-    modelValue: {
-        required: true,
-    },
 
 });
 
