@@ -537,7 +537,6 @@ const toggleImageModalItinerary = (index): void => {
                     Upload Image
                 </Button>
             </form>
-            <hr>
 
             <template v-if="images.length > 0">
                 <ul class="flex flex-wrap gap-4 mt-4 ">
