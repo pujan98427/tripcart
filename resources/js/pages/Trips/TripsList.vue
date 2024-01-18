@@ -11,6 +11,7 @@ import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
 import { createToaster } from '@/toast';
 import { computed } from "@vue/reactivity";
@@ -191,26 +192,33 @@ const isAllChecked = computed(() => {
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-normal text-xs"
+                                        class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                     >
-                                        <span class="mr-3 inline-block">
+                                       
                                             <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox1" type="checkbox" id="checkAllTrips" :checked="isAllChecked" @click="checkAllTrips" v-model="isAllSelected"/>
+                                                <input class="hidden select-all-checkbox" type="checkbox" id="checkAllTrips" :checked="isAllChecked" @click="checkAllTrips" v-model="isAllSelected"/>
                                                 <label for="checkAllTrips" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                             </span>
-                                        </span>
+                                    
 
-                                        <span class="align-middle"
-                                        >Trips</span
+                                        <span class="inline-flex items-center gap-1"
+                                        >Trips
+                                        <span
+                                                class="inline-block transition-all"
+                                             
+                                            >
+                                                <ArrowDownSvg />
+                                            </span>
+                                        </span
                                         >
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-normal text-xs"
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         Description
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-normal text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
                                     >
                                         Actions
                                     </th>
@@ -244,9 +252,16 @@ const isAllChecked = computed(() => {
                                             <span
                                                 class="align-middle inline-block overflow-hidden"
                                             >
-                                                    <span class="line-clamp-1">
+                                                    <router-link class="line-clamp-1 hover:text-primary-100"
+                                                    :to="{
+                                                            name: 'trips-edit',
+                                                            params: {
+                                                                slug: trip.slug,
+                                                            },
+                                                        }"
+                                                    >
                                                         {{ trip.name }}
-                                                    </span>
+                                                    </router-link>
                                                 </span>
                                         </td>
 
@@ -262,7 +277,7 @@ const isAllChecked = computed(() => {
                                                 </span>
                                         </td>
                                         <td
-                                            class="px-6 py-4 whitespace-nowrap"
+                                            class="px-6 py-4 whitespace-nowrap text-center"
                                         >
                                                 <span class="space-x-6">
                                                     <router-link
