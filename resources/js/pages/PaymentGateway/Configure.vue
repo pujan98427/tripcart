@@ -79,14 +79,12 @@ const deleteConfiguration = (): void => {
       showDelete.value = false;
     })
     .catch((error: AxiosError) => {
+        //@ts-expect-error
       toast.error(error.response.data.message);
     });
 };
-let passwordTypePassword = ref([true,true]);
-const passwordType = computed(() => {
-    return passwordTypePassword.value ? 'password' : 'text';
-});
-
+let passwordTypePassword = ref<boolean[]>([true, true]);
+// const passwordType = ref(passwordTypePassword.value ? 'password' : 'text');
 </script>
 
 <template>
@@ -113,7 +111,7 @@ const passwordType = computed(() => {
                           <div class="flex-1">
                             <div class="relative">
                                 <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1" 
-                                :type="passwordType"
+                                :type="passwordTypePassword[index] ? 'password' : 'text'"
                                  />
                                 <span
                                     class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
