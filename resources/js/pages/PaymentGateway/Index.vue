@@ -10,6 +10,7 @@ import Button from '@/components/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Input from '@/components/Input.vue';
 import Editor from '@/components/Editor.vue';
+import SearchField from '@/components/SearchField.vue';
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const router = useRouter();
@@ -57,7 +58,10 @@ function closeModal() {
             <section class="pl-[298px]">
 
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h1 class="text-3xl mb-6">Connect Apps</h1>
+                    <div class="flex justify-between items-center  mb-6">
+                        <h1 class="text-3xl">Connect Apps</h1>
+                        <SearchField class="max-w-[320px]"/>
+                    </div>
                     <div class="border-b border-gray-200">
                         <nav class="-mb-px flex space-x-5" aria-label="Tabs">
                             <button v-for="(item, index) in navigation" :key="item.label"
