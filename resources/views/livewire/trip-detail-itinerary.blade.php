@@ -3,17 +3,16 @@
         <h2 class="text-5xl ">Trip Itinerary</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
-            @livewire('switch-toggle')
+            <livewire:switch-toggle/>
         </div>
     </div>
 
-    <div
-        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
-
-        @for($i=0; $i<4; $i++) <div class="pl-16 relative">
-            @livewire('accordion', ['isActive' => $expandItinerary,'question'=>'This is the title'])
+    <div class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
+        @foreach($itineraries as $itinerary)
+            <div class="pl-16 relative">
+                <livewire:accordion :activeAccordion="$expandItinerary" :title="$itinerary['title']" :description="$itinerary['description']"/>
+            </div>
+        @endforeach
     </div>
-    @endfor
 
-</div>
 </div>

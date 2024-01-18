@@ -6,15 +6,15 @@ use Livewire\Component;
 
 class Accordion extends Component
 {
-    public $isActive = false;
-    public $question = '';
+    public $title = '';
+    public $description = '';
     public $activeAccordion = false;
 
-    public function mount($isActive, $question): void
+    public function mount($title, $description, $activeAccordion): void
     {
-        $this->isActive = $isActive;
-        $this->question = $question;
-        $this->activeAccordion = $isActive;
+        $this->title = $title;
+        $this->description = $description;
+        $this->activeAccordion = $activeAccordion;
     }
 
     public function render()

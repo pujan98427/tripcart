@@ -21,7 +21,6 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import {computed} from "@vue/reactivity";
 import MultiDelete from '@/components/MultiDelete.vue';
 
-
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
 const totalDestinations = ref<Number>(0);
@@ -30,8 +29,6 @@ const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 
 const router = useRouter();
-
-// const newDestinationModal = ref(false);
 
 onMounted(() => {
     fetchDestinations();
@@ -84,7 +81,7 @@ const confirmDelete = (): void => {
     }
 }
 
-const deleteSelected = ():void => {
+const deleteSelected = (): void => {
     axios
         .post('/api/v1/trip/delete-selected-destinations', {
             destination_slugs: checkedDestination.value
@@ -260,11 +257,11 @@ function paginationData(pagination_param, page_no) {
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
-                                                     <span class="inline-flex items-center">
+                                                    <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox1" type="checkbox" :id="destination.slug" :value="destination.slug"
                                                            v-model="checkedDestination"/>
                                                     <label :for="destination.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
-                                                     </span>
+                                                    </span>
                                                 </span>
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
@@ -379,17 +376,13 @@ function paginationData(pagination_param, page_no) {
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle"
                                             >
-                                                    <span
-                                                        class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                                    >
-                                                        <input
-                                                            class="hidden simple-checkbox"
-                                                            type="checkbox"
-                                                        />
-                                                        <label
-                                                            class="align-middle inline-block rounded-md border border-dark w-5 h-5 cursor-pointer"
-                                                        ></label>
+                                                   <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
+                                                    <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox1" type="checkbox" :id="child.slug" :value="child.slug"
+                                                           v-model="checkedDestination"/>
+                                                    <label :for="child.slug" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
                                                     </span>
+                                                </span>
                                                 <span class="align-middle pl-8 inline-block mr-3">
                                                          <img v-if="child.image" :src="child.image" alt="Destination image" class="w-10 h-10 rounded-lg">
 

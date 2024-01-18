@@ -33,6 +33,54 @@ class TripFrontController extends Controller
 
     public function tripDetailPageTest()
     {
-        return view('frontend.trip_detail');
+        $tripTitle = "Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days";
+
+        $itineraries = [
+            ['title' => 'Itinerary title 1', 'description' => 'Itinerary description 1'],
+            ['title' => 'Itinerary title 2', 'description' => 'Itinerary description 2'],
+            ['title' => 'Itinerary title 3', 'description' => 'Itinerary description 3'],
+        ];
+
+        $breadcrumbs = [
+            ['url' => '#', 'label' => 'Home'],
+            ['url' => '#', 'label' => 'Destination'],
+            ['url' => '#', 'label' => 'Nepal'],
+            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+        ];
+
+        $tripInfos = [
+            ['name' => 'Bus, Airlines', 'type' => 'Transportation'],
+            ['name' => 'Hotel California', 'type' => 'Accommodation'],
+            ['name' => 'Tasty Food', 'type' => 'Food'],
+        ];
+
+        $pricing = [
+            'starting_price' => 'US$3000',
+            'discount_price' => 'US$2700',
+        ];
+
+        $includeExcludes = ['includes_title' => 'Includes', 'includes_list' => 'list 1', 'excludes_list' => 'list 1', 'excludes_title' => 'Excludes'];
+
+        $map = [
+            'title' => 'Map', 'map_type' => 'iframe',
+            'iframe' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56516.27776868292!2d85.28493323741353!3d27.709030241459683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb198a307baabf%3A0xb5137c1bf18db1ea!2sKathmandu%2044600!5e0!3m2!1sen!2snp!4v1703742953319!5m2!1sen!2snp'
+        ];
+
+        $faqs = [
+            ['title' => 'faq title 1', 'description' => 'faq description 1'],
+            ['title' => 'faq title 2', 'description' => 'faq description 2'],
+            ['title' => 'faq title 3', 'description' => 'faq description 3'],
+        ];
+
+        return view('frontend.trip_detail2', [
+            'itineraries' => $itineraries,
+            'breadcrumbs' => $breadcrumbs,
+            'tripTitle' => $tripTitle,
+            'tripInfos' => $tripInfos,
+            'pricing' => $pricing,
+            'includeExcludes' => $includeExcludes,
+            'map' => $map,
+            'faqs' => $faqs,
+        ]);
     }
 }
