@@ -11,6 +11,7 @@ import useImageModal from '@/composables/useImageModal.js';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import UploadSvg from '@/svgs/UploadSvg.vue';
 import LinkSvg from '@/svgs/LinkSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
@@ -330,11 +331,11 @@ const toggleImageModalActivity = (): void => {
                                     </div>
                                 </div>
                             </div>
-                            <div class="max-w-[352px]">
+                            <div class="max-w-[352px] w-full">
                                 <!-- field  -->
                                 <div class="">
                                     <div
-                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                        class=" inline-flex items-center gap-1.5"
                                     >
                                         <label
                                             for="email_address"
@@ -349,6 +350,9 @@ const toggleImageModalActivity = (): void => {
                                     <div class="mt-1">
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                            @click="
+                                                        toggleImageModalActivity
+                                                    "
                                         >
                                             <span
                                                 class="inline-block text-center text-primary-100"
@@ -357,9 +361,7 @@ const toggleImageModalActivity = (): void => {
                                             </span>
                                             <p class="text-sm">
                                                 <span
-                                                    @click="
-                                                        toggleImageModalActivity
-                                                    "
+                                                   
                                                     class="font-semibold text-primary-100"
                                                     >Open Image Gallery</span
                                                 >

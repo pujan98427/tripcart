@@ -112,15 +112,11 @@ const model = ref([
         icon: DashboardSvg,
         items: [
             {
-                label: 'Payment Gateways',
-                icon: IntegrationSvg,
-                to: '/payment-gateways',
-            },
-            {
                 label: 'Integration',
                 icon: IntegrationSvg,
                 to: '/integration',
             },
+            
             {
                 label: 'Appearance',
                 icon: AppearanceSvg,

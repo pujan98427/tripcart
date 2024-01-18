@@ -9,6 +9,11 @@ const props = defineProps({
         type: String,
         default:'',
         required: false,
+    },
+    maxHeight: {
+        type: String,
+        default:'',
+        required: false,
     }
 });
 const emits = defineEmits(["closeModal"]);
@@ -26,7 +31,8 @@ const close = () => {
             <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)] overflow-y-auto "
             :class="props.maxWidth=='' ? 'max-w-[824px]' : props.maxWidth
             ">
-                <div class="bg-white relative rounded-2xl p-8 min-h-[440px]" 
+                <div class="bg-white relative rounded-2xl p-8 " 
+                    :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
                     >
                     <h3 class="text-3xl" v-if="props.title">
                         {{ props.title }}
