@@ -92,8 +92,8 @@ function additionalDiscountGenerator(): object {
             [categories.slug]: [
                 {
                     min: 1,
-                    max: prices[0].totalPax,
-                    amount: prices[0].sellingPrice,
+                    max: prices[0]?.maxPax,
+                    amount: prices[0]?.sellingPrice,
                 },
             ],
         });
@@ -116,16 +116,7 @@ function createDate(date: string): void {
         repeatSpecific: [],
         repeatUntil: '',
         isSellingPriceDifferent: false,
-        additionalPrice: useTrip.priceCategories.map(function (category) {
-            return {
-                for: category.slug,
-                crossedPrice: useTrip?.pricing[0]?.crossedPrice ?? null,
-                sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
-                sellingType: 'per_person',
-                isGroupDiscountEnabled: false,
-                discounts: additionalDiscountGenerator(),
-            };
-        }),
+        additionalPrice: [],
     });
 
     localDate.value = '';
@@ -256,6 +247,18 @@ function dateChangeSellingPrice(index: string | number): void {
 
     if (prices[0].sellingPrice !== dates.value[index].sellingPrice) {
         dates.value[index].isSellingPriceDifferent = true;
+        dates.value[index].additionalPrice = useTrip.priceCategories.map(
+            function (category) {
+                return {
+                    for: category.slug,
+                    crossedPrice: dates.value[index]?.crossedPrice ?? null,
+                    sellingPrice: dates.value[index]?.sellingPrice ?? null,
+                    sellingType: 'per_person',
+                    isGroupDiscountEnabled: false,
+                    discounts: additionalDiscountGenerator(),
+                };
+            },
+        );
     }
 }
 
