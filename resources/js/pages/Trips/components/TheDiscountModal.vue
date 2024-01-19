@@ -31,6 +31,8 @@ function emitCloseModel(): void {
         <div class="my-6">
             <slot></slot>
         </div>
-        <v-button classes="block py-2.5 px-6">Save</v-button>
+        <v-button classes="block py-2.5 px-6" @button-clicked="emitCloseModel"
+            >Save</v-button
+        >
     </modal>
 </template>
