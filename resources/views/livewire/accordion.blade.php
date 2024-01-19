@@ -1,8 +1,7 @@
 <div class="">
     <div class="flex justify-between items-center gap-4 cursor-pointer" wire:click="$toggle('activeAccordion')">
         <p>{{$title}}</p>
-        <span class="text-base-50 transition-all duration-300 ease-in-out"
-            :class="activeAccordion ? 'rotate-0' : 'rotate-180'">
+        <span class="text-base-50 transition-all duration-300 ease-in-out {{$activeAccordion ? 'rotate-0' : 'rotate-180'}}">
             <x-svgs.ChevronDownSvg />
         </span>
     </div>

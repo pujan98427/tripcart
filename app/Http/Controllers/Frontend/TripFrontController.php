@@ -36,9 +36,9 @@ class TripFrontController extends Controller
         $tripTitle = "Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days";
 
         $itineraries = [
-            ['title' => 'Itinerary title 1', 'description' => 'Itinerary description 1'],
-            ['title' => 'Itinerary title 2', 'description' => 'Itinerary description 2'],
-            ['title' => 'Itinerary title 3', 'description' => 'Itinerary description 3'],
+            ['id' => 1, 'title' => 'Itinerary title 1', 'description' => 'Itinerary description 1'],
+            ['id' => 2, 'title' => 'Itinerary title 2', 'description' => 'Itinerary description 2'],
+            ['id' => 3, 'title' => 'Itinerary title 3', 'description' => 'Itinerary description 3'],
         ];
 
         $breadcrumbs = [
