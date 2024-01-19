@@ -21,8 +21,8 @@ import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import CheckBox from '@/components/CheckBox.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 
-const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } = useImageModal();
+const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -58,8 +58,8 @@ const validationTitleErrors = ref<validationTitleErrorInterface>({
 });
 
 const mealList = ref([]);
-const itineraryTitle =  ref();
-const ItineraryGallery =  ref(false);
+const itineraryTitle = ref();
+const ItineraryGallery = ref(false);
 
 
 /**
@@ -265,7 +265,8 @@ const toggleImageModalItinerary = (index): void => {
         <form @submit.prevent="saveItineraries">
             <div class="">
                 <div class=" ">
-                    <input type="text" id="itinerary_title" ref="itineraryTitle" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                    <input type="text" id="itinerary_title" ref="itineraryTitle"
+                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
                         v-model="generalTrip.itinerary_title" autofocus />
                     <ValidationError :errors="validationTitleErrors.itinerary_title" />
 
@@ -291,8 +292,7 @@ const toggleImageModalItinerary = (index): void => {
                             <div class="flex gap-4">
                                 <div class="w-full">
                                     <input class="text-base text-base-100 openInput font-medium h-[unset] w-full px-2 py-1"
-                                         placeholder="Enter Itinerary Title"
-                                        v-model="itinerariesList[index].title" />
+                                        placeholder="Enter Itinerary Title" v-model="itinerariesList[index].title" />
                                     <ValidationError :errors="getError(index, 'title')" field="title" />
                                 </div>
 
@@ -316,7 +316,7 @@ const toggleImageModalItinerary = (index): void => {
                                     </div>
                                     <div class="flex items-center gap-1.5 flex-1">
                                         <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index]
-                                                .accommodation
+                                            .accommodation
                                             " />
                                         <ValidationError :errors="getError(index, 'accommodation')
                                             " field="accommodation" />
@@ -387,9 +387,9 @@ const toggleImageModalItinerary = (index): void => {
                                                         " field="meals" />
 
                                                     <ButtonOutline classes="py-2 px-4 text-sm rounded-lg" @click="() =>
-                                                            toggleSelectAll(
-                                                                itinerary,
-                                                            )
+                                                        toggleSelectAll(
+                                                            itinerary,
+                                                        )
                                                         ">
                                                         {{
                                                             getButtonLabel(
@@ -402,54 +402,36 @@ const toggleImageModalItinerary = (index): void => {
                                         </fieldset>
                                     </div>
                                 </div>
-                                 <!-- field -->
-                                 <div class="flex items-start flex-col tablet-md:flex-row gap-4">
+                                <!-- field -->
+                                <div class="flex items-start flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="email_address" class="text-sm font-semibold text-base-500">
                                             Add Gallery</label>
                                     </div>
                                     <div class=" flex-1">
-                                      <SwitchToggle v-model="ItineraryGallery" />
-                                      <div class="rounded-lg mt-4  p-4 cursor-pointer text-center border border-base-30 w-full"  @click="toggleImageModalItinerary(index)" v-if="ItineraryGallery">
-                                        <span class="inline-block text-center text-primary-100">
-                                            <UploadSvg/>
-                                        </span>
-                                        <p class="text-sm">
-                                            <span
-                                                class="font-semibold text-primary-100"
-                                            >Open Image Gallery</span>
+                                        <SwitchToggle v-model="ItineraryGallery" />
+                                        <div class="rounded-lg mt-4  p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="toggleImageModalItinerary(index)" v-if="ItineraryGallery">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                             </p>
                                         </div>
-                                        <div
-                                        class="grid tablet-md:grid-cols-6 mt-4 gap-2"
-                                        v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 && ItineraryGallery"
-                                    >
-                                        <div
-                                            v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages" :key="index"
-                                            class="w-[82px] h-[82px] mx-auto relative"
-                                        >
-                                            <img
-                                                class="rounded-full w-full h-full object-cover"
-                                                :src="selectedImage.path"
-                                            />
-                                            <button
-                                                type="button"
-                                                @click="() => removeSelectedImage(index,imgIndex)"
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                            >
-                                                <DeleteSvg/>
-                                            </button>
+                                        <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
+                                            v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 && ItineraryGallery">
+                                            <div v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages"
+                                                :key="index" class="w-[82px] h-[82px] mx-auto relative">
+                                                <img class="rounded-full w-full h-full object-cover"
+                                                    :src="selectedImage.path" />
+                                                <button type="button" @click="() => removeSelectedImage(index, imgIndex)"
+                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                    <DeleteSvg />
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
-                                    </div>
-                                </div>
-                                <div class="">
-                                    
-
-                                   
-
-                                  
-
                                 </div>
                             </div>
                         </div>
@@ -471,31 +453,19 @@ const toggleImageModalItinerary = (index): void => {
             </div>
         </form>
 
-        <Modal
-            v-if="imageModal"
-            title="Add image(s) to gallery"
-            @closeModal="closeModal"
-        >
+        <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
             <form @submit.prevent="uploadInGalleryItinerary">
                 <div class="">
                     <div class="">
                         <div class="mt-4">
-                            <input
-                                type="file"
-                                name="gallery-upload"
-                                ref="fileInput"
-                                id="gallery-upload"
-                                accept="image/*"
-                                style="display: none;"
-                                multiple
-                                @change="previewImages"
-                            />
+                            <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload" accept="image/*"
+                                style="display: none;" multiple @change="previewImages" />
 
                             <label for="gallery-upload">
                                 <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                <span class="inline-block text-center text-primary-100">
-                                    <UploadSvg/>
-                                </span>
+                                    <span class="inline-block text-center text-primary-100">
+                                        <UploadSvg />
+                                    </span>
                                     <p class="text-sm mt-3">
                                         <span class="font-semibold text-primary-100">Click to upload</span>
                                         or drag and drop
@@ -505,50 +475,84 @@ const toggleImageModalItinerary = (index): void => {
                             </label>
                         </div>
 
-                            <template v-if="imageUrls.length > 0">
-                                <ul class="flex flex-wrap gap-4 mt-4 ">
-                                    <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                                        <img class=" w-full rounded-lg h-full object-cover" :src="url" alt="Preview"
-                                             width="172px" height="172px">
-                                        <button type="button" @click="removeUploadedImageGeneral(index)"
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                            <DeleteSvg/>
-                                        </button>
-                                    </li>
-                                </ul>
-                            </template>
+                        <template v-if="imageUrls.length > 0">
+                            <ul class="flex flex-wrap gap-4 mt-4 ">
+                                <li v-for="(url, index) in imageUrls" :key="url"
+                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                        >
+                                        <div class=" relative bg-base-20 rounded-lg">
+                                            <button type="button" @click="removeUploadedImageIndex(index)"
+                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
+                                            <DeleteSvg />
+                                            </button>
+                                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                <div
+                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
-                            <span
-                                class="text-alert-red text-sm flex items-start my-2"
-                                v-for="(errors, index, position) in validationErrors.images" :key="index"
-                            >
+                                                    <div
+                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                        <img :src="url" alt="Preview"
+                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </li>
+                            </ul>
+                        </template>
+
+                        <span class="text-alert-red text-sm flex items-start my-2"
+                            v-for="(errors, index, position) in validationErrors.images" :key="index">
                             <span v-for="error in errors" :key="error">
                                 <span class="inline-block mr-2 align-middle">
-                                     <ErrorSvg/>
+                                    <ErrorSvg />
                                 </span>
-                                 {{ error }}
+                                {{ error }}
                             </span>
                         </span>
-                        </div>
                     </div>
+                </div>
 
-                <Button type="submit" classes="py-[7px] px-6 my-2" v-if="imageUrls.length >0">
+                <Button type="submit" classes="py-[7px] px-6 mt-6" v-if="imageUrls.length > 0">
                     Upload Image
                 </Button>
+                <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
             </form>
 
             <template v-if="images.length > 0">
-                <ul class="flex flex-wrap gap-4 mt-4 ">
+                <ul class="flex flex-wrap gap-4 mt-8 ">
                     <li v-for="(image, index) in images" :key="image"
                         class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                        <input type="checkbox" :id="image.id" :value="image"
-                               :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
-                               @change="updateSelectedImages(image,selectedItineraryIndex)"/>
+                        <div class=" relative bg-base-20 rounded-lg">
+                            <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                                <span class="flex items-center">
+                                    <span class="inline-flex items-center">
+                                        <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image"
+                                            :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
+                                            @change="updateSelectedImages(image, selectedItineraryIndex)" />
 
-                        <label :for="image.id">
-                            <img :src="image.path" :alt="index" class=" w-full rounded-lg h-full object-cover" width="172px" height="172px"/>
-                        </label>
+                                        <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                    </span>
+
+                                </span>
+                            </div>
+                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
+
+                                            <div
+                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                <img :src="image.path" :alt="key"
+                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                        </div>
+
                     </li>
                 </ul>
             </template>

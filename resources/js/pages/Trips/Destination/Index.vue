@@ -380,7 +380,7 @@ function paginationData(pagination_param, page_no) {
                                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
 
                                 <MultiDelete
-                                    v-if="checkedDestination.length > 1"
+                                    v-if="checkedDestination.length > 0"
                                     :imageIds="checkedDestination"
                                     @deleteClicked="toggleDeleteModal"
                                     @deleteCancelled="cancelDeleteSelected"

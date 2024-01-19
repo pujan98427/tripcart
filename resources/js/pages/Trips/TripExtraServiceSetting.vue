@@ -14,15 +14,14 @@ import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import { storeToRefs } from "pinia";
 
 const router = useRouter();
 const useTrip = useTripStore();
+const {extraService, extraServiceWithItems, selectExtraServices} = storeToRefs(useTrip);
 const toast = createToaster();
 const newXtraModal = ref(false);
-const extraService = ref([]);
-const extraServiceWithItems = ref([]);
 const formData = ref<extraServiceItemInterface>([]);
-const selectExtraServices = ref([]);
 
 watch(
     () => selectExtraServices.value,
@@ -58,6 +57,10 @@ const addExtraService = (): void => {
 onMounted(() => {
     fetchExtraService();
 });
+
+const emits = defineEmits<{
+    (event: 'saved', menu: string): void;
+}>();
 
 const fetchExtraService = () => {
     axios
@@ -115,6 +118,11 @@ const deleteServiceItem = (index) => {
 };
 
 const createTripExtraService = () => {
+    if (!useTrip.isTripSaved) {
+        toast.warning('Please, save trip first');
+        return;
+    }
+
     axios
         .post(
             `/api/v1/trip-extra-service/${
@@ -123,6 +131,7 @@ const createTripExtraService = () => {
         )
         .then((response) => {
             toast.success('Created Successfully');
+            emits('saved', 'TripInfoSetting');
         })
         .catch((error) => {
             toast.success('Failed to create');

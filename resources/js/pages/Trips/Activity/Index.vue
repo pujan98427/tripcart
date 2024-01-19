@@ -330,7 +330,7 @@ const isAllChecked = computed(() => {
                                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
 
                                 <MultiDelete
-                                    v-if="checkedActivities.length > 1"
+                                    v-if="checkedActivities.length > 0"
                                     :imageIds="checkedActivities"
                                     @deleteClicked="toggleDeleteModal"
                                     @deleteCancelled="cancelDeleteSelected"

@@ -155,8 +155,9 @@ const getRedirectUrlWithSubdomain = () => {
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="destination" class="text-sm font-semibold text-base-500">
                                             Destination</label>
-                                        <span class="inline-block text-base-50">
+                                            <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
                                     </div>
 
@@ -222,9 +223,10 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
                                                 Enable Breadcrumb</label>
-                                            <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
-                                            </span>
+                                                <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
+                                        </span>
                                         </div>
                                         <div class="flex-1">
                                             <SwitchToggle v-model="seoData.is_breadcrumb_enabled" />
@@ -257,9 +259,10 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
                                                 Homepage Settings</label>
-                                            <span class="inline-block text-base-50">
-                                                <HelpToolSvg />
-                                            </span>
+                                                <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
+                                        </span>
                                         </div>
                                         <div class="flex-1" >
                                             <Input type="text" placeholder="Home"
@@ -284,9 +287,10 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
                                         Enable Trip Schema</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
+                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
+                                        </span>
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle v-model="seoData.is_trip_schema_enabled" />
@@ -298,9 +302,10 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
                                         Enable Post Schema</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
+                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
+                                        </span>
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle v-model="seoData.is_post_schema_enabled" />
@@ -312,9 +317,10 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
                                         Enable FAQ's Schema</label>
-                                    <span class="inline-block text-base-50">
-                                        <HelpToolSvg />
-                                    </span>
+                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <HelpToolSvg />
+                                            <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
+                                        </span>
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle v-model="seoData.is_faq_schema_enabled" />

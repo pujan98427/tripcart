@@ -147,6 +147,13 @@ export const useTripStore = defineStore('useTripStore', () => {
     }
 
     /**
+     * TRIP EXTRA SERVICES
+     */
+    const extraService = ref([]);
+    const extraServiceWithItems = ref([]);
+    const selectExtraServices = ref([]);
+
+    /**
      * TRIP INFO
      */
     const infos = ref([
@@ -287,5 +294,8 @@ export const useTripStore = defineStore('useTripStore', () => {
         priceCategories,
         fetchCategories,
         $reset,
+        extraService,
+        extraServiceWithItems,
+        selectExtraServices,
     };
 });
