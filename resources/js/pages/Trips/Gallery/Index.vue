@@ -312,7 +312,6 @@ const confirmDelete = (): void => {
 
                     </div>
                 </section>
-
                 <Modal v-if="imageModal" title="Edit Image Detail" @closeModal="closeModal">
                     <form @submit.prevent="updateImageInfo">
                         <div class="mt-4 border-t border-base-20"></div>

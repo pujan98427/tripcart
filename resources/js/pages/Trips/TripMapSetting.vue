@@ -191,7 +191,7 @@ function toggleImageModalMap() {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type=='iframe'? 'opacity-40 disabled' : ''"
+                        :class="map.map_type=='iframe'? 'opacity-40 ' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -218,9 +218,10 @@ function toggleImageModalMap() {
                                 <!-- field  -->
                                 <div class="">
 
-                                    <div class="mt-1">
+                                    <div class="mt-1"
+                                    :class="map.map_type=='iframe'? ' pointer-events-none' : ''">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                         >
                                         <span
                                             class="inline-block text-center text-primary-100"
@@ -254,7 +255,7 @@ function toggleImageModalMap() {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type=='image'? 'opacity-40 disabled' : ''"
+                        :class="map.map_type=='image'? 'opacity-40 ' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -271,6 +272,7 @@ function toggleImageModalMap() {
 
                             <textarea
                                 v-model="map.iframe"
+                                :class="map.map_type=='image'? ' pointer-events-none' : ''"
                                 class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                                 placeholder="Enter Description"/>
 
