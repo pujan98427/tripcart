@@ -261,7 +261,7 @@ function closeModal2() {
                         <ul class="flex flex-wrap gap-4 mt-16" v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
                                 class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
-                                @click="toggleModalGallery(image)">
+                                >
                                 <div class=" relative bg-base-20 rounded-lg">
                                     <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
                                         <span class="flex items-center">
@@ -273,7 +273,7 @@ function closeModal2() {
                                             </span>
                                         </span>
                                     </div>
-                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg" @click="toggleModalGallery(image)">
                                         <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
                                             <div
