@@ -178,7 +178,7 @@ const createTripExtraService = () => {
                             >
                                 <span
                                     class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                    >Name
+                                    >Title
                                     <span
                                         class="inline-block transition-all rotate-0"
                                     >
@@ -219,7 +219,7 @@ const createTripExtraService = () => {
                                         v-for="(
                                             item, index
                                         ) in service.extra_service_items"
-                                        >{{ item.title }}</span
+                                        >{{ item.title }}       ―   ${{ item.price }}</span
                                     >
                                 </p>
                             </td>
@@ -295,9 +295,6 @@ const createTripExtraService = () => {
                                     <span
                                         class="align-middle inline-flex items-center gap-1"
                                         >Title
-                                        <span class="inline-block">
-                                            <ArrowDownSvg />
-                                        </span>
                                     </span>
                                 </th>
                                 <th
