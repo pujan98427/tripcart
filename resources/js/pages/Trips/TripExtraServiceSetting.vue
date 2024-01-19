@@ -14,15 +14,14 @@ import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import { storeToRefs } from "pinia";
 
 const router = useRouter();
 const useTrip = useTripStore();
+const {extraService, extraServiceWithItems, selectExtraServices} = storeToRefs(useTrip);
 const toast = createToaster();
 const newXtraModal = ref(false);
-const extraService = ref([]);
-const extraServiceWithItems = ref([]);
 const formData = ref<extraServiceItemInterface>([]);
-const selectExtraServices = ref([]);
 
 watch(
     () => selectExtraServices.value,
