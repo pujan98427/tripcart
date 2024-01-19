@@ -433,14 +433,6 @@ const toggleImageModalItinerary = (index): void => {
                                         </div>
                                     </div>
                                 </div>
-                                <div class="">
-
-
-
-
-
-
-                                </div>
                             </div>
                         </div>
                     </div>
