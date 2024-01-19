@@ -326,7 +326,7 @@ function toggleImageModalMap() {
                                         class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
                                         >
                                         <div class=" relative bg-base-20 rounded-lg">
-                                            <button type="button" @click="removeUploadedImageIndex(index)"
+                                            <button type="button" @click="removeUploadedImageMap(index)"
                                             class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
                                             </button>
