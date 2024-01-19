@@ -59,6 +59,10 @@ onMounted(() => {
     fetchExtraService();
 });
 
+const emits = defineEmits<{
+    (event: 'saved', menu: string): void;
+}>();
+
 const fetchExtraService = () => {
     axios
         .get('/api/v1/extra-services-parent')
@@ -115,6 +119,11 @@ const deleteServiceItem = (index) => {
 };
 
 const createTripExtraService = () => {
+    if (!useTrip.isTripSaved) {
+        toast.warning('Please, save trip first');
+        return;
+    }
+
     axios
         .post(
             `/api/v1/trip-extra-service/${
@@ -123,6 +132,7 @@ const createTripExtraService = () => {
         )
         .then((response) => {
             toast.success('Created Successfully');
+            emits('saved', 'TripInfoSetting');
         })
         .catch((error) => {
             toast.success('Failed to create');
