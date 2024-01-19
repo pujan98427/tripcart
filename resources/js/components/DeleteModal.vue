@@ -14,7 +14,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
 <template>
     <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0">
         <div
-            class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-primary-900 opacity-30"
+            class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30"
         ></div>
         <div class="flex justify-center items-center h-full w-full p-4">
             <div
@@ -34,7 +34,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
 
                     <div class="mt-6 space-x-4">
                         <button
-                            class="rounded-lg py-3.5 px-10 text-center border shadow-1 border-dark bg-white cursor-pointer text-base-200 font-semibold hover:bg-primary-500 hover:border-primary-500 hover:text-white"
+                            class="rounded-lg py-3.5 px-10 text-center border shadow-1 border-base-30 bg-white cursor-pointer text-base-200 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white"
                             @click="emits('cancelDelete')"
                         >
                             No, Cancel
