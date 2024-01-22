@@ -150,6 +150,14 @@ export default [
         },
     },
     {
+        path: '/trip/destination',
+        name: 'destination',
+        component: importFromTrips('Destination'),
+        meta: {
+            title: 'Destination',
+        },
+    },
+    {
         path: '/trip/settings/price-categories',
         name: 'trip-pricing-category',
         component: importFromTripsDir('Setting', 'PriceCategory'),

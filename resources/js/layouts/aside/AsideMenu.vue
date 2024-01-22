@@ -105,6 +105,11 @@ const model = ref([
                 icon: DashboardSvg,
                 to: '/trip/trip-name',
             },
+            {
+                label: 'Destination',
+                icon: DashboardSvg,
+                to: '/trip/destination',
+            },
         ],
     },
     {
