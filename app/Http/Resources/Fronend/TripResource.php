@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Resources\Fronend;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class TripResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $title  = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
+        $pricing = $this->priceCategories->where('is_default', 1)->first();
+        return [
+            'title' => $title,
+            'itineraries' => $this->itineraries->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'title' => $item->title,
+                    'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
+                ];
+            }),
+            'starting_price' => $pricing->crossed_price,
+            'discount_price' => $pricing->selling_price,
+            'includeExcludes' => $this->include_excludes,
+            'faqs' => $this->faqs,
+            'map' => $this->map,
+        ];
+    }
+}

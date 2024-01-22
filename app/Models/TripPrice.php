@@ -18,6 +18,7 @@ class TripPrice extends Model
         'selling_price',
         'selling_type',
         'crossed_price',
+        'is_default',
         'min_pax',
         'max_pax',
         'has_group_discount',

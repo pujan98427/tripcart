@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->string('selling_price')->nullable();
             $table->string('selling_type')->default(\App\Enums\SellingType::PER_PERSON->value);
             $table->string('crossed_price')->nullable();
+            $table->boolean('is_default')->default(0);
             $table->integer('min_pax')->default(1);
             $table->integer('max_pax')->nullable();
             $table->boolean('has_group_discount')->default(0);

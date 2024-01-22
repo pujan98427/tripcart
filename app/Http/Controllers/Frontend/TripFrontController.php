@@ -19,6 +19,9 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             if (Cache::has($slug)) {
                 $trip = Cache::get($slug);
+                //'breadcrumbs_enabled'
+                // 'breadcrumbs'
+                // $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
                 return view('frontend.trip_detail', compact('trip'));
             } elseif ($trip = Trip::whereSlug($slug)->first()) {
                 Cache::put($trip->slug, $trip);
