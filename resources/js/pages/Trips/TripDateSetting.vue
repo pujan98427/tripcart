@@ -488,6 +488,7 @@ function priceChange(
                                                         "
                                                         min="0"
                                                         placeholder="Unlimited"
+                                                        v-optimistic
                                                     />
                                                 </div>
                                             </div>
@@ -543,6 +544,7 @@ function priceChange(
                                                                     __index,
                                                                 )
                                                             "
+                                                            v-optimistic
                                                         />
                                                         <SelectField
                                                             :lists="duration"
@@ -553,6 +555,12 @@ function priceChange(
                                                                 date.pricing[
                                                                     __index
                                                                 ].sellingType
+                                                            "
+                                                            @update:model-value="
+                                                                priceChange(
+                                                                    index,
+                                                                    __index,
+                                                                )
                                                             "
                                                         />
                                                     </div>
@@ -607,6 +615,7 @@ function priceChange(
                                                                     __index
                                                                 ].crossedPrice
                                                             "
+                                                            v-optimistic
                                                         />
                                                     </div>
                                                 </div>

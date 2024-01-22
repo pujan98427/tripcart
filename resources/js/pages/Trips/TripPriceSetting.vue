@@ -248,6 +248,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                                 v-model.number="
                                                     pricing[index].sellingPrice
                                                 "
+                                                v-optimistic
                                             />
                                         </div>
                                         <div>
@@ -284,6 +285,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                         class="w-full"
                                         min="1"
                                         v-model="pricing[index].crossedPrice"
+                                        v-optimistic
                                     />
                                 </div>
                             </div>
@@ -312,6 +314,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                             v-model.number="
                                                 pricing[index].minPax
                                             "
+                                            v-optimistic
                                         />
                                     </div>
                                     <div
