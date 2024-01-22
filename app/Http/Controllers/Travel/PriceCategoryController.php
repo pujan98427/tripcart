@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Travel;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Travel\PriceCategoryResource;
 use App\Http\Resources\Travel\SwiftPriceCategoryResource;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Egulias\EmailValidator\Result\Reason\UnableToGetDNSRecord;
@@ -80,12 +81,14 @@ class PriceCategoryController extends Controller
 
         if ($request->query('change') === 'default') {
             $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('is_default', 1)->first();
+            TripPrice::where('trip_price_category_id', $previousActive->id)->where('is_default', 1)->update(['is_default' => 0]);
             if ($previousActive && $previousActive->slug !== $category->slug) {
                 $previousActive->is_default = 0;
                 $previousActive->save();
             }
 
             $category->is_default = 1;
+            TripPrice::where('trip_price_category_id', $category->id)->where('is_default', 0)->update(['is_default' => 1]);
             $message = 'Price category is set as default';
         }
 

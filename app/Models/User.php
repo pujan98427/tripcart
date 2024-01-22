@@ -118,4 +118,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(ExtraServiceItem::class);
     }
+
+    public function priceCategories(): HasMany
+    {
+        return $this->hasMany(TripPriceCategory::class);
+    }
 }

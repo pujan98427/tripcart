@@ -22,6 +22,7 @@ import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
+import LinkSvg from "@/svgs/LinkSvg.vue";
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -280,6 +281,12 @@ function closeModal2() {
 
                                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                     v-model="formData.slug" />
+                                                <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                                   :href="`https://${domain}.${redirectUrl}/${seoData.destination ??
+                                                        ''
+                                                        }/${formData.slug}/`" target="_blank">
+                                                    <LinkSvg />
+                                                </a>
                                             </div>
                                             <div>
                                                 <ValidationError :errors="validationErrors.slug

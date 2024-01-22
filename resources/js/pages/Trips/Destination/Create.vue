@@ -210,7 +210,7 @@ function closeModal2() {
                                                 <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                                     :href="`https://${domain}.${redirectUrl}/${seoData.destination ??
                                                         ''
-                                                        }/${formData.slug}`" target="_blank">
+                                                        }/${formData.slug}/`" target="_blank">
                                                     <LinkSvg />
                                                 </a>
                                             </div>
@@ -376,7 +376,7 @@ function closeModal2() {
                                                 </li>
                                             </ul>
                                         </template>
-                                   
+
 
                                     </div>
                                 </div>

@@ -184,14 +184,15 @@ class TripController extends Controller
 
     public function saveTripExtraService(string $trip, string $service)
     {
-        $tripId = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+        $_trip = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+        $tripExtraServices = DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
 
         $services = explode(',', $service);
 
         foreach ($services as $serviceSlug) {
             $serviceId = ExtraService::where('user_id', auth()->id())->where('slug', $serviceSlug)->first();
             DB::table('trip_extra_services')->insert([
-                'trip_id' => $tripId->id,
+                'trip_id' => $_trip->id,
                 'extra_service_id' => $serviceId->id,
             ]);
         }

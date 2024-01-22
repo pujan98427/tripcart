@@ -19,6 +19,9 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             if (Cache::has($slug)) {
                 $trip = Cache::get($slug);
+                //'breadcrumbs_enabled'
+                // 'breadcrumbs'
+                // $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
                 return view('frontend.trip_detail', compact('trip'));
             } elseif ($trip = Trip::whereSlug($slug)->first()) {
                 Cache::put($trip->slug, $trip);
@@ -72,6 +75,16 @@ class TripFrontController extends Controller
             ['title' => 'faq title 3', 'description' => 'faq description 3'],
         ];
 
+        $navigations = [
+            ['label' => 'Jan 2024', 'href' => '#jan2024', 'current' => false],
+            ['label' => 'Feb 2024', 'href' => '#feb2024', 'current' => false],
+            ['label' => 'Mar 2024', 'href' => '#mar2024', 'current' => false],
+            ['label' => 'Apr 2024', 'href' => '#apr2024', 'current' => true],
+            ['label' => 'May 2024', 'href' => '#may2024', 'current' => false],
+            ['label' => 'Jun 2024', 'href' => '#jun2024', 'current' => false],
+            ['label' => 'Jul 2024', 'href' => '#jul2024', 'current' => false],
+        ];
+
         return view('frontend.trip_detail2', [
             'itineraries' => $itineraries,
             'breadcrumbs' => $breadcrumbs,
@@ -81,6 +94,7 @@ class TripFrontController extends Controller
             'includeExcludes' => $includeExcludes,
             'map' => $map,
             'faqs' => $faqs,
+            'navigations' => $navigations,
         ]);
     }
 }

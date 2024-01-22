@@ -30,11 +30,6 @@ interface PriceCategoryInterface {
     slug: string;
 }
 
-function fetchPriceCategory(): void {
-    useTrip.fetchCategories();
-    populatePriceAndDiscount();
-}
-
 /**
  * Pricing
  */
@@ -82,6 +77,7 @@ const {
 } = storeToRefs(useTrip);
 
 function populatePriceAndDiscount(): void {
+    console.log('hehe');
     priceCategories.value.forEach((category) => {
         pricing.value.push({
             for: category.slug,
@@ -94,6 +90,13 @@ function populatePriceAndDiscount(): void {
             discounts: [],
         });
     });
+}
+
+function fetchPriceCategory(): void {
+    useTrip.fetchCategories();
+    if (!pricing.value.length) {
+        populatePriceAndDiscount();
+    }
 }
 
 onMounted(fetchPriceCategory);

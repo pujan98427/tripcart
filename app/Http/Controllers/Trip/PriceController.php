@@ -21,11 +21,15 @@ class PriceController extends Controller
             ->first();
 
         if (!$trip) {
-            return ApiResponse::error('Trip not found');
+            return ApiResponse::error([],'Trip not found');
         }
 
         $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
+        })
+            ->all();
+        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug','is_default'])->mapWithKeys(function ($category) {
+            return [$category->slug => $category->is_default];
         })
             ->all();
 
@@ -36,6 +40,7 @@ class PriceController extends Controller
             $tripPrice = TripPrice::create([
                 'trip_id' => $trip->id,
                 'trip_price_category_id' => $categoryArray[$price['for']],
+                'is_default'=>$categoryDefaultValue[$price['for']],
                 'selling_price' => $price['sellingPrice'],
                 'selling_type' => $price['sellingType'],
                 'crossed_price' => $price['crossedPrice'],

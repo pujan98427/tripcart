@@ -289,7 +289,7 @@ function closeModal2() {
                                                 v-model="formData.slug" />
                                             <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                                 :href="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
-                                                    }/${formData.slug}`" target="_blank">
+                                                    }/${formData.slug}/`" target="_blank">
                                                 <LinkSvg />
                                             </a>
                                         </div>
@@ -370,7 +370,7 @@ function closeModal2() {
                         </div>
                     </form>
                 </div>
-                
+
                 <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
                     <form @submit.prevent="uploadInGalleryActivity">
                         <div class="">
