@@ -521,7 +521,7 @@ const saveNote = (note) => {
                                     placeholder="add-trip-slug" :readonly="isReadonly" />
                                 <a class= "inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                     :href="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
-                                    }/${generalTrip.slug}`" target="_blank">
+                                    }/${generalTrip.slug}/`" target="_blank">
                                     <LinkSvg />
                                 </a>
                             </div>
@@ -907,7 +907,7 @@ const saveNote = (note) => {
                                         " @change="updateSelectedImages(image)" />
 
                                     <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
-                                    
+
                                     </label>
                                 </span>
 
@@ -928,7 +928,7 @@ const saveNote = (note) => {
 
                 </li>
             </ul>
-            
+
         </template>
     </Modal>
 </template>

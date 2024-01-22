@@ -143,7 +143,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${finalUrl}/${seoData.trip ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.trip ?? ''}/`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -171,7 +171,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${finalUrl}/${seoData.destination ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.destination ?? ''}/`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
@@ -198,7 +198,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         </div>
 
                                         <a class="text-base-50 hover:text-primary-100"
-                                            :href="`${finalUrl}/${seoData.activity ?? ''}`" target="_blank">
+                                            :href="`${finalUrl}/${seoData.activity ?? ''}/`" target="_blank">
                                             <LinkSvg />
                                         </a>
 
