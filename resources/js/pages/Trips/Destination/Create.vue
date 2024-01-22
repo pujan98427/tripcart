@@ -203,6 +203,12 @@ const saveNote = (note) => {
                                                         }/`" readonly/>
                                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                                        v-model="formData.slug"/>
+                                                       <a class= "inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                                :href="`https://${domain}.${redirectUrl}/${seoData.destination ??
+                                                        ''
+                                                        }/${formData.slug}`" target="_blank">
+                                                <LinkSvg />
+                                            </a>
                                             </div>
 
                                             <div>
