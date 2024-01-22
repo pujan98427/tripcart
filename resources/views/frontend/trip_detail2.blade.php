@@ -113,6 +113,10 @@
                         <livewire:trip-include-exclude :includeExcludes="$includeExcludes"/>
                     </section>
 
+                    <section id="availability" class="mt-16">
+                        <livewire:departure-availability :navigations="$navigations"/>
+                    </section>
+
                     <section id="map" class="mt-16">
                         <livewire:trip-map :map="$map"/>
                     </section>
@@ -128,5 +132,8 @@
             </div>
 
         </div>
+<div>
+    <x-footer/>
+</div>
 
 @endsection

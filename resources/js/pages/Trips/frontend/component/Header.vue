@@ -21,7 +21,7 @@ const mobileMenuOpen = ref(false)
     <header class="container-1320 mx-auto">
         <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
             <div class="flex lg:flex-1">
-                <SiteBranding class="max-h-14" />
+                <SiteBranding class="max-h-14" main />
             </div>
             <div class="flex lg:hidden">
                 <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
