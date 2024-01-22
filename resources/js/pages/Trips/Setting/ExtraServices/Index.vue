@@ -110,7 +110,7 @@ const cancelModal = () => {
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            >Name
+                                            >Title
                                         </span>
                                     </th>
 

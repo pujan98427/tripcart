@@ -16,6 +16,7 @@ import messages from '@/lang/tripPrice.json';
 import { useDebounceFn } from '@vueuse/core';
 import ValidationError from '@/components/ValidationError.vue';
 import Checkbox from '@/components/CheckBox.vue';
+import ThePeekGroupDiscountModal from '@/pages/Trips/components/ThePeekGroupDiscountModal.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -179,7 +180,24 @@ function populateDiscountField(pricingIndex: number | string): void {
         amount: pricing.value[pricingIndex].sellingPrice,
     });
 }
+
+/**
+ * Trip date group discount
+ */
+
+const toggleDiscountModal = ref<boolean>(false);
+const discountData = ref([]);
+
+function peekTripDateGroupDiscount(categorySlug: string): void {
+    toggleDiscountModal.value = true;
+    console.log(categorySlug);
+    if (useTrip.dates.length < 1) {
+        discountData.value = [];
+    }
+    const someThing = useTrip.dates;
+}
 </script>
+
 <template>
     <div class="">
         <div class=" ">
@@ -351,74 +369,88 @@ function populateDiscountField(pricingIndex: number | string): void {
                                     {{ t('group_discount_info') }}
                                 </p>
                             </div>
-                            <div
-                                class="max-w-[527px] flex gap-5"
-                                v-if="pricing[index].groupDiscountEnabled"
-                            >
-                                <div class="">
-                                    <div
-                                        class="inline-flex items-center gap-1.5 mb-1.5"
+                            <div v-if="pricing[index].groupDiscountEnabled">
+                                <div class="border-b border-base-20 my-4"></div>
+                                <p class="mt-4 text-sm text-base-70">
+                                    <span
+                                        class="text-primary-100 underline underline-offset-2 cursor-pointer"
+                                        @click="
+                                            peekTripDateGroupDiscount(
+                                                category.slug,
+                                            )
+                                        "
+                                        >Click here</span
                                     >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                            >{{ t('no_of_person') }}</label
-                                        >
-                                    </div>
-                                    <div class="space-y-4">
+                                    to see group discount for selling price -
+                                    {{ pricing[index].sellingPrice ?? 0 }}
+                                </p>
+                                <div class="max-w-[527px] flex gap-5 mt-6">
+                                    <div class="">
                                         <div
-                                            class="flex items-center"
-                                            v-for="(
-                                                discount, discountIndex
-                                            ) in pricing[index].discounts"
+                                            class="inline-flex items-center gap-1.5 mb-1.5"
                                         >
-                                            <Input
-                                                v-model="discount.min"
-                                                type="number"
-                                                min="0"
-                                                readonly
-                                            />
-                                            <span
-                                                class="text-black inline-block mx-3"
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >{{ t('no_of_person') }}</label
                                             >
-                                                -
-                                            </span>
-                                            <Input
-                                                v-model="discount.max"
-                                                type="number"
-                                                min="0"
-                                                placeholder="Unlimited"
-                                                @update:model-value="
-                                                    updateDiscounts(
-                                                        index,
-                                                        discountIndex,
-                                                    )
-                                                "
-                                            />
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div
+                                                class="flex items-center"
+                                                v-for="(
+                                                    discount, discountIndex
+                                                ) in pricing[index].discounts"
+                                            >
+                                                <Input
+                                                    v-model="discount.min"
+                                                    type="number"
+                                                    min="0"
+                                                    readonly
+                                                />
+                                                <span
+                                                    class="text-black inline-block mx-3"
+                                                >
+                                                    -
+                                                </span>
+                                                <Input
+                                                    v-model="discount.max"
+                                                    type="number"
+                                                    min="0"
+                                                    placeholder="Unlimited"
+                                                    @update:model-value="
+                                                        updateDiscounts(
+                                                            index,
+                                                            discountIndex,
+                                                        )
+                                                    "
+                                                />
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="">
-                                    <div
-                                        class="inline-flex items-center gap-1.5 mb-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                            >{{ t('price_person') }}</label
-                                        >
-                                    </div>
-                                    <div class="space-y-4">
+                                    <div class="">
                                         <div
-                                            class="flex items-center"
-                                            v-for="discount in pricing[index]
-                                                .discounts"
+                                            class="inline-flex items-center gap-1.5 mb-1.5"
                                         >
-                                            <Input
-                                                v-model="discount.amount"
-                                                type="number"
-                                                min="0"
-                                            />
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-500"
+                                                >{{ t('price_person') }}</label
+                                            >
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div
+                                                class="flex items-center"
+                                                v-for="discount in pricing[
+                                                    index
+                                                ].discounts"
+                                            >
+                                                <Input
+                                                    v-model="discount.amount"
+                                                    type="number"
+                                                    min="0"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -432,5 +464,11 @@ function populateDiscountField(pricingIndex: number | string): void {
         <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
             {{ t('save') }}
         </Button>
+        <the-peek-group-discount-modal
+            @close="toggleDiscountModal = false"
+            :structure="discountData"
+            :toggle="toggleDiscountModal"
+        >
+        </the-peek-group-discount-modal>
     </div>
 </template>
