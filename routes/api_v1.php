@@ -6,6 +6,7 @@ use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\Payment\PaymentController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -130,6 +131,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
+
+    Route::get('payments/pay/{paymentGatewayType}', [PaymentController::class, 'pay']);
+    Route::get('payments/success/{paymentGatewayType}', [PaymentController::class, 'success'])->name(
+        'payments.success'
+    );
+    Route::get('payments/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    Route::get('payments', [PaymentController::class, 'message'])->name('payments.message');
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
