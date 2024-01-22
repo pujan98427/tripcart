@@ -276,7 +276,7 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="align-middle pl-8 inline-block mr-3"
                                             >
-                                                     <img v-if="destination.image" :src="destination.image" alt="Destination image" class="w-10 h-10 rounded-lg">
+                                                     <img v-if="destination.image" :src="destination.image" alt="Destination image" class="w-10 h-10 object-cover rounded-lg">
 
                                                         <PlaceholderSvg v-else class="w-10 h-10 rounded-lg"/>
                                                 </span>

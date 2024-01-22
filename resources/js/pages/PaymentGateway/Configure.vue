@@ -13,6 +13,7 @@ import { createToaster } from '@/toast';
 import { onMounted, ref,computed } from 'vue';
 import TableLoader from '@/components/TableLoader.vue';
 import ValidationError from '@/components/ValidationError.vue';
+import DeleteModal from '@/components/DeleteModal.vue';
 
 const toast = createToaster();
 const route = useRoute();
@@ -22,6 +23,8 @@ const paymentGatewayType = ref(null);
 const loading = ref(true);
 const validationErrors = ref({});
 const showDelete = ref(false);
+const showDeleteModal = ref(false);
+let passwordTypePassword = ref<boolean[]>([true, true]);
 
 onMounted(() => {
   if (typeof paymentGatewayType.value != 'undefined') {
@@ -79,11 +82,23 @@ const deleteConfiguration = (): void => {
       showDelete.value = false;
     })
     .catch((error: AxiosError) => {
-        //@ts-expect-error
       toast.error(error.response.data.message);
     });
 };
-let passwordTypePassword = ref<boolean[]>([true, true]);
+
+const toggleDeleteModal = (): void => {
+  showDeleteModal.value = !showDeleteModal.value
+}
+
+const confirmDelete = (): void => {
+  showDeleteModal.value = false;
+  deleteConfiguration();
+}
+
+const cancelDelete = (): void => {
+  showDeleteModal.value = false;
+}
+
 </script>
 
 <template>
@@ -109,7 +124,7 @@ let passwordTypePassword = ref<boolean[]>([true, true]);
                           </div>
                           <div class="flex-1">
                             <div class="relative">
-                                <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1" 
+                                <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1"
                                 :type="passwordTypePassword[index] ? 'password' : 'text'"
                                  />
                                 <span
@@ -150,7 +165,7 @@ let passwordTypePassword = ref<boolean[]>([true, true]);
                           </router-link>
 
                           <span
-                            @click="deleteConfiguration()"
+                            @click="toggleDeleteModal()"
                             v-if="showDelete"
                             class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                           >
@@ -164,6 +179,7 @@ let passwordTypePassword = ref<boolean[]>([true, true]);
                     </div>
                   </form>
                 </div>
+                <DeleteModal v-if="showDeleteModal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
             </section>
         </main>
     </Layout>

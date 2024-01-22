@@ -12,6 +12,7 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import LinkSvg from '@/svgs/LinkSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
 import { createToaster } from '@/toast';
 import Slider from '@vueform/slider';
@@ -518,10 +519,11 @@ const saveNote = (note) => {
                                     }`" readonly />
                                 <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
                                     placeholder="add-trip-slug" :readonly="isReadonly" />
-                                <span class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                    @click="isReadonly = !isReadonly">
-                                    <EditSvg />
-                                </span>
+                                <a class= "inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                    :href="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
+                                    }/${generalTrip.slug}/`" target="_blank">
+                                    <LinkSvg />
+                                </a>
                             </div>
                             <ValidationError :errors="validationErrors.slug" />
                         </div>
@@ -905,7 +907,7 @@ const saveNote = (note) => {
                                         " @change="updateSelectedImages(image)" />
 
                                     <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
-                                    
+
                                     </label>
                                 </span>
 
@@ -926,7 +928,7 @@ const saveNote = (note) => {
 
                 </li>
             </ul>
-            
+
         </template>
     </Modal>
 </template>
