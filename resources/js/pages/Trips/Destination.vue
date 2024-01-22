@@ -21,10 +21,9 @@ import Button from '@/components/Button.vue'
     </div>
     <div class="container-1320 mx-auto">
         <Breadcrumb class="mt-8 hidden lg:block  " />
-        <div class="pt-14 pb-24">
+        <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
             <h2 class="text-6xl text-center">Destinations</h2>
             <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust dreams.</p>
-
         </div>
 
     </div>
