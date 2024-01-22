@@ -53,7 +53,7 @@ import Button from '@/components/Button.vue'
             </div>
         </div>
         <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] ">
-            <div class="relative  group overflow-hidden h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4"
+            <div class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4"
                 v-for="items in 12">
                 <figure>
                     <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
