@@ -85,38 +85,26 @@ function __formatLocalDate(selectedDate: string): string {
     )}-${date.getDate()}`;
 }
 
-function additionalDiscountGenerator(): object {
-    const tempObject = {};
-    useTrip.priceCategories.forEach(function (categories) {
-        Object.assign(tempObject, {
-            [categories.slug]: [
-                {
-                    min: 1,
-                    max: prices[0]?.maxPax,
-                    amount: prices[0]?.sellingPrice,
-                },
-            ],
-        });
-    });
-
-    return JSON.parse(JSON.stringify(tempObject));
-}
-
 function createDate(date: string): void {
     const selectedDate = __formatLocalDate(date);
 
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
-        sellingPrice: useTrip?.pricing[0]?.sellingPrice ?? null,
-        sellingType: 'per_person',
-        crossedPrice: useTrip?.pricing[0]?.crossedPrice ?? null,
+        pricing: useTrip.pricing.map(function (price) {
+            return {
+                for: price.for,
+                sellingPrice: price.sellingPrice,
+                sellingType: price.sellingType,
+                crossedPrice: price.crossedPrice,
+                isSellingPriceChanged: false,
+                discounts: [],
+            };
+        }),
         enableRepeat: false,
         repeatIn: 'daily',
         repeatSpecific: [],
         repeatUntil: '',
-        isSellingPriceDifferent: false,
-        additionalPrice: [],
     });
 
     localDate.value = '';
@@ -208,12 +196,7 @@ function warningIfRepeatDateExceeds(
     return false;
 }
 
-let prices = [];
-
-onMounted(() => {
-    useTrip.fetchCategories();
-    prices = useTrip.pricing.filter((p) => p.sellingPrice);
-});
+onMounted(useTrip.fetchCategories);
 
 /**
  * Remove date
@@ -229,95 +212,65 @@ function removeDateFromList(index: string | number) {
 const showDiscountModel = ref<boolean>(false);
 const discountModalTitle = ref<string>('Adult - Group Discount');
 const selectedDateIndex = ref<string | number>(0);
-const selectedAdditionalPriceIndex = ref<string | number>(0);
-const selectedGroupDiscountSlug = ref<string>('');
-
-function dateChangeSellingPrice(index: string | number): void {
-    if (!prices.length) {
-        return;
-    }
-
-    if (prices[0].sellingType !== dates.value[index].sellingType) {
-        return;
-    }
-
-    if (dates.value[index].sellingPrice < 0) {
-        return;
-    }
-
-    if (prices[0].sellingPrice !== dates.value[index].sellingPrice) {
-        dates.value[index].isSellingPriceDifferent = true;
-        dates.value[index].additionalPrice = useTrip.priceCategories.map(
-            function (category) {
-                return {
-                    for: category.slug,
-                    crossedPrice: dates.value[index]?.crossedPrice ?? null,
-                    sellingPrice: dates.value[index]?.sellingPrice ?? null,
-                    sellingType: 'per_person',
-                    isGroupDiscountEnabled: false,
-                    discounts: additionalDiscountGenerator(),
-                };
-            },
-        );
-    }
-}
+const selectedPriceIndex = ref<string | number>(0);
 
 function groupDiscountInDate(
-    slug: string,
+    category: string,
     dateIndex: string | number,
     priceIndex: string | number,
 ): void {
     showDiscountModel.value = true;
-    selectedGroupDiscountSlug.value = slug;
     selectedDateIndex.value = dateIndex;
-    selectedAdditionalPriceIndex.value = priceIndex;
-    const __category = useTrip.priceCategories.filter(
-        (c) => c.slug === slug,
-    )[0];
-    discountModalTitle.value = __category.name;
+    selectedPriceIndex.value = priceIndex;
+    discountModalTitle.value = category;
+    if (!dates.value[dateIndex].pricing[priceIndex].discounts.length) {
+        dates.value[dateIndex].pricing[priceIndex].discounts.push({
+            min: 1,
+            max: dates.value[dateIndex].totalPax,
+            amount:
+                dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null,
+        });
+    }
 }
 
 function calculatePriceDiscount(discountIndex: string | number): void {
     const currentMinValue = Number(
-        dates.value[selectedDateIndex.value].additionalPrice[
-            selectedAdditionalPriceIndex.value
-        ].discounts[selectedGroupDiscountSlug.value][discountIndex].min,
+        dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value]
+            .discounts[discountIndex].min,
     );
     const currentMaxValue = Number(
-        dates.value[selectedDateIndex.value].additionalPrice[
-            selectedAdditionalPriceIndex.value
-        ].discounts[selectedGroupDiscountSlug.value][discountIndex].max,
+        dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value]
+            .discounts[discountIndex].max,
     );
 
     if (discountIndex === 0) {
-        dates.value[selectedDateIndex.value].additionalPrice[
-            selectedAdditionalPriceIndex.value
-        ].discounts[selectedGroupDiscountSlug.value][0].min = 1;
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts[0].min = 1;
         if (currentMaxValue < 1) {
-            dates.value[selectedDateIndex.value].additionalPrice[
-                selectedAdditionalPriceIndex.value
-            ].discounts[selectedGroupDiscountSlug.value][0].max = 2;
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts[0].max = 2;
         } else {
             if (
-                dates.value[selectedDateIndex.value].additionalPrice[
-                    selectedAdditionalPriceIndex.value
-                ].discounts[selectedGroupDiscountSlug.value].length === 1
+                dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].discounts.length === 1
             ) {
-                dates.value[selectedDateIndex.value].additionalPrice[
-                    selectedAdditionalPriceIndex.value
-                ].discounts[selectedGroupDiscountSlug.value].push({
+                dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].discounts.push({
                     min: currentMaxValue + 1,
                     max: dates.value[selectedDateIndex.value].totalPax ?? null,
                     amount:
-                        dates.value[selectedDateIndex.value].sellingPrice ??
-                        null,
+                        dates.value[selectedDateIndex.value].pricing[
+                            selectedPriceIndex.value
+                        ].sellingPrice ?? null,
                 });
             } else {
-                dates.value[selectedDateIndex.value].additionalPrice[
-                    selectedAdditionalPriceIndex.value
-                ].discounts[selectedGroupDiscountSlug.value][
-                    discountIndex + 1
-                ].min = currentMaxValue + 1;
+                dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].discounts[discountIndex + 1].min = currentMaxValue + 1;
             }
         }
         return;
@@ -325,27 +278,59 @@ function calculatePriceDiscount(discountIndex: string | number): void {
 
     if (currentMinValue < currentMaxValue) {
         if (
-            dates.value[selectedDateIndex.value].additionalPrice[
-                selectedAdditionalPriceIndex.value
-            ].discounts[selectedGroupDiscountSlug.value].length -
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts.length -
                 1 ===
             discountIndex
         ) {
-            dates.value[selectedDateIndex.value].additionalPrice[
-                selectedAdditionalPriceIndex.value
-            ].discounts[selectedGroupDiscountSlug.value].push({
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts.push({
                 min: currentMaxValue + 1,
                 max: dates.value[selectedDateIndex.value].totalPax,
-                amount: dates.value[selectedDateIndex.value].sellingPrice,
+                amount: dates.value[selectedDateIndex.value].pricing[
+                    selectedPriceIndex.value
+                ].sellingPrice,
             });
         } else {
-            dates.value[selectedDateIndex.value].additionalPrice[
-                selectedAdditionalPriceIndex.value
-            ].discounts[selectedGroupDiscountSlug.value][
-                discountIndex + 1
-            ].min = currentMaxValue + 1;
+            dates.value[selectedDateIndex.value].pricing[
+                selectedPriceIndex.value
+            ].discounts[discountIndex + 1].min = currentMaxValue + 1;
         }
     }
+}
+
+function priceChange(
+    dateIndex: string | number,
+    priceIndex: string | number,
+): void {
+    if (
+        useTrip.pricing[priceIndex].sellingType !==
+        dates.value[dateIndex].pricing[priceIndex].sellingType
+    ) {
+        dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged =
+            false;
+        return;
+    }
+
+    if (dates.value[dateIndex].pricing[priceIndex].sellingPrice <= 0) {
+        dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged =
+            false;
+        return;
+    }
+
+    if (
+        useTrip.pricing[priceIndex].sellingPrice ===
+        dates.value[dateIndex].pricing[priceIndex].sellingPrice
+    ) {
+        dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged =
+            false;
+        return;
+    }
+
+    dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged = true;
+    return;
 }
 </script>
 
@@ -517,8 +502,14 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                         </div>
 
                                         <template
-                                            v-if="!date.isSellingPriceDifferent"
+                                            v-for="(
+                                                category, __index
+                                            ) in useTrip.priceCategories"
                                         >
+                                            <div
+                                                v-if="__index !== 0"
+                                                class="border-b border-base-20 my-4"
+                                            ></div>
                                             <div>
                                                 <div
                                                     class="flex flex-col tablet-md:flex-row gap-4 mt-4"
@@ -530,6 +521,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
                                                         >
+                                                            {{ category.name }}
                                                             Selling Price
                                                         </label>
                                                     </div>
@@ -540,12 +532,15 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                             type="text"
                                                             placeholder="$ 250"
                                                             class="w-full"
-                                                            v-model.number.lazy="
-                                                                date.sellingPrice
+                                                            v-model.number="
+                                                                date.pricing[
+                                                                    __index
+                                                                ].sellingPrice
                                                             "
                                                             @change="
-                                                                dateChangeSellingPrice(
+                                                                priceChange(
                                                                     index,
+                                                                    __index,
                                                                 )
                                                             "
                                                         />
@@ -555,7 +550,9 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                             nameKey="title"
                                                             class="max-w-[144px] w-full"
                                                             v-model="
-                                                                date.sellingType
+                                                                date.pricing[
+                                                                    __index
+                                                                ].sellingType
                                                             "
                                                         />
                                                     </div>
@@ -578,7 +575,12 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                 />
                                             </div>
 
-                                            <div>
+                                            <div
+                                                v-if="
+                                                    date.pricing[__index]
+                                                        .isSellingPriceChanged
+                                                "
+                                            >
                                                 <div
                                                     class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                                 >
@@ -589,6 +591,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
                                                         >
+                                                            {{ category.name }}
                                                             Crossed Price
                                                         </label>
                                                     </div>
@@ -600,175 +603,47 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                                                             placeholder="$ 250"
                                                             class="w-full"
                                                             v-model="
-                                                                date.crossedPrice
+                                                                date.pricing[
+                                                                    __index
+                                                                ].crossedPrice
                                                             "
                                                         />
                                                     </div>
                                                 </div>
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'sellingPrice',
-                                                        )
-                                                    "
-                                                />
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'sellingType',
-                                                        )
-                                                    "
-                                                />
+                                                <p
+                                                    class="font-normal text-sm mt-1.5 text-base-70"
+                                                >
+                                                    Create group discount for
+                                                    the changed price
+                                                    <span
+                                                        class="text-primary-100 cursor-pointer"
+                                                        @click="
+                                                            groupDiscountInDate(
+                                                                category.name,
+                                                                index,
+                                                                __index,
+                                                            )
+                                                        "
+                                                        >from here.</span
+                                                    >
+                                                </p>
                                             </div>
-                                        </template>
-                                        <template v-else>
-                                            <template
-                                                v-for="(
-                                                    category, __index
-                                                ) in useTrip.priceCategories"
-                                            >
-                                                <div
-                                                    v-if="__index !== 0"
-                                                    class="border-b border-base-20 my-4"
-                                                ></div>
-                                                <div>
-                                                    <div
-                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                                                    >
-                                                        <div
-                                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                                        >
-                                                            <label
-                                                                for="email_address"
-                                                                class="text-sm font-semibold text-base-500"
-                                                            >
-                                                                {{
-                                                                    category.name
-                                                                }}
-                                                                Selling Price
-                                                            </label>
-                                                        </div>
-                                                        <div
-                                                            class="flex items-center gap-1.5 flex-1"
-                                                        >
-                                                            <Input
-                                                                type="text"
-                                                                placeholder="$ 250"
-                                                                class="w-full"
-                                                                v-model.number="
-                                                                    date
-                                                                        .additionalPrice[
-                                                                        __index
-                                                                    ]
-                                                                        .sellingPrice
-                                                                "
-                                                            />
-                                                            <SelectField
-                                                                :lists="
-                                                                    duration
-                                                                "
-                                                                valueKey="slug"
-                                                                nameKey="title"
-                                                                class="max-w-[144px] w-full"
-                                                                v-model="
-                                                                    date
-                                                                        .additionalPrice[
-                                                                        __index
-                                                                    ]
-                                                                        .sellingType
-                                                                "
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'sellingPrice',
-                                                            )
-                                                        "
-                                                    />
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'sellingType',
-                                                            )
-                                                        "
-                                                    />
-                                                </div>
-
-                                                <div>
-                                                    <div
-                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                                                    >
-                                                        <div
-                                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                                        >
-                                                            <label
-                                                                for="email_address"
-                                                                class="text-sm font-semibold text-base-500"
-                                                            >
-                                                                {{
-                                                                    category.name
-                                                                }}
-                                                                Crossed Price
-                                                            </label>
-                                                        </div>
-                                                        <div
-                                                            class="flex items-center gap-1.5 flex-1"
-                                                        >
-                                                            <Input
-                                                                type="text"
-                                                                placeholder="$ 250"
-                                                                class="w-full"
-                                                                v-model="
-                                                                    date
-                                                                        .additionalPrice[
-                                                                        __index
-                                                                    ]
-                                                                        .crossedPrice
-                                                                "
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <p
-                                                        class="font-normal text-sm mt-1.5 text-base-70"
-                                                    >
-                                                        Create group discount
-                                                        for the changed price
-                                                        <span
-                                                            class="text-primary-100 cursor-pointer"
-                                                            @click="
-                                                                groupDiscountInDate(
-                                                                    category.slug,
-                                                                    index,
-                                                                    __index,
-                                                                )
-                                                            "
-                                                            >from here.</span
-                                                        >
-                                                    </p>
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'sellingPrice',
-                                                            )
-                                                        "
-                                                    />
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'sellingType',
-                                                            )
-                                                        "
-                                                    />
-                                                </div>
-                                            </template>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'sellingPrice',
+                                                    )
+                                                "
+                                            />
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'sellingType',
+                                                    )
+                                                "
+                                            />
                                         </template>
 
                                         <div
@@ -1074,8 +949,8 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                         <div
                             class="flex items-center"
                             v-for="(discount, index) in dates[selectedDateIndex]
-                                .additionalPrice[selectedAdditionalPriceIndex]
-                                .discounts[selectedGroupDiscountSlug]"
+                                .pricing[selectedPriceIndex].discounts"
+                            :key="index"
                         >
                             <Input
                                 v-model="discount.min"
@@ -1110,8 +985,8 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                         <div
                             class="flex items-center"
                             v-for="(discount, index) in dates[selectedDateIndex]
-                                .additionalPrice[selectedAdditionalPriceIndex]
-                                .discounts[selectedGroupDiscountSlug]"
+                                .pricing[selectedPriceIndex].discounts"
+                            :key="index"
                         >
                             <Input
                                 v-model="discount.amount"
