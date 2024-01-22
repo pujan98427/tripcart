@@ -261,141 +261,81 @@ const toggleImageModalActivity = (): void => {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="getFormName" v-if="loaded">
                         <div>
-                            <input
-                                type="text"
-                                class="text-4xl text-base-100 openInput font-medium p-1 w-full"
-                                placeholder="Activity Name"
-                                v-model="formData.name"
-                                autofocus
-                            />
+                            <input type="text" class="text-4xl text-base-100 openInput font-medium p-1 w-full"
+                                placeholder="Activity Name" v-model="formData.name" autofocus />
                             <ValidationError :errors="validationErrors.name" />
                         </div>
                         <div class="border-b border-base-20 pt-4"></div>
 
                         <div class="flex gap-8 mt-6">
                             <div class="space-y-6 flex-1">
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4 w-full"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                            >URL</label
-                                        >
+                                <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
+                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">URL</label>
                                     </div>
                                     <div class="flex-1">
                                         <div class="flex items-center">
-                                            <Input
-                                                type="url"
-                                                class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://${domain}.${redirectUrl}/${
-                                                    seoData.activity ?? ''
-                                                }/`"
-                                                readonly
-                                            />
-                                            <Input
-                                                type="text"
-                                                class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                v-model="formData.slug"
-                                            />
-                                            <a class= "inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                :href="`https://${domain}.${redirectUrl}/${
-                                                    seoData.activity ?? ''
-                                                }/${formData.slug}`" target="_blank">
+                                            <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                :value="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
+                                                    }/`" readonly />
+                                            <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                v-model="formData.slug" />
+                                            <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                                :href="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
+                                                    }/${formData.slug}`" target="_blank">
                                                 <LinkSvg />
                                             </a>
                                         </div>
-                                        <ValidationError
-                                            :errors="validationErrors.slug"
-                                        />
+                                        <ValidationError :errors="validationErrors.slug" />
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
                                     <!-- field  -->
                                     <div class="">
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label for="email_address" class="text-sm font-semibold text-base-500">
                                                 Description
                                             </label>
                                         </div>
                                     </div>
-                                    <div
-                                        class="border-t border-base-20 mt-4 pt-6"
-                                    >
-                                        <Editor
-                                            :note="formData.description"
-                                            class=""
-                                            @save-note="saveNote"
-                                        />
+                                    <div class="border-t border-base-20 mt-4 pt-6">
+                                        <Editor :note="formData.description" class="" @save-note="saveNote" />
                                     </div>
                                 </div>
                             </div>
                             <div class="max-w-[352px] w-full">
                                 <!-- field  -->
                                 <div class="">
-                                    <div
-                                        class=" inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-500"
-                                        >
-                                            Featured Image</label
-                                        >
+                                    <div class=" inline-flex items-center gap-1.5">
+                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            Featured Image</label>
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
                                         </span>
                                     </div>
                                     <div class="mt-1">
-                                        <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                            @click="
-                                                        toggleImageModalActivity
-                                                    "
-                                        >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
-                                            >
+                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                            @click="toggleImageModalActivity
+                                                ">
+                                            <span class="inline-block text-center text-primary-100">
                                                 <UploadSvg />
                                             </span>
                                             <p class="text-sm">
-                                                <span
-                                                   
-                                                    class="font-semibold text-primary-100"
-                                                    >Open Image Gallery</span
-                                                >
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                    >
-                                        <div
-                                            v-if="selectedImage"
-                                            class="w-[82px] h-[82px] mx-auto relative w-full"
-                                        >
-                                            <img
-                                                class="rounded-full w-full h-full object-cover"
-                                                :src="selectedImage.path"
-                                            />
-                                            <button
-                                                type="button"
-                                                @click="
-                                                    removeSelectedImageActivity(
-                                                        selectedImage.id,
-                                                    )
+                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                        <div v-if="selectedImage" class="w-[82px] h-[82px] mx-auto relative w-full">
+                                            <img class="rounded-full w-full h-full object-cover"
+                                                :src="selectedImage.path" />
+                                            <button type="button" @click="
+                                                removeSelectedImageActivity(
+                                                    selectedImage.id,
+                                                )
                                                 "
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                            >
+                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                                 <DeleteSvg />
                                             </button>
                                         </div>
@@ -407,30 +347,23 @@ const toggleImageModalActivity = (): void => {
                         <div class="border-b border-base-20 my-8"></div>
 
                         <div class="flex gap-4">
-                            <Button
-                                type="submit"
-                                @click="formData.is_active = true"
-                                class="py-[7px] px-6"
-                            >
-                                {{btnText}}
+                            <Button type="submit" @click="formData.is_active = true" class="py-[7px] px-6">
+                                {{ btnText }}
                             </Button>
 
                             <router-link
                                 class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                 :to="{
                                     name: 'activity',
-                                }"
-                                >
-                                    <ButtonOutline
-                                        class="py-[7px] px-6"
-                                    >
-                                        Cancel
-                                    </ButtonOutline>
+                                }">
+                                <ButtonOutline class="py-[7px] px-6">
+                                    Cancel
+                                </ButtonOutline>
                             </router-link>
                         </div>
                     </form>
                 </div>
-                <Modal
+                <!-- <Modal
                     v-if="imageModal"
                     title="Add image(s) to gallery"
                     @closeModal="closeModal"
@@ -527,6 +460,113 @@ const toggleImageModalActivity = (): void => {
                                 </label>
                             </li>
                         </ul>
+                    </template>
+
+                </Modal> -->
+                <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
+                    <form @submit.prevent="uploadInGallery">
+                        <div class="">
+                            <div class="">
+                                <div class="mt-4">
+
+                                    <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload"
+                                        accept="image/*" style="display: none;" multiple @change="previewImages" />
+
+                                    <label for="gallery-upload">
+                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm mt-3">
+                                                <span class="font-semibold text-primary-100">Click to upload</span>
+                                                or drag and drop
+                                            </p>
+                                            <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <template v-if="imageUrls.length > 0">
+                                    <ul class="flex flex-wrap gap-4 mt-4 ">
+                                        <li v-for="(url, index) in imageUrls" :key="url"
+                                            class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30">
+                                            <div class=" relative bg-base-20 rounded-lg">
+                                                <button type="button" @click="removeUploadedImageActivity(index)"
+                                                    class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
+                                                    <DeleteSvg />
+                                                </button>
+                                                <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                    <div
+                                                        class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
+
+                                                        <div
+                                                            class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                            <img :src="url" alt="Preview"
+                                                                class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </li>
+                                    </ul>
+                                </template>
+                                <span class="text-alert-red text-sm flex items-start my-2"
+                                    v-for="(errors, index, position) in validationErrors.images" :key="index">
+                                    <span v-for="error in errors" :key="error">
+                                        <span class="inline-block mr-2 align-middle">
+                                            <ErrorSvg />
+                                        </span>
+                                        {{ error }}
+                                    </span>
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <Button type="submit" classes="py-[7px] px-6 mt-6" v-if="imageUrls.length > 0">
+                            Upload Image
+                        </Button>
+                        <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
+                    </form>
+
+                    <template v-if="images.length > 0">
+                        <ul class="flex flex-wrap gap-4 mt-8 ">
+                            <li v-for="(image, index) in images" :key="image"
+                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                <div class=" relative bg-base-20 rounded-lg">
+                                    <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                                        <span class="flex items-center">
+                                            <span class="inline-flex items-center">
+
+                                                <input type="radio" :id="image.id" :value="image" v-model="selectedImage"
+                                                    class="openInput hidden simple-checkbox1" />
+
+                                                <label :for="image.id"
+                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                            </span>
+
+                                        </span>
+                                    </div>
+                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
+
+                                            <div
+                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
+                                                <img :src="image.path" :alt="key"
+                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </li>
+                        </ul>
+
+
                     </template>
 
                 </Modal>
