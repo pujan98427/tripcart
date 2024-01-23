@@ -125,6 +125,9 @@ function updateCategory(slug: string, condition: string = 'status'): void {
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
+            if (['status', 'default'].includes(condition)) {
+                fetchPriceCategories();
+            }
         });
 }
 
@@ -206,27 +209,29 @@ function orderCategories(): void {
                                         <span class="flex items-center"
                                             >{{ category.name }} ―
                                             <!-- <filled-star
-                                                    @click="
-                                                        updateCategory(
-                                                            category.slug,
-                                                            'default',
-                                                        )
-                                                    "
-                                                    v-if="category.isDefault" /> -->
+                                      @click="
+                                          updateCategory(
+                                              category.slug,
+                                              'default',
+                                          )
+                                      "
+                                      v-if="category.isDefault" /> -->
                                             <span class="ml-3">
                                                 <star-svg
-                                                    :class="
+                                                    :class="[
                                                         category.isDefault
                                                             ? 'text-primary-100'
-                                                            : 'text-base-50'
-                                                    "
+                                                            : 'text-base-50',
+                                                        category.status
+                                                            ? 'cursor-pointer'
+                                                            : 'pointer-events-none',
+                                                    ]"
                                                     @click="
                                                         updateCategory(
                                                             category.slug,
                                                             'default',
                                                         )
                                                     "
-                                                    class="cursor-pointer"
                                                 />
                                             </span>
                                         </span>
@@ -258,6 +263,7 @@ function orderCategories(): void {
                                             v-if="category.canDelete"
                                         />
                                         <switch-toggle
+                                            :is-default="category.isDefault"
                                             @update:model-value="
                                                 updateCategory(category.slug)
                                             "
