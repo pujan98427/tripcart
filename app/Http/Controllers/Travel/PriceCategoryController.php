@@ -9,6 +9,7 @@ use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Egulias\EmailValidator\Result\Reason\UnableToGetDNSRecord;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -53,7 +54,7 @@ class PriceCategoryController extends Controller
         return ApiResponse::created('Created successfully');
     }
 
-    public function update(Request $request, string $slug)
+    public function update(Request $request, string $slug): JsonResponse
     {
         $category = TripPriceCategory::where('user_id', auth()->id())->where('slug', $slug)->first();
 
@@ -75,7 +76,7 @@ class PriceCategoryController extends Controller
         }
 
         if ($request->query('change') === 'status') {
-            $category->status = 1;
+            $category->status = !$category->status;
             $message = 'Price category status changed';
         }
 
