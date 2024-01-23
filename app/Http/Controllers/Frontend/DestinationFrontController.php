@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Models\Agency;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\DestinationIndexResource;
 use App\Models\TripDestination;
 use DB;
 use Illuminate\Support\Facades\Cache;
@@ -32,10 +33,26 @@ class DestinationFrontController extends Controller
                     ->where('trip_destinations.user_id', $agency->user->id)
                     ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
                     ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+                    ->leftJoin('galleryables', function ($join) {
+                        $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
+                            ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
+                    })
+                    ->leftJoin('galleries', 'galleryables.gallery_id', '=', 'galleries.id')
                     ->leftJoin('trip_destinations as parentDestination', 'trip_destinations.parent_id', '=', 'parentDestination.id')
-                    ->select('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.user_id', 'parentDestination.name as parent_destination', DB::raw('COUNT(swe_trips.id) as trips_count'))
-                    ->groupBy('trip_destinations.id', 'trip_destinations.name')
+                    ->select(
+                        'trip_destinations.id',
+                        'trip_destinations.name',
+                        'trip_destinations.slug',
+                        'trip_destinations.user_id',
+                        'parentDestination.name as parent_destination',
+                        DB::raw('COUNT(swe_trips.id) as trips_count'),
+                        'galleries.image as image',
+                        'galleries.title as image_title',
+                        'galleries.caption as image_caption'
+                    )
+                    ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                     ->get();
+                $destinations = DestinationIndexResource::collection($destinations);
                 Cache::put($destination_cache_name, $destinations);
                 return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
             }
@@ -68,10 +85,26 @@ class DestinationFrontController extends Controller
             ->where('trip_destinations.user_id', auth()->user()->id)
             ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
             ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+            ->leftJoin('galleryables', function ($join) {
+                $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
+                    ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
+            })
+            ->leftJoin('galleries', 'galleryables.gallery_id', '=', 'galleries.id')
             ->leftJoin('trip_destinations as parentDestination', 'trip_destinations.parent_id', '=', 'parentDestination.id')
-            ->select('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.user_id', 'parentDestination.name as parent_destination', DB::raw('COUNT(swe_trips.id) as trips_count'))
-            ->groupBy('trip_destinations.id', 'trip_destinations.name')
+            ->select(
+                'trip_destinations.id',
+                'trip_destinations.name',
+                'trip_destinations.slug',
+                'trip_destinations.user_id',
+                'parentDestination.name as parent_destination',
+                DB::raw('COUNT(swe_trips.id) as trips_count'),
+                'galleries.image as image',
+                'galleries.title as image_title',
+                'galleries.caption as image_caption'
+            )
+            ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
             ->get();
+        $destinations = DestinationIndexResource::collection($destinations);
         $breadcrumbs = [
             ['url' => '#', 'label' => 'Home'],
             ['url' => '#', 'label' => 'Destination'],

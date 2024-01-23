@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ActivityIndexResource;
 use App\Models\Agency;
 use App\Models\TripActivity;
 use Illuminate\Http\Request;
@@ -16,8 +17,14 @@ class ActivityFrontController extends Controller
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
-            $activities = TripActivity::where('user_id', $agency->user->id)->whereNull('parent_id')->get();
-            return view('frontend.activities.index', compact('activities'));
+            $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+            $breadcrumbs = [
+                ['url' => '#', 'label' => 'Home'],
+                ['url' => '#', 'label' => 'Destination'],
+                ['url' => '#', 'label' => 'Nepal'],
+                ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+            ];
+            return view('frontend.activities.index', compact('activities', 'breadcrumbs'));
         } else {
             return 404;
         }
@@ -40,5 +47,18 @@ class ActivityFrontController extends Controller
         } else {
             return 404;
         }
+    }
+
+    public function indexList()
+    {
+        $activities = TripActivity::where('user_id', auth()->user()->id)->with('galleries', 'trips')->get();
+        $breadcrumbs = [
+            ['url' => '#', 'label' => 'Home'],
+            ['url' => '#', 'label' => 'Destination'],
+            ['url' => '#', 'label' => 'Nepal'],
+            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+        ];
+        $activities = ActivityIndexResource::collection($activities);
+        return view('frontend.activities.index', compact('activities', 'breadcrumbs'));
     }
 }

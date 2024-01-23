@@ -64,7 +64,12 @@ Trip Details
         @foreach ($destinations as $destination)
         <div class="relative group overflow-hidden">
             <figure>
+                @if ($destination->image)
+                <img src="{{ $destination->image }}" title="{{ $destination->image_caption }}"
+                    alt="{{ $destination->image_title }}" class="rounded-lg">
+                @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                @endif
             </figure>
             <div class="absolute bottom-0 text-center left-0 right-0  ">
                 <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
@@ -77,12 +82,9 @@ Trip Details
                         </p>
                         @endif
                     </div>
-                    <!-- <div class=" mt-4  absolute left-2/4 -translate-x-2/4  translate-y-[calc(100%_+_40px)] group-hover:left-auto group-hover:translate-x-0  group-hover:translate-y-0 group-hover:static  duration-300 transition-all ease-in-out">
-                            <Button class="py-[7px] px-6">View All Tours</Button>
-                        </div> -->
                     <div
                         class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                        <Button class="py-[7px] px-6">View All Tours</Button>
+                        <button class="py-[7px] px-6">View All Tours</button>
                     </div>
                 </div>
             </div>
@@ -94,7 +96,11 @@ Trip Details
         <div
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure>
-                <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
+                @if ($destination->image)
+                <img src="{{$destination->image }}" alt="{{ $destination->image_caption }}" class="rounded-lg">
+                @else
+                <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                @endif
             </figure>
             <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
                 <h3 class="text-xl text-white"><a href="" class="hover:text-primary-100">{{ $destination->name
@@ -116,7 +122,7 @@ Trip Details
                             {{ $destination->trips_count }} tours
                         </p>
                         @endif
-                        <Button class="py-[7px] px-6 mt-4">View All Tours</Button>
+                        <button class="py-[7px] px-6 mt-4">View All Tours</button>
                     </div>
                 </div>
             </div>

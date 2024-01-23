@@ -12,12 +12,17 @@ class GalleryService
 {
     public static function getImageStoragePath(): string
     {
-        return 'public'.DIRECTORY_SEPARATOR.'user-'.auth()->id().'-gallery';
+        return 'public' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery';
     }
 
     public static function getFullImagePath(string $imageName): string
     {
-        return asset('storage'.DIRECTORY_SEPARATOR.'user-'.auth()->id().'-gallery'.DIRECTORY_SEPARATOR.$imageName);
+        return asset('storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+    }
+
+    public static function getFullImagePathWithUser(string $imageName, $userId): string
+    {
+        return asset('storage/user-' . $userId . '-gallery/' . $imageName);
     }
 
     public static function storeBlobImages(Request $request): void
