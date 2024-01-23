@@ -83,12 +83,29 @@ let routes = [
         },
     },
     {
+        path: '/integration',
+        name: 'payment-gateways',
+        component: importPageFromDir('PaymentGateway', 'Index'),
+        meta: {
+            title: 'Integration',
+            auth: true,
+        },
+    },
+    {
         path: '/integration/configure/:paymentGatewayType',
         name: 'payment-gateways-configure',
         component: importPageFromDir('PaymentGateway', 'Configure'),
         meta: {
             title: 'Payment Gateway Configure',
             auth: true,
+        },
+    },
+    {
+        path: '/booking-report',
+        name: 'booking-report',
+        component:  importPage('BookingReport'),
+        meta: {
+            title: 'Booking Report',
         },
     },
     {

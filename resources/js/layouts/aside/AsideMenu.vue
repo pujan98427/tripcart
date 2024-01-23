@@ -110,6 +110,11 @@ const model = ref([
                 icon: DashboardSvg,
                 to: '/trip/destination',
             },
+            {
+                label: 'Activities',
+                icon: DashboardSvg,
+                to: '/trip/activities',
+            },
         ],
     },
     {
@@ -132,13 +137,13 @@ const model = ref([
                 to: '/checkout',
             },
             {
-                label: 'Site Settings',
-                icon: SiteSettingsSvg,
+                label: 'Booking Report',
+                icon: AppearanceSvg,
+                to: '/booking-report',
             },
+           
             {
                 label: 'Media',
-
-                
                 icon: MediaSvg,
                 to: '/media',
             },
