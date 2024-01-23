@@ -2,6 +2,7 @@
 import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Modal from '@/components/Modal.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
 import { useTripStore } from '@/store/useTripStore.js';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
@@ -148,6 +149,7 @@ const createExtraService = () => {
 };
 
 function toggleXtraServicesModal() {
+    addExtraService();
     newXtraModal.value = !newXtraModal.value;
 }
 
@@ -158,6 +160,7 @@ function editModal(slug) {
 
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
+    formData.value =[];
     newXtraModal.value = false;
     showEditModal.value = false;
 }
@@ -460,10 +463,13 @@ const updateExtraService = () => {
                     class="py-[7px] px-6 mt-4"
                     @click="addExtraService"
                 >
+                    <AddSvg />
                     Add More Options
                 </ButtonOutline>
 
-                <div class="flex gap-4 mt-4">
+                <div class="border-t border-base-20 mb-6 mt-6"></div>
+
+                <div class="flex gap-4 mt-6">
                     <Button type="submit" class="py-[7px] px-6"> Save </Button>
 
                     <ButtonOutline class="py-[7px] px-6" @click="closeModal">

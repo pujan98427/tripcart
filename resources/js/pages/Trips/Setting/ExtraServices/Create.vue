@@ -11,8 +11,9 @@ import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosResponse } from 'axios';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import AddSvg from "@/svgs/AddSvg.vue";
 
 const router = useRouter();
 const toast = createToaster();
@@ -35,6 +36,10 @@ const extraServiceValidationErrors = ref<extraServiceValidationErrorsInterface>(
         title: '',
     },
 );
+
+onMounted(() => {
+    addExtraService();
+})
 
 interface extraServiceItemInterface {
     title?: string;
@@ -206,9 +211,13 @@ const deleteServiceItem = (index) => {
                             class="py-[7px] px-6 mt-4"
                             @click="addExtraService"
                         >
+                            <AddSvg />
                             Add More Options
                         </ButtonOutline>
-                        <div class="flex gap-4 mt-4">
+
+                        <div class="border-t border-base-20 mb-6 mt-6"></div>
+
+                        <div class="flex gap-4 mt-6">
                             <Button type="submit" class="py-[7px] px-6">
                                 Save
                             </Button>
