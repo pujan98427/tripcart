@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { onMounted, watch, computed, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
-import RadioToggle from '@/components/RadioToggle.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
-import Accordion from '@/components/Accordion.vue';
 import sellingTypes from '@/config/sellingTypes.js';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
@@ -13,9 +11,7 @@ import { storeToRefs } from 'pinia';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
-import { useDebounceFn } from '@vueuse/core';
 import ValidationError from '@/components/ValidationError.vue';
-import Checkbox from '@/components/CheckBox.vue';
 import ThePeekGroupDiscountModal from '@/pages/Trips/components/ThePeekGroupDiscountModal.vue';
 
 const toast = createToaster();
@@ -77,7 +73,6 @@ const {
 } = storeToRefs(useTrip);
 
 function populatePriceAndDiscount(): void {
-    console.log('hehe');
     priceCategories.value.forEach((category) => {
         pricing.value.push({
             for: category.slug,
@@ -191,13 +186,23 @@ function populateDiscountField(pricingIndex: number | string): void {
 const toggleDiscountModal = ref<boolean>(false);
 const discountData = ref([]);
 
-function peekTripDateGroupDiscount(categorySlug: string): void {
+function peekTripDateGroupDiscount(categoryIndex: string | number): void {
     toggleDiscountModal.value = true;
-    console.log(categorySlug);
+    console.log(categoryIndex);
+    discountData.value.length = 0;
     if (useTrip.dates.length < 1) {
         discountData.value = [];
     }
-    const someThing = useTrip.dates;
+    useTrip.dates.forEach((date) => {
+        discountData.value.push({
+            type: 'date',
+            value: date.startingDate,
+        });
+        discountData.value.push({
+            type: 'table',
+            value: date.pricing[categoryIndex].discounts,
+        });
+    });
 }
 </script>
 
@@ -248,6 +253,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                                 v-model.number="
                                                     pricing[index].sellingPrice
                                                 "
+                                                v-optimistic
                                             />
                                         </div>
                                         <div>
@@ -284,6 +290,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                         class="w-full"
                                         min="1"
                                         v-model="pricing[index].crossedPrice"
+                                        v-optimistic
                                     />
                                 </div>
                             </div>
@@ -312,6 +319,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                             v-model.number="
                                                 pricing[index].minPax
                                             "
+                                            v-optimistic
                                         />
                                     </div>
                                     <div
@@ -378,9 +386,7 @@ function peekTripDateGroupDiscount(categorySlug: string): void {
                                     <span
                                         class="text-primary-100 underline underline-offset-2 cursor-pointer"
                                         @click="
-                                            peekTripDateGroupDiscount(
-                                                category.slug,
-                                            )
+                                            peekTripDateGroupDiscount(index)
                                         "
                                         >Click here</span
                                     >
