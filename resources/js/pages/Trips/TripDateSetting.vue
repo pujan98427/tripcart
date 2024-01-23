@@ -340,6 +340,23 @@ function priceChange(
     dateIndex: string | number,
     priceIndex: string | number,
 ): void {
+    const otherSellingPrices: Array<number> = dates.value.map((date) => {
+        return date.pricing[priceIndex].sellingPrice;
+    });
+
+    const firstIndex = otherSellingPrices.findIndex(
+        (amount) =>
+            amount === dates.value[dateIndex].pricing[priceIndex].sellingPrice,
+    );
+    const lastIndex = otherSellingPrices.findLastIndex(
+        (amount) =>
+            amount === dates.value[dateIndex].pricing[priceIndex].sellingPrice,
+    );
+
+    if (firstIndex !== lastIndex) {
+        return;
+    }
+
     if (
         useTrip.pricing[priceIndex].sellingType !==
         dates.value[dateIndex].pricing[priceIndex].sellingType
