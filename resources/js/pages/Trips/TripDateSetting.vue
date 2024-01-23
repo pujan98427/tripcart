@@ -88,6 +88,14 @@ function __formatLocalDate(selectedDate: string): string {
 function createDate(date: string): void {
     const selectedDate = __formatLocalDate(date);
 
+    const searchIfTheDateIsAlreadySelected = dates.value.filter(
+        (date) => date.startingDate === selectedDate,
+    );
+    if (searchIfTheDateIsAlreadySelected.length) {
+        toast.warning('The departure date is already selected');
+        return;
+    }
+
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
