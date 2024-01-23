@@ -76,11 +76,19 @@ class PriceCategoryController extends Controller
         }
 
         if ($request->query('change') === 'status') {
+            if ($category->is_default) {
+                return ApiResponse::error(message: 'Cannot change the status of default category', statusCode: 400);
+            }
+
             $category->status = !$category->status;
             $message = 'Price category status changed';
         }
 
         if ($request->query('change') === 'default') {
+            if (!$category->status) {
+                return ApiResponse::error(message: 'Cannot change set the disabled category to default', statusCode: 400);
+            }
+
             $previousActive = TripPriceCategory::where('user_id', auth()->id())->where('is_default', 1)->first();
             TripPrice::where('trip_price_category_id', $previousActive->id)->where('is_default', 1)->update(['is_default' => 0]);
             if ($previousActive && $previousActive->slug !== $category->slug) {
