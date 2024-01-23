@@ -194,14 +194,16 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
         discountData.value = [];
     }
     useTrip.dates.forEach((date) => {
-        discountData.value.push({
-            type: 'date',
-            value: date.startingDate,
-        });
-        discountData.value.push({
-            type: 'table',
-            value: date.pricing[categoryIndex].discounts,
-        });
+        if (date.pricing[categoryIndex].discounts.length) {
+            discountData.value.push({
+                type: 'date',
+                value: date.startingDate,
+            });
+            discountData.value.push({
+                type: 'table',
+                value: date.pricing[categoryIndex].discounts,
+            });
+        }
     });
 }
 </script>
