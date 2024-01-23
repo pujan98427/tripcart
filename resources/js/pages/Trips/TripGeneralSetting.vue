@@ -757,7 +757,7 @@ const saveNote = (note) => {
         </Button>
     </form>
 
-    <Modal v-if="newDestinationModal" title="Add New Destinations" @closeModal="closeModal">
+    <Modal v-if="newDestinationModal" title="Add New Destinations" :max-height="'max-height-auto'" @closeModal="closeModal">
         <form @submit.prevent="createDestination">
             <div class="mt-4 border-t border-base-20"></div>
             <div class="space-y-4 mt-8">
@@ -787,7 +787,7 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="">
-                    <Button type="submit" class="px-4 py-2"> Add</Button>
+                    <Button type="submit" class="px-6 py-2"> Add</Button>
                 </div>
             </div>
         </form>
@@ -795,7 +795,7 @@ const saveNote = (note) => {
 
     <!--    Activity-->
 
-    <Modal v-if="newActivityModal" title="Add New Activity" @closeModal="closeModal">
+    <Modal v-if="newActivityModal" title="Add New Activity" :max-height="'max-height-auto'" @closeModal="closeModal">
         <form @submit.prevent="createActivity">
             <div class="mt-4 border-t border-base-20"></div>
             <div class="space-y-4 mt-8">
@@ -819,13 +819,13 @@ const saveNote = (note) => {
         </form>
     </Modal>
     <!-- Difficulty Modal -->
-    <Modal v-if="newDifficultyModal" title="Add New Difficulty" @close-modal="closeModal">
+    <Modal v-if="newDifficultyModal" title="Add New Difficulty" :max-height="'max-height-auto'" @close-modal="closeModal">
         <DifficultyCreateModal @save-modal="saveDifficulty" @close-modal="closeModal"></DifficultyCreateModal>
     </Modal>
 
     <!--    Image Modal -->
 
-    <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
+    <Modal v-if="imageModal" title="Add image(s) to gallery" :max-height="'max-height-auto'" @closeModal="closeModal">
         <form @submit.prevent="uploadInGalleryGeneralTrip">
             <div class="">
                 <div class="">
