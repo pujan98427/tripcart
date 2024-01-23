@@ -13,6 +13,7 @@ import axios from 'axios';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import DeleteModal from "@/components/DeleteModal.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 
 const showModal = ref(false);
 const serviceSlug = ref([]);
@@ -99,8 +100,11 @@ const cancelModal = () => {
                         </Button>
                     </div>
 
+                        <EmptyCase v-if="extraService.length < 1" title="You don't have any Extra Service yet">
+                        </EmptyCase>
                     <div
                         class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        v-if="extraService.length > 0"
                     >
                         <table class="w-full rounded-lg">
                             <thead class="w-full">
