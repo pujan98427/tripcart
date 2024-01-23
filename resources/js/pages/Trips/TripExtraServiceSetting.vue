@@ -11,12 +11,14 @@ import { createToaster } from '@/toast';
 import axios, { AxiosResponse } from 'axios';
 import { debounce } from 'lodash';
 import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from "vue-router";
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from "pinia";
 
 const router = useRouter();
+const route = useRoute();
+const routeSlug = ref(null);
 const showEditModal = ref(false);
 const showData = ref(false);
 const singleExtraService = ref([]);
@@ -59,6 +61,10 @@ const addExtraService = (): void => {
 
 onMounted(() => {
     fetchExtraService();
+    routeSlug.value = route.params.slug;
+    if(typeof routeSlug.value != 'undefined'){
+        fetchTripExtraService();
+    }
     if(selectExtraServices.value){
         fetchExtraServiceWithItems(
             selectExtraServices.value.map((data) => data.slug),
@@ -69,6 +75,19 @@ onMounted(() => {
 const emits = defineEmits<{
     (event: 'saved', menu: string): void;
 }>();
+
+const fetchTripExtraService = () => {
+    axios
+        .get(`/api/v1/trip-extra-service/${routeSlug.value}`)
+        .then((response) => {
+            selectExtraServices.value = response.data.data.extraServices.map(
+                (data) => ({ label: data.title, slug: data.slug }),
+            );
+        })
+        .catch((error) => {
+            console.log('Error in fetching extra services');
+        });
+}
 
 const fetchExtraService = () => {
     axios

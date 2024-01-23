@@ -198,4 +198,17 @@ class TripController extends Controller
         }
         return ApiResponse::created('Created successfully', Response::HTTP_OK);
     }
+
+    public function getTripExtraService(string $slug)
+    {
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+        $extraServiceId = DB::table('trip_extra_services')->where('trip_id', $trip->id)->pluck('extra_service_id');
+        return ApiResponse::success([
+            'extraServices' => ExtraService::query()
+                ->select(['title', 'slug'])
+                ->where('user_id', auth()->id())
+                ->whereIn('id',$extraServiceId )
+                ->get()
+        ], 'Fetched successfully');
+    }
 }
