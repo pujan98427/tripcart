@@ -184,9 +184,11 @@ const addEditExtraService = (): void => {
 };
 
 const createTripExtraService = () => {
-    if (!useTrip.isTripSaved) {
-        toast.warning('Please, save trip first');
-        return;
+    if(typeof routeSlug.value == 'undefined'){
+        if (!useTrip.isTripSaved) {
+            toast.warning('Please, save trip first');
+            return;
+        }
     }
 
     axios
