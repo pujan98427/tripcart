@@ -5,6 +5,8 @@ import Button from '@/components/Button.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import sellingTypes from '@/config/sellingTypes.js';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
+import ToolTip from '@/components/ToolTip.vue';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
@@ -363,6 +365,14 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                         >
                                             {{ t('group_discount') }}</label
                                         >
+                                        <span
+                                            class="inline-block text-base-50 hoverElement relative cursor-pointer"
+                                        >
+                                            <HelpToolSvg />
+                                            <ToolTip>{{
+                                                t('group_discount_info')
+                                            }}</ToolTip>
+                                        </span>
                                     </div>
                                     <div
                                         class="flex items-center gap-1.5 flex-1"
@@ -378,9 +388,6 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                         />
                                     </div>
                                 </div>
-                                <p class="mt-4 text-sm text-base-70">
-                                    {{ t('group_discount_info') }}
-                                </p>
                             </div>
                             <div v-if="pricing[index].groupDiscountEnabled">
                                 <div class="border-b border-base-20 my-4"></div>
