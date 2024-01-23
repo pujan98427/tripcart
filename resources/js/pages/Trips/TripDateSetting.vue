@@ -410,14 +410,15 @@ function priceChange(
                         >
                             <Accordion>
                                 <template #AccodionTitle>
-                                    <Checkbox
-                                        class="gap-3"
-                                        :label="
+                                    <p
+                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                    >
+                                        {{
                                             monthToReadableLabel(
                                                 date.startingDate,
                                             )
-                                        "
-                                    />
+                                        }}
+                                    </p>
                                 </template>
                                 <div class="mt-6">
                                     <div class="space-y-6">
