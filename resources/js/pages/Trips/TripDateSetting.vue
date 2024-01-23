@@ -2,7 +2,6 @@
 import { ref, onMounted } from 'vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
-import Checkbox from '@/components/CheckBox.vue';
 import SelectField from '@/components/SelectField.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
@@ -85,6 +84,35 @@ function __formatLocalDate(selectedDate: string): string {
     )}-${date.getDate()}`;
 }
 
+function datePricingGenerator(): Array<T> {
+    if (
+        !useTrip.pricing.length ||
+        useTrip.pricing.length !== useTrip.priceCategories.length
+    ) {
+        return useTrip.priceCategories.map(function (category) {
+            return {
+                for: category.slug,
+                sellingPrice: null,
+                sellingType: 'per_person',
+                crossedPrice: null,
+                isSellingPriceChanged: false,
+                discounts: [],
+            };
+        });
+    }
+
+    return useTrip.pricing.map(function (price) {
+        return {
+            for: price?.for,
+            sellingPrice: price?.sellingPrice ?? null,
+            sellingType: price?.sellingType ?? 'per_person',
+            crossedPrice: price?.crossedPrice ?? null,
+            isSellingPriceChanged: false,
+            discounts: [],
+        };
+    });
+}
+
 function createDate(date: string): void {
     const selectedDate = __formatLocalDate(date);
 
@@ -99,21 +127,14 @@ function createDate(date: string): void {
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
-        pricing: useTrip.pricing.map(function (price) {
-            return {
-                for: price.for,
-                sellingPrice: price.sellingPrice,
-                sellingType: price.sellingType,
-                crossedPrice: price.crossedPrice,
-                isSellingPriceChanged: false,
-                discounts: [],
-            };
-        }),
+        pricing: datePricingGenerator(),
         enableRepeat: false,
         repeatIn: 'daily',
         repeatSpecific: [],
         repeatUntil: '',
     });
+
+    console.log(dates.value[dates.value.length - 1]);
 
     localDate.value = '';
 }
@@ -531,8 +552,9 @@ function priceChange(
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
                                                         >
-                                                            {{ category.name }}
-                                                            Selling Price
+                                                            Selling Price ({{
+                                                                category.name
+                                                            }})
                                                         </label>
                                                     </div>
                                                     <div
