@@ -4,10 +4,12 @@ import { Switch } from '@headlessui/vue';
 
 interface propsInterface {
     modelValue?: boolean | 0 | 1;
+    isDefault: boolean | 0 | 1;
 }
 
 const props = withDefaults(defineProps<propsInterface>(), {
     modelValue: false,
+    isDefault: false,
 });
 
 const switchEnabled = ref<boolean | 0 | 1>(props.modelValue);
@@ -28,6 +30,7 @@ watch(switchEnabled, (newValue) => {
             switchEnabled ? 'bg-primary-100' : 'bg-primary-10',
             'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2',
         ]"
+        :disabled="props.isDefault"
     >
         <span class="sr-only">Use setting</span>
         <span
