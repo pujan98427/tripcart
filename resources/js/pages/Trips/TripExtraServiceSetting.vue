@@ -460,7 +460,7 @@ const updateExtraService = () => {
                     </table>
                 </div>
                 <ButtonOutline
-                    class="py-[7px] px-6 mt-4"
+                    class="py-[7px] px-6 mt-6"
                     @click="addExtraService"
                 >
                     <AddSvg />
@@ -471,10 +471,6 @@ const updateExtraService = () => {
 
                 <div class="flex gap-4 mt-6">
                     <Button type="submit" class="py-[7px] px-6"> Save </Button>
-
-                    <ButtonOutline class="py-[7px] px-6" @click="closeModal">
-                        Cancel
-                    </ButtonOutline>
                 </div>
             </form>
         </Modal>
@@ -588,18 +584,16 @@ const updateExtraService = () => {
                     </table>
                 </div>
                 <ButtonOutline
-                    class="py-[7px] px-6 mt-4"
+                    class="py-[7px] px-6 mt-6"
                     @click="addEditExtraService"
                 >
                     Add More Options
                 </ButtonOutline>
 
-                <div class="flex gap-4 mt-4">
-                    <Button type="submit" class="py-[7px] px-6"> Save </Button>
+                <div class="border-t border-base-20 mb-6 mt-6"></div>
 
-                    <ButtonOutline class="py-[7px] px-6" @click="closeModal">
-                        Cancel
-                    </ButtonOutline>
+                <div class="flex gap-4 mt-6">
+                    <Button type="submit" class="py-[7px] px-6"> Save </Button>
                 </div>
             </form>
         </Modal>
