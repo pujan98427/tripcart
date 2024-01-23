@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/trip/trip-detail-page-test', [TripFrontController::class, 'tripDetailPageTest']);
+Route::get('/destination/listing', [DestinationFrontController::class, 'indexList']);
 
 
 Route::get('/{capture_route?}', function () {

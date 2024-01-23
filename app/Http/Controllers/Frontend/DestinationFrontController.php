@@ -16,11 +16,17 @@ class DestinationFrontController extends Controller
         $domain = $domain;
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
+        $breadcrumbs = [
+            ['url' => '#', 'label' => 'Home'],
+            ['url' => '#', 'label' => 'Destination'],
+            ['url' => '#', 'label' => 'Nepal'],
+            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+        ];
         if ($destination_url === $seo->destination) {
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
             if (Cache::get($destination_cache_name)) {
                 $destinations = Cache::get($destination_cache_name);
-                return view('frontend.destinations.index', compact('destinations'));
+                return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
             } else {
                 $destinations = DB::table('trip_destinations')
                     ->where('trip_destinations.user_id', $agency->user->id)
@@ -31,7 +37,7 @@ class DestinationFrontController extends Controller
                     ->groupBy('trip_destinations.id', 'trip_destinations.name')
                     ->get();
                 Cache::put($destination_cache_name, $destinations);
-                return view('frontend.destinations.index', compact('destinations'));
+                return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
             }
         } else {
             return 404;
@@ -55,5 +61,23 @@ class DestinationFrontController extends Controller
         } else {
             return 404;
         }
+    }
+    public function indexList()
+    {
+        $destinations = DB::table('trip_destinations')
+            ->where('trip_destinations.user_id', auth()->user()->id)
+            ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
+            ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+            ->leftJoin('trip_destinations as parentDestination', 'trip_destinations.parent_id', '=', 'parentDestination.id')
+            ->select('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.user_id', 'parentDestination.name as parent_destination', DB::raw('COUNT(swe_trips.id) as trips_count'))
+            ->groupBy('trip_destinations.id', 'trip_destinations.name')
+            ->get();
+        $breadcrumbs = [
+            ['url' => '#', 'label' => 'Home'],
+            ['url' => '#', 'label' => 'Destination'],
+            ['url' => '#', 'label' => 'Nepal'],
+            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+        ];
+        return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
     }
 }
