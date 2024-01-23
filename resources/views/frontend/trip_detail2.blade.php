@@ -137,3 +137,9 @@
 </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    alert('asdasdasd')
+</script>
+@endpush

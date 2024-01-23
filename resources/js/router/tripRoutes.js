@@ -150,6 +150,14 @@ export default [
         },
     },
     {
+        path: '/trip/list',
+        name: 'trip-list',
+        component: importFromTrips('TripListing'),
+        meta: {
+            title: 'Trip Listing',
+        },
+    },
+    {
         path: '/trip/destination',
         name: 'destination-view',
         component: importFromTrips('Destination'),
