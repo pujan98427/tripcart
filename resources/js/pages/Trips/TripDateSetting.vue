@@ -101,16 +101,18 @@ function datePricingGenerator(): Array<T> {
         });
     }
 
-    return useTrip.pricing.map(function (price) {
-        return {
-            for: price?.for,
-            sellingPrice: price?.sellingPrice ?? null,
-            sellingType: price?.sellingType ?? 'per_person',
-            crossedPrice: price?.crossedPrice ?? null,
-            isSellingPriceChanged: false,
-            discounts: [],
-        };
-    });
+    return useTrip.pricing
+        .filter((price) => price.sellingPrice)
+        .map(function (price) {
+            return {
+                for: price?.for,
+                sellingPrice: price?.sellingPrice ?? null,
+                sellingType: price?.sellingType ?? 'per_person',
+                crossedPrice: price?.crossedPrice ?? null,
+                isSellingPriceChanged: false,
+                discounts: [],
+            };
+        });
 }
 
 function createDate(date: string): void {
@@ -133,8 +135,6 @@ function createDate(date: string): void {
         repeatSpecific: [],
         repeatUntil: '',
     });
-
-    console.log(dates.value[dates.value.length - 1]);
 
     localDate.value = '';
 }
@@ -225,7 +225,13 @@ function warningIfRepeatDateExceeds(
     return false;
 }
 
-onMounted(useTrip.fetchCategories);
+let categoryToObject = {};
+onMounted(() => {
+    useTrip.fetchCategories;
+    useTrip.priceCategories.forEach(
+        (category) => (categoryToObject[category.slug] = category.name),
+    );
+});
 
 /**
  * Remove date
@@ -534,8 +540,8 @@ function priceChange(
 
                                         <template
                                             v-for="(
-                                                category, __index
-                                            ) in useTrip.priceCategories"
+                                                price, __index
+                                            ) in date.pricing"
                                         >
                                             <div
                                                 v-if="__index !== 0"
@@ -553,7 +559,9 @@ function priceChange(
                                                             class="text-sm font-semibold text-base-500"
                                                         >
                                                             Selling Price ({{
-                                                                category.name
+                                                                categoryToObject[
+                                                                    price.for
+                                                                ]
                                                             }})
                                                         </label>
                                                     </div>
@@ -565,9 +573,7 @@ function priceChange(
                                                             placeholder="$ 250"
                                                             class="w-full"
                                                             v-model.number="
-                                                                date.pricing[
-                                                                    __index
-                                                                ].sellingPrice
+                                                                price.sellingPrice
                                                             "
                                                             @change="
                                                                 priceChange(
@@ -583,9 +589,7 @@ function priceChange(
                                                             nameKey="title"
                                                             class="max-w-[144px] w-full"
                                                             v-model="
-                                                                date.pricing[
-                                                                    __index
-                                                                ].sellingType
+                                                                price.sellingType
                                                             "
                                                             @update:model-value="
                                                                 priceChange(
@@ -616,8 +620,7 @@ function priceChange(
 
                                             <div
                                                 v-if="
-                                                    date.pricing[__index]
-                                                        .isSellingPriceChanged
+                                                    price.isSellingPriceChanged
                                                 "
                                             >
                                                 <div
@@ -630,8 +633,11 @@ function priceChange(
                                                             for="email_address"
                                                             class="text-sm font-semibold text-base-500"
                                                         >
-                                                            {{ category.name }}
-                                                            Crossed Price
+                                                            Crossed Price ({{
+                                                                categoryToObject[
+                                                                    price.for
+                                                                ]
+                                                            }})
                                                         </label>
                                                     </div>
                                                     <div
@@ -642,9 +648,7 @@ function priceChange(
                                                             placeholder="$ 250"
                                                             class="w-full"
                                                             v-model="
-                                                                date.pricing[
-                                                                    __index
-                                                                ].crossedPrice
+                                                                price.crossedPrice
                                                             "
                                                             v-optimistic
                                                         />
@@ -659,7 +663,9 @@ function priceChange(
                                                         class="text-primary-100 cursor-pointer"
                                                         @click="
                                                             groupDiscountInDate(
-                                                                category.name,
+                                                                categoryToObject[
+                                                                    price.for
+                                                                ],
                                                                 index,
                                                                 __index,
                                                             )
