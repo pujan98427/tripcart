@@ -85,10 +85,11 @@ function __formatLocalDate(selectedDate: string): string {
 }
 
 function datePricingGenerator(): Array<T> {
-    if (
-        !useTrip.pricing.length ||
-        useTrip.pricing.length !== useTrip.priceCategories.length
-    ) {
+    const filteredPricingDate = useTrip.pricing.filter(
+        (price) => price.sellingPrice,
+    );
+
+    if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
                 for: category.slug,
@@ -101,18 +102,16 @@ function datePricingGenerator(): Array<T> {
         });
     }
 
-    return useTrip.pricing
-        .filter((price) => price.sellingPrice)
-        .map(function (price) {
-            return {
-                for: price?.for,
-                sellingPrice: price?.sellingPrice ?? null,
-                sellingType: price?.sellingType ?? 'per_person',
-                crossedPrice: price?.crossedPrice ?? null,
-                isSellingPriceChanged: false,
-                discounts: [],
-            };
-        });
+    return filteredPricingDate.map(function (price) {
+        return {
+            for: price?.for,
+            sellingPrice: price?.sellingPrice ?? null,
+            sellingType: price?.sellingType ?? 'per_person',
+            crossedPrice: price?.crossedPrice ?? null,
+            isSellingPriceChanged: false,
+            discounts: [],
+        };
+    });
 }
 
 function createDate(date: string): void {
@@ -278,11 +277,32 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             .discounts[discountIndex].max,
     );
 
+    if (currentMaxValue <= 0) {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.length = discountIndex ?? 1;
+    }
+
+    let datePriceMaxPax = Number(dates.value[selectedDateIndex.value].totalPax);
+    datePriceMaxPax = Number.isNaN(datePriceMaxPax) ? 0 : datePriceMaxPax;
+
+    if (datePriceMaxPax !== 0 && datePriceMaxPax <= currentMaxValue) {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts[discountIndex].max = datePriceMaxPax;
+
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.length = Number(discountIndex) + 1;
+
+        return;
+    }
+
     if (discountIndex === 0) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
         ].discounts[0].min = 1;
-        if (currentMaxValue < 1) {
+        if (currentMaxValue < 2) {
             dates.value[selectedDateIndex.value].pricing[
                 selectedPriceIndex.value
             ].discounts[0].max = 2;
