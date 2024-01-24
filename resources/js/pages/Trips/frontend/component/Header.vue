@@ -19,7 +19,7 @@ const mobileMenuOpen = ref(false)
 </script>
 <template>
     <header class="container-1320 mx-auto">
-        <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
+        <nav class="flex items-center justify-between  py-4 " aria-label="Global">
             <div class="flex lg:flex-1">
                 <SiteBranding class="max-h-14" main />
             </div>
