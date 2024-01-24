@@ -352,7 +352,8 @@ function paginationData(pagination_param, page_no) {
                                                             destination.description &&
                                                             destination
                                                                 .description
-                                                                .blocks.length
+                                                                .blocks.length >
+                                                                0
                                                         "
                                                         :blocks="[
                                                             destination
