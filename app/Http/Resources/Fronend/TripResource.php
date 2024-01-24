@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Fronend;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -25,13 +26,25 @@ class TripResource extends JsonResource
                     'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
                 ];
             }),
-            'starting_price' => $pricing ? $pricing->crossed_price : null,
-            'discount_price' => $pricing ? $pricing->selling_price : null,
+            'pricing' => [
+                'starting_price' => $pricing ? $pricing->crossed_price : null,
+                'discount_price' => $pricing ? $pricing->selling_price : null,
+            ],
             'includeExcludes' => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
-            'faqs' => $this->faqs,
-            'map' => $this->map,
+            'faqs' => $this->itineraries->map(function ($item) {
+                return [
+                    'title' => $item->title,
+                    'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
+                ];
+            }),
+            'map' => $this->map ? [
+                'title' => $this->map->title,
+                'map_type' => $this->map->map_type,
+                'iframe' => $this->map->iframe,
+                'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
+            ] : null,
         ];
     }
 }

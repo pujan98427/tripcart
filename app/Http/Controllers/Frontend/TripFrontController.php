@@ -55,20 +55,25 @@ class TripFrontController extends Controller
             //     ]);
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
-            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
+            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
+                return [
+                    'name' => $item->title,
+                    'name' => $item->infoable->name,
+                    'placeholder' => $item->infoable->placeholder,
+                    'type' => $item->infoable->type,
+                    'icon' => $item->infoable->icon,
+                    'value' => $item->value
+                ];
+            });
             // $trip = new TripResource($trip);
             $trip = (new TripResource($trip))->resolve();
-            $pricing = [
-                'starting_price' => $trip['starting_price'],
-                'discount_price' => $trip['discount_price'],
-            ];
             // Cache::put($trip->slug, $trip);
             return view('frontend.trip_detail2', [
                 'itineraries' => $trip['itineraries'],
                 'breadcrumbs' => $breadcrumbs,
                 'tripTitle' => $trip['title'],
                 'tripInfos' => $savedInfos,
-                'pricing' => $pricing,
+                'pricing' => $trip['pricing'],
                 'includeExcludes' => $trip['includeExcludes'],
                 'map' => $trip['map'],
                 'faqs' => $trip['faqs'],
