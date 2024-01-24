@@ -22,7 +22,11 @@ class GalleryService
 
     public static function getFullImagePathWithUser(string $imageName, $userId): string
     {
-        return asset('storage/user-' . $userId . '-gallery/' . $imageName);
+        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+        if (file_exists($imagePath)) {
+            return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
+        }
+        return "";
     }
 
     public static function storeBlobImages(Request $request): void

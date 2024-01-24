@@ -18,6 +18,7 @@ class ActivityFrontController extends Controller
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+            $activities = ActivityIndexResource::collection($activities);
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
                 ['url' => '#', 'label' => 'Destination'],
