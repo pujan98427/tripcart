@@ -85,10 +85,11 @@ function __formatLocalDate(selectedDate: string): string {
 }
 
 function datePricingGenerator(): Array<T> {
-    if (
-        !useTrip.pricing.length ||
-        useTrip.pricing.length !== useTrip.priceCategories.length
-    ) {
+    const filteredPricingDate = useTrip.pricing.filter(
+        (price) => price.sellingPrice,
+    );
+
+    if (!filteredPricingDate.length) {
         return useTrip.priceCategories.map(function (category) {
             return {
                 for: category.slug,
@@ -101,18 +102,16 @@ function datePricingGenerator(): Array<T> {
         });
     }
 
-    return useTrip.pricing
-        .filter((price) => price.sellingPrice)
-        .map(function (price) {
-            return {
-                for: price?.for,
-                sellingPrice: price?.sellingPrice ?? null,
-                sellingType: price?.sellingType ?? 'per_person',
-                crossedPrice: price?.crossedPrice ?? null,
-                isSellingPriceChanged: false,
-                discounts: [],
-            };
-        });
+    return filteredPricingDate.map(function (price) {
+        return {
+            for: price?.for,
+            sellingPrice: price?.sellingPrice ?? null,
+            sellingType: price?.sellingType ?? 'per_person',
+            crossedPrice: price?.crossedPrice ?? null,
+            isSellingPriceChanged: false,
+            discounts: [],
+        };
+    });
 }
 
 function createDate(date: string): void {
