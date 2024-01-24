@@ -19,7 +19,6 @@ class TripFrontController extends Controller
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
         if ($trip_url === $seo->trip) {
-            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
                 ['url' => '#', 'label' => 'Destination'],
@@ -56,6 +55,7 @@ class TripFrontController extends Controller
             //     ]);
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
+            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
             $trip = new TripResource($trip);
             $pricing = [
                 'starting_price' => $trip->starting_price,
