@@ -35,46 +35,47 @@ class TripFrontController extends Controller
                 ['label' => 'Jun 2024', 'href' => '#jun2024', 'current' => false],
                 ['label' => 'Jul 2024', 'href' => '#jul2024', 'current' => false],
             ];
-            if (Cache::has($slug)) {
-                $trip = Cache::get($slug);
-                //'breadcrumbs_enabled'
-                // 'breadcrumbs'
-                $pricing = [
-                    'starting_price' => $trip->starting_price,
-                    'discount_price' => $trip->discount_price,
-                ];
-                return view('frontend.trip_detail2', [
-                    'itineraries' => $trip->itineraries,
-                    'breadcrumbs' => $breadcrumbs,
-                    'tripTitle' => $trip->title,
-                    'tripInfos' => $savedInfos,
-                    'pricing' => $pricing,
-                    'includeExcludes' => $trip->includeExcludes,
-                    'map' => $trip->map,
-                    'faqs' => $trip->map,
-                    'navigations' => $navigations
-                ]);
-            } elseif ($trip = Trip::whereSlug($slug)->first()) {
-                $trip = new TripResource($trip);
-                $pricing = [
-                    'starting_price' => $trip->starting_price,
-                    'discount_price' => $trip->discount_price,
-                ];
-                Cache::put($trip->slug, $trip);
-                return view('frontend.trip_detail2', [
-                    'itineraries' => $trip->itineraries,
-                    'breadcrumbs' => $breadcrumbs,
-                    'tripTitle' => $trip->title,
-                    'tripInfos' => $savedInfos,
-                    'pricing' => $pricing,
-                    'includeExcludes' => $trip->includeExcludes,
-                    'map' => $trip->map,
-                    'faqs' => $trip->map,
-                    'navigations' => $navigations
-                ]);
-            } else {
-                return 404;
-            }
+            // if (Cache::has($slug)) {
+            //     $trip = Cache::get($slug);
+            //     //'breadcrumbs_enabled'
+            //     // 'breadcrumbs'
+            //     $pricing = [
+            //         'starting_price' => $trip->starting_price,
+            //         'discount_price' => $trip->discount_price,
+            //     ];
+            //     return view('frontend.trip_detail2', [
+            //         'itineraries' => $trip->itineraries,
+            //         'breadcrumbs' => $breadcrumbs,
+            //         'tripTitle' => $trip->title,
+            //         'tripInfos' => $savedInfos,
+            //         'pricing' => $pricing,
+            //         'includeExcludes' => $trip->includeExcludes,
+            //         'map' => $trip->map,
+            //         'faqs' => $trip->map,
+            //         'navigations' => $navigations
+            //     ]);
+            // } elseif ($trip = Trip::whereSlug($slug)->first()) {
+            $trip = Trip::whereSlug($slug)->first();
+            $trip = new TripResource($trip);
+            $pricing = [
+                'starting_price' => $trip->starting_price,
+                'discount_price' => $trip->discount_price,
+            ];
+            // Cache::put($trip->slug, $trip);
+            return view('frontend.trip_detail2', [
+                'itineraries' => $trip->itineraries,
+                'breadcrumbs' => $breadcrumbs,
+                'tripTitle' => $trip->title,
+                'tripInfos' => $savedInfos,
+                'pricing' => $pricing,
+                'includeExcludes' => $trip->includeExcludes,
+                'map' => $trip->map,
+                'faqs' => $trip->map,
+                'navigations' => $navigations
+            ]);
+            // } else {
+            //     return 404;
+            // }
         } else {
             return 404;
         }
