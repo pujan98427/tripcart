@@ -77,7 +77,8 @@ module.exports = {
                 9: ['0px 0px 10px rgba(0, 0, 0, 0.1)', '0px 60px 50px -30px rgba(0, 0, 0, 0.2)'],
                 10: '0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.10)',
                 11: '10px 10px 100px 15px rgba(102, 102, 102, 0.25)',
-              
+                12:   '0px 8px 40px -40px rgba(0, 0, 0, 0.08)',
+                
             },
             dropShadow: {
                 '1': '0px 0px 40px rgba(0, 0, 0, 0.16)'
