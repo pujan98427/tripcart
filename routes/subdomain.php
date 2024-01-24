@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\ActivityFrontController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Controllers\Organization\HomeController;
@@ -16,5 +17,6 @@ $domain = env('HOSTING_DOMAIN');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+    Route::get('/{activity}', [ActivityFrontController::class, 'index']);
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
 })->middleware(SubdomainValidation::class);
