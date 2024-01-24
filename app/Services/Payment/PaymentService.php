@@ -5,36 +5,41 @@ declare(strict_types = 1);
 namespace App\Services\Payment;
 
 use App\Exceptions\ClassNotFoundException;
+use App\Models\Booking;
 use App\Payments\Payment;
 
 class PaymentService
 {
     private Payment $payment;
-    private string $paymentGatewayType;
 
-    public function setPayment(): void
+    public function setPayment(string $paymentGatewayType): void
     {
-        $paymentClass = "App\Payments\\" . ucfirst($this->paymentGatewayType);
+        $paymentClass = "App\Payments\\" . ucfirst($paymentGatewayType);
         if (!class_exists($paymentClass)) {
-            throw new ClassNotFoundException(sprintf('Class not found for payment type %s', $this->paymentGatewayType));
+            throw new ClassNotFoundException(sprintf('Class not found for payment type %s', $paymentGatewayType));
         }
 
         $this->payment = app($paymentClass);
     }
 
-    public function createPayment(string $paymentGatewayType): string
+    public function processPayment(Booking $order, string $paymentGatewayType): string
     {
-        $this->paymentGatewayType = $paymentGatewayType;
-        $this->setPayment();
-        return $this->payment->createPayment();
+        $this->setPayment($paymentGatewayType);
+        $this->payment->setBooking($order);
+
+        return $this->payment->processPayment();
     }
 
-    public function processPayment(string $paymentGatewayType, array $request): bool
+    public function success(string $paymentGatewayType, array $request): bool
     {
-        $this->paymentGatewayType = $paymentGatewayType;
-        $this->setPayment();
+        $this->setPayment($paymentGatewayType);
 
-        return $this->payment->processPayment($request);
+        return $this->payment->success($request);
     }
 
+    public function cancelPayment(string $paymentGatewayType, \App\Models\Payment $payment): bool
+    {
+        $this->setPayment($paymentGatewayType);
+        return $this->payment->cancelPayment($payment);
+    }
 }

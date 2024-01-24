@@ -12,8 +12,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -23,10 +22,8 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
-use App\Models\ExtraService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -132,11 +129,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
 
-    Route::get('payments/pay/{paymentGatewayType}', [PaymentController::class, 'pay']);
+    Route::get('payments/pay/{paymentGatewayType}/{order}', [PaymentController::class, 'pay']);
     Route::get('payments/success/{paymentGatewayType}', [PaymentController::class, 'success'])->name(
         'payments.success'
     );
-    Route::get('payments/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    Route::get('payments/cancel/{paymentGatewayType}/{payment}', [PaymentController::class, 'cancel'])->name(
+        'payments.cancel'
+    );
     Route::get('payments', [PaymentController::class, 'message'])->name('payments.message');
 });
 

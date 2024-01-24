@@ -6,17 +6,24 @@ namespace App\Payments;
 
 use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
+use App\Enums\PaymentStatusType;
+use App\Exceptions\PaymentException;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
+use Exception;
 use Stripe\Checkout\Session;
 
 class Stripe extends Payment
 {
 
-    public function createPayment(): string
+    public function processPayment(): string
     {
         try {
             $this->setConfig();
             \Stripe\Stripe::setApiKey($this->config['secret_key']);
+
+            $orderAmount = $this->booking->amount;
+
+            $payment = $this->createPayment(PaymentStatusType::STARTED);
 
             $session = Session::create([
                 'line_items' => [
@@ -24,9 +31,9 @@ class Stripe extends Payment
                         'price_data' => [
                             'currency' => 'usd',
                             'product_data' => [
-                                'name' => 'test payment',
+                                'name' => 'Booking for id: ' . $this->booking->id,
                             ],
-                            'unit_amount' => 500,
+                            'unit_amount' => $orderAmount * 100,
                         ],
                         'quantity' => 1,
                     ],
@@ -38,16 +45,22 @@ class Stripe extends Payment
                         ['paymentGatewayType' => PaymentGatewayType::STRIPE, 'session_id' => '{CHECKOUT_SESSION_ID}']
                     )
                 ),
-                'cancel_url' => route('payments.cancel'),
+                'cancel_url' => route(
+                    'payments.cancel',
+                    ['paymentGatewayType' => PaymentGatewayType::STRIPE, 'payment' => $payment->id]
+                ),
             ]);
 
+            $this->paymentRepository->updateTokenById($payment->id, $session->id);
+            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING);
+
             return $session->url;
-        } catch (\Exception $exception) {
-            dd($exception);
+        } catch (Exception $exception) {
+            throw new PaymentException($exception->getMessage());
         }
     }
 
-    public function processPayment(array $request): bool
+    public function success(array $request): bool
     {
         $this->setConfig();
         \Stripe\Stripe::setApiKey($this->config['secret_key']);
@@ -55,7 +68,11 @@ class Stripe extends Payment
         $sessionId = $request['session_id'];
         $response = Session::retrieve($sessionId);
 
-        if (isset($response['status']) && $response['status'] == 'complete') {
+        $payment = $this->paymentRepository->getByToken($sessionId);
+
+        if (isset($response['status'])
+            && $response['status'] == 'complete'
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)) {
             return true;
         }
 

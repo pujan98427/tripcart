@@ -6,33 +6,42 @@ namespace App\Payments;
 
 use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
+use App\Enums\PaymentStatusType;
+use App\Exceptions\PaymentException;
+use Exception;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
 
 class Paypal extends Payment
 {
     private PayPalClient $provider;
 
-    public function createPayment(): string
+    public function processPayment(): string
     {
         try {
             $this->setConfig();
             $this->setProvider();
 
             $this->provider->setApiCredentials($this->config);
+            $accessToken = $this->provider->getAccessToken();
 
-            $paypalToken = $this->provider->getAccessToken();
+            $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
+
+            $orderAmount = $this->booking->amount;
 
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
                     "return_url" => route('payments.success', ['paymentGatewayType' => PaymentGatewayType::PAYPAL]),
-                    "cancel_url" => route('payments.cancel'),
+                    "cancel_url" => route(
+                        'payments.cancel',
+                        ['paymentGatewayType' => PaymentGatewayType::PAYPAL, 'payment' => $payment->id]
+                    ),
                 ],
                 "purchase_units" => [
                     0 => [
                         "amount" => [
                             "currency_code" => "USD",
-                            "value" => "5.00"
+                            "value" => "$orderAmount"
                         ]
                     ]
                 ]
@@ -41,29 +50,41 @@ class Paypal extends Payment
             if (isset($response['id']) && $response['id'] != null) {
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
-                    if ($links['rel'] == 'approve') {
+                    if ($links['rel'] == 'approve'
+                        && $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING)
+                    ) {
                         return $links['href'];
                     }
                 }
             }
 
-            throw new \Exception('Payment process error');
-        } catch (\Exception $exception) {
-            dd($exception);
+            if (isset($response['error'])) {
+                throw new PaymentException($response['error']['message']);
+            }
+
+            throw new PaymentException('Paypal Payment process error');
+        } catch (Exception $exception) {
+            throw new PaymentException($exception->getMessage());
         }
     }
 
-    public function processPayment(array $request): bool
+    public function success(array $request): bool
     {
         $this->setConfig();
         $this->setProvider();
 
         $this->provider->setApiCredentials($this->config);
-        $this->provider->getAccessToken();
+
+        $accessToken = $this->provider->getAccessToken();
 
         $response = $this->provider->capturePaymentOrder($request['token']);
 
-        if (isset($response['status']) && $response['status'] == 'COMPLETED') {
+        $payment = $this->paymentRepository->getByToken($accessToken['access_token']);
+
+        if (isset($response['status'])
+            && $response['status'] == 'COMPLETED'
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)
+        ) {
             return true;
         }
 
@@ -72,16 +93,16 @@ class Paypal extends Payment
 
     public function setConfig(): void
     {
+        $paymentMode = config('payment.mode') !== 'live' ? 'sandbox' : 'live';
         $this->setPaymentGatewayType(PaymentGatewayType::PAYPAL);
         $userCredentials = $this->getUserCredentials();
 
         $this->config = [
-            'mode' => 'sandbox',
+            'mode' => $paymentMode,
             // Can only be 'sandbox' Or 'live'. If empty or invalid, 'live' will be used.
-            'sandbox' => [
+            $paymentMode => [
                 'client_id' => $userCredentials[PaymentGatewayCredentialFieldKeyType::PUBLIC->value],
                 'client_secret' => $userCredentials[PaymentGatewayCredentialFieldKeyType::SECRET->value],
-//                'app_id' => 'APP-80W284485P519543T',
             ],
 
             'payment_action' => 'Sale',
@@ -91,7 +112,7 @@ class Paypal extends Payment
             // Change this accordingly for your application.
             'locale' => env('PAYPAL_LOCALE', 'en_US'),
             // force gateway language  i.e. it_IT, es_ES, en_US ... (for express checkout only)
-            'validate_ssl' => env('PAYPAL_VALIDATE_SSL', false),
+            'validate_ssl' => config('payment.mode') === 'live',
             // Validate SSL when creating api client.
         ];
     }

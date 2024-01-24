@@ -7,7 +7,6 @@ namespace App\Repositories;
 use App\Enums\PaymentGatewayType;
 use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 
 class PaymentGatewayRepository
 {
@@ -32,9 +31,10 @@ class PaymentGatewayRepository
     }
 
 
-    public function getUserCredentialsByUserIdAType(int $userId, PaymentGatewayType $type): Model
+    public function getUserCredentialsByUserIdAType(int $userId, PaymentGatewayType $type): PaymentGateway
     {
-        return PaymentGateway::query()
+        /** @var PaymentGateway $paymentGateway */
+        $paymentGateway = PaymentGateway::query()
             ->whereHas('credentialFields')
             ->whereHas(
                 'userCredentials', function ($q) use ($userId) {
@@ -43,5 +43,7 @@ class PaymentGatewayRepository
             )
             ->where('type', '=', $type->value)
             ->first();
+
+        return $paymentGateway;
     }
 }
