@@ -145,4 +145,9 @@ class TripFrontController extends Controller
             'navigations' => $navigations,
         ]);
     }
+
+    public function search()
+    {
+        return view('frontend.trip_search');
+    }
 }

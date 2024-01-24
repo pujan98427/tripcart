@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/trip/trip-detail-page-test', [TripFrontController::class, 'tripDetailPageTest']);
+Route::get('/trip/trip-search-page', [TripFrontController::class, 'search']);
 Route::get('/destination/listing', [DestinationFrontController::class, 'indexList']);
 Route::get('/activity/listing', [ActivityFrontController::class, 'indexList']);
 
