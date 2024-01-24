@@ -27,7 +27,9 @@ class TripResource extends JsonResource
             }),
             'starting_price' => $pricing ? $pricing->crossed_price : null,
             'discount_price' => $pricing ? $pricing->selling_price : null,
-            'includeExcludes' => $this->include_excludes,
+            'includeExcludes' => $this->include_excludes ?
+                ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
+                : null,
             'faqs' => $this->faqs,
             'map' => $this->map,
         ];
