@@ -11,6 +11,7 @@ import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { useRouter } from 'vue-router';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
+import Warning from "@/components/Warning.vue";
 
 const router = useRouter();
 const chooseXtraServices = ref([
@@ -30,7 +31,7 @@ function goToPaymentUnsuccessfull() {
         name: 'payment-unsuccessful',
     });
 }
-function showSuccessfulInfo(){
+function showSuccessfulInfo() {
     router.push({
         name: 'payment-successful',
     });
@@ -123,11 +124,119 @@ function showSuccessfulInfo(){
                     </div>
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Accommodation
+                            Type
+                        </h3>
+
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div class="flex items-center gap-16 justify-between">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Double Bed Rooms </strong>
+                                <p class="mt-2 text-base-90">Per person in a room for 2 people</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$1,239 </strong>
+                                <p class="mt-2 text-base-90">per travellers</p>
+                            </div>
+                            <div class=" flex-1">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                            </div>
+                        </div>
+                        <Warning class='mt-6'
+                            title="This accommodation needs 2 travellers. Please add 2 travellers or choose another accommodation type." />
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="flex items-center gap-16 justify-between">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Single Bed Room</strong>
+                                <p class="mt-2 text-base-90">Enjoy the Confort & Privacy</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$1,239 </strong>
+                                <p class="mt-2 text-base-90">per travellers</p>
+                            </div>
+                            <div class=" flex-1">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
+                            Service
+                        </h3>
+
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div class="flex items-center gap-16 justify-between">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                                <p class="mt-2 text-base-90">Your hassle-free start to a seamless travel experience.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$199</strong>
+                               
+                            </div>
+                            <div class=" flex-1">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div class="flex items-center gap-16 justify-between">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Private Tour </strong>
+                                <p class="mt-2 text-base-90">Your journey, your way.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$288 </strong>
+                             
+                            </div>
+                            <div class=" flex-1">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                            </div>
+                        </div>
+                       
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="flex items-center gap-16 justify-between">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Porter</strong>
+                                <p class="mt-2 text-base-90">Experience travel without the burden – our Porter Services are here to make your journey effortless.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$1,239 </strong>
+                            </div>
+                            <div class=" flex-1">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                    placeholder="0 Traveller">
+                                </v-select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
                                 class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Add
                             Traveller Details
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
-                        <h4 class="text-2xl inline-flex items-center gap-4">Add Traveller Details
+                        <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller) 
                         </h4>
                         <p class="mt-2 text-base-90 text-sm">This traveler will serve as the contact person for this
                             booking.</p>
@@ -225,7 +334,8 @@ function showSuccessfulInfo(){
                                             extra fees.</span>
                                     </label>
                                     <button
-                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2" @click="showSuccessfulInfo">More
+                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2"
+                                        @click="showSuccessfulInfo">More
                                         info</button>
 
                                 </div>
