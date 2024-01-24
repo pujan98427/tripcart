@@ -97,7 +97,8 @@ Trip Details
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure>
                 @if ($activity->image)
-                <img src="{{$activity->image }}" alt="{{ $activity->image_caption }}" class="rounded-lg">
+                <img src="{{ $activity->image }}" title="{{ $activity->image_caption }}"
+                    alt="{{ $activity->image_title }}" class="rounded-lg">
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
