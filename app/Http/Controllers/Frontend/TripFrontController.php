@@ -62,6 +62,7 @@ class TripFrontController extends Controller
                 'discount_price' => $trip->discount_price,
             ];
             // Cache::put($trip->slug, $trip);
+            Log::info($trip);
             return view('frontend.trip_detail2', [
                 'itineraries' => $trip->itineraries,
                 'breadcrumbs' => $breadcrumbs,
