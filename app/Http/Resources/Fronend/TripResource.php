@@ -15,7 +15,7 @@ class TripResource extends JsonResource
     public function toArray(Request $request): array
     {
         $title  = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
-        $pricing = $this->priceCategories->where('is_default', 1)->first();
+        $pricing = $this->prices()->where('is_default', 1)->first();
         return [
             'title' => $title,
             'itineraries' => $this->itineraries->map(function ($item) {
@@ -25,8 +25,8 @@ class TripResource extends JsonResource
                     'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
                 ];
             }),
-            'starting_price' => $pricing->crossed_price,
-            'discount_price' => $pricing->selling_price,
+            'starting_price' => $pricing ? $pricing->crossed_price : null,
+            'discount_price' => $pricing ? $pricing->selling_price : null,
             'includeExcludes' => $this->include_excludes,
             'faqs' => $this->faqs,
             'map' => $this->map,
