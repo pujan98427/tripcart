@@ -134,9 +134,29 @@ function updateDiscounts(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
 
+    if (currentMaxValue <= 0) {
+        pricing.value[pricingIndex].discounts.length = discountIndex
+            ? discountIndex
+            : 1;
+    }
+
+    let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
+    priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
+
+    if (priceMaxPax !== 0) {
+        if (priceMaxPax <= currentMaxValue) {
+            pricing.value[pricingIndex].discounts[discountIndex].max =
+                priceMaxPax;
+
+            pricing.value[pricingIndex].discounts.length =
+                Number(discountIndex) + 1;
+            return;
+        }
+    }
+
     if (discountIndex === 0) {
         pricing.value[pricingIndex].discounts[discountIndex].min = 1;
-        if (currentMaxValue < 1) {
+        if (currentMaxValue < 2) {
             pricing.value[pricingIndex].discounts[discountIndex].max = 2;
         } else {
             if (pricing.value[pricingIndex].discounts.length === 1) {
@@ -190,11 +210,12 @@ const discountData = ref([]);
 
 function peekTripDateGroupDiscount(categoryIndex: string | number): void {
     toggleDiscountModal.value = true;
-    console.log(categoryIndex);
     discountData.value.length = 0;
+
     if (useTrip.dates.length < 1) {
         discountData.value = [];
     }
+
     useTrip.dates.forEach((date) => {
         if (date.pricing[categoryIndex].discounts.length) {
             discountData.value.push({

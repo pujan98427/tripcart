@@ -278,11 +278,32 @@ function calculatePriceDiscount(discountIndex: string | number): void {
             .discounts[discountIndex].max,
     );
 
+    if (currentMaxValue <= 0) {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.length = discountIndex ?? 1;
+    }
+
+    let datePriceMaxPax = Number(dates.value[selectedDateIndex.value].totalPax);
+    datePriceMaxPax = Number.isNaN(datePriceMaxPax) ? 0 : datePriceMaxPax;
+
+    if (datePriceMaxPax !== 0 && datePriceMaxPax <= currentMaxValue) {
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts[discountIndex].max = datePriceMaxPax;
+
+        dates.value[selectedDateIndex.value].pricing[
+            selectedPriceIndex.value
+        ].discounts.length = Number(discountIndex) + 1;
+
+        return;
+    }
+
     if (discountIndex === 0) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
         ].discounts[0].min = 1;
-        if (currentMaxValue < 1) {
+        if (currentMaxValue < 2) {
             dates.value[selectedDateIndex.value].pricing[
                 selectedPriceIndex.value
             ].discounts[0].max = 2;
