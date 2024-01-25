@@ -55,7 +55,9 @@ class ExtraServiceController extends Controller
             ]);
         }
 
-        return ApiResponse::created('Created successfully');
+        return ApiResponse::success([
+            'extraService' => $extraService
+            ],'Created successfully');
     }
 
     public function show(string $slug)

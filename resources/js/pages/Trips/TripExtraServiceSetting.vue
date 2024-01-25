@@ -60,7 +60,7 @@ onMounted(() => {
     if (typeof routeSlug.value != 'undefined') {
         fetchTripExtraService();
     }
-    if (selectExtraServices.value) {
+    if (selectExtraServices.value.length > 0) {
         fetchExtraServiceWithItems(
             selectExtraServices.value.map((data) => data.slug),
         );
@@ -83,7 +83,7 @@ const fetchTripExtraService = () => {
             );
         })
         .catch((error: AxiosError) => {
-            console.log('Error in fetching extra services');
+            console.log('Error in fetching trip extra services');
         });
 }
 
@@ -116,7 +116,6 @@ const fetchExtraServiceWithItems = (value) => {
             }
         })
         .catch((error: AxiosError) => {
-            console.log('Error in fetching extra services');
             showData.value = false;
         });
 };
@@ -125,6 +124,7 @@ const fetchExtraServiceWithItems = (value) => {
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     formData.value = [];
+    formExtraServiceTitle.value= [];
     showCreateExtraServiceModal.value = false;
     showEditModal.value = false;
 }
@@ -155,15 +155,32 @@ const createExtraService = () => {
             serviceItems: formData.value,
         })
         .then((response: AxiosResponse) => {
+            // Added the created value in list of vue-select
+            extraService.value.push({
+                label: response.data.data.extraService.title,
+                slug: response.data.data.extraService.slug,
+            })
+
+            // Added the created value in selected-list extra service
+            selectExtraServices.value.push({
+                label: response.data.data.extraService.title,
+                slug: response.data.data.extraService.slug,
+            });
+
+            // check if there are any selected extra services
+            if (selectExtraServices.value.length > 0){
+                fetchExtraServiceWithItems(selectExtraServices.value.map((data) => data.slug));
+            }
+
             showCreateExtraServiceModal.value = false;
-            fetchExtraService();
-            fetchExtraServiceWithItems(selectExtraServices.value.map((data) => data.slug));
             formData.value = [];
-            formExtraServiceTitle.value.title = [];
+            formExtraServiceTitle.value = [];
             toast.success('Created Successfully');
         })
         .catch((error: AxiosError) => {
             showCreateExtraServiceModal.value = false;
+            formData.value = [];
+            formExtraServiceTitle.value= [];
             toast.error('Error while creating extra service');
         });
 };
@@ -438,12 +455,8 @@ const createTripExtraService = () => {
             </form>
         </Modal>
 
-        <Modal v-if="showEditModal" title="Add New Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
+        <Modal v-if="showEditModal" title="Edit Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
             <form @submit.prevent="updateExtraService">
-                <p class="text-base-70 mt-1 text-sm">
-                    Add one or more of this extra service. Traveller will be
-                    able to select one of the option.
-                </p>
                 <div class="border-t border-base-20 my-6"></div>
                 <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full" placeholder="Untitled"
                     autofocus v-model="singleExtraService.title" />
