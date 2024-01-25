@@ -360,8 +360,11 @@ function priceChange(
     dateIndex: string | number,
     priceIndex: string | number,
 ): void {
-    const otherSellingPrices: Array<number> = dates.value.map((date) => {
-        return date.pricing[priceIndex].sellingPrice;
+    const otherSellingPrices = [];
+    dates.value.forEach((date) => {
+        if (date.pricing.length > priceIndex) {
+            otherSellingPrices.push(date.pricing[priceIndex].sellingPrice);
+        }
     });
 
     const firstIndex = otherSellingPrices.findIndex(
@@ -1040,6 +1043,7 @@ function priceChange(
                                 type="number"
                                 min="0"
                                 readonly
+                                tabindex="-1"
                             />
                             <span class="text-black inline-block mx-3">
                                 -
@@ -1052,6 +1056,7 @@ function priceChange(
                                 @update:model-value="
                                     calculatePriceDiscount(index)
                                 "
+                                autofocus
                             />
                         </div>
                     </div>
