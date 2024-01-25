@@ -11,6 +11,7 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use DB;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 class DestinationFrontController extends Controller
 {
@@ -54,20 +55,22 @@ class DestinationFrontController extends Controller
                 )
                 ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                 ->get();
-            $destinations = DestinationIndexResource::collection($destinations);
+            $formatted_destinations = DestinationIndexResource::collection($destinations);
+            Log::info($formatted_destinations);
             // Cache::put($destination_cache_name, $destinations);
-            return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
+            return view('frontend.destinations.index', ['destinations' => $formatted_destinations, 'breadcrumbs' => $breadcrumbs]);
             // }
         } elseif ($destination_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
-            $activities = ActivityIndexResource::collection($activities);
+            $formatted_activities = ActivityIndexResource::collection($activities);
+            Log::info($formatted_activities);
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
                 ['url' => '#', 'label' => 'Destination'],
                 ['url' => '#', 'label' => 'Nepal'],
                 ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
             ];
-            return view('frontend.activities.index', compact('activities', 'breadcrumbs'));
+            return view('frontend.activities.index', ['activities' => $formatted_activities, 'breadcrumbs' => $breadcrumbs]);
         } else {
             return 404;
         }

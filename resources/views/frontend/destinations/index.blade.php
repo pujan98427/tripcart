@@ -65,9 +65,6 @@ Trip Details
         <div class="relative group overflow-hidden">
             <figure>
                 @if ($destination->image)
-                @php
-                \Illuminate\Support\Facades\Log::info($destination->image);
-                @endphp
                 <img src="{{ $destination->image }}" title="{{ $destination->image_caption }}"
                     alt="{{ $destination->image_title }}" class="rounded-lg">
                 @else
@@ -100,9 +97,6 @@ Trip Details
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure>
                 @if ($destination->image)
-                @php
-                \Illuminate\Support\Facades\Log::info($destination->image);
-                @endphp
                 <img src="{{ $destination->image }}" title="{{ $destination->image_caption }}"
                     alt="{{ $destination->image_title }}" class="rounded-lg">
                 @else

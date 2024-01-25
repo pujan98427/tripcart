@@ -64,9 +64,6 @@ Trip Details
         @foreach ($activities as $activity)
         <div class="relative group overflow-hidden">
             <figure>
-                @php
-                \Illuminate\Support\Facades\Log::info($destination->image);
-                @endphp
                 @if ($activity->image)
                 <img src="{{ $activity->image }}" title="{{ $activity->image_caption }}"
                     alt="{{ $activity->image_title }}" class="rounded-lg">
@@ -99,9 +96,6 @@ Trip Details
         <div
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure>
-                @php
-                \Illuminate\Support\Facades\Log::info($destination->image);
-                @endphp
                 @if ($activity->image)
                 <img src="{{ $activity->image }}" title="{{ $activity->image_caption }}"
                     alt="{{ $activity->image_title }}" class="rounded-lg">
