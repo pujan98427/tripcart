@@ -3,11 +3,8 @@
 ])
 
 <div class="space-y-4">
-    @php
-        $decodedContent = json_decode($content);
-    @endphp
-    @if ($decodedContent->blocks && count($decodedContent->blocks)> 0)
-        @foreach($decodedContent->blocks as $block)
+    @if ($content->blocks && count($content->blocks)> 0)
+        @foreach($content->blocks as $block)
             @if($block->type === 'paragraph')
                 <p>{{ $block->data->text }}</p>
             @elseif($block->type === 'header')
