@@ -36,7 +36,7 @@ function populateGroupDiscountField(): void {
                     dateIndex: dateIndex,
                     priceIndex: priceIndex,
                     sellingPrice: price.sellingPrice,
-                    maxPax: price.maxPax,
+                    maxPax: date.totalPax,
                     discounts: price.discounts,
                 });
             }
