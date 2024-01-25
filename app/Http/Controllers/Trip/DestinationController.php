@@ -52,8 +52,9 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
-
-        return ApiResponse::created('Created successfully');
+        return ApiResponse::success([
+            'label' => $destination->name,
+        ],'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
