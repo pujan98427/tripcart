@@ -1,9 +1,40 @@
 @props([
-  'title' => 'Overview',
-  'content' => ''
+'title' => 'Overview',
+'content' => ''
 ])
 
 <h2 class="text-5xl mb-4">{{$title}}</h2>
 <div class="space-y-4">
-    <p>{{$content}}</p>
+    @php
+    $decodedContent = json_decode($content);
+    @endphp
+
+    @foreach($decodedContent->blocks as $block)
+        @if($block->type === 'paragraph')
+            <p>{{ $block->data->text }}</p>
+        @elseif($block->type === 'header')
+            @if($block->data->level === 1)
+                <h1>{{ $block->data->text }}</h1>
+            @elseif($block->data->level === 2)
+                <h2>{{ $block->data->text }}</h2>
+            @elseif($block->data->level === 3)
+                <h3>{{ $block->data->text }}</h3>
+            @endif
+        @elseif($block->type === 'list')
+            @if($block->data->style === 'ordered')
+                <ol>
+                    @foreach($block->data->items as $item)
+                        <li>{{ $item }}</li>
+                    @endforeach
+                </ol>
+            @elseif($block->data->style === 'unordered')
+                <ul>
+                    @foreach($block->data->items as $item)
+                        <li>{{ $item }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        @endif
+    {{-- Add more conditions for other block types if needed --}}
+    @endforeach
 </div>

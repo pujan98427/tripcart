@@ -19,6 +19,7 @@ class TripResource extends JsonResource
         $pricing = $this->prices()->where('is_default', 1)->first();
         return [
             'title' => $title,
+            'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
             'itineraries' => $this->itineraries->map(function ($item) {
                 return [
                     'id' => $item->id,

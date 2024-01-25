@@ -102,7 +102,7 @@
                     </section>
 
                     <section id="overview" class="mt-8">
-                        <x-overview content="Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements. Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements."/>
+                        <x-overview :content="$tripDescription"/>
                     </section>
 
                     <section id="itinerary" class="mt-8">
