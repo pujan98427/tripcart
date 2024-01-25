@@ -813,6 +813,9 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         id="dateWeekly"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        @click="
+                                                            date.repeatSpecific.length = 0
+                                                        "
                                                     />
                                                     <label
                                                         for="dateWeekly"
@@ -891,6 +894,9 @@ function priceChange(
                                                         value="monthly"
                                                         id="dateMonthly"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        @click="
+                                                            date.repeatSpecific.length = 0
+                                                        "
                                                     />
                                                     <label
                                                         for="dateMonthly"
@@ -899,6 +905,61 @@ function priceChange(
                                                         Monthly
                                                     </label>
                                                 </span>
+                                                <template
+                                                    v-if="
+                                                        date.repeatIn ===
+                                                        'monthly'
+                                                    "
+                                                >
+                                                    <div
+                                                        class="border border-primary-60 mt-4 mb-6"
+                                                    ></div>
+                                                    <span
+                                                        class="text-primary-100 text-sm font-medium"
+                                                        >Select Months:</span
+                                                    >
+                                                    <div
+                                                        class="flex flex-wrap items-center gap-8 mt-4"
+                                                    >
+                                                        <div
+                                                            class="inline-flex items-center"
+                                                            v-for="month in months"
+                                                            :key="month.value"
+                                                        >
+                                                            <span
+                                                                class="inline-flex items-center"
+                                                            >
+                                                                <input
+                                                                    class="hidden simple-checkbox1"
+                                                                    type="checkbox"
+                                                                    :id="
+                                                                        month.value
+                                                                    "
+                                                                    :value="
+                                                                        month.value
+                                                                    "
+                                                                    v-model="
+                                                                        date.repeatSpecific
+                                                                    "
+                                                                />
+                                                                <label
+                                                                    :for="
+                                                                        month.value
+                                                                    "
+                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                                ></label>
+                                                            </span>
+                                                            <label
+                                                                :for="
+                                                                    month.value
+                                                                "
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                            >
+                                                                {{ month.name }}
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </template>
                                             </label>
                                             <!-- field -->
                                             <label
