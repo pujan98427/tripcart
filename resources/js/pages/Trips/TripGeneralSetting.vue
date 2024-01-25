@@ -407,6 +407,7 @@ const createDestination = (): void => {
             destinationFormData.value = [];
             getParentAndChildDestinations();
             fetchParentDestinations();
+            generalTrip.value.destinations.push(response.data.data.label);
             toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
