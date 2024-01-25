@@ -10,7 +10,7 @@ import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import { createToaster } from '@/toast';
-import axios, { AxiosResponse } from 'axios';
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from 'lodash';
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from "vue-router";
@@ -77,12 +77,12 @@ const emits = defineEmits<{
 const fetchTripExtraService = () => {
     axios
         .get(`/api/v1/trip-extra-service/${routeSlug.value}`)
-        .then((response) => {
+        .then((response: AxiosResponse) => {
             selectExtraServices.value = response.data.data.extraServices.map(
                 (data) => ({ label: data.title, slug: data.slug }),
             );
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             console.log('Error in fetching extra services');
         });
 }
@@ -94,12 +94,12 @@ const fetchTripExtraService = () => {
 const fetchExtraService = () => {
     axios
         .get('/api/v1/extra-services-parent')
-        .then((response) => {
+        .then((response: AxiosResponse) => {
             extraService.value = response.data.data.extraServices.map(
                 (data) => ({ label: data.title, slug: data.slug }),
             );
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             console.log('Error in fetching extra services');
         });
 };
@@ -107,7 +107,7 @@ const fetchExtraService = () => {
 const fetchExtraServiceWithItems = (value) => {
     axios
         .get(`/api/v1/extra-services-with-items/${value}`)
-        .then((response) => {
+        .then((response: AxiosResponse) => {
             extraServiceWithItems.value = response.data.data;
             if (extraServiceWithItems.value.extraServices.length > 0) {
                 showData.value = true;
@@ -115,7 +115,7 @@ const fetchExtraServiceWithItems = (value) => {
                 showData.value = false;
             }
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             console.log('Error in fetching extra services');
             showData.value = false;
         });
@@ -157,10 +157,12 @@ const createExtraService = () => {
         .then((response: AxiosResponse) => {
             showCreateExtraServiceModal.value = false;
             fetchExtraService();
-            fetchExtraServiceWithItems(selectExtraServices.value);
+            fetchExtraServiceWithItems(selectExtraServices.value.map((data) => data.slug));
+            formData.value = [];
+            formExtraServiceTitle.value.title = [];
             toast.success('Created Successfully');
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             showCreateExtraServiceModal.value = false;
             toast.error('Error while creating extra service');
         });
@@ -185,11 +187,11 @@ const deleteServiceItem = (index) => {
 const fetchSingleExtraService = (slug) => {
     axios
         .get(`/api/v1/single-extra-service/${slug}`)
-        .then((response) => {
+        .then((response: AxiosResponse) => {
             singleExtraService.value = response.data;
             console.log('Fetched Successfully');
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             console.log('Error in fetching single extra service');
         });
 };
@@ -222,10 +224,10 @@ const updateExtraService = () => {
         })
         .then((response: AxiosResponse) => {
             showEditModal.value = false;
-            fetchExtraServiceWithItems(selectExtraServices.value);
+            fetchExtraServiceWithItems(selectExtraServices.value.map((data) => data.slug));
             toast.success('Updated Successfully');
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             console.log('error' + error);
             toast.error('Error while creating extra service');
         });
@@ -248,11 +250,11 @@ const createTripExtraService = () => {
             `/api/v1/trip-extra-service/${useTrip.getOldSlug
             }/${selectExtraServices.value.map((data) => data.slug)}`,
         )
-        .then((response) => {
+        .then((response: AxiosResponse) => {
             toast.success('Created Successfully');
             emits('saved', 'TripInfoSetting');
         })
-        .catch((error) => {
+        .catch((error: AxiosError) => {
             toast.success('Failed to create');
         });
 };
@@ -319,7 +321,7 @@ const createTripExtraService = () => {
                                 <p class="mt-3 space-y-3 ml-3">
                                     <span class="block text-base-70" v-for="(
                                             item, index
-                                        ) in service.extra_service_items">{{ item.title }} ― ${{ item.price }}</span>
+                                        ) in service.extra_service_items">{{ item.title }} ― {{ item.price }}</span>
                                 </p>
                             </td>
 
