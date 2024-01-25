@@ -428,7 +428,8 @@ const createActivity = (): void => {
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
-            getActivities();
+            activitiesData.value.push(response.data.data);
+            generalTrip.value.activities.push(response.data.data);
             toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {

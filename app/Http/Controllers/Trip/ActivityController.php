@@ -50,7 +50,10 @@ class ActivityController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
 
-        return ApiResponse::created('Created successfully');
+        return ApiResponse::success([
+            'id' => $activity->id,
+            'label' => $activity->name,
+            ],'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
