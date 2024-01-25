@@ -3,7 +3,7 @@
 ])
 
 <div class="space-y-4">
-    @if ($content !== '' && $content !== null && $content !=='null')
+    @if ($content !== "" && $content === '""' && $content !== null && $content !=='null')
         @php
             $decodedContent = json_decode($content);
         @endphp
