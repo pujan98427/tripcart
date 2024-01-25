@@ -197,7 +197,7 @@ function closeModal2() {
                                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="email_address"
-                                                class="text-sm font-semibold text-base-500">URL</label>
+                                                class="text-sm font-semibold text-base-100">URL</label>
                                         </div>
                                         <div class="flex-1">
                                             <div class="flex items-center">
@@ -223,7 +223,7 @@ function closeModal2() {
                                     </div>
                                     <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">
                                                 Select Parent
                                             </label>
                                         </div>
@@ -258,7 +258,7 @@ function closeModal2() {
 
                                     <div class="">
                                         <div class=" inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">
                                                 Description
                                             </label>
                                         </div>
@@ -271,7 +271,7 @@ function closeModal2() {
                                     <!-- field  -->
                                     <div class="">
                                         <div class=" inline-flex items-center gap-1.5">
-                                            <label for="email_address" class="text-sm font-semibold text-base-500">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">
                                                 Featured Image</label>
                                             <span class="inline-block text-base-50">
                                                 <HelpToolSvg />

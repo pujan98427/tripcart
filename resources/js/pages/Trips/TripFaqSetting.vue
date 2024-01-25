@@ -140,7 +140,7 @@ function saveDescription(index: number | string, data: object): void {
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                    <label for="email_address" class="text-sm font-semibold text-base-100">
                         {{ t('section_title') }}</label>
                 </div>
                 <div class="flex-1">
@@ -166,7 +166,7 @@ function saveDescription(index: number | string, data: object): void {
                                         <div>
                                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-100">
                                                         {{
                                                             t('question')
                                                         }}</label>
@@ -186,7 +186,7 @@ function saveDescription(index: number | string, data: object): void {
                                         <div>
                                             <div class="flex flex-col items-start tablet-md:flex-row gap-4">
                                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                                    <label for="email_address" class="text-sm font-semibold text-base-500">
+                                                    <label for="email_address" class="text-sm font-semibold text-base-100">
                                                         {{ t('answer') }}
                                                     </label>
                                                 </div>

@@ -132,7 +132,7 @@ const cancelModal = () => {
                                     class="border-b border-light last:border-b-0"
                                 >
                                     <td
-                                        class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle"
+                                        class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
                                     >
                                       {{ service.title }}
                                     </td>

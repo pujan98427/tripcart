@@ -126,7 +126,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="trip" class="text-sm font-semibold text-base-500">
+                                        <label for="trip" class="text-sm font-semibold text-base-100">
                                             Trip</label>
                                         <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -153,7 +153,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="destination" class="text-sm font-semibold text-base-500">
+                                        <label for="destination" class="text-sm font-semibold text-base-100">
                                             Destination</label>
                                             <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -181,7 +181,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <!-- field  -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="activity" class="text-sm font-semibold text-base-500">
+                                        <label for="activity" class="text-sm font-semibold text-base-100">
                                             Activity</label>
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
@@ -221,7 +221,7 @@ const getRedirectUrlWithSubdomain = () => {
                                     <!--    field -->
                                     <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                                 Enable Breadcrumb</label>
                                                 <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -235,7 +235,7 @@ const getRedirectUrlWithSubdomain = () => {
                                     <!--    field -->
                                     <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                                 Separator</label>
                                             <span class="inline-block text-base-50">
                                                 <HelpToolSvg />
@@ -257,7 +257,7 @@ const getRedirectUrlWithSubdomain = () => {
                                     <!--    field -->
                                     <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                            <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                                 Homepage Settings</label>
                                                 <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -285,7 +285,7 @@ const getRedirectUrlWithSubdomain = () => {
                             <!--    field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable Trip Schema</label>
                                         <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -300,7 +300,7 @@ const getRedirectUrlWithSubdomain = () => {
                             <!--    field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable Post Schema</label>
                                         <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />
@@ -315,7 +315,7 @@ const getRedirectUrlWithSubdomain = () => {
                             <!--    field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-500">
+                                    <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable FAQ's Schema</label>
                                         <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
                                             <HelpToolSvg />

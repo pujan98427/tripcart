@@ -275,7 +275,7 @@ const updateExtraService = () => {
                         <tr class="border-b border-light last:border-b-0" v-for="(
                                 service, index
                             ) in extraServiceWithItems.extraServices" :key="index">
-                            <td class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle xl:w-[50%]">
+                            <td class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]">
                                 <p>
                                     {{ service.title }}
                                     <span class="ml-4 inline-block text-base-50 group-hover:text-primary-100">
@@ -361,7 +361,7 @@ const updateExtraService = () => {
                             <template v-for="(service, index) in formData" :key="index">
                                 <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
+                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                         <input type="text" class="XtraTitle openInput text-sm font-medium"
                                             placeholder="Title here" v-model="service.title" />
                                     </td>
@@ -443,7 +443,7 @@ const updateExtraService = () => {
                             <template v-for="(service, index) in singleExtraService.extra_service_items" :key="index">
                                 <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-500 text-left align-middle">
+                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                         <input type="text" class="XtraTitle openInput text-sm font-medium"
                                             placeholder="Title here" v-model="service.title" />
                                     </td>

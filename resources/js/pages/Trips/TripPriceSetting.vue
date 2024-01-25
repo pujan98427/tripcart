@@ -271,7 +271,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                     >
                                         <label
                                             for="email_address"
-                                            class="text-sm font-semibold text-base-500"
+                                            class="text-sm font-semibold text-base-100"
                                         >
                                             {{ t('selling_price') }}</label
                                         >
@@ -313,7 +313,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                 >
                                     <label
                                         for="email_address"
-                                        class="text-sm font-semibold text-base-500"
+                                        class="text-sm font-semibold text-base-100"
                                     >
                                         {{ t('crossed_price') }}
                                     </label>
@@ -337,7 +337,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                 >
                                     <label
                                         for="email_address"
-                                        class="text-sm font-semibold text-base-500"
+                                        class="text-sm font-semibold text-base-100"
                                     >
                                         {{ t('min_pax') }}</label
                                     >
@@ -365,7 +365,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                         >
                                             <label
                                                 for="email_address"
-                                                class="text-sm font-semibold text-base-500"
+                                                class="text-sm font-semibold text-base-100"
                                             >
                                                 {{ t('max_pax') }}</label
                                             >
@@ -392,7 +392,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                     >
                                         <label
                                             for="email_address"
-                                            class="text-sm font-semibold text-base-500"
+                                            class="text-sm font-semibold text-base-100"
                                         >
                                             {{ t('group_discount') }}</label
                                         >
@@ -440,7 +440,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                         >
                                             <label
                                                 for="email_address"
-                                                class="text-sm font-semibold text-base-500"
+                                                class="text-sm font-semibold text-base-100"
                                                 >{{ t('no_of_person') }}</label
                                             >
                                         </div>
@@ -483,7 +483,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                         >
                                             <label
                                                 for="email_address"
-                                                class="text-sm font-semibold text-base-500"
+                                                class="text-sm font-semibold text-base-100"
                                                 >{{ t('price_person') }}</label
                                             >
                                         </div>

@@ -107,7 +107,7 @@ onMounted(() => {
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Includes Title</label
                             >
@@ -133,7 +133,7 @@ onMounted(() => {
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 List of Includes</label
                             >
@@ -165,7 +165,7 @@ onMounted(() => {
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Excludes Title</label
                             >
@@ -191,7 +191,7 @@ onMounted(() => {
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 List of Excludes</label
                             >

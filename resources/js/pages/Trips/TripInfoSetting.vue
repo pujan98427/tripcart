@@ -157,7 +157,7 @@ const globalInfos = ref([
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="name"
-                            class="text-sm font-semibold text-base-500"
+                            class="text-sm font-semibold text-base-100"
                         >
                             <i
                                 :class="`fas fa-${info.trip_info.icon}`"
@@ -217,7 +217,7 @@ const globalInfos = ref([
                         >
                             <label
                                 for="name"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Name</label
                             >
@@ -242,7 +242,7 @@ const globalInfos = ref([
                         >
                             <label
                                 for="icon"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Icon</label
                             >

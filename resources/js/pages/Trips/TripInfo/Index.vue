@@ -148,7 +148,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 <template v-for="(info, index) in tripinfos" :key="index">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
-                                            class="px-6 py-4 relative font-medium text-sm text-base-500 text-left align-middle">
+                                            class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
                                             <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" />
                                             <ValidationError :errors="errorMessage(

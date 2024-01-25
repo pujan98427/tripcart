@@ -89,7 +89,7 @@ const computeIcon = (label): void => {
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="title"
-                        class="text-sm font-semibold text-base-500"
+                        class="text-sm font-semibold text-base-100"
                     >
                         Title</label
                     >
@@ -108,7 +108,7 @@ const computeIcon = (label): void => {
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="icon"
-                        class="text-sm font-semibold text-base-500"
+                        class="text-sm font-semibold text-base-100"
                     >
                         Icon</label
                     >
@@ -148,7 +148,7 @@ const computeIcon = (label): void => {
                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                     <label
                         for="  Description"
-                        class="text-sm font-semibold text-base-500"
+                        class="text-sm font-semibold text-base-100"
                     >
                     Description</label
                     >

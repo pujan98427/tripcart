@@ -180,7 +180,7 @@ function toggleImageModalMap() {
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Section Title</label
                             >
@@ -219,7 +219,7 @@ function toggleImageModalMap() {
 
                         <div class="flex-1">
                             <!-- <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                <label for="email_address" class="text-sm font-semibold text-base-500"> Map Image</label>
+                                <label for="email_address" class="text-sm font-semibold text-base-100"> Map Image</label>
                                 <span class="inline-block text-base-50">
                             <HelpToolSvg/>
                         </span>

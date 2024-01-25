@@ -24,7 +24,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                   <span class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
                     <DeleteAlertSvg />
                   </span>
-                    <h2 class="text-2xl text-base-500 mt-6">
+                    <h2 class="text-2xl text-base-100 mt-6">
                         Delete this item
                     </h2>
                     <p class="mt-2 text-sm">

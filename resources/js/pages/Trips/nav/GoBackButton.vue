@@ -12,7 +12,7 @@ import ArrowLeft from '@/svgs/ArrowLeft.vue';
             @click="$emit('back')"
         >
             <span
-                class="inline-flex items-center justify-center   transition-all ease-in-out  mr-3 text-base-500 group-hover:text-primary-100 "
+                class="inline-flex items-center justify-center   transition-all ease-in-out  mr-3 text-base-100 group-hover:text-primary-100 "
             >
                 <ArrowLeft />
             </span>

@@ -36,7 +36,7 @@ const elementId = Math.random().toString(36).slice(2);
         >
             <slot></slot>
         </label>
-        <label :for="elementId" class="text-sm font-semibold text-base-500">
+        <label :for="elementId" class="text-sm font-semibold text-base-100">
             {{ $props.label }}</label>
     </span>
 </template>

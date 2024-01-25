@@ -204,7 +204,7 @@ function orderCategories(): void {
                                     :key="category.slug"
                                 >
                                     <td
-                                        class="px-6 py-4 font-medium text-sm text-base-500 text-left align-middle xl:w-[50%]"
+                                        class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]"
                                     >
                                         <span class="flex items-center"
                                             >{{ category.name }} ―

@@ -122,7 +122,7 @@ function closeModal() {
                         <!-- field -->
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-500">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">
                                     App’s Name</label>
                             </div>
                             <div class="flex-1">
@@ -133,7 +133,7 @@ function closeModal() {
                         <!-- field -->
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-500">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">
                                     App’s Website</label>
                             </div>
                             <div class="flex-1">
@@ -145,7 +145,7 @@ function closeModal() {
                         <!-- field -->
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-500">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">
                                     App’s Website</label>
                             </div>
                             <div class="flex-1">
@@ -157,7 +157,7 @@ function closeModal() {
                         <!-- field -->
                         <div class="">
                             <div class=" inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-500">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">
                                     Message
                                 </label>
                             </div>

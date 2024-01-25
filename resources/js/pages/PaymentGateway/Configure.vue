@@ -118,7 +118,7 @@ const cancelDelete = (): void => {
                         <div v-for="(credential, index) in configurations.data" :key="index"
                              class="flex flex-col tablet-md:flex-row gap-4">
                           <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label class="text-sm font-semibold text-base-500" for="enable_breadcrumb">
+                            <label class="text-sm font-semibold text-base-100" for="enable_breadcrumb">
                               {{ credential.label }}</label>
 
                           </div>

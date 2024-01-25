@@ -419,7 +419,7 @@ function priceChange(
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-500"
+                            class="text-sm font-semibold text-base-100"
                         >
                             Buffer Time</label
                         >
@@ -445,7 +445,7 @@ function priceChange(
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-500"
+                            class="text-sm font-semibold text-base-100"
                         >
                             Starting Dates</label
                         >
@@ -496,7 +496,7 @@ function priceChange(
                                                 >
                                                     <label
                                                         for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                        class="text-sm font-semibold text-base-100"
                                                         >Starting Dates</label
                                                     >
                                                 </div>
@@ -545,7 +545,7 @@ function priceChange(
                                                 >
                                                     <label
                                                         for="email_address"
-                                                        class="text-sm font-semibold text-base-500"
+                                                        class="text-sm font-semibold text-base-100"
                                                     >
                                                         No. of Pax</label
                                                     >
@@ -593,7 +593,7 @@ function priceChange(
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
+                                                            class="text-sm font-semibold text-base-100"
                                                         >
                                                             Selling Price ({{
                                                                 categoryToObject[
@@ -668,7 +668,7 @@ function priceChange(
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
+                                                            class="text-sm font-semibold text-base-100"
                                                         >
                                                             Crossed Price ({{
                                                                 categoryToObject[
@@ -740,7 +740,7 @@ function priceChange(
                                             >
                                                 <label
                                                     for="email_address"
-                                                    class="text-sm font-semibold text-base-500"
+                                                    class="text-sm font-semibold text-base-100"
                                                 >
                                                     Enable Repeat</label
                                                 >
@@ -936,7 +936,7 @@ function priceChange(
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
+                                                            class="text-sm font-semibold text-base-100"
                                                             >Repeat Until</label
                                                         >
                                                     </div>
@@ -1024,7 +1024,7 @@ function priceChange(
                     <div class="inline-flex items-center gap-1.5 mb-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-500"
+                            class="text-sm font-semibold text-base-100"
                             >Number of {{ discountModalTitle }}</label
                         >
                     </div>
@@ -1060,7 +1060,7 @@ function priceChange(
                     <div class="inline-flex items-center gap-1.5 mb-1.5">
                         <label
                             for="email_address"
-                            class="text-sm font-semibold text-base-500"
+                            class="text-sm font-semibold text-base-100"
                             >Price/Person</label
                         >
                     </div>

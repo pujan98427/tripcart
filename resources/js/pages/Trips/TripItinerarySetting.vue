@@ -286,7 +286,7 @@ const toggleImageModalItinerary = (index): void => {
                     <div class="flex items-start">
                         <div class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]">
                             <div class="inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-500">Day</label>
+                                <label for="email_address" class="text-sm font-semibold text-base-100">Day</label>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <div class="border-b border-base-20 pb-4"></div>
@@ -321,7 +321,7 @@ const toggleImageModalItinerary = (index): void => {
                                 <!-- field -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="email_address" class="text-sm font-semibold text-base-100">
                                             Accommodation</label>
                                     </div>
                                     <div class="flex items-center gap-1.5 flex-1">
@@ -335,7 +335,7 @@ const toggleImageModalItinerary = (index): void => {
                                 <!-- field -->
                                 <div class="flex flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="email_address" class="text-sm font-semibold text-base-100">
                                             Meals</label>
                                     </div>
                                     <div class=" flex-1">
@@ -415,7 +415,7 @@ const toggleImageModalItinerary = (index): void => {
                                 <!-- field -->
                                 <div class="flex items-start flex-col tablet-md:flex-row gap-4">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-500">
+                                        <label for="email_address" class="text-sm font-semibold text-base-100">
                                             Add Gallery</label>
                                     </div>
                                     <div class=" flex-1">

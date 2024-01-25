@@ -318,7 +318,7 @@ function closeModal2() {
                             <div class="space-y-6">
                                 <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                                     <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="title" class="text-sm font-semibold text-base-500">Alt Text</label>
+                                        <label for="title" class="text-sm font-semibold text-base-100">Alt Text</label>
                                     </div>
                                     <div class="flex-1">
                                         <Input type="text" placeholder="Enter Image Alt Text" class="w-full"
@@ -328,7 +328,7 @@ function closeModal2() {
                                 </div>
                                 <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                                     <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="caption" class="text-sm font-semibold text-base-500">Caption</label>
+                                        <label for="caption" class="text-sm font-semibold text-base-100">Caption</label>
                                     </div>
                                     <div class="flex-1">
                                         <Input type="text" placeholder="Enter Image Caption" class="w-full"
