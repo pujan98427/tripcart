@@ -166,8 +166,8 @@ function selectThisImage(image) {
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-xl text-base-90 ">Map</h2>
                         <div class="flex items-center justify-end gap-4 ">
-                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
                             <Button classes="py-[6px] px-6 " >Publish</Button>
+                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
                             <span class="text-base-50  border-l border-base-30 pl-4">
                                 <HorizontalDotSvg />
                             </span>

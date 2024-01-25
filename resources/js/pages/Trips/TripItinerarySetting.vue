@@ -550,7 +550,7 @@ const toggleImageModalItinerary = (index): void => {
                                     <span class="inline-flex items-center">
                                         <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image.id"
                                             :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
-                                            />
+                                            @change="updateSelectedImages(image, selectedItineraryIndex)" />
 
                                         <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                     </span>
