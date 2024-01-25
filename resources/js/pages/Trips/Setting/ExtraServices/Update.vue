@@ -178,7 +178,7 @@ const deleteServiceItem = (index,slug= null) => {
                                                 <input
                                                     type="text"
                                                     class="openInput text-sm font-medium"
-                                                    placeholder="Cost here"
+                                                    placeholder="$ 250"
                                                     v-model="service.price"
                                                 />
                                             </td>
