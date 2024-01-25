@@ -314,14 +314,11 @@ const createTripExtraService = () => {
                             <td class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]">
                                 <p>
                                     {{ service.title }}
-                                    <span class="ml-4 inline-block text-base-50 group-hover:text-primary-100">
-                                        <ChevronDownSvg />
-                                    </span>
                                 </p>
                                 <p class="mt-3 space-y-3 ml-3">
                                     <span class="block text-base-70" v-for="(
                                             item, index
-                                        ) in service.extra_service_items">{{ item.title }} ― {{ item.price }}</span>
+                                        ) in service.extra_service_items"> ↳ {{ item.title }}  ― <span class="font-normal"> {{ item.price }}</span></span>
                                 </p>
                             </td>
 
