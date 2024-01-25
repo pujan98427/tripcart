@@ -6,6 +6,8 @@ import ValidationError from '@/components/ValidationError.vue';
 import {useTripStore} from '@/store/useTripStore';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import {createToaster} from '@/toast';
 import axios, {AxiosError, AxiosResponse} from 'axios';
 import {storeToRefs} from 'pinia';
@@ -159,7 +161,16 @@ function toggleImageModalMap() {
         <form @submit.prevent="createMapSetting">
             <div class="">
                 <div class=" ">
-                    <h2 class="text-xl text-base-90 mb-4">Map</h2>
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl text-base-90 ">Map</h2>
+                        <div class="flex items-center justify-end gap-4 ">
+                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                            <Button classes="py-[6px] px-6 " >Publish</Button>
+                            <span class="text-base-50  border-l border-base-30 pl-4">
+                                <HorizontalDotSvg />
+                            </span>
+                        </div> 
+                    </div>
                     <div class="border-b border-base-20 mb-4"></div>
                 </div>
                 <div class="space-y-6">

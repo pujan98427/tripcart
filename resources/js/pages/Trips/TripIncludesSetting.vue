@@ -2,6 +2,8 @@
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import { storeToRefs } from 'pinia';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import { useTripStore } from '@/store/useTripStore';
 import ValidationError from '@/components/ValidationError.vue';
 import { createToaster } from '@/toast';
@@ -84,9 +86,18 @@ onMounted(() => {
         <div class="  ">
             <form @submit.prevent="createIncludeExcludes">
                 <div class=" ">
-                    <h2 class="text-xl text-base-90 ">
-                        Includes & Excludes
-                    </h2>
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xl text-base-90 ">
+                            Includes & Excludes
+                        </h2>
+                        <div class="flex items-center justify-end gap-4 ">
+                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                            <Button classes="py-[6px] px-6 " >Publish</Button>
+                            <span class="text-base-50  border-l border-base-30 pl-4">
+                                <HorizontalDotSvg />
+                            </span>
+                        </div> 
+                    </div>
                     <div class="border-b border-base-20 mt-4 mb-6"></div>
                 </div>
                 <div class="space-y-6">

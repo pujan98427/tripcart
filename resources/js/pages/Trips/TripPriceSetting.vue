@@ -7,6 +7,8 @@ import SwitchToggle from '@/components/SwitchToggle.vue';
 import sellingTypes from '@/config/sellingTypes.js';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import ToolTip from '@/components/ToolTip.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
 import { storeToRefs } from 'pinia';
@@ -233,10 +235,18 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
 
 <template>
     <div class="">
-        <div class=" ">
+        <div class="flex items-center justify-between ">
+
             <h2 class="text-xl text-base-90">{{ t('title') }}</h2>
-            <div class="border-b border-base-20 my-4"></div>
+            <div class="flex items-center justify-end gap-4 ">
+                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                    <Button classes="py-[6px] px-6 " >Publish</Button>
+                    <span class="text-base-50  border-l border-base-30 pl-4">
+                        <HorizontalDotSvg />
+                    </span>
+            </div> 
         </div>
+        <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <template v-if="priceCategories.length">

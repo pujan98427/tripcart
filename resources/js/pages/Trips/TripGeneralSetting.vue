@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import DifficultyCreateModal from '@/components/Difficulty/CreateModal.vue';
 import Editor from '@/components/Editor.vue';
 import Input from '@/components/Input.vue';
@@ -499,10 +501,18 @@ const saveNote = (note) => {
 <template>
     <form @submit.prevent="updateTrip">
         <div class="  ">
-            <div>
-                <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                    placeholder="Add trip title" v-model="generalTrip.name" autofocus />
-                <ValidationError :errors="validationErrors.name" />
+            <div class="flex items-center justify-between">
+                <div class="">
+                        <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                        placeholder="Add trip title" v-model="generalTrip.name" autofocus />
+                </div>
+                <div class="flex items-center justify-end gap-4 ">
+                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                    <Button classes="py-[6px] px-6 " >Publish</Button>
+                    <span class="text-base-50  border-l border-base-30 pl-4">
+                        <HorizontalDotSvg />
+                    </span>
+                </div> 
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 

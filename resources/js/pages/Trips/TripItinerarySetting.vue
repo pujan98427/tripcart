@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
 import Editor from '@/components/Editor.vue';
 import Input from '@/components/Input.vue';
 import ValidationError from '@/components/ValidationError.vue';
@@ -8,6 +7,8 @@ import { useTripStore } from '@/store/useTripStore';
 import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import { createToaster } from '@/toast';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
@@ -264,14 +265,23 @@ const toggleImageModalItinerary = (index): void => {
     <div class="">
         <form @submit.prevent="saveItineraries">
             <div class="">
-                <div class=" ">
-                    <input type="text" id="itinerary_title" ref="itineraryTitle"
-                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                        v-model="generalTrip.itinerary_title" autofocus />
+                <div class="flex items-center justify-between ">
+                    <div class="">
+                        <input type="text" id="itinerary_title" ref="itineraryTitle"
+                            class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                            v-model="generalTrip.itinerary_title" autofocus />
+                            
+                        </div>
+                        <div class="flex items-center justify-end gap-4 ">
+                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                            <Button classes="py-[6px] px-6 " >Publish</Button>
+                            <span class="text-base-50  border-l border-base-30 pl-4">
+                                <HorizontalDotSvg />
+                            </span>
+                        </div> 
+                    </div>
                     <ValidationError :errors="validationTitleErrors.itinerary_title" />
-
-                    <div class="border-b border-base-20 my-4"></div>
-                </div>
+                <div class="border-b border-base-20 my-4"></div>
                 <div class="" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
                     <div class="flex items-start">
                         <div class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]">

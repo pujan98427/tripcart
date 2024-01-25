@@ -3,6 +3,7 @@ import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import IconList from '@/components/IconList.vue';
 import Input from '@/components/Input.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import Modal from '@/components/Modal.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import { useTripStore } from '@/store/useTripStore.js';
@@ -132,7 +133,16 @@ const globalInfos = ref([
     <div class="">
         <div class=" ">
             <div class=" ">
-                <h2 class="text-xl text-base-90 mb-4">Trip Info</h2>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl text-base-90 ">Trip Info</h2>
+                    <div class="flex items-center justify-end gap-4 ">
+                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                    <Button classes="py-[6px] px-6 " >Publish</Button>
+                    <span class="text-base-50  border-l border-base-30 pl-4">
+                        <HorizontalDotSvg />
+                    </span>
+                </div> 
+                </div>
                 <div class="border-b border-base-20 mb-4"></div>
             </div>
             <div

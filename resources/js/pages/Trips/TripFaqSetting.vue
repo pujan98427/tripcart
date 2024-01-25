@@ -2,6 +2,7 @@
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
@@ -124,10 +125,17 @@ function saveDescription(index: number | string, data: object): void {
 </script>
 <template>
     <div class="">
-        <div class=" ">
-            <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
-            <div class="border-b border-base-20 mb-6"></div>
+        <div class=" flex items-center justify-between mb-4">
+            <h2 class="text-xl text-base-90 ">{{ t('title') }}</h2>
+            <div class="flex items-center justify-end gap-4 ">
+                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
+                    <Button classes="py-[6px] px-6 " >Publish</Button>
+                    <span class="text-base-50  border-l border-base-30 pl-4">
+                        <HorizontalDotSvg />
+                    </span>
+                </div> 
         </div>
+        <div class="border-b border-base-20 mb-6"></div>
         <div class="space-y-6">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
