@@ -282,7 +282,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     if (currentMaxValue <= 0) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
-        ].discounts.length = discountIndex ?? 1;
+        ].discounts.length = discountIndex ? discountIndex : 1;
     }
 
     let datePriceMaxPax = Number(dates.value[selectedDateIndex.value].totalPax);
