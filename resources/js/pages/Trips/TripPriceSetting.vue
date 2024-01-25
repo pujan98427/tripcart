@@ -16,19 +16,11 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
 import ValidationError from '@/components/ValidationError.vue';
-import ThePeekGroupDiscountModal from '@/pages/Trips/components/ThePeekGroupDiscountModal.vue';
+import TheDerivedGroupDiscount from '@/pages/Trips/components/TheDerivedGroupDiscount.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
-
-/**
- * Price category
- */
-interface PriceCategoryInterface {
-    name: string;
-    slug: string;
-}
 
 /**
  * Pricing
@@ -70,14 +62,13 @@ const priceError = ref<PriceErrorInterface>({});
 
 const {
     pricing,
-    priceCategories,
+    dates,
 }: {
     pricing: Array<PricingInterface>;
-    priceCategories: Array<PriceCategoryInterface>;
 } = storeToRefs(useTrip);
 
 function populatePriceAndDiscount(): void {
-    priceCategories.value.forEach((category) => {
+    useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
             for: category.slug,
             sellingPrice: null,
@@ -196,39 +187,11 @@ function populateDiscountField(pricingIndex: number | string): void {
     if (pricing.value[pricingIndex].discounts.length) {
         return;
     }
+
     pricing.value[pricingIndex].discounts.push({
         min: pricing.value[pricingIndex].minPax,
         max: pricing.value[pricingIndex].maxPax,
         amount: pricing.value[pricingIndex].sellingPrice,
-    });
-}
-
-/**
- * Trip date group discount
- */
-
-const toggleDiscountModal = ref<boolean>(false);
-const discountData = ref([]);
-
-function peekTripDateGroupDiscount(categoryIndex: string | number): void {
-    toggleDiscountModal.value = true;
-    discountData.value.length = 0;
-
-    if (useTrip.dates.length < 1) {
-        discountData.value = [];
-    }
-
-    useTrip.dates.forEach((date) => {
-        if (date.pricing[categoryIndex].discounts.length) {
-            discountData.value.push({
-                type: 'date',
-                value: date.startingDate,
-            });
-            discountData.value.push({
-                type: 'table',
-                value: date.pricing[categoryIndex].discounts,
-            });
-        }
     });
 }
 </script>
@@ -249,10 +212,10 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
         <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
-            <template v-if="priceCategories.length">
+            <template v-if="useTrip.priceCategories.length">
                 <div
                     class="flex items-start gap-4 flex-1"
-                    v-for="(category, index) in priceCategories"
+                    v-for="(category, index) in useTrip.priceCategories"
                     :key="category.slug"
                 >
                     <div class="flex-1">
@@ -423,15 +386,9 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                             <div v-if="pricing[index].groupDiscountEnabled">
                                 <div class="border-b border-base-20 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
-                                    <span
-                                        class="text-primary-100 underline underline-offset-2 cursor-pointer"
-                                        @click="
-                                            peekTripDateGroupDiscount(index)
-                                        "
-                                        >Click here</span
-                                    >
-                                    to see group discount for selling price -
-                                    {{ pricing[index].sellingPrice ?? 0 }}
+                                    Group discount for selling price - ${{
+                                        pricing[index].sellingPrice ?? 0
+                                    }}
                                 </p>
                                 <div class="max-w-[527px] flex gap-5 mt-6">
                                     <div class="">
@@ -456,6 +413,7 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                                     type="number"
                                                     min="0"
                                                     readonly
+                                                    tabindex="-1"
                                                 />
                                                 <span
                                                     class="text-black inline-block mx-3"
@@ -504,6 +462,10 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
                                     </div>
                                 </div>
                             </div>
+                            <the-derived-group-discount
+                                v-if="pricing[index].groupDiscountEnabled"
+                                :price-index="index"
+                            />
                         </div>
                     </div>
                 </div>
@@ -513,11 +475,5 @@ function peekTripDateGroupDiscount(categoryIndex: string | number): void {
         <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
             {{ t('save') }}
         </Button>
-        <the-peek-group-discount-modal
-            @close="toggleDiscountModal = false"
-            :structure="discountData"
-            :toggle="toggleDiscountModal"
-        >
-        </the-peek-group-discount-modal>
     </div>
 </template>

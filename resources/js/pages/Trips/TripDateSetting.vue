@@ -366,7 +366,6 @@ function priceChange(
             otherSellingPrices.push(date.pricing[priceIndex].sellingPrice);
         }
     });
-    console.log(otherSellingPrices);
 
     const firstIndex = otherSellingPrices.findIndex(
         (amount) =>
@@ -1044,6 +1043,7 @@ function priceChange(
                                 type="number"
                                 min="0"
                                 readonly
+                                tabindex="-1"
                             />
                             <span class="text-black inline-block mx-3">
                                 -
@@ -1056,6 +1056,7 @@ function priceChange(
                                 @update:model-value="
                                     calculatePriceDiscount(index)
                                 "
+                                autofocus
                             />
                         </div>
                     </div>
