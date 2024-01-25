@@ -286,7 +286,7 @@ const toggleImageModalItinerary = (index): void => {
                         Section Title</label>
                 </div>
                 <div class="flex-1">
-                    <Input type="url" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
+                    <Input type="url" id="itinerary_title" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
                     <ValidationError :errors="validationTitleErrors.itinerary_title" />
                 </div>
             </div>
@@ -427,9 +427,9 @@ const toggleImageModalItinerary = (index): void => {
                                             Add Gallery</label>
                                     </div>
                                     <div class=" flex-1">
-                                        <SwitchToggle v-model="ItineraryGallery" />
-                                        <div class="rounded-lg mt-4  p-4 cursor-pointer text-center border border-base-30 w-full"
-                                            @click="toggleImageModalItinerary(index)" v-if="ItineraryGallery">
+                                       
+                                        <div class="rounded-lg   p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="toggleImageModalItinerary(index)" >
                                             <span class="inline-block text-center text-primary-100">
                                                 <UploadSvg />
                                             </span>
@@ -440,11 +440,11 @@ const toggleImageModalItinerary = (index): void => {
                                         <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
                                             v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 && ItineraryGallery">
                                             <div v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages"
-                                                :key="index" class="w-[82px] h-[82px] mx-auto relative">
+                                                :key="index" class="w-[82px] group h-[82px] mx-auto relative">
                                                 <img class="rounded-full w-full h-full object-cover"
                                                     :src="selectedImage.path" />
                                                 <button type="button" @click="() => removeSelectedImage(index, imgIndex)"
-                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                    class="bg-white absolute opacity-0 group-hover:opacity-100 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                                     <DeleteSvg />
                                                 </button>
                                             </div>
@@ -543,16 +543,16 @@ const toggleImageModalItinerary = (index): void => {
             <template v-if="images.length > 0">
                 <ul class="flex flex-wrap gap-4 mt-8 ">
                     <li v-for="(image, index) in images" :key="image"
-                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                        <div class=" relative bg-base-20 rounded-lg">
-                            <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30" >
+                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="updateSelectedImages(image, selectedItineraryIndex)">
+                            <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                                 <span class="flex items-center">
                                     <span class="inline-flex items-center">
                                         <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image"
                                             :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
                                             @change="updateSelectedImages(image, selectedItineraryIndex)" />
 
-                                        <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                        <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                     </span>
 
                                 </span>

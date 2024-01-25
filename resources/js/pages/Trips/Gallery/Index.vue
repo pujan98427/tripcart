@@ -263,13 +263,13 @@ function closeModal2() {
                                 class="flex-[0_0_165px]  h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
                                 >
                                 <div class=" relative bg-base-20 rounded-lg">
-                                    <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                                    <div class="absolute -top-[18px] -right-[18px]   z-10">
                                         <span class="flex items-center">
                                             <span class="inline-flex items-center">
                                                 <input class="hidden simple-checkbox1" type="checkbox" :id="image.id + '-' + key
                                                     " :value="image.id" v-model="checkedImages" />
                                                 <label :for="image.id + '-' + key"
-                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                    class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                             </span>
                                         </span>
                                     </div>

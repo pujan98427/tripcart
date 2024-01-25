@@ -923,9 +923,9 @@ const saveNote = (note) => {
         <template v-if="images.length > 0">
             <ul class="flex flex-wrap gap-4 mt-8 ">
                 <li v-for="(image, index) in images" :key="image"
-                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30 cursor-pointer" @click="updateSelectedImages(image)">
                     <div class=" relative bg-base-20 rounded-lg">
-                        <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                        <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
                                     <input type="checkbox" class="hidden simple-checkbox1" :id="image.id" :value="image"
@@ -936,7 +936,7 @@ const saveNote = (note) => {
                                             " @change="updateSelectedImages(image)" />
 
                                     <label :for="image.id"
-                                        class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
+                                        class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer">
 
                                     </label>
                                 </span>
