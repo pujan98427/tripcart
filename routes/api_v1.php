@@ -23,6 +23,7 @@ use App\Http\Controllers\Trip\{ActivityController,
     PriceController,
     TripController,
     TripInfoController};
+use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
 
@@ -130,13 +131,14 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::get('payments/pay/{paymentGatewayType}/{order}', [PaymentController::class, 'pay']);
-    Route::get('payments/success/{paymentGatewayType}', [PaymentController::class, 'success'])->name(
-        'payments.success'
-    );
-    Route::get('payments/cancel/{paymentGatewayType}/{payment}', [PaymentController::class, 'cancel'])->name(
-        'payments.cancel'
-    );
-    Route::get('payments', [PaymentController::class, 'message'])->name('payments.message');
+    Route::get('payments/success/{paymentGatewayType}/{payment}', [PaymentController::class, 'success'])
+        ->name('payments.success');
+    Route::get('payments/cancel/{paymentGatewayType}/{payment}', [PaymentController::class, 'cancel'])
+        ->name('payments.cancel');
+
+    Route::post('payments/book', [PaymentController::class, 'book']);
+
+    Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

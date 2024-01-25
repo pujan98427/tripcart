@@ -23,7 +23,7 @@ abstract class Payment
 
     abstract public function processPayment(): string;
 
-    abstract public function success(array $request): bool;
+    abstract public function success(array $request, PaymentModel $payment): PaymentModel|null;
 
     abstract public function setConfig(): void;
 
@@ -38,7 +38,7 @@ abstract class Payment
      */
     public function getUserCredentials(): array
     {
-        $this->paymentGateway = $this->paymentGatewayRepository->getUserCredentialsByUserIdAType(
+        $this->paymentGateway = $this->paymentGatewayRepository->getUserCredentialsByUserIdAndType(
             auth()->id(),
             $this->paymentGatewayType
         );

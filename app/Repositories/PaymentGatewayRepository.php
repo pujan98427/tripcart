@@ -31,19 +31,33 @@ class PaymentGatewayRepository
     }
 
 
-    public function getUserCredentialsByUserIdAType(int $userId, PaymentGatewayType $type): PaymentGateway
+    public function getUserCredentialsByUserIdAndType(int $userId, PaymentGatewayType $type): PaymentGateway
     {
         /** @var PaymentGateway $paymentGateway */
         $paymentGateway = PaymentGateway::query()
             ->whereHas('credentialFields')
             ->whereHas(
-                'userCredentials', function ($q) use ($userId) {
-                $q->where('user_id', '=', $userId);
-            }
+                'userCredentials',
+                function ($q) use ($userId) {
+                    $q->where('user_id', '=', $userId);
+                }
             )
             ->where('type', '=', $type->value)
             ->first();
 
         return $paymentGateway;
+    }
+
+    public function getUserPaymentGateways(int $userId): Collection
+    {
+        return PaymentGateway::query()
+            ->whereHas(
+                'userCredentials',
+                function ($q) use ($userId) {
+                    $q->where('user_id', '=', $userId);
+                }
+            )
+            ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)
+            ->get();
     }
 }

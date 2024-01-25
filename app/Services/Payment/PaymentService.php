@@ -6,6 +6,7 @@ namespace App\Services\Payment;
 
 use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
+use App\Models\Payment as PaymentModel;
 use App\Payments\Payment;
 
 class PaymentService
@@ -22,22 +23,24 @@ class PaymentService
         $this->payment = app($paymentClass);
     }
 
-    public function processPayment(Booking $order, string $paymentGatewayType): string
-    {
+    public function processPayment(
+        Booking $booking,
+        string $paymentGatewayType
+    ): string {
         $this->setPayment($paymentGatewayType);
-        $this->payment->setBooking($order);
+        $this->payment->setBooking($booking);
 
         return $this->payment->processPayment();
     }
 
-    public function success(string $paymentGatewayType, array $request): bool
+    public function success(string $paymentGatewayType, array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setPayment($paymentGatewayType);
 
-        return $this->payment->success($request);
+        return $this->payment->success($request, $payment);
     }
 
-    public function cancelPayment(string $paymentGatewayType, \App\Models\Payment $payment): bool
+    public function cancelPayment(string $paymentGatewayType, PaymentModel $payment): bool
     {
         $this->setPayment($paymentGatewayType);
         return $this->payment->cancelPayment($payment);

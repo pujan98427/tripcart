@@ -8,7 +8,9 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
+use App\Models\Payment as PaymentModel;
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
 
 class Paypal extends Payment
@@ -31,7 +33,10 @@ class Paypal extends Payment
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
-                    "return_url" => route('payments.success', ['paymentGatewayType' => PaymentGatewayType::PAYPAL]),
+                    "return_url" => route(
+                        'payments.success',
+                        ['paymentGatewayType' => PaymentGatewayType::PAYPAL, 'payment' => $payment->id]
+                    ),
                     "cancel_url" => route(
                         'payments.cancel',
                         ['paymentGatewayType' => PaymentGatewayType::PAYPAL, 'payment' => $payment->id]
@@ -68,7 +73,7 @@ class Paypal extends Payment
         }
     }
 
-    public function success(array $request): bool
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setConfig();
         $this->setProvider();
@@ -79,16 +84,16 @@ class Paypal extends Payment
 
         $response = $this->provider->capturePaymentOrder($request['token']);
 
-        $payment = $this->paymentRepository->getByToken($accessToken['access_token']);
-
         if (isset($response['status'])
             && $response['status'] == 'COMPLETED'
             && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)
         ) {
-            return true;
+            return $payment;
+        } else {
+            Log::error("Payment error for id: $payment->id.");
         }
 
-        return false;
+        return null;
     }
 
     public function setConfig(): void

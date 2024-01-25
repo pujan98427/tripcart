@@ -69,4 +69,9 @@ class UserPaymentGatewayCredentialService
             }
         );
     }
+
+    public function getPaymentGateways(): \Illuminate\Database\Eloquent\Collection
+    {
+        return $this->paymentGatewayRepository->getUserPaymentGateways(auth()->id());
+    }
 }

@@ -9,6 +9,7 @@ use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
+use App\Models\Payment as PaymentModel;
 use Exception;
 use Stripe\Checkout\Session;
 
@@ -42,7 +43,11 @@ class Stripe extends Payment
                 'success_url' => urldecode(
                     route(
                         'payments.success',
-                        ['paymentGatewayType' => PaymentGatewayType::STRIPE, 'session_id' => '{CHECKOUT_SESSION_ID}']
+                        [
+                            'paymentGatewayType' => PaymentGatewayType::STRIPE,
+                            'payment' => $payment->id,
+                            'session_id' => '{CHECKOUT_SESSION_ID}'
+                        ]
                     )
                 ),
                 'cancel_url' => route(
@@ -60,7 +65,7 @@ class Stripe extends Payment
         }
     }
 
-    public function success(array $request): bool
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setConfig();
         \Stripe\Stripe::setApiKey($this->config['secret_key']);
@@ -68,15 +73,13 @@ class Stripe extends Payment
         $sessionId = $request['session_id'];
         $response = Session::retrieve($sessionId);
 
-        $payment = $this->paymentRepository->getByToken($sessionId);
-
         if (isset($response['status'])
             && $response['status'] == 'complete'
             && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)) {
-            return true;
+            return $payment;
         }
 
-        return false;
+        return null;
     }
 
     /**

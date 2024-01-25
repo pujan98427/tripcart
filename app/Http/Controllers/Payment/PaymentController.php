@@ -1,16 +1,18 @@
 <?php
 
-//declare(strict_types = 1);
+declare(strict_types = 1);
 
 namespace App\Http\Controllers\Payment;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
+use Illuminate\View\View;
 
 class PaymentController extends Controller
 {
@@ -18,33 +20,27 @@ class PaymentController extends Controller
     {
     }
 
-    public function pay(string $paymentGatewayType, Booking $order): RedirectResponse
+    public function pay(string $paymentGatewayType, Booking $booking): RedirectResponse
     {
-        if ($order->completedPayment) {
+        if ($booking->completedPayment) {
             return redirect()
                 ->route('payments.message')
                 ->with('error', 'Order has already been completed');
         }
 
-        $redirectLink = $this->paymentService->processPayment($order, $paymentGatewayType);
+        $redirectLink = $this->paymentService->processPayment($booking, $paymentGatewayType);
 
         return redirect()->away($redirectLink);
     }
 
-    public function success(Request $request, string $paymentGatewayType): RedirectResponse
+    public function success(Request $request, string $paymentGatewayType, Payment $payment): View
     {
-        if ($this->paymentService->success($paymentGatewayType, $request->toArray())) {
-            return redirect()
-                ->route('payments.message')
-                ->with('success', 'Transaction complete.');
-        }
+        $paymentDetail = $this->paymentService->success($paymentGatewayType, $request->toArray(), $payment);
 
-        return redirect()
-            ->route('payments.message')
-            ->with('error', 'Something went wrong.');
+        return view('payment.success', ['payment' => $paymentDetail]);
     }
 
-    public function cancel(string $paymentGatewayType, Payment $payment): RedirectResponse
+    public function cancel(string $paymentGatewayType, Payment $payment): View
     {
         $message = 'Something went wrong.';
         if ($payment->booking && $payment->booking->user_id !== auth()->id()) {
@@ -53,15 +49,19 @@ class PaymentController extends Controller
             $message = 'Your payment has been cancelled';
         }
 
-        return redirect()
-            ->route('payments.message')
-            ->with('error', $message);
+        return view('payment.cancel', compact('payment', 'message'));
     }
 
-    public function message(): void
+    public function book(Request $request): JsonResponse
     {
-        dump("Success msg", Session::get('success'));
-        dump("Error error", Session::get('error'));
-        dd("Message page");
+        /** @var Booking $booking */
+        $booking = Booking::query()->create([
+            'user_id' => auth()->id(),
+            'amount' => $request->get('amount'),
+        ]);
+
+        return ApiResponse::success(
+            ['link' => $this->paymentService->processPayment($booking, $request->get('paymentType'))]
+        );
     }
 }
