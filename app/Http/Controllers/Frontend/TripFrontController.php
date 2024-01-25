@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Fronend\TripResource;
+use App\Http\Resources\Frontend\TripResource;
 use App\Models\Agency;
 use App\Models\Trip;
 use App\Models\UserTripInfo;

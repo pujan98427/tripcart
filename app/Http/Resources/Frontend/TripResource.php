@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources\Fronend;
+namespace App\Http\Resources\Frontend;
 
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
@@ -19,7 +19,7 @@ class TripResource extends JsonResource
         $pricing = $this->prices()->where('is_default', 1)->first();
         return [
             'title' => $title,
-            'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
+            'description' => $this->description,
             'itineraries' => $this->itineraries->map(function ($item) {
                 return [
                     'id' => $item->id,
