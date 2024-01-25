@@ -341,7 +341,7 @@ function toggleImageModalMap() {
                                             class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
                                             </button>
-                                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                                 <div
                                                     class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
@@ -401,7 +401,7 @@ function toggleImageModalMap() {
 
                                 </span>
                             </div>
-                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                         <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
                                             <div

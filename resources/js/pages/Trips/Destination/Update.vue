@@ -417,7 +417,7 @@ function closeModal2() {
                                                         <DeleteSvg />
                                                     </button>
                                                     <div
-                                                        class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                        class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                                         <div
                                                             class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
@@ -462,7 +462,7 @@ function closeModal2() {
 
                                             </span>
                                         </div>
-                                        <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                        <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                             <div
                                                 class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 

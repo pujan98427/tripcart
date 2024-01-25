@@ -220,7 +220,7 @@ function closeModal2() {
                                             class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
                                             </button>
-                                            <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                                 <div
                                                     class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
@@ -260,7 +260,7 @@ function closeModal2() {
                     <template v-else>
                         <ul class="flex flex-wrap gap-4 mt-16" v-if="images.length > 0">
                             <li v-for="(image, key) in images" :key="key"
-                                class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                class="flex-[0_0_165px]  h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
                                 >
                                 <div class=" relative bg-base-20 rounded-lg">
                                     <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
@@ -273,7 +273,7 @@ function closeModal2() {
                                             </span>
                                         </span>
                                     </div>
-                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg" @click="toggleModalGallery(image)">
+                                    <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg" @click="toggleModalGallery(image)">
                                         <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
                                             <div

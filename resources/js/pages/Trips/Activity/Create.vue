@@ -272,11 +272,8 @@ function closeModal2() {
                                 placeholder="Activity Name" v-model="formData.name" autofocus />
                             <ValidationError :errors="validationErrors.name" />
                         </div>
-                        <div class="border-b border-base-20 pt-4"></div>
-
-                        <div class="flex gap-8 mt-6">
-                            <div class="space-y-6 flex-1">
-                                <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
+                        <div class="border-b border-base-20 pt-4 mb-6"></div>
+                        <div class="flex flex-col tablet-md:flex-row gap-4 w-full ">
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="email_address" class="text-sm font-semibold text-base-100">URL</label>
                                     </div>
@@ -296,6 +293,9 @@ function closeModal2() {
                                         <ValidationError :errors="validationErrors.slug" />
                                     </div>
                                 </div>
+                        <div class="flex gap-8 mt-6">
+                            <div class="space-y-6 flex-1">
+                             
                                 <div class="max-w-[352px] w-full">
                                     <!-- field  -->
                                     <div class="">
@@ -402,7 +402,7 @@ function closeModal2() {
                                                     class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                                     <DeleteSvg />
                                                 </button>
-                                                <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                                <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                                     <div
                                                         class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
@@ -448,7 +448,7 @@ function closeModal2() {
 
                                         </span>
                                     </div>
-                                    <div class=" before:content-[''] before:block before:pt-[100%] rounded-lg">
+                                    <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
                                         <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
 
                                             <div
