@@ -438,7 +438,7 @@ const toggleImageModalItinerary = (index): void => {
                                             </p>
                                         </div>
                                         <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
-                                            v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 && ItineraryGallery">
+                                            v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 ">
                                             <div v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages"
                                                 :key="index" class="w-[82px] group h-[82px] mx-auto relative">
                                                 <img class="rounded-full w-full h-full object-cover"
@@ -548,9 +548,9 @@ const toggleImageModalItinerary = (index): void => {
                             <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                                 <span class="flex items-center">
                                     <span class="inline-flex items-center">
-                                        <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image"
+                                        <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image.id"
                                             :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
-                                            @change="updateSelectedImages(image, selectedItineraryIndex)" />
+                                            />
 
                                         <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                     </span>
