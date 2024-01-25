@@ -534,8 +534,8 @@ const saveNote = (note) => {
                     <div class="flex items-center">
                         <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
                             }`" readonly />
-                        <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
-                            placeholder="add-trip-slug" :readonly="isReadonly" />
+                        <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" :value="`${generalTrip.slug}/`" v-model="generalTrip.slug"
+                            placeholder="add-trip-slug"  />
                         <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer" :href="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
                             }/${generalTrip.slug}/`" target="_blank">
                             <LinkSvg />

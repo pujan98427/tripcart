@@ -20,7 +20,7 @@ class TripSingleResource extends JsonResource
             'slug' => $this->slug,
             'duration_value_day' => $this->duration_value_day,
             'duration_type' => $this->duration_type,
-            'age_range' => $this->age_range ?? [10, 50],
+            'age_range' => $this->age_range ?? [10, 70],
             'difficulty_level' => [
                 'id' => $this->difficulty_level_id,
                 'slug' => $this->difficulty_level?->slug,
