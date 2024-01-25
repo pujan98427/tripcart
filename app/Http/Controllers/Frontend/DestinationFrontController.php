@@ -56,14 +56,18 @@ class DestinationFrontController extends Controller
                 ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                 ->get();
             $formatted_destinations = DestinationIndexResource::collection($destinations);
-            Log::info($formatted_destinations);
+            foreach ($formatted_destinations as $desttt) {
+                Log::info($desttt);
+            }
             // Cache::put($destination_cache_name, $destinations);
             return view('frontend.destinations.index', ['destinations' => $formatted_destinations, 'breadcrumbs' => $breadcrumbs]);
             // }
         } elseif ($destination_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
-            Log::info($formatted_activities);
+            foreach ($formatted_activities as $actr) {
+                Log::info($actr);
+            }
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
                 ['url' => '#', 'label' => 'Destination'],
