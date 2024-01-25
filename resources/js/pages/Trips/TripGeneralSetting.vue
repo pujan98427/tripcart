@@ -503,57 +503,54 @@ const saveNote = (note) => {
         <div class="  ">
             <div class="flex items-center justify-between">
                 <div class="">
-                        <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                        placeholder="Add trip title" v-model="generalTrip.name" autofocus />
+                    <h2 class="text-xl text-base-90 ">General</h2>
                 </div>
                 <div class="flex items-center justify-end gap-4 ">
-                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                    <Button classes="py-[6px] px-6 " >Publish</Button>
+                    <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
+                    <Button classes="py-[6px] px-6 ">Publish</Button>
                     <span class="text-base-50  border-l border-base-30 pl-4">
                         <HorizontalDotSvg />
                     </span>
-                </div> 
+                </div>
             </div>
-            <div class="border-b border-base-20 pt-4"></div>
-
+            <div class="border-b border-base-20 pt-4 mb-6"></div>
+            <!-- field  -->
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label for="email_address" class="text-sm font-semibold text-base-100">
+                        Section Title</label>
+                </div>
+                <div class="flex-1">
+                    <Input type="url" placeholder="Title goes here..." v-model="generalTrip.name" class="w-full" />
+                    <ValidationError :errors="validationErrors.name" />
+                </div>
+            </div>
+            <!-- field  -->
+            <div class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label for="email_address" class="text-sm font-semibold text-base-100">URL</label>
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center">
+                        <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
+                            }`" readonly />
+                        <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
+                            placeholder="add-trip-slug" :readonly="isReadonly" />
+                        <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer" :href="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
+                            }/${generalTrip.slug}/`" target="_blank">
+                            <LinkSvg />
+                        </a>
+                    </div>
+                    <ValidationError :errors="validationErrors.slug" />
+                </div>
+            </div>
             <div class="flex gap-8 mt-6">
                 <div class="space-y-6 flex-1">
-                     <!-- field  -->
-                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-100">
-                                Section Title</label>
-                        </div>
-                        <div class="flex-1">
-                            <Input type="url" placeholder="Paste your link here..." v-model="generalTrip.video_url"
-                                class="w-full" />
-                            <ValidationError :errors="validationErrors.video_url" />
-                        </div>
-                    </div>
-                    <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label for="email_address" class="text-sm font-semibold text-base-100">URL</label>
-                        </div>
-                        <div class="flex-1">
-                            <div class="flex items-center">
-                                <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
-                                    }`" readonly />
-                                <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]" v-model="generalTrip.slug"
-                                    placeholder="add-trip-slug" :readonly="isReadonly" />
-                                <a class= "inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                    :href="`https://${domain}.${redirectUrl}/${seoData.trip ?? ''
-                                    }/${generalTrip.slug}/`" target="_blank">
-                                    <LinkSvg />
-                                </a>
-                            </div>
-                            <ValidationError :errors="validationErrors.slug" />
-                        </div>
-                    </div>
+
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Duration</label>
                         </div>
                         <div class="">
@@ -574,7 +571,7 @@ const saveNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Age Range</label>
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -590,14 +587,14 @@ const saveNote = (note) => {
 
                     <!-- field  -->
                     <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Destination</label>
                         </div>
                         <div class="flex-1 relative">
                             <button type="button" @click="toggleDropdown"
                                 class="w-full border border-base-20 destinationInput rounded text-left customFocus" :class="generalTrip.destinations.length <= 0
-                                        ? 'p-3'
-                                        : 'p-1'
+                                    ? 'p-3'
+                                    : 'p-1'
                                     ">
                                 <p v-if="generalTrip.destinations.length <= 0" class="text-base-40 text-sm font-normal">
                                     Choose Destination
@@ -623,9 +620,9 @@ const saveNote = (note) => {
                                 class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]">
                                 <div class="" v-for="destination in savedDestinations">
                                     <div class="flex items-center p-4 hover:bg-gray-50 rounded-t-md" :class="destination.child_destinations
-                                            .length > 0
-                                            ? 'border-b border-base-20'
-                                            : ''
+                                        .length > 0
+                                        ? 'border-b border-base-20'
+                                        : ''
                                         ">
                                         <span class="inline-flex items-center">
                                             <input class="hidden simple-checkbox" type="checkbox" v-model="generalTrip.destinations
@@ -640,7 +637,7 @@ const saveNote = (note) => {
                                     </div>
 
                                     <div class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md" v-if="destination.child_destinations
-                                            .length > 0
+                                        .length > 0
                                         " v-for="child in destination.child_destinations">
                                         <span class="flex items-center">
                                             <input class="hidden simple-checkbox" type="checkbox" v-model="generalTrip.destinations
@@ -668,7 +665,7 @@ const saveNote = (note) => {
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Activities</label>
                         </div>
                         <div class="flex-1">
@@ -690,7 +687,7 @@ const saveNote = (note) => {
                     </div>
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">Difficulty Level</label>
                         </div>
                         <div class="flex-1">
@@ -712,7 +709,7 @@ const saveNote = (note) => {
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
                             <label for="email_address" class="text-sm font-semibold text-base-100">
                                 Video URL</label>
                         </div>
@@ -785,7 +782,7 @@ const saveNote = (note) => {
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label for="name" class="text-sm font-semibold text-base-100">
                             Name</label>
                     </div>
@@ -797,7 +794,7 @@ const saveNote = (note) => {
 
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label for="parent_dest" class="text-sm font-semibold text-base-100">
                             Select Parent</label>
                     </div>
@@ -823,7 +820,7 @@ const saveNote = (note) => {
             <div class="space-y-4 mt-8">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label for="email_address" class="text-sm font-semibold text-base-100">
                             Name</label>
                     </div>
@@ -922,13 +919,15 @@ const saveNote = (note) => {
                         <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
-                                    <input type="checkbox" class="hidden simple-checkbox1"   :id="image.id" :value="image" :checked="Array.isArray(generalTrip.selectedImages) &&
-                                        generalTrip.selectedImages
-                                            .map((img) => img.id)
-                                            .includes(image.id)
-                                        " @change="updateSelectedImages(image)" />
+                                    <input type="checkbox" class="hidden simple-checkbox1" :id="image.id" :value="image"
+                                        :checked="Array.isArray(generalTrip.selectedImages) &&
+                                            generalTrip.selectedImages
+                                                .map((img) => img.id)
+                                                .includes(image.id)
+                                            " @change="updateSelectedImages(image)" />
 
-                                    <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
+                                    <label :for="image.id"
+                                        class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
 
                                     </label>
                                 </span>

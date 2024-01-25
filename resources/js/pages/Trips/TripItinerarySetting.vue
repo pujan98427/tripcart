@@ -266,12 +266,9 @@ const toggleImageModalItinerary = (index): void => {
         <form @submit.prevent="saveItineraries">
             <div class="">
                 <div class="flex items-center justify-between ">
-                    <div class="">
-                        <input type="text" id="itinerary_title" ref="itineraryTitle"
-                            class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                            v-model="generalTrip.itinerary_title" autofocus />
-                            
-                        </div>
+                   
+                    <h2 class="text-xl text-base-90 ">Itinerary</h2>
+                       
                         <div class="flex items-center justify-end gap-4 ">
                             <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
                             <Button classes="py-[6px] px-6 " >Publish</Button>
@@ -282,7 +279,18 @@ const toggleImageModalItinerary = (index): void => {
                     </div>
                     <ValidationError :errors="validationTitleErrors.itinerary_title" />
                 <div class="border-b border-base-20 my-4"></div>
-                <div class="" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
+                   <!-- field  -->
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[150px] inline-flex items-center gap-1.5">
+                    <label for="email_address" class="text-sm font-semibold text-base-100">
+                        Section Title</label>
+                </div>
+                <div class="flex-1">
+                    <Input type="url" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
+                    <ValidationError :errors="validationTitleErrors.itinerary_title" />
+                </div>
+            </div>
+                <div class="mt-6" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
                     <div class="flex items-start">
                         <div class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]">
                             <div class="inline-flex items-center gap-1.5">
