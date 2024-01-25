@@ -27,7 +27,7 @@ const singleExtraService = ref([]);
 const useTrip = useTripStore();
 const { extraService, extraServiceWithItems, selectExtraServices } = storeToRefs(useTrip);
 const toast = createToaster();
-const newXtraModal = ref(false);
+const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
 
 watch(
@@ -53,13 +53,6 @@ interface extraServiceItemInterface {
     description?: string;
 }
 
-const addExtraService = (): void => {
-    formData.value.push({
-        title: '',
-        price: '',
-        description: '',
-    });
-};
 
 onMounted(() => {
     fetchExtraService();
@@ -78,6 +71,9 @@ const emits = defineEmits<{
     (event: 'saved', menu: string): void;
 }>();
 
+/*
+*    For edit trip page, to fetch trip with it's extra services
+ */
 const fetchTripExtraService = () => {
     axios
         .get(`/api/v1/trip-extra-service/${routeSlug.value}`)
@@ -91,6 +87,10 @@ const fetchTripExtraService = () => {
         });
 }
 
+/*
+*    For listing of extra services in vue-select
+ */
+
 const fetchExtraService = () => {
     axios
         .get('/api/v1/extra-services-parent')
@@ -103,17 +103,7 @@ const fetchExtraService = () => {
             console.log('Error in fetching extra services');
         });
 };
-const fetchSingleExtraService = (slug) => {
-    axios
-        .get(`/api/v1/single-extra-service/${slug}`)
-        .then((response) => {
-            singleExtraService.value = response.data;
-            console.log('Fetched Successfully');
-        })
-        .catch((error) => {
-            console.log('Error in fetching single extra service');
-        });
-};
+
 const fetchExtraServiceWithItems = (value) => {
     axios
         .get(`/api/v1/extra-services-with-items/${value}`)
@@ -131,48 +121,13 @@ const fetchExtraServiceWithItems = (value) => {
         });
 };
 
-const createExtraService = () => {
-    axios
-        .post('/api/v1/extra-services', {
-            title: formExtraServiceTitle.value.title,
-            serviceItems: formData.value,
-        })
-        .then((response: AxiosResponse) => {
-            newXtraModal.value = false;
-            fetchExtraService();
-            fetchExtraServiceWithItems(selectExtraServices.value);
-            toast.success('Created Successfully');
-        })
-        .catch((error) => {
-            newXtraModal.value = false;
-            toast.error('Error while creating extra service');
-        });
-};
-
-function toggleXtraServicesModal() {
-    addExtraService();
-    newXtraModal.value = !newXtraModal.value;
-}
-
-function editModal(slug) {
-    showEditModal.value = true;
-    fetchSingleExtraService(slug);
-}
 
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     formData.value = [];
-    newXtraModal.value = false;
+    showCreateExtraServiceModal.value = false;
     showEditModal.value = false;
 }
-
-const deleteServiceItem = (index) => {
-    formData.value.splice(index, 1);
-};
-
-const deleteEditServiceItem = (index) => {
-    extraService.value.extra_service_items.splice(index, 1);
-};
 
 const deleteExtraService = (index) => {
     selectExtraServices.value.splice(index, 1)
@@ -184,6 +139,70 @@ const deleteExtraService = (index) => {
     }
 };
 
+/*
+* Create Modal Functions
+ */
+
+function createExtraServiceModal() {
+    addExtraService();
+    showCreateExtraServiceModal.value = !showCreateExtraServiceModal.value;
+}
+
+const createExtraService = () => {
+    axios
+        .post('/api/v1/extra-services', {
+            title: formExtraServiceTitle.value.title,
+            serviceItems: formData.value,
+        })
+        .then((response: AxiosResponse) => {
+            showCreateExtraServiceModal.value = false;
+            fetchExtraService();
+            fetchExtraServiceWithItems(selectExtraServices.value);
+            toast.success('Created Successfully');
+        })
+        .catch((error) => {
+            showCreateExtraServiceModal.value = false;
+            toast.error('Error while creating extra service');
+        });
+};
+
+const addExtraService = (): void => {
+    formData.value.push({
+        title: '',
+        price: '',
+        description: '',
+    });
+};
+
+const deleteServiceItem = (index) => {
+    formData.value.splice(index, 1);
+};
+
+/*
+* Edit Modal Functions
+ */
+
+const fetchSingleExtraService = (slug) => {
+    axios
+        .get(`/api/v1/single-extra-service/${slug}`)
+        .then((response) => {
+            singleExtraService.value = response.data;
+            console.log('Fetched Successfully');
+        })
+        .catch((error) => {
+            console.log('Error in fetching single extra service');
+        });
+};
+
+function editModal(slug) {
+    showEditModal.value = true;
+    fetchSingleExtraService(slug);
+}
+
+const deleteEditServiceItem = (index) => {
+    extraService.value.extra_service_items.splice(index, 1);
+};
+
 const addEditExtraService = (): void => {
     singleExtraService.value.extra_service_items.push({
         title: '',
@@ -191,6 +210,30 @@ const addEditExtraService = (): void => {
         description: '',
     });
 };
+
+/*
+* Update Extra Service
+ */
+const updateExtraService = () => {
+    axios
+        .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
+            title: singleExtraService.value.title,
+            serviceItems: singleExtraService.value.extra_service_items,
+        })
+        .then((response: AxiosResponse) => {
+            showEditModal.value = false;
+            fetchExtraServiceWithItems(selectExtraServices.value);
+            toast.success('Updated Successfully');
+        })
+        .catch((error) => {
+            console.log('error' + error);
+            toast.error('Error while creating extra service');
+        });
+}
+
+/*
+*  Add Extra Service in Trip
+ */
 
 const createTripExtraService = () => {
     if (typeof routeSlug.value == 'undefined') {
@@ -213,23 +256,6 @@ const createTripExtraService = () => {
             toast.success('Failed to create');
         });
 };
-
-const updateExtraService = () => {
-    axios
-        .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
-            title: singleExtraService.value.title,
-            serviceItems: singleExtraService.value.extra_service_items,
-        })
-        .then((response: AxiosResponse) => {
-            showEditModal.value = false;
-            fetchExtraServiceWithItems(selectExtraServices.value);
-            toast.success('Updated Successfully');
-        })
-        .catch((error) => {
-            console.log('error' + error);
-            toast.error('Error while creating extra service');
-        });
-}
 </script>
 <template>
     <div class=" ">
@@ -255,7 +281,7 @@ const updateExtraService = () => {
                     <div class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                         <button type="button"
                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                            @click="toggleXtraServicesModal">
+                            @click="createExtraServiceModal">
                             Add New Services
                         </button>
                     </div>
@@ -331,7 +357,7 @@ const updateExtraService = () => {
             <div class="border-t border-base-20 my-6"></div>
             <Button classes="py-[7px] px-6" type="submit">Save</Button>
         </form>
-        <Modal v-if="newXtraModal" title="Add New Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
+        <Modal v-if="showCreateExtraServiceModal" title="Add New Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
             <form @submit.prevent="createExtraService">
                 <p class="text-base-70 mt-1 text-sm">
                     Add one or more of this extra service. Traveller will be
