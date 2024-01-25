@@ -191,10 +191,7 @@ function closeModal2() {
                                 <ValidationError :errors="validationErrors.name" />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
-
-                            <div class="flex gap-8 mt-6">
-                                <div class="space-y-6 flex-1">
-                                    <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
+                            <div class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="email_address"
                                                 class="text-sm font-semibold text-base-100">URL</label>
@@ -221,7 +218,10 @@ function closeModal2() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="flex gap-8 mt-6" >
+                                <div class="space-y-6 flex-1">
+                                    
+                                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="parentDestinations.length > 0" >
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="email_address" class="text-sm font-semibold text-base-100">
                                                 Select Parent
