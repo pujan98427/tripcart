@@ -755,8 +755,8 @@ const saveNote = (note) => {
                             <div v-for="(
                                     selectedImage, index
                                 ) in generalTrip.selectedImages" :key="index"
-                                class="w-[82px] h-[82px] mx-auto group relative">
-                                <img class="rounded-full w-full  h-full object-cover" :src="selectedImage.path" />
+                                class="w-[82px] h-[58px] mx-auto group relative">
+                                <img class="rounded-md w-full  h-full object-cover" :src="selectedImage.path" />
                                 <button type="button" @click="() => removeSelectedImage(index)"
                                     class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                     <DeleteSvg />

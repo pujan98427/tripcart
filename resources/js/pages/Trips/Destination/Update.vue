@@ -352,8 +352,8 @@ function selectThisImage(image) {
                                         </div>
 
                                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div v-if="selectedImage" class="w-[82px] group h-[82px] mx-auto relative ">
-                                                <img class="rounded-full w-full h-full object-cover"
+                                            <div v-if="selectedImage" class="w-[82px] group h-[58px] mx-auto relative ">
+                                                <img class="rounded-md w-full h-full object-cover"
                                                     :src="selectedImage.path" />
                                                 <button type="button" @click="
                                                     removeImageFromGallery(
@@ -453,12 +453,12 @@ function selectThisImage(image) {
                             <ul class="flex flex-wrap gap-4 mt-8 ">
                                 <li v-for="(image, index) in images" :key="image"
                                     class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30" >
-                                    <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image.id)">
+                                    <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image)">
                                         <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                                             <span class="flex items-center">
                                                 <span class="inline-flex items-center">
 
-                                                    <input type="radio" :id="image.id" :value="image.id"
+                                                    <input type="radio" :id="image.id" :value="image"
                                                         v-model="selectedImage" class="openInput hidden simple-checkbox1" />
 
                                                     <label :for="image.id"

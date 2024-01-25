@@ -440,8 +440,8 @@ const toggleImageModalItinerary = (index): void => {
                                         <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
                                             v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 ">
                                             <div v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages"
-                                                :key="index" class="w-[82px] group h-[82px] mx-auto relative">
-                                                <img class="rounded-full w-full h-full object-cover"
+                                                :key="index" class="w-[82px] group h-[58px] mx-auto relative">
+                                                <img class="rounded-md w-full h-full object-cover"
                                                     :src="selectedImage.path" />
                                                 <button type="button" @click="() => removeSelectedImage(index, imgIndex)"
                                                     class="bg-white absolute opacity-0 group-hover:opacity-100 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">

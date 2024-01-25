@@ -254,8 +254,8 @@ function selectThisImage(image) {
                             </div>
                             <div class="mt-4" >
                                 <div v-if="map.selectedImage"
-                                     class="w-[82px] h-[82px] group mx-auto relative">
-                                    <img class="rounded-full w-full h-full object-cover" :src="map.selectedImage.path"/>
+                                     class="w-[82px] h-[58px] group mx-auto relative">
+                                    <img class="rounded-md w-full h-full object-cover" :src="map.selectedImage.path"/>
                                     <button type="button"
                                             @click="removeImageFromGallery(map.selectedImage.id)"
                                             class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">

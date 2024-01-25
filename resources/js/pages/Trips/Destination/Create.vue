@@ -296,8 +296,8 @@ function selectThisImage(image) {
                                         </div>
 
                                         <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                            <div v-if="selectedImage" class="w-[82px] h-[82px] group mx-auto relative ">
-                                                <img class="rounded-full w-full h-full object-cover"
+                                            <div v-if="selectedImage" class="w-[82px] h-[58px] group mx-auto relative ">
+                                                <img class="rounded-md w-full h-full object-cover"
                                                     :src="selectedImage.path" />
                                                 <button type="button" @click="removeSelectedImage"
                                                     class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
@@ -397,12 +397,12 @@ function selectThisImage(image) {
                                 <ul class="flex flex-wrap gap-4 mt-8 ">
                                     <li v-for="(image, index) in images" :key="image"
                                         class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image.id)">
+                                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image)">
                                             <div class="absolute -top-[18px] -right-[18px]   z-10">
                                                 <span class="flex items-center">
                                                     <span class="inline-flex items-center">
 
-                                                        <input type="radio" :id="image.id" :value="image.id"
+                                                        <input type="radio" :id="image.id" :value="image"
                                                             v-model="selectedImage"
                                                             class="openInput hidden simple-checkbox1" />
 
