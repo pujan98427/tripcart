@@ -512,7 +512,7 @@ const saveNote = (note) => {
                     <span class="text-base-50  border-l border-base-30 pl-4">
                         <HorizontalDotSvg />
                     </span>
-                </div> 
+                </div>
             </div>
             <div class="border-b border-base-20 pt-4"></div>
 
@@ -674,6 +674,9 @@ const saveNote = (note) => {
                         <div class="flex-1">
                             <v-select class="w-full" v-model="generalTrip.activities" :options="activitiesData" clearable
                                 selectOnTab multiple placeholder="select trip activities">
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
                                 <template #list-footer>
                                     <div
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
@@ -696,6 +699,9 @@ const saveNote = (note) => {
                         <div class="flex-1">
                             <v-select class="w-full" v-model="generalTrip.difficulty_level" :options="difficultyLevelsData"
                                 clearable selectOnTab placeholder="Select difficulty level">
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
                                 <template #list-footer>
                                     <div
                                         class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full">
@@ -804,6 +810,9 @@ const saveNote = (note) => {
                     <div class="flex items-center gap-1.5 flex-1">
                         <v-select class="w-full" v-model="destinationFormData.parent_id" :options="parentDestinations"
                             clearable selectOnTab placeholder="__Select Parent Destination__">
+                            <template v-slot:no-options>
+                                <span></span>
+                            </template>
                         </v-select>
                     </div>
                 </div>

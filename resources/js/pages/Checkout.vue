@@ -143,6 +143,9 @@ function showSuccessfulInfo() {
                             <div class=" flex-1">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                             </div>
                         </div>
@@ -162,6 +165,9 @@ function showSuccessfulInfo() {
                             <div class=" flex-1">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                             </div>
                         </div>
@@ -179,17 +185,23 @@ function showSuccessfulInfo() {
                             <div class="space-y-2 flex-[0_1_300px]">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                                 <p class="mt-2 text-base-90">Your hassle-free start to a seamless travel experience.</p>
                             </div>
                             <div class="space-y-2 flex-[0_1_100px]">
 
                                 <strong class="font-semibold ">$199</strong>
-                               
+
                             </div>
                             <div class=" flex-1">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                             </div>
                         </div>
@@ -203,15 +215,18 @@ function showSuccessfulInfo() {
                             <div class="space-y-2 flex-[0_1_100px]">
 
                                 <strong class="font-semibold ">$288 </strong>
-                             
+
                             </div>
                             <div class=" flex-1">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                             </div>
                         </div>
-                       
+
                         <div class="border-b border-base-30 my-6"></div>
                         <div class="flex items-center gap-16 justify-between">
                             <div class="space-y-2 flex-[0_1_300px]">
@@ -225,6 +240,9 @@ function showSuccessfulInfo() {
                             <div class=" flex-1">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                     placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
                                 </v-select>
                             </div>
                         </div>
@@ -236,7 +254,7 @@ function showSuccessfulInfo() {
                             Traveller Details
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
-                        <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller) 
+                        <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller)
                         </h4>
                         <p class="mt-2 text-base-90 text-sm">This traveler will serve as the contact person for this
                             booking.</p>
@@ -284,7 +302,9 @@ function showSuccessfulInfo() {
 
                                     <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
                                         placeholder="Select nationality">
-
+                                        <template v-slot:no-options>
+                                            <span></span>
+                                        </template>
                                     </v-select>
                                 </div>
                             </div>

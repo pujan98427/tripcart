@@ -56,6 +56,9 @@ const paginationDummyLinks = ref([1, 2]);
                             <h1 class="text-5xl">Discover the Hidden Gems</h1>
                             <v-select class="w-full hidden lg:block max-w-[260px]" :options="chooseXtraServices" clearable
                                 selectOnTab placeholder="Sort (Popularity)">
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
                             </v-select>
                         </div>
                         <p class="mt-4">Welcome to the gateway of unforgettable journeys! Discover a curated selection of
