@@ -24,6 +24,9 @@ defineEmits(['update:icon']);
         class="iconList"
         @input="$emit('update:icon', $event.target.value)"
     >
+        <template v-slot:no-options>
+            <span></span>
+        </template>
         <!-- <font-awesome-icon :icon="options" /> -->
         <template #selected-option="option">
             <div class="flex gap-2 items-center">

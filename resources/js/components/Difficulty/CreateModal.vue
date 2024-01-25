@@ -121,6 +121,9 @@ const computeIcon = (label): void => {
                         clearable
                         select-on-tab
                     >
+                        <template v-slot:no-options>
+                            <span></span>
+                        </template>
                         <template #selected-option="option">
                             <div class="flex gap-1.5 items-center">
                                 <component

@@ -50,6 +50,9 @@ function toggleHandler(index) {
             </div>
             <v-select class="w-full block lg:hidden"  :options="navigation" clearable selectOnTab
                 placeholder="Select Departure Dates">
+                <template v-slot:no-options>
+                    <span></span>
+                </template>
             </v-select>
 
             <div class="mt-14 space-y-6 lg:space-y-10">

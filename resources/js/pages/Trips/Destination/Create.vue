@@ -252,6 +252,9 @@ function closeModal2() {
                                             <v-select class="w-full" v-model="formData.parent_id"
                                                 :options="parentDestinations" clearable selectOnTab
                                                 placeholder="Select Parent Destination">
+                                                <template v-slot:no-options>
+                                                    <span></span>
+                                                </template>
                                             </v-select>
                                         </div>
                                     </div>

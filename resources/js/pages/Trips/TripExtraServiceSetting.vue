@@ -243,6 +243,9 @@ const updateExtraService = () => {
         <form @submit.prevent="createTripExtraService">
             <v-select class="w-full max-w-[448px]" :options="extraService" clearable select-on-tab
                 placeholder="Choose Services" multiple v-model="selectExtraServices">
+                <template v-slot:no-options>
+                    <span></span>
+                </template>
                 <template #list-footer>
                     <div class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full">
                         <button type="button"
