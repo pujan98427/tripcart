@@ -360,9 +360,13 @@ function priceChange(
     dateIndex: string | number,
     priceIndex: string | number,
 ): void {
-    const otherSellingPrices: Array<number> = dates.value.map((date) => {
-        return date.pricing[priceIndex].sellingPrice;
+    const otherSellingPrices = [];
+    dates.value.forEach((date) => {
+        if (date.pricing.length > priceIndex) {
+            otherSellingPrices.push(date.pricing[priceIndex].sellingPrice);
+        }
     });
+    console.log(otherSellingPrices);
 
     const firstIndex = otherSellingPrices.findIndex(
         (amount) =>
