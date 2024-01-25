@@ -17,6 +17,5 @@ $domain = env('HOSTING_DOMAIN');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-    Route::get('/{activity}', [ActivityFrontController::class, 'index']);
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
 })->middleware(SubdomainValidation::class);

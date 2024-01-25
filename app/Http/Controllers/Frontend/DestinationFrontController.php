@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Frontend;
 use App\Models\Agency;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexResource;
+use App\Models\TripActivity;
 use App\Models\TripDestination;
 use DB;
 use Illuminate\Support\Facades\Cache;
@@ -56,6 +58,16 @@ class DestinationFrontController extends Controller
             // Cache::put($destination_cache_name, $destinations);
             return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
             // }
+        } elseif ($destination_url === $seo->activity) {
+            $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+            $activities = ActivityIndexResource::collection($activities);
+            $breadcrumbs = [
+                ['url' => '#', 'label' => 'Home'],
+                ['url' => '#', 'label' => 'Destination'],
+                ['url' => '#', 'label' => 'Nepal'],
+                ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+            ];
+            return view('frontend.activities.index', compact('activities', 'breadcrumbs'));
         } else {
             return 404;
         }
