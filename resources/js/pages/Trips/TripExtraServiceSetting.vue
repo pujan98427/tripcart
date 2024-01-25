@@ -177,6 +177,11 @@ const deleteEditServiceItem = (index) => {
 const deleteExtraService = (index) => {
     selectExtraServices.value.splice(index, 1)
     extraServiceWithItems.value.extraServices.splice(index, 1);
+    if (extraServiceWithItems.value.extraServices.length > 0) {
+        showData.value = true;
+    } else {
+        showData.value = false;
+    }
 };
 
 const addEditExtraService = (): void => {
@@ -257,7 +262,7 @@ const updateExtraService = () => {
                 </template>
             </v-select>
             <div
-                class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden" v-if="showData">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
@@ -274,7 +279,7 @@ const updateExtraService = () => {
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="w-full" v-if="showData">
+                    <tbody class="w-full">
                         <tr class="border-b border-light last:border-b-0" v-for="(
                                 service, index
                             ) in extraServiceWithItems.extraServices" :key="index">
