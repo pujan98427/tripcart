@@ -639,12 +639,18 @@ option[disabled]:not([value="null"]) {
 
 }
 
+// .ce-block__content {
+//     max-width: calc(100% - 60px);
+// }
 .ce-block__content {
-    max-width: calc(100% - 60px);
+    max-width: 100%;
 }
 
+// .ce-toolbar__actions.ce-toolbar__actions--opened {
+//     right: 97.8%;
+// }
 .ce-toolbar__actions.ce-toolbar__actions--opened {
-    right: 97.8%;
+    right: 100%;
 }
 
 // .itineraryAccordion .location-icon {

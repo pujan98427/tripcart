@@ -162,15 +162,18 @@ const model = ref([
         class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"
     ></div>
     <aside class="d-menu min-w-[282px] w-[282px] bg-white fixed top-0 z-[9998]">
-        <ul class="py-28 pb-10 d-menu-list mx-4">
-            <template v-for="(item, i) in model" :key="item">
-                <app-menu-item
-                    v-if="!item.separator"
-                    :index="i"
-                    :item="item"
-                ></app-menu-item>
-                <li v-if="item.separator" class="menu-separator"></li>
-            </template>
-        </ul>
+        <div class="h-screen overflow-y-auto small-scroll">
+
+            <ul class="py-28 pb-10 d-menu-list mx-4">
+                <template v-for="(item, i) in model" :key="item">
+                    <app-menu-item
+                        v-if="!item.separator"
+                        :index="i"
+                        :item="item"
+                    ></app-menu-item>
+                    <li v-if="item.separator" class="menu-separator"></li>
+                </template>
+            </ul>
+        </div>
     </aside>
 </template>

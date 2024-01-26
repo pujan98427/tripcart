@@ -102,6 +102,11 @@ const deleteServiceItem = (index,slug= null) => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="updateExtraServiceItem">
+                        <h2 class="text-xl text-base-90">Add New Extra Services</h2>
+                        <subdued>
+                            Add one or more of this extra service. Traveller will be able to selecct one of the option.
+                        </subdued>
+                        <div class="border-t border-base-20 mt-4 mb-10 "></div>
                         <input
                             type="text"
                             class="text-4xl openInput text-base-100 font-medium p-1 w-full"
@@ -111,12 +116,9 @@ const deleteServiceItem = (index,slug= null) => {
                         />
                         <!--                        <ValidationError :errors="extraServiceValidationErrors.title" />-->
                         <!--                       TODO: validation not coming in single line-->
-                        <subdued>
-                            Organize and categorize your listings based on
-                            pricing tiers.
-                        </subdued>
+                       
 
-                        <div class="border-t border-base-20 mb-6 mt-3"></div>
+                        <div class="border-t border-base-20 mb-6 mt-4"></div>
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         >
@@ -166,12 +168,9 @@ const deleteServiceItem = (index,slug= null) => {
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
-                                                <input
-                                                    type="text"
-                                                    class="XtraTitle openInput text-sm font-medium"
-                                                    placeholder="Title here"
-                                                    v-model="service.title"
-                                                />
+                                               
+                                                <textarea v-model="service.title" placeholder="Title here"
+                                                    class="XtraTitle openInput w-full text-sm font-medium p-2"></textarea>
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">

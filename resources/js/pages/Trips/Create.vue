@@ -4,19 +4,10 @@ import Layout from '@/layouts/Layout.vue';
 import TripAside from '@/pages/Trips/nav/TripAside.vue';
 import { useTripStore } from '@/store/useTripStore';
 import axios from 'axios';
-import { computed, ref } from 'vue';
+import { computed, ref, defineAsyncComponent } from 'vue';
 import { onBeforeRouteLeave, useRouter } from 'vue-router';
-import TripDateSetting from './TripDateSetting.vue';
-import TripFaqSetting from './TripFaqSetting.vue';
 import TripGeneralSetting from './TripGeneralSetting.vue';
-import TripIncludesSetting from './TripIncludesSetting.vue';
-import TripInfoSetting from './TripInfoSetting.vue';
-import TripItinerarySetting from './TripItinerarySetting.vue';
-import TripMapSetting from './TripMapSetting.vue';
-import TripOthersSetting from './TripOthersSetting.vue';
-import TripPriceSetting from './TripPriceSetting.vue';
 import GoBackButton from './nav/GoBackButton.vue';
-import ExtraServices from './TripExtraServiceSetting.vue';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);
@@ -28,23 +19,31 @@ const customizeField = computed(() => {
         case 'GeneralSetting':
             return TripGeneralSetting;
         case 'ItinerarySetting':
-            return TripItinerarySetting;
+            return defineAsyncComponent(
+                () => import('./TripItinerarySetting.vue'),
+            );
         case 'IncludesSetting':
-            return TripIncludesSetting;
+            return defineAsyncComponent(
+                () => import('./TripIncludesSetting.vue'),
+            );
         case 'PriceSetting':
-            return TripPriceSetting;
+            return defineAsyncComponent(() => import('./TripPriceSetting.vue'));
         case 'DateSetting':
-            return TripDateSetting;
+            return defineAsyncComponent(() => import('./TripDateSetting.vue'));
         case 'ExtraService':
-            return ExtraServices;
+            return defineAsyncComponent(
+                () => import('./TripExtraServiceSetting.vue'),
+            );
         case 'TripInfoSetting':
-            return TripInfoSetting;
+            return defineAsyncComponent(() => import('./TripInfoSetting.vue'));
         case 'TripMapSetting':
-            return TripMapSetting;
+            return defineAsyncComponent(() => import('./TripMapSetting.vue'));
         case 'TripFaqSetting':
-            return TripFaqSetting;
+            return defineAsyncComponent(() => import('./TripFaqSetting.vue'));
         case 'TripOthersSetting':
-            return TripOthersSetting;
+            return defineAsyncComponent(
+                () => import('./TripOthersSetting.vue'),
+            );
         default:
             return TripGeneralSetting;
     }
@@ -115,9 +114,7 @@ const goBack = (): void => {
                 </div>
             </aside>
             <section class="pl-[298px]">
-                <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto"
-                >
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
@@ -133,22 +130,4 @@ const goBack = (): void => {
             </section>
         </main>
     </Layout>
-
-    <!-- <div class="min-h-full h-auto bg-base-20">
-        <TripTopHeader />
-        <main class="h-auto">
-            <div class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
-            <aside class="w-[265px] fixed top-0 bottom-0 left-0 z-[9999] transition-all duration-300 ease-in-out">
-                <TripAside :active="currentSection" @click="selectedMenu" @toggle-control="toggleProfileControl" />
-            </aside>
-
-            <section class="h-auto transition-all duration-100 ease-in-out pl-[265px]">
-                <div v-if="customizeField" class="transition-all duration-100">
-                    <Transition name="fade">
-                        <component :is="customizeField" @saved="showNextComponent"></component>
-                    </Transition>
-                </div>
-            </section>
-        </main>
-    </div> -->
 </template>
