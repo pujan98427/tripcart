@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('payment_gateway_id')->constrained('payment_gateways');
-            $table->unsignedBigInteger('order_id');
+            $table->foreignId('payment_gateway_id')->constrained('payment_gateways')->cascadeOnDelete();
+            $table->foreignId('booking_id')->constrained('bookings')->cascadeOnDelete();
             $table->string('status');
-            $table->text('token');
+            $table->text('token')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
