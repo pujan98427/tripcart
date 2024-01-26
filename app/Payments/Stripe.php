@@ -44,20 +44,16 @@ class Stripe extends Payment
                     route(
                         'payments.success',
                         [
-                            'paymentGatewayType' => PaymentGatewayType::STRIPE,
                             'payment' => $payment->id,
                             'session_id' => '{CHECKOUT_SESSION_ID}'
                         ]
                     )
                 ),
-                'cancel_url' => route(
-                    'payments.cancel',
-                    ['paymentGatewayType' => PaymentGatewayType::STRIPE, 'payment' => $payment->id]
-                ),
+                'cancel_url' => route('payments.cancel', ['payment' => $payment->id]),
             ]);
 
-            $this->paymentRepository->updateTokenById($payment->id, $session->id);
-            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING);
+            $this->paymentRepository->updateTokenById($payment->id, $session->id, auth()->id());
+            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id());
 
             return $session->url;
         } catch (Exception $exception) {
@@ -75,7 +71,7 @@ class Stripe extends Payment
 
         if (isset($response['status'])
             && $response['status'] == 'complete'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)) {
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())) {
             return $payment;
         }
 

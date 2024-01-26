@@ -130,10 +130,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
 
-    Route::get('payments/pay/{paymentGatewayType}/{order}', [PaymentController::class, 'pay']);
-    Route::get('payments/success/{paymentGatewayType}/{payment}', [PaymentController::class, 'success'])
+    Route::get('payments/pay/{paymentGatewayType}/{booking}', [PaymentController::class, 'pay']);
+    Route::get('payments/success/{payment}', [PaymentController::class, 'success'])
         ->name('payments.success');
-    Route::get('payments/cancel/{paymentGatewayType}/{payment}', [PaymentController::class, 'cancel'])
+    Route::get('payments/cancel/{payment}', [PaymentController::class, 'cancel'])
         ->name('payments.cancel');
 
     Route::post('payments/book', [PaymentController::class, 'book']);

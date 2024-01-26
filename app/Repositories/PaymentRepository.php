@@ -6,7 +6,6 @@ namespace App\Repositories;
 
 use App\Enums\PaymentStatusType;
 use App\Models\Payment;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class PaymentRepository
 {
@@ -18,7 +17,7 @@ class PaymentRepository
         return $payment;
     }
 
-    public function updateStatus(Payment $payment, PaymentStatusType $status): bool
+    public function updateStatus(Payment $payment, PaymentStatusType $status, int $userId): bool
     {
         if ($status === PaymentStatusType::CANCELED && $payment->status == PaymentStatusType::COMPLETED) {
             return false;
@@ -31,24 +30,19 @@ class PaymentRepository
         }
 
         return (bool)Payment::query()
+            ->whereHas('Booking', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
             ->where('id', $payment->id)
             ->update(['status' => $status]);
     }
 
-    public function getByToken(string $token): Payment
-    {
-        $payment = Payment::whereToken($token)->first();
-
-        if (!$payment) {
-            throw new ModelNotFoundException();
-        }
-
-        return $payment;
-    }
-
-    public function updateTokenById(int $paymentId, string $token): bool
+    public function updateTokenById(int $paymentId, string $token, int $userId): bool
     {
         return (bool)Payment::query()
+            ->whereHas('Booking', function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            })
             ->where('id', $paymentId)
             ->update(['token' => $token]);
     }

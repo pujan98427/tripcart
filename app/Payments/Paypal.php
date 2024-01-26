@@ -33,14 +33,8 @@ class Paypal extends Payment
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
-                    "return_url" => route(
-                        'payments.success',
-                        ['paymentGatewayType' => PaymentGatewayType::PAYPAL, 'payment' => $payment->id]
-                    ),
-                    "cancel_url" => route(
-                        'payments.cancel',
-                        ['paymentGatewayType' => PaymentGatewayType::PAYPAL, 'payment' => $payment->id]
-                    ),
+                    "return_url" => route('payments.success', ['payment' => $payment->id]),
+                    "cancel_url" => route('payments.cancel', ['payment' => $payment->id]),
                 ],
                 "purchase_units" => [
                     0 => [
@@ -56,7 +50,7 @@ class Paypal extends Payment
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
                     if ($links['rel'] == 'approve'
-                        && $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING)
+                        && $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id())
                     ) {
                         return $links['href'];
                     }
@@ -86,7 +80,7 @@ class Paypal extends Payment
 
         if (isset($response['status'])
             && $response['status'] == 'COMPLETED'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED)
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())
         ) {
             return $payment;
         } else {
