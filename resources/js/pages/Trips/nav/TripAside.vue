@@ -93,13 +93,13 @@ const activeTab = computed(() => {
 </script>
 
 <template>
-    <ul class="">
-        <template v-for="(menu, index) in asideMenus" :key="index">
-            <TripAsideItems
-                :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-10' : ''"
-                @click="showProfileMenu(menu.event, index)">
-                    <component :is="menu.icon"></component>
-            </TripAsideItems>
-        </template>
-    </ul>
+        <ul >
+            <template v-for="(menu, index) in asideMenus" :key="index">
+                <TripAsideItems
+                    :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-10' : ''"
+                    @click="showProfileMenu(menu.event, index)">
+                        <component :is="menu.icon"></component>
+                </TripAsideItems>
+            </template>
+        </ul>
 </template>

@@ -412,8 +412,9 @@ const createTripExtraService = () => {
                                 <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
-                                        <input type="text" class="XtraTitle openInput text-sm font-medium"
-                                            placeholder="Title here" v-model="service.title" />
+                                        <!-- <input type="text" class=""
+                                            placeholder="Title here" v-model="service.title" /> -->
+                                        <textarea v-model="service.title" placeholder="Title here" class="XtraTitle openInput w-full text-sm font-medium p-2"></textarea>
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
