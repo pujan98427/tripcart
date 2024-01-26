@@ -625,7 +625,10 @@ option[disabled]:not([value="null"]) {
     @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply text-sm font-medium border-b border-base-20 p-4;
+        @apply text-sm font-medium  p-4;
+        &:not(:last-child){
+            @apply border-b border-base-20;
+        }
     }
 }
 
