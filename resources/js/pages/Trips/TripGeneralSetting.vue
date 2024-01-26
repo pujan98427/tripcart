@@ -548,7 +548,7 @@ function updateSlugDirectly(slug: string): void {
                 </div>
                 <div class="flex-1">
                     <Input
-                        type="url"
+                        type="string"
                         placeholder="Title goes here..."
                         v-model="generalTrip.name"
                         class="w-full"
