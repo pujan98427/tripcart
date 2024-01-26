@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripPrice extends Model
 {
@@ -24,8 +24,8 @@ class TripPrice extends Model
         'has_group_discount',
     ];
 
-    public function groupDiscounts(): HasMany
+    public function discountable(): MorphMany
     {
-        return $this->hasMany(TripPriceGroup::class);
+        return $this->morphMany(TripGroupDiscount::class);
     }
 }

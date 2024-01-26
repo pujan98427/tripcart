@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripDatePrice;
+use App\Models\TripGroupDiscount;
+use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 
@@ -36,13 +39,18 @@ class DateController extends Controller
 
         $trip->save();
 
+        $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
+            return [$category->slug => $category->id];
+        })
+            ->all();
+
         foreach ($request->dates as $date) {
-            TripDate::create([
+            $tripDate = TripDate::create([
                 'trip_id' => $trip->id,
                 'starting_at' => $date['startingDate'],
                 'total_pax' => $date['totalPax'],
-                'selling_price' => $date['sellingPrice'],
-                'selling_type' => $date['sellingType'],
+                'cutoff_time' => $request->bufferTime,
+                'cutoff_type' => $request->bufferDuration,
                 'repeat_enabled' => $date['enableRepeat'],
                 'repeats' => json_encode([
                     'in' => $date['repeatIn'],
@@ -50,6 +58,35 @@ class DateController extends Controller
                 ]),
                 'repeat_ends_at' => $date['repeatUntil']
             ]);
+
+            foreach ($date['pricing'] as $price) {
+                if (!array_key_exists($price['for'], $categoryArray)) {
+                    continue;
+                }
+
+                $tripDatePrice = TripDatePrice::create([
+                    'trip_date_id' => $tripDate->id,
+                    'trip_price_category_id' => $categoryArray[$price['for']],
+                    'selling_price' => $price['sellingPrice'],
+                    'selling_type' => $price['sellingType'],
+                    'crossed_price' => $price['crossedPrice'],
+                    'has_group_discount' => $price['isSellingPriceChanged']
+                ]);
+
+                if (!$price['isSellingPriceChanged']) {
+                    continue;
+                }
+
+                foreach ($price['discounts'] as $discount) {
+                    TripGroupDiscount::create([
+                        'discountable_type' => TripDatePrice::class,
+                        'discountable_id' => $tripDatePrice->id,
+                        'min_person' => $discount['min'],
+                        'max_person' => $discount['max'],
+                        'price' => $discount['amount']
+                    ]);
+                }
+            }
         }
 
         return ApiResponse::created('Created successfully');
