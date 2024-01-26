@@ -414,7 +414,7 @@ const createTripExtraService = () => {
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                         <!-- <input type="text" class=""
                                             placeholder="Title here" v-model="service.title" /> -->
-                                        <textarea v-model="service.title" placeholder="Title here" class="XtraTitle openInput w-full text-sm font-medium p-2"></textarea>
+                                        <textarea v-model="service.title" placeholder="Title here" class="XtraTitle openInput w-full text-sm font-medium "></textarea>
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
@@ -427,7 +427,7 @@ const createTripExtraService = () => {
                                     </td>
                                     <td class="px-6 py-4">
                                         <span
-                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                            class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                             @click="deleteServiceItem(index)">
                                             <DeleteSvg />
                                             <span
@@ -491,7 +491,7 @@ const createTripExtraService = () => {
                                 <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
-                                        <input type="text" class="XtraTitle openInput text-sm font-medium"
+                                        <input type="text" class="XtraTitle openInput text-sm font-medium pt-5"
                                             placeholder="Title here" v-model="service.title" />
                                     </td>
 

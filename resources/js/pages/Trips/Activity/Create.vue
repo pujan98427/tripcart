@@ -258,7 +258,7 @@ function closeModal2() {
     ErrorModal.value = false;
 }
 function selectThisImage(image) {
-    selectedImage.value=image;
+    selectedImage.value = image;
 }
 </script>
 
@@ -277,28 +277,26 @@ function selectThisImage(image) {
                         </div>
                         <div class="border-b border-base-20 pt-4 mb-6"></div>
                         <div class="flex flex-col tablet-md:flex-row gap-4 w-full ">
-                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-100">URL</label>
-                                    </div>
-                                    <div class="flex-1">
-                                        <div class="flex items-center">
-                                            <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
-                                                    }/`" readonly />
-                                            <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                v-model="formData.slug" />
-                                            <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                :href="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
-                                                    }/${formData.slug}/`" target="_blank">
-                                                <LinkSvg />
-                                            </a>
-                                        </div>
-                                        <ValidationError :errors="validationErrors.slug" />
-                                    </div>
+                            <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">URL</label>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center">
+                                    <Input type="url" class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]" :value="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
+                                        }/`" readonly />
+                                    <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                        v-model="formData.slug" />
+                                    <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer" :href="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
+                                        }/${formData.slug}/`" target="_blank">
+                                        <LinkSvg />
+                                    </a>
                                 </div>
+                                <ValidationError :errors="validationErrors.slug" />
+                            </div>
+                        </div>
                         <div class="flex gap-8 mt-6">
                             <div class="space-y-6 flex-1">
-                             
+
                                 <div class="max-w-[352px] w-full">
                                     <!-- field  -->
                                     <div class="">
@@ -338,8 +336,7 @@ function selectThisImage(image) {
 
                                     <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
                                         <div v-if="selectedImage" class="w-[82px] h-[58px] group mx-auto relative ">
-                                            <img class="rounded-md w-full h-full object-cover"
-                                                :src="selectedImage.path" />
+                                            <img class="rounded-md w-full h-full object-cover" :src="selectedImage.path" />
                                             <button type="button" @click="
                                                 removeSelectedImageActivity(
                                                     selectedImage.id,
@@ -436,7 +433,8 @@ function selectThisImage(image) {
                     <template v-if="images.length > 0">
                         <ul class="flex flex-wrap gap-4 mt-8 ">
                             <li v-for="(image, index) in images" :key="image"
-                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30" @click="selectThisImage(image)">
+                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
+                                @click="selectThisImage(image)">
                                 <div class=" relative bg-base-20 rounded-lg">
                                     <div class="absolute -top-[18px] -right-[18px]   z-10">
                                         <span class="flex items-center">
@@ -473,23 +471,23 @@ function selectThisImage(image) {
 
                 </Modal>
                 <template v-for="(errors, index, position) in validationErrors.images">
-                            <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'"
-                                :max-width="'max-w-[444px]'">
+                    <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'"
+                        :max-width="'max-w-[444px]'">
 
-                                <div class="text-center">
-                                    <span
-                                        class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                                        <DeleteAlertSvg />
-                                    </span>
-                                    <ul class="mt-6 space-y-3 inline-block">
-                                        <li class="" v-for="error in errors" :key="error">
-                                            <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
-                                        </li>
+                        <div class="text-center">
+                            <span
+                                class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
+                                <DeleteAlertSvg />
+                            </span>
+                            <ul class="mt-6 space-y-3 inline-block">
+                                <li class="" v-for="error in errors" :key="error">
+                                    <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
+                                </li>
 
-                                    </ul>
-                                </div>
-                            </Modal>
-                    </template>
+                            </ul>
+                        </div>
+                    </Modal>
+                </template>
             </section>
         </main>
     </Layout>
@@ -552,4 +550,5 @@ function selectThisImage(image) {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
-}</style>
+}
+</style>

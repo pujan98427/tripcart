@@ -625,11 +625,17 @@ option[disabled]:not([value="null"]) {
     @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply text-sm font-medium border-b border-base-20 p-4;
+        @apply text-sm font-medium  p-4;
+        &:not(:last-child){
+            @apply border-b border-base-20;
+        }
     }
 }
 
 // block editor css
+.codex-editor{
+    z-index: 9999;
+}
 .codex-editor__redactor {
     padding-bottom: 0 !important;
 }
@@ -670,13 +676,11 @@ option[disabled]:not([value="null"]) {
 // }
 
 .iconList ul {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1em;
+    @apply grid grid-cols-12 gap-1;
     @extend .small-scroll;
 
     li {
-        font-size: 1.5em;
+        @apply text-base w-full text-center;
     }
 }
 

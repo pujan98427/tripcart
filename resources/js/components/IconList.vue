@@ -49,7 +49,7 @@ defineEmits(['update:icon']);
 .iconList .vs__dropdown-menu {
 
     li {
-        @apply  border-b-0 px-4 py-2 text-center;
+        @apply  border-b-0 p-1 text-center;
     }
 }
 </style>

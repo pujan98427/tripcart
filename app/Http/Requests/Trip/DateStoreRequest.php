@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Enums\SellingType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,8 +28,15 @@ class DateStoreRequest extends FormRequest
             'bufferTime' => ['nullable', 'integer', 'min:0', 'max:23'],
             'dates.*.startingDate' => ['required', 'date_format:Y-m-d', 'after:yesterday'],
             'dates.*.totalPax' => ['nullable', 'integer'],
-            'dates.*.sellingPrice' => ['nullable', 'string'],
-            'dates.*.sellingType' => ['nullable', 'string'],
+            'dates.*.pricing' => ['required', 'array'],
+            'dates.*.pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
+            'dates.*.pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
+            'dates.*.pricing.*.for' => ['required', 'string'],
+            'dates.*.pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
+            'dates.*.pricing.*.isSellingPriceChanged' => ['required', 'boolean'],
+            'dates.*.pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
+            'dates.*.pricing.*.discounts.*.max' => ['nullable', 'integer', 'min:2'],
+            'dates.*.pricing.*.discounts.*.amount' => ['nullable', 'numeric', 'min:0'],
             'dates.*.enableRepeat' => ['required', 'boolean'],
             'dates.*.repeatIn' => ['nullable', 'string'],
             'dates.*.repeatSpecific' => ['nullable', 'array'],
@@ -36,15 +44,22 @@ class DateStoreRequest extends FormRequest
         ];
     }
 
-    public function attributes()
+    public function attributes(): array
     {
         return [
             'bufferDuration' => 'buffer duration',
             'bufferTime' => 'buffer time',
             'dates.*.startingDate' => 'starting date',
             'dates.*.totalPax' => 'no of pax',
-            'dates.*.sellingPrice' => 'selling price',
-            'dates.*.sellingType' => 'selling type',
+            'dates.*.pricing' => 'pricing',
+            'dates.*.pricing.*.sellingPrice' => 'selling price',
+            'dates.*.pricing.*.sellingType' => 'selling type',
+            'dates.*.pricing.*.for' => 'price category',
+            'dates.*.pricing.*.crossedPrice' => 'crossed price',
+            'dates.*.pricing.*.isSellingPriceChanged' => 'discount changed',
+            'dates.*.pricing.*.discounts.*.min' => 'minimum number of person',
+            'dates.*.pricing.*.discounts.*.max' => 'maximum number of person',
+            'dates.*.pricing.*.discounts.*.amount' => 'amount',
             'dates.*.enableRepeat' => 'enable repeat',
             'dates.*.repeatIn' => 'repeat in',
             'dates.*.repeatSpecific' => 'week',

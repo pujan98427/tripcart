@@ -10,15 +10,13 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('trip_price_groups', function (Blueprint $table) {
+        Schema::create('trip_group_discounts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('trip_price_id');
+            $table->morphs('discountable');
             $table->integer('min_person')->default(1);
             $table->integer('max_person')->nullable();
             $table->string('price')->nullable();
             $table->timestamps();
-
-            $table->foreign('trip_price_id')->references('id')->on('trip_prices')->onDelete('cascade');
         });
     }
 

@@ -28,7 +28,7 @@ class SeoController extends Controller
             ],[
             'trip' => $request->trip,
             'destination' => $request->destination,
-            'activity' => $request->trip,
+            'activity' => $request->activity,
             'is_breadcrumb_enabled' => $request->is_breadcrumb_enabled ? 1 : 0,
             'breadcrumb_separator' => $request->breadcrumb_separator,
             'homepage_label' => $request->homepage_label,

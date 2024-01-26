@@ -134,7 +134,17 @@ const cancelModal = () => {
                                     <td
                                         class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                      {{ service.title }}
+                                        <router-link
+                                            class="inline-block relative hoverElement text-base-100 hover:text-primary-100 cursor-pointer"
+                                            :to="{
+                                                name: 'trip-extra-services-edit',
+                                                params: {
+                                                    slug: service.slug,
+                                                },
+                                            }"
+                                        >
+                                            {{ service.title }}
+                                        </router-link>
                                     </td>
 
                                     <td

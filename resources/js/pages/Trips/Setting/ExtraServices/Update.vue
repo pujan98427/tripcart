@@ -170,7 +170,7 @@ const deleteServiceItem = (index,slug= null) => {
                                             >
                                                
                                                 <textarea v-model="service.title" placeholder="Title here"
-                                                    class="XtraTitle openInput w-full text-sm font-medium p-2"></textarea>
+                                                    class="XtraTitle openInput w-full text-sm font-medium pt-5"></textarea>
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">

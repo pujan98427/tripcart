@@ -7,10 +7,9 @@ use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
-use App\Models\TripPriceGroup;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use App\Models\TripGroupDiscount;
 
 class PriceController extends Controller
 {
@@ -21,14 +20,15 @@ class PriceController extends Controller
             ->first();
 
         if (!$trip) {
-            return ApiResponse::error([],'Trip not found');
+            return ApiResponse::error([], 'Trip not found');
         }
 
         $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();
-        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug','is_default'])->mapWithKeys(function ($category) {
+
+        $categoryDefaultValue = TripPriceCategory::get(['id', 'slug', 'is_default'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->is_default];
         })
             ->all();
@@ -40,7 +40,7 @@ class PriceController extends Controller
             $tripPrice = TripPrice::create([
                 'trip_id' => $trip->id,
                 'trip_price_category_id' => $categoryArray[$price['for']],
-                'is_default'=>$categoryDefaultValue[$price['for']],
+                'is_default' => $categoryDefaultValue[$price['for']],
                 'selling_price' => $price['sellingPrice'],
                 'selling_type' => $price['sellingType'],
                 'crossed_price' => $price['crossedPrice'],
@@ -51,8 +51,9 @@ class PriceController extends Controller
 
             if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
                 foreach ($price['discounts'] as $discount) {
-                    TripPriceGroup::create([
-                        'trip_price_id' => $tripPrice->id,
+                    TripGroupDiscount::create([
+                        'discountable_type' => TripPrice::class,
+                        'discountable_id' => $tripPrice->id,
                         'min_person' => $discount['min'],
                         'max_person' => $discount['max'],
                         'price' => $discount['amount']

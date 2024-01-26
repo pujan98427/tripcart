@@ -5,6 +5,7 @@ import RadioToggle from '@/components/RadioToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import {useTripStore} from '@/store/useTripStore';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
@@ -21,7 +22,7 @@ const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = use
 const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
 
 const toast = createToaster();
-
+const ErrorModal = ref(false);
 const tripStore = useTripStore();
 const {map} = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
@@ -124,6 +125,7 @@ const uploadInGalleryMap = (): void => {
         toast.success('Image uploaded successfully');
     }).catch(error => {
         validationError.value.image = error.response.data.errors
+        ErrorModal.value = true;
         toast.error('Unable to upload images');
     });
 }
@@ -156,6 +158,10 @@ function toggleImageModalMap() {
 }
 function selectThisImage(image) {
     map.value.selectedImage=image;
+}
+function closeModal2() {
+    document.body.classList.remove('overflow-hidden');
+    ErrorModal.value = false;
 }
 </script>
 <template>
@@ -361,20 +367,7 @@ function selectThisImage(image) {
                                     </li>
                             </ul>
                         </template>
-                      
-
-                        
-                            <span
-                                class="text-alert-red text-sm flex items-start my-2"
-                                v-for="(errors, index, position) in validationError.image" :key="index"
-                            >
-                                <span v-for="error in errors" :key="error">
-                                    <span class="inline-block mr-2 align-middle">
-                                         <ErrorSvg/>
-                                    </span>
-                                     {{ error }}
-                                </span>
-                            </span>
+                     
                        
                     </div>
                 </div>
@@ -432,5 +425,82 @@ function selectThisImage(image) {
             </template>
 
         </Modal>
+        <template v-for="(errors, index, position) in validationError.image">
+        <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
+
+            <div class="text-center">
+                <span
+                    class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
+                    <DeleteAlertSvg />
+                </span>
+                <ul class="mt-6 space-y-3 inline-block">
+                    <li class="" v-for="error in errors" :key="error">
+                        <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
+                    </li>
+
+                </ul>
+            </div>
+        </Modal>
+    </template>
     </div>
 </template>
+<style scoped>
+.pulse-primary {
+    -webkit-animation: pulse-shadow-primary 1.5s infinite;
+}
+
+@keyframes pulse-shadow-primary {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #F3FAFA;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #E9F5F5;
+    }
+}
+
+.pulse-alert {
+    -webkit-animation: pulse-shadow-alert 1.5s infinite;
+}
+
+
+@keyframes pulse-shadow-alert {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #fef2f2;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #fee2e2;
+    }
+}
+</style>
