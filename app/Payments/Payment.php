@@ -74,9 +74,9 @@ abstract class Payment
         return $this->paymentRepository->create($paymentData);
     }
 
-    public function cancelPayment(PaymentModel $payment): bool
+    public function cancelPayment(PaymentModel $payment, int $userId): bool
     {
-        return $this->paymentRepository->updateStatus($payment, PaymentStatusType::CANCELED);
+        return $this->paymentRepository->updateStatus($payment, PaymentStatusType::CANCELED, $userId);
     }
 
     public function setPaymentGatewayType(PaymentGatewayType $paymentGatewayType): void

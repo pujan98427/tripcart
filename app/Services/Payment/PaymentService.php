@@ -33,16 +33,16 @@ class PaymentService
         return $this->payment->processPayment();
     }
 
-    public function success(string $paymentGatewayType, array $request, PaymentModel $payment): PaymentModel|null
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
-        $this->setPayment($paymentGatewayType);
+        $this->setPayment($payment->paymentGateway->type->value);
 
         return $this->payment->success($request, $payment);
     }
 
-    public function cancelPayment(string $paymentGatewayType, PaymentModel $payment): bool
+    public function cancelPayment(PaymentModel $payment): bool
     {
-        $this->setPayment($paymentGatewayType);
-        return $this->payment->cancelPayment($payment);
+        $this->setPayment($payment->paymentGateway->type->value);
+        return $this->payment->cancelPayment($payment, auth()->id());
     }
 }

@@ -10,7 +10,6 @@ use App\Models\Payment;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -20,32 +19,19 @@ class PaymentController extends Controller
     {
     }
 
-    public function pay(string $paymentGatewayType, Booking $booking): RedirectResponse
+    public function success(Request $request, Payment $payment): View
     {
-        if ($booking->completedPayment) {
-            return redirect()
-                ->route('payments.message')
-                ->with('error', 'Order has already been completed');
-        }
-
-        $redirectLink = $this->paymentService->processPayment($booking, $paymentGatewayType);
-
-        return redirect()->away($redirectLink);
-    }
-
-    public function success(Request $request, string $paymentGatewayType, Payment $payment): View
-    {
-        $paymentDetail = $this->paymentService->success($paymentGatewayType, $request->toArray(), $payment);
+        $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         return view('payment.success', ['payment' => $paymentDetail]);
     }
 
-    public function cancel(string $paymentGatewayType, Payment $payment): View
+    public function cancel(Payment $payment): View
     {
         $message = 'Something went wrong.';
         if ($payment->booking && $payment->booking->user_id !== auth()->id()) {
             $message = 'Your are not allowed to cancel this payment';
-        } elseif ($this->paymentService->cancelPayment($paymentGatewayType, $payment)) {
+        } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
         }
 
@@ -54,6 +40,7 @@ class PaymentController extends Controller
 
     public function book(Request $request): JsonResponse
     {
+        // Remove this code after booking has been created in frontend
         /** @var Booking $booking */
         $booking = Booking::query()->create([
             'user_id' => auth()->id(),
