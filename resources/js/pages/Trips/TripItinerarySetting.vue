@@ -243,7 +243,7 @@ const removeSelectedImage = (itiIndex, imgIndex): void => {
 const updateSelectedImages = (image, itiIndex): void => {
     const imageId = image.id;
     if (itinerariesList.value[itiIndex].selectedImages.map(img => img.id).includes(imageId)) {
-        itinerariesList.value[itiIndex].selectedImages = generalTrip.value.selectedImages.filter(sImg => sImg.id !== imageId);
+        itinerariesList.value[itiIndex].selectedImages = itinerariesList.value[itiIndex].selectedImages.filter(sImg => sImg.id !== imageId);
     } else {
         itinerariesList.value[itiIndex].selectedImages.push(image);
     }
