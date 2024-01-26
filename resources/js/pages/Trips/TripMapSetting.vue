@@ -154,7 +154,9 @@ function toggleImageModalMap() {
     validationError.value.image = [];
     toggleImageModal();
 }
-
+function selectThisImage(image) {
+    map.value.selectedImage=image;
+}
 </script>
 <template>
     <div class="">
@@ -164,8 +166,8 @@ function toggleImageModalMap() {
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-xl text-base-90 ">Map</h2>
                         <div class="flex items-center justify-end gap-4 ">
-                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
                             <Button classes="py-[6px] px-6 " >Publish</Button>
+                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
                             <span class="text-base-50  border-l border-base-30 pl-4">
                                 <HorizontalDotSvg />
                             </span>
@@ -252,11 +254,11 @@ function toggleImageModalMap() {
                             </div>
                             <div class="mt-4" >
                                 <div v-if="map.selectedImage"
-                                     class="w-[82px] h-[82px]  mx-auto relative">
-                                    <img class="rounded-full w-full h-full object-cover" :src="map.selectedImage.path"/>
+                                     class="w-[82px] h-[58px] group mx-auto relative">
+                                    <img class="rounded-md w-full h-full object-cover" :src="map.selectedImage.path"/>
                                     <button type="button"
                                             @click="removeImageFromGallery(map.selectedImage.id)"
-                                            class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                            class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                         <DeleteSvg/>
                                     </button>
                                 </div>
@@ -387,8 +389,8 @@ function toggleImageModalMap() {
                 <ul class="flex flex-wrap gap-4 mt-8 ">
                     <li v-for="(image, index) in images" :key="image"
                         class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                        <div class=" relative bg-base-20 rounded-lg">
-                            <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image)">
+                            <div class="absolute -top-[18px] -right-[18px]   z-10">
                                 <span class="flex items-center">
                                     <span class="inline-flex items-center">
                                         <!-- <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image"
@@ -396,7 +398,7 @@ function toggleImageModalMap() {
                                             @change="updateSelectedImages(image, selectedItineraryIndex)" /> -->
                                             <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage" class="openInput hidden simple-checkbox1"/>
 
-                                        <label :for="image.id" class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                        <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                     </span>
 
                                 </span>

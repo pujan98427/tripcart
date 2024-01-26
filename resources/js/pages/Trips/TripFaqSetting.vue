@@ -128,8 +128,8 @@ function saveDescription(index: number | string, data: object): void {
         <div class=" flex items-center justify-between mb-4">
             <h2 class="text-xl text-base-90 ">{{ t('title') }}</h2>
             <div class="flex items-center justify-end gap-4 ">
+                <Button classes="py-[6px] px-6 " >Publish</Button>
                     <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                    <Button classes="py-[6px] px-6 " >Publish</Button>
                     <span class="text-base-50  border-l border-base-30 pl-4">
                         <HorizontalDotSvg />
                     </span>

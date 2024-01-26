@@ -407,6 +407,7 @@ const createDestination = (): void => {
             destinationFormData.value = [];
             getParentAndChildDestinations();
             fetchParentDestinations();
+            generalTrip.value.destinations.push(response.data.data.label);
             toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
@@ -428,7 +429,8 @@ const createActivity = (): void => {
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
-            getActivities();
+            activitiesData.value.push(response.data.data);
+            generalTrip.value.activities.push(response.data.data);
             toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
@@ -506,8 +508,8 @@ const saveNote = (note) => {
                     <h2 class="text-xl text-base-90 ">General</h2>
                 </div>
                 <div class="flex items-center justify-end gap-4 ">
-                    <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
                     <Button classes="py-[6px] px-6 ">Publish</Button>
+                    <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
                     <span class="text-base-50  border-l border-base-30 pl-4">
                         <HorizontalDotSvg />
                     </span>
@@ -754,10 +756,10 @@ const saveNote = (note) => {
                             <div v-for="(
                                     selectedImage, index
                                 ) in generalTrip.selectedImages" :key="index"
-                                class="w-[82px] h-[82px] mx-auto relative">
-                                <img class="rounded-full w-full h-full object-cover" :src="selectedImage.path" />
+                                class="w-[82px] h-[58px] mx-auto group relative">
+                                <img class="rounded-md w-full  h-full object-cover" :src="selectedImage.path" />
                                 <button type="button" @click="() => removeSelectedImage(index)"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                    class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                     <DeleteSvg />
                                 </button>
                             </div>
@@ -923,9 +925,9 @@ const saveNote = (note) => {
         <template v-if="images.length > 0">
             <ul class="flex flex-wrap gap-4 mt-8 ">
                 <li v-for="(image, index) in images" :key="image"
-                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                    class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30 cursor-pointer" @click="updateSelectedImages(image)">
                     <div class=" relative bg-base-20 rounded-lg">
-                        <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                        <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
                                     <input type="checkbox" class="hidden simple-checkbox1" :id="image.id" :value="image"
@@ -936,7 +938,7 @@ const saveNote = (note) => {
                                             " @change="updateSelectedImages(image)" />
 
                                     <label :for="image.id"
-                                        class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer">
+                                        class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer">
 
                                     </label>
                                 </span>

@@ -257,6 +257,9 @@ function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
+function selectThisImage(image) {
+    selectedImage.value=image;
+}
 </script>
 
 <template>
@@ -334,15 +337,15 @@ function closeModal2() {
                                     </div>
 
                                     <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
-                                        <div v-if="selectedImage" class="w-[82px] h-[82px] mx-auto relative w-full">
-                                            <img class="rounded-full w-full h-full object-cover"
+                                        <div v-if="selectedImage" class="w-[82px] h-[58px] group mx-auto relative ">
+                                            <img class="rounded-md w-full h-full object-cover"
                                                 :src="selectedImage.path" />
                                             <button type="button" @click="
                                                 removeSelectedImageActivity(
                                                     selectedImage.id,
                                                 )
                                                 "
-                                                class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                                class="bg-white opacity-0 group-hover:opacity-100 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
                                                 <DeleteSvg />
                                             </button>
                                         </div>
@@ -433,9 +436,9 @@ function closeModal2() {
                     <template v-if="images.length > 0">
                         <ul class="flex flex-wrap gap-4 mt-8 ">
                             <li v-for="(image, index) in images" :key="image"
-                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                                class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30" @click="selectThisImage(image)">
                                 <div class=" relative bg-base-20 rounded-lg">
-                                    <div class="absolute  w-full p-4 z-10 flex items-center justify-between">
+                                    <div class="absolute -top-[18px] -right-[18px]   z-10">
                                         <span class="flex items-center">
                                             <span class="inline-flex items-center">
 
@@ -443,7 +446,7 @@ function closeModal2() {
                                                     class="openInput hidden simple-checkbox1" />
 
                                                 <label :for="image.id"
-                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                    class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
                                             </span>
 
                                         </span>

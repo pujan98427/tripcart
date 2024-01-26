@@ -36,7 +36,7 @@ function populateGroupDiscountField(): void {
                     dateIndex: dateIndex,
                     priceIndex: priceIndex,
                     sellingPrice: price.sellingPrice,
-                    maxPax: price.maxPax,
+                    maxPax: date.totalPax,
                     discounts: price.discounts,
                 });
             }
@@ -69,7 +69,9 @@ function reupdateDiscounts(
     );
 
     if (currentMax <= 0) {
-        groupDiscounts.value[priceIndex].discounts.length = discountIndex ?? 1;
+        groupDiscounts.value[priceIndex].discounts.length = discountIndex
+            ? discountIndex
+            : 1;
     }
 
     let priceMaxPax = Number(groupDiscounts.value[priceIndex].maxPax);
