@@ -32,7 +32,7 @@ class DateStoreRequest extends FormRequest
             'dates.*.pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
             'dates.*.pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
             'dates.*.pricing.*.for' => ['required', 'string'],
-            'dates.*.pricing.*.crossedPrice' => ['required', 'numeric', 'min:0'],
+            'dates.*.pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
             'dates.*.pricing.*.isSellingPriceChanged' => ['required', 'boolean'],
             'dates.*.pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
             'dates.*.pricing.*.discounts.*.max' => ['nullable', 'integer', 'min:2'],
