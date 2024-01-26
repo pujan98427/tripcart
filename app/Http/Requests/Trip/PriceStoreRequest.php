@@ -26,7 +26,7 @@ class PriceStoreRequest extends FormRequest
         return [
             'pricing.*.for' => ['required', 'string'],
             'pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
-            'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::PER_PERSON->value, SellingType::PER_GROUP->value)],
+            'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
             'pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
             'pricing.*.minPax' => ['required', 'integer', 'min:1'],
             'pricing.*.maxPax' => ['nullable'],
