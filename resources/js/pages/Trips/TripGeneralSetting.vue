@@ -809,7 +809,7 @@ function closeModal2() {
         </Button>
     </form>
 
-    <Modal v-if="newDestinationModal" title="Add New Destinations" :max-height="'max-height-auto'" @closeModal="closeModal">
+    <Modal v-if="newDestinationModal" :overflow-true="'overflow-y-hidden'" title="Add New Destinations" :max-height="'max-height-auto'" @closeModal="closeModal">
         <form @submit.prevent="createDestination">
             <div class="mt-4 border-t border-base-20"></div>
             <div class="space-y-4 mt-8">
@@ -874,7 +874,7 @@ function closeModal2() {
         </form>
     </Modal>
     <!-- Difficulty Modal -->
-    <Modal v-if="newDifficultyModal" title="Add New Difficulty" :max-height="'max-height-auto'" @close-modal="closeModal">
+    <Modal v-if="newDifficultyModal" title="Add New Difficulty" :overflow-true="'overflow-y-hidden'" :max-height="'max-height-auto'" @close-modal="closeModal">
         <DifficultyCreateModal @save-modal="saveDifficulty" @close-modal="closeModal"></DifficultyCreateModal>
     </Modal>
 
