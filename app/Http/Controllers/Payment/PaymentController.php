@@ -10,7 +10,6 @@ use App\Models\Payment;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -18,19 +17,6 @@ class PaymentController extends Controller
 {
     public function __construct(private readonly PaymentService $paymentService)
     {
-    }
-
-    public function pay(string $paymentGatewayType, Booking $booking): RedirectResponse
-    {
-        if ($booking->completedPayment) {
-            return redirect()
-                ->route('payments.message')
-                ->with('error', 'Order has already been completed');
-        }
-
-        $redirectLink = $this->paymentService->processPayment($booking, $paymentGatewayType);
-
-        return redirect()->away($redirectLink);
     }
 
     public function success(Request $request, Payment $payment): View
