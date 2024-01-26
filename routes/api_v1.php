@@ -6,13 +6,13 @@ use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\Payment\PaymentController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -22,10 +22,9 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
+use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
-use App\Models\ExtraService;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -130,6 +129,16 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
+
+    Route::get('payments/pay/{paymentGatewayType}/{order}', [PaymentController::class, 'pay']);
+    Route::get('payments/success/{paymentGatewayType}/{payment}', [PaymentController::class, 'success'])
+        ->name('payments.success');
+    Route::get('payments/cancel/{paymentGatewayType}/{payment}', [PaymentController::class, 'cancel'])
+        ->name('payments.cancel');
+
+    Route::post('payments/book', [PaymentController::class, 'book']);
+
+    Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
