@@ -49,6 +49,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         is_active: '1',
         images: [],
         selectedImages: [],
+        other_info:'',
         bufferTime: {
             time: '',
             duration: '',
@@ -213,6 +214,7 @@ export const useTripStore = defineStore('useTripStore', () => {
             is_active: '1',
             images: [],
             selectedImages: [],
+            other_info:''
         };
         itinerariesList.value = [
             {

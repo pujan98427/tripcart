@@ -207,8 +207,20 @@ class TripController extends Controller
             'extraServices' => ExtraService::query()
                 ->select(['title', 'slug'])
                 ->where('user_id', auth()->id())
-                ->whereIn('id',$extraServiceId )
+                ->whereIn('id', $extraServiceId)
                 ->get()
         ], 'Fetched successfully');
+    }
+
+    public function storeOtherInfo(Request $request, string $slug)
+    {
+        $request->validate(['other_info' => 'nullable']);
+        $trip = Trip::whereUserId(auth()->id())->whereSlug($slug)->first();
+        if ($trip) {
+            $trip->update(['other_info' => $request->other_info]);
+            return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
+        } else {
+            return ApiResponse::error([], 'Trip not found');
+        }
     }
 }

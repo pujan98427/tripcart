@@ -33,6 +33,7 @@ class Trip extends Model
         'buffer_time',
         'user_id',
         'difficulty_level_id',
+        'other_info',
         'initial_factory'
     ];
 

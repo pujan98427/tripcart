@@ -12,7 +12,8 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{ActivityController,
+use App\Http\Controllers\Trip\{
+    ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -22,7 +23,8 @@ use App\Http\Controllers\Trip\{ActivityController,
     MapController,
     PriceController,
     TripController,
-    TripInfoController};
+    TripInfoController
+};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
+    Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('trips', TripController::class)->except('show');
