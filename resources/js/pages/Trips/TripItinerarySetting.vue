@@ -6,6 +6,7 @@ import ValidationError from '@/components/ValidationError.vue';
 import { useTripStore } from '@/store/useTripStore';
 import AddSvg from '@/svgs/AddSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
 import { createToaster } from '@/toast';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
@@ -31,6 +32,7 @@ const { itinerariesList, generalTrip } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
+const ErrorModal = ref(false);
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -227,6 +229,7 @@ const uploadInGalleryItinerary = () => {
         toast.success('Image uploaded successfully');
     }).catch(error => {
         validationErrors.value.images = error.response.data.errors
+        ErrorModal.value = true;
         toast.error('Unable to upload images');
     });
 }
@@ -258,6 +261,11 @@ const toggleImageModalItinerary = (index): void => {
     validationErrors.value.images = [];
     toggleImageModal();
     selectedItineraryIndex.value = index;
+}
+
+function closeModal2() {
+    document.body.classList.remove('overflow-hidden');
+    ErrorModal.value = false;
 }
 </script>
 
@@ -576,6 +584,83 @@ const toggleImageModalItinerary = (index): void => {
             </template>
 
         </Modal>
+        <template v-for="(errors, index, position) in validationErrors.images">
+        <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
+
+            <div class="text-center">
+                <span
+                    class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
+                    <DeleteAlertSvg />
+                </span>
+                <ul class="mt-6 space-y-3 inline-block">
+                    <li class="" v-for="error in errors" :key="error">
+                        <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
+                    </li>
+
+                </ul>
+            </div>
+        </Modal>
+    </template>
     </div>
 </template>
 
+<style scoped>
+.pulse-primary {
+    -webkit-animation: pulse-shadow-primary 1.5s infinite;
+}
+
+@keyframes pulse-shadow-primary {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #F3FAFA;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #E9F5F5;
+    }
+}
+
+.pulse-alert {
+    -webkit-animation: pulse-shadow-alert 1.5s infinite;
+}
+
+
+@keyframes pulse-shadow-alert {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #fef2f2;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #fee2e2;
+    }
+}
+</style>

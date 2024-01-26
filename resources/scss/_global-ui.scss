@@ -630,6 +630,9 @@ option[disabled]:not([value="null"]) {
 }
 
 // block editor css
+.codex-editor{
+    z-index: 9999;
+}
 .codex-editor__redactor {
     padding-bottom: 0 !important;
 }
