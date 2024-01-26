@@ -670,13 +670,11 @@ option[disabled]:not([value="null"]) {
 // }
 
 .iconList ul {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1em;
+    @apply grid grid-cols-12 gap-1;
     @extend .small-scroll;
 
     li {
-        font-size: 1.5em;
+        @apply text-base w-full text-center;
     }
 }
 

@@ -427,7 +427,7 @@ const createTripExtraService = () => {
                                     </td>
                                     <td class="px-6 py-4">
                                         <span
-                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                            class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                             @click="deleteServiceItem(index)">
                                             <DeleteSvg />
                                             <span

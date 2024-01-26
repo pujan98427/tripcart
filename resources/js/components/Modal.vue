@@ -1,4 +1,5 @@
 <script setup >
+import { computed } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 const props = defineProps({
     title: {
@@ -14,6 +15,11 @@ const props = defineProps({
         type: String,
         default:'',
         required: false,
+    },
+    overflowTrue: {
+        type: String,
+        default:'',
+        required: false,
     }
 });
 const emits = defineEmits(["closeModal"]);
@@ -21,6 +27,7 @@ const emits = defineEmits(["closeModal"]);
 const close = () => {
     return emits("closeModal");
 };
+
 </script>
 
 <template>
@@ -28,13 +35,12 @@ const close = () => {
         <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
             <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-300 ease-in-out"
                 @click.prevent="close"></div>
-            <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)] overflow-y-auto "
-            :class="props.maxWidth=='' ? 'max-w-[824px]' : props.maxWidth
-            ">
+            <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)]  "
+            :class="[props.maxWidth == '' ? 'max-w-[824px]' : props.maxWidth, props.overflowTrue=='' ? 'overflow-y-auto' : props.maxWidth]">
                 <div class="bg-white relative rounded-2xl p-8 " 
                     :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
                     >
-                    <h3 class="text-3xl" v-if="props.title">
+                    <h3 class="text-xl" v-if="props.title">
                         {{ props.title }}
                     </h3>
                     <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" @click.prevent="close"
