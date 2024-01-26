@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\ResourceCollection;
+
+class DestinationIndexCollection extends ResourceCollection
+{
+    /**
+     * Transform the resource collection into an array.
+     *
+     * @return array<int|string, mixed>
+     */
+    public function toArray(Request $request)
+    {
+        return $this->collection->map(function ($destination) {
+            return [
+                'id' => $destination->id,
+                'name' => $destination->name,
+                'slug' => $destination->slug,
+                'user_id' => $destination->user_id,
+                'parent_destination' => $destination->parent_destination,
+                'trips_count' => $destination->trips_count,
+                'image' => $destination->image ? $this->getFullImagePathWithUser($destination->image, $destination->user_id) : null,
+                'image_title' => $destination->image_title,
+                'image_caption' => $destination->image_caption
+            ];
+        });
+    }
+
+    public function getFullImagePathWithUser($imageName, $userId)
+    {
+        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+        if (file_exists($imagePath)) {
+            return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
+        }
+        return "";
+    }
+}

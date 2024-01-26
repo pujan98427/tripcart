@@ -6,6 +6,7 @@ use App\Models\Agency;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
+use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\DestinationIndexResource;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -55,26 +56,20 @@ class DestinationFrontController extends Controller
                 )
                 ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                 ->get();
-            $formatted_destinations = DestinationIndexResource::collection($destinations);
-            foreach ($formatted_destinations as $desttt) {
-                Log::info($desttt);
-            }
+            $formatted_destinations = new DestinationIndexCollection($destinations);
             // Cache::put($destination_cache_name, $destinations);
-            return view('frontend.destinations.index', ['destinations' => $formatted_destinations, 'breadcrumbs' => $breadcrumbs]);
+            return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs]);
             // }
         } elseif ($destination_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
-            foreach ($formatted_activities as $actr) {
-                Log::info($actr);
-            }
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
                 ['url' => '#', 'label' => 'Destination'],
                 ['url' => '#', 'label' => 'Nepal'],
                 ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
             ];
-            return view('frontend.activities.index', ['activities' => $formatted_activities, 'breadcrumbs' => $breadcrumbs]);
+            return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs]);
         } else {
             return 404;
         }
@@ -123,13 +118,13 @@ class DestinationFrontController extends Controller
             )
             ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
             ->get();
-        $destinations = DestinationIndexResource::collection($destinations);
+        $formatted_destinations = new DestinationIndexCollection($destinations);
         $breadcrumbs = [
             ['url' => '#', 'label' => 'Home'],
             ['url' => '#', 'label' => 'Destination'],
             ['url' => '#', 'label' => 'Nepal'],
             ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
         ];
-        return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
+        return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs]);
     }
 }

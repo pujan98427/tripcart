@@ -64,9 +64,9 @@ Trip Details
         @foreach ($activities as $activity)
         <div class="relative group overflow-hidden">
             <figure>
-                @if ($activity->image)
-                <img src="{{ $activity->image }}" title="{{ $activity->image_caption }}"
-                    alt="{{ $activity->image_title }}" class="rounded-lg">
+                @if ($activity['image'])
+                <img src="{{ $activity['image'] }}" title="{{ $activity['image_caption'] }}"
+                    alt="{{ $activity['image_title'] }}" class="rounded-lg">
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
@@ -74,11 +74,11 @@ Trip Details
             <div class="absolute bottom-0 text-center left-0 right-0  ">
                 <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                     <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                        <h3 class="text-2xl text-white"><a href="" class="hover:text-primary-100">{{ $activity->name
+                        <h3 class="text-2xl text-white"><a href="" class="hover:text-primary-100">{{ $activity['name']
                                 }}</a> </h3>
-                        @if ($activity->trips_count>0)
+                        @if ($activity['trips_count']>0)
                         <p class=" text-white mt-2 text-lg">
-                            {{ $activity->trips_count }} tours
+                            {{ $activity['trips_count'] }} tours
                         </p>
                         @endif
                     </div>
@@ -96,19 +96,19 @@ Trip Details
         <div
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure>
-                @if ($activity->image)
-                <img src="{{ $activity->image }}" title="{{ $activity->image_caption }}"
-                    alt="{{ $activity->image_title }}" class="rounded-lg">
+                @if ($activity['image'])
+                <img src="{{ $activity['image'] }}" title="{{ $activity['image_caption'] }}"
+                    alt="{{ $activity['image_title'] }}" class="rounded-lg">
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
             </figure>
             <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
-                <h3 class="text-xl text-white"><a href="" class="hover:text-primary-100">{{ $activity->name
+                <h3 class="text-xl text-white"><a href="" class="hover:text-primary-100">{{ $activity['name']
                         }}</a> </h3>
-                @if ($activity->trips_count>0)
+                @if ($activity['trips_count']>0)
                 <p class=" text-white mt-2 text-lg">
-                    {{ $activity->trips_count }} tours
+                    {{ $activity['trips_count'] }} tours
                 </p>
                 @endif
             </div>
@@ -116,11 +116,11 @@ Trip Details
                 <div class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                     <div
                         class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                        <h3 class="text-xl  text-white"><a href="" class="hover:text-primary-100">{{ $activity->name
+                        <h3 class="text-xl  text-white"><a href="" class="hover:text-primary-100">{{ $activity['name']
                                 }}</a> </h3>
-                        @if ($activity->trips_count>0)
+                        @if ($activity['trips_count']>0)
                         <p class=" text-white mt-2 text-lg">
-                            {{ $activity->trips_count }} tours
+                            {{ $activity['trips_count'] }} tours
                         </p>
                         @endif
                         <button class="py-[7px] px-6 mt-4">View All Tours</button>
