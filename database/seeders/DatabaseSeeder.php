@@ -32,6 +32,13 @@ class DatabaseSeeder extends Seeder
             TripMap::factory()->count(10)->create();
             $this->call([TripActivityTripPivotSeeder::class, TripDestinationTripPivotSeeder::class]);
         }
-        $this->call([GlobalTripMetaSeeder::class, TripInfoSeeder::class, TravelCategorySeeder::class, TripMealSeeder::class]);
+        $this->call([
+            GlobalTripMetaSeeder::class,
+            TripInfoSeeder::class,
+            TravelCategorySeeder::class,
+            TripMealSeeder::class,
+            PaymentGatewaySeeder::class,
+            PaymentGatewayCredentialFieldSeeder::class
+        ]);
     }
 }
