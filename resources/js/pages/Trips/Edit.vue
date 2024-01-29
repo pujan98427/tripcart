@@ -115,9 +115,7 @@ const goBack = (): void => {
                 </div>
             </aside>
             <section class="pl-[298px]">
-                <div
-                    class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto"
-                >
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
@@ -133,22 +131,4 @@ const goBack = (): void => {
             </section>
         </main>
     </Layout>
-
-    <!-- <div class="min-h-full h-auto bg-base-20">
-        <TripTopHeader />
-        <main class="h-auto">
-            <div class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
-            <aside class="w-[265px] fixed top-0 bottom-0 left-0 z-[9999] transition-all duration-300 ease-in-out">
-                <TripAside :active="currentSection" @click="selectedMenu" @toggle-control="toggleProfileControl" />
-            </aside>
-
-            <section class="h-auto transition-all duration-100 ease-in-out pl-[265px]">
-                <div v-if="customizeField" class="transition-all duration-100">
-                    <Transition name="fade">
-                        <component :is="customizeField" @saved="showNextComponent"></component>
-                    </Transition>
-                </div>
-            </section>
-        </main>
-    </div> -->
 </template>
