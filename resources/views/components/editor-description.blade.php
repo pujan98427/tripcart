@@ -2,7 +2,7 @@
     'content'=>''
 ])
 
-<div class="space-y-4">
+<div class="space-y-4 editor-content">
     @if ($content !== "" && $content !== '""' && $content !== null && $content !=='null')
         @php
             $decodedContent = json_decode($content);
