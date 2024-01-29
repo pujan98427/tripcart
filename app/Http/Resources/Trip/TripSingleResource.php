@@ -37,7 +37,7 @@ class TripSingleResource extends JsonResource
             'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
             'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
-            'other_info'=>$this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
+            'other_info' => $this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
             'selectedImages' => $this->galleries ? $this->galleries()->get()->map((function ($image) {
                 return [
                     'id' => $image->id,
@@ -50,7 +50,7 @@ class TripSingleResource extends JsonResource
 
     private function bufferTimeGenerator(): array
     {
-        $bufferTimeDecoded = json_decode($this->bufferTime);
+        $bufferTimeDecoded = json_decode($this->buffer_time);
 
         if (!$bufferTimeDecoded) {
             return [
@@ -60,8 +60,8 @@ class TripSingleResource extends JsonResource
         }
 
         return [
-            'time' => array_key_exists('time', $bufferTimeDecoded) ? $bufferTimeDecoded['time'] : null,
-            'duration' => array_key_exists('duration', $bufferTimeDecoded) ? $bufferTimeDecoded['duration'] : 'day',
+            'time' => property_exists($bufferTimeDecoded, 'time',) ? $bufferTimeDecoded->time : null,
+            'duration' => property_exists($bufferTimeDecoded, 'duration') ? $bufferTimeDecoded->duration : 'day',
         ];
     }
 }
