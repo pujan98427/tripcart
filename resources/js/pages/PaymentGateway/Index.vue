@@ -11,10 +11,36 @@ import Modal from '@/components/Modal.vue';
 import Input from '@/components/Input.vue';
 import Editor from '@/components/Editor.vue';
 import SearchField from '@/components/SearchField.vue';
+import ValidationError from '@/components/ValidationError.vue';
+
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const router = useRouter();
 const loading = ref(true);
+
+interface RequestPaymentGatewayInterface {
+    name: string | null,
+    website: string | null,
+    message: object,
+}
+
+const formData = ref<RequestPaymentGatewayInterface>({
+    name: null,
+    website: null,
+    message: null
+});
+
+interface ValidationErrorsInterface {
+    name: Array<string>;
+    website: Array<string>;
+    message: Array<string>;
+}
+
+const validationErrors = ref<ValidationErrorsInterface>({
+    name: [],
+    website: [],
+    message: []
+});
 
 onMounted(() => {
     fetchPaymentGateways();
@@ -31,19 +57,49 @@ const fetchPaymentGateways = (): void => {
             toast.error(error.response.data.message);
         });
 };
+const sendRequestPayment = (): void => {
+    console.log('formData.message', formData.value.message);
+    axios
+        .post(`/api/v1/payment-gateways/send-request`, { ...formData.value })
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+            formData.value = {
+                name: null,
+                website: null,
+                message: null
+            };
+            validationErrors.value = {
+                name: [],
+                website: [],
+                message: []
+            };
+            closeModal();
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status !== 422) {
+                toast.error(error.response.data.message);
+            }
+            if (error.response?.status === 422) {
+                validationErrors.value = error.response.data.errors;
+            }
+        });
+}
 
 const navigation = ref([
     { label: 'Payment', href: '#', current: true },
     { label: 'Reviews', href: '#', current: false },
-    { label: 'Email', href: '#', current: false },
+    { label: 'Email', href: '#', current: false }
 ]);
+
 function toggleHandler(index) {
     navigation.value.forEach((item) => {
         item.current = false;
     });
     navigation.value[index].current = true;
 }
+
 const requestPaymentGateway = ref(false);
+
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     requestPaymentGateway.value = false;
@@ -60,24 +116,25 @@ function closeModal() {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center  mb-6">
                         <h1 class="text-3xl">Connect Apps</h1>
-                        <SearchField class="max-w-[320px]"/>
+                        <SearchField class="max-w-[320px]" />
                     </div>
                     <div class="border-b border-gray-200">
-                        <nav class="-mb-px flex space-x-5" aria-label="Tabs">
+                        <nav aria-label="Tabs" class="-mb-px flex space-x-5">
                             <button v-for="(item, index) in navigation" :key="item.label"
-                                :class="[item.current ? 'border-primary-100 text-primary-100' : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50', 'inline-flex items-center border-b  px-3 py-3 text-sm font-medium']"
-                                @click="toggleHandler(index)" :aria-current="item.current ? 'page' : undefined">{{
+                                    :aria-current="item.current ? 'page' : undefined"
+                                    :class="[item.current ? 'border-primary-100 text-primary-100' : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50', 'inline-flex items-center border-b  px-3 py-3 text-sm font-medium']"
+                                    @click="toggleHandler(index)">{{
                                     item.label }}
                             </button>
                         </nav>
                     </div>
                     <template v-for="(item, index) in navigation" :key="item.label">
-                        <div class="" v-for="(paymentGateway, index) in paymentGateways.data" :key="index"
-                            v-if="item.current">
+                        <div v-for="(paymentGateway, index) in paymentGateways.data" v-if="item.current" :key="index"
+                             class="">
                             <div class=" flex  items-center py-4">
                                 <div class="flex gap-4 flex-1">
                                     <figure>
-                                        <img class="rounded-8" :src="`/images/${paymentGateway.name}.png`" alt="" />
+                                        <img :src="`/images/${paymentGateway.name}.png`" alt="" class="rounded-8" />
                                     </figure>
                                     <div class="">
                                         <h3 class="text-base-100 text-lg ">
@@ -101,75 +158,67 @@ function closeModal() {
                                     </router-link>
                                 </div>
                             </div>
-                            <div class="border-t border-base-30 " v-if="index !== paymentGateways.data.length - 1"></div>
+                            <div v-if="index !== paymentGateways.data.length - 1" class="border-t border-base-30 "></div>
                         </div>
                     </template>
                     <div class="py-14 bg-primary-10 mt-8 px-4 rounded-2xl">
                         <div class="max-w-[768px] mx-auto text-center">
                             <h3 class="text-xl font-semibold">Can’t find the payment gateway you are looking for?</h3>
-                            <p class="text-base-90 mt-2">Upgrade your payment experience now! Contact our support team today
+                            <p class="text-base-90 mt-2">Upgrade your payment experience now! Contact our support team
+                                today
                                 to initiate the integration process and elevate your payment capabilities!</p>
-                            <Button class="py-[7px] px-6  mt-8" @click="requestPaymentGateway = true">Request Payment Gateway</Button>
+                            <Button class="py-[7px] px-6  mt-8" @click="requestPaymentGateway = true">Request Payment
+                                Gateway
+                            </Button>
 
                         </div>
                     </div>
 
                 </div>
             </section>
-            <Modal title="Request Payment Gateway Integration " @closeModal="closeModal" v-if="requestPaymentGateway">
+            <Modal v-if="requestPaymentGateway" title="Request Payment Gateway Integration " @closeModal="closeModal">
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6">
-                        <!-- field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">
-                                    App’s Name</label>
-                            </div>
-                            <div class="flex-1">
-                                <Input type="text" placeholder="Payment gateway name" class="w-full"
-                                     />
-                            </div>
+                    <!-- field -->
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100" for="email_address">
+                                App’s Name</label>
                         </div>
-                        <!-- field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">
-                                    App’s Website</label>
-                            </div>
-                            <div class="flex-1">
-                                <Input type="text" placeholder="Payment gateway website" class="w-full"
-                                     />
-                            </div>
+                        <div class="flex-1">
+                            <Input v-model="formData.name" class="w-full" placeholder="Payment gateway name" type="text" />
+                            <ValidationError :errors="validationErrors.name" />
                         </div>
-                        <div class="border-b border-base-30 "></div>
-                        <!-- field -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">
-                                    App’s Website</label>
-                            </div>
-                            <div class="flex-1">
-                                <Input type="text" placeholder="Payment gateway name" class="w-full"
-                                     />
-                            </div>
+                    </div>
+                    <!-- field -->
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100" for="email_address">
+                                App’s Website</label>
                         </div>
+                        <div class="flex-1">
+                            <Input v-model="formData.website" class="w-full" placeholder="Payment gateway website" type="text" />
+                            <ValidationError :errors="validationErrors.website" />
+                        </div>
+                    </div>
+                    <div class="border-b border-base-30 "></div>
+                    <div class="">
+                        <div class=" inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100" for="email_address">
+                                Message
+                            </label>
+                        </div>
+                        <div class="mt-4 min-h-[115px]">
+                            <textarea v-model="formData.message" class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                                      placeholder="Enter Message"/>
+                            <ValidationError :errors="validationErrors.message" />
+                        </div>
+                    </div>
+                    <div class="border-b border-base-30 "></div>
+                    <div class="flex gap-4">
+                        <Button class="px-6 py-2" type="button" @click="sendRequestPayment"> Send</Button>
+                    </div>
 
-                        <!-- field -->
-                        <div class="">
-                            <div class=" inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">
-                                    Message
-                                </label>
-                            </div>
-                            <div class="mt-4 min-h-[115px]">
-                                <Editor  />
-                            </div>
-                        </div>
-                        <div class="border-b border-base-30 "></div>
-                        <div class="flex gap-4">
-                            <Button type="submit" class="px-6 py-2"> Send</Button>
-                        </div>
-                   
                 </form>
             </Modal>
         </main>
