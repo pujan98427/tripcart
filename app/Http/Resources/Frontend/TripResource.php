@@ -46,6 +46,14 @@ class TripResource extends JsonResource
                 'iframe' => $this->map->iframe,
                 'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
+            'galleries' => $this->galleries->map(function ($item) {
+                return [
+                    'id' => $item->id,
+                    'image' => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $this->user_id) : null,
+                    'image_title' => $item->title,
+                    'image_caption' => $item->caption
+                ];
+            }),
         ];
     }
 }
