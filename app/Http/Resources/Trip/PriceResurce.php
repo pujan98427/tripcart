@@ -18,7 +18,7 @@ class PriceResurce extends JsonResource
     {
         return [
             'for' => $this->provisionPriceCategory(),
-            'sellingPrice' => $this->selling_price,
+            'sellingPrice' => $this->selling_price ? (int)$this->selling_price : null,
             'sellingType' => $this->selling_type,
             'crossedPrice' => $this->crossed_price,
             'minPax' => $this->min_pax,
