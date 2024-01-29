@@ -39,9 +39,11 @@ watch(
         );
     }, 600),
 );
+
 /*
 *       Create Extra Service Modal Interfaces
- */
+*/
+
 interface ExtraServiceInterface {
     title: string;
 }
@@ -97,7 +99,8 @@ const emits = defineEmits<{
 
 /*
 *    For edit trip page, to fetch trip with it's extra services
- */
+*/
+
 const fetchTripExtraService = () => {
     axios
         .get(`/api/v1/trip-extra-service/${routeSlug.value}`)
@@ -113,7 +116,7 @@ const fetchTripExtraService = () => {
 
 /*
 *    For listing of extra services in vue-select
- */
+*/
 
 const fetchExtraService = () => {
     axios
@@ -167,7 +170,7 @@ const deleteExtraService = (index) => {
 
 /*
 * Create Modal Functions
- */
+*/
 
 function createExtraServiceModal() {
     addExtraService();
@@ -229,7 +232,7 @@ const deleteServiceItem = (index) => {
 
 /*
 * Edit Modal Functions
- */
+*/
 
 const fetchSingleExtraService = (slug) => {
     axios
@@ -262,7 +265,7 @@ const addEditExtraService = (): void => {
 
 /*
 * Update Extra Service
- */
+*/
 const updateExtraService = () => {
     axios
         .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
@@ -282,7 +285,7 @@ const updateExtraService = () => {
 
 /*
 *  Add Extra Service in Trip
- */
+*/
 
 const createTripExtraService = () => {
     if (typeof routeSlug.value == 'undefined') {
@@ -308,7 +311,7 @@ const createTripExtraService = () => {
 
 /*
 *  Validation Error Message in Extra Service Item
- */
+*/
 function errorMessage(index: number, field: string): Array<string | null> {
     if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
         return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];

@@ -19,12 +19,6 @@ const route = useRoute();
 const routeSlug = ref(null);
 const extraService = ref([]);
 
-interface extraServiceItemInterface {
-    title?: string;
-    price?: number;
-    description?: string;
-}
-
 interface extraServiceItemValidationError {
     title: Array<string>;
     price: Array<string>;
@@ -69,11 +63,9 @@ const updateExtraServiceItem = () => {
             serviceItems: extraService.value.extra_service_items,
         })
         .then((response: AxiosResponse) => {
-            // console.log('extra services created successfully');
             toast.success('Updated Successfully');
         })
         .catch((error) => {
-            // console.log('error' + error);
             extraServiceItemValidationErrors.value = error.response.data.errors;
             toast.error('Error while creating extra service');
         });

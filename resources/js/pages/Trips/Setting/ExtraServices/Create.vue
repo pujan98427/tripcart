@@ -74,7 +74,6 @@ const createExtraService = () => {
             serviceItems: formData.value,
         })
         .then((response: AxiosResponse) => {
-            // console.log('extra services created successfully');
             router.push({ name: 'trip-extra-services' });
             toast.success('Created Successfully');
         })
