@@ -15,7 +15,7 @@ class GroupDiscountResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'min' => $this->max_person,
+            'min' => $this->min_person,
             'max' => $this->max_person,
             'amount' => $this->price
         ];
