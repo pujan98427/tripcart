@@ -8,7 +8,7 @@
 
     @if($activeAccordion)
         <div class="transition-all duration-300 ease-in-out">
-            <p>{{$description}}</p>
+            <x-editor-description :content="$description" />
         </div>
     @endif
 </div>
