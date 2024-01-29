@@ -24,7 +24,7 @@ class PaymentGatewayService
     public function sendRequestPaymentGatewayMail(array $request): bool
     {
         try {
-            Mail::to("sujit@proshore.eu")->send(new RequestPaymentGateway($request));
+            Mail::to(config('mail.admin_email'))->send(new RequestPaymentGateway($request));
 
             return true;
         } catch (\Exception $exception) {
