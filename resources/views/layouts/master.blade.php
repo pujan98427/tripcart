@@ -17,13 +17,16 @@
 
 </head>
 
-<body class="antialiased">
-    <div id="main">
-        @yield('content')
-    </div>
+<body class="antialiased ">
+    <div class=" min-h-full relative pb-20">
+        <div id="main ">
+            @yield('content')
+        </div>
 
-    @livewireScripts
-    @vite('resources/js/app.js')
-    @stack('scripts')
+        @livewireScripts
+        @vite('resources/js/app.js')
+        @stack('scripts')
+    </div>
+    
 </body>
 </html>

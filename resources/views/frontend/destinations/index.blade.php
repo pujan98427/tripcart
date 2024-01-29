@@ -63,10 +63,12 @@ Trip Details
     <div class=" grid-cols-3 gap-5 hidden md:grid">
         @foreach ($destinations as $destination)
         <div class="relative group overflow-hidden">
-            <figure>
+            <figure class="w-full h-full">
                 @if ($destination['image'])
-                <img src="{{ $destination['image'] }}" title="{{ $destination['image_caption'] }}"
-                    alt="{{ $destination['image_title'] }}" class="rounded-lg">
+              
+                    <img class="rounded-lg w-full object-cover h-full"
+                        srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
+                    427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
@@ -85,7 +87,7 @@ Trip Details
                     </div>
                     <div
                         class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                        <button class="py-[7px] px-6">View All Tours</button>
+                        <x-button class="rounded-lg py-[7px] px-6 ">View All Tours</x-button>
                     </div>
                 </div>
             </div>
@@ -96,10 +98,11 @@ Trip Details
         @foreach ($destinations as $destination)
         <div
             class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
-            <figure>
+            <figure class="w-full h-full">
                 @if ($destination['image'])
-                <img src="{{ $destination['image'] }}" title="{{ $destination['image_caption'] }}"
-                    alt="{{ $destination['image_title'] }}" class="rounded-lg">
+                <img class="rounded-lg w-full object-cover h-full"
+                        srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
+                    427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
@@ -125,7 +128,7 @@ Trip Details
                             {{ $destination['trips_count'] }} tours
                         </p>
                         @endif
-                        <button class="py-[7px] px-6 mt-4">View All Tours</button>
+                        <x-button class="rounded-lg py-[7px] px-6 mt-4 ">View All Tours</x-button>
                     </div>
                 </div>
             </div>
@@ -140,7 +143,6 @@ Trip Details
 
 
 </div>
-<footer class="bg-base-70 text-white text-center py-6 px-4 mt-3">
-    <p>Copyright © WP Travel Engine. All Rights Reserved.</p>
-</footer>
+
+<x-footer />
 @endsection
