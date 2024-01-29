@@ -10,7 +10,7 @@ import { createToaster } from '@/toast';
 import { onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useRouter } from 'vue-router';
-import Editor from '@/components/Editor.vue';
+import Editor from '@/components/ListEditor.vue';
 
 const toast = createToaster();
 const router = useRouter();
