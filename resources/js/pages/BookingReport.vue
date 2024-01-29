@@ -63,7 +63,7 @@ const is_active = ref(true);
                             </thead>
                             <tbody class="w-full">
                                 <template v-for="items in 4">
-                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                                    <tr class=" rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4   relative font-medium text-sm text-base-100 text-left align-middle">
                                             <span class="align-middle text-primary-100 inline-block overflow-hidden">

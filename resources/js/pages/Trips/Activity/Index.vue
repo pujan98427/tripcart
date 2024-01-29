@@ -224,7 +224,7 @@ const isAllChecked = computed(() => {
                                                 />
                                                 <label
                                                     for="checkAllActivities"
-                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
                                             <span
@@ -282,7 +282,7 @@ const isAllChecked = computed(() => {
                                                         class="inline-flex items-center"
                                                     >
                                                         <input
-                                                            class="hidden simple-checkbox1"
+                                                            class="hidden simple-checkbox"
                                                             type="checkbox"
                                                             :id="activity.slug"
                                                             :value="

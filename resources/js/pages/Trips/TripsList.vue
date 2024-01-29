@@ -208,7 +208,7 @@ const isAllChecked = computed(() => {
                                                 />
                                                 <label
                                                     for="checkAllTrips"
-                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
 
@@ -240,7 +240,7 @@ const isAllChecked = computed(() => {
                                         :key="index"
                                     >
                                         <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                            class=" rounded-2xl border-b border-light last:border-b-0"
                                         >
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -252,7 +252,7 @@ const isAllChecked = computed(() => {
                                                         class="inline-flex items-center"
                                                     >
                                                         <input
-                                                            class="hidden simple-checkbox1"
+                                                            class="hidden simple-checkbox"
                                                             type="checkbox"
                                                             :id="trip.slug"
                                                             :value="trip.slug"
@@ -262,7 +262,7 @@ const isAllChecked = computed(() => {
                                                         />
                                                         <label
                                                             :for="trip.slug"
-                                                            class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
                                                 </span>

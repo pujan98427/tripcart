@@ -363,7 +363,7 @@ function closeModal2() {
                                                         ) in mealList" :key="keyindex">
                                                         <span class="flex items-center">
                                                             <span class="inline-flex items-center">
-                                                                <input class="hidden simple-checkbox1" type="checkbox" :id="meal.id +
+                                                                <input class="hidden simple-checkbox" type="checkbox" :id="meal.id +
                                                                     '-' +
                                                                     index +
                                                                     '-' +
@@ -375,7 +375,7 @@ function closeModal2() {
                                                                     '-' +
                                                                     keyindex
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"></label>
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                             </span>
                                                             <label :for="meal.id +
                                                                 '-' +
@@ -529,16 +529,6 @@ function closeModal2() {
                                     </li>
                             </ul>
                         </template>
-
-                        <span class="text-alert-red text-sm flex items-start my-2"
-                            v-for="(errors, index, position) in validationErrors.images" :key="index">
-                            <span v-for="error in errors" :key="error">
-                                <span class="inline-block mr-2 align-middle">
-                                    <ErrorSvg />
-                                </span>
-                                {{ error }}
-                            </span>
-                        </span>
                     </div>
                 </div>
 

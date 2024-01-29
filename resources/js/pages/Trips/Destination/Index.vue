@@ -230,7 +230,7 @@ function paginationData(pagination_param, page_no) {
                                                 />
                                                 <label
                                                     for="checkAllDestination"
-                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
 
@@ -288,7 +288,7 @@ function paginationData(pagination_param, page_no) {
                                                         class="inline-flex items-center"
                                                     >
                                                         <input
-                                                            class="hidden simple-checkbox1"
+                                                            class="hidden simple-checkbox"
                                                             type="checkbox"
                                                             :id="
                                                                 destination.slug
@@ -304,7 +304,7 @@ function paginationData(pagination_param, page_no) {
                                                             :for="
                                                                 destination.slug
                                                             "
-                                                            class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
                                                 </span>

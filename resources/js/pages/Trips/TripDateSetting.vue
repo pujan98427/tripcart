@@ -866,7 +866,7 @@ function priceChange(
                                                                 class="inline-flex items-center"
                                                             >
                                                                 <input
-                                                                    class="hidden simple-checkbox1"
+                                                                    class="hidden simple-checkbox"
                                                                     type="checkbox"
                                                                     :id="
                                                                         week.value
@@ -882,7 +882,7 @@ function priceChange(
                                                                     :for="
                                                                         week.value
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label
@@ -963,7 +963,7 @@ function priceChange(
                                                                     :for="
                                                                         month.value
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label
