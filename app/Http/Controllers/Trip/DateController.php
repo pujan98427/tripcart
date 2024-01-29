@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
+use App\Http\Resources\Trip\DateResource;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
@@ -17,9 +18,15 @@ class DateController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(string $slug)
     {
-        //
+        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('initial_factory', 0)->first('id');
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Trip not found');
+        }
+
+        return DateResource::collection($trip->dates);
     }
 
     public function store(string $slug, DateStoreRequest $request)
@@ -30,7 +37,13 @@ class DateController extends Controller
             ApiResponse::error([], 'Trip not found');
         }
 
-        $trip->dates()->delete();
+        $trip->dates()->each(function ($date) {
+            $date->prices()->each(function ($price) {
+                $price->groupDiscounts()->delete();
+            });
+
+            $date->delete();
+        });
 
         $trip->buffer_time = json_encode([
             'time' => $request->bufferTime,

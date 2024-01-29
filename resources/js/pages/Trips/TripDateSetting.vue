@@ -21,6 +21,7 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 import { DateInterface } from '@/helpers/tripDateTypes.ts';
 import TheDiscountModal from '@/pages/Trips/components/TheDiscountModal.vue';
+import { useRoute } from 'vue-router';
 
 const bufferTime = ref([
     {
@@ -44,6 +45,7 @@ const emits = defineEmits<{
 const useTrip = useTripStore();
 const toast = createToaster();
 const localDate = ref<string>('');
+const location = useRoute();
 
 interface DateErrorInterface {
     id?: string[];
@@ -226,9 +228,24 @@ function warningIfRepeatDateExceeds(
     return false;
 }
 
+function fetchDates(): void {
+    axios
+        .get(`/api/v1/trip/${useTrip.getOldSlug}/dates`)
+        .then((response: AxiosResponse) => {
+            dates.value = response.data.data;
+        })
+        .catch(() => {
+            toast.error('Unable to fetch the trip dates');
+        });
+}
+
 let categoryToObject = {};
+
 onMounted(() => {
-    useTrip.fetchCategories;
+    useTrip.fetchCategories();
+    if (location.name === 'trips-edit') {
+        fetchDates();
+    }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
     );
