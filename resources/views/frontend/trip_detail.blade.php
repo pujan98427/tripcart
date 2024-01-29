@@ -112,14 +112,14 @@
                 <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                     <livewire:trip-detail-nav/>
                 </section>
-                <section id="overview" class="mt-8">
+                <section id="overview" class="mt-8 scroll-mt-20">
                     <x-overview
                         content="Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements. Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements."/>
                 </section>
-                <section id="itinerary" class="mt-8">
+                <section id="itinerary" class="mt-8 scroll-mt-20">
                     <livewire:trip-detail-itinerary :itineraries="$itineraries"/>
                 </section>
-                <section id="includeExclude" class="mt-16">
+                <section id="includeExclude" class="mt-16 scroll-mt-20">
                     <div class="space-y-8">        
                         <div class="">
                             <h2 class="text-5xl ">The Cost Includes</h2>
@@ -171,7 +171,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="map" class="mt-16">
+                <section id="map" class="mt-16 scroll-mt-20">
                     <div class="">
                         <h2 class="text-4xl ">Map</h2>
                         <div class="mt-8">
@@ -182,7 +182,7 @@
                         </div>
                     </div>
                 </section>
-                <section id="faq" class="mt-16">
+                <section id="faq" class="mt-16 scroll-mt-20">
                     <div class="flex items-center justify-between mb-10">
                         <h2 class="text-5xl ">Frequently Asked Questions</h2>
                         <div class="lg:flex items-center gap-2 hidden">

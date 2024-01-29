@@ -101,27 +101,27 @@ Trip Details
                     <livewire:trip-detail-nav />
                 </section>
 
-                <section id="overview" class="mt-8">
+                <section id="overview" class="mt-8 scroll-mt-20">
                     <x-overview :content="$tripDescription" />
                 </section>
 
-                <section id="itinerary" class="mt-8">
+                <section id="itinerary" class="mt-8 scroll-mt-20">
                     <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary" :itineraries="$itineraries" />
                 </section>
 
-                <section id="includeExclude" class="mt-16">
+                <section id="includeExclude" class="mt-16 scroll-mt-20">
                     <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                 </section>
 
-                <section id="availability" class="mt-16">
+                <section id="availability" class="mt-16 scroll-mt-20">
                     <livewire:departure-availability :navigations="$navigations" />
                 </section>
 
-                <section id="map" class="mt-16">
+                <section id="map" class="mt-16 scroll-mt-20">
                     <livewire:trip-map :map="$map" />
                 </section>
 
-                <section id="faq" class="mt-16">
+                <section id="faq" class="mt-16 scroll-mt-20">
                     <livewire:trip-faqs :faqs="$faqs" />
                 </section>
             </div>
