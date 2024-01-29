@@ -147,7 +147,31 @@ class TripFrontController extends Controller
             ['label' => 'Jun 2024', 'href' => '#jun2024', 'current' => false],
             ['label' => 'Jul 2024', 'href' => '#jul2024', 'current' => false],
         ];
-
+        $trip = Trip::whereSlug('everest-base-camp-trek-see-the-majestic-mt-everest')->first();
+        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
+            return [
+                'name' => $item->title,
+                'name' => $item->infoable->name,
+                'placeholder' => $item->infoable->placeholder,
+                'type' => $item->infoable->type,
+                'icon' => $item->infoable->icon,
+                'value' => $item->value
+            ];
+        });
+        $trip = (new TripResource($trip))->resolve();
+        return view('frontend.trip_detail2', [
+            'itineraries' => $trip['itineraries'],
+            'breadcrumbs' => $breadcrumbs,
+            'tripTitle' => $trip['title'],
+            'tripDescription' => $trip['description'],
+            'tripInfos' => $savedInfos,
+            'pricing' => $trip['pricing'],
+            'galleries' => $trip['galleries'],
+            'includeExcludes' => $trip['includeExcludes'],
+            'map' => $trip['map'],
+            'faqs' => $trip['faqs'],
+            'navigations' => $navigations
+        ]);
         return view('frontend.trip_detail2', [
             'itineraries' => $itineraries,
             'breadcrumbs' => $breadcrumbs,

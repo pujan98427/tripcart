@@ -2,7 +2,8 @@
     'content'=>''
 ])
 
-<div class="space-y-4 editor-content">
+
+<div class="space-y-4 ">
     @if ($content !== "" && $content !== '""' && $content !== null && $content !=='null')
         @php
             $decodedContent = json_decode($content);
@@ -20,6 +21,20 @@
                         <h3>{{ $block->data->text }}</h3>
                     @endif
                 @elseif($block->type === 'list')
+                    @if($block->data->style === 'ordered')
+                        <ol>
+                            @foreach($block->data->items as $item)
+                                <li>{{ $item }}</li>
+                            @endforeach
+                        </ol>
+                    @elseif($block->data->style === 'unordered')
+                        <ul>
+                            @foreach($block->data->items as $item)
+                                <li>{{ $item }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                @elseif($block->type === 'unorderedList')
                     @if($block->data->style === 'ordered')
                         <ol>
                             @foreach($block->data->items as $item)
