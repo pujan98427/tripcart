@@ -80,6 +80,8 @@ onMounted(() => {
         createInitialTrip();
     } else {
         fetchTripData();
+        tripStore.setInitialTripSaved();
+        tripStore.markTripAsSaved();
     }
     fetchParentDestinations();
     tripStore.fetchCategories(true);
