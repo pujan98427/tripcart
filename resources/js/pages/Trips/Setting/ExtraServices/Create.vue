@@ -79,13 +79,25 @@ const createExtraService = () => {
             toast.success('Created Successfully');
         })
         .catch((error) => {
-            extraServiceValidationErrors.value = error.response.data.errors;
+            extraServiceItemValidationErrors.value = error.response.data.errors;
             toast.error('Error while creating extra service');
         });
 };
 const deleteServiceItem = (index) => {
+    extraServiceItemValidationErrors.value =[];
     formData.value.splice(index, 1);
 }
+
+/*
+*  Validation Error Message in Extra Service Item
+ */
+function errorMessage(index: number, field: string): Array<string | null> {
+    if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
+        return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];
+    }
+    return [];
+}
+
 </script>
 
 <template>
@@ -104,13 +116,9 @@ const deleteServiceItem = (index) => {
                         <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
                             placeholder="Untitled" autofocus v-model="extraService.title" />
                         <ValidationError :errors="extraServiceValidationErrors.title" />
-                      
-                       
-                        <div class="border-t border-base-20 mb-6 mt-4"></div>
-                        <!--                       TODO: validation not coming in single line-->
-                      
 
-                      
+                        <div class="border-t border-base-20 mb-6 mt-4"></div>
+
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
                             <table class="w-full rounded-lg">
@@ -146,16 +154,31 @@ const deleteServiceItem = (index) => {
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                                 <textarea v-model="service.title" placeholder="Title here"
                                                     class="XtraTitle openInput w-full text-sm font-medium pt-5"></textarea>
+                                            <ValidationError :errors="errorMessage(
+                                                index,
+                                                'title',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
                                                 <input type="text" class="openInput text-sm font-medium" placeholder="$ 250"
                                                     v-model="service.price" />
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'price',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
                                                 <textarea v-model="service.description
                                                     " class="w-full border p-2"></textarea>
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'description',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4">

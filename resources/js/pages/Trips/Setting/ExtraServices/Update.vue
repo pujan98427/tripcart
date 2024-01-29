@@ -12,9 +12,9 @@ import { createToaster } from '@/toast';
 import axios, { AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
-const formData = ref<extraServiceItemInterface>([]);
 const route = useRoute();
 const routeSlug = ref(null);
 const extraService = ref([]);
@@ -73,7 +73,8 @@ const updateExtraServiceItem = () => {
             toast.success('Updated Successfully');
         })
         .catch((error) => {
-            console.log('error' + error);
+            // console.log('error' + error);
+            extraServiceItemValidationErrors.value = error.response.data.errors;
             toast.error('Error while creating extra service');
         });
 };
@@ -89,9 +90,21 @@ const deleteServiceItem = (index,slug= null) => {
                 toast.error('Error while deleting extra service item');
             });
     }else{
+        extraServiceItemValidationErrors.value = [];
         extraService.value.extra_service_items.splice(index, 1);
     }
 };
+
+/*
+*  Validation Error Message in Extra Service Item
+ */
+function errorMessage(index: number, field: string): Array<string | null> {
+    if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
+        return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];
+    }
+    return [];
+}
+
 </script>
 
 <template>
@@ -114,9 +127,6 @@ const deleteServiceItem = (index,slug= null) => {
                             autofocus
                             v-model="extraService.title"
                         />
-                        <!--                        <ValidationError :errors="extraServiceValidationErrors.title" />-->
-                        <!--                       TODO: validation not coming in single line-->
-                       
 
                         <div class="border-t border-base-20 mb-6 mt-4"></div>
                         <div
@@ -168,9 +178,14 @@ const deleteServiceItem = (index,slug= null) => {
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
-                                               
+
                                                 <textarea v-model="service.title" placeholder="Title here"
                                                     class="XtraTitle openInput w-full text-sm font-medium pt-5"></textarea>
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'title',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
@@ -180,6 +195,11 @@ const deleteServiceItem = (index,slug= null) => {
                                                     placeholder="$ 250"
                                                     v-model="service.price"
                                                 />
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'price',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
@@ -191,6 +211,11 @@ const deleteServiceItem = (index,slug= null) => {
                                                         service.description
                                                     "
                                                 />
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'description',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4">

@@ -32,4 +32,17 @@ class ExtraServiceItemRequest extends FormRequest
 
         return $rules;
     }
+
+    public function messages()
+    {
+        $serviceItems = $this->input('serviceItems');
+
+        $errors = [];
+
+        foreach($serviceItems as $key => $items){
+            $errors["serviceItems.$key.title.required"] = "The title is required";
+        }
+
+        return $errors;
+    }
 }

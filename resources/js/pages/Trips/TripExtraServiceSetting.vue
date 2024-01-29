@@ -17,6 +17,7 @@ import { useRoute, useRouter } from "vue-router";
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from "pinia";
+import ValidationError from "@/components/ValidationError.vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -29,7 +30,7 @@ const { extraService, extraServiceWithItems, selectExtraServices } = storeToRefs
 const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
-
+const editExtraServiceValidationErrors = ref([]);
 watch(
     () => selectExtraServices.value,
     debounce(() => {
@@ -38,7 +39,9 @@ watch(
         );
     }, 600),
 );
-
+/*
+*       Create Extra Service Modal Interfaces
+ */
 interface ExtraServiceInterface {
     title: string;
 }
@@ -47,12 +50,33 @@ const formExtraServiceTitle = ref<ExtraServiceInterface>({
     title: '',
 });
 
+interface extraServiceValidationErrorsInterface {
+    title: string;
+}
+
+const extraServiceValidationErrors = ref<extraServiceValidationErrorsInterface>(
+    {
+        title: '',
+    },
+);
+
 interface extraServiceItemInterface {
     title?: string;
     price?: number;
     description?: string;
 }
 
+interface extraServiceItemValidationError {
+    title: Array<string>;
+    price: Array<string>;
+    description: Array<string>;
+}
+
+const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
+    title: [],
+    price: [],
+    description: [],
+});
 
 onMounted(() => {
     fetchExtraService();
@@ -125,6 +149,8 @@ function closeModal() {
     document.body.classList.remove('overflow-hidden');
     formData.value = [];
     formExtraServiceTitle.value= [];
+    extraServiceItemValidationErrors.value = [];
+    editExtraServiceValidationErrors.value = [];
     showCreateExtraServiceModal.value = false;
     showEditModal.value = false;
 }
@@ -149,6 +175,11 @@ function createExtraServiceModal() {
 }
 
 const createExtraService = () => {
+    if(formExtraServiceTitle.value.title == ''){
+        extraServiceValidationErrors.value.title = ["The title is required"];
+        return;
+    }
+
     axios
         .post('/api/v1/extra-services', {
             title: formExtraServiceTitle.value.title,
@@ -178,9 +209,8 @@ const createExtraService = () => {
             toast.success('Created Successfully');
         })
         .catch((error: AxiosError) => {
-            showCreateExtraServiceModal.value = false;
-            formData.value = [];
-            formExtraServiceTitle.value= [];
+            extraServiceValidationErrors.value =[];
+            extraServiceItemValidationErrors.value = error.response.data.errors;
             toast.error('Error while creating extra service');
         });
 };
@@ -219,7 +249,7 @@ function editModal(slug) {
 }
 
 const deleteEditServiceItem = (index) => {
-    extraService.value.extra_service_items.splice(index, 1);
+    singleExtraService.value.extra_service_items.splice(index, 1);
 };
 
 const addEditExtraService = (): void => {
@@ -245,7 +275,7 @@ const updateExtraService = () => {
             toast.success('Updated Successfully');
         })
         .catch((error: AxiosError) => {
-            console.log('error' + error);
+            editExtraServiceValidationErrors.value = error.response.data.errors;
             toast.error('Error while creating extra service');
         });
 }
@@ -275,6 +305,20 @@ const createTripExtraService = () => {
             toast.success('Failed to create');
         });
 };
+
+/*
+*  Validation Error Message in Extra Service Item
+ */
+function errorMessage(index: number, field: string): Array<string | null> {
+    if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
+        return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];
+    }
+    if (editExtraServiceValidationErrors.value[`serviceItems.${index}.${field}`]) {
+        return editExtraServiceValidationErrors.value[`serviceItems.${index}.${field}`];
+    }
+    return [];
+}
+
 </script>
 <template>
     <div class=" ">
@@ -373,6 +417,9 @@ const createTripExtraService = () => {
             <div class="border-t border-base-20 my-6"></div>
             <Button classes="py-[7px] px-6" type="submit">Save</Button>
         </form>
+
+<!--        Create Extra Service Modal   -->
+
         <Modal v-if="showCreateExtraServiceModal" title="Add New Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
             <form @submit.prevent="createExtraService">
                 <p class="text-base-70 mt-1 text-sm">
@@ -382,6 +429,8 @@ const createTripExtraService = () => {
                 <div class="border-t border-base-20 my-6"></div>
                 <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full" placeholder="Untitled"
                     autofocus v-model="formExtraServiceTitle.title" />
+                <ValidationError :errors="extraServiceValidationErrors.title" />
+
                 <div class="border-t border-base-20 mb-6 mt-3"></div>
                 <div
                     class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
@@ -412,18 +461,31 @@ const createTripExtraService = () => {
                                 <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
-                                        <!-- <input type="text" class=""
-                                            placeholder="Title here" v-model="service.title" /> -->
                                         <textarea v-model="service.title" placeholder="Title here" class="XtraTitle openInput w-full text-sm font-medium "></textarea>
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'title',
+                                            )
+                                                " />
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
                                         <input type="text" class="openInput text-sm font-medium" placeholder="$ 250"
                                             v-model="service.price" />
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'price',
+                                            )
+                                                " />
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
                                         <textarea v-model="service.description" class="w-full border p-2"></textarea>
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'description',
+                                            )
+                                                " />
                                     </td>
                                     <td class="px-6 py-4">
                                         <span
@@ -455,6 +517,8 @@ const createTripExtraService = () => {
                 </div>
             </form>
         </Modal>
+
+<!--        Edit Extra Service Modal   -->
 
         <Modal v-if="showEditModal" title="Edit Extra Services" max-width="max-w-[1139px]" @close-modal="closeModal">
             <form @submit.prevent="updateExtraService">
@@ -493,15 +557,30 @@ const createTripExtraService = () => {
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                         <input type="text" class="XtraTitle openInput text-sm font-medium pt-5"
                                             placeholder="Title here" v-model="service.title" />
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'title',
+                                            )
+                                                " />
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
                                         <input type="text" class="openInput text-sm font-medium" placeholder="Cost here"
                                             v-model="service.price" />
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'price',
+                                            )
+                                                " />
                                     </td>
 
                                     <td class="px-6 py-4 text-sm">
                                         <textarea v-model="service.description" class="w-full border p-2"></textarea>
+                                        <ValidationError :errors="errorMessage(
+                                                index,
+                                                'description',
+                                            )
+                                                " />
                                     </td>
                                     <td class="px-6 py-4">
                                         <span
