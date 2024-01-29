@@ -12,8 +12,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -23,8 +22,7 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -125,7 +123,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('dates', TripDateController::class);
     });
 
-    Route::get('payment-gateways', [PaymentGatewayController::class, 'index']);
+    Route::prefix('payment-gateways')->group(function () {
+        Route::get('/', [PaymentGatewayController::class, 'index']);
+        Route::post('send-request', [PaymentGatewayController::class, 'sendRequestPaymentGatewayMail']
+        );
+    });
 
     Route::prefix('user-payment-gateway-credentials')->group(function () {
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
@@ -133,12 +135,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
 
-    Route::get('payments/success/{payment}', [PaymentController::class, 'success'])
-        ->name('payments.success');
-    Route::get('payments/cancel/{payment}', [PaymentController::class, 'cancel'])
-        ->name('payments.cancel');
-
-    Route::post('payments/book', [PaymentController::class, 'book']);
+    Route::prefix('payments')->group(function () {
+        Route::get('success/{payment}', [PaymentController::class, 'success'])
+            ->name('payments.success');
+        Route::get('cancel/{payment}', [PaymentController::class, 'cancel'])
+            ->name('payments.cancel');
+        Route::post('book', [PaymentController::class, 'book']);
+    });
 
     Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 });
