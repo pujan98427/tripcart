@@ -120,7 +120,7 @@
                     <livewire:trip-detail-itinerary :itineraries="$itineraries"/>
                 </section>
                 <section id="includeExclude" class="mt-16">
-                    <div class="space-y-8">
+                    <div class="space-y-8">        
                         <div class="">
                             <h2 class="text-5xl ">The Cost Includes</h2>
                             <ul class="list-none mt-8">
