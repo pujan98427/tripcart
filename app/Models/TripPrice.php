@@ -24,8 +24,8 @@ class TripPrice extends Model
         'has_group_discount',
     ];
 
-    public function discountable(): MorphMany
+    public function groupDiscounts(): MorphMany
     {
-        return $this->morphMany(TripGroupDiscount::class);
+        return $this->morphMany(TripGroupDiscount::class, 'discountable');
     }
 }

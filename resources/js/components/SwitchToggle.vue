@@ -4,7 +4,7 @@ import { Switch } from '@headlessui/vue';
 
 interface propsInterface {
     modelValue?: boolean | 0 | 1;
-    isDefault: boolean | 0 | 1;
+    isDefault?: boolean | 0 | 1;
 }
 
 const props = withDefaults(defineProps<propsInterface>(), {

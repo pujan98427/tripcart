@@ -17,25 +17,27 @@ import useLocalization from '@/composables/useLocalization';
 import messages from '@/lang/tripPrice.json';
 import ValidationError from '@/components/ValidationError.vue';
 import TheDerivedGroupDiscount from '@/pages/Trips/components/TheDerivedGroupDiscount.vue';
+import { useRoute } from 'vue-router';
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
+const location = useRoute();
 
 /**
  * Pricing
  */
 
 interface DiscountInterface {
-    min?: number;
+    min: number;
     max?: number;
     amount: number;
 }
 
 interface PricingInterface {
-    label: string;
+    for: string;
     sellingPrice: number;
-    sellingType: string;
+    sellingType: 'per_person' | 'per_group';
     crossedPrice?: number;
     minPax: number;
     maxPax?: number;
@@ -83,13 +85,30 @@ function populatePriceAndDiscount(): void {
 }
 
 function fetchPriceCategory(): void {
+    axios
+        .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
+        .then((response: AxiosResponse) => {
+            pricing.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            toast.error('Unable to load the prices');
+        });
+}
+
+function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     useTrip.fetchCategories();
+    if (location.name === 'trips-edit') {
+        if (!pricing.value.length) {
+            fetchPriceCategory();
+        }
+        return;
+    }
     if (!pricing.value.length) {
         populatePriceAndDiscount();
     }
 }
 
-onMounted(fetchPriceCategory);
+onMounted(fetchPriceCategoryAndCheckIfItIsEditPage);
 
 const emits = defineEmits<{
     (event: 'saved', menu: string);
@@ -200,13 +219,13 @@ function populateDiscountField(pricingIndex: number | string): void {
     <div class="">
         <div class="flex items-center justify-between">
             <h2 class="text-xl text-base-90">{{ t('title') }}</h2>
-            <div class="flex items-center justify-end gap-4 ">
-                <Button classes="py-[6px] px-6 " >Publish</Button>
-                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                    <span class="text-base-50  border-l border-base-30 pl-4">
-                        <HorizontalDotSvg />
-                    </span>
-            </div> 
+            <div class="flex items-center justify-end gap-4">
+                <Button classes="py-[6px] px-6 ">Publish</Button>
+                <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
+                <span class="text-base-50 border-l border-base-30 pl-4">
+                    <HorizontalDotSvg />
+                </span>
+            </div>
         </div>
         <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">

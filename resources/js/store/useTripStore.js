@@ -1,6 +1,7 @@
+import { computed, ref } from 'vue';
+
 import axios from 'axios';
 import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
 
 export const useTripStore = defineStore('useTripStore', () => {
     /**
@@ -49,7 +50,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         is_active: '1',
         images: [],
         selectedImages: [],
-        other_info:'',
+        other_info: '',
         bufferTime: {
             time: '',
             duration: '',
@@ -214,7 +215,11 @@ export const useTripStore = defineStore('useTripStore', () => {
             is_active: '1',
             images: [],
             selectedImages: [],
-            other_info:''
+            other_info: '',
+            bufferTime: {
+                time: '',
+                duration: '',
+            },
         };
         itinerariesList.value = [
             {

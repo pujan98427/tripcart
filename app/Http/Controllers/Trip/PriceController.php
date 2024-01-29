@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
+use App\Http\Resources\Trip\PriceResurce;
 use App\Models\Trip;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
@@ -13,6 +14,17 @@ use App\Models\TripGroupDiscount;
 
 class PriceController extends Controller
 {
+    public function index(string $slug)
+    {
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('initial_factory', 0)->first('id');
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Trip not found');
+        }
+
+        return PriceResurce::collection($trip->prices);
+    }
+
     public function store(string $slug, PriceStoreRequest $request): JsonResponse
     {
         $trip = Trip::where('slug', $slug)
@@ -32,6 +44,11 @@ class PriceController extends Controller
             return [$category->slug => $category->is_default];
         })
             ->all();
+
+        $trip->prices()->each(function ($price) {
+            $price->groupDiscounts()->delete();
+            $price->delete();
+        });
 
         foreach ($request->pricing as $price) {
             if (!array_key_exists($price['for'], $categoryArray)) {

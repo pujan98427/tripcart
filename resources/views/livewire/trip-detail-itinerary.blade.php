@@ -1,3 +1,4 @@
+
 <div>
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-5xl ">Trip Itinerary</h2>

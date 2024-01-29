@@ -44,6 +44,24 @@ class TripSingleResource extends JsonResource
                     'path' => GalleryService::getFullImagePath($image->image)
                 ];
             })) : null,
+            'bufferTime' => $this->bufferTimeGenerator()
+        ];
+    }
+
+    private function bufferTimeGenerator(): array
+    {
+        $bufferTimeDecoded = json_decode($this->bufferTime);
+
+        if (!$bufferTimeDecoded) {
+            return [
+                'time' => null,
+                'duration' => 'day'
+            ];
+        }
+
+        return [
+            'time' => array_key_exists('time', $bufferTimeDecoded) ? $bufferTimeDecoded['time'] : null,
+            'duration' => array_key_exists('duration', $bufferTimeDecoded) ? $bufferTimeDecoded['duration'] : 'day',
         ];
     }
 }
