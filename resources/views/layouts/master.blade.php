@@ -18,7 +18,7 @@
 </head>
 
 <body class="antialiased ">
-    <div class=" min-h-full relative pb-20">
+    <div class=" min-h-full relative pb-[var(--footer-height,80px)]">
         <div id="main ">
             @yield('content')
         </div>

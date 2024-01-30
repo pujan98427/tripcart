@@ -157,7 +157,7 @@ class TripFrontController extends Controller
         $breadcrumbs = [
             ['url' => "https://amyth.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => "https://amyth.$url/$seo->trip", 'label' => 'Trips'],
-            ['url' => "https://amyth.$url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+            ['url' => "", 'label' => "$trip->name"],
         ];
         $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
             return [
