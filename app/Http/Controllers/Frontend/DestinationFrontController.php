@@ -58,7 +58,7 @@ class DestinationFrontController extends Controller
                     ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                     ->get();
                 $formatted_destinations = new DestinationIndexCollection($destinations);
-                Cache::put($destination_cache_name, $destinations->resolve());
+                Cache::put($destination_cache_name, $formatted_destinations->resolve());
                 return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
             }
         } elseif ($destination_url === $seo->activity) {
