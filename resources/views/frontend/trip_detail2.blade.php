@@ -62,7 +62,9 @@ Trip Details
 <div class="">
 
     <div class="container-1320 mx-auto">
-        <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+        @if ($breadcrumb_settings['enabled'])
+            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+        @endif
         <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
             <div class="">
                 <h1 class="text-6xl">{{$tripTitle}}</h1>
