@@ -6,7 +6,11 @@
 <div class="space-y-4 ">
     @if ($content !== "" && $content !== '""' && $content !== null && $content !=='null')
         @php
-            $decodedContent = json_decode($content);
+            if (gettype($content) === 'object') {
+                $decodedContent = $content;
+            } else {
+                $decodedContent = json_decode($content);
+            }
         @endphp
         @if ($decodedContent->blocks && count($decodedContent->blocks)> 0)
             @foreach($decodedContent->blocks as $block)
