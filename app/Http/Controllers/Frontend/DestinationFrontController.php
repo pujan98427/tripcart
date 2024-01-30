@@ -58,18 +58,25 @@ class DestinationFrontController extends Controller
                     ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
                     ->get();
                 $formatted_destinations = new DestinationIndexCollection($destinations);
-                Cache::put($destination_cache_name, $destinations);
+                Cache::put($destination_cache_name, $destinations->resolve());
                 return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
             }
         } elseif ($destination_url === $seo->activity) {
-            $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
-            $formatted_activities = ActivityIndexResource::collection($activities);
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
                 ['url' => "$domain.'.'.$url", 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => '#', 'label' => 'Activities'],
             ];
-            return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+            $activity_cache_name = "activities_list_" . $agency->user->slug;
+            if (Cache::get($activity_cache_name)) {
+                $activities = Cache::get($activity_cache_name);
+                return view('frontend.destinations.index', ['activities' => $activities, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+            } else {
+                $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+                $formatted_activities = ActivityIndexResource::collection($activities);
+                Cache::put($activity_cache_name, $formatted_activities->resolve());
+                return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+            }
         } else {
             return 404;
         }
