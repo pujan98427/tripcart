@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-$domain = env('HOSTING_DOMAIN');
+$domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
