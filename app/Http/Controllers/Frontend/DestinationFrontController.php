@@ -64,7 +64,7 @@ class DestinationFrontController extends Controller
         } elseif ($destination_url === $seo->activity) {
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
-                ['url' => "$domain.'.'.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => '#', 'label' => 'Activities'],
             ];
             $activity_cache_name = "activities_list_" . $agency->user->slug;
