@@ -50,7 +50,9 @@ Trip Details
     @livewire('header')
 </div>
 <div class="container-1320 mx-auto">
-    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" />
+    @if ($breadcrumb_settings['enabled'])
+    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+    @endif
     <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
         <h2 class="text-6xl text-center">Destinations</h2>
         <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a
@@ -84,7 +86,8 @@ Trip Details
                         </p>
                         @endif
                     </div>
-                    <div class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
+                    <div
+                        class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
                         <x-button class="rounded-lg py-[7px] px-6 ">View All Tours</x-button>
                     </div>
                 </div>
@@ -94,10 +97,12 @@ Trip Details
     </div>
     <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out ">
         @foreach ($destinations as $destination)
-        <div class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
+        <div
+            class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
             <figure class="w-full h-full">
                 @if ($destination['image'])
-                <img class="rounded-lg w-full group-hover:object-center object-top transition-all ease-in-out object-cover h-full" srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
+                <img class="rounded-lg w-full group-hover:object-center object-top transition-all ease-in-out object-cover h-full"
+                    srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
                     427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
@@ -114,7 +119,8 @@ Trip Details
             </div>
             <div class="absolute bottom-0 text-center left-0 right-0  ">
                 <div class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
-                    <div class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
+                    <div
+                        class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
                         <h3 class="text-xl  text-white"><a href="" class="hover:text-primary-100">{{
                                 $destination['name']
                                 }}</a> </h3>

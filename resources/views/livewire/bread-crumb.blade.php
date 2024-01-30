@@ -6,9 +6,15 @@
                     {{ $breadcrumb['label'] }}
                 </a>
             </span>
-            <span class="rotate-90 text-base-40 mx-1.5 inline-block">
-                 <x-svgs.ChevronDownSvg/>
-            </span>
+            @if (!$loop->last)
+                <span class="rotate-90 text-base-40 mx-1.5 inline-block">
+                    @if ($breadcrumb_settings['separator']=='slash_divider')
+                        <x-svgs.SlashDividerSvg/>
+                    @else
+                        <x-svgs.ChevronDownSvg/>
+                    @endif
+                </span>
+            @endif
         @else
             <span class="inline-block align-middle font-medium text-primary-100 ">
                 <span>{{ $breadcrumb['label'] }}</span>
