@@ -294,7 +294,7 @@ function closeModal2() {
                         Section Title</label>
                 </div>
                 <div class="flex-1">
-                    <Input type="url" id="itinerary_title" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
+                    <Input type="text" id="itinerary_title" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
                     <ValidationError :errors="validationTitleErrors.itinerary_title" />
                 </div>
             </div>

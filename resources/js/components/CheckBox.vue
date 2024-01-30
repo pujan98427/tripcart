@@ -15,7 +15,7 @@ const unique: string = Math.random().toString(36).slice(2);
     <div class="inline-flex items-center">
         <span class="inline-flex items-center">
             <input
-                class="hidden simple-checkbox1"
+                class="hidden simple-checkbox"
                 type="checkbox"
               
                 @change="$emit('update:modelValue', $event.target.checked)"
