@@ -24,7 +24,7 @@ class TripResource extends JsonResource
                 return [
                     'id' => $item->id,
                     'title' => $item->title,
-                    'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
+                    'description' => $item->description ? $item->description : null,
                 ];
             }),
             'pricing' => [
@@ -34,10 +34,10 @@ class TripResource extends JsonResource
             'includeExcludes' => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
-            'faqs' => $this->itineraries->map(function ($item) {
+            'faqs' => $this->faqs->map(function ($item) {
                 return [
-                    'title' => $item->title,
-                    'description' => $item->description ? json_decode($item->description, false, 512, JSON_THROW_ON_ERROR) : null,
+                    'title' => $item->faq->title,
+                    'description' => $item->faq->description ? $item->faq->description : null,
                 ];
             }),
             'map' => $this->map ? [
