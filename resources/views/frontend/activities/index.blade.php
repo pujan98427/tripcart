@@ -50,7 +50,9 @@ Trip Details
     @livewire('header')
 </div>
 <div class="container-1320 mx-auto">
-    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" />
+    @if ($breadcrumb_settings['enabled'])
+    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+    @endif
     <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
         <h2 class="text-6xl text-center">Activities</h2>
         <p class="text-center max-w-[864px] mx-auto mt-4">Discover a world of exciting possibilities on our Activities

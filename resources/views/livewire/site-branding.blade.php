@@ -6,7 +6,7 @@
                 height="{{ $this->logoHeight }}"
                 class="mx-auto w-full"
                 src="{{ $this->logoURL }}"
-                alt="Coach Podium Logo"
+                alt="Travel SaaS Logo"
             />
         </a>
     </h1>
