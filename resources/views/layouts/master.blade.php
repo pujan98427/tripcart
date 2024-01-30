@@ -24,7 +24,6 @@
         </div>
 
         @livewireScripts
-        @vite('resources/js/app.js')
         @stack('scripts')
     </div>
     
