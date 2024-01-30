@@ -146,9 +146,5 @@
 
 @push('scripts')
     <script>
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
     </script>
 @endpush
