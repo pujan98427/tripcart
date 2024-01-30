@@ -92,13 +92,13 @@ Trip Details
         </div>
         @endforeach
     </div>
-    <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] ">
+    <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out">
         @foreach ($activities as $activity)
-        <div class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
+        <div class="relative  group overflow-hidden border-t-2 border-white h-[150px] transition-all ease-in-out hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
             <figure class="w-full h-full">
                 @if ($activity['image'])
 
-                <img class="rounded-lg w-full object-cover h-full" srcset="{{ $activity['image'] }} 428w" sizes="(max-width: 767px) 428px,
+                <img class="rounded-lg w-full object-cover h-full group-hover:object-center object-top transition-all ease-in-out" srcset="{{ $activity['image'] }} 428w" sizes="(max-width: 767px) 428px,
                     427px" src="{{ $activity['image'] }}" alt="{{ $activity['image_title'] }}" />
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
