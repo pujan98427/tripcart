@@ -298,66 +298,68 @@ Checkout
                         <span>This is a secure and SSL encrypted payment via Stripe. Your credit card details are
                             safe!</span>
                     </div>
-                    <div class="mt-8">
-                        <label class="font-semibold ">Choose Payment Option </label>
-                        <div class=" mt-3">
-                            <div class=" gap-4  relative">
-                                <input type="radio" id="pay-deposit"
-                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+                    <div>
+                        <form role="form" method="POST" wire:submit.prevent="store">
+                            @csrf
+                            <div class="mt-8">
+                                <label class="font-semibold ">Choose Payment Option </label>
+                                <div class=" mt-3">
+                                    <div class=" gap-4  relative">
+                                        <input type="radio" id="pay-deposit"
+                                            class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
 
-                                <label for="pay-deposit"
-                                    class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
-                                    Pay in full
-                                    <span class="block font-normal mt-2">Pay the total ($6000).</span>
-                                </label>
+                                        <label for="pay-deposit"
+                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                            Pay in full
+                                            <span class="block font-normal mt-2">Pay the total ($6000).</span>
+                                        </label>
+                                    </div>
+                                    <div class=" gap-4  relative">
+                                        <input type="radio" id="pay-deposit"
+                                            class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+
+                                        <label for="pay-deposit"
+                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                            Pay part now, part later
+                                            <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23, 2024. No
+                                                extra fees.</span>
+                                        </label>
+                                        <button
+                                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2"
+                                            @click="showSuccessfulInfo">More
+                                            info</button>
+
+                                    </div>
+
+                                </div>
                             </div>
-                            <div class=" gap-4  relative">
-                                <input type="radio" id="pay-deposit"
-                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+                            <div class="mt-8">
+                                <label class="font-semibold ">Select Your Payment Method<span class="text-alert-red">*</span></label>
+                                @foreach($paymentGateways as $paymentGateway)
+                                    <div class=" gap-4 space-y-4  mt-3">
+                                        <span key="index"
+                                            class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
+                                            <input type="radio" name="payment_type" value="{{ $paymentGateway->type }}">{{ $paymentGateway->name }}
+                                        </span>
+                                    </div>
+                                @endforeach
+                                <div class=" gap-4 space-y-4  mt-3">
+                                    <Input type="text" class="mt-1.5" placeholder="Amount" name="amount" />
+                                </div>
+                            </div>
+                            <div class="mt-6">
 
-                                <label for="pay-deposit"
-                                    class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
-                                    Pay part now, part later
-                                    <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23, 2024. No
-                                        extra fees.</span>
-                                </label>
-                                <button
-                                    class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2"
-                                    @click="showSuccessfulInfo">More
-                                    info</button>
+                                <CheckBox
+                                    label="I accept the terms of use and data policy and the tour's terms and conditions." />
 
                             </div>
+                            <div class="mt-6">
 
-                        </div>
-                    </div>
-                    <div class="mt-8">
-                        <label class="font-semibold ">Select Your Payment Method<span
-                                class="text-alert-red">*</span></label>
-                        <div class=" gap-4 space-y-4  mt-3">
-                            <span key="index"
-                                class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
-                                <input type="radio" name="" id="">
-                                {{-- <RadioToggle v-model="paymentType" :value="paymentGateway.type" class="gap-4">Book
-                                    Now
-                                    Pay Later</RadioToggle> --}}
-                                {{-- <img :src="'/images/' + paymentGateway.type + '.png'" alt=""> --}}
-                            </span>
-                        </div>
-                        <div class=" gap-4 space-y-4  mt-3">
-                            <Input type="text" class="mt-1.5" placeholder="Amount" v-model="amount" />
-                        </div>
-                    </div>
-                    <div class="mt-6">
-
-                        <CheckBox
-                            label="I accept the terms of use and data policy and the tour's terms and conditions." />
-
-                    </div>
-                    <div class="mt-6">
-
-                        <Button :classes="' py-3 px-4  w-full uppercase'" @click="confirmBooking">Confirm
-                            Booking</Button>
-
+        {{--                        <Button :classes="' py-3 px-4  w-full uppercase'" @click="confirmBooking">Confirm--}}
+        {{--                            Booking</Button>--}}
+                                <button type="submit" class="btn btn-success">Save</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
