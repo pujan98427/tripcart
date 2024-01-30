@@ -70,7 +70,7 @@ class DestinationFrontController extends Controller
             $activity_cache_name = "activities_list_" . $agency->user->slug;
             if (Cache::get($activity_cache_name)) {
                 $activities = Cache::get($activity_cache_name);
-                return view('frontend.destinations.index', ['activities' => $activities, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+                return view('frontend.activities.index', ['activities' => $activities, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
             } else {
                 $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
                 $formatted_activities = ActivityIndexResource::collection($activities);
