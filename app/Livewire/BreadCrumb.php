@@ -8,10 +8,12 @@ class BreadCrumb extends Component
 {
     public $classes;
     public $breadcrumbs = [];
+    public $breadcrumb_settings = [];
 
-    public function mount($breadcrumbs): void
+    public function mount($breadcrumbs, $breadcrumb_settings): void
     {
         $this->breadcrumbs = $breadcrumbs;
+        $this->breadcrumb_settings = $breadcrumb_settings;
     }
 
     public function render()

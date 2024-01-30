@@ -62,7 +62,7 @@ Trip Details
 <div class="">
 
     <div class="container-1320 mx-auto">
-        <livewire:bread-crumb :breadcrumbs="$breadcrumbs" />
+        <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
         <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
             <div class="">
                 <h1 class="text-6xl">{{$tripTitle}}</h1>
@@ -110,7 +110,9 @@ Trip Details
                 </section>
 
                 <section id="includeExclude" class="mt-16 scroll-mt-20">
-                    <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
+                    @if ($includeExcludes)
+                        <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
+                    @endif
                 </section>
 
                 <section id="availability" class="mt-16 scroll-mt-20">
@@ -118,7 +120,9 @@ Trip Details
                 </section>
 
                 <section id="map" class="mt-16 scroll-mt-20">
-                    <livewire:trip-map :map="$map" />
+                    @if ($map)
+                        <livewire:trip-map :map="$map" />
+                    @endif
                 </section>
 
                 <section id="faq" class="mt-16 scroll-mt-20">

@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\DestinationIndexResource;
+use App\Models\Seo;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use DB;
@@ -21,55 +22,54 @@ class DestinationFrontController extends Controller
         $domain = $domain;
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
-        $breadcrumbs = [
-            ['url' => '#', 'label' => 'Home'],
-            ['url' => '#', 'label' => 'Destination'],
-            ['url' => '#', 'label' => 'Nepal'],
-            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
-        ];
+        $url = env('HOSTING_DOMAIN_URL');
         if ($destination_url === $seo->destination) {
+            $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+            $breadcrumbs = [
+                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => '#', 'label' => $seo->destination],
+            ];
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
-            // if (Cache::get($destination_cache_name)) {
-            //     $destinations = Cache::get($destination_cache_name);
-            //     return view('frontend.destinations.index', compact('destinations', 'breadcrumbs'));
-            // } else {
-            $destinations = DB::table('trip_destinations')
-                ->where('trip_destinations.user_id', $agency->user->id)
-                ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
-                ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
-                ->leftJoin('galleryables', function ($join) {
-                    $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
-                        ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
-                })
-                ->leftJoin('galleries', 'galleryables.gallery_id', '=', 'galleries.id')
-                ->leftJoin('trip_destinations as parentDestination', 'trip_destinations.parent_id', '=', 'parentDestination.id')
-                ->select(
-                    'trip_destinations.id',
-                    'trip_destinations.name',
-                    'trip_destinations.slug',
-                    'trip_destinations.user_id',
-                    'parentDestination.name as parent_destination',
-                    DB::raw('COUNT(swe_trips.id) as trips_count'),
-                    'galleries.image as image',
-                    'galleries.title as image_title',
-                    'galleries.caption as image_caption'
-                )
-                ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
-                ->get();
-            $formatted_destinations = new DestinationIndexCollection($destinations);
-            // Cache::put($destination_cache_name, $destinations);
-            return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs]);
-            // }
+            if (Cache::get($destination_cache_name)) {
+                $destinations = Cache::get($destination_cache_name);
+                return view('frontend.destinations.index', ['destinations' => $destinations, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+            } else {
+                $destinations = DB::table('trip_destinations')
+                    ->where('trip_destinations.user_id', $agency->user->id)
+                    ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
+                    ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+                    ->leftJoin('galleryables', function ($join) {
+                        $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
+                            ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
+                    })
+                    ->leftJoin('galleries', 'galleryables.gallery_id', '=', 'galleries.id')
+                    ->leftJoin('trip_destinations as parentDestination', 'trip_destinations.parent_id', '=', 'parentDestination.id')
+                    ->select(
+                        'trip_destinations.id',
+                        'trip_destinations.name',
+                        'trip_destinations.slug',
+                        'trip_destinations.user_id',
+                        'parentDestination.name as parent_destination',
+                        DB::raw('COUNT(swe_trips.id) as trips_count'),
+                        'galleries.image as image',
+                        'galleries.title as image_title',
+                        'galleries.caption as image_caption'
+                    )
+                    ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
+                    ->get();
+                $formatted_destinations = new DestinationIndexCollection($destinations);
+                Cache::put($destination_cache_name, $destinations);
+                return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+            }
         } elseif ($destination_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
+            $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
-                ['url' => '#', 'label' => 'Home'],
-                ['url' => '#', 'label' => 'Destination'],
-                ['url' => '#', 'label' => 'Nepal'],
-                ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+                ['url' => "$domain.'.'.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => '#', 'label' => $seo->activity],
             ];
-            return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs]);
+            return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
         } else {
             return 404;
         }
@@ -118,13 +118,14 @@ class DestinationFrontController extends Controller
             )
             ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
             ->get();
+        $seo = Seo::whereUserId(auth()->user()->id)->first();
+        $url = env('HOSTING_DOMAIN_URL');
         $formatted_destinations = new DestinationIndexCollection($destinations);
+        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
-            ['url' => '#', 'label' => 'Home'],
-            ['url' => '#', 'label' => 'Destination'],
-            ['url' => '#', 'label' => 'Nepal'],
-            ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
+            ['url' => "https://amyth.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => '#', 'label' => 'Destinations'],
         ];
-        return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs]);
+        return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
     }
 }

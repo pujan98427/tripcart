@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Frontend\TripResource;
 use App\Models\Agency;
+use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\UserTripInfo;
 use Illuminate\Http\Request;
@@ -18,13 +19,8 @@ class TripFrontController extends Controller
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
+        $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
-            $breadcrumbs = [
-                ['url' => '#', 'label' => 'Home'],
-                ['url' => '#', 'label' => 'Destination'],
-                ['url' => '#', 'label' => 'Nepal'],
-                ['url' => null, 'label' => 'Everest Base Camp Trek: See the Majestic Mt. Everest'],
-            ];
             $navigations = [
                 ['label' => 'Jan 2024', 'href' => '#jan2024', 'current' => false],
                 ['label' => 'Feb 2024', 'href' => '#feb2024', 'current' => false],
@@ -55,6 +51,12 @@ class TripFrontController extends Controller
             //     ]);
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
+            $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+            $breadcrumbs = [
+                ['url' => "https://amyth.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => "https://amyth.$url/$seo->trip", 'label' => 'Trips'],
+                ['url' => "https://amyth.$url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+            ];
             $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
                 return [
                     'name' => $item->title,
@@ -71,6 +73,7 @@ class TripFrontController extends Controller
             return view('frontend.trip_detail2', [
                 'itineraries' => $trip['itineraries'],
                 'breadcrumbs' => $breadcrumbs,
+                'breadcrumb_settings' => $breadcrumb_settings,
                 'tripTitle' => $trip['title'],
                 'tripDescription' => $trip['description'],
                 'tripInfos' => $savedInfos,
@@ -147,7 +150,15 @@ class TripFrontController extends Controller
             ['label' => 'Jun 2024', 'href' => '#jun2024', 'current' => false],
             ['label' => 'Jul 2024', 'href' => '#jul2024', 'current' => false],
         ];
+        $url = env('HOSTING_DOMAIN_URL');
         $trip = Trip::whereSlug('everest-base-camp-trek-see-the-majestic-mt-everest')->first();
+        $seo = Seo::whereUserId($trip->user_id)->first();
+        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        $breadcrumbs = [
+            ['url' => "https://amyth.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => "https://amyth.$url/$seo->trip", 'label' => 'Trips'],
+            ['url' => "https://amyth.$url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+        ];
         $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
             return [
                 'name' => $item->title,
@@ -162,6 +173,7 @@ class TripFrontController extends Controller
         return view('frontend.trip_detail2', [
             'itineraries' => $trip['itineraries'],
             'breadcrumbs' => $breadcrumbs,
+            'breadcrumb_settings' => $breadcrumb_settings,
             'tripTitle' => $trip['title'],
             'tripDescription' => $trip['description'],
             'tripInfos' => $savedInfos,
