@@ -2,8 +2,7 @@
 import { ref, onMounted, onUnmounted } from "vue";
 
 
-const currentSection = ref();
-let section = ref();
+
 const tripDetailMenu = [
     {
         name: 'Overview',
@@ -36,7 +35,8 @@ const tripDetailMenu = [
 ]
 
 
-
+const currentSection = ref();
+let section = ref();
 const target = ref();
 const sticking = ref(false);
 const observer = new IntersectionObserver(
@@ -62,19 +62,90 @@ function updateScroll() {
         let id = sec.getAttribute("id");
         if (top >= offset && top < offset + height) {
             currentSection.value = id;
+            log
 
         }
-
-
     });
 }
 
 onUnmounted(() => {
 
     window.removeEventListener("scroll", updateScroll);
+
+
+  
 });
 
+   // const onePageNavigation= {
+    //     init:function() {
+    //         const sectionReference = document.querySelectorAll('section');
+    //         window.addEventListener('scroll', ()=>{this.updateScroll(sectionReference)});
+    //         const sticking = false;
+    //         const observer = new IntersectionObserver(
+    //             ([entry]) => {
+    //                 sticking = !entry.isIntersecting;
+    //             },
+    //             { threshold: 0.0 }
+    //         );
 
+    //         observer.observe(document.querySelector('section'));
+    //     },
+    //     updateScroll:function(sectionReference) {
+    //         sectionReference.forEach((sec) => {
+    //             let top = window.scrollY;
+    //             let offset = sec.offsetTop - 150;
+    //             let height = sec.offsetHeight;
+    //             let id = sec.getAttribute("id");
+    //             if (top >= offset && top < offset + height) {
+    //                 currentSection = id;
+
+    //             }
+    //         });
+    //     },
+    //     removeListeners: function () {
+    //         window.removeEventListener('scroll', this.updateScroll);
+    //     }
+    // }
+    // onePageNavigation.init();
+    // onePageNavigation.removeListeners();
+
+
+
+
+
+    
+//     let currentSection ;
+// let section;
+// let target;
+// let sticking = false;
+// const allNav= document.querySelectorAll('.tripNav-item');
+// const observer = new IntersectionObserver(
+//     ([entry]) => {
+//         sticking = !entry.isIntersecting;
+//     },
+//     { threshold: 0.0 }
+// );
+// target = document.querySelector(".one-page-nav"); // Replace with the actual target class
+//     section = document.querySelectorAll("section");
+
+//     window.addEventListener("scroll", updateScroll);
+//     observer.observe(target);
+// function updateScroll() {
+//     section.forEach((sec) => {
+//         let top = window.scrollY;
+//         let offset = sec.offsetTop - 150;
+//         let height = sec.offsetHeight;
+//         let id = sec.getAttribute("id");
+       
+//         if (top >= offset && top < offset + height) {
+//             currentSection = id;
+//             const activeNav= document.querySelector(`[href="#${currentSection}"]`);
+//             activeNav.className+=" border-primary-100 text-primary-100";
+//         }
+        
+//     });
+// }
+// console.log(currentSection);
 </script>
 <template>
     <ul ref="target" class=" flex flex-wrap items-center gap-10  border-b border-base-20 max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto  0" :class="{ sticking }">
