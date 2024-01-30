@@ -66,8 +66,10 @@ const {
 } = useGalleryFunctions();
 
 onMounted(() => {
-    tripStore.setOldSlug(route.params.slug);
-    generalTrip.value.slug = route.params.slug;
+    if (route.name === 'trips-edit') {
+        tripStore.setOldSlug(route.params.slug);
+        generalTrip.value.slug = route.params.slug;
+    }
     getDurations();
     getActivities();
     getDifficultyLevels();
@@ -160,7 +162,6 @@ const fetchTripData = () => {
     axios
         .get(`/api/v1/trips/${generalTrip.value.slug}`)
         .then((response: AxiosResponse) => {
-            console.log(response.data.data);
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
