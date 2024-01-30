@@ -27,7 +27,7 @@ class DestinationFrontController extends Controller
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
                 ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => '#', 'label' => $seo->destination],
+                ['url' => '#', 'label' => 'Destinations'],
             ];
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
             if (Cache::get($destination_cache_name)) {
@@ -67,7 +67,7 @@ class DestinationFrontController extends Controller
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
                 ['url' => "$domain.'.'.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => '#', 'label' => $seo->activity],
+                ['url' => '#', 'label' => 'Activities'],
             ];
             return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
         } else {
