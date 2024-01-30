@@ -57,14 +57,13 @@ class TripFrontController extends Controller
                 ['url' => "https://amyth.$url/$seo->trip", 'label' => 'Trips'],
                 ['url' => "https://amyth.$url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
             ];
-            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
+            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip) {
                 return [
-                    'name' => $item->title,
                     'name' => $item->infoable->name,
                     'placeholder' => $item->infoable->placeholder,
                     'type' => $item->infoable->type,
                     'icon' => $item->infoable->icon,
-                    'value' => $item->value
+                    'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip)
                 ];
             });
             // $trip = new TripResource($trip);
@@ -159,14 +158,13 @@ class TripFrontController extends Controller
             ['url' => "https://amyth.$url/$seo->trip", 'label' => 'Trips'],
             ['url' => "", 'label' => "$trip->name"],
         ];
-        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
+        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip) {
             return [
-                'name' => $item->title,
                 'name' => $item->infoable->name,
                 'placeholder' => $item->infoable->placeholder,
                 'type' => $item->infoable->type,
                 'icon' => $item->infoable->icon,
-                'value' => $item->value
+                'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip)
             ];
         });
         $trip = (new TripResource($trip))->resolve();
@@ -202,5 +200,26 @@ class TripFrontController extends Controller
     public function search()
     {
         return view('frontend.trip_search');
+    }
+
+    private function getTripInfo($type, $trip)
+    {
+        switch ($type) {
+            case 'Age Range':
+                return $trip->age_range;
+                break;
+            case 'Destination':
+                return $trip->destinations->pluck('name')->toArray();
+                break;
+            case 'Activities':
+                return $trip->activities->pluck('name')->toArray();
+                break;
+            case 'Difficulty':
+                return $trip->difficulty_level ? $trip->difficulty_level->title : null;
+                break;
+            default:
+                return null;
+                break;
+        }
     }
 }
