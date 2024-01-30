@@ -132,9 +132,43 @@
                     </section>
                 </div>
 
+<<<<<<< Updated upstream
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <livewire:trip-booking-widget :pricing="$pricing" />
                 </div>
+=======
+                <div id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                    <livewire:trip-detail-nav />
+                </div>
+
+                <section id="overview" class="mt-8 scroll-mt-20">
+                    <x-overview :content="$tripDescription" />
+                </section>
+
+                <section id="itinerary" class="mt-8 scroll-mt-20">
+                    <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary" :itineraries="$itineraries" />
+                </section>
+
+                <section id="includeExclude" class="mt-16 scroll-mt-20">
+                    @if ($includeExcludes)
+                        <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
+                    @endif
+                </section>
+
+                <section id="availability" class="mt-16 scroll-mt-20">
+                    <livewire:departure-availability :navigations="$navigations" />
+                </section>
+
+                <section id="map" class="mt-16 scroll-mt-20">
+                    @if ($map)
+                        <livewire:trip-map :map="$map" />
+                    @endif
+                </section>
+
+                <section id="faq" class="mt-16 scroll-mt-20">
+                    <livewire:trip-faqs :faqs="$faqs" />
+                </section>
+>>>>>>> Stashed changes
             </div>
 
         </div>
@@ -146,5 +180,9 @@
 
 @push('scripts')
     <script>
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
     </script>
 @endpush
