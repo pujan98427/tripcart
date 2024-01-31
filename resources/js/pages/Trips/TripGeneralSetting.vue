@@ -70,24 +70,21 @@ onMounted(() => {
     if (route.name === 'trips-edit') {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
+        fetchTripData();
+        tripStore.setInitialTripSaved();
+        tripStore.markTripAsSaved();
+    } else {
+        createInitialTrip();
     }
     getDurations();
     getActivities();
     getDifficultyLevels();
     getParentAndChildDestinations();
-    fetchSeo();
-    if (
-        tripStore.getOldSlug == '' ||
-        typeof tripStore.getOldSlug == 'undefined'
-    ) {
-        createInitialTrip();
-    } else {
-        fetchTripData();
-        tripStore.setInitialTripSaved();
-        tripStore.markTripAsSaved();
-    }
     fetchParentDestinations();
+    fetchSeo();
     tripStore.fetchCategories(true);
+    getGalleryImages();
+    window.addEventListener('click', emitAfterClickOutside, false);
 });
 
 interface createDestinationInterface {
@@ -503,11 +500,6 @@ const emitAfterClickOutside = (event) => {
         showDropdown.value = false;
     }
 };
-
-onMounted(() => {
-    getGalleryImages();
-    window.addEventListener('click', emitAfterClickOutside, false);
-});
 
 onUnmounted(() => {
     window.removeEventListener('click', emitAfterClickOutside, false);
