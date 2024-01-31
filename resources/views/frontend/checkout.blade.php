@@ -152,13 +152,12 @@ Checkout
                             <p class="mt-2 text-base-90">per travellers</p>
                         </div>
                         <div class="flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            {{-- instead of v-select use this https://bluzky.github.io/nice-select2/ --}}
+                            
+                            @php
+                            $select2option = ['option1', 'option 2' , 'option 3']
+                            @endphp
+                            <x-select2 :options="$select2option" />
+                           
                         </div>
                     </div>
 
@@ -166,7 +165,7 @@ Checkout
                         <div class="space-y-1  text-center">
                             <label class="text-sm font-medium text-[#F79009] pl-9  relative ">
                                 <span class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]">
-                                    <WarningSvg />
+                                    <x-svgs.WarningSvg />
                                 </span>
                                 This accommodation needs 2 travellers. Please add 2 travellers or choose another
                                 accommodation type.
@@ -193,7 +192,7 @@ Checkout
                                     <span></span>
                                 </template>
                             </v-select>
-                            {{-- instead of v-select use this https://bluzky.github.io/nice-select2/ --}}
+                            {{-- <x-select2 :options="$select2option" /> --}}
                         </div>
                     </div>
 
@@ -228,7 +227,7 @@ Checkout
                                     <span></span>
                                 </template>
                             </v-select>
-                            {{-- instead of v-select use this https://bluzky.github.io/nice-select2/ --}}
+                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-4"></div>
@@ -248,7 +247,7 @@ Checkout
                                     <span></span>
                                 </template>
                             </v-select>
-                            {{-- instead of v-select use this https://bluzky.github.io/nice-select2/ --}}
+                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
                         </div>
                     </div>
 
@@ -270,7 +269,7 @@ Checkout
                                     <span></span>
                                 </template>
                             </v-select>
-                            {{-- instead of v-select use this https://bluzky.github.io/nice-select2/ --}}
+                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
                         </div>
                     </div>
 
