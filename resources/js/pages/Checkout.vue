@@ -135,7 +135,8 @@ const confirmBooking = (): void => {
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
                         <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap  ">
-                            <span class="max-[575px]:order-1 ">No. of Travelers<span class="text-base-50">(adult)</span></span>
+                            <span class="max-[575px]:order-1 ">No. of Travelers<span
+                                    class="text-base-50">(adult)</span></span>
 
                             <Menu as="div" class=" max-[575px]:order-3 relative inline-block text-left">
                                 <div>
@@ -191,7 +192,8 @@ const confirmBooking = (): void => {
                         </div>
                         <div class="border-b border-base-30 my-4"></div>
                         <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap  ">
-                            <span class="max-[575px]:order-1 ">No. of Travelers<span class="text-base-50">(child)</span></span>
+                            <span class="max-[575px]:order-1 ">No. of Travelers<span
+                                    class="text-base-50">(child)</span></span>
 
                             <Menu as="div" class=" max-[575px]:order-3 relative inline-block text-left">
                                 <div>

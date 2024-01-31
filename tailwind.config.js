@@ -91,6 +91,7 @@ module.exports = {
                 'laptop-md': '1366px',
                 'laptop-xl': '1440px',
             }
+           
 
         },
     },
