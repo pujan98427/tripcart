@@ -12,13 +12,13 @@ class CheckoutController extends Controller
 {
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
-        private readonly PaymentService $paymentService
+        private readonly PaymentService $paymentService,
     ) {
     }
 
-    public function index()
+    public function index(string $domain)
     {
-        $paymentGateways = $this->credentialService->getPaymentGateways();
+        $paymentGateways = $this->credentialService->getPaymentGateways($domain);
 
         return view('frontend.checkout', compact('paymentGateways'));
     }

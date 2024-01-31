@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\TripFrontController;
