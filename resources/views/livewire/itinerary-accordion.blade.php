@@ -1,9 +1,9 @@
 <div class="">
     <div class="flex justify-between items-center gap-4 cursor-pointer" wire:click="$toggle('activeAccordion')">
-        <h3 class="relative"
-            class="{{ $index === 0 || ($index === $total_itineraries - 1) ? 'location-icon' : ' before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5' }}">
+        <h3
+            class="relative {{ $index === 0 || ($index === $total_itineraries - 1) ? 'location-icon' : ' before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5' }}">
 
-            Day {{ $day }}: {{ $title }}
+            Day {{ $day }}: {{ $title }} {{ $index }}
 
         </h3>
         <span
@@ -25,7 +25,8 @@
 
                                 <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
                                     srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
-                                    800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}" title="{{ $image['image_caption'] }}"/>
+                                    800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}"
+                                    title="{{ $image['image_caption'] }}" />
                                 <span
                                     class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 z-[1]">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none"

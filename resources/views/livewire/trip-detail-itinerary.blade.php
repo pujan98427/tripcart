@@ -11,7 +11,7 @@
         class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
         @foreach($itineraries as $index => $itinerary)
         <div class="pl-16 relative" wire:key="acc-{{$index}}">
-            <livewire:itinerary-accordion :index="$index" :total_itineraries="5" :activeAccordion="$expandItinerary"
+            <livewire:itinerary-accordion :index="$index" :total_itineraries="count($itineraries)" :activeAccordion="$expandItinerary"
                 :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
                 :images="$itinerary['images']" :meals="$itinerary['meals']"
                 :accommodation="$itinerary['accommodation']" />
