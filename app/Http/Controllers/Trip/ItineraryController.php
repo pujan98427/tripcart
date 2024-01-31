@@ -33,7 +33,7 @@ class ItineraryController extends Controller
     {
         try {
             $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->first();
-
+            $trip->itineraries()->delete();
             if (!$trip) {
                 ApiResponse::error([], 'Trip not found');
             }
@@ -53,6 +53,9 @@ class ItineraryController extends Controller
             foreach ($validatedData as $data) {
                 $data['trip_id'] = $trip->id;
                 $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
+                if (gettype($data['description']) == 'array') {
+                    $data['description'] = json_encode($data['description']);
+                }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
 
@@ -122,4 +125,3 @@ class ItineraryController extends Controller
         ]);
     }
 }
-
