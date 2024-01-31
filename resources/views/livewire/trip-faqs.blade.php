@@ -7,9 +7,9 @@
         </div>
     </div>
 
-    <div class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
+    <div class="space-y-4 ">
         @foreach($faqs as $faq)
-            <div class="pl-16 relative">
+            <div class="">
                 <livewire:accordion :activeAccordion="$expandItinerary" :title="$faq['title']" :description="$faq['description']"/>
             </div>
         @endforeach
