@@ -96,6 +96,8 @@ class DestinationFrontController extends Controller
             } else {
                 return 404;
             }
+        } elseif ($destination_url === $seo->activity) {
+            //code for activity detail page
         } else {
             return 404;
         }

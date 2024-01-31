@@ -42,8 +42,8 @@ class FaqController extends Controller
 
             TripFaq::create([
                 'trip_id' => $trip->id,
-                'faqable_id' => Faq::class,
-                'faqable_type' => $persistedFaq->id,
+                'faqable_type' => Faq::class,
+                'faqable_id' => $persistedFaq->id,
                 'order' => $index
             ]);
             $index++;
