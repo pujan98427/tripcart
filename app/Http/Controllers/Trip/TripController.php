@@ -223,4 +223,32 @@ class TripController extends Controller
             return ApiResponse::error([], 'Trip not found');
         }
     }
+
+    public function publish(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Trip not found');
+        }
+
+        $trip->is_active = 1;
+        $trip->save();
+
+        return ApiResponse::noContent();
+    }
+
+    public function draft(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Trip not found');
+        }
+
+        $trip->is_active = 0;
+        $trip->save();
+
+        return ApiResponse::noContent();
+    }
 }
