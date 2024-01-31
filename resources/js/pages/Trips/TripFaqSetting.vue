@@ -13,15 +13,17 @@ import { storeToRefs } from 'pinia';
 import draggable from 'vuedraggable';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
-import axios from 'axios';
-import { ref } from 'vue';
+import axios, { AxiosResponse } from 'axios';
+import { ref, onMounted } from 'vue';
 import messages from '@/lang/tripFaq.json';
 import useLocalization from '@/composables/useLocalization';
 import Editor from '@/components/Editor.vue';
+import { useRoute } from 'vue-router';
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
+const location = useRoute();
 
 interface FAQ {
     id?: number;
@@ -122,6 +124,26 @@ function updateSpecificSubtitle(index: number, text: string) {
 function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
 }
+
+function fetchSaveFaqs(): void {
+    axios
+        .get(`/api/v1/trip/${useTrip.getOldSlug}/faqs`)
+        .then((response: AxiosResponse) => {
+            let savedFaqs = response.data;
+            if (savedFaqs.length) {
+                faqs.value = savedFaqs;
+            }
+        })
+        .catch((error) => {
+            toast.error('Unable to load the faqs');
+        });
+}
+
+onMounted(() => {
+    if (location.name === 'trips-edit') {
+        fetchSaveFaqs();
+    }
+});
 </script>
 <template>
     <div class="">

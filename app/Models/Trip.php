@@ -68,7 +68,7 @@ class Trip extends Model
 
     public function faqs(): HasMany
     {
-        return $this->hasMany(TripFaq::class);
+        return $this->hasMany(TripFaq::class)->orderBy('order');
     }
 
     public function extra_service(): HasOne
