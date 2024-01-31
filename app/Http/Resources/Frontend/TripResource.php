@@ -45,12 +45,7 @@ class TripResource extends JsonResource
             'includeExcludes' => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
-            'faqs' => $this->faqs->map(function ($item) {
-                return [
-                    'title' => $item->faq->title,
-                    'description' => $item->faq->description ? $item->faq->description : null,
-                ];
-            }),
+            'faqs' => $this->faqFormat($this->faqs),
             'map' => $this->map ? [
                 'title' => $this->map->title,
                 'map_type' => $this->map->map_type,
@@ -66,5 +61,53 @@ class TripResource extends JsonResource
                 ];
             }),
         ];
+    }
+
+    public function faqFormat($faqs)
+    {
+        $formatted_faqs = [];
+        $is_last_item_child = false;
+        for ($i = 0; $i < count($faqs); $i++) {
+            if ($faqs[$i]->faq->type == 'faq') {
+                if ($i === 0) {
+                    array_push($formatted_faqs, [
+                        'title' => $faqs[$i]->faq->title,
+                        'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                        'type' => $faqs[$i]->faq->type,
+                        'child' => []
+                    ]);
+                } else {
+                    if ($faqs[$i - 1]->faq->type == 'subtitle') {
+                        $is_last_item_child = true;
+                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
+                            'title' => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'type' => $faqs[$i]->faq->type,
+                        ]);
+                    } elseif ($is_last_item_child) {
+                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
+                            'title' => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'type' => $faqs[$i]->faq->type,
+                        ]);
+                    } else {
+                        array_push($formatted_faqs, [
+                            'title' => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'type' => $faqs[$i]->faq->type,
+                            'child' => []
+                        ]);
+                    }
+                }
+            } else {
+                array_push($formatted_faqs, [
+                    'title' => $faqs[$i]->faq->title,
+                    'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                    'type' => $faqs[$i]->faq->type,
+                    'child' => []
+                ]);
+            }
+        }
+        return $formatted_faqs;
     }
 }
