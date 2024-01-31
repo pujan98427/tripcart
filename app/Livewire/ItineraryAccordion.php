@@ -13,9 +13,10 @@ class ItineraryAccordion extends Component
     public $day = '';
     public $images = '';
     public $meals = '';
+    public $accommodation = '';
     public $activeAccordion = false;
 
-    public function mount($index, $total_itineraries, $title, $description, $day, $images, $meals, $activeAccordion): void
+    public function mount($index, $total_itineraries, $title, $description, $day, $images, $meals, $accommodation, $activeAccordion): void
     {
         $this->index = $index;
         $this->total_itineraries = $total_itineraries;
@@ -24,6 +25,7 @@ class ItineraryAccordion extends Component
         $this->day = $day;
         $this->images = $images;
         $this->meals = $meals;
+        $this->accommodation = $accommodation;
         $this->activeAccordion = $activeAccordion;
     }
 

@@ -20,11 +20,12 @@
                 <div>
                     <div class="relative">
                         <div class="grid grid-cols-3 gap-2   ">
+                            @foreach ($images as $image)
                             <figure class=" relative hoverElementCenter   max-h-[150px] ">
 
                                 <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
-                                    srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w" sizes="(max-width: 600px) 480px,
-                                800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy" />
+                                    srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
+                                    800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}" title="{{ $image['image_caption'] }}"/>
                                 <span
                                     class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 z-[1]">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -36,6 +37,7 @@
                                     </svg>
                                 </span>
                             </figure>
+                            @endforeach
 
                         </div>
                         <button
@@ -47,7 +49,9 @@
                         </button>
                     </div>
                 </div>
+                @if ($meals || $accommodation)
                 <div class="bg-[#F8F8F8] space-y-4  px-8 py-10 rounded-3xl  mt-6">
+                    @if ($accommodation)
                     <div class="flex items-center gap-6">
                         <span class="">
                             <svg width="33" height="32" viewBox="0 0 33 32" fill="none"
@@ -59,9 +63,11 @@
 
                         </span>
                         <span>
-                            Overnight stay at Hotel Everest View
+                            {{ $accommodation}}
                         </span>
                     </div>
+                    @endif
+                    @if ($meals)
                     <div class="flex items-center gap-6">
                         <span class="">
                             <svg width="33" height="32" viewBox="0 0 33 32" fill="none"
@@ -74,10 +80,18 @@
 
                         </span>
                         <span>
-                            Included standard meals (breakfast + Lunch + Dinner)
+                            Included standard meals (
+                            @foreach ($meals as $meal)
+                            {{ $meal }} @if (!$loop->last)
+                            ,
+                            @endif
+                            @endforeach
+                            )
                         </span>
                     </div>
+                    @endif
                 </div>
+                @endif
             </div>
         </div>
     </div>

@@ -13,8 +13,8 @@
         <div class="pl-16 relative" wire:key="acc-{{$index}}">
             <livewire:itinerary-accordion :index="$index" :total_itineraries="5" :activeAccordion="$expandItinerary"
                 :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
-                :images="$itinerary['images']" :accommodation="$itinerary['accommodation']"
-                :meals="$itinerary['meals']" />
+                :images="$itinerary['images']" :meals="$itinerary['meals']"
+                :accommodation="$itinerary['accommodation']" />
         </div>
         @endforeach
     </div>
