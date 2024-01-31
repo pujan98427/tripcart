@@ -98,9 +98,9 @@
                         </div>
                     </div>
 
-                    <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                    <div id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                         <livewire:trip-detail-nav />
-                    </section>
+                    </div>
 
                     <section id="overview" class="mt-8 scroll-mt-20">
                         <x-overview :content="$tripDescription" />
@@ -139,6 +139,24 @@
 
         </div>
         <div>
+            <!-- <div class="container-1320 mx-auto">
+           
+               <h2 class="text-4xl mb-8">Related Trips </h2>
+               <div class="grid grid-cols-3 gap-5">
+                <div class="">
+                    <figure>
+                        
+                        <img class=" w-full rounded-t-3xl rounded-br-3xl object-cover h-full" srcset="https://via.placeholder.com/800x800 428w" sizes="(max-width: 767px) 428px,
+                        427px" src="https://via.placeholder.com/800x800" alt="title name" />
+                    </figure>
+                    <div class="">
+                        <span class="text-lg  text-[#8D8D8D]">
+                            <span>Rome,</span> <span>Italy</span>
+                        </span>
+                    </div>
+                </div>
+               </div>
+            </div> -->
             <x-footer />
         </div>
     </div>

@@ -749,7 +749,7 @@ function closeModal2() {
                                     >
                                         <span class="inline-flex items-center">
                                             <input
-                                                class="hidden simple-checkbox"
+                                                class="hidden simple-checkbox2"
                                                 type="checkbox"
                                                 v-model="
                                                     generalTrip.destinations
@@ -780,7 +780,7 @@ function closeModal2() {
                                     >
                                         <span class="flex items-center">
                                             <input
-                                                class="hidden simple-checkbox"
+                                                class="hidden simple-checkbox2"
                                                 type="checkbox"
                                                 v-model="
                                                     generalTrip.destinations
