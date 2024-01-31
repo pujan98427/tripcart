@@ -6,7 +6,6 @@ import { useTripStore } from '@/store/useTripStore';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useRouter } from 'vue-router';
-import { computed } from 'vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -39,14 +38,6 @@ function savedAsDraft(): void {
             toast.error(error.response.data.message);
         });
 }
-
-const disable = computed(() => {
-    if (useTrip.isTripSaved) {
-        return 'false';
-    }
-
-    return 'disabled';
-});
 </script>
 
 <template>
@@ -58,13 +49,13 @@ const disable = computed(() => {
             <ButtonOutline
                 classes="py-[6px] px-6"
                 @button-clicked="savedAsDraft"
-                :disabled="disable"
+                :disabled="!useTrip.isTripSaved"
                 >Draft
             </ButtonOutline>
             <Button
                 classes="py-[6px] px-6"
                 @button-clicked="savedAsPublished"
-                :disabled="disable"
+                :disabled="!useTrip.isTripSaved"
                 >Publish
             </Button>
             <span class="text-base-50 border-l border-base-30 pl-4">
