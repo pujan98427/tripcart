@@ -8,7 +8,7 @@
         color:#2A85FF;
     }
 </style>
-<ul class="one-page-nav flex flex-wrap items-center gap-10  border-b border-base-20 max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto  0">
+<ul class="one-page-nav flex flex-wrap items-center gap-9  border-b border-base-20 max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">
 
     @foreach ($tripDetailMenu as $menuName)
     <li>
