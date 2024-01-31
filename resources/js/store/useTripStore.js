@@ -112,7 +112,7 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const faqs = ref([
         {
-            title: 'Answers to Commonly Asked Questions',
+            title: '',
             description: '',
             type: 'faq',
         },
@@ -243,7 +243,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         };
         faqs.value = [
             {
-                title: 'Answers to Commonly Asked Questions',
+                title: '',
                 description: '',
                 type: 'faq',
             },
