@@ -141,7 +141,9 @@ function fetchSaveFaqs(): void {
 
 onMounted(() => {
     if (location.name === 'trips-edit') {
-        fetchSaveFaqs();
+        if (faqs.value[0].title.trim() === '') {
+            fetchSaveFaqs();
+        }
     }
 });
 </script>
