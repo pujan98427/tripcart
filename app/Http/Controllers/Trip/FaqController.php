@@ -37,6 +37,7 @@ class FaqController extends Controller
             $persistedFaq = Faq::create([
                 'title' => $faq['title'],
                 'description' => json_encode($faq['description']),
+                'type'=>$faq['type'],
                 'user_id' => auth()->id()
             ]);
 
