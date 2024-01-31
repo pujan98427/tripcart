@@ -10,6 +10,7 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import Accordion from '@/components/Accordion.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Warning from '@/components/Warning.vue';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 import VueDatePicker from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import { weeks, months } from '@/helpers/dateProvider.ts';
@@ -431,18 +432,7 @@ function priceChange(
 <template>
     <div class="">
         <div class="">
-            <div class="flex items-center justify-between">
-                <h2 class="text-xl text-base-90 mb-4">Departure Dates</h2>
-                <div class="flex items-center justify-end gap-4">
-                    <ButtonOutline classes="py-[6px] px-6 "
-                        >Draft
-                    </ButtonOutline>
-                    <Button classes="py-[6px] px-6 ">Publish</Button>
-                    <span class="text-base-50 border-l border-base-30 pl-4">
-                        <HorizontalDotSvg />
-                    </span>
-                </div>
-            </div>
+            <the-section-header>Departure Dates</the-section-header>
             <div class="border-b border-base-20 my-4"></div>
             <div class="space-y-6">
                 <!-- field -->
