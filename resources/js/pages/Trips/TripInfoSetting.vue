@@ -12,6 +12,7 @@ import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -80,25 +81,31 @@ function save(): void {
             }
         });
 }
+
 function toggleTripInfoModal() {
     newTripInfoModal.value = !newTripInfoModal.value;
 }
+
 function closeModal() {
     document.body.classList.remove('overflow-hidden');
     newTripInfoModal.value = false;
 }
+
 interface newInfoInterface {
     name?: string;
     icon?: string;
 }
+
 const newInfo = ref<newInfoInterface>({
     name: '',
     icon: '',
 });
+
 interface infoValidationErrorsInterface {
     name: Array<string>;
     icon: Array<string>;
 }
+
 const infoValidationErrors = ref<infoValidationErrorsInterface>({
     name: [],
     icon: [],
@@ -133,17 +140,8 @@ const globalInfos = ref([
     <div class="">
         <div class=" ">
             <div class=" ">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xl text-base-90 ">Trip Info</h2>
-                    <div class="flex items-center justify-end gap-4 ">
-                        <Button classes="py-[6px] px-6 " >Publish</Button>
-                    <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                    <span class="text-base-50  border-l border-base-30 pl-4">
-                        <HorizontalDotSvg />
-                    </span>
-                </div> 
-                </div>
-                <div class="border-b border-base-20 mb-4"></div>
+                <the-section-header>Trip Info</the-section-header>
+                <div class="border-b border-base-20 my-4"></div>
             </div>
             <div
                 v-if="infos.length"
@@ -261,7 +259,6 @@ const globalInfos = ref([
                     </div>
                     <div class="flex gap-4">
                         <Button class="py-[7px] px-6"> Save</Button>
-                        
                     </div>
                 </div>
             </form>

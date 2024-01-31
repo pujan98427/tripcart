@@ -29,6 +29,7 @@ import 'vue-select/dist/vue-select.css';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import useImageModal from '@/composables/useImageModal.js';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -527,21 +528,8 @@ function closeModal2() {
 
 <template>
     <form @submit.prevent="updateTrip">
-        <div class="  ">
-            <div class="flex items-center justify-between">
-                <div class="">
-                    <h2 class="text-xl text-base-90">General</h2>
-                </div>
-                <div class="flex items-center justify-end gap-4">
-                    <Button classes="py-[6px] px-6 ">Publish</Button>
-                    <ButtonOutline classes="py-[6px] px-6 "
-                        >Draft
-                    </ButtonOutline>
-                    <span class="text-base-50 border-l border-base-30 pl-4">
-                        <HorizontalDotSvg />
-                    </span>
-                </div>
-            </div>
+        <div>
+            <the-section-header>General</the-section-header>
             <div class="border-b border-base-20 pt-4 mb-6"></div>
             <!-- field  -->
             <div class="flex flex-col tablet-md:flex-row gap-4">

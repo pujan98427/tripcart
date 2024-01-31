@@ -7,6 +7,7 @@ import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -19,6 +20,7 @@ const emits = defineEmits<{
 function saveOthers(): void {
     emits('saved', 'CycleComplete');
 }
+
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
@@ -49,16 +51,7 @@ const updateOtherInfo = () => {
 </script>
 <template>
     <div>
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl text-base-90">Others</h2>
-            <div class="flex items-center justify-end gap-4">
-                <Button classes="py-[6px] px-6 ">Publish</Button>
-                <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
-                <span class="text-base-50 border-l border-base-30 pl-4">
-                    <HorizontalDotSvg />
-                </span>
-            </div>
-        </div>
+        <the-section-header>Others</the-section-header>
         <div class="  ">
             <Editor
                 :note="generalTrip.other_info"

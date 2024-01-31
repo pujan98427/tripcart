@@ -11,6 +11,7 @@ import { onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useRouter } from 'vue-router';
 import Editor from '@/components/ListEditor.vue';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const toast = createToaster();
 const router = useRouter();
@@ -39,19 +40,17 @@ const emits = defineEmits<{
 
 const createIncludeExcludes = (): void => {
     /*if (!tripStore.isTripSaved) {
-        toast.warning('Please save the trip first');
-        return;
-    }*/
+      toast.warning('Please save the trip first');
+      return;
+  }*/
 
     axios
-        .post(
-            `/api/v1/trip/${tripSlug}/includes-excludes`,{
-                includes_title: includesExcludes.value.includes_title,
-                includes_list: includesExcludes.value.includes_list,
-                excludes_title: includesExcludes.value.excludes_title,
-                excludes_list: includesExcludes.value.excludes_list,
-            }
-        )
+        .post(`/api/v1/trip/${tripSlug}/includes-excludes`, {
+            includes_title: includesExcludes.value.includes_title,
+            includes_list: includesExcludes.value.includes_list,
+            excludes_title: includesExcludes.value.excludes_title,
+            excludes_list: includesExcludes.value.excludes_list,
+        })
         .then((response: AxiosResponse) => {
             emits('saved', 'PriceSetting');
             toast.success('Saved successfully');
@@ -85,19 +84,8 @@ onMounted(() => {
     <div class="">
         <div class="  ">
             <form @submit.prevent="createIncludeExcludes">
-                <div class=" ">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-xl text-base-90 ">
-                            Includes & Excludes
-                        </h2>
-                        <div class="flex items-center justify-end gap-4 ">
-                            <Button classes="py-[6px] px-6 " >Publish</Button>
-                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                            <span class="text-base-50  border-l border-base-30 pl-4">
-                                <HorizontalDotSvg />
-                            </span>
-                        </div> 
-                    </div>
+                <div>
+                    <the-section-header>Includes & Excludes</the-section-header>
                     <div class="border-b border-base-20 mt-4 mb-6"></div>
                 </div>
                 <div class="space-y-6">
@@ -139,9 +127,7 @@ onMounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div
-                                class="  min-h-[230px]"
-                            >
+                            <div class="min-h-[230px]">
                                 <Editor
                                     :node="includesExcludes.includes_list"
                                     @saveNote="
@@ -197,9 +183,7 @@ onMounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div
-                                class=" min-h-[230px]"
-                            >
+                            <div class="min-h-[230px]">
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
