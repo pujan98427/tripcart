@@ -26,9 +26,16 @@ class TripResource extends JsonResource
                     'title' => $item->title,
                     'day' => $item->day,
                     'description' => $item->description ? $item->description : null,
-                    'images' => null,
+                    'images' => $item->galleries ? $item->galleries->map(function ($gallery) {
+                        return [
+                            'id' => $gallery->id,
+                            'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
+                            'image_title' => $gallery->title,
+                            'image_caption' => $gallery->caption
+                        ];
+                    }) : null,
                     'accommodation' => $item->accommodation,
-                    'meals' => null
+                    'meals' => $item->meals ? $item->meals->pluck('name') : null
                 ];
             }),
             'pricing' => [

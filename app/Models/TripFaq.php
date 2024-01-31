@@ -24,6 +24,6 @@ class TripFaq extends Model
 
     public function faq()
     {
-        return $this->belongsTo(Faq::class, 'faqable_type');
+        return $this->belongsTo(Faq::class, 'faqable_id');
     }
 }
