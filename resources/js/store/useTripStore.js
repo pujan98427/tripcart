@@ -112,7 +112,7 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const faqs = ref([
         {
-            title: 'Answers to Commonly Asked Questions',
+            title: '',
             description: '',
             type: 'faq',
         },
@@ -120,15 +120,12 @@ export const useTripStore = defineStore('useTripStore', () => {
 
     function saveFaq() {
         return new Promise((resolve, reject) => {
-            try {
-                axios.post(`/api/v1/trip/${oldSlug.value}/faqs`, {
+            axios
+                .post(`/api/v1/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
-                });
-
-                resolve(true);
-            } catch (error) {
-                reject(error);
-            }
+                })
+                .then((response) => resolve(response))
+                .catch((error) => reject(error));
         });
     }
 
@@ -243,7 +240,7 @@ export const useTripStore = defineStore('useTripStore', () => {
         };
         faqs.value = [
             {
-                title: 'Answers to Commonly Asked Questions',
+                title: '',
                 description: '',
                 type: 'faq',
             },
