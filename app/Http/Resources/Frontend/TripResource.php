@@ -24,7 +24,11 @@ class TripResource extends JsonResource
                 return [
                     'id' => $item->id,
                     'title' => $item->title,
+                    'day' => $item->day,
                     'description' => $item->description ? $item->description : null,
+                    'images' => null,
+                    'accommodation' => $item->accommodation,
+                    'meals' => null
                 ];
             }),
             'pricing' => [

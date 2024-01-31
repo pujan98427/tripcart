@@ -1,18 +1,21 @@
-
 <div>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-5xl ">Trip Itinerary</h2>
+        <h2 class="text-5xl ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
-            <livewire:switch-toggle/>
+            <livewire:switch-toggle />
         </div>
     </div>
 
-    <div class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
+    <div
+        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
         @foreach($itineraries as $index => $itinerary)
-            <div class="pl-16 relative" wire:key="acc-{{$index}}">
-                <livewire:accordion :activeAccordion="$expandItinerary" :title="$itinerary['title']" :description="$itinerary['description']"/>
-            </div>
+        <div class="pl-16 relative" wire:key="acc-{{$index}}">
+            <livewire:itinerary-accordion :index="$index" :total_itineraries="5" :activeAccordion="$expandItinerary"
+                :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
+                :images="$itinerary['images']" :accommodation="$itinerary['accommodation']"
+                :meals="$itinerary['meals']" />
+        </div>
         @endforeach
     </div>
 
