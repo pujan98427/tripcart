@@ -308,7 +308,7 @@ function closeModal2() {
                                 <div class="border-b border-base-20 pb-4"></div>
                                 <div class="">
                                     <div class="">
-                                        <Input type="text" class="max-w-[100px]" v-model="itinerariesList[index].day" />
+                                        <Input type="text" class="max-w-[100px]" v-model="itinerary.day" />
                                         <ValidationError :errors="getError(index, 'day')" field="day" />
                                     </div>
                                 </div>
@@ -318,7 +318,7 @@ function closeModal2() {
                             <div class="flex gap-4">
                                 <div class="w-full">
                                     <input class="text-base text-base-100 openInput font-medium h-[unset] w-full px-2 py-1"
-                                        placeholder="Enter Itinerary Title" v-model="itinerariesList[index].title" />
+                                        placeholder="Enter Itinerary Title" v-model="itinerary.title" />
                                     <ValidationError :errors="getError(index, 'title')" field="title" />
                                 </div>
 
@@ -328,8 +328,8 @@ function closeModal2() {
                                 </button>
                             </div>
 
-                            <div class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]">
-                                <Editor class="" :note="itinerariesList[index].description" @saveNote="(data) => updateDescription(index, data)
+                            <div class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]" v-if="itinerary.description">
+                                <Editor class="" :note="itinerary.description" @saveNote="(data) => updateDescription(index, data)
                                     " />
                             </div>
 
@@ -341,7 +341,7 @@ function closeModal2() {
                                             Accommodation</label>
                                     </div>
                                     <div class="flex items-center gap-1.5 flex-1">
-                                        <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerariesList[index]
+                                        <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerary
                                             .accommodation
                                             " />
                                         <ValidationError :errors="getError(index, 'accommodation')
@@ -446,8 +446,8 @@ function closeModal2() {
                                             </p>
                                         </div>
                                         <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
-                                            v-if="itinerariesList[index].selectedImages && itinerariesList[index].selectedImages.length > 0 ">
-                                            <div v-for="(selectedImage, imgIndex) in itinerariesList[index].selectedImages"
+                                            v-if="itinerary.selectedImages && itinerary.selectedImages.length > 0 ">
+                                            <div v-for="(selectedImage, imgIndex) in itinerary.selectedImages"
                                                 :key="index" class="w-[82px] group h-[58px] mx-auto relative">
                                                 <img class="rounded-md w-full h-full object-cover"
                                                     :src="selectedImage.path" />
