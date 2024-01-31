@@ -89,6 +89,9 @@ function fetchPriceCategory(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
+            if (pricing.value.length < 1) {
+                populatePriceAndDiscount();
+            }
         })
         .catch((error: AxiosError) => {
             toast.error('Unable to load the prices');
