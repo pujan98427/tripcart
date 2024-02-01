@@ -20,8 +20,12 @@ class CheckoutController extends Controller
     public function index(string $domain)
     {
         $paymentGateways = $this->credentialService->getPaymentGateways($domain);
+        $extraServices = ExtraService::query()
+            ->with('extra_service_items')
+            ->where('user_id', auth()->id()) // it shall be updated with the trip check
+            ->get();
 
-        return view('frontend.checkout', compact('paymentGateways'));
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices'));
     }
 
     public function store(string $domain, Request $request)
