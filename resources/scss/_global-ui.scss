@@ -644,13 +644,19 @@ option[disabled]:not([value="null"]) {
     display: inline-flex;
     font-size: 14px !important;
 
-    @apply  gap-1 font-medium hover:bg-primary-100  ;
-
+    @apply  gap-1 font-medium  hover:bg-primary-100  ;
+    
     &:hover {
         .vs__deselect {
             --vs-controls-color: #fff;
             
         }
+    }
+}
+.vs--multiple{
+    .vs__selected {
+        @apply  hover:text-white;
+
     }
 }
 .vs__selected-options{

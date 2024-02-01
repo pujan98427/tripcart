@@ -81,9 +81,14 @@
                                     <div class="">
                                         <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>
                                         @if (is_array($tripInfo['value']))
-                                            @foreach ($tripInfo['value'] as $item)
-                                                <p class="text-base-100 font-semibold mt-0.5">{{$item}}</p>
-                                            @endforeach
+                                        <p class="text-base-100 font-semibold mt-0.5">
+                                                    @foreach ($tripInfo['value'] as $item)
+                                                    {{$item}}
+                                                    @if (!$loop->last)
+                                                    ,
+                                                    @endif
+                                                    @endforeach
+                                                </p>
                                         @else
                                             <p class="text-base-100 font-semibold mt-0.5">{{$tripInfo['value']}}</p>
                                         @endif
