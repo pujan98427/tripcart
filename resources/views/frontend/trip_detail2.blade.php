@@ -72,7 +72,7 @@
 
                     <div class="">
                         <div
-                                class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl flex flex-wrap gap-10 mt-8">
+                                class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
                             @foreach($tripInfos as $tripInfo)
                                 <div class="flex gap-3 flex-[1_0_30%]">
                                     <div>
