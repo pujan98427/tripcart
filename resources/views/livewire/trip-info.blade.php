@@ -1,0 +1,26 @@
+<div
+    class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
+    @foreach($tripInfos as $tripInfo)
+    <div class="flex gap-3 flex-[1_0_30%]">
+        <div>
+            <i class="fas fa-{{ $tripInfo['icon'] }}"></i>
+        </div>
+        <div class="">
+            <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>
+            @if (is_array($tripInfo['value']))
+            <p class="text-base-100 font-semibold mt-0.5">
+                @foreach ($tripInfo['value'] as $item)
+                {{$item}}
+                @if (!$loop->last)
+                ,
+                @endif
+                @endforeach
+            </p>
+            @else
+            <p class="text-base-100 font-semibold mt-0.5">{{$tripInfo['value']}}</p>
+            @endif
+        </div>
+
+    </div>
+    @endforeach
+</div>
