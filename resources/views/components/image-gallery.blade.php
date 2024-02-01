@@ -4,7 +4,7 @@
 ])
 <a data-fslightbox="gallery" href="{{ $gallery['image'] }}" class="  relative group  first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] {{ $index >=5 ? 'hidden' : '' }}">
 
-        <img class="w-full h-full object-cover cursor-pointer " 
+        <img class="w-full h-full max-[767px]:max-h-[414px]  object-cover cursor-pointer " 
         srcset="{{ $gallery['image'] }} 480w, {{ $gallery['image'] }} 800w" sizes="(max-width: 600px) 480px,
                     800px" src="{{ $gallery['image'] }}" alt="{{ $gallery['image_title'] }}"
         title="{{ $gallery['image_caption'] }}" />
