@@ -37,8 +37,12 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api/v1')
                 ->group(base_path('routes/api_v1.php'));
 
-            Route::middleware('web')
-                ->group(base_path('routes/subdomain.php'));
+            if ($this->app->environment('local') && !env('LOCAL_SUBDOMAIN_SETUP')) {
+                Route::middleware('web')->group(base_path('routes/local_subdomain.php'));
+            } else {
+                Route::middleware('web')->group(base_path('routes/subdomain.php'));
+            }
+
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });

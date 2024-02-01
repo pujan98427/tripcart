@@ -16,15 +16,15 @@ class PaymentGatewayRepository
     }
 
     /**
-     * @param string $paymentGateWay
+     * @param string $paymentGateWayType
      * @return PaymentGateway
      */
-    public function firstOrFail(string $paymentGateWay): PaymentGateway
+    public function firstOrFail(string $paymentGateWayType): PaymentGateway
     {
         /** @var PaymentGateway $paymentGateWay */
         $paymentGateWay = PaymentGateway::query()
             ->with(['credentialFields'])
-            ->where(['type' => $paymentGateWay])
+            ->where(['type' => $paymentGateWayType])
             ->firstOrFail();
 
         return $paymentGateWay;

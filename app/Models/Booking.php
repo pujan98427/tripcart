@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PaymentStatusType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Booking extends Model
@@ -16,6 +17,11 @@ class Booking extends Model
     public function completedPayment(): HasOne
     {
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::COMPLETED);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
 }

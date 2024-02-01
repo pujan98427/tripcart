@@ -11,6 +11,7 @@ use App\Exceptions\PaymentException;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
 use App\Models\Payment as PaymentModel;
 use Exception;
+use Illuminate\Support\Facades\Route;
 use Stripe\Checkout\Session;
 
 class Stripe extends Payment
@@ -19,6 +20,7 @@ class Stripe extends Payment
     public function processPayment(): string
     {
         try {
+            $subdomain = Route::current()->parameter('account');
             $this->setConfig();
             \Stripe\Stripe::setApiKey($this->config['secret_key']);
 
@@ -45,15 +47,16 @@ class Stripe extends Payment
                         'payments.success',
                         [
                             'payment' => $payment->id,
-                            'session_id' => '{CHECKOUT_SESSION_ID}'
+                            'session_id' => '{CHECKOUT_SESSION_ID}',
+                            'account' => $subdomain,
                         ]
                     )
                 ),
-                'cancel_url' => route('payments.cancel', ['payment' => $payment->id]),
+                'cancel_url' => route('payments.cancel', ['payment' => $payment->id, 'account' => $subdomain]),
             ]);
 
-            $this->paymentRepository->updateTokenById($payment->id, $session->id, auth()->id());
-            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id());
+            $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
+            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
 
             return $session->url;
         } catch (Exception $exception) {
@@ -71,7 +74,11 @@ class Stripe extends Payment
 
         if (isset($response['status'])
             && $response['status'] == 'complete'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())) {
+            && $this->paymentRepository->updateStatus(
+                $payment,
+                PaymentStatusType::COMPLETED,
+                $this->booking->user_id
+            )) {
             return $payment;
         }
 
