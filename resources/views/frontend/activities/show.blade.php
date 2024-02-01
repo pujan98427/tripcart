@@ -1,6 +1,6 @@
 @extends('layouts.master')
 @section('title')
-Trip Details
+{{ $activity->name }}
 @endsection
 @section('content')
 <div class="border-b border-base-30">

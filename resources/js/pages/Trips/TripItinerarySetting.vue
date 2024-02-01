@@ -378,7 +378,6 @@ function closeModal2() {
 
                             <div
                                 class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
-                                v-if="itinerary.description"
                             >
                                 <Editor
                                     class=""
