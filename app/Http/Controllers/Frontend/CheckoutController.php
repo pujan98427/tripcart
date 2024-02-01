@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agency;
 use App\Models\Booking;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
@@ -30,9 +31,10 @@ class CheckoutController extends Controller
         }
 
         // Remove this code after booking has been created in frontend
+        $agency = Agency::whereDomain($domain)->first();
         /** @var Booking $booking */
         $booking = Booking::query()->create([
-            'user_id' => auth()->id(),
+            'user_id' => $agency->user_id,
             'amount' => $request->get('amount'),
         ]);
 

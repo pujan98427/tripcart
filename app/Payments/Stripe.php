@@ -55,8 +55,8 @@ class Stripe extends Payment
                 'cancel_url' => route('payments.cancel', ['payment' => $payment->id, 'account' => $subdomain]),
             ]);
 
-            $this->paymentRepository->updateTokenById($payment->id, $session->id, auth()->id());
-            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id());
+            $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
+            $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
 
             return $session->url;
         } catch (Exception $exception) {
@@ -74,7 +74,11 @@ class Stripe extends Payment
 
         if (isset($response['status'])
             && $response['status'] == 'complete'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())) {
+            && $this->paymentRepository->updateStatus(
+                $payment,
+                PaymentStatusType::COMPLETED,
+                $this->booking->user_id
+            )) {
             return $payment;
         }
 

@@ -52,7 +52,11 @@ class Paypal extends Payment
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
                     if ($links['rel'] == 'approve'
-                        && $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id())
+                        && $this->paymentRepository->updateStatus(
+                            $payment,
+                            PaymentStatusType::PENDING,
+                            $this->booking->user_id
+                        )
                     ) {
                         return $links['href'];
                     }
@@ -82,7 +86,7 @@ class Paypal extends Payment
 
         if (isset($response['status'])
             && $response['status'] == 'COMPLETED'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
         ) {
             return $payment;
         } else {

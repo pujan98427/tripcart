@@ -8,6 +8,7 @@ use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
 use App\Payments\Payment;
+use Illuminate\Support\Str;
 
 class PaymentService
 {
@@ -15,7 +16,8 @@ class PaymentService
 
     public function setPayment(string $paymentGatewayType): void
     {
-        $paymentClass = "App\Payments\\" . ucfirst($paymentGatewayType);
+        $paymentClass = "App\Payments\\" . Str::ucfirst(Str::camel($paymentGatewayType));
+
         if (!class_exists($paymentClass)) {
             throw new ClassNotFoundException(sprintf('Class not found for payment type %s', $paymentGatewayType));
         }
@@ -36,6 +38,7 @@ class PaymentService
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setPayment($payment->paymentGateway->type->value);
+        $this->payment->setBooking($payment->booking);
 
         return $this->payment->success($request, $payment);
     }
@@ -43,6 +46,7 @@ class PaymentService
     public function cancelPayment(PaymentModel $payment): bool
     {
         $this->setPayment($payment->paymentGateway->type->value);
-        return $this->payment->cancelPayment($payment, auth()->id());
+
+        return $this->payment->cancelPayment($payment, $payment->booking->user_id);
     }
 }

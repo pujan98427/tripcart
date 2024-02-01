@@ -39,7 +39,7 @@ class PaymentController extends Controller
     public function cancel(string $domain, Payment $payment): View
     {
         $message = 'Something went wrong.';
-        if ($payment->booking && $payment->booking->user_id !== auth()->id()) {
+        if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
             $message = 'Your are not allowed to cancel this payment';
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';

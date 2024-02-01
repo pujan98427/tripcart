@@ -33,7 +33,7 @@
                     </svg>
                 </span>
                 <h2 class="text-6xl mt-6">Payment Canceled!</h2>
-                <p class="text-base-90 text-lg mt-2">Booking Canceled.</p>
+                <p class="text-base-90 text-lg mt-2">{{ $message }}</p>
                 <Button class="mt-8 py-2.5 w-full px-4">Book Again Now</Button>
                 <router-link
                     class="  inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6"
