@@ -19,7 +19,7 @@
                 <x-editor-description :content="$description" />
                 <div>
                     <div class="relative">
-                        <div class="grid grid-cols-3 gap-2   ">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2   ">
                             @foreach ($images as $image)
                             <figure class=" relative hoverElementCenter   max-h-[150px] ">
 
@@ -124,7 +124,7 @@
     position: absolute;
     top: 0;
     width: 2rem;
-    height: 3rem;
+    height: 2rem;
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 9999px;

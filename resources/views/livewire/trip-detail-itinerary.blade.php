@@ -15,6 +15,9 @@
                 :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
                 :images="$itinerary['images']" :meals="$itinerary['meals']"
                 :accommodation="$itinerary['accommodation']" />
+                @if (!$loop->last)
+                <div class="border-b border-base-20 pt-4"></div>
+                @endif
         </div>
         @endforeach
     </div>
