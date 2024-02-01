@@ -22,7 +22,8 @@ use App\Http\Controllers\Trip\{ActivityController,
     MapController,
     PriceController,
     TripController,
-    TripInfoController};
+    TripInfoController
+};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -103,6 +104,9 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::prefix('trip/{slug}')->group(function () {
+        Route::post('publish', [TripController::class, 'publish']);
+        Route::post('draft', [TripController::class, 'draft']);
+
         Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
         Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
         Route::apiResource('itineraries', ItineraryController::class)->except('show');

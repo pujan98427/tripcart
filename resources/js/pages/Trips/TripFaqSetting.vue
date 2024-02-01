@@ -13,15 +13,18 @@ import { storeToRefs } from 'pinia';
 import draggable from 'vuedraggable';
 import { useTripStore } from '@/store/useTripStore.js';
 import { createToaster } from '@/toast';
-import axios from 'axios';
-import { ref } from 'vue';
+import axios, { AxiosResponse } from 'axios';
+import { ref, onMounted } from 'vue';
 import messages from '@/lang/tripFaq.json';
 import useLocalization from '@/composables/useLocalization';
 import Editor from '@/components/Editor.vue';
+import { useRoute } from 'vue-router';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
+const location = useRoute();
 
 interface FAQ {
     id?: number;
@@ -122,20 +125,33 @@ function updateSpecificSubtitle(index: number, text: string) {
 function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
 }
+
+function fetchSaveFaqs(): void {
+    axios
+        .get(`/api/v1/trip/${useTrip.getOldSlug}/faqs`)
+        .then((response: AxiosResponse) => {
+            let savedFaqs = response.data;
+            if (savedFaqs.length) {
+                faqs.value = savedFaqs;
+            }
+        })
+        .catch((error) => {
+            toast.error('Unable to load the faqs');
+        });
+}
+
+onMounted(() => {
+    if (location.name === 'trips-edit') {
+        if (faqs.value[0].title.trim() === '') {
+            fetchSaveFaqs();
+        }
+    }
+});
 </script>
 <template>
-    <div class="">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl text-base-90">{{ t('title') }}</h2>
-            <div class="flex items-center justify-end gap-4">
-                <Button classes="py-[6px] px-6 ">Publish</Button>
-                <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
-                <span class="text-base-50 border-l border-base-30 pl-4">
-                    <HorizontalDotSvg />
-                </span>
-            </div>
-        </div>
-        <div class="border-b border-base-20 mb-6"></div>
+    <div>
+        <the-section-header>{{ t('title') }}</the-section-header>
+        <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">

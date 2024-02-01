@@ -18,6 +18,7 @@ import messages from '@/lang/tripPrice.json';
 import ValidationError from '@/components/ValidationError.vue';
 import TheDerivedGroupDiscount from '@/pages/Trips/components/TheDerivedGroupDiscount.vue';
 import { useRoute } from 'vue-router';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -219,17 +220,8 @@ function populateDiscountField(pricingIndex: number | string): void {
 </script>
 
 <template>
-    <div class="">
-        <div class="flex items-center justify-between">
-            <h2 class="text-xl text-base-90">{{ t('title') }}</h2>
-            <div class="flex items-center justify-end gap-4">
-                <Button classes="py-[6px] px-6 ">Publish</Button>
-                <ButtonOutline classes="py-[6px] px-6 ">Draft</ButtonOutline>
-                <span class="text-base-50 border-l border-base-30 pl-4">
-                    <HorizontalDotSvg />
-                </span>
-            </div>
-        </div>
+    <div>
+        <the-section-header>{{ t('title') }}</the-section-header>
         <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->

@@ -3,28 +3,38 @@ import Button from '@/components/Button.vue';
 import Input from '@/components/Input.vue';
 import RadioToggle from '@/components/RadioToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import {useTripStore} from '@/store/useTripStore';
+import { useTripStore } from '@/store/useTripStore';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import {createToaster} from '@/toast';
-import axios, {AxiosError, AxiosResponse} from 'axios';
-import {storeToRefs} from 'pinia';
-import {onMounted, ref} from 'vue';
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { createToaster } from '@/toast';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { storeToRefs } from 'pinia';
+import { onMounted, ref } from 'vue';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Modal from '@/components/Modal.vue';
 import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import useImageModal from '@/composables/useImageModal.js';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
-const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} = useImageModal();
-const {selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery} = useGalleryFunctions();
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+    useImageModal();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+} = useGalleryFunctions();
 
 const toast = createToaster();
 const ErrorModal = ref(false);
 const tripStore = useTripStore();
-const {map} = storeToRefs(tripStore);
+const { map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 
 interface validationErrorInterface {
@@ -58,7 +68,10 @@ const createMapSetting = (): void => {
     form.append('map_type', map.value.map_type);
     form.append('gallery_id', map.value.selectedImage?.id ?? '');
 
-    if (map.value.originalImageId && map.value.originalImageId != map.value.selectedImage?.id) {
+    if (
+        map.value.originalImageId &&
+        map.value.originalImageId != map.value.selectedImage?.id
+    ) {
         form.append('previous_image_id', map.value.originalImageId ?? '');
     }
 
@@ -66,7 +79,7 @@ const createMapSetting = (): void => {
         method: 'POST',
         url: `/api/v1/trip/${tripSlug}/update-trip-map`,
         data: form,
-        headers: {'Content-Type': 'multipart/form-data'},
+        headers: { 'Content-Type': 'multipart/form-data' },
     })
         .then((response: AxiosResponse) => {
             toast.success('Saved successfully');
@@ -84,15 +97,15 @@ const fetchTripMap = (): void => {
         .then((response: AxiosResponse) => {
             const res = response.data.data.map;
             if (res !== null) {
-                map.value = response.data.data.map
+                map.value = response.data.data.map;
 
                 if (response.data.data.map.image_id) {
                     const imageId = response.data.data.map.image_id;
 
                     map.value.selectedImage = {
                         id: imageId,
-                        path: response.data.data.map.image
-                    }
+                        path: response.data.data.map.image,
+                    };
                     map.value.originalImageId = imageId;
                 }
             }
@@ -119,21 +132,26 @@ const removeSelectedImage = () => {
 };
 
 const uploadInGalleryMap = (): void => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        validationError.value.image = [];
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        validationError.value.image = error.response.data.errors
-        ErrorModal.value = true;
-        toast.error('Unable to upload images');
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            validationError.value.image = [];
+            toast.success('Image uploaded successfully');
+        })
+        .catch((error) => {
+            validationError.value.image = error.response.data.errors;
+            ErrorModal.value = true;
+            toast.error('Unable to upload images');
+        });
+};
 
 const removeImageFromGallery = (id) => {
     if (map.value.originalImageId && map.value.originalImageId == id) {
         axios
-            .post(`/api/v1/trip/${tripSlug}/delete-map-image`, {'image_id': id, 'map_id': map.value.id})
+            .post(`/api/v1/trip/${tripSlug}/delete-map-image`, {
+                image_id: id,
+                map_id: map.value.id,
+            })
             .then((response: AxiosResponse) => {
                 removeSelectedImage();
                 toast.success('Image deleted successfully');
@@ -156,9 +174,11 @@ function toggleImageModalMap() {
     validationError.value.image = [];
     toggleImageModal();
 }
+
 function selectThisImage(image) {
-    map.value.selectedImage=image;
+    map.value.selectedImage = image;
 }
+
 function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
@@ -169,17 +189,8 @@ function closeModal2() {
         <form @submit.prevent="createMapSetting">
             <div class="">
                 <div class=" ">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-xl text-base-90 ">Map</h2>
-                        <div class="flex items-center justify-end gap-4 ">
-                            <Button classes="py-[6px] px-6 " >Publish</Button>
-                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                            <span class="text-base-50  border-l border-base-30 pl-4">
-                                <HorizontalDotSvg />
-                            </span>
-                        </div> 
-                    </div>
-                    <div class="border-b border-base-20 mb-4"></div>
+                    <the-section-header>Map</the-section-header>
+                    <div class="border-b border-base-20 my-4"></div>
                 </div>
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -204,13 +215,13 @@ function closeModal2() {
                                 The section title will be displayed in the Map
                                 Tab.
                             </p>
-                            <ValidationError :errors="validationError.title"/>
+                            <ValidationError :errors="validationError.title" />
                         </div>
                     </div>
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type=='iframe'? 'opacity-40 ' : ''"
+                        :class="map.map_type == 'iframe' ? 'opacity-40 ' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -227,45 +238,61 @@ function closeModal2() {
 
                         <div class="flex-1">
                             <!-- <div class="basis-[165px] inline-flex items-center gap-1.5 ">
-                                <label for="email_address" class="text-sm font-semibold text-base-100"> Map Image</label>
-                                <span class="inline-block text-base-50">
-                            <HelpToolSvg/>
-                        </span>
-                            </div> -->
+                  <label for="email_address" class="text-sm font-semibold text-base-100"> Map Image</label>
+                  <span class="inline-block text-base-50">
+              <HelpToolSvg/>
+          </span>
+              </div> -->
 
                             <div class="flex-1">
                                 <!-- field  -->
                                 <div class="">
-
-                                    <div class="mt-1"
-                                    :class="map.map_type=='iframe'? ' pointer-events-none' : ''">
+                                    <div
+                                        class="mt-1"
+                                        :class="
+                                            map.map_type == 'iframe'
+                                                ? ' pointer-events-none'
+                                                : ''
+                                        "
+                                    >
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                             @click="toggleImageModalMap"
                                         >
-                                        <span
-                                            class="inline-block text-center text-primary-100"
-                                        >
-                                            <UploadSvg/>
-                                        </span>
-                                            <p class="text-sm">
                                             <span
-                                                
-                                                class="font-semibold text-primary-100"
-                                            >Open Image Gallery</span>
+                                                class="inline-block text-center text-primary-100"
+                                            >
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm">
+                                                <span
+                                                    class="font-semibold text-primary-100"
+                                                    >Open Image Gallery</span
+                                                >
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="mt-4" >
-                                <div v-if="map.selectedImage"
-                                     class="w-[82px] h-[58px] group mx-auto relative">
-                                    <img class="rounded-md w-full h-full object-cover" :src="map.selectedImage.path"/>
-                                    <button type="button"
-                                            @click="removeImageFromGallery(map.selectedImage.id)"
-                                            class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
-                                        <DeleteSvg/>
+                            <div class="mt-4">
+                                <div
+                                    v-if="map.selectedImage"
+                                    class="w-[82px] h-[58px] group mx-auto relative"
+                                >
+                                    <img
+                                        class="rounded-md w-full h-full object-cover"
+                                        :src="map.selectedImage.path"
+                                    />
+                                    <button
+                                        type="button"
+                                        @click="
+                                            removeImageFromGallery(
+                                                map.selectedImage.id,
+                                            )
+                                        "
+                                        class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                    >
+                                        <DeleteSvg />
                                     </button>
                                 </div>
                             </div>
@@ -274,7 +301,7 @@ function closeModal2() {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type=='image'? 'opacity-40 ' : ''"
+                        :class="map.map_type == 'image' ? 'opacity-40 ' : ''"
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -288,16 +315,19 @@ function closeModal2() {
                             ></RadioToggle>
                         </div>
                         <div class="flex-1">
-
                             <textarea
                                 v-model="map.iframe"
-                                :class="map.map_type=='image'? ' pointer-events-none' : ''"
+                                :class="
+                                    map.map_type == 'image'
+                                        ? ' pointer-events-none'
+                                        : ''
+                                "
                                 class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
-                                placeholder="Enter Description"/>
-
+                                placeholder="Enter Description"
+                            />
                         </div>
                     </div>
-                    <ValidationError :errors="validationError.iframe"/>
+                    <ValidationError :errors="validationError.iframe" />
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
                 <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
@@ -321,127 +351,177 @@ function closeModal2() {
                                 ref="fileInput"
                                 id="gallery-upload"
                                 accept="image/*"
-                                style="display: none;"
+                                style="display: none"
                                 multiple
                                 @change="previewImages"
                             />
 
                             <label for="gallery-upload">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg/>
+                                <div
+                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                >
+                                    <span
+                                        class="inline-block text-center text-primary-100"
+                                    >
+                                        <UploadSvg />
                                     </span>
                                     <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        <span
+                                            class="font-semibold text-primary-100"
+                                            >Click to upload</span
+                                        >
                                         or drag and drop
                                     </p>
-                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                    <p class="text-xs mt-1">
+                                        PNG, JPG, Max upload size 2MB.
+                                    </p>
                                 </div>
                             </label>
                         </div>
                         <template v-if="imageUrls.length > 0">
-                            <ul class="flex flex-wrap gap-4 mt-4 ">
-                                <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                            <ul class="flex flex-wrap gap-4 mt-4">
+                                <li
+                                    v-for="(url, index) in imageUrls"
+                                    :key="url"
+                                    class="flex-[0_0_165px] h-full w-full p-2 cursor-pointer rounded-xl border border-base-30"
+                                >
+                                    <div class="relative bg-base-20 rounded-lg">
+                                        <button
+                                            type="button"
+                                            @click="
+                                                removeUploadedImageMap(index)
+                                            "
+                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                         >
-                                        <div class=" relative bg-base-20 rounded-lg">
-                                            <button type="button" @click="removeUploadedImageMap(index)"
-                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
-                                            </button>
-                                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
+                                        </button>
+                                        <div
+                                            class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                                        >
+                                            <div
+                                                class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                            >
                                                 <div
-                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
-                                                    <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                        <img :src="url" alt="Preview"
-                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-
-                                                    </div>
+                                                    class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                                >
+                                                    <img
+                                                        :src="url"
+                                                        alt="Preview"
+                                                        class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                                    />
                                                 </div>
-
                                             </div>
                                         </div>
-
-                                    </li>
+                                    </div>
+                                </li>
                             </ul>
                         </template>
-                     
-                       
                     </div>
                 </div>
 
-                <Button type="submit" classes="py-[7px] px-6 mt-6" v-if="imageUrls.length > 0">
+                <Button
+                    type="submit"
+                    classes="py-[7px] px-6 mt-6"
+                    v-if="imageUrls.length > 0"
+                >
                     Upload Image
                 </Button>
-                <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
+                <div
+                    class="border-t border-base-30 my-10"
+                    v-if="imageUrls.length > 0"
+                ></div>
             </form>
 
             <template v-if="images.length > 0">
-                <ul class="flex flex-wrap gap-4 mt-8 ">
-                    <li v-for="(image, index) in images" :key="image"
-                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="selectThisImage(image)">
-                            <div class="absolute -top-[18px] -right-[18px]   z-10">
+                <ul class="flex flex-wrap gap-4 mt-8">
+                    <li
+                        v-for="(image, index) in images"
+                        :key="image"
+                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
+                    >
+                        <div
+                            class="relative bg-base-20 rounded-lg cursor-pointer"
+                            @click="selectThisImage(image)"
+                        >
+                            <div
+                                class="absolute -top-[18px] -right-[18px] z-10"
+                            >
                                 <span class="flex items-center">
                                     <span class="inline-flex items-center">
                                         <!-- <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image"
                                             :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
                                             @change="updateSelectedImages(image, selectedItineraryIndex)" /> -->
-                                            <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage" class="openInput hidden simple-checkbox1"/>
+                                        <input
+                                            type="radio"
+                                            :id="image.id"
+                                            :value="image"
+                                            v-model="map.selectedImage"
+                                            class="openInput hidden simple-checkbox1"
+                                        />
 
-                                        <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
+                                        <label
+                                            :for="image.id"
+                                            class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
+                                        ></label>
                                     </span>
-
                                 </span>
                             </div>
-                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
-                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
-                                            <div
-                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                <img :src="image.path" :alt="key"
-                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-
-                                            </div>
-                                        </div>
-
+                            <div
+                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                            >
+                                <div
+                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                >
+                                    <div
+                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                    >
+                                        <img
+                                            :src="image.path"
+                                            :alt="key"
+                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                        />
                                     </div>
+                                </div>
+                            </div>
                         </div>
-
                     </li>
                 </ul>
                 <!-- <ul class="flex flex-wrap gap-4 mt-4 ">
-                    <li v-for="(image, key) in images" :key="key" class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
-                        <div class="absolute top-0 left-0 p-4">
-                            <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage" class="openInput"/>
-                        </div>
-                        <label :for="image.id">
-                            <img :src="image.path" :alt="key" class=" w-full rounded-lg h-full object-cover"/>
-                        </label>
-                    </li>
-                </ul> -->
+            <li v-for="(image, key) in images" :key="key" class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
+                <div class="absolute top-0 left-0 p-4">
+                    <input type="radio" :id="image.id" :value="image" v-model="map.selectedImage" class="openInput"/>
+                </div>
+                <label :for="image.id">
+                    <img :src="image.path" :alt="key" class=" w-full rounded-lg h-full object-cover"/>
+                </label>
+            </li>
+        </ul> -->
             </template>
-
         </Modal>
         <template v-for="(errors, index, position) in validationError.image">
-        <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
-
-            <div class="text-center">
-                <span
-                    class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                    <DeleteAlertSvg />
-                </span>
-                <ul class="mt-6 space-y-3 inline-block">
-                    <li class="" v-for="error in errors" :key="error">
-                        <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
-                    </li>
-
-                </ul>
-            </div>
-        </Modal>
-    </template>
+            <Modal
+                v-if="ErrorModal"
+                title=""
+                @closeModal="closeModal2"
+                :maxHeight="'max-h-auto'"
+                :max-width="'max-w-[444px]'"
+            >
+                <div class="text-center">
+                    <span
+                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
+                    >
+                        <DeleteAlertSvg />
+                    </span>
+                    <ul class="mt-6 space-y-3 inline-block">
+                        <li class="" v-for="error in errors" :key="error">
+                            <span class="border-b font-medium border-alert-red">
+                                -{{ error }}</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </Modal>
+        </template>
     </div>
 </template>
 <style scoped>
@@ -462,7 +542,7 @@ function closeModal2() {
         -ms-transform: scale(1);
         -webkit-transform: scale(1);
         transform: scale(1);
-        box-shadow: 0 0 0 20px #F3FAFA;
+        box-shadow: 0 0 0 20px #f3fafa;
     }
 
     100% {
@@ -470,14 +550,13 @@ function closeModal2() {
         -ms-transform: scale(0.9);
         -webkit-transform: scale(0.9);
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 #E9F5F5;
+        box-shadow: 0 0 0 0 #e9f5f5;
     }
 }
 
 .pulse-alert {
     -webkit-animation: pulse-shadow-alert 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-alert {
     0% {

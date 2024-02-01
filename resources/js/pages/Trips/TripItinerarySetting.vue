@@ -15,7 +15,7 @@ import { storeToRefs } from 'pinia';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Modal from '@/components/Modal.vue';
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
 
 import useImageModal from '@/composables/useImageModal.js';
@@ -23,8 +23,17 @@ import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
 import CheckBox from '@/components/CheckBox.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 
-const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } = useImageModal();
-const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+    useImageModal();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+} = useGalleryFunctions();
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -63,7 +72,6 @@ const validationTitleErrors = ref<validationTitleErrorInterface>({
 const mealList = ref([]);
 const itineraryTitle = ref();
 const ItineraryGallery = ref(false);
-
 
 /**
  * Mounted hooks
@@ -113,7 +121,6 @@ onMounted(() => {
     getGalleryImages();
     const itineraryTitle = document.getElementById('itinerary_title');
     itineraryTitle.focus();
-
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -223,16 +230,18 @@ function updateDescription(index: string | number, data: object) {
  */
 
 const uploadInGalleryItinerary = () => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        validationErrors.value.images = [];
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        validationErrors.value.images = error.response.data.errors
-        ErrorModal.value = true;
-        toast.error('Unable to upload images');
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            validationErrors.value.images = [];
+            toast.success('Image uploaded successfully');
+        })
+        .catch((error) => {
+            validationErrors.value.images = error.response.data.errors;
+            ErrorModal.value = true;
+            toast.error('Unable to upload images');
+        });
+};
 
 const removeUploadedImageGeneral = (index): void => {
     removeUploadedImage(index);
@@ -245,12 +254,18 @@ const removeSelectedImage = (itiIndex, imgIndex): void => {
 
 const updateSelectedImages = (image, itiIndex): void => {
     const imageId = image.id;
-    if (itinerariesList.value[itiIndex].selectedImages.map(img => img.id).includes(imageId)) {
-        itinerariesList.value[itiIndex].selectedImages = itinerariesList.value[itiIndex].selectedImages.filter(sImg => sImg.id !== imageId);
+    if (
+        itinerariesList.value[itiIndex].selectedImages
+            .map((img) => img.id)
+            .includes(imageId)
+    ) {
+        itinerariesList.value[itiIndex].selectedImages = itinerariesList.value[
+            itiIndex
+        ].selectedImages.filter((sImg) => sImg.id !== imageId);
     } else {
         itinerariesList.value[itiIndex].selectedImages.push(image);
     }
-}
+};
 
 /**
  * Modal functions
@@ -261,7 +276,7 @@ const toggleImageModalItinerary = (index): void => {
     validationErrors.value.images = [];
     toggleImageModal();
     selectedItineraryIndex.value = index;
-}
+};
 
 function closeModal2() {
     document.body.classList.remove('overflow-hidden');
@@ -272,151 +287,250 @@ function closeModal2() {
 <template>
     <div class="">
         <form @submit.prevent="saveItineraries">
-            <div class="">
-                <div class="flex items-center justify-between ">
-                   
-                    <h2 class="text-xl text-base-90 ">Itinerary</h2>
-                       
-                        <div class="flex items-center justify-end gap-4 ">
-                            <ButtonOutline classes="py-[6px] px-6 " >Draft</ButtonOutline>
-                            <Button classes="py-[6px] px-6 " >Publish</Button>
-                            <span class="text-base-50  border-l border-base-30 pl-4">
-                                <HorizontalDotSvg />
-                            </span>
-                        </div> 
-                    </div>
-                    <ValidationError :errors="validationTitleErrors.itinerary_title" />
+            <div>
+                <the-section-header>Itinerary</the-section-header>
+                <ValidationError
+                    :errors="validationTitleErrors.itinerary_title"
+                />
                 <div class="border-b border-base-20 my-4"></div>
-                   <!-- field  -->
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[150px] inline-flex items-center gap-1.5">
-                    <label for="email_address" class="text-sm font-semibold text-base-100">
-                        Section Title</label>
+                <!-- field  -->
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[150px] inline-flex items-center gap-1.5">
+                        <label
+                            for="email_address"
+                            class="text-sm font-semibold text-base-100"
+                        >
+                            Section Title</label
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <Input
+                            type="text"
+                            id="itinerary_title"
+                            placeholder="Title goes here..."
+                            v-model="generalTrip.itinerary_title"
+                            class="w-full"
+                            autofocus
+                        />
+                        <ValidationError
+                            :errors="validationTitleErrors.itinerary_title"
+                        />
+                    </div>
                 </div>
-                <div class="flex-1">
-                    <Input type="text" id="itinerary_title" placeholder="Title goes here..." v-model="generalTrip.itinerary_title" class="w-full" autofocus/>
-                    <ValidationError :errors="validationTitleErrors.itinerary_title" />
-                </div>
-            </div>
-                <div class="mt-6" v-for="(itinerary, index) in itinerariesList" :key="itinerary.key">
+                <div
+                    class="mt-6"
+                    v-for="(itinerary, index) in itinerariesList"
+                    :key="itinerary.key"
+                >
                     <div class="flex items-start">
-                        <div class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]">
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4 max-w-[181px]"
+                        >
                             <div class="inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">Day</label>
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                    >Day</label
+                                >
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <div class="border-b border-base-20 pb-4"></div>
                                 <div class="">
                                     <div class="">
-                                        <Input type="text" class="max-w-[100px]" v-model="itinerary.day" />
-                                        <ValidationError :errors="getError(index, 'day')" field="day" />
+                                        <Input
+                                            type="text"
+                                            class="max-w-[100px]"
+                                            v-model="itinerary.day"
+                                        />
+                                        <ValidationError
+                                            :errors="getError(index, 'day')"
+                                            field="day"
+                                        />
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4">
+                        <div
+                            class="flex-1 tablet-md:border-l border-base-20 pl-4 ml-4"
+                        >
                             <div class="flex gap-4">
                                 <div class="w-full">
-                                    <input class="text-base text-base-100 openInput font-medium h-[unset] w-full px-2 py-1"
-                                        placeholder="Enter Itinerary Title" v-model="itinerary.title" />
-                                    <ValidationError :errors="getError(index, 'title')" field="title" />
+                                    <input
+                                        class="text-base text-base-100 openInput font-medium h-[unset] w-full px-2 py-1"
+                                        placeholder="Enter Itinerary Title"
+                                        v-model="itinerary.title"
+                                    />
+                                    <ValidationError
+                                        :errors="getError(index, 'title')"
+                                        field="title"
+                                    />
                                 </div>
 
-                                <button type="button" @click="removeItinerary(itinerary.key)"
-                                    class="text-alert-red hover:text-alert-red/80" v-if="index !== 0">
+                                <button
+                                    type="button"
+                                    @click="removeItinerary(itinerary.key)"
+                                    class="text-alert-red hover:text-alert-red/80"
+                                    v-if="index !== 0"
+                                >
                                     <DeleteSvg />
                                 </button>
                             </div>
 
-                            <div class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]" v-if="itinerary.description">
-                                <Editor class="" :note="itinerary.description" @saveNote="(data) => updateDescription(index, data)
-                                    " />
+                            <div
+                                class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
+                                v-if="itinerary.description"
+                            >
+                                <Editor
+                                    class=""
+                                    :note="itinerary.description"
+                                    @saveNote="
+                                        (data) => updateDescription(index, data)
+                                    "
+                                />
                             </div>
 
                             <div class="space-y-6 mt-6">
                                 <!-- field -->
-                                <div class="flex flex-col tablet-md:flex-row gap-4">
-                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-100">
-                                            Accommodation</label>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Accommodation</label
+                                        >
                                     </div>
-                                    <div class="flex items-center gap-1.5 flex-1">
-                                        <Input type="text" placeholder="Write you text..." class="w-full" v-model="itinerary
-                                            .accommodation
-                                            " />
-                                        <ValidationError :errors="getError(index, 'accommodation')
-                                            " field="accommodation" />
+                                    <div
+                                        class="flex items-center gap-1.5 flex-1"
+                                    >
+                                        <Input
+                                            type="text"
+                                            placeholder="Write you text..."
+                                            class="w-full"
+                                            v-model="itinerary.accommodation"
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                getError(index, 'accommodation')
+                                            "
+                                            field="accommodation"
+                                        />
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div class="flex flex-col tablet-md:flex-row gap-4">
-                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-100">
-                                            Meals</label>
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Meals</label
+                                        >
                                     </div>
-                                    <div class=" flex-1">
+                                    <div class="flex-1">
                                         <fieldset>
                                             <div class="space-y-5">
-                                                <div class="flex gap-8 items-center">
-                                                    <template v-for="(
+                                                <div
+                                                    class="flex gap-8 items-center"
+                                                >
+                                                    <template
+                                                        v-for="(
                                                             meal, keyindex
-                                                        ) in mealList" :key="keyindex">
-                                                        <span class="flex items-center">
-                                                            <span class="inline-flex items-center">
-                                                                <input class="hidden simple-checkbox" type="checkbox" :id="meal.id +
-                                                                    '-' +
-                                                                    index +
-                                                                    '-' +
-                                                                    keyindex
-                                                                    " :value="meal.id" v-model="itinerary.meals" />
-                                                                <label :for="meal.id +
-                                                                    '-' +
-                                                                    index +
-                                                                    '-' +
-                                                                    keyindex
+                                                        ) in mealList"
+                                                        :key="keyindex"
+                                                    >
+                                                        <span
+                                                            class="flex items-center"
+                                                        >
+                                                            <span
+                                                                class="inline-flex items-center"
+                                                            >
+                                                                <input
+                                                                    class="hidden simple-checkbox"
+                                                                    type="checkbox"
+                                                                    :id="
+                                                                        meal.id +
+                                                                        '-' +
+                                                                        index +
+                                                                        '-' +
+                                                                        keyindex
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    :value="
+                                                                        meal.id
+                                                                    "
+                                                                    v-model="
+                                                                        itinerary.meals
+                                                                    "
+                                                                />
+                                                                <label
+                                                                    :for="
+                                                                        meal.id +
+                                                                        '-' +
+                                                                        index +
+                                                                        '-' +
+                                                                        keyindex
+                                                                    "
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                ></label>
                                                             </span>
-                                                            <label :for="meal.id +
-                                                                '-' +
-                                                                index +
-                                                                '-' +
-                                                                keyindex
+                                                            <label
+                                                                :for="
+                                                                    meal.id +
+                                                                    '-' +
+                                                                    index +
+                                                                    '-' +
+                                                                    keyindex
                                                                 "
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                            >
                                                                 {{ meal.name }}
                                                             </label>
                                                         </span>
-
                                                     </template>
 
                                                     <!-- <CustomCheckbox
-                                                        v-for="meal in mealList"
-                                                        :key="meal.id"
-                                                        :label="meal.name"
-                                                        :value="meal.id"
-                                                        v-model="
-                                                            itinerary.meals
+                              v-for="meal in mealList"
+                              :key="meal.id"
+                              :label="meal.name"
+                              :value="meal.id"
+                              v-model="
+                                  itinerary.meals
+                              "
+                              @input="
+                                  () =>
+                                      toggleMealSelection(
+                                          itinerary,
+                                          meal.id,
+                                      )
+                              "
+                          />  -->
+                                                    <ValidationError
+                                                        :errors="
+                                                            getError(
+                                                                index,
+                                                                'meals',
+                                                            )
                                                         "
-                                                        @input="
+                                                        field="meals"
+                                                    />
+
+                                                    <ButtonOutline
+                                                        classes="py-2 px-4 text-sm rounded-lg"
+                                                        @click="
                                                             () =>
-                                                                toggleMealSelection(
+                                                                toggleSelectAll(
                                                                     itinerary,
-                                                                    meal.id,
                                                                 )
                                                         "
-                                                    />  -->
-                                                    <ValidationError :errors="getError(
-                                                        index,
-                                                        'meals',
-                                                    )
-                                                        " field="meals" />
-
-                                                    <ButtonOutline classes="py-2 px-4 text-sm rounded-lg" @click="() =>
-                                                        toggleSelectAll(
-                                                            itinerary,
-                                                        )
-                                                        ">
+                                                    >
                                                         {{
                                                             getButtonLabel(
                                                                 itinerary,
@@ -429,30 +543,68 @@ function closeModal2() {
                                     </div>
                                 </div>
                                 <!-- field -->
-                                <div class="flex items-start flex-col tablet-md:flex-row gap-4">
-                                    <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                        <label for="email_address" class="text-sm font-semibold text-base-100">
-                                            Add Gallery</label>
+                                <div
+                                    class="flex items-start flex-col tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="email_address"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Add Gallery</label
+                                        >
                                     </div>
-                                    <div class=" flex-1">
-                                       
-                                        <div class="rounded-lg   p-4 cursor-pointer text-center border border-base-30 w-full"
-                                            @click="toggleImageModalItinerary(index)" >
-                                            <span class="inline-block text-center text-primary-100">
+                                    <div class="flex-1">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="
+                                                toggleImageModalItinerary(index)
+                                            "
+                                        >
+                                            <span
+                                                class="inline-block text-center text-primary-100"
+                                            >
                                                 <UploadSvg />
                                             </span>
                                             <p class="text-sm">
-                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                                <span
+                                                    class="font-semibold text-primary-100"
+                                                    >Open Image Gallery</span
+                                                >
                                             </p>
                                         </div>
-                                        <div class="grid tablet-md:grid-cols-6 mt-4 gap-2"
-                                            v-if="itinerary.selectedImages && itinerary.selectedImages.length > 0 ">
-                                            <div v-for="(selectedImage, imgIndex) in itinerary.selectedImages"
-                                                :key="index" class="w-[82px] group h-[58px] mx-auto relative">
-                                                <img class="rounded-md w-full h-full object-cover"
-                                                    :src="selectedImage.path" />
-                                                <button type="button" @click="() => removeSelectedImage(index, imgIndex)"
-                                                    class="bg-white absolute opacity-0 group-hover:opacity-100 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red">
+                                        <div
+                                            class="grid tablet-md:grid-cols-6 mt-4 gap-2"
+                                            v-if="
+                                                itinerary.selectedImages &&
+                                                itinerary.selectedImages
+                                                    .length > 0
+                                            "
+                                        >
+                                            <div
+                                                v-for="(
+                                                    selectedImage, imgIndex
+                                                ) in itinerary.selectedImages"
+                                                :key="index"
+                                                class="w-[82px] group h-[58px] mx-auto relative"
+                                            >
+                                                <img
+                                                    class="rounded-md w-full h-full object-cover"
+                                                    :src="selectedImage.path"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    @click="
+                                                        () =>
+                                                            removeSelectedImage(
+                                                                index,
+                                                                imgIndex,
+                                                            )
+                                                    "
+                                                    class="bg-white absolute opacity-0 group-hover:opacity-100 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                >
                                                     <DeleteSvg />
                                                 </button>
                                             </div>
@@ -462,11 +614,17 @@ function closeModal2() {
                             </div>
                         </div>
                     </div>
-                    <div class="border-b border-base-20 my-6" v-if="index !== itinerariesList.length - 1"></div>
+                    <div
+                        class="border-b border-base-20 my-6"
+                        v-if="index !== itinerariesList.length - 1"
+                    ></div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>
 
-                <ButtonOutline classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addItinerary">
+                <ButtonOutline
+                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                    @click="addItinerary"
+                >
                     <span class="inline-flex">
                         <AddSvg />
                     </span>
@@ -479,118 +637,204 @@ function closeModal2() {
             </div>
         </form>
 
-        <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
+        <Modal
+            v-if="imageModal"
+            title="Add image(s) to gallery"
+            @closeModal="closeModal"
+        >
             <form @submit.prevent="uploadInGalleryItinerary">
                 <div class="">
                     <div class="">
                         <div class="mt-4">
-                            <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload" accept="image/*"
-                                style="display: none;" multiple @change="previewImages" />
+                            <input
+                                type="file"
+                                name="gallery-upload"
+                                ref="fileInput"
+                                id="gallery-upload"
+                                accept="image/*"
+                                style="display: none"
+                                multiple
+                                @change="previewImages"
+                            />
 
                             <label for="gallery-upload">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                    <span class="inline-block text-center text-primary-100">
+                                <div
+                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                >
+                                    <span
+                                        class="inline-block text-center text-primary-100"
+                                    >
                                         <UploadSvg />
                                     </span>
                                     <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
+                                        <span
+                                            class="font-semibold text-primary-100"
+                                            >Click to upload</span
+                                        >
                                         or drag and drop
                                     </p>
-                                    <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                    <p class="text-xs mt-1">
+                                        PNG, JPG, Max upload size 2MB.
+                                    </p>
                                 </div>
                             </label>
                         </div>
 
                         <template v-if="imageUrls.length > 0">
-                            <ul class="flex flex-wrap gap-4 mt-4 ">
-                                <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                            <ul class="flex flex-wrap gap-4 mt-4">
+                                <li
+                                    v-for="(url, index) in imageUrls"
+                                    :key="url"
+                                    class="flex-[0_0_165px] h-full w-full p-2 cursor-pointer rounded-xl border border-base-30"
+                                >
+                                    <div class="relative bg-base-20 rounded-lg">
+                                        <button
+                                            type="button"
+                                            @click="
+                                                removeUploadedImageGeneral(
+                                                    index,
+                                                )
+                                            "
+                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                         >
-                                        <div class=" relative bg-base-20 rounded-lg">
-                                            <button type="button" @click="removeUploadedImageGeneral(index)"
-                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
                                             <DeleteSvg />
-                                            </button>
-                                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
+                                        </button>
+                                        <div
+                                            class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                                        >
+                                            <div
+                                                class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                            >
                                                 <div
-                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
-                                                    <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                        <img :src="url" alt="Preview"
-                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-
-                                                    </div>
+                                                    class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                                >
+                                                    <img
+                                                        :src="url"
+                                                        alt="Preview"
+                                                        class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                                    />
                                                 </div>
-
                                             </div>
                                         </div>
-
-                                    </li>
+                                    </div>
+                                </li>
                             </ul>
                         </template>
                     </div>
                 </div>
 
-                <Button type="submit" classes="py-[7px] px-6 mt-6" v-if="imageUrls.length > 0">
+                <Button
+                    type="submit"
+                    classes="py-[7px] px-6 mt-6"
+                    v-if="imageUrls.length > 0"
+                >
                     Upload Image
                 </Button>
-                <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
+                <div
+                    class="border-t border-base-30 my-10"
+                    v-if="imageUrls.length > 0"
+                ></div>
             </form>
 
             <template v-if="images.length > 0">
-                <ul class="flex flex-wrap gap-4 mt-8 ">
-                    <li v-for="(image, index) in images" :key="image"
-                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30" >
-                        <div class=" relative bg-base-20 rounded-lg cursor-pointer" @click="updateSelectedImages(image, selectedItineraryIndex)">
-                            <div class="absolute -top-[18px] -right-[18px]   z-10 ">
+                <ul class="flex flex-wrap gap-4 mt-8">
+                    <li
+                        v-for="(image, index) in images"
+                        :key="image"
+                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
+                    >
+                        <div
+                            class="relative bg-base-20 rounded-lg cursor-pointer"
+                            @click="
+                                updateSelectedImages(
+                                    image,
+                                    selectedItineraryIndex,
+                                )
+                            "
+                        >
+                            <div
+                                class="absolute -top-[18px] -right-[18px] z-10"
+                            >
                                 <span class="flex items-center">
                                     <span class="inline-flex items-center">
-                                        <input type="checkbox" :id="image.id" class="hidden simple-checkbox1"  :value="image.id"
-                                            :checked="Array.isArray(itinerariesList[selectedItineraryIndex].selectedImages) && itinerariesList[selectedItineraryIndex].selectedImages.map(img => img.id).includes(image.id)"
-                                            @change="updateSelectedImages(image, selectedItineraryIndex)" />
+                                        <input
+                                            type="checkbox"
+                                            :id="image.id"
+                                            class="hidden simple-checkbox1"
+                                            :value="image.id"
+                                            :checked="
+                                                Array.isArray(
+                                                    itinerariesList[
+                                                        selectedItineraryIndex
+                                                    ].selectedImages,
+                                                ) &&
+                                                itinerariesList[
+                                                    selectedItineraryIndex
+                                                ].selectedImages
+                                                    .map((img) => img.id)
+                                                    .includes(image.id)
+                                            "
+                                            @change="
+                                                updateSelectedImages(
+                                                    image,
+                                                    selectedItineraryIndex,
+                                                )
+                                            "
+                                        />
 
-                                        <label :for="image.id" class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
+                                        <label
+                                            :for="image.id"
+                                            class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
+                                        ></label>
                                     </span>
-
                                 </span>
                             </div>
-                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
-                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
-                                            <div
-                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                <img :src="image.path" :alt="key"
-                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-
-                                            </div>
-                                        </div>
-
+                            <div
+                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                            >
+                                <div
+                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                >
+                                    <div
+                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                    >
+                                        <img
+                                            :src="image.path"
+                                            :alt="key"
+                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                        />
                                     </div>
+                                </div>
+                            </div>
                         </div>
-
                     </li>
                 </ul>
             </template>
-
         </Modal>
         <template v-for="(errors, index, position) in validationErrors.images">
-        <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
-
-            <div class="text-center">
-                <span
-                    class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                    <DeleteAlertSvg />
-                </span>
-                <ul class="mt-6 space-y-3 inline-block">
-                    <li class="" v-for="error in errors" :key="error">
-                        <span class="border-b  font-medium border-alert-red"> -{{ error }}</span>
-                    </li>
-
-                </ul>
-            </div>
-        </Modal>
-    </template>
+            <Modal
+                v-if="ErrorModal"
+                title=""
+                @closeModal="closeModal2"
+                :maxHeight="'max-h-auto'"
+                :max-width="'max-w-[444px]'"
+            >
+                <div class="text-center">
+                    <span
+                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
+                    >
+                        <DeleteAlertSvg />
+                    </span>
+                    <ul class="mt-6 space-y-3 inline-block">
+                        <li class="" v-for="error in errors" :key="error">
+                            <span class="border-b font-medium border-alert-red">
+                                -{{ error }}</span
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </Modal>
+        </template>
     </div>
 </template>
 
@@ -612,7 +856,7 @@ function closeModal2() {
         -ms-transform: scale(1);
         -webkit-transform: scale(1);
         transform: scale(1);
-        box-shadow: 0 0 0 20px #F3FAFA;
+        box-shadow: 0 0 0 20px #f3fafa;
     }
 
     100% {
@@ -620,14 +864,13 @@ function closeModal2() {
         -ms-transform: scale(0.9);
         -webkit-transform: scale(0.9);
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 #E9F5F5;
+        box-shadow: 0 0 0 0 #e9f5f5;
     }
 }
 
 .pulse-alert {
     -webkit-animation: pulse-shadow-alert 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-alert {
     0% {

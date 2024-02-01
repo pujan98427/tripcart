@@ -55,13 +55,9 @@ function autoSave(): void {
 
 <template>
     <div v-if="editorId" class="editorx_body">
-        <!--editorjs id-->
         <div :id="'editorjs' + editorId" class />
     </div>
-    <!-- <div class="editorx_body">
-        <pre>{{ notes }}</pre>
-    </div> -->
-    <editorjs-render v-if="notes" :blocks="notes.blocks" />
+    <!--    <editorjs-render v-if="notes" :blocks="notes.blocks" />-->
 </template>
 <style scoped>
 .editorjs {

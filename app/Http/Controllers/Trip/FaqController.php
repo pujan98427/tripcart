@@ -13,15 +13,27 @@ use Symfony\Component\HttpFoundation\Response;
 
 class FaqController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(string $slug)
     {
-        return ApiResponse::success([
-            'faqs' => TripFaq::query()
-                ->select(['title', 'description'])
-                ->whereTripId(request('trip_id'))
-                ->latest()
-                ->get()
-        ], 'Fetched successfully');
+        $trip = Trip::with('faqs')
+            ->where('slug', $slug)
+            ->where('is_active', 1)
+            ->where('initial_factory', 0)
+            ->first('id');
+
+        $faqs = collect();
+
+        $trip->faqs->each(function ($tripFaq) use (&$faqs) {
+            $faq = $tripFaq->faqable_type::where('id', $tripFaq->faqable_id)->first();
+
+            $faqs->push([
+                'title' => $faq->title,
+                'description' => json_decode($faq->description),
+                'type' => $faq->type
+            ]);
+        });
+
+        return $faqs;
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
