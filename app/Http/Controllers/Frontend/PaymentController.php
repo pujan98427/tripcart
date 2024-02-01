@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-namespace App\Http\Controllers\Payment;
+namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,23 +20,32 @@ class PaymentController extends Controller
     {
     }
 
-    public function success(Request $request, Payment $payment): View
+    public function success(Request $request, string $domain, Payment $payment): View|RedirectResponse
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        return view('payment.success', ['payment' => $paymentDetail]);
+        if ($paymentDetail) {
+            return view('frontend.payment.success', ['payment' => $paymentDetail]);
+        }
+
+        return redirect()->to(route('payments.fail', ['account' => $domain]));
     }
 
-    public function cancel(Payment $payment): View
+    public function fail(): View
+    {
+        return view('frontend.payment.fail');
+    }
+
+    public function cancel(string $domain, Payment $payment): View
     {
         $message = 'Something went wrong.';
-        if ($payment->booking && $payment->booking->user_id !== auth()->id()) {
+        if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
             $message = 'Your are not allowed to cancel this payment';
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
         }
 
-        return view('payment.cancel', compact('payment', 'message'));
+        return view('frontend.payment.cancel', compact('payment', 'message'));
     }
 
     public function book(Request $request): JsonResponse

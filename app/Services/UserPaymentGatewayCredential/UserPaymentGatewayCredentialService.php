@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Services\UserPaymentGatewayCredential;
 
+use App\Repositories\AgencyRepository;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\UserPaymentGatewayCredentialRepository;
 use Illuminate\Support\Collection;
@@ -13,7 +14,8 @@ class UserPaymentGatewayCredentialService
 {
     public function __construct(
         private readonly PaymentGatewayRepository $paymentGatewayRepository,
-        private readonly UserPaymentGatewayCredentialRepository $userPaymentGatewayCredentialRepository
+        private readonly UserPaymentGatewayCredentialRepository $userPaymentGatewayCredentialRepository,
+        private readonly AgencyRepository $agencyRepository,
     ) {
     }
 
@@ -70,8 +72,9 @@ class UserPaymentGatewayCredentialService
         );
     }
 
-    public function getPaymentGateways(): \Illuminate\Database\Eloquent\Collection
+    public function getPaymentGateways(string $domain): \Illuminate\Database\Eloquent\Collection
     {
-        return $this->paymentGatewayRepository->getUserPaymentGateways(auth()->id());
+        $agency = $this->agencyRepository->findByDomain($domain);
+        return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
     }
 }

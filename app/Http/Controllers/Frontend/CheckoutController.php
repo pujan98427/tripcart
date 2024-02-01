@@ -3,12 +3,41 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agency;
+use App\Models\Booking;
+use App\Services\Payment\PaymentService;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Http\Request;
 
 class CheckoutController extends Controller
 {
-    public function index()
+    public function __construct(
+        private readonly UserPaymentGatewayCredentialService $credentialService,
+        private readonly PaymentService $paymentService,
+    ) {
+    }
+
+    public function index(string $domain)
     {
-        return view('frontend.checkout');
+        $paymentGateways = $this->credentialService->getPaymentGateways($domain);
+
+        return view('frontend.checkout', compact('paymentGateways'));
+    }
+
+    public function store(string $domain, Request $request)
+    {
+        if ($request->get('payment_type') === null || $request->get('amount') === null) {
+            return redirect()->to(route('checkout', ['account' => $domain]));
+        }
+
+        // Remove this code after booking has been created in frontend
+        $agency = Agency::whereDomain($domain)->first();
+        /** @var Booking $booking */
+        $booking = Booking::query()->create([
+            'user_id' => $agency->user_id,
+            'amount' => $request->get('amount'),
+        ]);
+
+        return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
 }

@@ -11,6 +11,7 @@ use App\Exceptions\PaymentException;
 use App\Models\Payment as PaymentModel;
 use Exception;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Srmklive\PayPal\Services\PayPal as PayPalClient;
 
 class Paypal extends Payment
@@ -20,6 +21,7 @@ class Paypal extends Payment
     public function processPayment(): string
     {
         try {
+            $subdomain = Route::current()->parameter('account');
             $this->setConfig();
             $this->setProvider();
 
@@ -33,8 +35,8 @@ class Paypal extends Payment
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
-                    "return_url" => route('payments.success', ['payment' => $payment->id]),
-                    "cancel_url" => route('payments.cancel', ['payment' => $payment->id]),
+                    "return_url" => route('payments.success', ['account' => $subdomain, 'payment' => $payment->id]),
+                    "cancel_url" => route('payments.cancel', ['account' => $subdomain, 'payment' => $payment->id]),
                 ],
                 "purchase_units" => [
                     0 => [
@@ -50,7 +52,11 @@ class Paypal extends Payment
                 // redirect to approve href
                 foreach ($response['links'] as $links) {
                     if ($links['rel'] == 'approve'
-                        && $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, auth()->id())
+                        && $this->paymentRepository->updateStatus(
+                            $payment,
+                            PaymentStatusType::PENDING,
+                            $this->booking->user_id
+                        )
                     ) {
                         return $links['href'];
                     }
@@ -74,13 +80,13 @@ class Paypal extends Payment
 
         $this->provider->setApiCredentials($this->config);
 
-        $accessToken = $this->provider->getAccessToken();
+        $this->provider->getAccessToken();
 
         $response = $this->provider->capturePaymentOrder($request['token']);
 
         if (isset($response['status'])
             && $response['status'] == 'COMPLETED'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, auth()->id())
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
         ) {
             return $payment;
         } else {
@@ -107,9 +113,9 @@ class Paypal extends Payment
             'payment_action' => 'Sale',
             // Can only be 'Sale', 'Authorization' or 'Order'
             'currency' => 'USD',
-            'notify_url' => env('PAYPAL_NOTIFY_URL', ''),
+            'notify_url' => '',
             // Change this accordingly for your application.
-            'locale' => env('PAYPAL_LOCALE', 'en_US'),
+            'locale' => 'en_US',
             // force gateway language  i.e. it_IT, es_ES, en_US ... (for express checkout only)
             'validate_ssl' => config('payment.mode') === 'live',
             // Validate SSL when creating api client.
