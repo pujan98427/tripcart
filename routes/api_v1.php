@@ -6,7 +6,6 @@ use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\Payment\PaymentController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -137,14 +136,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
-    });
-
-    Route::prefix('payments')->group(function () {
-        Route::get('success/{payment}', [PaymentController::class, 'success'])
-            ->name('payments.success');
-        Route::get('cancel/{payment}', [PaymentController::class, 'cancel'])
-            ->name('payments.cancel');
-        Route::post('book', [PaymentController::class, 'book']);
     });
 
     Route::get('user-payment-gateways', UserPaymentGatewayController::class);

@@ -1,15 +1,15 @@
 @extends('layouts.master')
 @section('title')
-Checkout
+    Checkout
 @endsection
 
 @section('content')
-@livewire('header')
-<div class="bg-base-20 min-h-full ">
-    <div class="py-4  border-b border-base-20 bg-white">
-        <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
-            <SiteBranding class="inline-flex" main />
-            <div class=" text-lg text-alert-green inline-flex gap-2">
+    @livewire('header')
+    <div class="bg-base-20 min-h-full ">
+        <div class="py-4  border-b border-base-20 bg-white">
+            <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
+                <SiteBranding class="inline-flex" main />
+                <div class=" text-lg text-alert-green inline-flex gap-2">
                 <span>
                     <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -17,575 +17,599 @@ Checkout
                             stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                 </span>
-                Secure Payment
+                    Secure Payment
+                </div>
             </div>
+
         </div>
-
-    </div>
-    <div class="container-1200 pb-16 mx-auto mt-8">
-        <h2 class="text-5xl ">Confirm & Pay</h2>
-        <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
-            <div class="flex-1 space-y-8">
+        <div class="container-1200 pb-16 mx-auto mt-8">
+            <h2 class="text-5xl ">Confirm & Pay</h2>
+            <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
+                <div class="flex-1 space-y-8">
 
 
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
-                    </h3>
-                    <div class="border-b border-base-30 my-4"></div>
-                    <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
+                        </h3>
+                        <div class="border-b border-base-30 my-4"></div>
+                        <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
                         <span class="max-[575px]:order-1 ">No. of Travelers<span
                                 class="text-base-50">(adult)</span></span>
 
-                        <div class="max-[575px]:order-3 relative inline-block text-left">
-                            <div class="relative group">
-                                <button class="font-normal hover:text-primary-100 text-base-50 text-sm">
-                                    Group Discount
-                                </button>
-                                <div class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                    style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
+                            <div class="max-[575px]:order-3 relative inline-block text-left">
+                                <div class="relative group">
+                                    <button class="font-normal hover:text-primary-100 text-base-50 text-sm">
+                                        Group Discount
+                                    </button>
+                                    <div
+                                        class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                                     <span
                                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
-                                    <div class="py-5 px-6">
-                                        <div class="flex items-center justify-between">
-                                            <strong class="font-medium">No. of Travellers</strong>
-                                            <strong class="font-medium">Price/Person</strong>
-                                        </div>
-                                        <div class="border-b border-base-30 my-4  "></div>
-                                        <div class="space-y-4    ">
-                                            <div class="flex items-center justify-between ">
-                                                <span class="text-base-90 inline-block ">1 - 3 Pax</span>
-                                                <span
-                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                                <span class="text-base-90">US$ 1350</span>
+                                        <div class="py-5 px-6">
+                                            <div class="flex items-center justify-between">
+                                                <strong class="font-medium">No. of Travellers</strong>
+                                                <strong class="font-medium">Price/Person</strong>
                                             </div>
-                                            <div class="flex items-center justify-between ">
-                                                <span class="text-base-90 inline-block ">1 - 3 Pax</span>
-                                                <span
-                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                                <span class="text-base-90">US$ 1350</span>
+                                            <div class="border-b border-base-30 my-4  "></div>
+                                            <div class="space-y-4    ">
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
                                             </div>
-                                        </div>
 
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
+                            </div>
+                            <div class="flex max-[575px]:order-2 items-center gap-4">
+                                <button
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
+                                    ―
+                                </button>
+                                <span>2</span>
+                                <button
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
+                                    <x-svgs.AddSvg />
+                                </button>
+                            </div>
                         </div>
-                        <div class="flex max-[575px]:order-2 items-center gap-4">
-                            <button
-                                class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">―</button>
-                            <span>2</span>
-                            <button
-                                class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
-                                <x-svgs.AddSvg />
-                            </button>
-                        </div>
-                    </div>
-                    <div class="border-b border-base-30 my-4"></div>
-                    <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
+                        <div class="border-b border-base-30 my-4"></div>
+                        <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
                         <span class="max-[575px]:order-1 ">No. of Travelers<span
                                 class="text-base-50">(child)</span></span>
 
-                        <div class="max-[575px]:order-3 relative inline-block text-left">
-                            <div class="relative group">
-                                <button class="font-normal hover:text-primary-100 text-base-50 text-sm">
-                                    Group Discount
-                                </button>
-                                <div class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                    style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
+                            <div class="max-[575px]:order-3 relative inline-block text-left">
+                                <div class="relative group">
+                                    <button class="font-normal hover:text-primary-100 text-base-50 text-sm">
+                                        Group Discount
+                                    </button>
+                                    <div
+                                        class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                                     <span
                                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
-                                    <div class="py-5 px-6">
-                                        <div class="flex items-center justify-between">
-                                            <strong class="font-medium">No. of Travellers</strong>
-                                            <strong class="font-medium">Price/Person</strong>
-                                        </div>
-                                        <div class="border-b border-base-30 my-4  "></div>
-                                        <div class="space-y-4    ">
-                                            <div class="flex items-center justify-between ">
-                                                <span class="text-base-90 inline-block ">1 - 3 Pax</span>
-                                                <span
-                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                                <span class="text-base-90">US$ 1350</span>
+                                        <div class="py-5 px-6">
+                                            <div class="flex items-center justify-between">
+                                                <strong class="font-medium">No. of Travellers</strong>
+                                                <strong class="font-medium">Price/Person</strong>
                                             </div>
-                                            <div class="flex items-center justify-between ">
-                                                <span class="text-base-90 inline-block ">1 - 3 Pax</span>
-                                                <span
-                                                    class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                                <span class="text-base-90">US$ 1350</span>
+                                            <div class="border-b border-base-30 my-4  "></div>
+                                            <div class="space-y-4    ">
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">1 - 3 Pax</span>
+                                                    <span
+                                                        class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">US$ 1350</span>
+                                                </div>
                                             </div>
-                                        </div>
 
+                                        </div>
                                     </div>
                                 </div>
+
                             </div>
-
-                        </div>
-                        <div class="flex max-[575px]:order-2 items-center gap-4">
-                            <button
-                                class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">―</button>
-                            <span>2</span>
-                            <button
-                                class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
-                                <x-svgs.AddSvg />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Accommodation
-                        Type
-                    </h3>
-
-                    <div class="border-b border-base-30 my-4"></div>
-
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_260px">
-                            <strong class="font-semibold ">Double Bed Rooms </strong>
-                            <p class="mt-2 text-base-90">Per person in a room for 2 people</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_0_100px]">
-
-                            <strong class="font-semibold ">$1,239 </strong>
-                            <p class="mt-2 text-base-90">per travellers</p>
-                        </div>
-                        <div class="flex-[1_0_150px]">
-                            
-                            @php
-                            $select2option = ['option1', 'option 2' , 'option 3']
-                            @endphp
-                            <x-select2 :options="$select2option" />
-                           
+                            <div class="flex max-[575px]:order-2 items-center gap-4">
+                                <button
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
+                                    ―
+                                </button>
+                                <span>2</span>
+                                <button
+                                    class="border-primary-30 text-sm md:text-lg text-primary-30 border flex items-center justify-center rounded-full w-8 h-8 md:w-10 md:h-10 hover:text-primary-100 hover:border-primary-100">
+                                    <x-svgs.AddSvg />
+                                </button>
+                            </div>
                         </div>
                     </div>
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Accommodation
+                            Type
+                        </h3>
 
-                    <div class="bg-[#FFF5EB] mt-6 border border-[#E3B98E] py-3 px-4 rounded-md ">
-                        <div class="space-y-1  text-center">
-                            <label class="text-sm font-medium text-[#F79009] pl-9  relative ">
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div
+                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
+                            <div class="space-y-2 flex-[0_1_260px">
+                                <strong class="font-semibold ">Double Bed Rooms </strong>
+                                <p class="mt-2 text-base-90">Per person in a room for 2 people</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_0_100px]">
+
+                                <strong class="font-semibold ">$1,239 </strong>
+                                <p class="mt-2 text-base-90">per travellers</p>
+                            </div>
+                            <div class="flex-[1_0_150px]">
+
+                                @php
+                                    $select2option = ['option1', 'option 2' , 'option 3']
+                                @endphp
+                                <x-select2 :options="$select2option" />
+
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFF5EB] mt-6 border border-[#E3B98E] py-3 px-4 rounded-md ">
+                            <div class="space-y-1  text-center">
+                                <label class="text-sm font-medium text-[#F79009] pl-9  relative ">
                                 <span class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]">
                                     <x-svgs.WarningSvg />
                                 </span>
-                                This accommodation needs 2 travellers. Please add 2 travellers or choose another
-                                accommodation type.
-                            </label>
-
-                        </div>
-                    </div>
-
-                    <div class="border-b border-base-30 my-4 md:my-6"></div>
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_300px]">
-                            <strong class="font-semibold ">Single Bed Room</strong>
-                            <p class="mt-2 text-base-90">Enjoy the Confort & Privacy</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_1_100px]">
-
-                            <strong class="font-semibold ">$1,239 </strong>
-                            <p class="mt-2 text-base-90">per travellers</p>
-                        </div>
-                        <div class=" flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            {{-- <x-select2 :options="$select2option" /> --}}
-                        </div>
-                    </div>
-
-                </div>
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
-                        Service
-                    </h3>
-
-                    <div class="border-b border-base-30 my-4"></div>
-
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_300px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            <p class="mt-2 text-base-90">Your hassle-free start to a seamless travel experience.</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_1_100px]">
-
-                            <strong class="font-semibold ">$199</strong>
-
-                        </div>
-                        <div class=" flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                        </div>
-                    </div>
-                    <div class="border-b border-base-30 my-4"></div>
-
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_300px]">
-                            <strong class="font-semibold ">Private Tour </strong>
-                            <p class="mt-2 text-base-90">Your journey, your way.</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_1_100px]">
-                            <strong class="font-semibold ">$288 </strong>
-                        </div>
-                        <div class=" flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                        </div>
-                    </div>
-
-                    <div class="border-b border-base-30 my-6"></div>
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_300px]">
-                            <strong class="font-semibold ">Porter</strong>
-                            <p class="mt-2 text-base-90">Experience travel without the burden – our Porter Services are
-                                here to make your journey effortless.</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_1_100px]">
-
-                            <strong class="font-semibold ">$1,239 </strong>
-                        </div>
-                        <div class="  flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                            {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                        </div>
-                    </div>
-
-                </div>
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Add
-                        Traveller Details
-                    </h3>
-                    <div class="border-b border-base-30 my-4"></div>
-                    <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller)
-                    </h4>
-                    <p class="mt-2 text-base-90 text-sm">This traveler will serve as the contact person for this
-                        booking.</p>
-                    <form class="mt-6 space-y-6">
-                        <div class="">
-                            <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>
-                            <div class="flex gap-4 items-center mt-3">
-                                <select
-                                    class="rounded px-4 max-w-[120px] shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
-                                    <option value="">Title</option>
-                                    <option value="">Sub title</option>
-                                    <option value="">Title</option>
-                                </select>
-                                <x-input placeholder='Full name'/>
-                            </div>
-
-                        </div>
-                        <div class="flex gap-6 flex-col md:flex-row">
-                            <div class="space-y-3">
-                                <label class="font-semibold ">Email Address <span
-                                        class="text-alert-red">*</span></label>
-                                <x-input placeholder='Full name'/>
-                            </div>
-                            <div class="space-y-3">
-                                <label class="font-semibold ">Phone Number <span class="text-alert-red">*</span></label>
-                                <x-input placeholder='Full name'/>
-                            </div>
-
-
-                        </div>
-                        <div class="flex gap-6 flex-col md:flex-row">
-                            <div class="space-y-3 flex-1">
-                                <label class="font-semibold ">Date of Birth* <span
-                                        class="text-alert-red">*</span></label>
-                                <div class="flex gap-4 items-center mt-3">
-                                    <x-input placeholder='Full name'/>
-                                    <x-input placeholder='Full name'/>
-                                    <x-input placeholder='Full name'/>
-                                </div>
+                                    This accommodation needs 2 travellers. Please add 2 travellers or choose another
+                                    accommodation type.
+                                </label>
 
                             </div>
+                        </div>
 
-                            <div class="space-y-3 flex-1">
-                                <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
+                        <div class="border-b border-base-30 my-4 md:my-6"></div>
+                        <div
+                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Single Bed Room</strong>
+                                <p class="mt-2 text-base-90">Enjoy the Confort & Privacy</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
 
+                                <strong class="font-semibold ">$1,239 </strong>
+                                <p class="mt-2 text-base-90">per travellers</p>
+                            </div>
+                            <div class=" flex-[1_0_150px]">
                                 <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                    placeholder="Select nationality">
+                                          placeholder="0 Traveller">
                                     <template v-slot:no-options>
                                         <span></span>
                                     </template>
                                 </v-select>
+                                {{-- <x-select2 :options="$select2option" /> --}}
                             </div>
                         </div>
 
-                    </form>
-
-                </div>
-                <div class="block  md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
-                    <div class="flex gap-4">
-                        <figure class="max-w-[120px]">
-                            <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
-                        </figure>
-                        <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
                     </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="space-y-4  ">
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
+                            Service
+                        </h3>
 
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Duration:</label>
-                            <span class="flex-1 font-semibold">14 Days</span>
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div
+                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                          placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                                <p class="mt-2 text-base-90">Your hassle-free start to a seamless travel experience.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+
+                                <strong class="font-semibold ">$199</strong>
+
+                            </div>
+                            <div class=" flex-[1_0_150px]">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                          placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
+                            </div>
+                        </div>
+                        <div class="border-b border-base-30 my-4"></div>
+
+                        <div
+                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Private Tour </strong>
+                                <p class="mt-2 text-base-90">Your journey, your way.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
+                                <strong class="font-semibold ">$288 </strong>
+                            </div>
+                            <div class=" flex-[1_0_150px]">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                          placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
+                            </div>
                         </div>
 
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div
+                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
+                            <div class="space-y-2 flex-[0_1_300px]">
+                                <strong class="font-semibold ">Porter</strong>
+                                <p class="mt-2 text-base-90">Experience travel without the burden – our Porter Services
+                                    are
+                                    here to make your journey effortless.</p>
+                            </div>
+                            <div class="space-y-2 flex-[0_1_100px]">
 
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                            <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                            <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                            <span class="flex-1 font-semibold">2</span>
+                                <strong class="font-semibold ">$1,239 </strong>
+                            </div>
+                            <div class="  flex-[1_0_150px]">
+                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                          placeholder="0 Traveller">
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
+                            </div>
                         </div>
 
                     </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="space-y-4  ">
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Add
+                            Traveller Details
+                        </h3>
+                        <div class="border-b border-base-30 my-4"></div>
+                        <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller)
+                        </h4>
+                        <p class="mt-2 text-base-90 text-sm">This traveler will serve as the contact person for this
+                            booking.</p>
+                        <form class="mt-6 space-y-6">
+                            <div class="">
+                                <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>
+                                <div class="flex gap-4 items-center mt-3">
+                                    <select
+                                        class="rounded px-4 max-w-[120px] shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
+                                        <option value="">Title</option>
+                                        <option value="">Sub title</option>
+                                        <option value="">Title</option>
+                                    </select>
+                                    <x-input placeholder='Full name' />
+                                </div>
 
+                            </div>
+                            <div class="flex gap-6 flex-col md:flex-row">
+                                <div class="space-y-3">
+                                    <label class="font-semibold ">Email Address <span
+                                            class="text-alert-red">*</span></label>
+                                    <x-input placeholder='Full name' />
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="font-semibold ">Phone Number <span
+                                            class="text-alert-red">*</span></label>
+                                    <x-input placeholder='Full name' />
+                                </div>
+
+
+                            </div>
+                            <div class="flex gap-6 flex-col md:flex-row">
+                                <div class="space-y-3 flex-1">
+                                    <label class="font-semibold ">Date of Birth* <span
+                                            class="text-alert-red">*</span></label>
+                                    <div class="flex gap-4 items-center mt-3">
+                                        <x-input placeholder='Full name' />
+                                        <x-input placeholder='Full name' />
+                                        <x-input placeholder='Full name' />
+                                    </div>
+
+                                </div>
+
+                                <div class="space-y-3 flex-1">
+                                    <label class="font-semibold ">Nationality <span
+                                            class="text-alert-red">*</span></label>
+
+                                    <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
+                                              placeholder="Select nationality">
+                                        <template v-slot:no-options>
+                                            <span></span>
+                                        </template>
+                                    </v-select>
+                                </div>
+                            </div>
+
+                        </form>
+
+                    </div>
+                    <div class="block  md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+                        <div class="flex gap-4">
+                            <figure class="max-w-[120px]">
+                                <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
+                            </figure>
+                            <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="space-y-4  ">
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Duration:</label>
+                                <span class="flex-1 font-semibold">14 Days</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Ends on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
+                                <span class="flex-1 font-semibold">2</span>
+                            </div>
+
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="space-y-4  ">
+
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="max-w-[160px] w-full" for="">
+                                    Base Price
+                                    <span class="text-base-70">2 Travelers x $1,120</span>
+                                </label>
+                                <span class=" font-semibold">$2,240</span>
+                            </div>
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="max-w-[160px] w-full" for="">
+                                    Single Supplement
+                                    <span class="text-base-70">2 Travelers x $2,500</span>
+                                </label>
+                                <span class=" font-semibold">$2,240</span>
+                            </div>
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="max-w-[160px] text-alert-green w-full" for="">
+                                    Discount
+                                </label>
+                                <span class="text-alert-green font-semibold">$2,240</span>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
                         <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] w-full" for="">
-                                Base Price
-                                <span class="text-base-70">2 Travelers x $1,120</span>
+                            <label class="font-semibold  text-lg" for="">
+                                Total Price
                             </label>
-                            <span class=" font-semibold">$2,240</span>
+                            <span class=" font-semibold text-xl">$2,240</span>
                         </div>
+                        <div class="border-b border-base-30 my-6 "></div>
                         <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] w-full" for="">
-                                Single Supplement
-                                <span class="text-base-70">2 Travelers x $2,500</span>
+                            <label class="font-semibold  text-lg" for="">
+                                Deposit Today:
                             </label>
-                            <span class=" font-semibold">$2,240</span>
-                        </div>
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] text-alert-green w-full" for="">
-                                Discount
-                            </label>
-                            <span class="text-alert-green font-semibold">$2,240</span>
+                            <span class=" font-semibold ">US$ 1,200</span>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="flex r justify-between gap-4 ">
-                        <label class="font-semibold  text-lg" for="">
-                            Total Price
-                        </label>
-                        <span class=" font-semibold text-xl">$2,240</span>
-                    </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="flex r justify-between gap-4 ">
-                        <label class="font-semibold  text-lg" for="">
-                            Deposit Today:
-                        </label>
-                        <span class=" font-semibold ">US$ 1,200</span>
-                    </div>
-                </div>
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
-                        Payment Details
-                    </h3>
-                    <div class="border-b border-base-30 my-4"></div>
-                    <div
-                        class="text-alert-green bg-alert-green/5 max-w-[656px]  flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
+                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
+                            Payment Details
+                        </h3>
+                        <div class="border-b border-base-30 my-4"></div>
+                        <div
+                            class="text-alert-green bg-alert-green/5 max-w-[656px]  flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
                         <span class=""><svg width="24" height="25" viewBox="0 0 24 25" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
+                                            xmlns="http://www.w3.org/2000/svg">
                                 <path fill-rule="evenodd" clip-rule="evenodd"
-                                    d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
-                                    fill="currentcolor" />
+                                      d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
+                                      fill="currentcolor" />
                             </svg>
                         </span>
-                        <span>This is a secure and SSL encrypted payment via Stripe. Your credit card details are
+                            <span>This is a secure and SSL encrypted payment via Stripe. Your credit card details are
                             safe!</span>
-                    </div>
-                    <div class="mt-8">
-                        <label class="font-semibold ">Choose Payment Option </label>
-                        <div class=" mt-3">
-                            <div class=" gap-4  relative">
-                                <input type="radio" id="pay-deposit"
-                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
-
-                                <label for="pay-deposit"
-                                    class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
-                                    Pay in full
-                                    <span class="block font-normal mt-2">Pay the total ($6000).</span>
-                                </label>
-                            </div>
-                            <div class=" gap-4  relative">
-                                <input type="radio" id="pay-deposit"
-                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
-
-                                <label for="pay-deposit"
-                                    class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
-                                    Pay part now, part later
-                                    <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23, 2024. No
-                                        extra fees.</span>
-                                </label>
-                                <button
-                                    class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2"
-                                    @click="showSuccessfulInfo">More
-                                    info</button>
-
-                            </div>
-
                         </div>
-                    </div>
-                    <div class="mt-8">
-                        <label class="font-semibold ">Select Your Payment Method<span
-                                class="text-alert-red">*</span></label>
-                        <div class=" gap-4 space-y-4  mt-3">
+                        <div>
+                            <form role="form" method="POST" wire:submit.prevent="store">
+                                @csrf
+                                <div class="mt-8">
+                                    <label class="font-semibold ">Choose Payment Option </label>
+                                    <div class=" mt-3">
+                                        <div class=" gap-4  relative">
+                                            <input type="radio" id="pay-deposit"
+                                                   class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+
+                                            <label for="pay-deposit"
+                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                                Pay in full
+                                                <span class="block font-normal mt-2">Pay the total ($6000).</span>
+                                            </label>
+                                        </div>
+                                        <div class=" gap-4  relative">
+                                            <input type="radio" id="pay-deposit"
+                                                   class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack focus:outline-none focus:ring-2 focus:ring-base-100 focus:ring-offset-2 absolute peer right-4 top-[18px]" />
+
+                                            <label for="pay-deposit"
+                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                                Pay part now, part later
+                                                <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23, 2024. No
+                                                extra fees.</span>
+                                            </label>
+                                            <button
+                                                class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2"
+                                                @click="showSuccessfulInfo">More
+                                                info
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="mt-8">
+                                    <label class="font-semibold ">Select Your Payment Method<span
+                                            class="text-alert-red">*</span></label>
+                                    @foreach($paymentGateways as $paymentGateway)
+                                        <div class=" gap-4 space-y-4  mt-3">
                             <span key="index"
-                                class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
+                                  class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
                                 {{-- radio component --}}
                                 <span class="inline-flex gap-4 items-center">
-                                    <input type="radio"
-                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2" />
+                                    <input type="radio" name="payment_type" value="{{ $paymentGateway->type }}"
+                                           class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2" />
                                     <label class="inline-block cursor-pointer text-sm font-medium text-base-100">
                                         <slot></slot>
                                     </label>
                                     <label class="text-sm font-semibold text-base-100">
-                                        Pay by card</label>
+                                        {{ $paymentGateway->name }}</label>
                                 </span>
 
                                 {{-- <img :src="'/images/' + paymentGateway.type + '.png'" alt=""> --}}
                             </span>
-                        </div>
-                        <div class=" gap-4 space-y-4  mt-3">
-                            <Input type="text"
-                                class="mt-1.5 py-2.5 px-4 rounded  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
-                                placeholder="Amount" v-model="amount" />
-                        </div>
-                    </div>
-                    <div class="mt-6">
-                        <div class="inline-flex items-center">
+                                        </div>
+                                    @endforeach
+                                    <div class=" gap-4 space-y-4  mt-3">
+                                        <Input type="text"
+                                               class="mt-1.5 py-2.5 px-4 rounded  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+                                               placeholder="Amount" name="amount" />
+                                    </div>
+                                </div>
+                                <div class="mt-6">
+                                    <div class="inline-flex items-center">
                             <span class="inline-flex items-center">
                                 <input class="hidden simple-checkbox" type="checkbox" />
                                 <label class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                             </span>
-                            <label class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
-                                I accept the terms of use and data policy and the tour's terms and conditions.
-                            </label>
+                                        <label class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                            I accept the terms of use and data policy and the tour's terms and
+                                            conditions.
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="mt-6">
+
+                                    <Button type="submit"
+                                            class="py-3 px-4  w-full uppercase group    rounded border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">
+                                        Confirm
+                                        Booking
+                                    </Button>
+
+                                </div>
+                            </form>
                         </div>
-
                     </div>
-                    <div class="mt-6">
+                    <div class="flex-[0_0_380px]  ">
+                        <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+                            <div class="flex gap-4">
+                                <figure class="max-w-[120px]">
+                                    <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
+                                </figure>
+                                <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                            </div>
+                            <div class="border-b border-base-30 my-6 "></div>
+                            <div class="space-y-4  ">
 
-                        <Button
-                            class="py-3 px-4  w-full uppercase group    rounded border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">Confirm
-                            Booking</Button>
+                                <div class="flex items-center gap-4 lg:gap-12">
+                                    <label class="max-w-[128px] w-full" for="">Duration:</label>
+                                    <span class="flex-1 font-semibold">14 Days</span>
+                                </div>
 
+
+                                <div class="flex items-center gap-4 lg:gap-12">
+                                    <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
+                                </div>
+
+
+                                <div class="flex items-center gap-4 lg:gap-12">
+                                    <label class="max-w-[128px] w-full" for="">Ends on:</label>
+                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
+                                </div>
+
+
+                                <div class="flex items-center gap-4 lg:gap-12">
+                                    <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
+                                    <span class="flex-1 font-semibold">2</span>
+                                </div>
+
+                            </div>
+                            <div class="border-b border-base-30 my-6 "></div>
+                            <div class="space-y-4  ">
+
+                                <div class="flex r justify-between gap-4 ">
+                                    <label class="max-w-[160px] w-full" for="">
+                                        Base Price
+                                        <span class="text-base-70">2 Travelers x $1,120</span>
+                                    </label>
+                                    <span class=" font-semibold">$2,240</span>
+                                </div>
+                                <div class="flex r justify-between gap-4 ">
+                                    <label class="max-w-[160px] w-full" for="">
+                                        Single Supplement
+                                        <span class="text-base-70">2 Travelers x $2,500</span>
+                                    </label>
+                                    <span class=" font-semibold">$2,240</span>
+                                </div>
+                                <div class="flex r justify-between gap-4 ">
+                                    <label class="max-w-[160px] text-alert-green w-full" for="">
+                                        Discount
+                                    </label>
+                                    <span class="text-alert-green font-semibold">$2,240</span>
+                                </div>
+                            </div>
+                            <div class="border-b border-base-30 my-6 "></div>
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="font-semibold  text-lg" for="">
+                                    Total Price
+                                </label>
+                                <span class=" font-semibold text-xl">$2,240</span>
+                            </div>
+                            <div class="border-b border-base-30 my-6 "></div>
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="font-semibold  text-lg" for="">
+                                    Deposit Today:
+                                </label>
+                                <span class=" font-semibold ">US$ 1,200</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
             </div>
-            <div class="flex-[0_0_380px]  ">
-                <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
-                    <div class="flex gap-4">
-                        <figure class="max-w-[120px]">
-                            <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
-                        </figure>
-                        <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
-                    </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="space-y-4  ">
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Duration:</label>
-                            <span class="flex-1 font-semibold">14 Days</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                            <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                            <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
-                        </div>
-
-
-                        <div class="flex items-center gap-4 lg:gap-12">
-                            <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                            <span class="flex-1 font-semibold">2</span>
-                        </div>
-
-                    </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="space-y-4  ">
-
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] w-full" for="">
-                                Base Price
-                                <span class="text-base-70">2 Travelers x $1,120</span>
-                            </label>
-                            <span class=" font-semibold">$2,240</span>
-                        </div>
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] w-full" for="">
-                                Single Supplement
-                                <span class="text-base-70">2 Travelers x $2,500</span>
-                            </label>
-                            <span class=" font-semibold">$2,240</span>
-                        </div>
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="max-w-[160px] text-alert-green w-full" for="">
-                                Discount
-                            </label>
-                            <span class="text-alert-green font-semibold">$2,240</span>
-                        </div>
-                    </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="flex r justify-between gap-4 ">
-                        <label class="font-semibold  text-lg" for="">
-                            Total Price
-                        </label>
-                        <span class=" font-semibold text-xl">$2,240</span>
-                    </div>
-                    <div class="border-b border-base-30 my-6 "></div>
-                    <div class="flex r justify-between gap-4 ">
-                        <label class="font-semibold  text-lg" for="">
-                            Deposit Today:
-                        </label>
-                        <span class=" font-semibold ">US$ 1,200</span>
-                    </div>
-                </div>
-            </div>
+            <x-footer />
         </div>
-
-    </div>
-    <x-footer />
-</div>
 @endsection
