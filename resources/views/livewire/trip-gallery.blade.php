@@ -1,12 +1,12 @@
 <div>
     <div class="relative hidden lg:block">
         <div class="grid grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2  ">
-            @foreach ($galleries as $gallery)
-            <x-image-gallery :gallery="$gallery" />
+            @foreach ($galleries as $index=>$gallery)
+            <x-image-gallery :gallery="$gallery" :index="$index"/>
             @endforeach
         </div>
         <button
-            class="absolute bottom-6 right-20  bg-white inline-flex text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 ">
+            class="absolute bottom-6 right-20  bg-white inline-flex text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 " onclick="openGallery()">
             <span>
                 <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -19,7 +19,7 @@
         </button>
     </div>
 
-    <div
+    {{-- <div
         class="block relative lg:hidden  before:content-[''] before:bg-white before:top-[calc(100%_-_24px)]  before:left-0 before:w-full before:absolute  before:rounded-tl-[32px] before:h-8 before:z-[10] before:rounded-tr-[32px]  ">
         <swiper :pagination="{
             type: 'fraction',
@@ -31,5 +31,13 @@
                     title="{{ $gallery['image_caption'] }}" /></swiper-slide>
             @endforeach
         </swiper>
-    </div>
+    </div> --}}
 </div>
+<script src="{{ asset('js/fslightbox.js') }}">
+</script>
+<script>
+function openGallery(){
+    var lightbox = new FsLightbox();
+    lightbox.open();
+}
+</script>
