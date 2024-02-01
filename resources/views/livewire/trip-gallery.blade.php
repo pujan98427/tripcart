@@ -1,12 +1,12 @@
 <div>
-    <div class="relative hidden lg:block">
-        <div class="grid grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2  ">
+    <div class="relative ">
+        <div class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2 max-[767px]:[&>*:not(:first-child)]:hidden  max-[767px]:before:content-[''] max-[767px]:before:bg-white max-[767px]:before:top-[calc(100%_-_24px)]  max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute  max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px]">
             @foreach ($galleries as $index=>$gallery)
             <x-image-gallery :gallery="$gallery" :index="$index"/>
             @endforeach
         </div>
         <button
-            class="absolute bottom-6 right-20  bg-white inline-flex text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 " onclick="openGallery()">
+            class="absolute bottom-10 right-4 md:bottom-6 md:right-20  bg-white inline-flex text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 " onclick="openGallery({{ $galleries->pluck('image') }})">
             <span>
                 <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -36,8 +36,9 @@
 <script src="{{ asset('js/fslightbox.js') }}">
 </script>
 <script>
-function openGallery(){
+function openGallery(images){
     var lightbox = new FsLightbox();
+    lightbox.props.sources = images;
     lightbox.open();
 }
 </script>
