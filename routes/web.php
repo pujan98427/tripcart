@@ -16,6 +16,7 @@ Route::get('/trip/trip-detail-page-test', [TripFrontController::class, 'tripDeta
 Route::get('/trip/trip-search-page', [TripFrontController::class, 'search']);
 Route::get('/destination/listing', [DestinationFrontController::class, 'indexList']);
 Route::get('/activity/listing', [ActivityFrontController::class, 'indexList']);
+Route::get('/trip/search/{des}/{slug}', [DestinationFrontController::class, 'showIndex']);
 Route::get('/checkout-page', [CheckoutController::class, 'index']);
 
 
