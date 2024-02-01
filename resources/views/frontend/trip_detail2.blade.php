@@ -70,7 +70,7 @@
 
                     {{-- Trip Info Section--}}
 
-                    <div class="">
+                    <div class="mb-10">
                         <div
                                 class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
                             @foreach($tripInfos as $tripInfo)
@@ -103,36 +103,36 @@
                         </div>
                     </div>
 
-                    <div id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                    <div id="tripNav" class=" mb-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                         <livewire:trip-detail-nav />
                     </div>
 
-                    <section id="overview" class="mt-8 scroll-mt-20">
+                    <section id="overview" class="mb-8 scroll-mt-20">
                         <x-overview :content="$tripDescription" />
                     </section>
 
-                    <section id="itinerary" class="mt-8 scroll-mt-20">
+                    <section id="itinerary" class="mb-8 scroll-mt-20">
                         <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary"
                                                         :itineraries="$itineraries" />
                     </section>
 
-                    <section id="includeExclude" class="mt-16 scroll-mt-20">
+                    <section id="includeExclude" class="mb-16 scroll-mt-20">
                         @if ($includeExcludes)
                             <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                         @endif
                     </section>
 
-                    <section id="availability" class="mt-16 scroll-mt-20">
+                    <section id="availability" class="mb-16 scroll-mt-20">
                         <livewire:departure-availability :navigations="$navigations" />
                     </section>
 
-                    <section id="map" class="mt-16 scroll-mt-20">
+                    <section id="map" class="mb-16 scroll-mt-20">
                         @if ($map)
                             <livewire:trip-map :map="$map" />
                         @endif
                     </section>
 
-                    <section id="faq" class="mt-16 scroll-mt-20">
+                    <section id="faq" class="mb-16 scroll-mt-20">
                         <livewire:trip-faqs :faqs="$faqs" />
                     </section>
                 </div>
