@@ -205,87 +205,17 @@
                         </div>
 
                     </div>
-                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                        <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
-                            Service
-                        </h3>
+                    @if(!$extraServices->isEmpty())
+                        <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                            <h3 class="text-2xl inline-flex items-center gap-4"><span
+                                    class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
+                                Service
+                            </h3>
 
-                        <div class="border-b border-base-30 my-4"></div>
-
-                        <div
-                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                            <div class="space-y-2 flex-[0_1_300px]">
-                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                          placeholder="0 Traveller">
-                                    <template v-slot:no-options>
-                                        <span></span>
-                                    </template>
-                                </v-select>
-                                <p class="mt-2 text-base-90">Your hassle-free start to a seamless travel experience.</p>
-                            </div>
-                            <div class="space-y-2 flex-[0_1_100px]">
-
-                                <strong class="font-semibold ">$199</strong>
-
-                            </div>
-                            <div class=" flex-[1_0_150px]">
-                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                          placeholder="0 Traveller">
-                                    <template v-slot:no-options>
-                                        <span></span>
-                                    </template>
-                                </v-select>
-                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                            </div>
+                            <div class="border-b border-base-30 my-4"></div>
+                            @livewire('extra-service', ['extraServices' => $extraServices])
                         </div>
-                        <div class="border-b border-base-30 my-4"></div>
-
-                        <div
-                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                            <div class="space-y-2 flex-[0_1_300px]">
-                                <strong class="font-semibold ">Private Tour </strong>
-                                <p class="mt-2 text-base-90">Your journey, your way.</p>
-                            </div>
-                            <div class="space-y-2 flex-[0_1_100px]">
-                                <strong class="font-semibold ">$288 </strong>
-                            </div>
-                            <div class=" flex-[1_0_150px]">
-                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                          placeholder="0 Traveller">
-                                    <template v-slot:no-options>
-                                        <span></span>
-                                    </template>
-                                </v-select>
-                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                            </div>
-                        </div>
-
-                        <div class="border-b border-base-30 my-6"></div>
-                        <div
-                            class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                            <div class="space-y-2 flex-[0_1_300px]">
-                                <strong class="font-semibold ">Porter</strong>
-                                <p class="mt-2 text-base-90">Experience travel without the burden – our Porter Services
-                                    are
-                                    here to make your journey effortless.</p>
-                            </div>
-                            <div class="space-y-2 flex-[0_1_100px]">
-
-                                <strong class="font-semibold ">$1,239 </strong>
-                            </div>
-                            <div class="  flex-[1_0_150px]">
-                                <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                          placeholder="0 Traveller">
-                                    <template v-slot:no-options>
-                                        <span></span>
-                                    </template>
-                                </v-select>
-                                {{-- instead of v-select use this  <x-select2 :options="$select2option" /> --}}
-                            </div>
-                        </div>
-
-                    </div>
+                    @endif
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
                                 class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Add
