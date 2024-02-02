@@ -37,8 +37,8 @@
 
                             <input type="range" id="duration" name="duration" min="0" max="100" value="20" step="10" />
                             <div class=" flex gap-1 items-center justify-between mt-3">
-                                <x-Input />
-                                <x-Input />
+                                <x-input />
+                                <x-input />
                             </div>
                         </div>
 
@@ -55,8 +55,8 @@
                         <div class="mt-4">
                             <input type="range" id="price" name="price" min="0" max="100" value="20" step="10" />
                             <div class=" flex gap-1 items-center justify-between mt-3">
-                                <x-Input />
-                                <x-Input />
+                                <x-input />
+                                <x-input />
                             </div>
                         </div>
 
