@@ -10,10 +10,11 @@
     <div class="space-y-4 ">
         @foreach($faqs as $faq)
         @if ($faq['type']=='faq')
-        <livewire:accordion :activeAccordion="$expandItinerary" :title="$faq['title']"
-            :description="$faq['description']" />
-        <div class="border-b border-base-20 my-4"></div>
-        
+            <livewire:accordion :activeAccordion="$expandItinerary" :title="$faq['title']"
+                :description="$faq['description']" />
+                @if (!$loop->last)
+                <div class="border-b border-base-20 my-4"></div>
+                @endif
         @else
         <div>
             <p class="bg-base-20 font-medium text-xl rounded-lg text-primary-100 px-4 md:px-6 py-2.5 mb-4">{{ $faq['title'] }}
