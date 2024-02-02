@@ -375,9 +375,7 @@
         max: 100,
         unit: ' Pcs.',
     });
-    // document.getElementById('inputPieces').addEventListener('rangechange', function(e) {
-	// 		document.getElementById('displaySelectedRange').innerText = e.detail.join(' - ');
-	// }, true);
+
 </script>
 
 @endpush
