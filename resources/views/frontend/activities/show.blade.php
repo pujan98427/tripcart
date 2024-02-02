@@ -49,7 +49,7 @@
 </style>
 @extends('layouts.master')
 @section('title')
-{{ $destination->name }}
+{{ $activity->name }}
 @endsection
 @section('content')
 <div class="border-b border-base-30">
@@ -240,12 +240,12 @@
                 <div class="max-[1024px]:px-4 ">
 
                     <div class="flex items-center justify-between">
-                        <h1 class="text-5xl">{{ $destination->name }}</h1>
+                        <h1 class="text-5xl">{{ $activity->name }}</h1>
                         <select class="w-full hidden lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
-                    <x-editor-description :content="$destination->description" />
+                    <x-editor-description :content="$activity->description" />
                     <div class="border-b border-base-20 mt-6"></div>
                     <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                         <div class="">
