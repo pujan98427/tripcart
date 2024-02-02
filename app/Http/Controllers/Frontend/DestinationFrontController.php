@@ -24,6 +24,7 @@ class DestinationFrontController extends Controller
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
         $url = env('HOSTING_DOMAIN_URL');
+        $site_url = "https://$domain.$url/$destination_url";
         if ($destination_url === $seo->destination) {
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
@@ -33,7 +34,7 @@ class DestinationFrontController extends Controller
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
             if (Cache::get($destination_cache_name)) {
                 $destinations = Cache::get($destination_cache_name);
-                return view('frontend.destinations.index', ['destinations' => $destinations, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+                return view('frontend.destinations.index', ['destinations' => $destinations, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings,'site_url'=>$site_url]);
             } else {
                 $destinations = DB::table('trip_destinations')
                     ->where('trip_destinations.user_id', $agency->user->id)
@@ -60,7 +61,7 @@ class DestinationFrontController extends Controller
                     ->get();
                 $formatted_destinations = new DestinationIndexCollection($destinations);
                 Cache::put($destination_cache_name, $formatted_destinations->resolve());
-                return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+                return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings,'site_url'=>$site_url]);
             }
         } elseif ($destination_url === $seo->activity) {
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -71,12 +72,12 @@ class DestinationFrontController extends Controller
             $activity_cache_name = "activities_list_" . $agency->user->slug;
             if (Cache::get($activity_cache_name)) {
                 $activities = Cache::get($activity_cache_name);
-                return view('frontend.activities.index', ['activities' => $activities, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+                return view('frontend.activities.index', ['activities' => $activities, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings,'site_url'=>$site_url]);
             } else {
                 $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
                 $formatted_activities = ActivityIndexResource::collection($activities);
                 Cache::put($activity_cache_name, $formatted_activities->resolve());
-                return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+                return view('frontend.activities.index', ['activities' => $formatted_activities->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings,'site_url'=>$site_url]);
             }
         } else {
             return 404;
@@ -179,7 +180,8 @@ class DestinationFrontController extends Controller
             ['url' => "https://amyth.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Destinations'],
         ];
-        return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings]);
+        $site_url = "https://amyth.$url";
+        return view('frontend.destinations.index', ['destinations' => $formatted_destinations->resolve(), 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings,'site_url'=>$site_url]);
     }
 
     public function showIndex($destination_url, $destintation_slug)
