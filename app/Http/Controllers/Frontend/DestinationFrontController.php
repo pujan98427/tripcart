@@ -88,11 +88,11 @@ class DestinationFrontController extends Controller
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
         //all destinations name in filter
-        $destinations = TripDestination::whereUserId(auth()->user()->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
+        $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
         //all activities name in filter
-        $activities = TripActivity::whereUserId(auth()->user()->id)->withCount('trips')->get();
+        $activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
         //all difficulty level in filter
-        $difficulty_levels = DifficultyLevel::whereUserId(auth()->user()->id)->withCount('trips')->get();
+        $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
         //search trips based on the filter parameters
         $url = env('HOSTING_DOMAIN_URL');
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
