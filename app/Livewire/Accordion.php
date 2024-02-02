@@ -16,7 +16,11 @@ class Accordion extends Component
         $this->description = $description;
         $this->activeAccordion = $activeAccordion;
     }
-
+    protected $listeners = ['toggleSwitchUpdated' => 'updateExpandItinerary'];
+    public function updateExpandItinerary($data): void
+    {
+        $this->activeAccordion = $data;
+    }
     public function render()
     {
         return view('livewire.accordion');

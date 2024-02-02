@@ -3,7 +3,7 @@
         <h2 class="text-5xl ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2">
             <span class="text-base-70 text-sm font-medium">Expand all</span>
-            <livewire:switch-toggle />
+            <livewire:switch-toggle :component="'itinerary'"/>
         </div>
     </div>
 

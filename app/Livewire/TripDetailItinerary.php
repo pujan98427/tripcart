@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class TripDetailItinerary extends Component
@@ -10,7 +11,6 @@ class TripDetailItinerary extends Component
     public $tripItineraryTitle = '';
     public $expandItinerary = false;
 
-    protected $listeners = ['toggleSwitchUpdated' => 'updateExpandItinerary'];
 
     public function mount($itineraries, $tripItineraryTitle): void
     {
@@ -18,10 +18,6 @@ class TripDetailItinerary extends Component
         $this->tripItineraryTitle = $tripItineraryTitle;
     }
 
-    public function updateExpandItinerary($data): void
-    {
-        $this->expandItinerary = $data;
-    }
 
     public function render()
     {

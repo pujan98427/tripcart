@@ -28,7 +28,11 @@ class ItineraryAccordion extends Component
         $this->accommodation = $accommodation;
         $this->activeAccordion = $activeAccordion;
     }
-
+    protected $listeners = ['toggleSwitchUpdatedItinerary' => 'updateExpandItinerary'];
+    public function updateExpandItinerary($data): void
+    {
+        $this->activeAccordion = $data;
+    }
     public function render()
     {
         return view('livewire.itinerary-accordion');
