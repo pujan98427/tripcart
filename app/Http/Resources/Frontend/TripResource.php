@@ -41,6 +41,7 @@ class TripResource extends JsonResource
             'pricing' => [
                 'starting_price' => $pricing ? $pricing->crossed_price : null,
                 'discount_price' => $pricing ? $pricing->selling_price : null,
+                'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? ceil(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],
             'includeExcludes' => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]

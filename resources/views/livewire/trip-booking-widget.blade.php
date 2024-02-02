@@ -1,11 +1,13 @@
 <div class=" rounded-[32px] px-6 py-8 border bg-white  border-base-20 z-[1] shadow-6  relative top-3">
-    <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5 
-    before:top-0 before:left-3.5 before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-        after:bottom-3.5 after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
-    ">
-        <span class="bg-[#FF754C] text-center absolute  -left-[25px] w-[255px] rotate-45 top-[30px] text-white p-2.5   
-        ">15% OFF</span>
-    </div>
+    @if ($pricing['discount_percentage']>0)
+        <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5 
+        before:top-0 before:left-3.5 before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
+            after:bottom-3.5 after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
+        ">
+            <span class="bg-[#FF754C] text-center absolute  -left-[25px] w-[255px] rotate-45 top-[30px] text-white p-2.5   
+            ">{{ $pricing['discount_percentage'] }}% OFF</span>
+        </div>
+    @endif
     <div class="">
         <div class="">
             <span class="text-xl font-semibold mb-1"> From <del class="text-base-40">{{$pricing['starting_price']}}</del></span>
