@@ -120,7 +120,7 @@ class TripFrontController extends Controller
             ['name' => 'Hotel California', 'type' => 'Accommodation'],
             ['name' => 'Tasty Food', 'type' => 'Food'],
         ];
-        $description =  '{"time":1706168753054,"blocks":[{"id":"OsHxrwmRX8","type":"paragraph","data":{"text":"Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements. Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements."}},{"id":"anHKWvwkRI","type":"list","data":{"style":"ordered","items":["This is the test message","This is 2nd message"]}}],"version":"2.28.2"}';
+        $description = '{"time":1706168753054,"blocks":[{"id":"OsHxrwmRX8","type":"paragraph","data":{"text":"Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements. Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or other means, with or without luggage, and can be one way or round trip. Travel can also include relatively short stays between successive movements."}},{"id":"anHKWvwkRI","type":"list","data":{"style":"ordered","items":["This is the test message","This is 2nd message"]}}],"version":"2.28.2"}';
 
         $pricing = [
             'starting_price' => 'US$3000',
@@ -195,6 +195,28 @@ class TripFrontController extends Controller
             'faqs' => $faqs,
             'navigations' => $navigations,
         ]);
+    }
+
+    public function apiTest()
+    {
+        $trip = Trip::query()
+            ->whereSlug('everest-base-camp-trek-see-the-majestic-mt-everest')
+            ->whereIsActive(1)
+            ->whereInitialFactory(0)
+            ->first();
+
+        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) {
+            return [
+                'name' => $item->title,
+                'name' => $item->infoable->name,
+                'placeholder' => $item->infoable->placeholder,
+                'type' => $item->infoable->type,
+                'icon' => $item->infoable->icon,
+                'value' => $item->value
+            ];
+        });
+
+        return new TripResource($trip);
     }
 
     public function search()
