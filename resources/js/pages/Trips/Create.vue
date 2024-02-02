@@ -118,13 +118,11 @@ const goBack = (): void => {
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
-                    >
-                        <Transition name="fade">
-                            <component
+                    > <component
                                 :is="customizeField"
                                 @saved="showNextComponent"
                             ></component>
-                        </Transition>
+                     
                     </div>
                 </div>
             </section>

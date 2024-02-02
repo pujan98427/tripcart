@@ -12,9 +12,3 @@
         </div>
     @endif
 </div>
-
-@push('styles')
-    <style>
-     
-    </style>
-@endpush

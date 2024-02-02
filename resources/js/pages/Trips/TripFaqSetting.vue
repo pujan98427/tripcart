@@ -271,18 +271,11 @@ onMounted(() => {
                                     >
                                         <DragSvg />
                                     </span>
-                                    <h3
+                                    <Input
                                         class="min-h-[28px] min-w-[150px]"
-                                        contenteditable="true"
-                                        @input.lazy="
-                                            updateSpecificSubtitle(
-                                                index,
-                                                $event.target.textContent,
-                                            )
-                                        "
-                                    >
-                                        {{ element.title }}
-                                    </h3>
+                                        placeholder="Enter Subtitle"
+                                        v-model="element.title"
+                                    />
                                 </div>
                             </div>
                             <button
