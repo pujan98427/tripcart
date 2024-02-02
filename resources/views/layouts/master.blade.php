@@ -24,8 +24,8 @@
         </div>
 
         @livewireScripts
-        @stack('scripts')
     </div>
+    @stack('scripts')
     
 </body>
 </html>
