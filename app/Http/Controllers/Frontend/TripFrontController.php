@@ -180,7 +180,7 @@ class TripFrontController extends Controller
             'includeExcludes' => $trip['includeExcludes'],
             'map' => $trip['map'],
             'faqs' => $trip['faqs'],
-            'navigations' => $navigations
+            'dates' => $trip['dates']
         ]);
         return view('frontend.trip_detail2', [
             'itineraries' => $itineraries,

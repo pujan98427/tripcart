@@ -27,7 +27,14 @@ class DateService extends RepeatDateService
             $selectionDate = $datePeriods
                 ->setStartDate(now())
                 ->setEndDate(now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
-                ->periods('1 month');
+                ->periods('1 month')
+                ->map(function ($selection, $index) {
+                    return [
+                        'label' => $selection,
+                        'href' => '#' . strtolower(str_replace(' ', '', $selection)),
+                        'current' => $index === 0
+                    ];
+                })->toArray();
         } catch (\Exception $e) {
             return throw new \Exception($e->getMessage());
         }
@@ -39,7 +46,7 @@ class DateService extends RepeatDateService
 
         return [
             'selectors' => $selectionDate,
-            'dates' => static::expandDates($dates)
+            'dates' => static::expandDates($dates)->toArray()
         ];
     }
 
