@@ -37,6 +37,12 @@
     .om-sliderrange-button-end:focus-visible{
         outline: none;
     }
+    :not(.active) .toggle-button{
+        transform: rotate(180deg)
+    }
+    .active .toggle-button{
+        transform: rotate(0deg)
+    }
 </style>
 @extends('layouts.master')
 @section('title')
@@ -66,14 +72,14 @@
 
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
+                    <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Duration</h3>
-                            <span class="text-base-50">
+                            <span class="text-base-50 toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " style="max-height: max-content;">
                             <div class="mt-4">
                                 <input type="range" id="duration" class="w-full" name="duration" multiple min="0" max="100" value="20"
                                     step="10" />
@@ -89,14 +95,14 @@
 
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
+                    <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Price</h3>
-                            <span class="text-base-50">
+                            <span class="text-base-50 toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"style="max-height: max-content;">
                             <div class="mt-4">
                                 <input type="range" id="price" class="w-full" name="price" multiple min="0" max="100" value="20"
                                     step="10" />
@@ -110,14 +116,14 @@
 
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
+                    <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Destination</h3>
-                            <span class="text-base-50">
+                            <span class="text-base-50 toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class="overflow-hidden">
+                        <div class="overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
                             <div class="mt-4 space-y-6 ">
 
                                 @if (count($destinations))
@@ -164,14 +170,14 @@
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
+                    <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Activities</h3>
-                            <span class="text-base-50">
+                            <span class="text-base-50 toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
                             <div class="mt-4 space-y-6">
                                 @foreach ($activities as $activity)
                                 <div class="flex items-center justify-between">
@@ -194,14 +200,14 @@
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
+                    <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Difficulty Level</h3>
-                            <span class="text-base-50">
+                            <span class="text-base-50 toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
                             <div class="mt-4 space-y-6">
                                 @foreach ($difficulty_levels as $difficulty_level)
                                 <div class="flex items-center justify-between">
@@ -250,6 +256,11 @@
                 <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                     <p class="text-center lg:text-left lg: mt-6 mt-4 ">480 trips found</p>
                     <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
+                        @php
+                            $numberOfItems = 3;
+                            $items = range(1, $numberOfItems);
+                        @endphp
+                        @foreach ($items as $item)
                         <div class="bg-white" v-for="items in 3">
                             <div class="px-6 ">
                                 <div class="flex md:flex-row flex-col gap-6">
@@ -322,8 +333,11 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="border-dashed border-b border-base-30 mt-6"></div>
+                            @if (!$loop->last)
+                            <div class="border-dashed border-b border-base-30 mt-6" ></div>
+                            @endif
                         </div>
+                        @endforeach
                     </div>
                     <div class="mt-8">
                         <Pagination v-if="paginationDummyLinks[0] < paginationDummyLinks[1]
