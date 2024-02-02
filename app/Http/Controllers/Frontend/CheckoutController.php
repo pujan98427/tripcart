@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Booking;
+use App\Models\ExtraService;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Http\Request;
