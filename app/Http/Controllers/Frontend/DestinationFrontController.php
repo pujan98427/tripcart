@@ -89,6 +89,10 @@ class DestinationFrontController extends Controller
         $seo = $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
+        if (count($destinations) > 0) {
+            $destinations['root'] = $destinations[''];
+            unset($destinations['']);
+        }
         //all activities name in filter
         $activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
         //all difficulty level in filter
