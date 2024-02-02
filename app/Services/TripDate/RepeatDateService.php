@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Services\TripDate;
+
+use App\Enums\DateRepeatInEnum;
+use App\Models\TripDate;
+use App\Models\TripDatePrice;
+use App\Services\RRule\Recurrence;
+use Carbon\Carbon;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
+
+class RepeatDateService
+{
+    public static array $daysInWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    public static int $duration = 0;
+
+    public static string $durationType = 'day';
+
+    public static int $defaultPriceCategoryId = 0;
+
+    public static array $datePrice = [];
+
+    public static function straightDate(Carbon|string $startingDate, ?int $availability): array
+    {
+        if (!$startingDate instanceof Carbon) {
+            $startingDate = Carbon::parse($startingDate);
+        }
+
+        return [
+            'start' => [
+                'day' => static::$daysInWeek[$startingDate->format('w')],
+                'date' => $startingDate->format('d M Y'),
+                'arrange' => $startingDate->format('M Y')
+            ],
+            'end' => static::endDateGenerator($startingDate),
+            'price' => static::$datePrice,
+            'available' => $availability,
+            'booking' => Str::random(6)
+        ];
+    }
+
+    public static function repeatedDate(TripDate $date): array
+    {
+        $decodedRepeat = json_decode($date->repeats);
+
+        $in = property_exists($decodedRepeat, 'in') ? $decodedRepeat->in : null;
+        $when = property_exists($decodedRepeat, 'when') ? $decodedRepeat->when : [];
+
+        if (!$in) {
+            return [];
+        }
+
+        if (!in_array($in, DateRepeatInEnum::toArray())) {
+            return [];
+        }
+
+        if (in_array($in, DateRepeatInEnum::whenSpecificRequired()) && count($when) < 1) {
+            return [];
+        }
+
+        $recurrence = new Recurrence();
+        $recurrence->setStartDate($date->starting_at);
+        $recurrence->setFrequency($in);
+        $recurrence->setFrequencyFrom($when);
+        $recurrence->setEndTo(now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')));
+
+        $repeatingDates =  $recurrence->getOccurrences();
+
+        $producedDates = [];
+
+        foreach ($repeatingDates as $da) {
+            $computedDate = static::straightDate($da, $date->total_pax);
+
+            $arrayKeyToFeed = $computedDate['start']['arrange'];
+
+            $producedDates[$arrayKeyToFeed][] = $computedDate;
+        }
+
+        return $producedDates;
+    }
+
+    public static function endDateGenerator(Carbon|string $startDate): array
+    {
+        if (!$startDate instanceof Carbon) {
+            $startDate = Carbon::parse($startDate);
+        }
+
+        if ('hour' === static::$durationType) {
+            $endDate = $startDate->addHours(static::$duration);
+
+            return [
+                'day' => static::$daysInWeek[$endDate->format('w')],
+                'date' => $endDate->format('d M Y')
+            ];
+        }
+
+        $endDate = $startDate->addDays(static::$duration);
+
+        return [
+            'day' => static::$daysInWeek[$endDate->format('w')],
+            'date' => $endDate->format('d M Y')
+        ];
+    }
+
+    public static function provisionDatePrice(int $id): static
+    {
+        $tripPrice = TripDatePrice::where('trip_date_id', $id)
+            ->where('trip_price_category_id', static::$defaultPriceCategoryId)
+            ->first();
+
+        $sellingPrice = (int) $tripPrice->selling_price;
+        $crossedPrice = (int) $tripPrice->crossed_price;
+
+        static::$datePrice =  [
+            'selling' => $sellingPrice,
+            'crossed' => $crossedPrice,
+            'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null
+        ];
+
+        return new static;
+    }
+}

@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Frontend;
 
 use App\Services\GalleryService;
+use App\Services\TripDate\DateService as TripDateService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,7 +16,7 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $title  = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
+        $title = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
         $pricing = $this->prices()->where('is_default', 1)->first();
         return [
             'title' => $title,
@@ -61,6 +62,10 @@ class TripResource extends JsonResource
                     'image_caption' => $item->caption
                 ];
             }),
+            'dates' => TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+                ->setBufferTime($this->buffer_time)
+                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                ->dates($this->id)
         ];
     }
 

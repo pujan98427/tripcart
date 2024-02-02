@@ -111,7 +111,7 @@ class Trip extends Model
         return $this->morphToMany(Gallery::class, 'galleryable');
     }
 
-    public function defaultBufferTime(): \stdClass
+    public function defaultBufferTime(): string|false
     {
         return json_encode([
             'time' => 2,
