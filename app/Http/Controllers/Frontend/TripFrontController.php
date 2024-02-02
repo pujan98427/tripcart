@@ -62,7 +62,7 @@ class TripFrontController extends Controller
                     'name' => $item->infoable->name,
                     'placeholder' => $item->infoable->placeholder,
                     'type' => $item->infoable->type,
-                    'icon' => $item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->icon : null):$item->infoable->icon,
+                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->infoable->icon,
                     'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip)
                 ];
             });
@@ -163,9 +163,9 @@ class TripFrontController extends Controller
                 'name' => $item->infoable->name,
                 'placeholder' => $item->infoable->placeholder,
                 'type' => $item->infoable->type,
-                'icon' => $item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->icon : null):$item->infoable->icon,
+                'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->infoable->icon,
                 'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                'info'=>$item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->description : null):null
+                'info' => $item->infoable->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->description : null) : null
             ];
         });
         $trip = (new TripResource($trip))->resolve();
@@ -239,6 +239,9 @@ class TripFrontController extends Controller
                 break;
             case 'Difficulty':
                 return $trip->difficulty_level ? $trip->difficulty_level->title : null;
+                break;
+            case 'Group Size':
+                return $trip->prices ? [$trip->prices->first()->min_pax, $trip->prices->first()->max_pax?:'Unlimited'] : null;
                 break;
             default:
                 return null;

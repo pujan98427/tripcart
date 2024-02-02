@@ -31,7 +31,11 @@
                 @foreach ($tripInfo['value'] as $item)
                 {{$item}}
                 @if (!$loop->last)
-                ,
+                    @if ($tripInfo['name']=='Age Range' || $tripInfo['name']=='Group Size')
+                        -
+                    @else
+                    ,
+                    @endif
                 @endif
                 @endforeach
             </p>
