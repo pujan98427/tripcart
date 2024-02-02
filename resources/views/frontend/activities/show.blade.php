@@ -71,7 +71,7 @@
                             </span>
                         </div>
                         <div class="mt-4 space-y-6">
-                            @if (count($destinations['root']))
+                            @if (count($destinations))
                                 @foreach ($destinations['root'] as $destination_filter)
                                     <div class="flex items-center justify-between">
                                         <span class="inline-flex items-center">
