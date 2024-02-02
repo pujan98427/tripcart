@@ -71,41 +71,43 @@
                             </span>
                         </div>
                         <div class="mt-4 space-y-6">
-                            @foreach ($destinations['root'] as $destination_filter)
-                            <div class="flex items-center justify-between">
-                                <span class="inline-flex items-center">
-                                    <input class="hidden simple-checkbox" type="checkbox"
-                                        id="{{ $destination_filter->slug }}" />
-                                    <label for="{{ $destination_filter->slug }}"
-                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                </span>
-                                <label for="{{ $destination_filter->slug }}"
-                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
-                                    {{ $destination_filter->name }}
-                                </label>
-                                <span class="text-base-50">{{ $destination_filter->trips_count }}</span>
-                            </div>
-                            @if (isset($destinations[$destination_filter->id]))
-                            @foreach ($destinations[$destination_filter->id] as $child_destination)
-                            <div class="flex items-center justify-between">
+                            @if (count($destinations['root']))
+                                @foreach ($destinations['root'] as $destination_filter)
+                                    <div class="flex items-center justify-between">
+                                        <span class="inline-flex items-center">
+                                            <input class="hidden simple-checkbox" type="checkbox"
+                                                id="{{ $destination_filter->slug }}" />
+                                            <label for="{{ $destination_filter->slug }}"
+                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                        </span>
+                                        <label for="{{ $destination_filter->slug }}"
+                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                            {{ $destination_filter->name }}
+                                        </label>
+                                        <span class="text-base-50">{{ $destination_filter->trips_count }}</span>
+                                    </div>
+                                    @if (isset($destinations[$destination_filter->id]))
+                                        @foreach ($destinations[$destination_filter->id] as $child_destination)
+                                        <div class="flex items-center justify-between">
 
-                                <div class="flex items-center justify-between">
-                                    <span class="inline-flex items-center">
-                                        <input class="hidden simple-checkbox" type="checkbox"
-                                            id="{{ $child_destination->slug }}" />
-                                        <label for="{{ $child_destination->slug }}"
-                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                    </span>
-                                    <label for="{{ $child_destination->slug }}"
-                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
-                                        {{ $child_destination->name }}
-                                    </label>
-                                    <span class="text-base-50">{{ $child_destination->trips_count }}</span>
-                                </div>
-                            </div>
-                            @endforeach
+                                            <div class="flex items-center justify-between">
+                                                <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox" type="checkbox"
+                                                        id="{{ $child_destination->slug }}" />
+                                                    <label for="{{ $child_destination->slug }}"
+                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                </span>
+                                                <label for="{{ $child_destination->slug }}"
+                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                    {{ $child_destination->name }}
+                                                </label>
+                                                <span class="text-base-50">{{ $child_destination->trips_count }}</span>
+                                            </div>
+                                        </div>
+                                        @endforeach
+                                    @endif
+                                @endforeach
                             @endif
-                            @endforeach
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
