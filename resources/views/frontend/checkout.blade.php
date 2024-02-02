@@ -462,83 +462,83 @@
                             </form>
                         </div>
                     </div>
-                    <div class="flex-[0_0_380px]  ">
-                        <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
-                            <div class="flex gap-4">
-                                <figure class="max-w-[120px]">
-                                    <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
-                                </figure>
-                                <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                </div>
+                <div class="flex-[0_0_380px]  ">
+                    <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+                        <div class="flex gap-4">
+                            <figure class="max-w-[120px]">
+                                <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
+                            </figure>
+                            <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="space-y-4  ">
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Duration:</label>
+                                <span class="flex-1 font-semibold">14 Days</span>
                             </div>
-                            <div class="border-b border-base-30 my-6 "></div>
-                            <div class="space-y-4  ">
-
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Duration:</label>
-                                    <span class="flex-1 font-semibold">14 Days</span>
-                                </div>
 
 
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
-                                </div>
-
-
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                                    <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
-                                </div>
-
-
-                                <div class="flex items-center gap-4 lg:gap-12">
-                                    <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                                    <span class="flex-1 font-semibold">2</span>
-                                </div>
-
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
                             </div>
-                            <div class="border-b border-base-30 my-6 "></div>
-                            <div class="space-y-4  ">
 
-                                <div class="flex r justify-between gap-4 ">
-                                    <label class="max-w-[160px] w-full" for="">
-                                        Base Price
-                                        <span class="text-base-70">2 Travelers x $1,120</span>
-                                    </label>
-                                    <span class=" font-semibold">$2,240</span>
-                                </div>
-                                <div class="flex r justify-between gap-4 ">
-                                    <label class="max-w-[160px] w-full" for="">
-                                        Single Supplement
-                                        <span class="text-base-70">2 Travelers x $2,500</span>
-                                    </label>
-                                    <span class=" font-semibold">$2,240</span>
-                                </div>
-                                <div class="flex r justify-between gap-4 ">
-                                    <label class="max-w-[160px] text-alert-green w-full" for="">
-                                        Discount
-                                    </label>
-                                    <span class="text-alert-green font-semibold">$2,240</span>
-                                </div>
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">Ends on:</label>
+                                <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
                             </div>
-                            <div class="border-b border-base-30 my-6 "></div>
+
+
+                            <div class="flex items-center gap-4 lg:gap-12">
+                                <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
+                                <span class="flex-1 font-semibold">2</span>
+                            </div>
+
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="space-y-4  ">
+
                             <div class="flex r justify-between gap-4 ">
-                                <label class="font-semibold  text-lg" for="">
-                                    Total Price
+                                <label class="max-w-[160px] w-full" for="">
+                                    Base Price
+                                    <span class="text-base-70">2 Travelers x $1,120</span>
                                 </label>
-                                <span class=" font-semibold text-xl">$2,240</span>
+                                <span class=" font-semibold">$2,240</span>
                             </div>
-                            <div class="border-b border-base-30 my-6 "></div>
                             <div class="flex r justify-between gap-4 ">
-                                <label class="font-semibold  text-lg" for="">
-                                    Deposit Today:
+                                <label class="max-w-[160px] w-full" for="">
+                                    Single Supplement
+                                    <span class="text-base-70">2 Travelers x $2,500</span>
                                 </label>
-                                <span class=" font-semibold ">US$ 1,200</span>
+                                <span class=" font-semibold">$2,240</span>
                             </div>
+                            <div class="flex r justify-between gap-4 ">
+                                <label class="max-w-[160px] text-alert-green w-full" for="">
+                                    Discount
+                                </label>
+                                <span class="text-alert-green font-semibold">$2,240</span>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="flex r justify-between gap-4 ">
+                            <label class="font-semibold  text-lg" for="">
+                                Total Price
+                            </label>
+                            <span class=" font-semibold text-xl">$2,240</span>
+                        </div>
+                        <div class="border-b border-base-30 my-6 "></div>
+                        <div class="flex r justify-between gap-4 ">
+                            <label class="font-semibold  text-lg" for="">
+                                Deposit Today:
+                            </label>
+                            <span class=" font-semibold ">US$ 1,200</span>
                         </div>
                     </div>
                 </div>
-
+               
             </div>
             <x-footer />
         </div>
