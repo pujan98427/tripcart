@@ -4,7 +4,25 @@
     @foreach($tripInfos as $tripInfo)
     <div class="flex gap-3 flex-[1_0_30%]">
         <div class="text-base-40">
-            <i class="fas fa-{{ $tripInfo['icon'] }}"></i>
+            @if ($tripInfo['name']=='Difficulty')
+                @switch($tripInfo['icon'])
+                    @case('Easy')
+                        <x-svgs.EasyIcon/>
+                        @break
+                    @case('Medium')
+                        <x-svgs.MediumIcon/>
+                        @break
+                    @case('Hard')
+                        <x-svgs.HardIcon/>
+                        @break
+                    @case('Challenging')
+                        <x-svgs.MediumIcon/>
+                        @break
+                    @default
+                @endswitch
+            @else
+                <i class="fas fa-{{ $tripInfo['icon'] }}"></i>
+            @endif
         </div>
         <div class="">
             <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>

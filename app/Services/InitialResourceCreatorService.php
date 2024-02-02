@@ -81,19 +81,19 @@ class InitialResourceCreatorService
             [
                 'title' => 'Easy',
                 'slug' => 'easy',
-                'icon' => 'easy-icon',
+                'icon' => 'Easy',
                 'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
             ],
             [
                 'title' => 'Medium',
                 'slug' => 'medium',
-                'icon' => 'medium-icon',
+                'icon' => 'Medium',
                 'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
             ],
             [
                 'title' => 'Hard',
                 'slug' => 'hard',
-                'icon' => 'hard-icon',
+                'icon' => 'Hard',
                 'description' => 'Browse through our collection of tour packages and embark on an adventure of a lifetime. Let Travel Engine be your companion in crafting remarkable travel experiences!'
             ],
         ];

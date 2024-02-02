@@ -18,7 +18,7 @@ class DifficultyLevelResource extends JsonResource
             'id' => $this->id,
             'slug' => $this->slug,
             'title' => $this->title,
-            'icon' => $this->icon,
+            'icon' => $this->icon ? ['IconName' => $this->icon] : null,
             'description' => $this->description
         ];
     }

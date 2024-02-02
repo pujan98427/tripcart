@@ -62,7 +62,7 @@ class TripFrontController extends Controller
                     'name' => $item->infoable->name,
                     'placeholder' => $item->infoable->placeholder,
                     'type' => $item->infoable->type,
-                    'icon' => $item->infoable->icon,
+                    'icon' => $item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->icon : null):$item->infoable->icon,
                     'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip)
                 ];
             });
@@ -163,8 +163,9 @@ class TripFrontController extends Controller
                 'name' => $item->infoable->name,
                 'placeholder' => $item->infoable->placeholder,
                 'type' => $item->infoable->type,
-                'icon' => $item->infoable->icon,
-                'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip)
+                'icon' => $item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->icon : null):$item->infoable->icon,
+                'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
+                'info'=>$item->infoable->name=='Difficulty'?( $trip->difficulty_level ? $trip->difficulty_level->description : null):null
             ];
         });
         $trip = (new TripResource($trip))->resolve();
