@@ -98,12 +98,12 @@ const generateSlug = (name): string => {
         .replace(/[^a-z0-9-]/g, '');
 };
 
-watch(
-    () => formData.value.name,
-    debounce((newName) => {
-        formData.value.slug = generateSlug(newName);
-    }, 600),
-);
+// watch(
+//     () => formData.value.name,
+//     debounce((newName) => {
+//         formData.value.slug = generateSlug(newName);
+//     }, 600),
+// );
 
 const fetchParentDestinations = (): void => {
     axios

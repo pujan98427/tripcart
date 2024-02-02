@@ -320,7 +320,9 @@ function generateSlug(name: string): string {
 
 const debouncedSlugGenerator = useDebounceFn(
     () => {
-        generalTrip.value.slug = generateSlug(generalTrip.value.name);
+        if (tripStore.isInitialTrip) {
+            generalTrip.value.slug = generateSlug(generalTrip.value.name);
+        }
         destinationFormData.value.slug = generateSlug(
             destinationFormData.value.name,
         );

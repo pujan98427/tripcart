@@ -100,7 +100,9 @@ const generateSlug = (name) => {
 watch(
     () => formData.value.name,
     debounce((newName) => {
-        formData.value.slug = generateSlug(newName);
+        if (typeof slug.value == 'undefined') {
+            formData.value.slug = generateSlug(newName);
+        }
     }, 600),
 );
 
