@@ -12,12 +12,20 @@
         @if ($faq['type']=='faq')
         <livewire:accordion :activeAccordion="$expandItinerary" :title="$faq['title']"
             :description="$faq['description']" />
+        <div class="border-b border-base-20 my-4"></div>
+        
         @else
         <div>
-            <p>{{ $faq['title'] }}</p>
+            <p class="bg-base-20 font-medium text-xl rounded-lg text-primary-100 px-4 md:px-6 py-2.5 mb-4">{{ $faq['title'] }}
+            </p>
             @foreach ($faq['child'] as $child_faq)
-            <livewire:accordion :activeAccordion="$expandItinerary" :title="$child_faq['title']"
-                :description="$child_faq['description']" />
+            <div class="pl-2 md:pl-6">
+                <livewire:accordion :activeAccordion="$expandItinerary" :title="$child_faq['title']"
+                    :description="$child_faq['description']" />
+                @if (!$loop->last)
+                <div class="border-b border-base-20 my-4"></div>
+                @endif
+            </div>
             @endforeach
         </div>
         @endif
