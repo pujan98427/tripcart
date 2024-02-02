@@ -33,14 +33,17 @@
         top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
         width: var(--slider-handle-width, 16px);
     }
+
     .om-sliderrange-button-start:focus-visible,
-    .om-sliderrange-button-end:focus-visible{
+    .om-sliderrange-button-end:focus-visible {
         outline: none;
     }
-    :not(.active) .toggle-button{
+
+    :not(.active) .toggle-button {
         transform: rotate(180deg)
     }
-    .active .toggle-button{
+
+    .active .toggle-button {
         transform: rotate(0deg)
     }
 </style>
@@ -60,7 +63,7 @@
     </div>
     <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
         <div class="mt-6  flex flex-col lg:flex-row gap-10 ">
-            <div class="flex-[0_0_313px] hidden lg:block ">
+            <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
                 <div class=" rounded-[32px] px-6 py-8 border border-base-20 shadow-6  sticky top-3">
                     <div class="flex justify-between items-center">
                         <h2 class="text-2xl">
@@ -79,10 +82,11 @@
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " style="max-height: max-content;">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
+                            style="max-height: max-content;">
                             <div class="mt-4">
-                                <input type="range" id="duration" class="w-full" name="duration" multiple min="0" max="100" value="20"
-                                    step="10" />
+                                <input type="range" id="duration" class="w-full" name="duration" multiple min="0"
+                                    max="100" value="20" step="10" />
 
                                 <div class=" flex gap-1 items-center justify-between mt-3">
                                     <x-input />
@@ -102,10 +106,11 @@
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
-                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"style="max-height: max-content;">
+                        <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                            style="max-height: max-content;">
                             <div class="mt-4">
-                                <input type="range" id="price" class="w-full" name="price" multiple min="0" max="100" value="20"
-                                    step="10" />
+                                <input type="range" id="price" class="w-full" name="price" multiple min="0" max="100"
+                                    value="20" step="10" />
                                 <div class=" flex gap-1 items-center justify-between mt-3">
                                     <x-input />
                                     <x-input />
@@ -236,18 +241,201 @@
 
                     <div class="flex items-center justify-between">
                         <h1 class="text-5xl">{{ $destination->name }}</h1>
-                        <select class="w-full lg:block max-w-[260px]">
+                        <select class="w-full hidden lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
                     <x-editor-description :content="$destination->description" />
                     <div class="border-b border-base-20 mt-6"></div>
                     <div class="flex gap-4 lg:hidden items-center justify-between py-4">
-                        <button class="py-[7px] gap-2 inline-flex  px-6  text-sm">
-                            <span>
-                                <x-svgs.FilterSvg />
-                            </span>Filter
-                        </button>
+                        <div class="">
+                            <button class="py-[7px] mobile-filter-toggle gap-2 inline-flex  px-6  text-sm">
+                                <span>
+                                    <x-svgs.FilterSvg />
+                                </span>Filter
+                            </button>
+                            <div class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
+                                <div class="max-w-md w-screen pointer-events-auto ">
+                                    <div class="bg-white py-9 px-5 shadow-xl">
+                                        <div class="flex items-center justify-between">
+                                            <button class="text-base-50 remove-mobile-filter hover:text-base-100">
+                                                <x-svgs.CrossSvg />
+                                            </button>
+                                            <h2 class="text-lg font-medium">Sort & Filter</h2>
+                                            <button
+                                                class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Clear
+                                                all</button>
+                                        </div>
+                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="active">
+                                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                <h3 class="text-lg">Duration</h3>
+                                                <span class="text-base-50 toggle-button">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </div>
+                                            <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
+                                                style="max-height: max-content;">
+                                                <div class="mt-4">
+                                                    <input type="range" id="duration" class="w-full" name="duration" multiple
+                                                        min="0" max="100" value="20" step="10" />
+        
+                                                    <div class=" flex gap-1 items-center justify-between mt-3">
+                                                        <x-input />
+                                                        <x-input />
+                                                    </div>
+        
+                                                </div>
+                                            </div>
+        
+        
+                                        </div>
+                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="active">
+                                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                <h3 class="text-lg">Price</h3>
+                                                <span class="text-base-50 toggle-button">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </div>
+                                            <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                style="max-height: max-content;">
+                                                <div class="mt-4">
+                                                    <input type="range" id="price" class="w-full" name="price" multiple min="0"
+                                                        max="100" value="20" step="10" />
+                                                    <div class=" flex gap-1 items-center justify-between mt-3">
+                                                        <x-input />
+                                                        <x-input />
+                                                    </div>
+                                                </div>
+                                            </div>
+        
+        
+                                        </div>
+                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="active">
+                                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                <h3 class="text-lg">Destination</h3>
+                                                <span class="text-base-50 toggle-button">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                <div class="mt-4 space-y-6 ">
+        
+                                                    @if (count($destinations))
+                                                    @foreach ($destinations['root'] as $destination_filter)
+                                                    <div class="flex items-center justify-between">
+                                                        <div class="inline-flex items-center">
+                                                            <span class="inline-flex items-center">
+                                                                <input class="hidden simple-checkbox" type="checkbox"
+                                                                    id="{{ $destination_filter->slug }}" />
+                                                                <label for="{{ $destination_filter->slug }}"
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                            </span>
+                                                            <label for="{{ $destination_filter->slug }}"
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                {{ $destination_filter->name }}
+                                                            </label>
+                                                        </div>
+                                                        <span class="text-base-50">{{ $destination_filter->trips_count }}</span>
+                                                    </div>
+                                                    @if (isset($destinations[$destination_filter->id]))
+                                                    @foreach ($destinations[$destination_filter->id] as $child_destination)
+                                                    <div class="pl-3">
+                                                        <div class="flex items-center justify-between">
+                                                            <div class="inline-flex items-center">
+                                                                <span class="inline-flex items-center">
+                                                                    <input class="hidden simple-checkbox" type="checkbox"
+                                                                        id="{{ $child_destination->slug }}" />
+                                                                    <label for="{{ $child_destination->slug }}"
+                                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                </span>
+                                                                <label for="{{ $child_destination->slug }}"
+                                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                    {{ $child_destination->name }}
+                                                                </label>
+                                                            </div>
+                                                            <span class="text-base-50">{{ $child_destination->trips_count
+                                                                }}</span>
+                                                        </div>
+                                                    </div>
+                                                    @endforeach
+                                                    @endif
+                                                    @endforeach
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="active">
+                                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                <h3 class="text-lg">Activities</h3>
+                                                <span class="text-base-50 toggle-button">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </div>
+                                            <div
+                                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                <div class="mt-4 space-y-6">
+                                                    @foreach ($activities as $activity)
+                                                    <div class="flex items-center justify-between">
+                                                        <div class="inline-flex items-center">
+                                                            <span class="inline-flex items-center">
+                                                                <input class="hidden simple-checkbox" type="checkbox"
+                                                                    id="{{ $activity->slug }}" />
+                                                                <label for="{{ $activity->slug }}"
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                            </span>
+                                                            <label for="{{ $activity->slug }}"
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                {{ $activity->name }}
+                                                            </label>
+                                                        </div>
+                                                        <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="active">
+                                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                <h3 class="text-lg">Difficulty Level</h3>
+                                                <span class="text-base-50 toggle-button">
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </div>
+                                            <div
+                                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                <div class="mt-4 space-y-6">
+                                                    @foreach ($difficulty_levels as $difficulty_level)
+                                                    <div class="flex items-center justify-between">
+                                                        <div class="inline-flex items-center">
+                                                            <span class="inline-flex items-center">
+                                                                <input class="hidden simple-checkbox" type="checkbox"
+                                                                    id="{{ $difficulty_level->slug }}" />
+                                                                <label for="{{ $difficulty_level->slug }}"
+                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                            </span>
+                                                            <label for="{{ $difficulty_level->slug }}"
+                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                {{ $difficulty_level->title }}
+                                                            </label>
+                                                        </div>
+                                                        <span class="text-base-50">{{ $difficulty_level->trips_count }}</span>
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
                         <select class="w-full lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
@@ -257,8 +445,8 @@
                     <p class="text-center lg:text-left lg: mt-6 mt-4 ">480 trips found</p>
                     <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
                         @php
-                            $numberOfItems = 3;
-                            $items = range(1, $numberOfItems);
+                        $numberOfItems = 3;
+                        $items = range(1, $numberOfItems);
                         @endphp
                         @foreach ($items as $item)
                         <div class="bg-white" v-for="items in 3">
@@ -334,7 +522,7 @@
                                 </div>
                             </div>
                             @if (!$loop->last)
-                            <div class="border-dashed border-b border-base-30 mt-6" ></div>
+                            <div class="border-dashed border-b border-base-30 mt-6"></div>
                             @endif
                         </div>
                         @endforeach
@@ -358,9 +546,30 @@
 <script src="{{ asset('js/om-javascript-range-slider.js') }}"></script>
 
 <script>
-    function handleFilter(){
-        filterToggles = document.querySelectorAll(".filter-toggle");
-        filterToggles.forEach(filterToggle =>{
+    const filter ={
+        init:function(){
+            const  mobileFilterToggle = document.querySelector(".mobile-filter-toggle");
+            const  removemMobileFilter = document.querySelector(".remove-mobile-filter");
+            mobileFilterToggle.addEventListener('click', ()=>{
+                this.showMobileFilter(mobileFilterToggle);
+            })
+            removemMobileFilter.addEventListener('click', ()=>{
+                this.removeMobileFilter(removemMobileFilter);
+            })
+        },
+        showMobileFilter:function(mobileFilterToggle){
+            const mobileFilterContent = mobileFilterToggle.nextElementSibling;
+            mobileFilterContent.classList.remove("translate-x-full");
+            mobileFilterContent.classList.add("translate-x-0");
+        },
+        removeMobileFilter:function(removemMobileFilter){
+            const mobileFilterContent = removemMobileFilter.parentElement.closest('.mobile-filter-content');
+            mobileFilterContent.classList.remove("translate-x-0");
+            mobileFilterContent.classList.add("translate-x-full");
+        },
+        handleFilter:function(){
+            filterToggles = document.querySelectorAll(".filter-toggle");
+            filterToggles.forEach(filterToggle =>{
             const filterContentWrapper = filterToggle.nextElementSibling;
             filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
             let filterContentHeight = filterContentWrapper.dataset.clientHeight;
@@ -380,10 +589,12 @@
                 return;
             })   
         });
-        
-       
+        }
     }
-    handleFilter();
+
+   
+    filter.init();
+    filter.handleFilter();
     OmRangeSlider.init({ 
         min: 0,
         max: 100,
