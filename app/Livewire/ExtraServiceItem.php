@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Livewire;
+
+use Livewire\Component;
+
+class ExtraServiceItem extends Component
+{
+    public $extra_service_items = [];
+    public $item = [];
+
+    public function mount($extra_service_items)
+    {
+        $this->extra_service_items = $extra_service_items;
+
+        if ($this->extra_service_items) {
+            $defaultItem = $extra_service_items->first();
+            $this->item = $defaultItem;
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.extra-service-item');
+    }
+
+    public function selectedItems($item)
+    {
+        $this->item = json_decode($item);
+    }
+}
