@@ -215,7 +215,7 @@ function warningIfRepeatDateExceeds(
     startPoint: string,
     endPoint?: string,
 ): boolean {
-    if (endPoint) {
+    if (!endPoint) {
         return false;
     }
     const startDate = new Date(startPoint);
@@ -785,7 +785,7 @@ function priceChange(
                                         <template v-if="date.enableRepeat">
                                             <!-- field -->
                                             <label
-                                                for="dateDaily"
+                                                :for="`dateDaily-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -795,11 +795,11 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="daily"
-                                                        id="dateDaily"
+                                                        :id="`dateDaily-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
-                                                        for="dateDaily"
+                                                        :for="`dateDaily-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Daily
@@ -808,7 +808,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateWeekly"
+                                                :for="`dateWeekly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -818,14 +818,14 @@ function priceChange(
                                                         type="radio"
                                                         value="weekly"
                                                         v-model="date.repeatIn"
-                                                        id="dateWeekly"
+                                                        :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
                                                     />
                                                     <label
-                                                        for="dateWeekly"
+                                                        :for="`dateWeekly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Weekly
@@ -889,7 +889,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateMonthly"
+                                                :for="`dateMonthly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -899,14 +899,14 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="monthly"
-                                                        id="dateMonthly"
+                                                        :id="`dateMonthly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
                                                     />
                                                     <label
-                                                        for="dateMonthly"
+                                                        :for="`dateMonthly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Monthly
@@ -970,7 +970,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateYearly"
+                                                :for="`dateYearly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -980,11 +980,11 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="yearly"
-                                                        id="dateYearly"
+                                                        :id="`dateYearly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
-                                                        for="dateMonthly"
+                                                        :for="`dateYearly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Yearly
