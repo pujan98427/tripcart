@@ -42,6 +42,9 @@
             @else
             <p class="text-base-100 font-semibold mt-0.5">{{$tripInfo['value']}}</p>
             @endif
+            @if ($tripInfo['name']=='Difficulty')
+                <x-svgs.TooltipSvg/>
+            @endif
         </div>
 
     </div>
