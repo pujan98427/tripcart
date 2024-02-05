@@ -909,7 +909,7 @@ function closeModal2() {
                     </div>
                 </div>
 
-                <div class="max-w-[352px] w-full">
+                <div class="max-w-[250px] xl:max-w-[352px] w-full">
                     <!-- field  -->
                     <div class="">
                         <div

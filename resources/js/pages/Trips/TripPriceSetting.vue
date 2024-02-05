@@ -321,7 +321,7 @@ function populateDiscountField(pricingIndex: number | string): void {
                                 <div
                                     class="flex items-center gap-4 tablet-md:gap-20 flex-1"
                                 >
-                                    <div class="w-full max-w-[294px]">
+                                    <div class="w-full basis-[220px] xl:max-w-[294px]">
                                         <Input
                                             type="number"
                                             placeholder="1"

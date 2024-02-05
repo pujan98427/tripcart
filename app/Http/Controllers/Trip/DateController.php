@@ -12,6 +12,7 @@ use App\Models\TripGroupDiscount;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class DateController extends Controller
 {
@@ -60,6 +61,7 @@ class DateController extends Controller
         foreach ($request->dates as $date) {
             $tripDate = TripDate::create([
                 'trip_id' => $trip->id,
+                'slug' => Str::random(),
                 'starting_at' => $date['startingDate'],
                 'total_pax' => $date['totalPax'],
                 'cutoff_time' => $request->bufferTime,
