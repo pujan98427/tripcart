@@ -100,7 +100,7 @@ const goBack = (): void => {
             <aside
                 class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
-                <div class="pt-[104px]">
+                <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
                     <div
                         class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3"
                     >

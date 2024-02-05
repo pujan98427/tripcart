@@ -152,7 +152,7 @@ const globalInfos = ref([
                     v-for="(info, index) in infos"
                     :key="index"
                 >
-                    <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <div class=" basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5">
                         <label
                             for="name"
                             class="text-sm font-semibold text-base-100"
