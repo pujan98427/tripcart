@@ -101,7 +101,7 @@
                                     </li>
                                 @endfor
                             </ul>
-                            <x-button class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize">Choose your date
+                            <x-button class=" py-3 w-full px-4 mt-6 lg:uppercase capitalize">Choose your date
                             </x-button>
                             <x-button-primary-blue class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Inquire
                                 Now

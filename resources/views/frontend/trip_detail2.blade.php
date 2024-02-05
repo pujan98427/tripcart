@@ -28,42 +28,45 @@
                         </div>
                     </div>
 
-                    <div id="tripNav" class=" mb-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white scroll-mt-14 z-[9999]">
                         <livewire:trip-detail-nav />
                     </div>
 
-                    <section id="overview" class="mb-8 scroll-mt-20">
+                    <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
                         <x-overview :content="$tripDescription" />
                     </section>
 
-                    <section id="itinerary" class="mb-8 scroll-mt-20">
+                    <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary"
                                                         :itineraries="$itineraries" />
                     </section>
 
-                    <section id="includeExclude" class="mb-16 scroll-mt-20">
+                    <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($includeExcludes)
                             <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                         @endif
                     </section>
 
-                    <section id="availability" class="mb-16 scroll-mt-20">
+                    <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
                         <livewire:departure-availability :dates="$dates" />
                     </section>
 
-                    <section id="map" class="mb-16 scroll-mt-20">
+                    <section id="map" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($map)
                             <livewire:trip-map :map="$map" />
                         @endif
                     </section>
 
-                    <section id="faq" class="mb-16 scroll-mt-20">
+                    <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
                         <livewire:trip-faqs :faqs="$faqs" />
                     </section>
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
-                    <livewire:trip-booking-widget :pricing="$pricing" />
+                    <div class="sticky top-0">
+                        <livewire:trip-booking-widget :pricing="$pricing" />
+
+                    </div>
                 </div>
             </div>
 
