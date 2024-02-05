@@ -36,7 +36,7 @@
                             <div class="  relative">
                                 <div class="space-y-1 ">
                                     <span class="text-base-70 block font-semibold ">{{ $date['end']['day'] }}</span>
-                                    <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
+                                    <strong class="text-2xl block  ">{{ $date['end']['date'] }}</strong>
                                 </div>
 
                             </div>
