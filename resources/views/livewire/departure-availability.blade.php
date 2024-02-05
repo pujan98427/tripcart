@@ -63,7 +63,7 @@
         </div>
 
         <div class="{{ $bookingButtonSelfClass }} text-center">
-            <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10"
+            <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10 "
                                    wire:click="toggleBookingCards">Show More Upcoming
                 Dates
             </x-button-primary-blue>
