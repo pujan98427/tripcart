@@ -36,7 +36,7 @@
                             <div class="  relative">
                                 <div class="space-y-1 ">
                                     <span class="text-base-70 block font-semibold ">{{ $date['end']['day'] }}</span>
-                                    <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
+                                    <strong class="text-2xl block  ">{{ $date['end']['date'] }}</strong>
                                 </div>
 
                             </div>
@@ -64,12 +64,14 @@
             @endforeach
         </div>
 
-        <div class="{{ $bookingButtonSelfClass }} text-center">
-            <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10 "
-                                   wire:click="toggleBookingCards">Show More Upcoming
-                Dates
-            </x-button-primary-blue>
-        </div>
+        @if(count($dates['dates'][$selectedIndex]) > 5)
+            <div class="{{ $bookingButtonSelfClass }} text-center">
+                <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10 "
+                                       wire:click="toggleBookingCards">Show More Upcoming
+                    Dates
+                </x-button-primary-blue>
+            </div>
+        @endif
 
     </div>
 </div>
