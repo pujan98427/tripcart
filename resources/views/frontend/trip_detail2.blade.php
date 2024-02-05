@@ -71,6 +71,18 @@
             </div>
 
         </div>
+        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9999] bg-white">
+        <div class="flex py-4 px-5 items-center justify-between ">
+            <div class="">
+                <span class="text-sm font-semibold mb-1"> From <del class="text-base-40">{{$pricing['starting_price']}}</del></span>
+                <strong class="text-xl block">{{$pricing['discount_price']}}</strong>
+            </div>
+            <div class="">
+                <x-button class="rounded-lg py-2.5 px-4 z-[9999]">Choose your date</x-button>
+            </div>
+
+        </div>
+    </div>
         <div>
             <!-- <div class="container-1320 mx-auto">
 
