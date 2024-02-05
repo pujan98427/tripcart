@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\ExtraService;
+use App\Models\Trip;
+use App\Models\TripDate;
+use App\Models\TripPriceCategory;
 use App\Services\Payment\PaymentService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Illuminate\Http\Request;
@@ -14,19 +17,48 @@ class CheckoutController extends Controller
 {
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
-        private readonly PaymentService $paymentService,
-    ) {
+        private readonly PaymentService                      $paymentService,
+    )
+    {
     }
 
-    public function index(string $domain)
+    public function index(string $domain, Request $request)
     {
+        if (!$request->query('trip')
+            && !$request->query('reference')
+            && !$request->query('on')
+        ) {
+            return abort(404, 'please provide query string to get');
+        }
+
         $paymentGateways = $this->credentialService->getPaymentGateways($domain);
         $extraServices = ExtraService::query()
             ->with('extra_service_items')
             ->where('user_id', auth()->id()) // it shall be updated with the trip check
             ->get();
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices'));
+        $trip = Trip::where('slug', $request->query('trip'))
+            ->where('is_active', 1)
+            ->first();
+
+        if (!$trip) {
+            return abort(404, 'Trip not found');
+        }
+
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+            ->where('trip_id', $trip->id)
+            ->where('slug', $request->query('reference'))
+            ->first();
+
+        if (!$date || $date->prices->count() < 1) {
+            return abort(404, 'Trip date not found');
+        }
+
+        $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
+            ->where('status', 1)
+            ->get(['label', 'localized']);
+        
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories'));
     }
 
     public function store(string $domain, Request $request)
