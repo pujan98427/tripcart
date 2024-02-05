@@ -8,6 +8,8 @@ class DepartureAvailability extends Component
 {
     public $dates = [];
     public $selectedIndex = 0;
+    public $bookingCardClass = 'hidden';
+    public $bookingButtonSelfClass = 'block';
 
     public function mount($dates): void
     {
@@ -21,6 +23,18 @@ class DepartureAvailability extends Component
         }
         $this->dates['selectors'][$index]['current'] = true;
         $this->selectedIndex = $index;
+        $this->toggleBookingCards(true);
+    }
+
+    public function toggleBookingCards(bool $reverse = false): void
+    {
+        if (!$reverse) {
+            $this->bookingCardClass = 'block';
+            $this->bookingButtonSelfClass = 'hidden';
+            return;
+        }
+        $this->bookingCardClass = 'hidden';
+        $this->bookingButtonSelfClass = 'block';
     }
 
     public function render()
