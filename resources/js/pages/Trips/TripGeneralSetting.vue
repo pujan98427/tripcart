@@ -585,7 +585,7 @@ function closeModal2() {
                 </div>
             </div>
             <div class="flex gap-8 mt-6">
-                <div class="space-y-6 flex-1">
+                <div class="space-y-6 w-full ">
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -909,7 +909,7 @@ function closeModal2() {
                     </div>
                 </div>
 
-                <div class="max-w-[352px] w-full">
+                <div class="basis-[352px]">
                     <!-- field  -->
                     <div class="">
                         <div
