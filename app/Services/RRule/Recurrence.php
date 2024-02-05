@@ -17,8 +17,6 @@ class Recurrence
 
     public array $occurrences = [];
 
-    public int $daysInMonth = 1;
-
     public function setFrequency(string $frequency): void
     {
         $this->frequency = $frequency;
@@ -58,12 +56,10 @@ class Recurrence
         }
 
         if ($this->frequency === DateRepeatInEnum::MONTHLY->value) {
-            $this->daysInMonth = $this->startFrom->daysInMonth;
             $this->monthlyDateGenerator(clone $this->startFrom, $onlyNowOrFuture);
         }
 
         if ($this->frequency === DateRepeatInEnum::YEARLY->value) {
-            $this->daysInMonth = $this->startFrom->daysInMonth;
             $this->yearlyDateGenerator(clone $this->startFrom, $onlyNowOrFuture);
         }
 
