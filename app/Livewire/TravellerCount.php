@@ -13,16 +13,4 @@ class TravellerCount extends Component
     {
         return view('livewire.traveller-count');
     }
-
-//    public function subNum($type)
-//    {
-//        if($this->adultTraveller > 0){
-//            $this->adultTraveller--;
-//        }
-//    }
-//
-//    public function addNum()
-//    {
-//        $this->adultTraveller++;
-//    }
 }
