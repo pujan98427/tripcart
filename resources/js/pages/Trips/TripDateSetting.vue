@@ -86,7 +86,7 @@ function __formatLocalDate(selectedDate: string): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
         '0',
-    )}-${date.getDate()}`;
+    )}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 function datePricingGenerator(): Array<T> {
@@ -179,7 +179,7 @@ function formatSelectedDate(
 ) {
     dates.value[index][field] = `${selectedDate.getFullYear()}-${String(
         selectedDate.getMonth() + 1,
-    ).padStart(2, '0')}-${selectedDate.getDate()}`;
+    ).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
 }
 
 /**
@@ -193,6 +193,19 @@ function errorMessage(
 ): Array<string | null> {
     if (datesError.value[`dates.${index}.${field}`]) {
         return datesError.value[`dates.${index}.${field}`];
+    }
+    return [];
+}
+
+function errorPriceMessage(
+    dateIndex: number | string,
+    priceIndex: number | string,
+    field: string,
+): Array<string | null> {
+    if (datesError.value[`dates.${dateIndex}.pricing.${priceIndex}.${field}`]) {
+        return datesError.value[
+            `dates.${dateIndex}.pricing.${priceIndex}.${field}`
+        ];
     }
     return [];
 }
@@ -660,16 +673,18 @@ function priceChange(
                                                 </div>
                                                 <ValidationError
                                                     :errors="
-                                                        errorMessage(
+                                                        errorPriceMessage(
                                                             index,
+                                                            __index,
                                                             'sellingPrice',
                                                         )
                                                     "
                                                 />
                                                 <ValidationError
                                                     :errors="
-                                                        errorMessage(
+                                                        errorPriceMessage(
                                                             index,
+                                                            __index,
                                                             'sellingType',
                                                         )
                                                     "
@@ -681,36 +696,49 @@ function priceChange(
                                                     price.isSellingPriceChanged
                                                 "
                                             >
-                                                <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                                                >
+                                                <div>
                                                     <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                                     >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-100"
+                                                        <div
+                                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                                         >
-                                                            Crossed Price ({{
-                                                                categoryToObject[
-                                                                    price.for
-                                                                ]
-                                                            }})
-                                                        </label>
+                                                            <label
+                                                                for="email_address"
+                                                                class="text-sm font-semibold text-base-100"
+                                                            >
+                                                                Crossed Price
+                                                                ({{
+                                                                    categoryToObject[
+                                                                        price
+                                                                            .for
+                                                                    ]
+                                                                }})
+                                                            </label>
+                                                        </div>
+                                                        <div
+                                                            class="flex items-center gap-1.5 flex-1"
+                                                        >
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="$ 250"
+                                                                class="w-full"
+                                                                v-model="
+                                                                    price.crossedPrice
+                                                                "
+                                                                v-optimistic
+                                                            />
+                                                        </div>
                                                     </div>
-                                                    <div
-                                                        class="flex items-center gap-1.5 flex-1"
-                                                    >
-                                                        <Input
-                                                            type="text"
-                                                            placeholder="$ 250"
-                                                            class="w-full"
-                                                            v-model="
-                                                                price.crossedPrice
-                                                            "
-                                                            v-optimistic
-                                                        />
-                                                    </div>
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorPriceMessage(
+                                                                index,
+                                                                __index,
+                                                                'crossedPrice',
+                                                            )
+                                                        "
+                                                    />
                                                 </div>
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
