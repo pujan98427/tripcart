@@ -86,7 +86,7 @@ function __formatLocalDate(selectedDate: string): string {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
         '0',
-    )}-${date.getDate()}`;
+    )}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 function datePricingGenerator(): Array<T> {
@@ -179,7 +179,7 @@ function formatSelectedDate(
 ) {
     dates.value[index][field] = `${selectedDate.getFullYear()}-${String(
         selectedDate.getMonth() + 1,
-    ).padStart(2, '0')}-${selectedDate.getDate()}`;
+    ).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
 }
 
 /**
@@ -193,6 +193,19 @@ function errorMessage(
 ): Array<string | null> {
     if (datesError.value[`dates.${index}.${field}`]) {
         return datesError.value[`dates.${index}.${field}`];
+    }
+    return [];
+}
+
+function errorPriceMessage(
+    dateIndex: number | string,
+    priceIndex: number | string,
+    field: string,
+): Array<string | null> {
+    if (datesError.value[`dates.${dateIndex}.pricing.${priceIndex}.${field}`]) {
+        return datesError.value[
+            `dates.${dateIndex}.pricing.${priceIndex}.${field}`
+        ];
     }
     return [];
 }
@@ -215,7 +228,7 @@ function warningIfRepeatDateExceeds(
     startPoint: string,
     endPoint?: string,
 ): boolean {
-    if (endPoint) {
+    if (!endPoint) {
         return false;
     }
     const startDate = new Date(startPoint);
@@ -660,16 +673,18 @@ function priceChange(
                                                 </div>
                                                 <ValidationError
                                                     :errors="
-                                                        errorMessage(
+                                                        errorPriceMessage(
                                                             index,
+                                                            __index,
                                                             'sellingPrice',
                                                         )
                                                     "
                                                 />
                                                 <ValidationError
                                                     :errors="
-                                                        errorMessage(
+                                                        errorPriceMessage(
                                                             index,
+                                                            __index,
                                                             'sellingType',
                                                         )
                                                     "
@@ -681,36 +696,49 @@ function priceChange(
                                                     price.isSellingPriceChanged
                                                 "
                                             >
-                                                <div
-                                                    class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                                                >
+                                                <div>
                                                     <div
-                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                        class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                                                     >
-                                                        <label
-                                                            for="email_address"
-                                                            class="text-sm font-semibold text-base-100"
+                                                        <div
+                                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                                         >
-                                                            Crossed Price ({{
-                                                                categoryToObject[
-                                                                    price.for
-                                                                ]
-                                                            }})
-                                                        </label>
+                                                            <label
+                                                                for="email_address"
+                                                                class="text-sm font-semibold text-base-100"
+                                                            >
+                                                                Crossed Price
+                                                                ({{
+                                                                    categoryToObject[
+                                                                        price
+                                                                            .for
+                                                                    ]
+                                                                }})
+                                                            </label>
+                                                        </div>
+                                                        <div
+                                                            class="flex items-center gap-1.5 flex-1"
+                                                        >
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="$ 250"
+                                                                class="w-full"
+                                                                v-model="
+                                                                    price.crossedPrice
+                                                                "
+                                                                v-optimistic
+                                                            />
+                                                        </div>
                                                     </div>
-                                                    <div
-                                                        class="flex items-center gap-1.5 flex-1"
-                                                    >
-                                                        <Input
-                                                            type="text"
-                                                            placeholder="$ 250"
-                                                            class="w-full"
-                                                            v-model="
-                                                                price.crossedPrice
-                                                            "
-                                                            v-optimistic
-                                                        />
-                                                    </div>
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorPriceMessage(
+                                                                index,
+                                                                __index,
+                                                                'crossedPrice',
+                                                            )
+                                                        "
+                                                    />
                                                 </div>
                                                 <p
                                                     class="font-normal text-sm mt-1.5 text-base-70"
@@ -785,7 +813,7 @@ function priceChange(
                                         <template v-if="date.enableRepeat">
                                             <!-- field -->
                                             <label
-                                                for="dateDaily"
+                                                :for="`dateDaily-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -795,11 +823,11 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="daily"
-                                                        id="dateDaily"
+                                                        :id="`dateDaily-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
-                                                        for="dateDaily"
+                                                        :for="`dateDaily-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Daily
@@ -808,7 +836,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateWeekly"
+                                                :for="`dateWeekly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -818,14 +846,14 @@ function priceChange(
                                                         type="radio"
                                                         value="weekly"
                                                         v-model="date.repeatIn"
-                                                        id="dateWeekly"
+                                                        :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
                                                     />
                                                     <label
-                                                        for="dateWeekly"
+                                                        :for="`dateWeekly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Weekly
@@ -889,7 +917,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateMonthly"
+                                                :for="`dateMonthly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -899,14 +927,14 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="monthly"
-                                                        id="dateMonthly"
+                                                        :id="`dateMonthly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
                                                     />
                                                     <label
-                                                        for="dateMonthly"
+                                                        :for="`dateMonthly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Monthly
@@ -970,7 +998,7 @@ function priceChange(
                                             </label>
                                             <!-- field -->
                                             <label
-                                                for="dateYearly"
+                                                :for="`dateYearly-${index}`"
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -980,11 +1008,11 @@ function priceChange(
                                                         type="radio"
                                                         v-model="date.repeatIn"
                                                         value="yearly"
-                                                        id="dateYearly"
+                                                        :id="`dateYearly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
-                                                        for="dateMonthly"
+                                                        :for="`dateYearly-${index}`"
                                                         class="inline-block cursor-pointer text-sm font-medium text-base-100"
                                                     >
                                                         Yearly

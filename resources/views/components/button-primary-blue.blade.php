@@ -1,7 +1,7 @@
 @props([
   'id' => 'id',
   'class' =>'',
-  'type' => 'button'
+  'type' => 'submit'
 ])
 
 <button
