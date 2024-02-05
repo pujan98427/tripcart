@@ -40,7 +40,7 @@ class DateStoreRequest extends FormRequest
             'dates.*.enableRepeat' => ['required', 'boolean'],
             'dates.*.repeatIn' => ['nullable', 'string'],
             'dates.*.repeatSpecific' => ['nullable', 'array'],
-            'dates.*.repeatUntil' => ['nullable', 'date_format:Y-m-d', 'after:dates.*.startingDate']
+            'dates.*.repeatUntil' => ['nullable', 'date_format:Y-m-j', 'after:dates.*.startingDate']
         ];
     }
 
