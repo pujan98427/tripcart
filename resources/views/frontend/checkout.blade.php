@@ -26,8 +26,6 @@
             <h2 class="text-5xl ">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
-
-
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
                                 class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
@@ -43,7 +41,7 @@
                                         Group Discount
                                     </button>
                                     <div
-                                        class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                         style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                                     <span
                                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
@@ -96,7 +94,7 @@
                                         Group Discount
                                     </button>
                                     <div
-                                        class="absolute opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        class="absolute invisible group-hover:visible opacity-0 origin-[50%_0] group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                         style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                                     <span
                                         class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
