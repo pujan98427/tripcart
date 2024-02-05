@@ -13,7 +13,7 @@
         <div class="mt-14 space-y-6 lg:space-y-10">
             @foreach ($dates['dates'][$selectedIndex] as $date)
                 {{--                @if($item['current'])--}}
-                <div class="shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
+                <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
                                 <span
                                         class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
                                     Instant Confirmation</span>
@@ -62,8 +62,11 @@
             @endforeach
         </div>
 
-        <div class="text-center">
-            <x-button-primary-blue class="mt-6 lg:mt-8 py-3  px-10 ">Show More Upcoming Dates</x-button-primary-blue>
+        <div class="{{ $bookingButtonSelfClass }} text-center">
+            <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10"
+                                   wire:click="toggleBookingCards">Show More Upcoming
+                Dates
+            </x-button-primary-blue>
         </div>
 
     </div>
