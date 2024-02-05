@@ -26,7 +26,7 @@ class DateStoreRequest extends FormRequest
         return [
             'bufferDuration' => ['nullable', Rule::in('day', 'hour')],
             'bufferTime' => ['nullable', 'integer', 'min:0', 'max:23'],
-            'dates.*.startingDate' => ['required', 'date_format:Y-m-j', 'after:yesterday'],
+            'dates.*.startingDate' => ['required', 'date_format:Y-m-d'],
             'dates.*.totalPax' => ['nullable', 'integer'],
             'dates.*.pricing' => ['required', 'array'],
             'dates.*.pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],

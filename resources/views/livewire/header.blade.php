@@ -2,7 +2,7 @@
     <header class="container-1320 mx-auto">
         <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
             <div class="flex lg:flex-1">
-                <livewire:site-branding />
+                <livewire:site-branding main/>
             </div>
             <div class="flex lg:hidden">
                 <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
@@ -18,13 +18,12 @@
                     @endforeach
                 </div>
                 <div class=" ">
-                    <a href="#" class="group relative  overflow-hidden text-sm inline-block rounded-full border-2 text-white px-5 py-3 border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">
-                        <span
-                            class="absolute inset-0 rounded-full border-0 border-white transition-all duration-100 ease-linear group-hover:border-[25px] group-hover:z-[1]"></span>
-                        <span class="relative z-[1] inline-flex items-center gap-2">
-                            Customized Tours <ArrowLongRightSvg />
-                        </span>
+                    <a href="#" class="group border-2 inline-flex items-center gap-2 text-white rounded-full border-primary-100 bg-primary-100  font-medium transition-all hover:border-primary-100/90   hover:bg-primary-100/90  px-5 py-3">
+                        
+                            Customized Tours <x-svgs.ArrowLongRightSvg />
+                       
                     </a>
+                  
                 </div>
             </div>
 

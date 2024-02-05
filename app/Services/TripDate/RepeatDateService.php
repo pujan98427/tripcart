@@ -64,18 +64,19 @@ class RepeatDateService
         $recurrence->setStartDate($date->starting_at);
         $recurrence->setFrequency($in);
         $recurrence->setFrequencyFrom($when);
-        $recurrence->setEndTo(now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')));
 
-        $repeatingDates =  $recurrence->getOccurrences();
+        if (!$date->repeat_ends_at) {
+            $recurrence->setEndTo(now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')));
+        } else {
+            $recurrence->setEndTo(Carbon::parse($date->repeat_ends_at));
+        }
+
+        $repeatingDates = $recurrence->getOccurrences();
 
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $computedDate = static::straightDate($da, $date->total_pax);
-
-            $arrayKeyToFeed = $computedDate['start']['arrange'];
-
-            $producedDates[$arrayKeyToFeed][] = $computedDate;
+            $producedDates[] = static::straightDate($da, $date->total_pax);
         }
 
         return $producedDates;
@@ -110,10 +111,10 @@ class RepeatDateService
             ->where('trip_price_category_id', static::$defaultPriceCategoryId)
             ->first();
 
-        $sellingPrice = (int) $tripPrice->selling_price;
-        $crossedPrice = (int) $tripPrice->crossed_price;
+        $sellingPrice = (int)$tripPrice->selling_price;
+        $crossedPrice = (int)$tripPrice->crossed_price;
 
-        static::$datePrice =  [
+        static::$datePrice = [
             'selling' => $sellingPrice,
             'crossed' => $crossedPrice,
             'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null

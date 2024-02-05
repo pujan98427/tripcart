@@ -128,7 +128,7 @@ const getRedirectUrlWithSubdomain = () => {
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="trip" class="text-sm font-semibold text-base-100">
                                             Trip</label>
-                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                        <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -155,7 +155,7 @@ const getRedirectUrlWithSubdomain = () => {
                                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                                         <label for="destination" class="text-sm font-semibold text-base-100">
                                             Destination</label>
-                                            <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                            <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -223,7 +223,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                                 Enable Breadcrumb</label>
-                                                <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                                <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -259,7 +259,7 @@ const getRedirectUrlWithSubdomain = () => {
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                                 Homepage Settings</label>
-                                                <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                                <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -287,7 +287,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable Trip Schema</label>
-                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                        <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -302,7 +302,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable Post Schema</label>
-                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                        <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>
@@ -317,7 +317,7 @@ const getRedirectUrlWithSubdomain = () => {
                                 <div class="basis-[248px] inline-flex items-center gap-1.5">
                                     <label for="enable_breadcrumb" class="text-sm font-semibold text-base-100">
                                         Enable FAQ's Schema</label>
-                                        <span class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                        <span class="inline-block text-base-50 group relative cursor-pointer">
                                             <HelpToolSvg />
                                             <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails</ToolTip>
                                         </span>

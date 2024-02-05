@@ -6,6 +6,7 @@
                 height="{{ $this->logoHeight }}"
                 class="mx-auto w-full"
                 src="{{ $this->logoURL }}"
+                $main
                 alt="Travel SaaS Logo"
             />
         </a>
