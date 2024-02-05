@@ -14,6 +14,7 @@ class TripDate extends Model
 
     protected $fillable = [
         'trip_id',
+        'slug',
         'starting_at',
         'total_pax',
         'cutoff_time',
