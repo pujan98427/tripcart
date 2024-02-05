@@ -46,7 +46,7 @@ class DateService extends RepeatDateService
 
         return [
             'selectors' => $selectionDate,
-            'dates' => static::expandDates($dates)->toArray()
+            'dates' => static::expandDates($dates)
         ];
     }
 
@@ -75,7 +75,7 @@ class DateService extends RepeatDateService
         return new static;
     }
 
-    private static function expandDates(TripDate|Collection|null $dates): Collection
+    private static function expandDates(TripDate|Collection|null $dates): array
     {
         $expandedDates = collect();
 
@@ -92,6 +92,17 @@ class DateService extends RepeatDateService
             }
         });
 
-        return $expandedDates->reject(null);
+        $expandedDates = $expandedDates->reject(null)
+            ->sortBy([fn(array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
+
+        $sortingDate = [];
+
+        foreach ($expandedDates as $d) {
+            $arrayKeyToFeed = $d['start']['arrange'];
+
+            $sortingDate[$arrayKeyToFeed][] = $d;
+        }
+
+        return array_column($sortingDate, null);
     }
 }
