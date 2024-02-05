@@ -6,7 +6,6 @@ use Livewire\Component;
 class ExtraService extends Component
 {
     public $extraServices = [];
-    public $item = [];
 
     public function mount($extraServices)
     {
@@ -23,10 +22,5 @@ class ExtraService extends Component
     public function render()
     {
         return view('livewire.extra-service');
-    }
-
-    public function selectedItems($item)
-    {
-        $this->item = json_decode($item);
     }
 }
