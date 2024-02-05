@@ -3,6 +3,7 @@
 namespace App\Services\TripDate;
 
 
+use App\Models\Agency;
 use App\Models\TripDate;
 use App\Services\Dates\DatePeriodService;
 use Carbon\Carbon;
@@ -68,9 +69,26 @@ class DateService extends RepeatDateService
         return new static;
     }
 
+    public static function queryDomain(int $userId): static
+    {
+        $agency = Agency::where('user_id', $userId)
+            ->first('domain');
+
+        parent::$domain = $agency->domain;
+
+        return new static;
+    }
+
     public static function setDefaultPriceCategoryId(int $defaultPriceCategoryId): static
     {
         parent::$defaultPriceCategoryId = $defaultPriceCategoryId;
+
+        return new static;
+    }
+
+    public static function setTripSlug(string $slug): static
+    {
+        parent::$tripSlug = $slug;
 
         return new static;
     }
@@ -85,7 +103,7 @@ class DateService extends RepeatDateService
 
         $dates->each(function ($date) use (&$expandedDates) {
             if (!$date->repeat_enabled && $date->starting_at->gte(now())) {
-                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->total_pax));
+                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax));
             }
             if ($date->repeat_enabled) {
                 $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date));
