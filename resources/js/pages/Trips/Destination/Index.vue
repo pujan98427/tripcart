@@ -398,7 +398,7 @@ function paginationData(pagination_param, page_no) {
                                             >
                                                 <span class="space-x-6">
                                                     <router-link
-                                                        class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :to="{
                                                             name: 'update-destination',
                                                             params: {
@@ -408,17 +408,17 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         <EditSvg />
                                                         <span
-                                                            class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                             ></span>
                                                             Edit
                                                         </span>
                                                     </router-link>
 
                                                     <span
-                                                        class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         @click="
                                                             toggleDeleteModal(
                                                                 destination.slug,
@@ -427,10 +427,10 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         <DeleteSvg />
                                                         <span
-                                                            class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                             ></span>
                                                             Delete
                                                         </span>

@@ -22,7 +22,7 @@
                                 class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">${{ $date['price']['discount'] }}
                                                 off</span>
                     @endif
-                    <div class="flex flex-col lg:flex-row lg:items-center lg:gap-12 ">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12 ">
                         <div class="flex justify-between gap-8">
                             <div class=" pr-14 relative">
                                 <div class="space-y-1 ">
@@ -42,11 +42,11 @@
                             </div>
                         </div>
                         <div
-                                class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
+                            class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                             <div class="space-y-1 text-center">
                                 <strong class="text-3xl block  ">${{ $date['price']['selling'] }}</strong>
                                 <span
-                                        class=" inline-block text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
+                                        class=" inline-block lg:whitespace-nowrap text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
                                                             ${{ $date['price']['crossed'] }}</span>
                             </div>
                             <div class="space-y-1 md:text-center">
