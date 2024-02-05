@@ -5,7 +5,7 @@
             @foreach ($dates['selectors'] as $index => $item)
                 <button wire:click="toggleHandler({{ $index }})"
                         class="{{ $item['current'] ? 'bg-primary-100 text-white' : 'border-base-30 hover:bg-primary-100 hover:text-white text-base-50' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
-                        :aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
+                        aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
                 </button>
             @endforeach
         </div>
@@ -14,12 +14,14 @@
             @foreach ($dates['dates'][$selectedIndex] as $date)
                 {{--                @if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
-                                <span
-                                        class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
-                                    Instant Confirmation</span>
-                    <span
-                            class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">${{ $date['price']['discount'] }}
-                                        off</span>
+                                        <span
+                                                class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
+                                            Instant Confirmation</span>
+                    @if($date['price']['discount'])
+                        <span
+                                class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">${{ $date['price']['discount'] }}
+                                                off</span>
+                    @endif
                     <div class="flex flex-col lg:flex-row lg:items-center lg:gap-12 ">
                         <div class="flex justify-between gap-8">
                             <div class=" pr-14 relative">
@@ -28,8 +30,8 @@
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
                                 <span class="text-base-40 absolute top-2/4 -translate-y-2/4 right-0">
-                                            <x-svgs.ArrowCircleRightSvg />
-                                        </span>
+                                                    <x-svgs.ArrowCircleRightSvg />
+                                                </span>
                             </div>
                             <div class="  relative">
                                 <div class="space-y-1 ">
@@ -45,7 +47,7 @@
                                 <strong class="text-3xl block  ">${{ $date['price']['selling'] }}</strong>
                                 <span
                                         class=" inline-block text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
-                                                    ${{ $date['price']['crossed'] }}</span>
+                                                            ${{ $date['price']['crossed'] }}</span>
                             </div>
                             <div class="space-y-1 md:text-center">
                                 <span class="text-base-70 block  font-semibold ">{{ $date['available'] }}</span>
