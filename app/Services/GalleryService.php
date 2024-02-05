@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+define('URI_SEPARATOR', '/');
+
 use App\Models\Gallery;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
@@ -24,7 +26,8 @@ class GalleryService
     {
         $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
         if (file_exists($imagePath)) {
-            return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
+            return asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
+            // return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
         }
         return "";
     }
@@ -35,11 +38,21 @@ class GalleryService
 
             $filename = $image->hashName();
             $originalName = $image->getClientOriginalName();
+            $extension = $image->getClientOriginalExtension();
 
             $image->storeAs(self::getImageStoragePath(), $filename);
-
+            if (in_array($extension, ["jpeg", "jpg", "png"])) {
+                $webp = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename);
+                $im = imagecreatefromstring(file_get_contents($webp));
+                imagepalettetotruecolor($im);
+                $new_webp = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $webp);
+                unlink($webp);
+                $info = pathinfo($filename);
+                $image_name = $info['filename'] . '.webp';
+                imagewebp($im, $new_webp, 50);
+            }
             Gallery::create([
-                'image' => $filename,
+                'image' => $image_name,
                 'user_id' => auth()->id(),
                 'title' => $originalName,
             ]);
