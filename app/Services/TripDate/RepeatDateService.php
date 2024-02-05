@@ -22,7 +22,11 @@ class RepeatDateService
 
     public static array $datePrice = [];
 
-    public static function straightDate(Carbon|string $startingDate, ?int $availability): array
+    public static string $tripSlug = '';
+
+    public static string $domain = '';
+
+    public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability): array
     {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
@@ -37,7 +41,7 @@ class RepeatDateService
             'end' => static::endDateGenerator($startingDate),
             'price' => static::$datePrice,
             'available' => $availability,
-            'booking' => Str::random(6)
+            'booking' => route('checkout', ['account' => 'dark-visible-sync', 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d')])
         ];
     }
 
@@ -76,7 +80,7 @@ class RepeatDateService
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date->total_pax);
+            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax);
         }
 
         return $producedDates;
