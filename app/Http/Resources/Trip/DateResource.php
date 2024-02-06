@@ -17,6 +17,7 @@ class DateResource extends JsonResource
         $repeatingParam = json_decode($this->repeats);
 
         return [
+            'slug' => $this->slug,
             'startingDate' => $this->starting_at->format('Y-m-d'),
             'totalPax' => $this->total_pax,
             'enableRepeat' => $this->repeat_enabled,
