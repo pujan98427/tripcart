@@ -11,8 +11,8 @@ import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
     >
         <GoBackButtton />
         <div class="flex items-center justify-end gap-4">
-            <ButtonOutline classes="py-[11px] px-6 ">Draft</ButtonOutline>
-            <Button classes="py-[11px] px-6 ">Publish</Button>
+            <ButtonOutline classes="py-[7px] px-6 ">Draft</ButtonOutline>
+            <Button classes="py-[7px] px-6 ">Publish</Button>
             <span class="text-base-50 border-l border-base-30 pl-4">
                 <HorizontalDotSvg />
             </span>
