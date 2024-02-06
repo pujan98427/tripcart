@@ -41,7 +41,7 @@ class RepeatDateService
             'end' => static::endDateGenerator($startingDate),
             'price' => static::$datePrice,
             'available' => $availability,
-            'booking' => route('checkout', ['account' => 'dark-visible-sync', 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d')])
+            'booking' => route('checkout', ['account' => static::$domain, 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d')])
         ];
     }
 
