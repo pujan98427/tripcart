@@ -7,7 +7,7 @@
 
     {{-- Image gallery Section--}}
 
-    <livewire:trip-gallery :galleries="$galleries" />
+    <livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries"/>
 
     <div>
         <div class="container-1320 mx-auto">

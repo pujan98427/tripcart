@@ -18,6 +18,7 @@ class TripResource extends JsonResource
     {
         $title = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
         $pricing = $this->prices()->where('is_default', 1)->first();
+        $galleries = $this->getGalleryImages($this);
         return [
             'title' => $title,
             'description' => $this->description,
@@ -27,7 +28,7 @@ class TripResource extends JsonResource
                     'title' => $item->title,
                     'day' => $item->day,
                     'description' => $item->description ? $item->description : null,
-                    'images' => $item->galleries ? $item->galleries->map(function ($gallery) {
+                    'images' => $item->galleries ? $item->galleries->take(3)->map(function ($gallery) {
                         return [
                             'id' => $gallery->id,
                             'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
@@ -35,6 +36,7 @@ class TripResource extends JsonResource
                             'image_caption' => $gallery->caption
                         ];
                     }) : null,
+                    'images_count'=>$item->galleries->count(),
                     'accommodation' => $item->accommodation,
                     'meals' => $item->meals ? $item->meals->pluck('name') : null
                 ];
@@ -54,14 +56,8 @@ class TripResource extends JsonResource
                 'iframe' => $this->map->iframe,
                 'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
-            'galleries' => $this->galleries->map(function ($item) {
-                return [
-                    'id' => $item->id,
-                    'image' => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $this->user_id) : null,
-                    'image_title' => $item->title,
-                    'image_caption' => $item->caption
-                ];
-            }),
+            'galleries' => $galleries,
+            'slide_galleries'=>$galleries->slice(0,5),
             'dates' => TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
@@ -117,5 +113,28 @@ class TripResource extends JsonResource
             }
         }
         return $formatted_faqs;
+    }
+    public function getGalleryImages($trip)
+    {
+        $trip_gallery = $trip->galleries->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'image' => $item->image ? \App\Services\GalleryService::getFullImagePathWithUser($item->image, auth()->user()->id) : null,
+                'image_title' => $item->title,
+                'image_caption' => $item->caption
+            ];
+        });
+        $itinerary_gallery =collect([]);
+        foreach ($trip->itineraries as $itinerary) {
+            foreach ($itinerary->galleries as $gallery) {
+                $itinerary_gallery->push(['id' => $gallery->id,
+                    'image' => $gallery->image ? \App\Services\GalleryService::getFullImagePathWithUser($gallery->image, auth()->user()->id) : null,
+                    'image_title' => $gallery->title,
+                    'image_caption' => $gallery->caption
+                ]);
+            }
+        }
+        $galleries = $trip_gallery->merge($itinerary_gallery);
+        return $galleries->unique();
     }
 }

@@ -7,10 +7,12 @@ use Livewire\Component;
 class TripGallery extends Component
 {
     public $galleries;
+    public $slide_galleries;
 
-    public function mount($galleries): void
+    public function mount($galleries, $slide_galleries): void
     {
         $this->galleries = $galleries;
+        $this->slide_galleries = $slide_galleries;
     }
     public function render()
     {

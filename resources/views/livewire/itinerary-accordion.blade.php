@@ -20,37 +20,6 @@
                 <div>
                     <div class="relative">
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-2   ">
-                            @php
-                                $images_count = count($images);
-                            @endphp
-                            @if ($images_count>3)
-                                @for ($i = 0; $i < 3; $i++)
-                                    <figure class=" relative hoverElementCenter   max-h-[150px] ">
-
-                                        <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
-                                            srcset="{{ $images[$i]['image'] }} 480w, {{ $images[$i]['image'] }} 800w" sizes="(max-width: 600px) 480px,
-                                            800px" src="{{ $images[$i]['image'] }}" alt="{{ $images[$i]['image_title'] }}"
-                                            title="{{ $images[$i]['image_caption'] }}" />
-                                        <span
-                                            class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 z-[1]">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M21 21L16.65 16.65M11 8V14M8 11H14M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
-                                                    stroke="currentcolor" stroke-width="2" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-                                        </span>
-                                    </figure>
-                                @endfor
-                                <button
-                                    class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 ">
-                                    <span>
-                                        {{ $images_count }}
-                                    </span>
-                                    photos
-                                </button>
-                            @else
                                 @foreach ($images as $image)
                                 <figure class=" relative hoverElementCenter   max-h-[150px] ">
 
@@ -70,12 +39,15 @@
                                     </span>
                                 </figure>
                                 @endforeach
-                            @endif
-                            
-
                         </div>
                         @if ($images_count>3)
-                            
+                            <button
+                                class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 ">
+                                <span>
+                                    {{ $images_count }}
+                                </span>
+                                photos
+                            </button>
                         @endif
                     </div>
                 </div>

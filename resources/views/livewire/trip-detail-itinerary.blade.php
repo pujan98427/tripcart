@@ -13,7 +13,7 @@
         <div class="pl-16 relative" wire:key="acc-{{$index}}">
             <livewire:itinerary-accordion :index="$index" :total_itineraries="count($itineraries)" :activeAccordion="$expandItinerary"
                 :title="$itinerary['title']" :description="$itinerary['description']" :day="$itinerary['day']"
-                :images="$itinerary['images']" :meals="$itinerary['meals']"
+                :images="$itinerary['images']" :images_count="$itinerary['images_count']" :meals="$itinerary['meals']"
                 :accommodation="$itinerary['accommodation']" />
                 @if (!$loop->last)
                 <div class="border-b border-base-20 pt-4"></div>
