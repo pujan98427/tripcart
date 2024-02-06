@@ -6,7 +6,12 @@ use Livewire\Component;
 
 class Header extends Component
 {
-    public $mobileMenuOpen = false;
+    public $isOpen = false;
+
+    public function toggleMenu()
+    {
+        $this->isOpen = !$this->isOpen;
+    }
 
     public $navigations = [
         ['name' => 'Home', 'href' => '#'],
@@ -15,7 +20,6 @@ class Header extends Component
         ['name' => 'Trip Types', 'href' => '#'],
         ['name' => 'Contact', 'href' => '#'],
     ];
-
     public function render()
     {
         return view('livewire.header');

@@ -1,3 +1,4 @@
+
 <div>
     <header class="container-1320 mx-auto">
         <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
@@ -6,7 +7,7 @@
             </div>
             <div class="flex lg:hidden">
                 <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
-                        @wire:click="{{$mobileMenuOpen = true}}">
+                        wire:click="toggleMenu">
                     <span class="sr-only">Open main menu</span>
                     <x-svgs.Bars3IconSvg/>
                 </button>
@@ -28,18 +29,17 @@
             </div>
 
         </nav>
-        <Dialog as="div" class="lg:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
-            <div class="fixed inset-0 z-50" />
-            <DialogPanel
-                class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-                <div class="flex items-center justify-between">
-                    <a href="#" class="-m-1.5 p-1.5">
-                        <span class="sr-only">Your Company</span>
-                        <livewire:site-branding :main="true" />
-                    </a>
-                    <button type="button" class="-m-2.5 rounded-md p-2.5 text-base-100" @click="mobileMenuOpen = false">
+        @if($isOpen)
+        <div  class="lg:hidden" >
+            <div class="fixed inset-0 z-50 " />
+            <div
+                class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto transition-all ease-in-out duration-300 bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 {{ $isOpen ? 'translate-x-0' : 'translate-x-100' }} ">
+                <div class="flex items-center justify-end">
+                  
+                    <button type="button" class="-m-2.5 rounded-md p-2.5 text-base-100" 
+                    wire:click="toggleMenu">
                         <span class="sr-only">Close menu</span>
-                        <XMarkIcon class="h-6 w-6" aria-hidden="true" />
+                        <x-svgs.CrossSvg aria-hidden="true" />
                     </button>
                 </div>
                 <div class="mt-6 flow-root">
@@ -60,8 +60,9 @@
                         </div>
                     </div>
                 </div>
-            </DialogPanel>
-        </Dialog>
+            </div>
+        </div>
+        @endif
     </header>
 
 </div>
