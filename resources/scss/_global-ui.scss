@@ -672,7 +672,7 @@ option[disabled]:not([value="null"]) {
     }
 }
 .vs__selected-options{
-    padding: 0 !important;
+    padding: 0 4px !important;
 }
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2A85FF;
@@ -691,7 +691,7 @@ option[disabled]:not([value="null"]) {
     }
 }
 .vs__actions{
-    padding:4px 11px 0 3px;
+    padding:4px 11px 0 3px !important;
 }
 
 // block editor css
