@@ -73,7 +73,7 @@
             </div>
 
         </div>
-        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[998] bg-white">
+        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-white">
             <div class="flex py-4 px-5 items-center justify-between ">
                 <div class="">
                     <span class="text-sm font-semibold mb-1"> From <del

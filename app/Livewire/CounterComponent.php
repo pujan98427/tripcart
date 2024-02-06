@@ -6,7 +6,13 @@ use Livewire\Component;
 
 class CounterComponent extends Component
 {
-    public $name = '';
+    public $name;
+
+    public function mount()
+    {
+        $this->name = 0;
+    }
+
     public function render()
     {
         return view('livewire.counter-component');
