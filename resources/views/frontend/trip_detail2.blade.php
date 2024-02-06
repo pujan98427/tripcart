@@ -14,7 +14,7 @@
             @if ($breadcrumb_settings['enabled'])
                 <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
             @endif
-            <div class="lg:mt-4 flex flex-col lg:flex-row gap-10 ">
+            <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
                 <div class="">
                     <h1 class="text-6xl">{{$tripTitle}}</h1>
 
@@ -28,7 +28,7 @@
                         </div>
                     </div>
 
-                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9999]">
                         <livewire:trip-detail-nav />
                     </div>
 
@@ -73,7 +73,7 @@
             </div>
 
         </div>
-        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9999] bg-white">
+        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[998] bg-white">
             <div class="flex py-4 px-5 items-center justify-between ">
                 <div class="">
                     <span class="text-sm font-semibold mb-1"> From <del

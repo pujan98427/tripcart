@@ -60,7 +60,7 @@
                         <div class="">
                             {{--                            <x-button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>--}}
                             <a
-                                    class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg border-2 text-white border-primary-100 bg-primary-100 font-medium transition-all hover:border-primary-100/90 hover:bg-primary-100/90"
+                                    class="px-6 py-2.5 inline-block whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg border-2 text-white border-primary-100 bg-primary-100 font-medium transition-all hover:border-primary-100/90 hover:bg-primary-100/90"
                                     href="{{ $date['booking'] }}"
                                     target="_blank"
                             >
