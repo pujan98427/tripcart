@@ -92,9 +92,7 @@ function save(): void {
 }
 
 function arrange(): void {
-    axios.post('', {
-        faqs: faqs.value.map((f) => f.id),
-    });
+    save();
 }
 
 const dragConfig = {
@@ -147,6 +145,11 @@ onMounted(() => {
         }
     }
 });
+
+function deleteFaq(index: number | string): void {
+    console.log(index);
+    faqs.value = faqs.value.filter((faq, __index) => __index !== index);
+}
 </script>
 <template>
     <div>
@@ -174,6 +177,7 @@ onMounted(() => {
                     v-bind="dragConfig"
                     class="space-y-4"
                     v-model="faqs"
+                    @end="arrange"
                 >
                     <template #item="{ element, index }">
                         <div class="flex items-start gap-4">
@@ -280,6 +284,7 @@ onMounted(() => {
                             </div>
                             <button
                                 class="text-alert-red hover:text-alert-red/80 mt-6"
+                                @click="deleteFaq(index)"
                             >
                                 <DeleteSvg />
                             </button>
