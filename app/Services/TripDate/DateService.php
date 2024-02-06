@@ -22,32 +22,26 @@ class DateService extends RepeatDateService
      */
     public static function dates(string|int $id)
     {
-        $datePeriods = new DatePeriodService();
-
-        try {
-            $selectionDate = $datePeriods
-                ->setStartDate(now())
-                ->setEndDate(now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
-                ->periods('1 month')
-                ->map(function ($selection, $index) {
-                    return [
-                        'label' => $selection,
-                        'href' => '#' . strtolower(str_replace(' ', '', $selection)),
-                        'current' => $index === 0
-                    ];
-                })->toArray();
-        } catch (\Exception $e) {
-            return throw new \Exception($e->getMessage());
-        }
-
         $dates = TripDate::query()
             ->where('trip_id', $id)
-            ->where('starting_at', '<=', $datePeriods->stringDateToParse($datePeriods->endDate)->endOfDay())
+            ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
+
+        $expandedDate = static::expandDates($dates);
+        $expandIndex = -1;
+        $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
+            $expandIndex++;
+            return [
+                'label' => $expanded,
+                'href' => '#' . strtolower(str_replace(' ', '', $expanded)),
+                'current' => $expandIndex === 0
+            ];
+        }, array_keys($expandedDate));
+
 
         return [
             'selectors' => $selectionDate,
-            'dates' => static::expandDates($dates)
+            'dates' => array_column($expandedDate, null)
         ];
     }
 
@@ -121,6 +115,6 @@ class DateService extends RepeatDateService
             $sortingDate[$arrayKeyToFeed][] = $d;
         }
 
-        return array_column($sortingDate, null);
+        return $sortingDate;
     }
 }

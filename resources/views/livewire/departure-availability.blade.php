@@ -1,14 +1,16 @@
 <div class="">
     <h2 class="text-5xl ">Departures & Availability</h2>
     <div class="mt-8">
-        <div class="lg:flex items-center flex-wrap gap-4 hidden">
-            @foreach ($dates['selectors'] as $index => $item)
-                <button wire:click="toggleHandler({{ $index }})"
-                        class="{{ $item['current'] ? 'bg-primary-100 text-white' : 'border-base-30 hover:bg-primary-100 hover:text-white text-base-50' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
-                        aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
-                </button>
-            @endforeach
-        </div>
+        @if(count($dates['selectors']) > 1)
+            <div class="lg:flex items-center flex-wrap gap-4 hidden">
+                @foreach ($dates['selectors'] as $index => $item)
+                    <button wire:click="toggleHandler({{ $index }})"
+                            class="{{ $item['current'] ? 'bg-primary-100 text-white' : 'border-base-30 hover:bg-primary-100 hover:text-white text-base-50' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
+                            aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
+                    </button>
+                @endforeach
+            </div>
+        @endif
 
         <div class="mt-14 space-y-6 lg:space-y-10">
             @foreach ($dates['dates'][$selectedIndex] as $date)
@@ -42,7 +44,7 @@
                             </div>
                         </div>
                         <div
-                            class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
+                                class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                             <div class="space-y-1 text-center">
                                 <strong class="text-3xl block  ">${{ $date['price']['selling'] }}</strong>
                                 <span
