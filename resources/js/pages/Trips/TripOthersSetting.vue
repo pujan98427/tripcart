@@ -52,7 +52,7 @@ const updateOtherInfo = () => {
 <template>
     <div>
         <the-section-header>Others</the-section-header>
-        <div class="  ">
+        <div class="mt-4  ">
             <Editor
                 :note="generalTrip.other_info"
                 class=""
