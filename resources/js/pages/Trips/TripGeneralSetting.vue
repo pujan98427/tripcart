@@ -12,7 +12,9 @@ import ValidationError from '@/components/ValidationError.vue';
 import { useAuthStore } from '@/store/useAuthStore.js';
 import { useTripStore } from '@/store/useTripStore';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import ChevronFatDownSvg from '@/svgs/ChevronFatDownSvg.vue';
 import CrossSvg from '@/svgs/CrossSvg.vue';
+import FatCrossSvg from '@/svgs/FatCrossSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import LinkSvg from '@/svgs/LinkSvg.vue';
 import UploadSvg from '@/svgs/UploadSvg.vue';
@@ -697,18 +699,18 @@ function closeModal2() {
                                         ) in generalTrip.destinations"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
-                                        <CrossSvg
-                                            class="text-base-50 inheritHoverColorWhite w-3 inline-block"
+                                        <FatCrossSvg
+                                            class="scale-[0.8]  text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
                                     </span>
                                 </p>
                                 <span
-                                    class="absolute transition-all duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
+                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
                                     :class="
-                                        showDropdown ? 'rotate-0' : 'rotate-180'
+                                        showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
                                 >
-                                    <ChevronDownSvg />
+                                    <ChevronFatDownSvg />
                                 </span>
                             </button>
 
