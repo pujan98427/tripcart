@@ -46,10 +46,10 @@
                         <div
                                 class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                             <div class="space-y-1 text-center">
-                                <strong class="text-3xl block  ">${{ $date['price']['selling'] }}</strong>
+                                <strong class="text-3xl block  ">US${{ $date['price']['selling'] }}</strong>
                                 <span
-                                        class=" inline-block lg:whitespace-nowrap text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">USD
-                                                            ${{ $date['price']['crossed'] }}</span>
+                                        class=" inline-block lg:whitespace-nowrap text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">
+                                                            US${{ $date['price']['crossed'] }}</span>
                             </div>
                             <div class="space-y-1 md:text-center">
                                 <span class="text-base-70 block  font-semibold ">{{ $date['available'] }}</span>
