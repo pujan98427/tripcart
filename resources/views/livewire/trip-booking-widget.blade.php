@@ -11,8 +11,8 @@
     <div class="">
         <div class="">
             <span class="text-xl font-semibold mb-1"> From <del
-                        class="text-base-40">{{$pricing['starting_price']}}</del></span>
-            <strong class="text-5xl block">{{$pricing['discount_price']}}</strong>
+                        class="text-base-40">US${{$pricing['starting_price']}}</del></span>
+            <strong class="text-5xl block">US${{$pricing['discount_price']}}</strong>
         </div>
         {{-- <div class="">
             <span class="text-xl font-semibold mb-1"> From <del class="text-base-40">{{$pricing['starting_price']}}</del></span>
