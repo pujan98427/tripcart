@@ -149,8 +149,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
-                                                placeholder="Enter info text" v-model="info.name" />
+                                            <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
+                                                placeholder="Enter info text" v-model="info.name" /> -->
+                                            <textarea class="tripInfoTitle openInput w-full text-sm font-medium pt-5"
+                                                placeholder="Enter info text" v-model="info.name" ></textarea>
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'name',
@@ -169,7 +171,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 " />
 
                                             <span v-if="info.slug == 'difficulty'"
-                                                class="inline-block text-base-50 hoverElement relative cursor-pointer">
+                                                class="inline-block text-base-50 group relative cursor-pointer">
                                                 <HelpToolSvg />
                                                 <ToolTip>Enable clear navigation paths for users by setting up and
                                                     customizing breadcrumb trails</ToolTip>

@@ -350,7 +350,7 @@ table:not(.table1) tbody tr:nth-child(even) .submission-number {
 
 
 //coach select
-select.coach-ui {
+select.sass-ui {
     line-height: 2;
     /* 28px */
     box-shadow: none;
@@ -603,6 +603,12 @@ option[disabled]:not([value="null"]) {
 
 
 // v select
+.v-select{
+    --vs-controls-color:#7D89AF;
+    .vs__open-indicator{
+        --vs-controls-size:0.75;
+    }
+}
 .vs__dropdown-toggle {
     --vs-dropdown-option--active-bg: #2A85FF;
     --vs-border-color: #DCDFEA;
@@ -640,7 +646,7 @@ option[disabled]:not([value="null"]) {
     border: 0 !important;
     padding: 3px 8px !important;
     line-height: 1.2 !important;
-    margin: 0.25rem !important;
+    margin: 7px 0.25rem !important;
     display: inline-flex;
     font-size: 12px !important;
 
@@ -659,8 +665,14 @@ option[disabled]:not([value="null"]) {
 
     }
 }
+.vs__clear,
+.vs__deselect {
+    svg{
+        transform: scale(0.8);
+    }
+}
 .vs__selected-options{
-    padding: 0 !important;
+    padding: 0 4px !important;
 }
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2A85FF;
@@ -677,6 +689,9 @@ option[disabled]:not([value="null"]) {
             @apply border-b border-base-20;
         }
     }
+}
+.vs__actions{
+    padding:4px 11px 0 3px !important;
 }
 
 // block editor css
