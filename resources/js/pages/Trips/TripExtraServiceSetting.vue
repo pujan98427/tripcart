@@ -534,11 +534,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                        <textarea
-                                            v-model="service.title"
+                                        <input
+                                            type="text"
+                                            class="XtraTitle openInput text-sm font-medium pt-5"
                                             placeholder="Title here"
-                                            class="XtraTitle openInput w-full text-sm font-medium"
-                                        ></textarea>
+                                            v-model="service.title"
+                                        />
                                         <ValidationError
                                             :errors="
                                                 errorMessage(index, 'title')
