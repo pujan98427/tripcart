@@ -119,7 +119,7 @@ class TripResource extends JsonResource
         $trip_gallery = $trip->galleries->map(function ($item) use($user_id){
             return [
                 'id' => $item->id,
-                'image' => $item->image ? \App\Services\GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
+                'image' => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
                 'image_title' => $item->title,
                 'image_caption' => $item->caption
             ];
@@ -128,7 +128,7 @@ class TripResource extends JsonResource
         foreach ($trip->itineraries as $itinerary) {
             foreach ($itinerary->galleries as $gallery) {
                 $itinerary_gallery->push(['id' => $gallery->id,
-                    'image' => $gallery->image ? \App\Services\GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
+                    'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
                     'image_title' => $gallery->title,
                     'image_caption' => $gallery->caption
                 ]);

@@ -9,6 +9,7 @@ use App\Models\Galleryable;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\App;
 
 class GalleryService
 {
@@ -26,7 +27,10 @@ class GalleryService
     {
         $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
         if (file_exists($imagePath)) {
-            return asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
+            if (App::Environment() === 'local') {
+                return secure_asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
+            }
+            return secure_asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
             // return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
         }
         return "";
