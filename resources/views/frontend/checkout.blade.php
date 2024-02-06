@@ -21,7 +21,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="container-1200 pb-16 mx-auto mt-8">
             <h2 class="text-5xl ">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
@@ -32,7 +32,7 @@
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
                         @foreach ($priceCategories as $category)
-                            <livewire:traveller-count :category="$category" />
+                            <livewire:traveller-count :prices="$date->prices" :category="$category" />
                         @endforeach
                     </div>
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
@@ -120,24 +120,29 @@
                         <livewire:traveller-detail />
 
                     </div>
-                    <div class="block  md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+                    <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
                         <div class="flex gap-4">
                             <figure class="max-w-[120px]">
-                                <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
+                                <img class="rounded-2xl" src="https://picsum.photos/600/400" alt="">
                             </figure>
-                            <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                            <h3>{{ $trip->name }}</h3>
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="space-y-4  ">
 
                             <div class="flex items-center gap-4 lg:gap-12">
                                 <label class="max-w-[128px] w-full" for="">Duration:</label>
-                                <span class="flex-1 font-semibold">14 Days</span>
+                                @if(strtolower($trip->duration_type) === 'day')
+                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                                @endif
+                                @if(strtolower($trip->duration_type) === 'hour')
+                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                                @endif
                             </div>
 
 
                             <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                <label class="max-w-[128px] w-full" for="">Starts onnnnn:</label>
                                 <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
                             </div>
 
@@ -309,16 +314,21 @@
                     <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
                         <div class="flex gap-4">
                             <figure class="max-w-[120px]">
-                                <img class="rounded-2xl" src="https://fakeimg.pl/600x400" alt="">
+                                <img class="rounded-2xl" src="https://picsum.photos/600/400" alt="">
                             </figure>
-                            <h3 class="">Everest Base Camp Trek: See the Majestic Mt. Everest</h3>
+                            <h3 class="">{{ $trip->name }}</h3>
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
-                        <div class="space-y-4  ">
+                        <div class="space-y-4">
 
                             <div class="flex items-center gap-4 lg:gap-12">
                                 <label class="max-w-[128px] w-full" for="">Duration:</label>
-                                <span class="flex-1 font-semibold">14 Days</span>
+                                @if(strtolower($trip->duration_type) === 'day')
+                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                                @endif
+                                @if(strtolower($trip->duration_type) === 'hour')
+                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                                @endif
                             </div>
 
 

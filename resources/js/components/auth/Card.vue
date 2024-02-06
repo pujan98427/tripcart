@@ -11,7 +11,7 @@ const props = defineProps<PropsInterface>();
 
 <template>
     <div
-        class="login-area__wrapper max-w-[610px] w-full bg-white p-10 rounded-lg my-10 mx-4"
+        class="login-area__wrapper max-w-[610px] w-full bg-white py-10 px-6  md:px-10 rounded-lg my-10 mx-4"
     >
         <SiteBranding class="mb-8" main />
         <h2 class="font-medium" v-if="props.title">

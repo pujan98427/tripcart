@@ -73,7 +73,7 @@ class TripFrontController extends Controller
                 'includeExcludes' => $trip['includeExcludes'],
                 'map' => $trip['map'],
                 'faqs' => $trip['faqs'],
-                'dates' => $trip['dates']
+                'dates' => $trip['dates'],
             ]);
             // } else {
             //     return 404;
@@ -168,25 +168,12 @@ class TripFrontController extends Controller
             'faqs' => $trip['faqs'],
             'dates' => $trip['dates']
         ]);
-        return view('frontend.trip_detail2', [
-            'itineraries' => $itineraries,
-            'breadcrumbs' => $breadcrumbs,
-            'tripTitle' => $tripTitle,
-            'tripDescription' => $description,
-            'tripInfos' => $tripInfos,
-            'galleries' => $galleries,
-            'pricing' => $pricing,
-            'includeExcludes' => $includeExcludes,
-            'map' => $map,
-            'faqs' => $faqs,
-            'navigations' => $navigations,
-        ]);
     }
 
     public function apiTest()
     {
         $trip = Trip::query()
-            ->whereSlug('everest-base-camp-trek-see-the-majestic-mt-everest')
+            ->whereSlug('trip-to-ebc')
             ->whereIsActive(1)
             ->whereInitialFactory(0)
             ->first();

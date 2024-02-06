@@ -269,6 +269,20 @@ onMounted(() => {
  * Remove date
  */
 function removeDateFromList(index: string | number) {
+    const date = dates.value[index];
+
+    if (date.hasOwnProperty('slug') && date.slug.trim() !== '') {
+        axios
+            .delete(`/api/v1/trip/${useTrip.getOldSlug}/dates/${date.slug}`)
+            .then(() => {
+                toast.success('Date deleted successfully');
+            })
+            .catch((error: AxiosError) => {
+                toast.error(error.response.data.message);
+                return;
+            });
+    }
+
     dates.value = dates.value.filter((date, __index) => index !== __index);
 }
 

@@ -14,7 +14,7 @@ interface PricingInterface {
 }
 
 interface DateInterface {
-    id?: number;
+    slug?: string;
     startingDate: string;
     totalPax: number;
     enableRepeat: boolean;

@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-5xl ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2">
-            <span class="text-base-70 text-sm font-medium">Expand all</span>
+            <span class="text-base-70 text-sm font-medium whitespace-nowrap">Expand all</span>
             <livewire:switch-toggle :component="'itinerary'"/>
         </div>
     </div>

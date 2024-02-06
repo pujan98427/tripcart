@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     <div
         v-else
         class="coach-OR-divider  font-medium mx-auto  text-base-50 text-center "
-        :class="props.fullWidth ? 'w-full before:border-base-20 ' : 'w-[24%] before:border-base-50'"
+        :class="props.fullWidth ? 'w-full before:border-base-20 ' : ' w-[40%] md:w-[24%] before:border-base-50'"
     >
         <span class="px-3" v-if="props.text">{{ props.text }}</span>
     </div>

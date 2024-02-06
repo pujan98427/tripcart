@@ -85,7 +85,7 @@ onMounted(fetchCategories);
             subTitle="You can always change this later on"
         >
             <form class="mt-10" @submit.prevent="storeAgency">
-                <div class="login-form__item">
+                <div class="">
                     <label class="text-base-100 text-sm font-medium"
                         >Your Agency Name
                         <span class="text-alert-red">*</span></label
@@ -98,7 +98,7 @@ onMounted(fetchCategories);
                     />
                     <ValidationError :errors="agencyError.title ?? []" />
                 </div>
-                <div class="login-form__item mt-4">
+                <div class=" mt-4">
                     <label class="text-base-100 text-sm font-medium"
                         >Travel Category
                         <span class="text-alert-red">*</span></label
@@ -113,7 +113,7 @@ onMounted(fetchCategories);
                     <ValidationError :errors="agencyError.category ?? []" />
                 </div>
 
-                <div class="login-form__item text-right mt-14">
+                <div class=" text-right mt-14">
                     <Button button-type="submit" classes="py-[7px] px-6">
                         Next
                     </Button>

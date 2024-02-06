@@ -1,7 +1,7 @@
 
 <div>
     <header class="container-1320 mx-auto">
-        <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
+        <nav class="flex items-center justify-between  py-4 " aria-label="Global">
             <div class="flex lg:flex-1">
                 <livewire:site-branding main/>
             </div>
@@ -31,9 +31,9 @@
         </nav>
         @if($isOpen)
         <div  class="lg:hidden" >
-            <div class="fixed inset-0 z-50 " />
+            <div class="fixed inset-0 z-50 bg-base-90/20" wire:click="toggleMenu" ></div>
             <div
-                class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto transition-all ease-in-out duration-300 bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 {{ $isOpen ? 'translate-x-0' : 'translate-x-100' }} ">
+                class="fixed inset-y-0 right-0 z-[9999] w-full overflow-y-auto transition-all ease-in-out duration-300 bg-white px-6 py-6 sm:max-w-sm  sm:ring-1 sm:ring-gray-900/10 {{ $isOpen ? 'translate-x-0' : 'translate-x-100' }} ">
                 <div class="flex items-center justify-end">
                   
                     <button type="button" class="-m-2.5 rounded-md p-2.5 text-base-100" 
@@ -51,7 +51,7 @@
                             @endforeach
                         </div>
                         <div class="py-6">
-                            <a href="#" class="group relative  overflow-hidden text-sm inline-block rounded-full border-2 text-white px-5 py-3 border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">
+                            <a href="#" class="rounded-full ">
                              <span class="absolute inset-0 rounded-full border-0 border-white transition-all duration-100 ease-linear group-hover:border-[25px] group-hover:z-[1]"></span>
                                 <span class="relative z-[1] inline-flex items-center gap-2">
                                  Customized Tours <x-svgs.ArrowLongRightSvg/>

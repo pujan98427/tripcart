@@ -108,18 +108,32 @@ class DateController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
-     */
-    public function update(DateStoreRequest $request, string $slug)
-    {
-
-    }
-
-    /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $slug, string $date)
     {
-        //
+        $trip = Trip::where('slug', $slug)
+            ->where('user_id', auth()->id())
+            ->first('id');
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Trip not found');
+        }
+
+        $date = TripDate::where('slug', $date)
+            ->where('trip_id', $trip->id)
+            ->first('id');
+
+        if (!$date) {
+            return ApiResponse::error(message: 'Trip date not found');
+        }
+
+        $date->prices()->each(function ($price) {
+            $price->groupDiscounts()->delete();
+        });
+
+        $date->delete();
+
+        return ApiResponse::noContent();
     }
 }
