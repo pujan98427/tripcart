@@ -678,7 +678,7 @@ function closeModal2() {
                             <button
                                 type="button"
                                 @click="toggleDropdown"
-                                class="w-full border border-base-20 destinationInput rounded text-left customFocus"
+                                class="w-full border border-base-30 destinationInput rounded text-left customFocus"
                                 :class="
                                     generalTrip.destinations.length <= 0
                                         ? 'p-3'

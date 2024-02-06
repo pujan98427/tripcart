@@ -114,7 +114,7 @@ onMounted(fetchCategories);
                 </div>
 
                 <div class="login-form__item text-right mt-14">
-                    <Button button-type="submit" classes="py-[11px] px-6">
+                    <Button button-type="submit" classes="py-[7px] px-6">
                         Next
                     </Button>
                 </div>
