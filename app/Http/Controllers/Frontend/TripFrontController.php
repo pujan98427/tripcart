@@ -81,7 +81,7 @@ class TripFrontController extends Controller
                 'includeExcludes' => $trip['includeExcludes'],
                 'map' => $trip['map'],
                 'faqs' => $trip['faqs'],
-                'navigations' => $navigations
+                'dates' => $trip['dates'],
             ]);
             // } else {
             //     return 404;
@@ -201,7 +201,7 @@ class TripFrontController extends Controller
     public function apiTest()
     {
         $trip = Trip::query()
-            ->whereSlug('everest-base-camp-trek-see-the-majestic-mt-everest')
+            ->whereSlug('trip-to-ebc')
             ->whereIsActive(1)
             ->whereInitialFactory(0)
             ->first();
