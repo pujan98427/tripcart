@@ -249,7 +249,7 @@
                     <div class="border-b border-base-20 mt-6"></div>
                     <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                         <div class="">
-                            <button class="py-[7px] mobile-filter-toggle gap-2 inline-flex  px-6  text-sm">
+                            <button class="py-[11px] mobile-filter-toggle hover:border-primary-100 hover:bg-primary-100 hover:text-white rounded-lg border border-base-30 gap-2 inline-flex  px-6  text-sm">
                                 <span>
                                     <x-svgs.FilterSvg />
                                 </span>Filter

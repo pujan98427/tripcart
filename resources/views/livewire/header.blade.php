@@ -1,7 +1,7 @@
 
 <div>
     <header class="container-1320 mx-auto">
-        <nav class="flex items-center justify-between px-6 py-4 lg:px-8" aria-label="Global">
+        <nav class="flex items-center justify-between  py-4 " aria-label="Global">
             <div class="flex lg:flex-1">
                 <livewire:site-branding main/>
             </div>
@@ -31,7 +31,7 @@
         </nav>
         @if($isOpen)
         <div  class="lg:hidden" >
-            <div class="fixed inset-0 z-50 " />
+            <div class="fixed inset-0 z-50 bg-base-90/20" wire:click="toggleMenu" ></div>
             <div
                 class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto transition-all ease-in-out duration-300 bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10 {{ $isOpen ? 'translate-x-0' : 'translate-x-100' }} ">
                 <div class="flex items-center justify-end">
