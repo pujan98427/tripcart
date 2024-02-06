@@ -32,7 +32,7 @@
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
                         @foreach ($priceCategories as $category)
-                            <livewire:traveller-count :category="$category" />
+                            <livewire:traveller-count :prices="$date->prices" :category="$category" />
                         @endforeach
                     </div>
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
