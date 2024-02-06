@@ -57,8 +57,8 @@ class CheckoutController extends Controller
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
             ->where('status', 1)
             ->get(['label', 'localized']);
-        
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories'));
+
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip'));
     }
 
     public function store(string $domain, Request $request)
