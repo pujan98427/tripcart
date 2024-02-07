@@ -10,7 +10,10 @@ use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPriceCategory;
 use App\Services\Payment\PaymentService;
+use App\Services\TripDate\CheckoutDateExistsService;
+use App\Services\TripDate\CheckoutDurationService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class CheckoutController extends Controller
@@ -59,7 +62,18 @@ class CheckoutController extends Controller
             ->orderBy('is_default', 'DESC')
             ->get(['label', 'localized', 'id']);
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date'));
+        $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
+            ->setFrequency($date->repeats)
+            ->setEndDate(Carbon::parse($request->query('on'))->addDays(28))
+            ->check($request->query('on'));
+
+        if (!$isCheckoutDateAllowed) {
+            return abort(404, 'Departure date is not applicable');
+        }
+
+        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_type, $trip->duration_value_day);
+
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates'));
     }
 
     public function store(string $domain, Request $request)
