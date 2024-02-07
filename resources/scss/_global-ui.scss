@@ -13,7 +13,7 @@ body {
     @apply text-base bg-white font-normal text-base-100;
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
-
+.codex-editor ::selection,
 ::selection {
     @apply bg-primary-100 text-white;
 }

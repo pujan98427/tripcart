@@ -173,8 +173,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <span v-if="info.slug == 'difficulty'"
                                                 class="inline-block text-base-50 group relative cursor-pointer">
                                                 <HelpToolSvg />
-                                                <ToolTip>Enable clear navigation paths for users by setting up and
-                                                    customizing breadcrumb trails</ToolTip>
+                                                <ToolTip>Different difficulty levels have different icons. The icon is set from the difficulty level.  </ToolTip>
                                             </span>
                                         </td>
 
