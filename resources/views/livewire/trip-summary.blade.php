@@ -44,9 +44,13 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
                     Base Price
-                    <span class="text-base-70">{{ $this->totalTraveller }} Travelers x $1,120</span>
+                    <span class="text-base-70">{{ $this->totalTraveller }}</span>
+                    @foreach($initialPriceForReference as $price)
+                        <div class="text-base-70">Travelers ({{ $price['label'] }})
+                            x US${{ $price['selling_price'] }}</div>
+                    @endforeach
                 </label>
-                <span class=" font-semibold">$2,240</span>
+                <span class=" font-semibold">US${{ $this->totalPrice }}</span>
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
