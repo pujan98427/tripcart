@@ -34,7 +34,7 @@
 
             <div class="flex items-center gap-4 lg:gap-12">
                 <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                <span class="flex-1 font-semibold">{{ $totalNumberOfTraveler }}</span>
+                <span class="flex-1 font-semibold">{{ $this->totalTraveller }}</span>
             </div>
 
         </div>
@@ -44,7 +44,7 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
                     Base Price
-                    <span class="text-base-70">{{ $totalNumberOfTraveler }} Travelers x $1,120</span>
+                    <span class="text-base-70">{{ $this->totalTraveller }} Travelers x $1,120</span>
                 </label>
                 <span class=" font-semibold">$2,240</span>
             </div>
