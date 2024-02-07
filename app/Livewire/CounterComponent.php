@@ -6,13 +6,15 @@ use Livewire\Component;
 
 class CounterComponent extends Component
 {
+    public $title = '';
     public int $travellerCount = 0;
 
     public ?int $categoryId = null;
 
-    public function mount(int $categoryId): void
+    public function mount(int $categoryId, string $title): void
     {
         $this->categoryId = $categoryId;
+        $this->title = $title;
     }
 
     public function render()
