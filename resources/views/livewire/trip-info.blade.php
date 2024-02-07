@@ -26,11 +26,10 @@
         </div>
         <div class="">
             <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>
-
             @if (is_array($tripInfo['value']))
             <p class="text-base-100 font-semibold mt-0.5">
                 @foreach ($tripInfo['value'] as $item)
-                {{$item}}
+                <a class="hover:text-primary-100" href="">{{$item}}</a>
                 @if (!$loop->last)
                 @if ($tripInfo['name']=='Age Range' || $tripInfo['name']=='Group Size')
                 -
@@ -42,7 +41,8 @@
                
             </p>
             @else
-            <p class="text-base-100 font-semibold mt-0.5 {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}  @if ($tripInfo['name']=='Difficulty')
+            <p class="text-base-100 font-semibold mt-0.5 {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
+                  @if ($tripInfo['name']=='Difficulty')
                 <span class="cursor-pointer text-base-50 group relative">
                     <x-svgs.TooltipSvg />
                     <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] -right-[28px]  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-white bg-base-90 text-base-100 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
@@ -51,7 +51,13 @@
                         </span>
                     </span>
                 </span>
-                @endif</p>
+                @endif
+                {{-- @if($tripInfo['name']=='Destination')
+                <a href="">
+                    {{$tripInfo['value']}}
+                </a>
+                @endif --}}
+            </p>
             @endif
 
         </div>
