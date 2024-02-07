@@ -92,7 +92,7 @@ class DateService extends RepeatDateService
         $expandedDates = collect();
 
         if (!$dates) {
-            return $expandedDates;
+            return [];
         }
 
         $dates->each(function ($date) use (&$expandedDates) {
