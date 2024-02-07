@@ -12,7 +12,7 @@ class CheckoutDurationService
     {
         $date = Carbon::parse($date);
         $startDate = $date->format('d M, Y');
-
+        
         if (strtolower($durationType) === 'day') {
             $endDate = $date->addDays($duration ?? 0);
         }

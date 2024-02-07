@@ -71,7 +71,7 @@ class CheckoutController extends Controller
             return abort(404, 'Departure date is not applicable');
         }
 
-        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_type, $trip->duration_value_day);
+        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
 
         return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates'));
     }
