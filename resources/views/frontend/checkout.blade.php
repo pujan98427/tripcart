@@ -142,14 +142,14 @@
 
 
                             <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">Starts onnnnn:</label>
-                                <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
+                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+                                <span class="flex-1 font-semibold">{{ $tripDates['start'] }}</span>
                             </div>
 
 
                             <div class="flex items-center gap-4 lg:gap-12">
                                 <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                                <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
+                                <span class="flex-1 font-semibold">{{ $tripDates['end'] }}</span>
                             </div>
 
 
@@ -334,13 +334,13 @@
 
                             <div class="flex items-center gap-4 lg:gap-12">
                                 <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                                <span class="flex-1 font-semibold">Kathmandu, Nepal 13 Apr, 2024</span>
+                                <span class="flex-1 font-semibold">{{ $tripDates['start'] }}</span>
                             </div>
 
 
                             <div class="flex items-center gap-4 lg:gap-12">
                                 <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                                <span class="flex-1 font-semibold">Kathmandu, Nepal 27 Apr, 2024</span>
+                                <span class="flex-1 font-semibold">{{ $tripDates['end'] }}</span>
                             </div>
 
 
