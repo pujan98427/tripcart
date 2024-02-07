@@ -6,11 +6,11 @@ use Livewire\Component;
 
 class CounterComponent extends Component
 {
-    public $name;
+    public $travellerCount;
 
     public function mount()
     {
-        $this->name = 0;
+        $this->travellerCount = 0;
     }
 
     public function render()
@@ -18,16 +18,17 @@ class CounterComponent extends Component
         return view('livewire.counter-component');
     }
 
-    public function addNum()
+    public function addNum(): void
     {
-        $this->name++;
+        $this->travellerCount++;
+        $this->dispatch('update-traveller-count');
     }
 
-    public function subNum()
+    public function subNum(): void
     {
-        if($this->name > 0){
-            $this->name--;
+        if ($this->travellerCount > 0) {
+            $this->travellerCount--;
+            $this->dispatch('update-traveller-count', type: 'sub');
         }
-
     }
 }
