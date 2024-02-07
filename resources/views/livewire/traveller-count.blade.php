@@ -41,7 +41,7 @@
             </div>
 
         </div>
-        <livewire:counter-component :name="$this->adultTraveller" :title="$category->label" />
+        <livewire:counter-component :title="$category->label" />
     </div>
     <div class="border-b border-base-30 my-4"></div>
 </div>
