@@ -47,7 +47,7 @@ class DateService extends RepeatDateService
 
     public static function setDuration(?int $duration, string $type = 'day'): static
     {
-        parent::$duration = $duration;
+        parent::$duration = $duration ?? 0;
         parent::$durationType = strtolower($type);
 
         return new static;
