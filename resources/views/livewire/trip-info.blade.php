@@ -27,9 +27,9 @@
         <div class="">
             <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>
             @if (is_array($tripInfo['value']))
-            <p class="text-base-100 font-semibold mt-0.5">
+            <span class="text-base-100 block font-semibold mt-0.5">
                 @foreach ($tripInfo['value'] as $item)
-                <a class="hover:text-primary-100" href="">{{$item}}</a>
+                <a class="hover:text-primary-100 inline-block outline-none" href="">{{$item}}</a>
                 @if (!$loop->last)
                 @if ($tripInfo['name']=='Age Range' || $tripInfo['name']=='Group Size')
                 -
@@ -39,7 +39,7 @@
                 @endif
                 @endforeach
                
-            </p>
+            </span>
             @else
             <p class="text-base-100 font-semibold mt-0.5 {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
                   @if ($tripInfo['name']=='Difficulty')
