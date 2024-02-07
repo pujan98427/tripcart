@@ -2,12 +2,13 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class TravellerCount extends Component
 {
-    public $adultTraveller = 0;
-    public $childTraveller = 0;
+    public $travellerCount = 0;
 
     public $category = [];
 
@@ -34,5 +35,21 @@ class TravellerCount extends Component
     public function render()
     {
         return view('livewire.traveller-count');
+    }
+    #[On('update-traveller-count-component')]
+    public function updateTravelerCountComponent($category, string $type = 'add'): void
+    {
+        if ($category == $this->category['label']) {
+            if ($type === 'add') {
+                $this->travellerCount += 1;
+                $this->dispatch('update-traveller-specified-count', $this->travellerCount, $this->category['label']);
+                return;
+            }
+
+            if ($this->travellerCount > 0) {
+                $this->travellerCount -= 1;
+                $this->dispatch('update-traveller-specified-count', $this->travellerCount, $this->category['label']);
+            }
+        }
     }
 }

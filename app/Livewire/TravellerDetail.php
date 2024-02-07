@@ -3,21 +3,25 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class TravellerDetail extends Component
 {
-    public $adultTravellersCount;
-    public $childTravellersCount;
+    public $primary_category;
+    public $detailGroup = [];
 
-    protected $listeners = ['adultVal'];
-
+    public function mount($primary_category)
+    {
+        $this->primary_category = $primary_category;
+    }
     public function render()
     {
         return view('livewire.traveller-detail');
     }
 
-    public function adultVal($count)
+    #[On('update-traveller-specified-count')]
+    public function updateTravellerSpecifiedCount($travellerCount, $category): void
     {
-        $this->adultTravellersCount = $count;
+        $this->detailGroup[$category] = $travellerCount;
     }
 }

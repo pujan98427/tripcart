@@ -7,10 +7,12 @@ use Livewire\Component;
 class CounterComponent extends Component
 {
     public $travellerCount;
+    public $title;
 
-    public function mount()
+    public function mount($title)
     {
         $this->travellerCount = 0;
+        $this->title = $title;
     }
 
     public function render()
@@ -22,6 +24,7 @@ class CounterComponent extends Component
     {
         $this->travellerCount++;
         $this->dispatch('update-traveller-count');
+        $this->dispatch('update-traveller-count-component', $this->title);
     }
 
     public function subNum(): void
@@ -29,6 +32,7 @@ class CounterComponent extends Component
         if ($this->travellerCount > 0) {
             $this->travellerCount--;
             $this->dispatch('update-traveller-count', type: 'sub');
+            $this->dispatch('update-traveller-count-component', $this->title, 'sub');
         }
     }
 }
