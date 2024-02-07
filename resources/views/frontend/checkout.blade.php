@@ -117,7 +117,7 @@
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
 
-                        <livewire:traveller-detail />
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label"/>
 
                     </div>
                     <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
@@ -310,7 +310,8 @@
                         </div>
                     </div>
                 </div>
-                <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" />
+                <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates"
+                                       :categories="$priceCategories" />
 
             </div>
             <x-footer />

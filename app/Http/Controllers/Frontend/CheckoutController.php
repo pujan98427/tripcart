@@ -40,7 +40,8 @@ class CheckoutController extends Controller
             ->where('user_id', auth()->id()) // it shall be updated with the trip check
             ->get();
 
-        $trip = Trip::where('slug', $request->query('trip'))
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+            ->where('slug', $request->query('trip'))
             ->where('is_active', 1)
             ->first();
 
