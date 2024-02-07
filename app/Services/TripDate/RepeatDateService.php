@@ -38,10 +38,10 @@ class RepeatDateService
                 'date' => $startingDate->format('d M Y'),
                 'arrange' => $startingDate->format('M Y')
             ],
-            'end' => static::endDateGenerator($startingDate),
+            'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
             'available' => $availability,
-            'booking' => route('checkout', ['account' => static::$domain, 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d')])
+            'booking' => route('checkout', ['account' => static::$domain, 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d'), 'utm_referrer' => 'self'])
         ];
     }
 
