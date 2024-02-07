@@ -2,8 +2,11 @@
 
 namespace App\Livewire;
 
+use App\Models\Trip;
+use Illuminate\Support\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Computed;
 
 class TripSummary extends Component
 {
@@ -11,26 +14,41 @@ class TripSummary extends Component
 
     public $tripDates = [];
 
-    public $totalNumberOfTraveler = 0;
+    public array $categoryId = [];
 
-    public function mount($trip, $tripDates): void
+    public array $travellerDetail = [];
+
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
+        $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
     }
 
     #[On('update-traveller-count')]
-    public function updateTravelerCount(string $type = 'add'): void
+    public function updateTravelerCount(string $type = 'add', string|int $id): void
     {
         if ($type === 'add') {
-            $this->totalNumberOfTraveler += 1;
+            $this->travellerDetail[$id] += 1;
 
             return;
         }
 
-        if ($this->totalNumberOfTraveler > 0) {
-            $this->totalNumberOfTraveler -= 1;
+        if ($this->travellerDetail[$id] > 0) {
+            $this->travellerDetail[$id] -= 1;
         }
+    }
+
+    #[Computed]
+    public function totalTraveller(): int
+    {
+        $total = 0;
+
+        foreach ($this->travellerDetail as $count) {
+            $total += $count;
+        }
+
+        return $total;
     }
 
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application

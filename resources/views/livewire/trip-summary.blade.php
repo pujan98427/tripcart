@@ -1,5 +1,5 @@
-<div class="flex-[0_0_380px]">
-    <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+<div class="flex-[0_0_380px] hidden lg:block">
+    <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl sticky top-8">
         <div class="flex gap-4">
             <figure class="max-w-[120px]">
                 <img class="rounded-2xl" src="https://picsum.photos/600/400" alt="">
@@ -34,7 +34,7 @@
 
             <div class="flex items-center gap-4 lg:gap-12">
                 <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                <span class="flex-1 font-semibold">{{ $totalNumberOfTraveler }}</span>
+                <span class="flex-1 font-semibold">{{ $this->totalTraveller }}</span>
             </div>
 
         </div>
@@ -44,7 +44,7 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
                     Base Price
-                    <span class="text-base-70">{{ $totalNumberOfTraveler }} Travelers x $1,120</span>
+                    <span class="text-base-70">{{ $this->totalTraveller }} Travelers x $1,120</span>
                 </label>
                 <span class=" font-semibold">$2,240</span>
             </div>

@@ -310,7 +310,8 @@
                         </div>
                     </div>
                 </div>
-                <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" />
+                <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates"
+                                       :categories="$priceCategories" />
 
             </div>
             <x-footer />
