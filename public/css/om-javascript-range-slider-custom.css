@@ -1,0 +1,46 @@
+.om-sliderrange-range {
+    --range-height: 8px;
+    --range-radius: 4px;
+    --inner-bg: #E5E5E5;
+    --slider-handle-height: 24px;
+    --slider-handle-width: 24px;
+    --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+    --slider-handle-border: 1.5px solid var(--primary-color, #2A85FF);
+    height: var(--range-height);
+}
+
+.om-sliderrange-range-indicator,
+.om-sliderrange-range::before {
+    height: var(--range-height);
+}
+
+.om-sliderrange-range::before {
+    background: var(--inner-bg);
+}
+
+.om-sliderrange-range-indicator {
+    background: var(--primary-color, #2A85FF);
+}
+
+.om-sliderrange-button-start,
+.om-sliderrange-button-end {
+    background: var(--slider-handle-bg, #fff);
+    border: var(--slider-handle-border, 0);
+    height: var(--slider-handle-height, 16px);
+    /* right: calc(var(--slider-handle-width, 16px)/2*-1);
+    top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+    width: var(--slider-handle-width, 16px);
+}
+
+.om-sliderrange-button-start:focus-visible,
+.om-sliderrange-button-end:focus-visible {
+    outline: none;
+}
+
+:not(.active) .toggle-button {
+    transform: rotate(180deg)
+}
+
+.active .toggle-button {
+    transform: rotate(0deg)
+}
