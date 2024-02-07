@@ -65,7 +65,7 @@ Destinations
     <div class=" grid-cols-3 gap-5 hidden md:grid">
         @foreach ($destinations as $destination)
         <div class="relative group overflow-hidden">
-            <figure class="w-full h-full">
+            <figure class="w-full h-full min-h-[250px]">
                 @if ($destination['image'])
 
                 <img class="rounded-lg w-full object-cover h-full" srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
@@ -98,17 +98,17 @@ Destinations
     <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out ">
         @foreach ($destinations as $destination)
         <div
-            class="relative  group overflow-hidden border-t-2 border-white h-[150px] hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
-            <figure class="w-full h-full">
+            class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
+            <figure class="w-full h-full ">
                 @if ($destination['image'])
-                <img class="rounded-lg w-full group-hover:object-center object-top transition-all ease-in-out object-cover h-full"
+                <img class="rounded-lg w-full group-hover:object-center object-top min-h-[150px] group-hover:min-h-[250px] transition-all ease-in-out object-cover h-full"
                     srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
                     427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                 @else
                 <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                 @endif
             </figure>
-            <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
+            <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
                 <h3 class="text-xl text-white"><a href="" class="hover:text-primary-100">{{ $destination['name']
                         }}</a> </h3>
                 @if ($destination['trips_count']>0)
@@ -129,7 +129,7 @@ Destinations
                             {{ $destination['trips_count'] }} tours
                         </p>
                         @endif
-                        <a href="{{ $site_url.'/'.$destination['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">View All Tours</a>
+                        <a href="{{ $site_url.'/'.$destination['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white mt-4 hover:text-primary-100">View All Tours</a>
                     </div>
                 </div>
             </div>
