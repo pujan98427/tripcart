@@ -42,6 +42,6 @@ class ItineraryAccordion extends Component
 
     public function toggleGallery()
     {
-        $this->dispatch('abcc');
+        $this->dispatch('slideshowgallery');
     }
 }
