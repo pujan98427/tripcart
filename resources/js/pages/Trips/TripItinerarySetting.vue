@@ -12,7 +12,7 @@ import ButtonOutline from '@/components/ButtonOutline.vue';
 import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import Modal from '@/components/Modal.vue';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
@@ -68,7 +68,7 @@ interface validationTitleErrorInterface {
 const validationTitleErrors = ref<validationTitleErrorInterface>({
     itinerary_title: [],
 });
-
+const showdescription = ref(false);
 const mealList = ref([]);
 const itineraryTitle = ref();
 const ItineraryGallery = ref(false);
@@ -282,6 +282,11 @@ function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
+watch(() => itinerariesList.value, debouncedTextEditor);
+function debouncedTextEditor(){
+    showdescription.value = true;
+}
+
 </script>
 
 <template>
@@ -377,6 +382,7 @@ function closeModal2() {
                             </div>
 
                             <div
+                            v-if="showdescription"
                                 class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
                             >
                                 <Editor

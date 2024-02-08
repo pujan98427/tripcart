@@ -19,7 +19,7 @@ const router = useRouter();
 const tripStore = useTripStore();
 const { includesExcludes } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
-
+const showdescription = ref(false);
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
@@ -65,6 +65,7 @@ const getIncludesExcludes = (): void => {
     axios
         .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`)
         .then((response: AxiosResponse) => {
+            showdescription.value = true;
             const res = response.data.data.includes_excludes;
             if (res !== null) {
                 includesExcludes.value = res;
@@ -127,9 +128,11 @@ onMounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]">
+                            <div class="min-h-[230px]" 
+                            v-if="showdescription"
+                            >
                                 <Editor
-                                    :node="includesExcludes.includes_list"
+                                    :note="includesExcludes.includes_list"
                                     @saveNote="
                                         (data) =>
                                             (includesExcludes.includes_list =
@@ -183,7 +186,9 @@ onMounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]">
+                            <div class="min-h-[230px]"
+                            v-if="showdescription"
+                            >
                                 <Editor
                                     :note="includesExcludes.excludes_list"
                                     @saveNote="
