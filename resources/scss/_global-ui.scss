@@ -165,7 +165,7 @@ input.radioUI {
         }
     }
 
-    &:focus {
+    &:not(.frontend):focus {
         @apply border-primary-100;
     }
 }
@@ -188,7 +188,7 @@ input.radioUIBlack {
     }
 
     &:focus {
-        @apply border-base-100 outline-base-100;
+        @apply border-base-100 outline-none;
         
     }
 }

@@ -124,7 +124,7 @@ const cancelDelete = (): void => {
                           </div>
                           <div class="flex-1">
                             <div class="relative">
-                                <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1"
+                                <Input v-model="credential.value" :placeholder="credential.label" :value="credential.value" class="w-full  flex-1 pr-10"
                                 :type="passwordTypePassword[index] ? 'password' : 'text'"
                                  />
                                 <span
