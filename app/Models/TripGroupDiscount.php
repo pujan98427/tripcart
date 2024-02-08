@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class TripGroupDiscount extends Model
 {
@@ -19,7 +20,7 @@ class TripGroupDiscount extends Model
         'price'
     ];
 
-    public function discountable()
+    public function discountable(): MorphTo
     {
         return $this->morphTo();
     }
