@@ -110,7 +110,16 @@ Checkout
                     @livewire('extra-service', ['extraServices' => $extraServices])
                 </div>
                 @endif
-                <livewire:traveller-detail :primary_category="$priceCategories->first()->label" />
+                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                    <h3 class="text-2xl inline-flex items-center gap-4"><span
+                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Add
+                        Traveller Details
+                    </h3>
+                    <div class="border-b border-base-30 my-4"></div>
+
+                    <livewire:traveller-detail :primary_category="$priceCategories->first()->label" />
+
+                </div>
                 <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
                     <div class="flex gap-4">
                         <figure class="max-w-[120px]">
