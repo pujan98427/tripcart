@@ -25,6 +25,15 @@ class DepartureAvailability extends Component
         $this->selectedIndex = $index;
         $this->toggleBookingCards(true);
     }
+    public function selectHandler()
+    {
+        // You can access the selected index using $this->selectedIndex
+        foreach ($this->dates['selectors'] as $i => $item) {
+            $this->dates['selectors'][$i]['current'] = false;
+        }
+        $this->dates['selectors'][$this->selectedIndex]['current'] = true;
+        $this->toggleBookingCards(true);
+    }
 
     public function toggleBookingCards(bool $reverse = false): void
     {
