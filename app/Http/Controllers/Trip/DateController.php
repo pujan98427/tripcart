@@ -59,9 +59,12 @@ class DateController extends Controller
             ->all();
 
         foreach ($request->dates as $date) {
-            $tripDate = TripDate::create([
+            $tripDate = TripDate::updateOrCreate([
                 'trip_id' => $trip->id,
-                'slug' => Str::random(),
+                'slug' => array_key_exists('slug', $date) ? $date['slug'] : ''
+            ], [
+                'trip_id' => $trip->id,
+                'slug' => array_key_exists('slug', $date) ? $date['slug'] : Str::random(),
                 'starting_at' => $date['startingDate'],
                 'total_pax' => $date['totalPax'],
                 'cutoff_time' => $request->bufferTime,
