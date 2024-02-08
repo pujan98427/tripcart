@@ -50,7 +50,7 @@
                             x US${{ $price['selling_price'] }}</div>
                     @endforeach
                 </label>
-                <span class=" font-semibold">US${{ $this->totalPrice }}</span>
+                <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
@@ -63,7 +63,9 @@
                 <label class="max-w-[160px] text-alert-green w-full" for="">
                     Discount
                 </label>
-                <span class="text-alert-green font-semibold">$2,240</span>
+                <span class="text-alert-green font-semibold">
+                    US${{ $travellerDiscount }}
+                </span>
             </div>
         </div>
         <div class="border-b border-base-30 my-6 "></div>
@@ -71,7 +73,9 @@
             <label class="font-semibold  text-lg" for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-xl">$2,240</span>
+            <span class=" font-semibold text-xl">
+                US${{ $this->travellerTotalPrice }}
+            </span>
         </div>
         <div class="border-b border-base-30 my-6 "></div>
         <div class="flex r justify-between gap-4 ">

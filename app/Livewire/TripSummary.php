@@ -25,6 +25,9 @@ class TripSummary extends Component
 
     public array $initialPriceForReference = [];
 
+    public int $travellerSubtotal = 0;
+    public int $travellerDiscount = 0;
+
     public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date): void
     {
         $this->trip = $trip;
@@ -36,16 +39,28 @@ class TripSummary extends Component
     }
 
     #[On('update-traveller-count')]
-    public function updateTravelerCount(string $type = 'add', string|int $id): void
+    public function updateTravelerCount(int $id, string $type = 'add'): void
     {
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
+            foreach ($this->initialPriceForReference as $price) {
+                if ($price['category'] === $id) {
+                    $this->travellerSubtotal += $price['selling_price'];
+                    $this->travellerDiscount += $price['crossed_price'] > $price['selling_price'] ? $price['crossed_price'] - $price['selling_price'] : 0;
+                }
+            }
 
             return;
         }
 
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
+            foreach ($this->initialPriceForReference as $price) {
+                if ($price['category'] === $id) {
+                    $this->travellerSubtotal -= $price['selling_price'];
+                    $this->travellerDiscount -= $price['crossed_price'] > $price['selling_price'] ? $price['crossed_price'] - $price['selling_price'] : 0;
+                }
+            }
         }
     }
 
@@ -59,6 +74,12 @@ class TripSummary extends Component
         }
 
         return $total;
+    }
+
+    #[Computed]
+    public function travellerTotalPrice(): int
+    {
+        return $this->travellerSubtotal - $this->travellerDiscount;
     }
 
     public function generateInitialPrice(): void
@@ -112,18 +133,6 @@ class TripSummary extends Component
                 }
             }
         }
-    }
-
-    #[Computed]
-    public function totalPrice(): int
-    {
-        $total = 0;
-
-        foreach ($this->initialPriceForReference as $price) {
-            $total = $this->travellerDetail[$price['category']] * (int)$price['selling_price'];
-        }
-
-        return $total;
     }
 
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\Foundation\Application
