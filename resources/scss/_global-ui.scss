@@ -361,8 +361,9 @@ select.sass-ui {
     vertical-align: middle;
 
     option {
+        &:hover,
         &:checked {
-            @apply bg-primary-100;
+            @apply bg-primary-100 text-white;
         }
     }
 }

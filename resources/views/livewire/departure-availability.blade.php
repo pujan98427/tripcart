@@ -11,10 +11,17 @@
                 @endforeach
             </div>
         @endif
+        <select class="sass-ui lg:hidden border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-lg" wire:model="selectedIndex" wire:change="selectHandler" >
+            <option value="">Select Departure Dates</option>
+            @foreach ($dates['selectors'] as $index => $item)
+            <option value="{{ $index }}" >{{ $item['label'] }}
+            </option>
+            @endforeach
+        </select>
 
-        <div class="mt-14 space-y-6 lg:space-y-10">
+        <div class="mt-14 space-y-8 lg:space-y-10">
             @foreach ($dates['dates'][$selectedIndex] as $date)
-                {{--                @if($item['current'])--}}
+                {{--@if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
                                         <span
                                                 class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
@@ -32,15 +39,14 @@
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
                                 <span class="text-base-40 absolute top-2/4 -translate-y-2/4 right-0">
-                                                    <x-svgs.ArrowCircleRightSvg />
-                                                </span>
+                                    <x-svgs.ArrowCircleRightSvg />
+                                </span>
                             </div>
                             <div class="  relative">
                                 <div class="space-y-1 ">
                                     <span class="text-base-70 block font-semibold ">{{ $date['end']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['end']['date'] }}</strong>
                                 </div>
-
                             </div>
                         </div>
                         <div
