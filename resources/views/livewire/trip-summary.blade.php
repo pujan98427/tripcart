@@ -12,10 +12,12 @@
             <div class="flex items-center gap-4 lg:gap-12">
                 <label class="max-w-[128px] w-full" for="">Duration:</label>
                 @if(strtolower($trip->duration_type) === 'day')
-                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
+                    str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
                 @if(strtolower($trip->duration_type) === 'hour')
-                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
+                <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
+                    str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
             </div>
 
@@ -46,18 +48,23 @@
                     Base Price
                     <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach($initialPriceForReference as $price)
-                        <div class="text-base-70">Travelers ({{ $price['label'] }})
-                            x US${{ $price['selling_price'] }}</div>
+                    <div class="text-base-70">Travelers ({{ $price['label'] }})
+                        x US${{ $price['selling_price'] }}</div>
                     @endforeach
                 </label>
                 <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
-                    Single Supplement
-                    <span class="text-base-70">2 Travelers x $2,500</span>
+                    @foreach ($initialServicesForReference as $service)
+                    {{ $service['title'] }}
+                    <div class="text-base-70">
+                        {{ $service['service_title'] }}
+                        <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                    </div>
+                    @endforeach
                 </label>
-                <span class=" font-semibold">$2,240</span>
+                <span class=" font-semibold">${{ $extraServiceSubtotal }}</span>
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] text-alert-green w-full" for="">

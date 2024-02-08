@@ -8,6 +8,7 @@ class ExtraServiceItem extends Component
 {
     public $extra_service_items = [];
     public $item = [];
+    public int $quantity = 0;
 
     public function mount($extra_service_items)
     {
@@ -27,5 +28,11 @@ class ExtraServiceItem extends Component
     public function selectedItems($item)
     {
         $this->item = json_decode($item);
+        $this->dispatch('update-extra-service', $this->item, $this->quantity);
+    }
+
+    public function updateQuantity()
+    {
+        $this->dispatch('update-extra-service', $this->item, $this->quantity);
     }
 }

@@ -24,18 +24,23 @@ class TripSummary extends Component
     public array $travellerDetail = [];
 
     public array $initialPriceForReference = [];
+    public array $initialServicesForReference = [];
 
     public int $travellerSubtotal = 0;
     public int $travellerDiscount = 0;
+    public $extraServices = [];
+    public int $extraServiceSubtotal = 0;
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
         $this->dateWithPrice = $date;
-        $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
+        $categories->each(fn ($category) => $this->travellerDetail[$category->id] = 0);
         $this->priceCategories = $categories;
+        $this->extraServices = $extraServices;
         $this->generateInitialPrice();
+        $this->generateServicePrice();
     }
 
     #[On('update-traveller-count')]
@@ -64,6 +69,23 @@ class TripSummary extends Component
         }
     }
 
+    #[On('update-extra-service')]
+    public function updateExtraServicePrice(array $service_item, int $quantity): void
+    {
+        $this->extraServiceSubtotal = 0;
+        foreach ($this->initialServicesForReference as $index => $service_reference) {
+            if ($service_reference['id'] == $service_item['extra_service_id']) {
+                $service_reference['service_title'] = $service_item['title'];
+                $service_reference['price'] = $service_item['price'];
+                $service_reference['quantity'] = $quantity;
+                $this->initialServicesForReference[$index] = $service_reference;
+                $this->extraServiceSubtotal += $service_reference['price'] * $service_reference['quantity'];
+            } else {
+                $this->extraServiceSubtotal += $service_reference['price'] * $service_reference['quantity'];
+            }
+        }
+    }
+
     #[Computed]
     public function totalTraveller(): int
     {
@@ -79,7 +101,7 @@ class TripSummary extends Component
     #[Computed]
     public function travellerTotalPrice(): int
     {
-        return $this->travellerSubtotal - $this->travellerDiscount;
+        return $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal;
     }
 
     public function generateInitialPrice(): void
@@ -132,6 +154,17 @@ class TripSummary extends Component
                     ];
                 }
             }
+        }
+    }
+
+    public function generateServicePrice()
+    {
+        foreach ($this->extraServices as $service) {
+            $item = $service->extra_service_items->first();
+            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0]);
+        }
+        foreach ($this->initialServicesForReference as $service) {
+            $this->extraServiceSubtotal += $service['price'] * $service['quantity'];
         }
     }
 
