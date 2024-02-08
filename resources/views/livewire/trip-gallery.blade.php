@@ -45,7 +45,7 @@ function openGallery(images){
 </script>
 <script>
     document.addEventListener('livewire:init', () => {
-       Livewire.on('abcc', () => {
+       Livewire.on('slideshowgallery', () => {
            document.getElementById("openGallery").click();
        });
     });
