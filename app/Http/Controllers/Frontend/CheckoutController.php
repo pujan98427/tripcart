@@ -35,10 +35,6 @@ class CheckoutController extends Controller
         }
 
         $paymentGateways = $this->credentialService->getPaymentGateways($domain);
-        $extraServices = ExtraService::query()
-            ->with('extra_service_items')
-            ->where('user_id', auth()->id()) // it shall be updated with the trip check
-            ->get();
 
         $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('slug', $request->query('trip'))
@@ -48,7 +44,11 @@ class CheckoutController extends Controller
         if (!$trip) {
             return abort(404, 'Trip not found');
         }
-
+        $extraServices = ExtraService::query()
+            ->with('extra_service_items')
+            ->has('extra_service_items','>','0')
+            ->where('user_id', $trip->user_id)
+            ->get();
         $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
