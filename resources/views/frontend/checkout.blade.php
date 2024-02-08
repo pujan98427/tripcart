@@ -30,11 +30,13 @@ Checkout
                             class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
                     </h3>
                     <div class="border-b border-base-30 my-4"></div>
-                    @foreach ($priceCategories as $category)
-                    <livewire:traveller-count :prices="$date->prices" :category="$category" />
-                    @endforeach
+                    <div class="[&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:mt-6">
+                        @foreach ($priceCategories as $category)
+                        <livewire:traveller-count :prices="$date->prices" :category="$category" />
+                        @endforeach
+                    </div>
                 </div>
-                <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                {{-- <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                     <h3 class="text-2xl inline-flex items-center gap-4"><span
                             class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Accommodation
                         Type
@@ -93,16 +95,14 @@ Checkout
                                     <span></span>
                                 </template>
                             </v-select>
-                            {{--
-                            <x-select2 :options="$select2option" /> --}}
                         </div>
                     </div>
 
-                </div>
+                </div> --}}
                 @if (!$extraServices->isEmpty())
                 <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                     <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Extra
+                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Extra
                         Service
                     </h3>
 

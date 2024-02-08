@@ -21,14 +21,14 @@
                     <div class="relative">
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-2   ">
                                 @foreach ($images as $image)
-                                <figure class=" relative hoverElementCenter   max-h-[150px] ">
+                                <figure class=" relative group   max-h-[150px] ">
 
                                     <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
                                         srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
                                         800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}"
                                         title="{{ $image['image_caption'] }}" />
                                     <span
-                                        class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 z-[1]">
+                                        class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-white  w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path

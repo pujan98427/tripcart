@@ -1,7 +1,7 @@
 <div>
     <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
         <div class="space-y-2 flex-[0_1_300px]">
-            <select class="border border-base-3 p-2" wire:change="selectedItems($event.target.value)">
+            <select class="sass-ui text-sm border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-lg" wire:change="selectedItems($event.target.value)">
                 @foreach($extra_service_items as $item)
                 <option value="{{$item}}">{{$item->title}}</option>
                 @endforeach
@@ -14,7 +14,7 @@
 
         </div>
         <div class=" flex-[1_0_150px]">
-            <input value="0" wire:model="quantity" type="number" wire:change='updateQuantity'>
+            <input value="0" wire:model="quantity" type="number" class="rounded shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40 py-2.5 px-4 w-full " wire:change='updateQuantity'>
         </div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-<div>
+
     {{--    Adult Type--}}
     <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
             <span class="max-[575px]:order-1 ">No. of Travelers<span
@@ -6,7 +6,7 @@
 
         <div class="max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">
-                <button class="font-normal hover:text-primary-100 text-base-50 text-sm">
+                <button class="font-normal hover:text-primary-100/90 text-primary-100 text-sm">
                     @if(count($groupDiscounts) > 0)
                         Group Discount
                     @else
@@ -43,5 +43,5 @@
         </div>
         <livewire:counter-component :category-id="$category->id" :title="$category->label"/>
     </div>
-    <div class="border-b border-base-30 my-4"></div>
-</div>
+    
+
