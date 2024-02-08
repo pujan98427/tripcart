@@ -1,6 +1,6 @@
 <div class="">
     @foreach ($this->detailGroup as $key=>$group)
-        @for ($i = 1; $i <= $group; $i++) 
+        @for ($i = 1; $i <= $group; $i++)
             <div>
                 <h4 class="text-2xl inline-flex items-center gap-4">Traveller {{ $i }} ({{$key}})
                 </h4>
@@ -48,11 +48,16 @@
 
                 </form>
             </div>
-            @if ($i < $group) 
+            @if ($i < $group)
                 <div class="border-b border-base-30 my-4  md:my-8">
                 </div>
-                
+
             @endif
         @endfor
+            @if (!$loop->last)
+                <div class="border-b border-base-30 my-4  md:my-8">
+                </div>
+
+            @endif
     @endforeach
 </div>

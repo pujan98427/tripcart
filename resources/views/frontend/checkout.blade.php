@@ -37,69 +37,7 @@ Checkout
                         @endforeach
                     </div>
                 </div>
-                {{-- <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
-                    <h3 class="text-2xl inline-flex items-center gap-4"><span
-                            class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Accommodation
-                        Type
-                    </h3>
 
-                    <div class="border-b border-base-30 my-4"></div>
-
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_260px">
-                            <strong class="font-semibold ">Double Bed Rooms </strong>
-                            <p class="mt-2 text-base-90">Per person in a room for 2 people</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_0_100px]">
-
-                            <strong class="font-semibold ">$1,239 </strong>
-                            <p class="mt-2 text-base-90">per travellers</p>
-                        </div>
-                        <div class="flex-[1_0_150px]">
-
-                            @php
-                            $select2option = ['option1', 'option 2', 'option 3'];
-                            @endphp
-                            <x-select2 :options="$select2option" />
-
-                        </div>
-                    </div>
-
-                    <div class="bg-[#FFF5EB] mt-6 border border-[#E3B98E] py-3 px-4 rounded-md ">
-                        <div class="space-y-1  text-center">
-                            <label class="text-sm font-medium text-[#F79009] pl-9  relative ">
-                                <span class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]">
-                                    <x-svgs.WarningSvg />
-                                </span>
-                                This accommodation needs 2 travellers. Please add 2 travellers or choose another
-                                accommodation type.
-                            </label>
-
-                        </div>
-                    </div>
-
-                    <div class="border-b border-base-30 my-4 md:my-6"></div>
-                    <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
-                        <div class="space-y-2 flex-[0_1_300px]">
-                            <strong class="font-semibold ">Single Bed Room</strong>
-                            <p class="mt-2 text-base-90">Enjoy the Confort & Privacy</p>
-                        </div>
-                        <div class="space-y-2 flex-[0_1_100px]">
-
-                            <strong class="font-semibold ">$1,239 </strong>
-                            <p class="mt-2 text-base-90">per travellers</p>
-                        </div>
-                        <div class=" flex-[1_0_150px]">
-                            <v-select class="w-full " :options="chooseXtraServices" clearable selectOnTab
-                                placeholder="0 Traveller">
-                                <template v-slot:no-options>
-                                    <span></span>
-                                </template>
-                            </v-select>
-                        </div>
-                    </div>
-
-                </div> --}}
                 @if (!$extraServices->isEmpty())
                 <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                     <h3 class="text-2xl inline-flex items-center gap-4"><span
@@ -201,8 +139,8 @@ Checkout
                         <span class=" font-semibold ">US$ 1,200</span>
                     </div>
                 </div>
-                
-                
+
+
                 <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
                     <h3 class="text-2xl inline-flex items-center gap-4"><span
                             class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
