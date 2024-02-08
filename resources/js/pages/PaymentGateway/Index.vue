@@ -58,7 +58,6 @@ const fetchPaymentGateways = (): void => {
         });
 };
 const sendRequestPayment = (): void => {
-    console.log('formData.message', formData.value.message);
     axios
         .post(`/api/v1/payment-gateways/send-request`, { ...formData.value })
         .then((response: AxiosResponse) => {

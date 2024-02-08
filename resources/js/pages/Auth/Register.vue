@@ -98,7 +98,6 @@ const registerSubmit = async (): Promise<void> => {
                     });
             })
             .catch((error: AxiosError) => {
-                console.log(error);
             })
             .finally(() => {
                 loading.value = false;

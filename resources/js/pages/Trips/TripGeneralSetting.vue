@@ -405,7 +405,6 @@ const fetchSeo = (): void => {
             seoData.value = response.data.data;
         })
         .catch((error) => {
-            console.log(error.data);
         });
 };
 

@@ -269,7 +269,6 @@ export const useTripStore = defineStore('useTripStore', () => {
                     priceCategories.value = response.data.data;
                 })
                 .catch((error) => {
-                    console.log(error);
                 });
         }
     }

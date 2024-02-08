@@ -133,7 +133,6 @@ const fetchSeo = (): void => {
             seoData.value = response.data.data;
         })
         .catch((error) => {
-            console.log(error.data);
         });
 };
 
@@ -223,7 +222,7 @@ function selectThisImage(image) {
                                     </div>
                             <div class="flex gap-8 mt-6" >
                                 <div class="space-y-6 flex-1">
-                                    
+
                                     <div class="flex flex-col tablet-md:flex-row gap-4" v-if="parentDestinations.length > 0" >
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label for="email_address" class="text-sm font-semibold text-base-100">

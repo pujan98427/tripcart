@@ -29,7 +29,6 @@
             const sectionHeight = current.offsetHeight;
             const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 50;
             sectionId = current.getAttribute("id");
-            console.log(sectionId);
             if (
                 scrollY > sectionTop &&
                 scrollY <= sectionTop + sectionHeight

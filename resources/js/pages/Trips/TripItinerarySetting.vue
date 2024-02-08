@@ -100,7 +100,6 @@ const fetchTripItineraries = (): void => {
             }
         })
         .catch((error: AxiosError) => {
-            console.log(error.message);
         });
 };
 

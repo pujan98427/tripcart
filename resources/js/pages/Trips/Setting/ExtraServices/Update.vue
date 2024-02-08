@@ -49,10 +49,8 @@ const fetchSingleExtraService = () => {
         .get(`/api/v1/single-extra-service/${routeSlug.value}`)
         .then((response) => {
             extraService.value = response.data;
-            console.log('Fetched Successfully');
         })
         .catch((error) => {
-            console.log('Error in fetching single extra service');
         });
 };
 

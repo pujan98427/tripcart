@@ -52,7 +52,6 @@ export const useAuthStore = defineStore('useAuthStore', () => {
                 }
             })
             .catch((err) => {
-                console.log(err);
             });
     };
 

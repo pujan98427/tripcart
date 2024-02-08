@@ -73,7 +73,6 @@ const getIncludesExcludes = (): void => {
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            console.log(error);
         });
 };
 
@@ -128,7 +127,7 @@ onMounted(() => {
                             >
                         </div>
                         <div class="flex-1">
-                            <div class="min-h-[230px]" 
+                            <div class="min-h-[230px]"
                             v-if="showdescription"
                             >
                                 <Editor

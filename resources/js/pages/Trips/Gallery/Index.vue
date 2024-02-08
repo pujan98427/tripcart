@@ -103,7 +103,6 @@ const updateImageInfo = (): void => {
         .catch((error: AxiosError) => {
             // @ts-expect-error
             ValidationErrors.value = error.response.data.errors;
-            console.log(ValidationErrors.value)
         })
 }
 
@@ -292,7 +291,7 @@ function closeModal2() {
                 </div>
                 <template v-for="(errors, index, position) in ImageValidationErrors">
                     <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
-                 
+
                         <div class="text-center">
                         <span class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
                             <DeleteAlertSvg />
@@ -306,7 +305,7 @@ function closeModal2() {
                     </div>
                     </Modal>
                 </template>
-               
+
                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
 
                 <MultiDelete v-if="checkedImages.length > 1" :imageIds="checkedImages"  @deleteClicked="toggleDeleteModal"
@@ -366,7 +365,7 @@ function closeModal2() {
 
                     </div>
                 </section>
-                
+
             </div>
         </main>
     </Layout> -->

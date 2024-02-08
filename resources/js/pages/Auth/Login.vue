@@ -75,7 +75,6 @@ const loginSubmit = async (): Promise<void> => {
                     });
             })
             .catch((error: AxiosError) => {
-                console.log(error);
             });
     }
 };
@@ -105,11 +104,9 @@ const authLogin = (provider) => {
                     popupWindow.location.href = response.data.url;
                 })
                 .catch((error) => {
-                    console.log(error.response);
                 });
         })
         .catch((error) => {
-            console.log(error.response);
         });
 };
 const apprehendOAuthSignal = (event) => {
@@ -122,7 +119,6 @@ const apprehendOAuthSignal = (event) => {
             redirectIfAuthenticated();
         })
         .catch((error) => {
-            console.log(error);
         });
 };
 
@@ -236,7 +232,7 @@ const passwordType = computed(() => {
                     <ValidationErrorVue :property="v$.password"/>
                 </div>
                 <div class="login-form__item">
-                    <Button 
+                    <Button
                         buttonType="submit"
                         classes="py-[15px] px-4 font-semibold"
                     >

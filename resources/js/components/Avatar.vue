@@ -43,7 +43,6 @@ const logoutUser = () => {
             authStore.deAuthenticateUser();
         })
         .catch((error: AxiosError) => {
-            console.log(error.response.data);
         });
 };
 </script>

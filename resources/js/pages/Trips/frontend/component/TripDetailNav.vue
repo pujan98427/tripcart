@@ -73,7 +73,7 @@ onUnmounted(() => {
     window.removeEventListener("scroll", updateScroll);
 
 
-  
+
 });
 
    // const onePageNavigation= {
@@ -113,7 +113,7 @@ onUnmounted(() => {
 
 
 
-    
+
 //     let currentSection ;
 // let section;
 // let target;
@@ -136,16 +136,15 @@ onUnmounted(() => {
 //         let offset = sec.offsetTop - 150;
 //         let height = sec.offsetHeight;
 //         let id = sec.getAttribute("id");
-       
+
 //         if (top >= offset && top < offset + height) {
 //             currentSection = id;
 //             const activeNav= document.querySelector(`[href="#${currentSection}"]`);
 //             activeNav.className+=" border-primary-100 text-primary-100";
 //         }
-        
+
 //     });
 // }
-// console.log(currentSection);
 </script>
 <template>
     <ul ref="target" class=" flex flex-wrap items-center gap-10  border-b border-base-20 max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto  0" :class="{ sticking }">

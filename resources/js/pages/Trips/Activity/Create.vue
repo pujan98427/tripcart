@@ -111,7 +111,6 @@ const fetchActivity = (slug: string): void => {
     axios
         .get(`/api/v1/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
-            console.log(response.data);
             formData.value = response.data.data.activity;
             loaded.value = true;
             if (response.data.data.activity.image_id) {
@@ -126,7 +125,6 @@ const fetchActivity = (slug: string): void => {
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error('Unable to fetch data');
-            console.log(error);
         });
 };
 
@@ -175,7 +173,6 @@ const fetchSeo = (): void => {
             seoData.value = response.data.data;
         })
         .catch((error) => {
-            console.log(error.data);
         });
 };
 const saveNote = (note) => {

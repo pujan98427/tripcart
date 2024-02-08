@@ -35,7 +35,6 @@ const updateStatus = (slug) => {
         .post(`/api/v1/extra-services/${slug}/update-status`)
         .then((response) => {
             toast.success('Status updated');
-            // console.log("Extra Services Fetched Successfully");
         })
         .catch((error) => {
             toast.error('Error in updating extra services');
@@ -45,12 +44,9 @@ const fetchExtraServices = () => {
     axios
         .get('/api/v1/extra-services')
         .then((response) => {
-            console.log(response.data.data);
             extraService.value = response.data.data;
-            // console.log("Extra Services Fetched Successfully");
         })
         .catch((error) => {
-            console.log('Error in fetching extra services');
         });
 };
 

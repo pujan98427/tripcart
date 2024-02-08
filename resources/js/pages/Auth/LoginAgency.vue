@@ -52,7 +52,6 @@ function storeAgency(): void {
                 // @ts-expect-error
                 agencyError.value = error.response.data.errors;
             }
-            console.log(error);
         });
 }
 
@@ -71,7 +70,6 @@ async function fetchCategories() {
             slug: ''
         });
     } catch (error) {
-        console.log(error);
     }
 }
 

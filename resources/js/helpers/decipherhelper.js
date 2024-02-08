@@ -13,7 +13,6 @@ function getInvertedLetterFromAlphabetForLetter(saltString, encipheredString) {
   const posLetter = lookupTable.indexOf(saltString);
 
   if (posLetter == -1) {
-    console.log('Password letter ' + saltString + ' not allowed.');
     return null;
   }
   const part1 = lookupTable.substring(posLetter, lookupTable.length);
@@ -24,7 +23,6 @@ function getInvertedLetterFromAlphabetForLetter(saltString, encipheredString) {
   const posLetterToChange = generatedString.indexOf(encipheredString);
 
   if (posLetterToChange == -1) {
-    console.log('Password letter ' + saltString + ' not allowed.');
     return null;
   }
 

@@ -147,7 +147,6 @@ onMounted(() => {
 });
 
 function deleteFaq(index: number | string): void {
-    console.log(index);
     faqs.value = faqs.value.filter((faq, __index) => __index !== index);
 }
 </script>

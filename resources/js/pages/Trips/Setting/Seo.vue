@@ -86,7 +86,6 @@ const fetchSeo = (): void => {
             isSeoDataFetched.value = true;
         })
         .catch((error) => {
-            console.log(error.data);
         })
 }
 

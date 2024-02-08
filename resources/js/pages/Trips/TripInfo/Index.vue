@@ -59,7 +59,6 @@ const deleteTripInfo = (slug: string, index?: number): void => {
             })
             .catch((error: AxiosError) => {
                 toast.error(error.response.data.message);
-                console.log(error);
             });
     } else {
         tripinfos.value.splice(index, 1);
@@ -94,7 +93,6 @@ const addTripInfo = (): void => {
         }
     }, 100);
 
-    // console.log(itineraryTitle);
 };
 interface InfoError {
     name?: Array<string>;

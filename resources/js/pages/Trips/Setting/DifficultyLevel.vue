@@ -62,7 +62,6 @@ const fetchDifficulyLevels = (): void => {
             difficultyLevelDatas.value = response.data.data;
         })
         .catch((error) => {
-            console.log(error.data);
         });
 };
 

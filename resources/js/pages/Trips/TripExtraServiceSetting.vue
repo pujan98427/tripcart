@@ -112,7 +112,6 @@ const fetchTripExtraService = () => {
             );
         })
         .catch((error: AxiosError) => {
-            console.log('Error in fetching trip extra services');
         });
 };
 
@@ -129,7 +128,6 @@ const fetchExtraService = () => {
             );
         })
         .catch((error: AxiosError) => {
-            console.log('Error in fetching extra services');
         });
 };
 
@@ -242,10 +240,8 @@ const fetchSingleExtraService = (slug) => {
         .get(`/api/v1/single-extra-service/${slug}`)
         .then((response: AxiosResponse) => {
             singleExtraService.value = response.data;
-            console.log('Fetched Successfully');
         })
         .catch((error: AxiosError) => {
-            console.log('Error in fetching single extra service');
         });
 };
 
@@ -724,7 +720,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 deleteEditServiceItem(index)
                                             "
                                         >
-                                            <DeleteSvg /> 
+                                            <DeleteSvg />
                                             <span
                                                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                     <span

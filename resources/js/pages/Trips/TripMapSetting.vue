@@ -112,7 +112,6 @@ const fetchTripMap = (): void => {
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            console.log(error);
         });
 };
 
