@@ -14,12 +14,15 @@ class TravellerCount extends Component
 
     public $prices = [];
 
+    public $tripPrices = [];
+
     public $groupDiscounts = [];
 
-    public function mount($category, $prices): void
+    public function mount($category, $prices, $tripPrices): void
     {
         $this->category = $category;
         $this->prices = $prices;
+        $this->tripPrices = $tripPrices;
         $this->obtainGroupDiscounts();
     }
 
@@ -27,7 +30,17 @@ class TravellerCount extends Component
     {
         $this->prices->each(function ($price) {
             if ($price->trip_price_category_id === $this->category->id) {
-                $this->groupDiscounts = $price->groupDiscounts;
+                $this->tripPrices->each(function ($tripPrice) use ($price) {
+                    if ($tripPrice->trip_price_category_id === $this->category->id) {
+                        if ($tripPrice->selling_price != $price->selling_price) {
+                            $this->groupDiscounts = $price->groupDiscounts;
+                        } else {
+                            if ($tripPrice->has_group_discount) {
+                                $this->groupDiscounts = $tripPrice->groupDiscounts;
+                            }
+                        }
+                    }
+                });
             }
         });
     }
@@ -36,6 +49,7 @@ class TravellerCount extends Component
     {
         return view('livewire.traveller-count');
     }
+
     #[On('update-traveller-count-component')]
     public function updateTravelerCountComponent($category, string $type = 'add'): void
     {

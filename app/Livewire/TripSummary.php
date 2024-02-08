@@ -78,9 +78,9 @@ class TripSummary extends Component
                 $service_reference['price'] = $service_item['price'];
                 $service_reference['quantity'] = $quantity;
                 $this->initialServicesForReference[$index] = $service_reference;
-                $this->extraServiceSubtotal += $service_reference['price'] * $service_reference['quantity'];
+                $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             } else {
-                $this->extraServiceSubtotal += $service_reference['price'] * $service_reference['quantity'];
+                $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             }
         }
     }
@@ -163,7 +163,7 @@ class TripSummary extends Component
             array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0]);
         }
         foreach ($this->initialServicesForReference as $service) {
-            $this->extraServiceSubtotal += $service['price'] * $service['quantity'];
+            $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
         }
     }
 

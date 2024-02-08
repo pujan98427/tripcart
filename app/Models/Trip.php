@@ -93,7 +93,7 @@ class Trip extends Model
 
     public function prices(): HasMany
     {
-        return $this->hasMany(TripPrice::class);
+        return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
 
     public function dates(): HasMany
