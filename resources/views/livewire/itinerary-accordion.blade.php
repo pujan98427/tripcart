@@ -21,7 +21,7 @@
                     <div class="relative">
                         <div class="grid grid-cols-2 md:grid-cols-3 gap-2   ">
                                 @foreach ($images as $image)
-                                <figure class=" relative group   max-h-[150px] ">
+                                <figure class=" relative group   max-h-[150px] " wire:click="toggleGallery">
 
                                     <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
                                         srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
@@ -42,9 +42,9 @@
                         </div>
                         @if ($images_count>3)
                             <button
-                                class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 ">
+                                class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 " wire:click="toggleGallery">
                                 <span>
-                                    {{ $images_count }}
+                                    + {{ $images_count-3 }}
                                 </span>
                                 photos
                             </button>

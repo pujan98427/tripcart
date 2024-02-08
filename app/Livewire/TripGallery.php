@@ -18,4 +18,9 @@ class TripGallery extends Component
     {
         return view('livewire.trip-gallery');
     }
+
+    public function toggleGallery()
+    {
+        $this->dispatch('abcc');
+    }
 }

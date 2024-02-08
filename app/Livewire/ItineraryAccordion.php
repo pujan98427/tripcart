@@ -39,4 +39,9 @@ class ItineraryAccordion extends Component
     {
         return view('livewire.itinerary-accordion');
     }
+
+    public function toggleGallery()
+    {
+        $this->dispatch('abcc');
+    }
 }
