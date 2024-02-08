@@ -8,9 +8,12 @@ use Illuminate\Support\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
+use App\Traits\Checkout\CheckoutTraits;
 
 class TripSummary extends Component
 {
+    use CheckoutTraits;
+
     public $trip = [];
 
     public $tripDates = [];
@@ -48,24 +51,20 @@ class TripSummary extends Component
     {
         if ($type === 'add') {
             $this->travellerDetail[$id] += 1;
-            foreach ($this->initialPriceForReference as $price) {
-                if ($price['category'] === $id) {
-                    $this->travellerSubtotal += $price['selling_price'];
-                    $this->travellerDiscount += $price['crossed_price'] > $price['selling_price'] ? $price['crossed_price'] - $price['selling_price'] : 0;
-                }
-            }
+
+            $this->calculateGroupDiscount($id);
+
+            $this->generateSubtotalAndDiscount();
 
             return;
         }
 
         if ($this->travellerDetail[$id] > 0) {
             $this->travellerDetail[$id] -= 1;
-            foreach ($this->initialPriceForReference as $price) {
-                if ($price['category'] === $id) {
-                    $this->travellerSubtotal -= $price['selling_price'];
-                    $this->travellerDiscount -= $price['crossed_price'] > $price['selling_price'] ? $price['crossed_price'] - $price['selling_price'] : 0;
-                }
-            }
+
+            $this->calculateDecreasingGroupDiscount($id);
+
+            $this->generateSubtotalAndDiscount();
         }
     }
 
