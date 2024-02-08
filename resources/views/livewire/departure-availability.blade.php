@@ -31,16 +31,16 @@
                                                 off</span>
                     @endif
                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12 ">
-                        <div class="flex justify-between gap-8">
-                            <div class=" pr-14 relative">
+                        <div class="flex justify-between lg:items-center gap-8">
+                            <div class="  relative">
                                 <div class="space-y-1 ">
                                     <span class="text-base-70 block font-semibold ">{{ $date['start']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
-                                <span class="text-base-40 absolute top-2/4 -translate-y-2/4 right-0">
+                            </div>
+                              <span class="text-base-40 ">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
-                            </div>
                             <div class="  relative">
                                 <div class="space-y-1 ">
                                     <span class="text-base-70 block font-semibold ">{{ $date['end']['day'] }}</span>
