@@ -12,7 +12,6 @@
             </div>
         @endif
         <select class="sass-ui lg:hidden border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-lg" wire:model="selectedIndex" wire:change="selectHandler" >
-            <option value="">Select Departure Dates</option>
             @foreach ($dates['selectors'] as $index => $item)
             <option value="{{ $index }}" >{{ $item['label'] }}
             </option>
