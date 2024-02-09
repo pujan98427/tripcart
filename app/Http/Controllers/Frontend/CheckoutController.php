@@ -89,6 +89,7 @@ class CheckoutController extends Controller
             ]));
         }
 
+
         // Remove this code after booking has been created in frontend
         $agency = Agency::whereDomain($domain)->first();
         /** @var Booking $booking */
