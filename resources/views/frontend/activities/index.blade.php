@@ -141,6 +141,5 @@ Trip Details
 
 </div>
 
-<x-footer />
 
 @endsection
