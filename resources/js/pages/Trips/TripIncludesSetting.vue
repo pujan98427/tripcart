@@ -18,7 +18,7 @@ const router = useRouter();
 
 const tripStore = useTripStore();
 const { includesExcludes } = storeToRefs(tripStore);
-const tripSlug = tripStore.getGeneralTripSlug;
+const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
 interface validationErrorInterface {
     includes_title: Array<string>;
@@ -67,6 +67,7 @@ const getIncludesExcludes = (): void => {
         .then((response: AxiosResponse) => {
             showdescription.value = true;
             const res = response.data.data.includes_excludes;
+            includesExcludes.value = [];
             if (res !== null) {
                 includesExcludes.value = res;
             }
