@@ -30,7 +30,7 @@ Checkout
                             class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
                     </h3>
                     <div class="border-b border-base-30 my-4"></div>
-                    <div class="[&>*:not(:first-child)]:border-t md:border-0 border-base-30 [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
+                    <div class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-base-30 [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                         @foreach ($priceCategories as $category)
                         <livewire:traveller-count :prices="$date->prices" :category="$category"
                             :trip-prices="$trip->prices" />
