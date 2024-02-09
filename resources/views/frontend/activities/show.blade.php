@@ -87,7 +87,6 @@
                             <div class="mt-4">
                                 <input type="range" id="duration" class="w-full" name="duration" multiple min="0"
                                     max="100" value="20" step="10" />
-
                                 <div class=" flex gap-1 items-center justify-between mt-3">
                                     <x-input />
                                     <x-input />
@@ -95,8 +94,6 @@
 
                             </div>
                         </div>
-
-
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
                     <div class="active">
@@ -117,8 +114,6 @@
                                 </div>
                             </div>
                         </div>
-
-
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
                     <div class="active">
@@ -241,7 +236,7 @@
 
                     <div class="flex items-center justify-between">
                         <h1 class="text-5xl">{{ $activity->name }}</h1>
-                        <select class="w-full hidden lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded-xl w-full hidden lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
@@ -436,8 +431,9 @@
                             </div>
 
                         </div>
-                        <select class="w-full lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl w-full lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
+                            
                         </select>
                     </div>
                 </div>
