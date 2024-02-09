@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripExtraService extends Model
 {
@@ -15,4 +16,9 @@ class TripExtraService extends Model
     ];
 
     protected $table = 'trip_extra_services';
+
+    public function accountable(): MorphMany
+    {
+        return $this->morphMany(Bookkeeping::class, 'accountable');
+    }
 }

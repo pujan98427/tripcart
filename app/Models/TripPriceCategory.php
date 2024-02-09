@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripPriceCategory extends Model
 {
@@ -20,4 +21,9 @@ class TripPriceCategory extends Model
         'is_system_populated',
         'status'
     ];
+
+    public function accountings(): MorphMany
+    {
+        return $this->morphMany(Bookkeeping::class, 'accountable');
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PaymentStatusType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Booking extends Model
@@ -32,6 +33,16 @@ class Booking extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function travellers(): HasMany
+    {
+        return $this->hasMany(BookingTraveller::class);
+    }
+
+    public function bookkeepings(): HasMany
+    {
+        return $this->hasMany(Bookkeeping::class);
     }
 
 }

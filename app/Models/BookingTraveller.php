@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class BookingTraveller extends Model
+{
+    use HasFactory;
+
+    protected $table = 'booking_travellers';
+
+    protected $fillable = [
+        'booking_id',
+        'honorific',
+        'full_name',
+        'email',
+        'phone',
+        'dob',
+        'nationality'
+    ];
+
+    protected $casts = [
+        'dob' => 'datetime'
+    ];
+}
