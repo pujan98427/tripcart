@@ -325,9 +325,6 @@ const debouncedSlugGenerator = useDebounceFn(
         if (tripStore.isInitialTrip) {
             generalTrip.value.slug = generateSlug(generalTrip.value.name);
         }
-        destinationFormData.value.slug = generateSlug(
-            destinationFormData.value.name,
-        );
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
@@ -421,7 +418,10 @@ const createDestination = (): void => {
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
-            destinationFormData.value = [];
+            destinationFormData.value = {
+                name: '',
+                parent_id: '',
+            };
             getParentAndChildDestinations();
             fetchParentDestinations();
             generalTrip.value.destinations.push(response.data.data.label);
