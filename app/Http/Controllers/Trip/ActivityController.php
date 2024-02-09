@@ -12,6 +12,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -49,6 +50,7 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
+        Cache::forget("activities_list_" . auth()->user()->slug);
 
         return ApiResponse::success([
             'id' => $activity->id,
@@ -88,6 +90,8 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
+        Cache::forget("activities_list_" . auth()->user()->slug);
+        Cache::forget($activity->slug);
 
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
     }
@@ -101,6 +105,8 @@ class ActivityController extends Controller
             ])->delete();
 
             $activity->delete();
+            Cache::forget($activity->slug);
+            Cache::forget("activities_list_" . auth()->user()->slug);
         }
         return ApiResponse::noContent();
     }
@@ -110,6 +116,7 @@ class ActivityController extends Controller
         if ($galleryableId = TripActivity::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripActivity::class);
         }
+        Cache::forget("activities_list_" . auth()->user()->slug);
 
         ApiResponse::noContent();
     }
@@ -117,7 +124,10 @@ class ActivityController extends Controller
     public function deleteSelectedActivities(Request $request): void
     {
         TripActivity::whereUserId(auth()->id())->whereIn('slug', $request->activity_slugs)->delete();
-
+        Cache::forget("activities_list_" . auth()->user()->slug);
+        foreach ($request->activity_slugs as $activity_slug) {
+            Cache::forget($activity_slug);
+        }
         ApiResponse::noContent();
     }
 }
