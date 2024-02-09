@@ -256,7 +256,7 @@ export const useTripStore = defineStore('useTripStore', () => {
                 type: '',
             },
         ];
-        dates.value.info.length = 0;
+        dates.value.length = 0;
     }
 
     const priceCategories = ref([]);
