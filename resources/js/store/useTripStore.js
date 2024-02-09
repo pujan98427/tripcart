@@ -230,6 +230,7 @@ export const useTripStore = defineStore('useTripStore', () => {
                 selectedImages: [],
             },
         ];
+        includesExcludes.value = [];
         map.value = {
             id: '',
             title: '',
@@ -245,7 +246,7 @@ export const useTripStore = defineStore('useTripStore', () => {
                 type: 'faq',
             },
         ];
-        pricing.value.length = 0;
+        pricing.value = [];
         infos.value = [
             {
                 name: '',
@@ -256,7 +257,10 @@ export const useTripStore = defineStore('useTripStore', () => {
                 type: '',
             },
         ];
-        dates.value.length = 0;
+        dates.value = [];
+        extraService.value = [];
+        extraServiceWithItems.value =[];
+        selectExtraServices.value = [];
     }
 
     const priceCategories = ref([]);

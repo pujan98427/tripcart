@@ -99,6 +99,7 @@ class DestinationController extends Controller
 
         $destination->update($validatedData);
         Cache::forget("destinations_list_" . auth()->user()->slug);
+        Cache::forget($destination->slug);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
@@ -111,8 +112,9 @@ class DestinationController extends Controller
                 ['galleryable_type', TripDestination::class],
             ])->delete();
             $destination->delete();
+            Cache::forget("destinations_list_" . auth()->user()->slug);
+            Cache::forget($destination->slug);
         }
-        Cache::forget("destinations_list_" . auth()->user()->slug);
 
         return ApiResponse::noContent();
     }
@@ -155,7 +157,9 @@ class DestinationController extends Controller
     {
         TripDestination::whereUserId(auth()->id())->whereIn('slug', $request->destination_slugs)->delete();
         Cache::forget("destinations_list_" . auth()->user()->slug);
-
+        foreach ($request->destination_slugs as $destination_slug) {
+            Cache::forget($destination_slug);
+        }
         ApiResponse::noContent();
     }
 }
