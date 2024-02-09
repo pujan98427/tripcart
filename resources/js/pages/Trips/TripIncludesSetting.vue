@@ -67,7 +67,6 @@ const getIncludesExcludes = (): void => {
         .then((response: AxiosResponse) => {
             showdescription.value = true;
             const res = response.data.data.includes_excludes;
-            includesExcludes.value = [];
             if (res !== null) {
                 includesExcludes.value = res;
             }
