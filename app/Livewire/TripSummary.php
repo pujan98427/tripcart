@@ -43,7 +43,6 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices = $extraServices;
         $this->generateInitialPrice();
-        $this->generateServicePrice();
     }
 
     #[On('update-traveller-count')]
@@ -71,6 +70,9 @@ class TripSummary extends Component
     #[On('update-extra-service')]
     public function updateExtraServicePrice(array $service_item, int $quantity): void
     {
+        if (count($this->initialServicesForReference)<1) {
+            $this->generateServicePrice();
+        }
         $this->extraServiceSubtotal = 0;
         foreach ($this->initialServicesForReference as $index => $service_reference) {
             if ($service_reference['id'] == $service_item['extra_service_id']) {
