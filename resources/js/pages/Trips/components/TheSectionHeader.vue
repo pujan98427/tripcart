@@ -16,6 +16,7 @@ function savedAsPublished(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
             toast.success('Trip published successfully');
+            useTrip.tripSaved = true;
             route.push({
                 name: 'trips-list',
             });
@@ -31,6 +32,7 @@ function savedAsDraft(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
             toast.success('Trip saved as draft');
+            useTrip.tripSaved = true;
             route.push({
                 name: 'trips-list',
             });
