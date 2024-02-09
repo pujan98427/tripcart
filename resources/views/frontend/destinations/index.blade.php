@@ -148,5 +148,4 @@ Destinations
 
 </div>
 
-<x-footer />
 @endsection
