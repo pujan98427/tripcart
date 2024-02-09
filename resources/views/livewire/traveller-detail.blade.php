@@ -48,6 +48,7 @@
                             <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
 
                             <select id="countrySelect" class=" sass-ui text-sm border-2 h-14 border-base-30 pl-4 py-2 pr-8 w-full rounded-xl" >
+                                <option selected disabled>Select Nationality</option>
                                 @foreach($_nationalities as $nationality)
                                     <option>{{$nationality}}</option>
                                 @endforeach
