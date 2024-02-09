@@ -215,11 +215,11 @@ const isAllChecked = computed(() => {
                                             <span
                                                 class="inline-flex items-center gap-1"
                                                 >Trips
-                                                <span
-                                                    class="inline-block transition-all"
-                                                >
-                                                    <ArrowDownSvg />
-                                                </span>
+<!--                                                <span-->
+<!--                                                    class="inline-block transition-all"-->
+<!--                                                >-->
+<!--                                                    <ArrowDownSvg />-->
+<!--                                                </span>-->
                                             </span>
                                         </th>
                                         <th
