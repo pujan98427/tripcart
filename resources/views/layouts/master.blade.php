@@ -22,9 +22,10 @@
         <div id="main ">
             @yield('content')
         </div>
-
-        @livewireScripts
+        <x-footer />
+        
     </div>
+    @livewireScripts
     @stack('scripts')
     
 </body>

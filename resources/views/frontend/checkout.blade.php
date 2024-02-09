@@ -262,7 +262,6 @@ Checkout
         </div>
 
     </div>
-    <x-footer />
 </div>
 
 @endsection
