@@ -12,11 +12,11 @@
             <div class="flex items-center gap-4 lg:gap-12">
                 <label class="max-w-[128px] w-full" for="">Duration:</label>
                 @if(strtolower($trip->duration_type) === 'day')
-                <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
+                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
                     str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
                 @if(strtolower($trip->duration_type) === 'hour')
-                <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
+                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }} {{
                     str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
             </div>
@@ -48,8 +48,8 @@
                     Base Price
                     <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach($initialPriceForReference as $price)
-                    <div class="text-base-70">Travelers ({{ $price['label'] }})
-                        x US${{ $price['selling_price'] }}</div>
+                        <div class="text-base-70">Travelers ({{ $price['label'] }})
+                            x US${{ $price['selling_price'] }}</div>
                     @endforeach
                 </label>
                 <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
@@ -57,11 +57,11 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
                     @foreach ($initialServicesForReference as $service)
-                    {{ $service['title'] }}
-                    <div class="text-base-70">
-                        {{ $service['service_title'] }}
-                        <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
-                    </div>
+                        {{ $service['title'] }}
+                        <div class="text-base-70">
+                            {{ $service['service_title'] }}
+                            <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                        </div>
                     @endforeach
                 </label>
                 <span class=" font-semibold">${{ $extraServiceSubtotal }}</span>
@@ -73,6 +73,7 @@
                 <span class="text-alert-green font-semibold">
                     US${{ $travellerDiscount }}
                 </span>
+                <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
         </div>
         <div class="border-b border-base-30 my-6 "></div>
@@ -83,13 +84,14 @@
             <span class=" font-semibold text-xl">
                 US${{ $this->travellerTotalPrice }}
             </span>
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
-        <div class="border-b border-base-30 my-6 "></div>
-        <div class="flex r justify-between gap-4 ">
-            <label class="font-semibold  text-lg" for="">
-                Deposit Today:
-            </label>
-            <span class=" font-semibold ">US$ 1,200</span>
-        </div>
+        {{--        <div class="border-b border-base-30 my-6 "></div>--}}
+        {{--        <div class="flex r justify-between gap-4 ">--}}
+        {{--            <label class="font-semibold  text-lg" for="">--}}
+        {{--                Deposit Today:--}}
+        {{--            </label>--}}
+        {{--            <span class=" font-semibold ">US$ 1,200</span>--}}
+        {{--        </div>--}}
     </div>
 </div>

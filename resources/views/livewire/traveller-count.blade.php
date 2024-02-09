@@ -4,7 +4,7 @@
             <span class="max-[575px]:order-1 ">No. of Travelers<span
                         class="text-base-50"> ({{ $category->localization ?: $category->label }})</span></span>
 
-        <div class="max-[575px]:order-3 relative inline-block text-left">
+        <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">
                 <button class="font-normal hover:text-primary-100/90 text-primary-100 text-sm">
                     @if(count($groupDiscounts) > 0)
@@ -15,10 +15,10 @@
                 </button>
                 @if(count($groupDiscounts) > 0)
                     <div
-                            class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-2/4 top-[calc(100%_+_10px)] -translate-x-2/4 z-10 mt-2 w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                            class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96  rounded-2xl bg-white drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                             style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
                         <span
-                                class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-2/4 -translate-x-2/4  border-transparent border-b-white "></span>
+                                class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4  -translate-x-2/4  border-transparent border-b-white "></span>
                         <div class="py-5 px-6">
                             <div class="flex items-center justify-between">
                                 <strong class="font-medium">No. of Travellers</strong>
@@ -41,7 +41,10 @@
             </div>
 
         </div>
-        <livewire:counter-component :category-id="$category->id" :title="$category->label"/>
+        <div class="max-[575px]:order-2">
+            <livewire:counter-component :category-id="$category->id" :title="$category->label"/>
+
+        </div>
     </div>
     
 

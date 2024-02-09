@@ -241,7 +241,9 @@
 
                     <div class="flex items-center justify-between">
                         <h1 class="text-5xl">{{ $destination->name }}</h1>
-                        <select class="w-full hidden lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border-2 border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block max-w-[260px] ">
+                            <option value="A-Z">A-Z</option>
+                            <option value="A-Z">A-Z</option>
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
@@ -436,7 +438,7 @@
                             </div>
 
                         </div>
-                        <select class="w-full lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl w-full lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
