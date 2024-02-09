@@ -243,11 +243,9 @@
 
                                 </div>
                                 <div class="mt-6">
-                                    <Button type="submit"
-                                            class="py-3 px-4  w-full uppercase group    rounded border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">
-                                        Confirm
-                                        Booking
-                                    </Button>
+                                    <x-button>Confirm
+                                        Booking</x-button>
+                                   
 
                                 </div>
                             </form>

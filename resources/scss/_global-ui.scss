@@ -837,3 +837,13 @@ option[disabled]:not([value="null"]) {
 .list-leave-active {
     position: absolute;
 }
+.bg-gradient-custom {
+    background: 
+    linear-gradient(rgba(0,0,0,0), rgba(42, 133, 255, 1)),        
+    linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
+}
+.bg-gradient-custom:hover {
+    background: 
+    linear-gradient(rgba(0,0,0,0.2), rgba(42, 133, 255, 1)),        
+    linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
+}

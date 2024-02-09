@@ -87,7 +87,7 @@ Trip Details
                         @endif
                     </div>
                     <div class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                        <a href="{{ $site_url.'/'.$activity['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">View All Tours</a>
+                        <a href="{{ $site_url.'/'.$activity['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100   font-medium transition-all   bg-gradient-custom">View All Tours</a>
                     </div>
                 </div>
             </div>
@@ -125,7 +125,7 @@ Trip Details
                             {{ $activity['trips_count'] }} tours
                         </p>
                         @endif
-                        <a href="{{ $site_url.'/'.$activity['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100 bg-primary-100  font-medium transition-all  hover:bg-white hover:text-primary-100">View All Tours</a>
+                        <a href="{{ $site_url.'/'.$activity['slug'].'/discover' }}" class="inline-block rounded-lg py-[7px] px-6  group border-2 text-white border-primary-100   font-medium transition-all   bg-gradient-custom">View All Tours</a>
                     </div>
                 </div>
             </div>
