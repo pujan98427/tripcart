@@ -132,6 +132,11 @@ class Trip extends Model
         return $this->morphToMany(Gallery::class, 'galleryable');
     }
 
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
     public function defaultBufferTime(): string|false
     {
         return json_encode([

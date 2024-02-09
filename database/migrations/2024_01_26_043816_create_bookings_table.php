@@ -14,7 +14,13 @@ return new class extends Migration {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('trip_id')->constrained('trips')->cascadeOnDelete();
+            $table->string('slug')->unique();
+            $table->unsignedDecimal('subtotal', 11, 0);
+            $table->unsignedDecimal('discount', 11, 0);
             $table->double('amount');
+            $table->dateTime('starts_at');
+            $table->boolean('is_payment_settled');
             $table->timestamps();
         });
     }

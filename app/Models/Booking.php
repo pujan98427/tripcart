@@ -11,7 +11,17 @@ class Booking extends Model
 {
     protected $fillable = [
         'user_id',
+        'trip_id',
+        'slug',
+        'subtotal',
+        'discount',
         'amount',
+        'starts_at',
+        'is_payment_settled'
+    ];
+
+    protected $casts = [
+        'starts_at' => 'datetime'
     ];
 
     public function completedPayment(): HasOne
