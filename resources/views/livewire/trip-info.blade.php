@@ -28,8 +28,12 @@
             <p class="text-base-50 text-sm">{{$tripInfo['name']}}</p>
             @if (is_array($tripInfo['value']))
             <span class="text-base-100 block font-semibold mt-0.5">
-                @foreach ($tripInfo['value'] as $item)
-                <a class="hover:text-primary-100 inline-block outline-none" href="">{{$item}}</a>
+                @foreach ($tripInfo['value'] as $index=>$item)
+                @if ($tripInfo['name']=='Destination' || $tripInfo['name']=='Activities')
+                    <a class="hover:text-primary-100 inline-block outline-none" href="{{ $tripInfo['link'][$index] }}">{{$item}}</a>
+                @else
+                    {{ $item }}
+                @endif
                 @if (!$loop->last)
                 @if ($tripInfo['name']=='Age Range' || $tripInfo['name']=='Group Size')
                 -
