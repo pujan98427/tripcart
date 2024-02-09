@@ -1,4 +1,9 @@
 <div class="">
+    @php
+        $path = public_path('js/nationalities.json');
+        $nationalities = File::get($path);
+        $_nationalities = json_decode($nationalities, true);
+    @endphp
     @foreach ($this->detailGroup as $key=>$group)
         @for ($i = 1; $i <= $group; $i++)
             <div>
@@ -42,7 +47,11 @@
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
 
-                            <x-input class="text-base-100" placeholder='Nationality' type="text" />
+                            <select id="countrySelect" class=" sass-ui text-sm border-2 h-14 border-base-30 pl-4 py-2 pr-8 w-full rounded-xl" >
+                                @foreach($_nationalities as $nationality)
+                                    <option>{{$nationality}}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
