@@ -73,6 +73,7 @@
                 <span class="text-alert-green font-semibold">
                     US${{ $travellerDiscount }}
                 </span>
+                <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
         </div>
         <div class="border-b border-base-30 my-6 "></div>
@@ -83,6 +84,7 @@
             <span class=" font-semibold text-xl">
                 US${{ $this->travellerTotalPrice }}
             </span>
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
         {{--        <div class="border-b border-base-30 my-6 "></div>--}}
         {{--        <div class="flex r justify-between gap-4 ">--}}
