@@ -46,7 +46,7 @@ class CheckoutController extends Controller
         }
         $extraServices = ExtraService::query()
             ->with('extra_service_items')
-            ->has('extra_service_items','>','0')
+            ->has('extra_service_items', '>', '0')
             ->where('user_id', $trip->user_id)
             ->get();
         $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
@@ -80,7 +80,13 @@ class CheckoutController extends Controller
     public function store(string $domain, Request $request)
     {
         if ($request->get('payment_type') === null || $request->get('amount') === null) {
-            return redirect()->to(route('checkout', ['account' => $domain]));
+            return redirect()->to(route('checkout', [
+                'account' => $domain,
+                'trip' => $request->query('trip'),
+                'reference' => $request->query('reference'),
+                'on' => $request->query('on'),
+                'utm_referrer' => 'self_checkout'
+            ]));
         }
 
         // Remove this code after booking has been created in frontend
