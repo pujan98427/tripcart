@@ -243,7 +243,7 @@
 
                                 </div>
                                 <div class="mt-6">
-                                    <x-button>Confirm
+                                    <x-button class="py-3 w-full px-4">Confirm
                                         Booking</x-button>
                                    
 
