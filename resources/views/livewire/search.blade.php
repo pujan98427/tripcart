@@ -1,6 +1,5 @@
 @assets
-<link rel="stylesheet" href="{{ secure_asset('css/om-javascript-range-slider.css') }}" />
-<link rel="stylesheet" href="{{ secure_asset('css/om-javascript-range-slider-custom.css') }}" />
+<link rel="stylesheet" href="{{ secure_asset('noUiSlider/dist/nouislider.css') }}" />
 @endassets
 
 {{--@extends('layouts.master')--}}
@@ -17,6 +16,7 @@
             {{--                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />--}}
             {{--            @endif--}}
         </div>
+
         <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
             <div class="mt-6  flex flex-col lg:flex-row gap-10 ">
                 <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
@@ -26,7 +26,7 @@
                                 Sort & Filter
                             </h2>
                             <div>
-                                <button wire:click="clearFilter()"
+                                <button onclick="clearFilters()"
                                         class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
                                     Clear all
                                 </button>
@@ -40,18 +40,14 @@
                                 <x-svgs.ChevronDownSvg />
                             </span>
                             </div>
-                            <div
-                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
-                                style="max-height: max-content;">
+                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                 style="max-height: max-content;">
                                 <div class="mt-4">
-                                    <input type="range" id="duration" class="w-full" name="duration" multiple
-                                           min="{{ $this->durations->first() }}"
-                                           max="{{ $this->durations->last() }}" value="{{ $this->durations->first() }}"
-                                           step="10" />
+                                    <div id="durationSlider" wire:ignore></div>
 
                                     <div class=" flex gap-1 items-center justify-between mt-3">
-                                        <x-input />
-                                        <x-input />
+                                        {{--                                        <x-input />--}}
+                                        {{--                                        <x-input />--}}
                                     </div>
 
                                 </div>
@@ -68,15 +64,13 @@
                             </span>
                             </div>
                             <div
-                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 style="max-height: max-content;">
                                 <div class="mt-4">
-                                    <input type="range" id="price" class="w-full" name="price" multiple min="0"
-                                           max="100"
-                                           value="20" step="10" />
-                                    <div class=" flex gap-1 items-center justify-between mt-3">
-                                        <x-input />
-                                        <x-input />
+                                    <div id="priceSlider" wire:ignore></div>
+                                    <div class="flex gap-1 items-center justify-between mt-3">
+                                        {{--                                        <x-input />--}}
+                                        {{--                                        <x-input />--}}
                                     </div>
                                 </div>
                             </div>
@@ -223,21 +217,23 @@
                 </div>
                 <div class="">
                     <div class="max-[1024px]:px-4 ">
-
                         <div class="flex items-center justify-between">
                             <h1 class="text-5xl">{{ $title }}</h1>
-                            <select wire:change="setSorting($event.target.value)"
-                                    class="w-full hidden lg:block max-w-[260px]">
-                                <option value="name,asc" {{ $sorting === "created_at,desc" ? 'selected' : '' }}>
-                                    Latest
-                                </option>
-                                <option value="name,asc" {{ $sorting === "name,asc" ? 'selected' : '' }}>
-                                    A-Z
-                                </option>
-                                <option value="name,desc" {{ $sorting === "name,desc" ? 'selected' : '' }}>
-                                    Z-A
-                                </option>
-                            </select>
+                            @if ($trips->total() > 0)
+                                <select wire:change="setSorting($event.target.value)"
+                                        class="w-full hidden lg:block max-w-[260px]">
+                                    <option
+                                        value="created_at,desc" {{ $sorting === "created_at,desc" ? 'selected' : '' }}>
+                                        Latest
+                                    </option>
+                                    <option value="name,asc" {{ $sorting === "name,asc" ? 'selected' : '' }}>
+                                        A-Z
+                                    </option>
+                                    <option value="name,desc" {{ $sorting === "name,desc" ? 'selected' : '' }}>
+                                        Z-A
+                                    </option>
+                                </select>
+                            @endif
                         </div>
                         {{--                        <x-editor-description :content="$destination->description" />--}}
                         <div class="border-b border-base-20 mt-6"></div>
@@ -253,14 +249,14 @@
                                     <div class="max-w-md w-screen pointer-events-auto ">
                                         <div class="bg-white py-9 px-5 shadow-xl">
                                             <div class="flex items-center justify-between">
-                                                <button class="text-base-50 remove-mobile-filter hover:text-base-100">
+                                                <button
+                                                    class="text-base-50 remove-mobile-filter hover:text-base-100">
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
                                                 <button
                                                     class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
-                                                    Clear
-                                                    all
+                                                    Clear all
                                                 </button>
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
@@ -276,7 +272,8 @@
                                                     class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
                                                     style="max-height: max-content;">
                                                     <div class="mt-4">
-                                                        <input type="range" id="duration" class="w-full" name="duration"
+                                                        <input type="range" id="duration" class="w-full"
+                                                               name="duration"
                                                                multiple
                                                                min="{{ $this->durations->first() }}"
                                                                max=" {{ $this->durations->last() }}" value="20"
@@ -353,7 +350,8 @@
                                                                         <div class="pl-3">
                                                                             <div
                                                                                 class="flex items-center justify-between">
-                                                                                <div class="inline-flex items-center">
+                                                                                <div
+                                                                                    class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
                                                                     <input class="hidden simple-checkbox"
                                                                            type="checkbox"
@@ -457,130 +455,136 @@
                     </div>
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                         <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }} trips found</p>
-                        <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
-                            @foreach ($trips as $trip)
-                                <div class="bg-white" v-for="items in 3">
-                                    <div class="px-6 ">
-                                        <div class="flex md:flex-row flex-col gap-6">
-                                            <figure class="relative z-10">
-                                                @if ($trip->defaultImage)
-                                                    <img class="rounded-2xl "
-                                                         src="{{ Storage::url( DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR .$trip->defaultImage->image->image) }}"
-                                                         width="321"
-                                                         height="250"
-                                                         alt="">
-                                                @else
-                                                    <img class="rounded-2xl " src="https://placehold.co/321x250" alt="">
-                                                @endif
-                                                <span
-                                                    class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">15%
-                                            OFF TODAY</span>
-                                            </figure>
-                                            <div class="md:max-w-[340px]">
-                                                <h3 class="text-3xl">{{ $trip->name }}</h3>
-                                                <div class="flex gap-2 items-center mt-2">
-                                                    <strong class="text-lg font-semibold">4.9</strong>
-                                                    <span class="inline-block text-[#FBB040]">
+                        @if ($trips->total() > 0)
+                            <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
+                                @foreach($trips as $trip)
+                                    <div class="bg-white" v-for="items in 3">
+                                        <div class="px-6 ">
+                                            <div class="flex md:flex-row flex-col gap-6">
+                                                <figure class="relative z-10">
+                                                    @if ($trip->defaultImage)
+                                                        <img class="rounded-2xl "
+                                                             src="{{ Storage::url( DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR .$trip->defaultImage->image->image) }}"
+                                                             width="321"
+                                                             height="250"
+                                                             alt="">
+                                                    @else
+                                                        <img class="rounded-2xl " src="https://placehold.co/321x250"
+                                                             alt="">
+                                                    @endif
+                                                    @if ($trip->defaultPrice !== null)
+                                                        <span
+                                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
+
+                                                       <span
+                                                           x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
+                                                       </span>%
+
+                                                    OFF TODAY</span>
+                                                    @endif
+                                                </figure>
+                                                <div class="md:max-w-[340px]">
+                                                    <h3 class="text-3xl">{{ $trip->name }}</h3>
+                                                    <div class="flex gap-2 items-center mt-2">
+                                                        <strong class="text-lg font-semibold">4.9</strong>
+                                                        <span class="inline-block text-[#FBB040]">
                                                 <StarSvg />
                                             </span>
-                                                    <span>(12 reviews)</span>
-                                                </div>
-                                                <p class="mt-2">Highly recommended Everest Base Camp Trek via Gokyo
-                                                    Ri
-                                                    - 12
-                                                    days...</p>
-                                                <div class="space-y-2 mt-4">
-                                                    <div class="flex justify-between text-sm">
-                                                        <strong
-                                                            class="font-semibold flex-[0_0_110px] ">Destination:</strong>
-                                                        <span>Makalu Region, Nepal</span>
+                                                        <span>(12 reviews)</span>
                                                     </div>
-                                                    <div class="flex justify-between text-sm">
-                                                        <strong
-                                                            class="font-semibold flex-[0_0_110px] ">Activities:</strong>
-                                                        <span>
+                                                    <p class="mt-2">Highly recommended Everest Base Camp Trek via Gokyo
+                                                        Ri
+                                                        - 12
+                                                        days...</p>
+                                                    <div class="space-y-2 mt-4">
+                                                        <div class="flex justify-between text-sm">
+                                                            <strong
+                                                                class="font-semibold flex-[0_0_110px] ">Destination:</strong>
+                                                            <span>{{ $trip->destinations->pluck('name')->implode(', ') }}</span>
+                                                        </div>
+                                                        <div class="flex justify-between text-sm">
+                                                            <strong
+                                                                class="font-semibold flex-[0_0_110px] ">Activities:</strong>
+                                                            <span>
                                                             {{ $trip->activities->pluck('name')->implode(', ') }}
                                                             <button class="text-primary-100 font-normal">
                                                                 +3 more
                                                             </button>
                                                         </span>
-                                                    </div>
-                                                    <div class="flex justify-between text-sm">
-                                                        <strong
-                                                            class="font-semibold flex-[0_0_110px] ">Difficulty:
-                                                        </strong>
-                                                        <span>{{ $trip->difficultyLevel->title }} </span>
-                                                    </div>
-                                                    <div class="flex justify-between text-sm">
-                                                        <strong class="font-semibold flex-[0_0_110px] ">Age
-                                                            Range:</strong>
-                                                        <span>{{ implode(' - ', $trip->age_range) }} years </span>
-                                                    </div>
+                                                        </div>
+                                                        <div class="flex justify-between text-sm">
+                                                            <strong
+                                                                class="font-semibold flex-[0_0_110px] ">Difficulty:
+                                                            </strong>
+                                                            <span>{{ $trip->difficultyLevel->title }} </span>
+                                                        </div>
+                                                        <div class="flex justify-between text-sm">
+                                                            <strong class="font-semibold flex-[0_0_110px] ">Age
+                                                                Range:</strong>
+                                                            <span>{{ implode(' - ', $trip->age_range) }} years </span>
+                                                        </div>
 
-                                                </div>
-                                            </div>
-                                            <div class="">
-                                                <div class="flex justify-between gap-8">
-                                                    <div class="  ">
-                                                        <p>Price/day</p>
-                                                        <strong class=" ">
-                                                            @if ($trip->adultPrice !== null)
-                                                                ${{ $trip->adultPrice->selling_price/$trip->duration_value_day }}
-                                                            @endif
-                                                        </strong>
-                                                        <p class="mt-2">Days</p>
-                                                        <strong class="font-semibold">
-                                                            {{ $trip->duration_value_day }}
-                                                        </strong>
-                                                    </div>
-                                                    <div class="">
-                                                        <p class="  ">From
-                                                            <del class="text-[#DE2D2D]">
-                                                                @if ($trip->adultPrice !== null)
-                                                                    ${{ $trip->adultPrice->crossed_price }}
-                                                                @endif
-                                                            </del>
-                                                        </p>
-                                                        <strong class="text-2xl ">USD
-                                                            @if ($trip->adultPrice !== null)
-                                                                ${{ $trip->adultPrice->selling_price }}
-                                                            @endif
-                                                        </strong>
-                                                        <p>
-                                                            You save
-                                                            @if ($trip->adultPrice !== null)
-                                                                ${{ $trip->adultPrice->selling_price - $trip->adultPrice->crossed_price }}
-                                                            @endif
-                                                        </p>
                                                     </div>
                                                 </div>
-                                                <Button class="mt-4 w-full py-2.5">View Details</Button>
                                                 <div class="">
-                                                    <p class="text-sm mt-2">Next Departures</p>
-                                                    <ul class="list-none mt-1 text-sm">
-                                                        <li class=" flex items-center gap-1.5" v-for="items in 2">
+                                                    <div class="flex justify-between gap-8">
+                                                        <div class="  ">
+                                                            <p>Price/day</p>
+                                                            <strong class=" ">
+                                                                @if ($trip->defaultPrice !== null)
+                                                                    ${{ ceil($trip->defaultPrice->selling_price/$trip->duration_value_day) }}
+                                                                @endif
+                                                            </strong>
+                                                            <p class="mt-2">Days</p>
+                                                            <strong class="font-semibold">
+                                                                {{ $trip->duration_value_day }}
+                                                            </strong>
+                                                        </div>
+                                                        <div class="">
+                                                            <p class="  ">From
+                                                                <del class="text-[#DE2D2D]">
+                                                                    @if ($trip->defaultPrice !== null)
+                                                                        ${{ $trip->defaultPrice->crossed_price }}
+                                                                    @endif
+                                                                </del>
+                                                            </p>
+                                                            <strong class="text-2xl ">USD
+                                                                @if ($trip->defaultPrice !== null)
+                                                                    ${{ $trip->defaultPrice->selling_price }}
+                                                                @endif
+                                                            </strong>
+                                                            <p>
+                                                                You save
+                                                                @if ($trip->defaultPrice !== null)
+                                                                    ${{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price  }}
+                                                                @endif
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <Button class="mt-4 w-full py-2.5">View Details</Button>
+                                                    <div class="">
+                                                        <p class="text-sm mt-2">Next Departures</p>
+                                                        <ul class="list-none mt-1 text-sm">
+                                                            <li class=" flex items-center gap-1.5" v-for="items in 2">
                                                     <span class="text-[#58C27D]">
                                                         <CheckedSmallSvg />
                                                     </span> 02 Jan (10 seats available)
-                                                        </li>
-                                                    </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
+                                        @if (!$loop->last)
+                                            <div class="border-dashed border-b border-base-30 mt-6"></div>
+                                        @endif
                                     </div>
-                                    @if (!$loop->last)
-                                        <div class="border-dashed border-b border-base-30 mt-6"></div>
-                                    @endif
-                                </div>
-                            @endforeach
-                        </div>
-                        <div>
-                            {{ $trips->onEachSide(2)->links() }}
-                        </div>
-                        <div class="mt-8">
-                            <Pagination v-if="paginationDummyLinks[0] < paginationDummyLinks[1]
-                            " :meta="paginationDummyLinks[0]" :links="paginationDummyLinks[1]" />
-                        </div>
+                                @endforeach
+                            </div>
+                            <div class=" mt-8">
+                                {{ $trips->onEachSide(2)->links() }}
+                            </div>
+                        @endif
                     </div>
                 </div>
 
@@ -592,8 +596,7 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ secure_asset('js/om-javascript-range-slider.js') }}"></script>
-
+    <script src="{{ secure_asset('noUiSlider/dist/nouislider.js') }}"></script>
     <script>
         const filter = {
             init: function() {
@@ -643,10 +646,63 @@
 
         filter.init();
         filter.handleFilter();
-        OmRangeSlider.init({
-            min: 0,
-            max: 100,
-            unit: ' Pcs.'
+
+        // Duration noUiSlider
+        const durationSlider = document.getElementById('durationSlider');
+        noUiSlider.create(durationSlider, {
+            start: [{{ $durations->first() }}, {{ $durations->last() }}],
+            step: 1,
+            connect: true,
+            tooltips: {
+                to: function(value) {
+                    return parseInt(value);
+                }
+            },
+            range: {
+                'min': {{ $durations->first() }},
+                'max': {{ $durations->last() }}
+            }
         });
+
+        durationSlider.noUiSlider.on('set', setFilterDurations);
+
+        function setFilterDurations(values, handle, unencoded, tap, positions, noUiSlider) {
+            Livewire.dispatch('set-filter-durations', { filterDurations: values });
+        }
+
+        // Price noUiSlider
+        const priceSlider = document.getElementById('priceSlider');
+        noUiSlider.create(priceSlider, {
+            start: [{{ $minPrice }}, {{ $maxPrice }}],
+            step: 50,
+            connect: true,
+            tooltips: {
+                to: function(value) {
+                    return parseInt(value);
+                }
+            },
+            range: {
+                'min': {{ $minPrice }},
+                'max': {{ $maxPrice }}
+            }
+        });
+
+        priceSlider.noUiSlider.on('set', setFilterPrices);
+
+        function setFilterPrices(values, handle, unencoded, tap, positions, noUiSlider) {
+            Livewire.dispatch('set-filter-prices', { filterPrices: values });
+        }
+
+        function calculateSavingPercentage(firstPrice, SecondPrice) {
+            return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+        }
+
+        function clearFilters() {
+            durationSlider.noUiSlider.reset();
+            priceSlider.noUiSlider.reset();
+            Livewire.dispatch('clear-filters');
+
+        }
+
     </script>
 @endpush

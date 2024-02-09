@@ -7,23 +7,32 @@ use App\Models\DifficultyLevel;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
+use App\Models\TripPrice;
 use Illuminate\Support\Facades\Route;
+use Livewire\Attributes\On;
 use Livewire\Component;
+use Livewire\WithoutUrlPagination;
 use Livewire\WithPagination;
 
 class Search extends Component
 {
-    use WithPagination;
+    use WithPagination, WithoutUrlPagination;
 
+    public $title = "Search";
     public $destinations = [];
     public $activities = [];
     public $difficultyLevels = [];
     public $durations = [];
+    public $minPrice = null;
+    public $maxPrice = null;
 
     public $filterDestinations = [];
     public $filterActivities = [];
     public $filterDifficultyLevels = [];
-    public $title = "Search";
+    public $filterDurations = [];
+    public $filterStartDuration = null;
+    public $filterEndDuration = null;
+    public $filterPrices = [];
 
     #[Session]
     public $account;
@@ -68,13 +77,32 @@ class Search extends Component
 
         $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
 
-        $this->applySearch();
+        $prices = TripPrice::whereHas(
+            'Trip',
+            function ($query) use ($agency) {
+                $query->whereUserId($agency->user->id);
+                $query->where('is_active', true);
+            }
+
+        )
+            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+            ->where('is_default', true)
+            ->first();
+
+        $this->minPrice = $prices->minPrice;
+        $this->maxPrice = $prices->maxPrice;
+    }
+
+    #[Layout('layouts.app')]
+    public function render()
+    {
+        return view('livewire.search', ['trips' => $this->applySearch()]);
     }
 
     private function applySearch()
     {
         return Trip::query()
-            ->with(['destinations', 'activities', 'difficultyLevel', 'adultPrice', 'defaultImage.image'])
+            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'defaultImage.image'])
             ->where('user_id', $this->userId)
             ->where('is_active', true)
             ->when(!empty($this->filterDestinations), function ($query) {
@@ -90,14 +118,16 @@ class Search extends Component
             ->when(!empty($this->filterDifficultyLevels), function ($query) {
                 $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels);
             })
+            ->when(!empty($this->filterDurations), function ($query) {
+                $query->whereBetween('duration_value_day', $this->filterDurations);
+            })
+            ->when(!empty($this->filterPrices), function ($query) {
+                $query->whereHas('defaultPrice', function ($q) {
+                    $q->whereBetween('selling_price', $this->filterPrices);
+                });
+            })
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(2);
-    }
-
-    #[Layout('layouts.app')]
-    public function render()
-    {
-        return view('livewire.search', ['trips' => $this->applySearch()]);
     }
 
     public function hydrate()
@@ -118,13 +148,18 @@ class Search extends Component
         $this->applySearch();
     }
 
-    public function clearFilter(): void
+    #[On('clear-filters')]
+    public function clearFilters(): void
     {
         $this->reset('filterDestinations');
         $this->reset('filterActivities');
         $this->reset('filterDifficultyLevels');
         $this->reset('sortField');
         $this->reset('sortDirection');
+        $this->reset('filterDurations');
+        $this->reset('filterPrices');
+        $this->reset('minPrice');
+        $this->reset('maxPrice');
         $this->resetPage();
         $this->applySearch();
     }
@@ -133,5 +168,20 @@ class Search extends Component
     {
         $this->resetPage();
         [$this->sortField, $this->sortDirection] = explode(',', $sortData);
+    }
+
+    #[On('set-filter-durations')]
+    public function setFilterDurations($filterDurations)
+    {
+        $this->resetPage();
+        $this->filterDurations = $filterDurations;
+    }
+
+    #[On('set-filter-prices')]
+    public function setFilterPrices($filterPrices)
+    {
+        $this->resetPage();
+        $filterPrices = array_map('intval', $filterPrices);
+        $this->filterPrices = $filterPrices;
     }
 }

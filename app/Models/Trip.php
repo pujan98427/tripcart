@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\PriceCategoryEnum;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -108,11 +107,9 @@ class Trip extends Model
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
 
-    public function adultPrice(): HasOne
+    public function defaultPrice(): HasOne
     {
-        return $this->hasOne(TripPrice::class)->whereHas('TripPriceCategory', function ($query) {
-            $query->where('slug', PriceCategoryEnum::ADULT);
-        });
+        return $this->hasOne(TripPrice::class)->where('is_default', true);
     }
 
     public function dates(): HasMany
@@ -124,12 +121,6 @@ class Trip extends Model
     {
         return $this->belongsTo(DifficultyLevel::class);
     }
-
-//    public function defaultImage()
-//    {
-//        dd($this->galleryableOne());
-//        return $this->galleryableOne()->image;
-//    }
 
     public function defaultImage(): MorphOne
     {
