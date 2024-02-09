@@ -1,7 +1,54 @@
 @assets
-<link rel="stylesheet" href="{{ secure_asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
 @endassets
+<style>
+    .noUi-target{
+        --range-height: 8px;
+        --range-radius: 4px;
+        --inner-bg: #E5E5E5;
+        --slider-handle-height: 24px;
+        --slider-handle-width: 24px;
+        --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+        --slider-handle-border: 1.5px solid var(--primary-color, #2A85FF);
+    }
+    .noUi-target{
+        border-radius: var(--range-radius);
+        background: var(--inner-bg);
+        border: 0;
+    }
+    .noUi-horizontal .noUi-handle{
+        top: -9px;
+    }
+    .noUi-horizontal,
+    .noUi-connects{
+        height: var(--range-height);
+    }
+    .noUi-connect {
+        background: var(--primary-color, #2A85FF);
+        border-radius: var(--range-radius);
+    }
+    .noUi-target
 
+    .noUi-handle:after,
+    .noUi-handle:before {
+        display: none;
+    }
+  
+    .noUi-handle {
+        cursor: grab;
+        background: var(--slider-handle-bg, #fff) !important;
+        border: var(--slider-handle-border, 0) !important;
+        border-radius: 9999px;
+        height: var(--slider-handle-height, 16px) !important;
+        /* right: calc(var(--slider-handle-width, 16px)/2*-1);
+        top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+        width: var(--slider-handle-width, 16px) !important;
+    }
+    .noUi-handle .noUi-active{
+        cursor: grabbing;
+    }
+
+</style>
 {{--@extends('layouts.master')--}}
 @section('title')
     {{ $title }}
@@ -221,7 +268,7 @@
                             <h1 class="text-5xl">{{ $title }}</h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)"
-                                        class="w-full hidden lg:block max-w-[260px]">
+                                        class="sass-ui text-sm border-2 border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
                                     <option
                                         value="created_at,desc" {{ $sorting === "created_at,desc" ? 'selected' : '' }}>
                                         Latest
@@ -448,7 +495,7 @@
                                 </div>
 
                             </div>
-                            <select class="w-full lg:block max-w-[260px]">
+                            <select class="sass-ui text-sm border-2 border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block max-w-[260px] ">
                                 <option value="A-Z">A-Z</option>
                             </select>
                         </div>
@@ -596,7 +643,7 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ secure_asset('noUiSlider/dist/nouislider.js') }}"></script>
+    <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
     <script>
         const filter = {
             init: function() {
