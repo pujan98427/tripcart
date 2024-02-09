@@ -5,7 +5,7 @@ import TripAside from '@/pages/Trips/nav/TripAside.vue';
 import { useTripStore } from '@/store/useTripStore';
 import axios from 'axios';
 import { computed, ref } from 'vue';
-import { onBeforeRouteLeave, useRouter } from 'vue-router';
+import { useRouter } from 'vue-router';
 import TripDateSetting from './TripDateSetting.vue';
 import TripFaqSetting from './TripFaqSetting.vue';
 import TripGeneralSetting from './TripGeneralSetting.vue';
@@ -64,29 +64,29 @@ function showNextComponent(menu: string) {
     }
 }
 
-onBeforeRouteLeave((to, from, next) => {
-    if (to.name === '402') {
-        useTrip.$reset();
-        next();
-    } else {
-        if (useTrip.isTripSaved) {
-            next();
-            useTrip.$reset();
-        } else {
-            const commandDelete = window.confirm(
-                'The trip has not been saved. Are you sure you want to discard it?',
-            );
-            if (commandDelete) {
-                axios.delete(`/api/v1/trip/${useTrip.getOldSlug}`);
-                next();
-                useTrip.$reset();
-            } else {
-                next(false);
-            }
-        }
-    }
-    return;
-});
+// onBeforeRouteLeave((to, from, next) => {
+//     if (to.name === '402') {
+//         useTrip.$reset();
+//         next();
+//     } else {
+//         if (useTrip.isTripSaved) {
+//             next();
+//             useTrip.$reset();
+//         } else {
+//             const commandDelete = window.confirm(
+//                 'The trip has not been saved. Are you sure you want to discard it?',
+//             );
+//             if (commandDelete) {
+//                 axios.delete(`/api/v1/trip/${useTrip.getOldSlug}`);
+//                 next();
+//                 useTrip.$reset();
+//             } else {
+//                 next(false);
+//             }
+//         }
+//     }
+//     return;
+// });
 const goBack = (): void => {
     router.push({ name: 'trips-list' });
 };
@@ -119,11 +119,11 @@ const goBack = (): void => {
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
-                    > <component
-                                :is="customizeField"
-                                @saved="showNextComponent"
-                            ></component>
-                     
+                    >
+                        <component
+                            :is="customizeField"
+                            @saved="showNextComponent"
+                        ></component>
                     </div>
                 </div>
             </section>
