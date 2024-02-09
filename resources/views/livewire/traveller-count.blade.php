@@ -4,7 +4,7 @@
             <span class="max-[575px]:order-1 ">No. of Travelers<span
                         class="text-base-50"> ({{ $category->localization ?: $category->label }})</span></span>
 
-        <div class="max-[575px]:order-3 relative inline-block text-left">
+        <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">
                 <button class="font-normal hover:text-primary-100/90 text-primary-100 text-sm">
                     @if(count($groupDiscounts) > 0)
@@ -41,7 +41,10 @@
             </div>
 
         </div>
-        <livewire:counter-component :category-id="$category->id" :title="$category->label"/>
+        <div class="max-[575px]:order-2">
+            <livewire:counter-component :category-id="$category->id" :title="$category->label"/>
+
+        </div>
     </div>
     
 
