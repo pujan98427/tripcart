@@ -19,10 +19,9 @@
                 <x-editor-description :content="$description" />
                 <div>
                     <div class="relative">
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2   ">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2  overflow-hidden ">
                                 @foreach ($images as $image)
                                 <figure class=" relative group   max-h-[150px] " wire:click="toggleGallery">
-
                                     <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
                                         srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
                                         800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}"

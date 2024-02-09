@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\Agency;
+use App\Models\DifficultyLevel;
+use App\Models\Trip;
+use App\Models\TripActivity;
+use App\Models\TripDestination;
+use App\Models\TripPrice;
+use Illuminate\Support\Facades\Route;
+use Livewire\Attributes\On;
+use Livewire\Component;
+use Livewire\WithoutUrlPagination;
+use Livewire\WithPagination;
+
+class Search extends Component
+{
+    use WithPagination, WithoutUrlPagination;
+
+    public $title = "Search";
+    public $destinations = [];
+    public $activities = [];
+    public $difficultyLevels = [];
+    public $durations = [];
+    public $minPrice = null;
+    public $maxPrice = null;
+
+    public $filterDestinations = [];
+    public $filterActivities = [];
+    public $filterDifficultyLevels = [];
+    public $filterDurations = [];
+    public $filterStartDuration = null;
+    public $filterEndDuration = null;
+    public $filterPrices = [];
+
+    #[Session]
+    public $account;
+
+    public $userId;
+
+    public $sortField = 'created_at';
+    public $sortDirection = 'desc';
+    public $sorting = 'created_at,desc';
+
+
+    public function mount(): void
+    {
+        if (!isset($this->account)) {
+            $this->account = Route::current()->parameter('account');
+        }
+
+        $agency = Agency::where('domain', $this->account)->first();
+        $this->userId = $agency->user->id;
+
+        $this->destinations = TripDestination::whereUserId($agency->user->id)
+            ->where('parent_id', null)
+            ->with([
+                    'childDestinations' => function ($query) {
+                        $query->withCount('trips');
+                    }
+                ]
+            )
+            ->withCount('trips')
+            ->get()->sortByDesc('created_by');
+
+        $this->durations = Trip::whereUserId($agency->user->id)
+            ->where('duration_value_day', '<>', null)
+            ->where('is_active', true)
+            ->select('duration_value_day')
+            ->orderBy('duration_value_day')
+            ->groupBy('duration_value_day')
+            ->get()
+            ->pluck('duration_value_day');
+
+        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
+
+        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
+
+        $prices = TripPrice::whereHas(
+            'Trip',
+            function ($query) use ($agency) {
+                $query->whereUserId($agency->user->id);
+                $query->where('is_active', true);
+            }
+
+        )
+            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+            ->where('is_default', true)
+            ->first();
+
+        $this->minPrice = $prices->minPrice;
+        $this->maxPrice = $prices->maxPrice;
+    }
+
+    #[Layout('layouts.app')]
+    public function render()
+    {
+        return view('livewire.search', ['trips' => $this->applySearch()]);
+    }
+
+    private function applySearch()
+    {
+        return Trip::query()
+            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'defaultImage.image'])
+            ->where('user_id', $this->userId)
+            ->where('is_active', true)
+            ->when(!empty($this->filterDestinations), function ($query) {
+                $query->whereHas('destinations', function ($q) {
+                    $q->whereIn('trip_destination_id', $this->filterDestinations);
+                });
+            })
+            ->when(!empty($this->filterActivities), function ($query) {
+                $query->whereHas('activities', function ($q) {
+                    $q->whereIn('trip_activity_id', $this->filterActivities);
+                });
+            })
+            ->when(!empty($this->filterDifficultyLevels), function ($query) {
+                $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels);
+            })
+            ->when(!empty($this->filterDurations), function ($query) {
+                $query->whereBetween('duration_value_day', $this->filterDurations);
+            })
+            ->when(!empty($this->filterPrices), function ($query) {
+                $query->whereHas('defaultPrice', function ($q) {
+                    $q->whereBetween('selling_price', $this->filterPrices);
+                });
+            })
+            ->orderBy($this->sortField, $this->sortDirection)
+            ->paginate(2);
+    }
+
+    public function hydrate()
+    {
+        $this->destinations->loadCount('trips');
+        foreach ($this->destinations as $destination) {
+            $destination->childDestinations->loadCount('trips');
+        }
+
+        $this->activities->loadCount('trips');
+
+        $this->difficultyLevels->loadCount('trips');
+    }
+
+    public function updated()
+    {
+        $this->resetPage();
+        $this->applySearch();
+    }
+
+    #[On('clear-filters')]
+    public function clearFilters(): void
+    {
+        $this->reset('filterDestinations');
+        $this->reset('filterActivities');
+        $this->reset('filterDifficultyLevels');
+        $this->reset('sortField');
+        $this->reset('sortDirection');
+        $this->reset('filterDurations');
+        $this->reset('filterPrices');
+        $this->reset('minPrice');
+        $this->reset('maxPrice');
+        $this->resetPage();
+        $this->applySearch();
+    }
+
+    public function setSorting($sortData): void
+    {
+        $this->resetPage();
+        [$this->sortField, $this->sortDirection] = explode(',', $sortData);
+    }
+
+    #[On('set-filter-durations')]
+    public function setFilterDurations($filterDurations)
+    {
+        $this->resetPage();
+        $this->filterDurations = $filterDurations;
+    }
+
+    #[On('set-filter-prices')]
+    public function setFilterPrices($filterPrices)
+    {
+        $this->resetPage();
+        $filterPrices = array_map('intval', $filterPrices);
+        $this->filterPrices = $filterPrices;
+    }
+}

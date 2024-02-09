@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ asset('css/om-javascript-range-slider.css') }}" />
+<link rel="stylesheet" href="{{ secure_asset('css/om-javascript-range-slider.css') }}" />
 <style>
     .om-sliderrange-range {
         --range-height: 8px;
@@ -66,14 +66,18 @@
             <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
                 <div class=" rounded-[32px] px-6 py-8 border border-base-20 shadow-6  sticky top-3">
                     <div class="flex justify-between items-center">
+
                         <h2 class="text-2xl">
                             Sort & Filter
                         </h2>
-                        <button
-                            class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Clear
-                            all</button>
+                        <div>
+                            <button wire:click="test"
+                                class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Clear
+                                all</button>
+                        </div>
 
                     </div>
+                    <livewire:todo-list wire:click="add"/>
                     <div class="border-b border-base-30 my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
@@ -281,16 +285,16 @@
                                                 <div class="mt-4">
                                                     <input type="range" id="duration" class="w-full" name="duration" multiple
                                                         min="0" max="100" value="20" step="10" />
-        
+
                                                     <div class=" flex gap-1 items-center justify-between mt-3">
                                                         <x-input />
                                                         <x-input />
                                                     </div>
-        
+
                                                 </div>
                                             </div>
-        
-        
+
+
                                         </div>
                                         <div class="border-b border-base-30 my-6"></div>
                                         <div class="active">
@@ -311,8 +315,8 @@
                                                     </div>
                                                 </div>
                                             </div>
-        
-        
+
+
                                         </div>
                                         <div class="border-b border-base-30 my-6"></div>
                                         <div class="active">
@@ -325,7 +329,7 @@
                                             <div
                                                 class="overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
                                                 <div class="mt-4 space-y-6 ">
-        
+
                                                     @if (count($destinations))
                                                     @foreach ($destinations['root'] as $destination_filter)
                                                     <div class="flex items-center justify-between">
@@ -544,7 +548,7 @@
 
 @endsection
 @push('scripts')
-<script src="{{ asset('js/om-javascript-range-slider.js') }}"></script>
+<script src="{{ secure_asset('js/om-javascript-range-slider.js') }}"></script>
 
 <script>
     const filter ={
@@ -575,7 +579,7 @@
             filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
             let filterContentHeight = filterContentWrapper.dataset.clientHeight;
             filterContentWrapper.style.height = filterContentHeight;
-              
+
             filterToggle.addEventListener('click', ()=>{
                 const parentElement = filterToggle.parentElement;
                 const filterContentWrapper = filterToggle.nextElementSibling;
@@ -588,15 +592,14 @@
                 filterContentWrapper.style.maxHeight = filterContentHeight;
                 parentElement.classList.add("active");
                 return;
-            })   
+            })
         });
         }
     }
 
-   
     filter.init();
     filter.handleFilter();
-    OmRangeSlider.init({ 
+    OmRangeSlider.init({
         min: 0,
         max: 100,
         unit: ' Pcs.',

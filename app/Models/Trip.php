@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -78,12 +79,22 @@ class Trip extends Model
 
     public function activities(): BelongsToMany
     {
-        return $this->belongsToMany(TripActivity::class, 'trip_activity_trip', 'trip_id', 'trip_activity_id')->withTimestamps();
+        return $this->belongsToMany(
+            TripActivity::class,
+            'trip_activity_trip',
+            'trip_id',
+            'trip_activity_id'
+        )->withTimestamps();
     }
 
     public function destinations(): BelongsToMany
     {
-        return $this->belongsToMany(TripDestination::class, 'trip_destination_trip', 'trip_id', 'trip_destination_id')->withTimestamps();
+        return $this->belongsToMany(
+            TripDestination::class,
+            'trip_destination_trip',
+            'trip_id',
+            'trip_destination_id'
+        )->withTimestamps();
     }
 
     public function trip_metas(): HasMany
@@ -96,14 +107,24 @@ class Trip extends Model
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
 
+    public function defaultPrice(): HasOne
+    {
+        return $this->hasOne(TripPrice::class)->where('is_default', true);
+    }
+
     public function dates(): HasMany
     {
         return $this->hasMany(TripDate::class);
     }
 
-    public function difficulty_level(): BelongsTo
+    public function difficultyLevel(): BelongsTo
     {
         return $this->belongsTo(DifficultyLevel::class);
+    }
+
+    public function defaultImage(): MorphOne
+    {
+        return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
     }
 
     public function galleries(): MorphToMany

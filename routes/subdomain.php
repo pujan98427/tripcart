@@ -6,6 +6,7 @@ use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Controllers\Organization\HomeController;
 use App\Http\Middleware\SubdomainValidation;
+use App\Livewire\Search;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
+    Route::get('search', Search::class);
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
