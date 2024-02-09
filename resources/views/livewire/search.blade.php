@@ -554,9 +554,15 @@
                                                                 class="font-semibold flex-[0_0_110px] ">Activities:</strong>
                                                             <span>
                                                             {{ $trip->activities->pluck('name')->implode(', ') }}
-                                                            <button class="text-primary-100 font-normal">
+
+                                                            <button class="text-primary-100 hover:text-primary-100/90 font-normal" wire:click="toggleTripActivities">
                                                                 +3 more
                                                             </button>
+
+                                                            @if($isOpenCategory)
+                                                            <span ><a href="#">hookey</a>,<a href="#">hookey</a></span>
+                                                            @endif
+                                                            
                                                         </span>
                                                         </div>
                                                         <div class="flex justify-between text-sm">

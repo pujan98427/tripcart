@@ -43,6 +43,12 @@ class Search extends Component
     public $sortDirection = 'desc';
     public $sorting = 'created_at,desc';
 
+    public $isOpenCategory = false;
+
+    public function toggleTripActivities()
+    {
+        $this->isOpenCategory = !$this->isOpenCategory;
+    }
 
     public function mount(): void
     {

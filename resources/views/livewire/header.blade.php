@@ -20,11 +20,8 @@
                 </div>
                 <div class=" ">
                     <a href="#" class="group border-2 inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom   border-primary-100 font-medium transition-all    bg-gradient-custom  px-5 py-3">
-                        
                             Customized Tours <x-svgs.ArrowLongRightSvg />
-                       
                     </a>
-                  
                 </div>
             </div>
 
