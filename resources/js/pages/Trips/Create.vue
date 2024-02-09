@@ -87,6 +87,7 @@ onBeforeRouteLeave((to, from, next) => {
     return;
 });
 const goBack = (): void => {
+    useTrip.$reset();
     router.push({ name: 'trips-list' });
 };
 </script>
@@ -122,7 +123,7 @@ const goBack = (): void => {
                                 :is="customizeField"
                                 @saved="showNextComponent"
                             ></component>
-                     
+
                     </div>
                 </div>
             </section>

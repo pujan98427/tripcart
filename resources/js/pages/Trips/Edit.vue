@@ -88,6 +88,7 @@ function showNextComponent(menu: string) {
 //     return;
 // });
 const goBack = (): void => {
+    useTrip.$reset();
     router.push({ name: 'trips-list' });
 };
 </script>
