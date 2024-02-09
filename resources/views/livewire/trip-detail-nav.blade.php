@@ -12,7 +12,7 @@
 
     @foreach ($tripDetailMenu as $menuName)
     <li>
-        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 px-1 pb-2 inline-block font-semibold text-base-50 hover:text-primary-100 hover:border-primary-100 border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}">
+        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-base-50 hover:text-primary-100 hover:border-primary-100 border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}">
             {{ $menuName['name'] }}
         </a>
     </li>
