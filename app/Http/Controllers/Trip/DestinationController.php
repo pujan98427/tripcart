@@ -12,6 +12,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -52,6 +53,7 @@ class DestinationController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
         }
+        Cache::forget("destinations_list_" . auth()->user()->slug);
         return ApiResponse::success([
             'label' => $destination->name,
         ],'Created successfully');
@@ -96,6 +98,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
+        Cache::forget("destinations_list_" . auth()->user()->slug);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
@@ -109,6 +112,7 @@ class DestinationController extends Controller
             ])->delete();
             $destination->delete();
         }
+        Cache::forget("destinations_list_" . auth()->user()->slug);
 
         return ApiResponse::noContent();
     }
@@ -143,13 +147,14 @@ class DestinationController extends Controller
         if ($galleryableId = TripDestination::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-
+        Cache::forget("destinations_list_" . auth()->user()->slug);
         ApiResponse::noContent();
     }
 
     public function deleteSelectedDestinations(Request $request): void
     {
         TripDestination::whereUserId(auth()->id())->whereIn('slug', $request->destination_slugs)->delete();
+        Cache::forget("destinations_list_" . auth()->user()->slug);
 
         ApiResponse::noContent();
     }
