@@ -8,7 +8,7 @@ Checkout
     <div class="py-4  border-b border-base-20 bg-white">
         <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
             <livewire:site-branding main location="/" />
-            <div class=" text-lg text-alert-green inline-flex gap-2">
+            <div class="text-sm md:text-lg  text-alert-green whitespace-nowrap inline-flex gap-2">
                 <span>
                     <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -30,7 +30,7 @@ Checkout
                             class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
                     </h3>
                     <div class="border-b border-base-30 my-4"></div>
-                    <div class="[&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:mt-6">
+                    <div class="[&>*:not(:first-child)]:border-t md:border-0 border-base-30 [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                         @foreach ($priceCategories as $category)
                         <livewire:traveller-count :prices="$date->prices" :category="$category"
                             :trip-prices="$trip->prices" />
