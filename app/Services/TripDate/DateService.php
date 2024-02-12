@@ -57,8 +57,8 @@ class DateService extends RepeatDateService
     {
         $decodedBufferTime = json_decode($bufferTime);
 
-        static::$bufferDuration = property_exists($decodedBufferTime, 'time') ? (int)abs($decodedBufferTime->time) : 0;
-        static::$bufferDurationType = property_exists($decodedBufferTime, 'duration') ? strtolower($decodedBufferTime->duration) : '';
+        static::$bufferDuration = $decodedBufferTime && property_exists($decodedBufferTime, 'time') ? (int)abs($decodedBufferTime->time) : 0;
+        static::$bufferDurationType = $decodedBufferTime && property_exists($decodedBufferTime, 'duration') ? strtolower($decodedBufferTime->duration) : '';
 
         return new static;
     }

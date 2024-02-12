@@ -33,12 +33,16 @@
                     </div>
 
                     <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
-                        <x-overview :content="$tripDescription" />
+                        @if ($tripDescription)
+                            <x-overview :content="$tripDescription" />
+                        @endif
                     </section>
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
-                        <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary"
-                                                        :itineraries="$itineraries" />
+                        @if ($itineraries && count($itineraries))
+                            <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary"
+                                :itineraries="$itineraries" />
+                        @endif
                     </section>
 
                     <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-20">
@@ -47,7 +51,7 @@
                         @endif
                     </section>
 
-                    @if(count($dates['dates']) > 0)
+                    @if($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:departure-availability :dates="$dates" />
                         </section>
@@ -60,7 +64,9 @@
                     </section>
 
                     <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
-                        <livewire:trip-faqs :faqs="$faqs" />
+                        @if ($faqs && count($faqs))
+                            <livewire:trip-faqs :faqs="$faqs" />
+                        @endif
                     </section>
                 </div>
 

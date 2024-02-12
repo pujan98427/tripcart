@@ -58,12 +58,12 @@ class TripResource extends JsonResource
             ] : null,
             'galleries' => $galleries,
             'slide_galleries'=>$galleries->slice(0,5),
-            'dates' => TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            'dates' => $pricing?TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
                 ->queryDomain($this->user_id)
                 ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                ->dates($this->id)
+                ->dates($this->id):''
         ];
     }
 
