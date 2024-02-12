@@ -19,16 +19,16 @@ class SetterService
 
     public static array $travellers = [];
 
-    public static function setCategoryAccounting(array $categories, array $prices, array $quantities): static
+    public static function setCategoryAccounting(array $categories): static
     {
         static::$bookingAccounting = collect();
 
-        foreach ($categories as $index => $category) {
+        foreach ($categories as $category) {
             static::$bookingAccounting->push([
-                'accountable_id' => $category,
+                'accountable_id' => $category['category'],
                 'accountable_type' => TripPriceCategory::class,
-                'base_price' => $prices[$index],
-                'quantity' => $quantities[$index]
+                'base_price' => $category['price'],
+                'quantity' => $category['quantity']
             ]);
         }
 
