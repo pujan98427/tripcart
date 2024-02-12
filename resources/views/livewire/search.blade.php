@@ -609,17 +609,14 @@
 
                                                 <div class="md:max-w-[340px]">
                                                     <h3 class="text-3xl">{{ $trip->name }}</h3>
-                                                    <div class="flex gap-2 items-center mt-2">
+                                                    {{-- <div class="flex gap-2 items-center mt-2">
                                                         <strong class="text-lg font-semibold">4.9</strong>
                                                         <span class="inline-block text-[#FBB040]">
                                                     <StarSvg />
                                                 </span>
                                                         <span>(12 reviews)</span>
-                                                    </div>
-                                                    <p class="mt-2">Highly recommended Everest Base Camp Trek via Gokyo
-                                                        Ri
-                                                        - 12
-                                                        days...</p>
+                                                    </div> --}}
+                                                    <x-single-editor-description :content="$trip->description" />
                                                     <div class="space-y-2 mt-4">
                                                         <div class="flex justify-between text-sm">
                                                             <strong
@@ -630,16 +627,30 @@
                                                             <strong
                                                                 class="font-semibold flex-[0_0_110px] ">Activities:</strong>
                                                             <span>
-                                                        {{ $trip->activities->pluck('name')->implode(', ') }}
-
-                                                        <button
-                                                            class="text-primary-100 hover:text-primary-100/90 font-normal"
-                                                            wire:click="toggleTripActivities">
-                                                            +3 more
-                                                        </button>
-
-                                                        @if($isOpenCategory)
-                                                                    <span><a href="#">hookey</a>,<a href="#">hookey</a></span>
+                                                                @if ($trip->activities->count()>2)
+                                                                    @foreach ($trip->activities->take(2) as $activity)
+                                                                        {{ $activity->name }}
+                                                                    @endforeach
+                                                                    @php
+                                                                        $rem_count = $trip->activities->count()-2;
+                                                                    @endphp
+                                                                    <button
+                                                                        class="text-primary-100 hover:text-primary-100/90 font-normal"
+                                                                        wire:click="toggleTripActivities">
+                                                                        +{{ $rem_count }} more
+                                                                    </button>
+                                                                    @if($isOpenCategory)
+                                                                        <span>
+                                                                            @foreach ($trip->activities->skip(2) as $rem_activity)
+                                                                                <a href="#">{{ $rem_activity->name }}</a>
+                                                                                @if (!$loop->last)
+                                                                                    ,
+                                                                                @endif
+                                                                            @endforeach
+                                                                        </span>
+                                                                    @endif
+                                                                @else
+                                                                    {{ $trip->activities->pluck('name')->implode(', ') }}
                                                                 @endif
 
                                                     </span>
@@ -662,6 +673,7 @@
                                             </div>
                                         </div>
                                         <div class="md:max-w-[211px] w-full">
+                                            @if ($trip->defaultPrice)
                                             <div class="flex justify-between gap-6">
                                                 <div class="  flex-1">
                                                     <p>Price/day</p>
@@ -699,6 +711,7 @@
                                                     </p>
                                                 </div>
                                             </div>
+                                            @endif
                                             <x-button class="mt-4 w-full py-2.5">View Details</x-button>
                                             <div class="">
                                                 <p class="text-sm mt-2">Next Departures</p>
