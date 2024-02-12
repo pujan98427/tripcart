@@ -248,6 +248,7 @@
                                         <span class="text-base-50">{{ $activity->trips_count }}</span>
                                     </div>
                                     @endforeach
+                                    <x-button class="mt-4 w-full py-2.5">View Details</x-button>
                                 </div>
                             </div>
                         </div>
@@ -309,16 +310,16 @@
                         <div class="border-b border-base-20 mt-6"></div>
                         <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                             <div class="">
-                                <button class="py-[7px] mobile-filter-toggle gap-2 inline-flex  px-6  text-sm">
+                                <button class="py-[11px] mobile-filter-toggle hover:border-primary-100 hover:bg-primary-100 hover:text-white rounded-lg border border-base-30 gap-2 inline-flex  px-6  text-sm">
                                     <span>
                                         <x-svgs.FilterSvg />
                                     </span>Filter
                                 </button>
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
-                                    <div class="max-w-md w-screen pointer-events-auto ">
-                                        <div class="bg-white py-9 px-5 shadow-xl">
-                                            <div class="flex items-center justify-between">
+                                    <div class="max-w-md w-screen pointer-events-auto small-scroll overflow-y-auto">
+                                        <div class="bg-white pb-9 px-5 shadow-xl">
+                                            <div class="flex items-center pt-9 justify-between bg-white sticky top-0">
                                                 <button class="text-base-50 remove-mobile-filter hover:text-base-100">
                                                     <x-svgs.CrossSvg />
                                                 </button>
@@ -529,7 +530,6 @@
                                             <figure class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full ">
                                                 @if ($trip->defaultImage)
                                                 <div class="slider absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
-    
                                                     @php
                                                         $numberOfItems = 3;
                                                         $items = range(1, $numberOfItems);
@@ -805,7 +805,6 @@
         window.addEventListener('load', function () {
             document.querySelectorAll(".slider").forEach(function(sliderContainer) {
                 new Glider(sliderContainer, {
-                // Optional parameters
                 slidesToShow: 1,
                 loop:true,
                 slidesToScroll: 1,
