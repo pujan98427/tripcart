@@ -9,6 +9,7 @@ use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPriceCategory;
+use App\Services\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
@@ -89,7 +90,38 @@ class CheckoutController extends Controller
             ]));
         }
 
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+            ->where('slug', $request->query('trip'))
+            ->where('is_active', 1)
+            ->first();
 
+        if (!$trip) {
+            return view('frontend.payment.fail');
+        }
+
+        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+            ->where('trip_id', $trip->id)
+            ->where('slug', $request->query('reference'))
+            ->first();
+
+        if (!$date || $date->prices->count() < 1) {
+            return view('frontend.payment.fail');
+        }
+
+        $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
+            ->setFrequency($date->repeats)
+            ->setEndDate(Carbon::parse($request->query('on'))->addDays(28))
+            ->check($request->query('on'));
+
+        if (!$isCheckoutDateAllowed) {
+            return view('frontend.payment.fail');
+        }
+
+        BookingService::setCategoryAccounting($request->category, $request->price, $request->traveller);
+
+        if (!BookingService::verifyDetails()) {
+            return view('frontend.payment.fail');
+        }
         // Remove this code after booking has been created in frontend
         $agency = Agency::whereDomain($domain)->first();
         /** @var Booking $booking */
