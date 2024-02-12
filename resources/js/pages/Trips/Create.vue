@@ -69,8 +69,8 @@ onBeforeRouteLeave((to, from, next) => {
         next();
     } else {
         if (useTrip.isTripSaved) {
-            next();
             useTrip.$reset();
+            next();
         } else {
             const commandDelete = window.confirm(
                 'The trip has not been saved. Are you sure you want to discard it?',
