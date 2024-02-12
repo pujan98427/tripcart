@@ -125,9 +125,10 @@ class TripController extends Controller
 
     public function show(Trip $trip): JsonResponse
     {
+        $difficultyLevel = DifficultyLevel::where('user_id', auth()->id())->where('id', $trip->difficulty_level_id)->first();
         $trip->load(['activities', 'destinations', 'galleries']);
         return ApiResponse::success([
-            'trip' => new TripSingleResource($trip)
+            'trip' => new TripSingleResource($trip, $difficultyLevel)
         ]);
     }
 

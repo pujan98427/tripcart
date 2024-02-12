@@ -22,9 +22,9 @@ class TripSingleResource extends JsonResource
             'duration_type' => $this->duration_type,
             'age_range' => $this->age_range ?? [10, 70],
             'difficulty_level' => [
-                'id' => $this->difficulty_level_id,
-                'slug' => $this->difficulty_level?->slug,
-                'label' => $this->difficulty_level?->title
+                'id' => $this->difficultyLevel->id,
+                'slug' => $this->difficultyLevel?->slug,
+                'label' => $this->difficultyLevel?->title
             ],
             'destinations' => $this->destinations ? $this->destinations->pluck('name')->toArray() : [],
             'activities' => $this->activities->map(function ($activity) {

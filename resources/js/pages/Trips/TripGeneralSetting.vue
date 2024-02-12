@@ -203,6 +203,7 @@ const getDifficultyLevels = () => {
 };
 const saveDifficulty = (difficulty) => {
     difficultyLevelsData.value.push(difficulty);
+    generalTrip.value.difficulty_level = difficulty;
 };
 const getParentAndChildDestinations = (): void => {
     axios
@@ -984,7 +985,7 @@ function closeModal2() {
             >
         </div>
 
-        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px]">
+        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]">
             <Editor
                 :note="generalTrip.description"
                 class=""
