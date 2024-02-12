@@ -617,9 +617,9 @@
 
                                             </div>
                                         </div>
-                                        <div class="">
-                                            <div class="flex justify-between gap-8">
-                                                <div class="  ">
+                                        <div class="md:max-w-[211px] w-full">
+                                            <div class="flex justify-between gap-6">
+                                                <div class="  flex-1">
                                                     <p>Price/day</p>
                                                     <strong class=" ">
                                                         @if ($trip->defaultPrice !== null)
@@ -633,7 +633,7 @@
                                                         {{ $trip->duration_value_day }}
                                                     </strong>
                                                 </div>
-                                                <div class="">
+                                                <div class="md:max-w-[116px] md:w-full">
                                                     <p class="  ">From
                                                         <del class="text-[#DE2D2D]">
                                                             @if ($trip->defaultPrice !== null)
@@ -659,9 +659,9 @@
                                             <div class="">
                                                 <p class="text-sm mt-2">Next Departures</p>
                                                 <ul class="list-none mt-1 text-sm">
-                                                    <li class=" flex items-center gap-1.5" v-for="items in 2">
+                                                    <li class=" flex items-center gap-1.5" >
                                                         <span class="text-[#58C27D]">
-                                                            <CheckedSmallSvg />
+                                                            <x-svgs.CheckedSmallSvg />
                                                         </span> 02 Jan (10 seats available)
                                                     </li>
                                                 </ul>
