@@ -15,5 +15,10 @@ return [
     /**
      * Subdomain domain
      */
-    'subdomain_url' => env('SUBDOMAIN_URL', 'localhost:8000')
+    'subdomain_url' => env('SUBDOMAIN_URL', 'localhost:8000'),
+
+    /**
+     * Search page per item count
+     */
+    'search_per_page' => env('SEARCH_PER_PAGE', 10)
 ];
