@@ -608,16 +608,20 @@
 
                                                     </span>
                                                 </div>
-                                                <div class="flex justify-between text-sm">
-                                                    <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
-                                                    </strong>
-                                                    <span>{{ $trip->difficultyLevel->title }} </span>
-                                                </div>
-                                                <div class="flex justify-between text-sm">
-                                                    <strong class="font-semibold flex-[0_0_110px] ">Age
-                                                        Range:</strong>
-                                                    <span>{{ implode(' - ', $trip->age_range) }} years </span>
-                                                </div>
+                                                @if ($trip->difficultyLevel)
+                                                    <div class="flex justify-between text-sm">
+                                                        <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
+                                                        </strong>
+                                                        <span>{{ $trip->difficultyLevel->title }} </span>
+                                                    </div>
+                                                @endif
+                                                @if ($trip->age_range)
+                                                    <div class="flex justify-between text-sm">
+                                                        <strong class="font-semibold flex-[0_0_110px] ">Age
+                                                            Range:</strong>
+                                                        <span>{{ implode(' - ', $trip->age_range) }} years </span>
+                                                    </div>
+                                                @endif
 
                                             </div>
                                         </div>
