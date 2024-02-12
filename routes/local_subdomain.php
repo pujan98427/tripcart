@@ -17,8 +17,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('local/{account}')->group(function () {
     Route::get('/', [HomeController::class, 'index']);
-    
     Route::get('search', Search::class);
+
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
 

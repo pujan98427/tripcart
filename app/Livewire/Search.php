@@ -18,6 +18,9 @@ class Search extends Component
 {
     use WithPagination, WithoutUrlPagination;
 
+    public $destinationSlug;
+    public $activitySlug;
+
     public $title = "Search";
     public $destinations = [];
     public $activities = [];
@@ -58,6 +61,31 @@ class Search extends Component
 
         $agency = Agency::where('domain', $this->account)->first();
         $this->userId = $agency->user->id;
+
+        if (!empty($this->destinationSlug)) {
+            $destinationId = TripDestination::query()
+                ->where(
+                    [
+                        'slug' => $this->destinationSlug,
+                        'user_id' => $this->userId
+                    ]
+                )
+                ->value('id');
+            $this->filterDestinations[] = $destinationId;
+        }
+
+        if (!empty($this->activitySlug)) {
+            $activityId = TripActivity::query()
+                ->where(
+                    [
+                        'slug' => $this->activitySlug,
+                        'user_id' => $this->userId
+                    ]
+                )
+                ->value('id');
+            $this->filterActivities[] = $activityId;
+        }
+
 
         $this->destinations = TripDestination::whereUserId($agency->user->id)
             ->where('parent_id', null)

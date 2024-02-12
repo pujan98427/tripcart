@@ -1,12 +1,14 @@
 <?php
 
+use App\Http\Controllers\Frontend\ActivityController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Controllers\Organization\HomeController;
 use App\Http\Middleware\SubdomainValidation;
-use App\Livewire\Search;
+use App\Models\Agency;
+use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,7 +20,6 @@ use Illuminate\Support\Facades\Route;
 $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [HomeController::class, 'index']);
-    Route::get('search', Search::class);
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
@@ -30,7 +31,34 @@ Route::group(['domain' => "{account}.$domain"], function () {
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });
 
+
+    if (!app()->runningInConsole()) {
+        //SEO dynamic routing
+        $account = join('.', explode('.', $_SERVER['HTTP_HOST'], -2));
+
+        $agency = Agency::whereDomain($account)->first();
+
+        if (!$agency) {
+            return redirect(env('APP_URL'));
+        }
+
+        $seo = Seo::whereUserId($agency->user_id)->first();
+
+        $seoTrip = $seo->trip;
+        $seoDestination = $seo->destination;
+        $seoActivity = $seo->activity;
+
+        $searchClass = "App\Livewire\Search";
+
+        Route::get("/$seoTrip", $searchClass);
+
+        Route::get("/$seoActivity", [ActivityController::class, 'index']);
+        Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
+
+        Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+    }
+
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-    Route::get('/{destination}/{slug}/discover', [DestinationFrontController::class, 'show']);
+
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
 })->middleware(SubdomainValidation::class);
