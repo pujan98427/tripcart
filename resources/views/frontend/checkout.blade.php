@@ -243,10 +243,8 @@
 
                                 </div>
                                 <div class="mt-6">
-                                    <x-button class="py-3 w-full px-4">Confirm
+                                    <x-button class="py-3 w-full px-4" onclick="getTravellersDetails()">Confirm
                                         Booking</x-button>
-                                   
-
                                 </div>
                             </form>
                         </div>
@@ -263,3 +261,10 @@
     </div>
 
 @endsection
+@push('scripts')
+    <script>
+        function getTravellersDetails(){
+            Livewire.dispatch('save-traveller-details');
+        }
+    </script>
+@endpush

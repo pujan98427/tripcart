@@ -27,7 +27,8 @@ class TravellerDetail extends Component
         $this->detailGroup[$category] = $travellerCount;
     }
 
-    public function save()
+    #[On('save-traveller-details')]
+    public function saveTravellersDetails(): void
     {
         foreach ($this->group_travellers as $grp) {
             Log::info($grp);
