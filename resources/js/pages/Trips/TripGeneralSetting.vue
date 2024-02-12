@@ -54,6 +54,7 @@ const newActivityModal = ref(false);
 const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref([]);
+const showDescription = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 
@@ -332,9 +333,14 @@ const debouncedSlugGenerator = useDebounceFn(
     { maxWait: 1000 },
 );
 
+function debounceTextEditor(){
+    showDescription.value = true;
+}
+
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
+watch(() => generalTrip.value.description, debounceTextEditor);
 
 /**
  * Trip image handling
@@ -985,7 +991,7 @@ function closeModal2() {
             >
         </div>
 
-        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]">
+        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]" v-if="showDescription">
             <Editor
                 :note="generalTrip.description"
                 class=""
