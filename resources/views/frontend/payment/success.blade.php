@@ -142,7 +142,7 @@
                             </span>
                         </div>
                         <div class="max-w-[143px]">
-                            <span>Starts on:</span>
+                            <span>Ends on:</span>
                             <h3 class="">Kathmandu, Nepal 13 Apr, 2024</h3>
                         </div>
                     </div>
