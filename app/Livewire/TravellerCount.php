@@ -56,13 +56,13 @@ class TravellerCount extends Component
         if ($category == $this->category['label']) {
             if ($type === 'add') {
                 $this->travellerCount += 1;
-                $this->dispatch('update-traveller-specified-count', $this->travellerCount, $this->category['label']);
+                $this->dispatch('update-traveller-specified-count', $this->category['label']);
                 return;
             }
 
             if ($this->travellerCount > 0) {
                 $this->travellerCount -= 1;
-                $this->dispatch('update-traveller-specified-count', $this->travellerCount, $this->category['label']);
+                $this->dispatch('update-traveller-specified-count', $this->category['label']);
             }
         }
     }
