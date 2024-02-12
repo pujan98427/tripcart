@@ -677,6 +677,7 @@
                         </div>
                         <div class=" mt-8">
                             {{ $trips->onEachSide(2)->links() }}
+                            <livewire:pagination  />
                         </div>
                         @endif
                     </div>
