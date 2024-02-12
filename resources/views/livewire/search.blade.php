@@ -1,8 +1,6 @@
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
 <link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
-
-@endassets
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -56,24 +54,13 @@
     .slider{
         position: absolute !important;
     }
-    /* .slider >div,
-    .slider .glider-track{
-        position: absolute !important;
-        top:0;
-        height: 100%;
-        max-height: 100%;
-        display: flex;
-    }
-    .slider >div:not(.glider-track) img{
-        position: absolute ;
-        top:0;
-    } */
-
     .glider-dots{user-select:none;}
     .glider-dot{display:block;cursor:pointer;color:#ccc;border-radius:999px;background:rgba(255, 255, 255, 0.5);width:12px;height:12px;margin:7px}
     .glider-dot:focus,.glider-dot:hover{background:#fff}
     .glider-dot.active{background:#fff}
 </style>
+@endassets
+
 {{--@extends('layouts.master')--}}
 @section('title')
 {{ $title }}
@@ -116,13 +103,13 @@
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 style="max-height: max-content;">
                                 <div class="mt-4">
-                                    <div id="durationSlider" wire:ignore></div>
+                                    <div class="durationSlider" wire:ignore></div>
 
                                     <div class=" flex gap-1 items-center justify-between mt-3">
-                                        {{--
-                                        <x-input />--}}
-                                        {{--
-                                        <x-input />--}}
+{{--                                         
+                                        <x-input />
+                                        
+                                        <x-input/> --}}
                                     </div>
 
                                 </div>
@@ -141,7 +128,10 @@
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 style="max-height: max-content;">
                                 <div class="mt-4">
-                                    <div id="priceSlider" wire:ignore></div>
+                                    <div class="min-h-[50px]">
+                                        <div class="priceSlider" wire:ignore></div>
+                                    </div>
+                                   
                                     <div class="flex gap-1 items-center justify-between mt-3">
                                         {{--
                                         <x-input />--}}
@@ -318,7 +308,7 @@
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
                                     <div class="max-w-md w-screen pointer-events-auto small-scroll overflow-y-auto">
-                                        <div class="bg-white pb-9 px-5 shadow-xl">
+                                        <div class="bg-white pb-9 px-5 shadow-xl h-full">
                                             <div class="flex items-center pt-9 justify-between bg-white sticky top-0">
                                                 <button class="text-base-50 remove-mobile-filter hover:text-base-100">
                                                     <x-svgs.CrossSvg />
@@ -341,13 +331,11 @@
                                                 <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
                                                     style="max-height: max-content;">
                                                     <div class="mt-4">
-                                                        <input type="range" id="duration" class="w-full" name="duration"
-                                                            multiple min="{{ $this->durations->first() }}"
-                                                            max=" {{ $this->durations->last() }}" value="20"
-                                                            step="10" />
-
+                                                        <div class="durationSlider" wire:ignore></div>
                                                         <div class=" flex gap-1 items-center justify-between mt-3">
+                                                            
                                                             <x-input />
+                                                            
                                                             <x-input />
                                                         </div>
 
@@ -368,10 +356,14 @@
                                                 <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     style="max-height: max-content;">
                                                     <div class="mt-4">
-                                                        <input type="range" id="price" class="w-full" name="price"
-                                                            multiple min="0" max="100" value="20" step="10" />
-                                                        <div class=" flex gap-1 items-center justify-between mt-3">
+                                                        <div class="min-h-[50px]">
+                                                            <div class="priceSlider" wire:ignore></div>
+
+                                                        </div>
+                                                        <div class="flex gap-1 items-center justify-between mt-3">
+                                                            
                                                             <x-input />
+                                                            
                                                             <x-input />
                                                         </div>
                                                     </div>
@@ -751,46 +743,51 @@
         filter.handleFilter();
 
         // Duration noUiSlider
-        const durationSlider = document.getElementById('durationSlider');
-        noUiSlider.create(durationSlider, {
-            start: [{{ $durations->first() }}, {{ $durations->last() }}],
-            step: 1,
-            connect: true,
-            tooltips: {
-                to: function(value) {
-                    return parseInt(value);
+        const durationSliders = document.querySelectorAll('.durationSlider');
+        durationSliders.forEach(function(durationSlider) {
+            noUiSlider.create(durationSlider, {
+                start: [{{ $durations->first() }}, {{ $durations->last() }}],
+                step: 1,
+                connect: true,
+                tooltips: {
+                    to: function(value) {
+                        return parseInt(value);
+                    }
+                },
+                range: {
+                    'min': {{ $durations->first() }},
+                    'max': {{ $durations->last() }}
                 }
-            },
-            range: {
-                'min': {{ $durations->first() }},
-                'max': {{ $durations->last() }}
-            }
+            });
+            durationSlider.noUiSlider.on('set', setFilterDurations);
         });
 
-        durationSlider.noUiSlider.on('set', setFilterDurations);
+       
 
         function setFilterDurations(values, handle, unencoded, tap, positions, noUiSlider) {
             Livewire.dispatch('set-filter-durations', { filterDurations: values });
         }
 
         // Price noUiSlider
-        const priceSlider = document.getElementById('priceSlider');
-        noUiSlider.create(priceSlider, {
-            start: [{{ $minPrice }}, {{ $maxPrice }}],
-            step: 50,
-            connect: true,
-            tooltips: {
-                to: function(value) {
-                    return parseInt(value);
-                }
-            },
-            range: {
-                'min': {{ $minPrice }},
-                'max': {{ $maxPrice }}
-            }
-        });
+        const priceSliders = document.querySelectorAll(".priceSlider");
+        priceSliders.forEach(function(priceSlider) {
+            noUiSlider.create(priceSlider, {
+                    start: [{{ $minPrice }}, {{ $maxPrice }}],
+                    step: 50,
+                    connect: true,
+                    tooltips: {
+                        to: function(value) {
+                            return parseInt(value);
+                        }
+                    },
+                    range: {
+                        'min': {{ $minPrice }},
+                        'max': {{ $maxPrice }}
+                    }
+            });
+            priceSlider.noUiSlider.on('set', setFilterPrices);
 
-        priceSlider.noUiSlider.on('set', setFilterPrices);
+        });
 
         function setFilterPrices(values, handle, unencoded, tap, positions, noUiSlider) {
             Livewire.dispatch('set-filter-prices', { filterPrices: values });
@@ -801,10 +798,13 @@
         }
 
         function clearFilters() {
-            durationSlider.noUiSlider.reset();
-            priceSlider.noUiSlider.reset();
+            durationSliders.forEach(function(durationSlider) {
+                durationSlider.noUiSlider.reset();
+            })
+            priceSliders.forEach(function(priceSlider) {
+                priceSlider.noUiSlider.reset();
+            });
             Livewire.dispatch('clear-filters');
-
         }
         window.addEventListener('load', function () {
             document.querySelectorAll(".slider").forEach(function(sliderContainer) {
