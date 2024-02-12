@@ -286,7 +286,7 @@ function selectThisImage(image) {
                                     <Input type="text" class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         v-model="formData.slug" />
                                     <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer" :href="`https://${domain}.${redirectUrl}/${seoData.activity ?? ''
-                                        }/${formData.slug}/discover`" target="_blank">
+                                        }/${formData.slug}/`" target="_blank">
                                         <LinkSvg />
                                     </a>
                                 </div>

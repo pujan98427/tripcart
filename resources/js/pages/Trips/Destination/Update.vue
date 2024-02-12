@@ -285,7 +285,7 @@ function selectThisImage(image) {
                                                 <a class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                                    :href="`https://${domain}.${redirectUrl}/${seoData.destination ??
                                                         ''
-                                                        }/${formData.slug}/discover`" target="_blank">
+                                                        }/${formData.slug}/`" target="_blank">
                                                     <LinkSvg />
                                                 </a>
                                             </div>
