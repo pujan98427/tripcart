@@ -1,19 +1,28 @@
 <?php
 
+namespace App\Services\Booking;
 
-namespace App\Services;
-
-use App\Models\Booking;
+use App\Models\TripDatePrice;
+use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Illuminate\Support\Collection;
 
-class BookingService
+class SetterService
 {
     public static ?Collection $bookingAccounting = null;
+
+    public static ?TripDatePrice $tripDatePrice = null;
+
+    public static ?TripPrice $tripPrice = null;
+
+    public static ?int $userId = null;
+
+    public static array $travellers = [];
 
     public static function setCategoryAccounting(array $categories, array $prices, array $quantities): static
     {
         static::$bookingAccounting = collect();
+
         foreach ($categories as $index => $category) {
             static::$bookingAccounting->push([
                 'accountable_id' => $category,
@@ -26,18 +35,18 @@ class BookingService
         return new static;
     }
 
-    public static function verifyDetails(): bool
+    public static function setTripPrice(TripPrice $price): void
     {
-        return false;
+        static::$tripPrice = $price;
     }
 
-    public static function save(): Booking
+    public static function setTripDatePrice(TripDatePrice $price): void
     {
-        return new Booking();
+        static::$tripDatePrice = $price;
     }
 
-    private static function bookkeeping(): void
+    public static function setUserId(int $id): void
     {
-
+        static::$userId = $id;
     }
 }
