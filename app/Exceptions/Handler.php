@@ -6,6 +6,7 @@ use App\Response\ApiResponse;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Throwable;
@@ -23,7 +24,7 @@ class Handler extends ExceptionHandler
         'password_confirmation',
     ];
 
-    public function render($request, Throwable $e): JsonResponse|Response
+    public function render($request, Throwable $e): JsonResponse|Response|RedirectResponse
     {
         if ($e instanceof ModelNotFoundException) {
             $message = @class_basename($e->getModel()) . ' not found.';
