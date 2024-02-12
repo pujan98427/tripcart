@@ -335,14 +335,9 @@ const debouncedSlugGenerator = useDebounceFn(
     { maxWait: 1000 },
 );
 
-// function debounceTextEditor(){
-//     showDescription.value = true;
-// }
-
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
-// watch(() => generalTrip.value.description, debounceTextEditor);
 
 /**
  * Trip image handling
