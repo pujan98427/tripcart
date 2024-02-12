@@ -9,8 +9,10 @@ use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
+use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,9 +30,21 @@ class PaymentController extends Controller
 
         $agency = Agency::where('domain', $domain)->first();
 
-        $booking = Booking::where('user_id', $agency->user_id)
+        $booking = Booking::with(['travellers', 'bookkeepings'])->where('user_id', $agency->user_id)
             ->where('id', $paymentDetail->booking_id)
             ->first();
+
+        $trip = Trip::where('id', $booking->trip_id)
+            ->where('user_id', $booking->user_id)
+            ->first(['duration_type', 'duration_value_day', 'name']);
+
+        $endsOn = Carbon::parse($booking->starts_at);
+
+        if (strtolower($trip->duration_type) === 'day') {
+            $endsOn->addDays($trip->duration_value_day);
+        } else {
+            $endsOn->addHours($trip->duration_value_day);
+        }
 
         if (!$booking) {
             return redirect()->to(route('payments.fail', ['account' => $domain]));
@@ -39,7 +53,13 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         if ($paymentDetail) {
-            return view('frontend.payment.success', ['payment' => $paymentDetail, 'booking' => $booking, 'paymentProcessor' => $paymentProcessor->name]);
+            return view('frontend.payment.success', [
+                'payment' => $paymentDetail,
+                'booking' => $booking,
+                'paymentProcessor' => $paymentProcessor->name,
+                'endsOn' => $endsOn,
+                'trip' => $trip
+            ]);
         }
 
         return redirect()->to(route('payments.fail', ['account' => $domain]));

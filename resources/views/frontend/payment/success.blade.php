@@ -57,7 +57,7 @@
                         </div>
                         <div class="flex items-center  text-alert-yellow justify-between">
                             <p class="  ">Discount</p>
-                            <p class="font-semibold ">- $1,240</p>
+                            <p class="font-semibold ">- US${{ $booking->discount }}</p>
                         </div>
                     </div>
                     <div class="block border-t  border-base-30 mt-6 mb-8"></div>
@@ -129,12 +129,12 @@
                 </div>
                 <div class="max-w-[603px] mx-auto mt-14">
                     <h2 class="text-3xl ">
-                        Everest Base Camp Trek: See the Majestic Mt. Everest
+                        {{ $trip->name }}
                     </h2>
                     <div class="flex items-center justify-between mt-6">
                         <div class="max-w-[143px]">
                             <span class="text-base-70 ">Starts on:</span>
-                            <h3 class="">Kathmandu, Nepal 13 Apr, 2024</h3>
+                            <h3 class="">{{ $booking->starts_at->format('j M, Y') }}</h3>
                         </div>
                         <div class="">
                             <span class="inline-block text-primary-100">
@@ -143,39 +143,45 @@
                         </div>
                         <div class="max-w-[143px]">
                             <span>Ends on:</span>
-                            <h3 class="">Kathmandu, Nepal 13 Apr, 2024</h3>
+                            <h3 class="">{{ $endsOn->format('j M, Y') }}</h3>
                         </div>
                     </div>
                 </div>
-                <div class="max-w-[603px] mx-auto mt-14">
-                    <h2 class="text-3xl mb-4">
-                        Passenger 1: The leader
-                    </h2>
-                    <div class="border-b border-base-30"></div>
-                    <div class="flex items-center justify-between mt-6">
-                        <div class="space-y-6">
-                            <div class="">
-                                <span class="text-base-70 ">Full Name:</span>
-                                <h3 class="">Mr. Dominic Reynolds </h3>
+                @foreach($booking->travellers as $traveller)
+                    <div class="max-w-[603px] mx-auto mt-14">
+                        <h2 class="text-3xl mb-4">
+                            Passenger {{ $loop->iteration }}:
+                        </h2>
+                        <div class="border-b border-base-30"></div>
+                        <div class="flex items-center justify-between mt-6">
+                            <div class="space-y-6">
+                                <div>
+                                    <span class="text-base-70 ">Full Name:</span>
+                                    <h3 class="">{{ $traveller->honorific }} {{ $traveller->full_name }}</h3>
+                                </div>
+                                @if($traveller->phone)
+                                    <div>
+                                        <span class="text-base-70 ">Phone:</span>
+                                        <h3 class="">{{ $traveller->phone }}</h3>
+                                    </div>
+                                @endif
                             </div>
-                            <div class="">
-                                <span class="text-base-70 ">Phone:</span>
-                                <h3 class="">1234-567-890</h3>
-                            </div>
-                        </div>
 
-                        <div class="space-y-6">
-                            <div class="">
-                                <span class="text-base-70 ">Email Address:</span>
-                                <h3 class="">Mr. Dominic Reynolds </h3>
-                            </div>
-                            <div class="">
-                                <span class="text-base-70 ">Nationality</span>
-                                <h3 class="">American</h3>
+                            <div class="space-y-6">
+                                @if ($traveller->email)
+                                    <div>
+                                        <span class="text-base-70 ">Email Address:</span>
+                                        <h3 class="">{{ $traveller->email }}</h3>
+                                    </div>
+                                @endif
+                                <div>
+                                    <span class="text-base-70 ">Nationality</span>
+                                    <h3 class="">{{ $traveller->nationality }}</h3>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                @endforeach
                 <div class="max-w-[603px] mx-auto mt-14">
                     <h2 class="text-3xl mb-4">
                         Passenger 2:

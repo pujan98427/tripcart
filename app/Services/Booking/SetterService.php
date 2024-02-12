@@ -35,6 +35,11 @@ class SetterService
         return new static;
     }
 
+    public static function setTraveller(array $travellers): void
+    {
+        static::$travellers = $travellers;
+    }
+
     public static function setTripPrice(TripPrice $price): void
     {
         static::$tripPrice = $price;

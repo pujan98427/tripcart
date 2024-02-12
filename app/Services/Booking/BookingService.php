@@ -4,6 +4,10 @@
 namespace App\Services\Booking;
 
 use App\Models\Booking;
+use App\Models\BookingTraveller;
+use App\Models\Bookkeeping;
+use App\Models\TripPriceCategory;
+use Srmklive\PayPal\Services\Str;
 
 class BookingService extends SetterService
 {
@@ -21,18 +25,50 @@ class BookingService extends SetterService
         return true;
     }
 
-    public static function save(): Booking
+    public static function save($total, $discount, $startDate, $tripId): Booking
     {
-        return new Booking();
+        $booking = Booking::create([
+            'user_id' => static::$userId,
+            'trip_id' => $tripId,
+            'slug' => Str::random(),
+            'subtotal' => (int)$total + (int)$discount,
+            'discount' => (int)$discount,
+            'amount' => (int)$total,
+            'starts_at' => $startDate,
+            'is_payment_settled' => 1
+        ]);
+
+        static::bookkeeping($booking);
+        static::travellers($booking);
+
+        return $booking;
     }
 
-    private static function bookkeeping(): void
+    private static function bookkeeping(Booking $booking): void
     {
-
+        foreach (static::$bookingAccounting as $accounting) {
+            Bookkeeping::create([
+                'booking_id' => $booking->id,
+                'accountable_id' => $accounting['accountable_id'],
+                'accountable_type' => $accounting['accountable_type'],
+                'base_price' => $accounting['base_price'],
+                'quantity' => $accounting['quantity']
+            ]);
+        }
     }
 
-    private static function travellers(): void
+    private static function travellers(Booking $booking): void
     {
-
+        foreach (static::$travellers as $traveller) {
+            BookingTraveller::create([
+                'booking_id' => $booking->id,
+                'honorific' => $traveller['honorific'],
+                'full_name' => $traveller['name'],
+                'email' => array_key_exists('email', $traveller) ? $traveller['email'] : null,
+                'phone' => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
+                'dob' => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
+                'nationality' => $traveller['nationality']
+            ]);
+        }
     }
 }
