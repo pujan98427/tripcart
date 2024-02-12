@@ -27,5 +27,6 @@ class TravellerDetail extends Component
     public function updateTravellerSpecifiedCount($category): void
     {
         array_push($this->travellers, $category);
+        asort($this->travellers);
     }
 }
