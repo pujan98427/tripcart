@@ -48,8 +48,16 @@
                     Base Price
                     <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach($initialPriceForReference as $price)
-                        <div class="text-base-70">Travelers ({{ $price['label'] }})
-                            x US${{ $price['selling_price'] }}</div>
+                        <div wire:key="{{ strtolower($price['label']) }}">
+                            <div class="text-base-70">Travelers ({{ $price['label'] }})
+                                x US${{ $price['selling_price'] }}</div>
+                            <input type="hidden" name="category[]" form="checkout-form"
+                                   value="{{ $price['category'] }}">
+                            <input type="hidden" name="price[]" form="checkout-form"
+                                   value="{{ $price['selling_price'] }}">
+                            <input type="hidden" name="traveller[]" form="checkout-form"
+                                   value="{{ $travellerDetail[$price['category']] }}">
+                        </div>
                     @endforeach
                 </label>
                 <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
