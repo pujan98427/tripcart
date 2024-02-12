@@ -51,11 +51,11 @@
                         <div wire:key="{{ strtolower($price['label']) }}">
                             <div class="text-base-70">Travelers ({{ $price['label'] }})
                                 x US${{ $price['selling_price'] }}</div>
-                            <input type="hidden" name="category[]" form="checkout-form"
+                            <input type="hidden" name="category[{{ $loop->index }}][category]" form="checkout-form"
                                    value="{{ $price['category'] }}">
-                            <input type="hidden" name="price[]" form="checkout-form"
+                            <input type="hidden" name="category[{{ $loop->index }}][price]" form="checkout-form"
                                    value="{{ $price['selling_price'] }}">
-                            <input type="hidden" name="traveller[]" form="checkout-form"
+                            <input type="hidden" name="category[{{ $loop->index }}][quantity]" form="checkout-form"
                                    value="{{ $travellerDetail[$price['category']] }}">
                         </div>
                     @endforeach
@@ -69,6 +69,12 @@
                         <div class="text-base-70">
                             {{ $service['service_title'] }}
                             <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                            <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
+                                   value="{{ $service['service_item_slug'] }}">
+                            <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
+                                   value="{{ $service['price'] }}">
+                            <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
+                                   value="{{ $service['quantity'] }}">
                         </div>
                     @endforeach
                 </label>

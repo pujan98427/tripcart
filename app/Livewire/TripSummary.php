@@ -164,7 +164,7 @@ class TripSummary extends Component
     {
         foreach ($this->extraServices as $service) {
             $item = $service->extra_service_items->first();
-            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0]);
+            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0,'service_item_slug'=>$item->slug]);
         }
         foreach ($this->initialServicesForReference as $service) {
             $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
