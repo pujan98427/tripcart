@@ -56,8 +56,10 @@ class TripController extends Controller
         ], 200);
     }
 
-    public function update(TripRequest $request, Trip $trip): JsonResponse
+    public function update(TripRequest $request,string $slug): JsonResponse
     {
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+
         $validatedData = $request->validated();
 
         try {
@@ -123,8 +125,10 @@ class TripController extends Controller
         }
     }
 
-    public function show(Trip $trip): JsonResponse
+    public function show(string $slug): JsonResponse
     {
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+
         $difficultyLevel = DifficultyLevel::where('user_id', auth()->id())->where('id', $trip->difficulty_level_id)->first();
         $trip->load(['activities', 'destinations', 'galleries']);
         return ApiResponse::success([
@@ -132,15 +136,19 @@ class TripController extends Controller
         ]);
     }
 
-    public function destroy(Trip $trip): JsonResponse
+    public function destroy(string $slug): JsonResponse
     {
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+
         $trip->delete();
 
         return ApiResponse::noContent();
     }
 
-    public function restore(Trip $trip): JsonResponse
+    public function restore(string $slug): JsonResponse
     {
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+
         $trip->restore();
 
         return ApiResponse::created('Restored successfully', Response::HTTP_OK);
