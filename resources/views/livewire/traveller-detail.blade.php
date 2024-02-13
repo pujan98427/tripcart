@@ -15,10 +15,10 @@
                     <div class="flex gap-4 items-center mt-3">
                         <select
                                 class=" max-w-[120px] sass-ui text-sm border-2 h-14 border-base-30 pl-4 py-2 pr-8 w-full rounded-xl"
-                                name="person[{{ $loop->index }}][honorific]" form="checkout-form">
-                            <option value=''>Title</option>
-                            <option>Mr.</option>
-                            <option>Ms.</option>
+                                name="person[{{ $loop->index }}][honorific]" form="checkout-form" />
+                        <option value=''>Title</option>
+                        <option>Mr.</option>
+                        <option>Ms.</option>
                         </select>
                         <input placeholder="Full Name" type="text"
                                name="person[{{ $loop->index }}][name]"

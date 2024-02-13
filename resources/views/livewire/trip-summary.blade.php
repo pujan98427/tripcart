@@ -57,7 +57,7 @@
                     Base Price
                     @foreach($initialPriceForReference as $price)
                         <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
-                            <div class="text-base-70 pt-1">{{ $this->totalTraveller }} Travelers ({{ $price['label'] }})
+                            <div class="text-base-70 pt-1">Travelers ({{ $price['label'] }})
                                 x US${{ $price['selling_price'] }}</div>
                             @if($travellerDetail[$price['category']])
                                 <input type="hidden" name="category[{{ $loop->index }}][category]" form="checkout-form"
@@ -73,8 +73,8 @@
                 <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
             </div>
             <div class=" ">
-                    @foreach ($initialServicesForReference as $service)
-                        @if ($service['quantity']>0)
+                @foreach ($initialServicesForReference as $service)
+                    @if ($service['quantity']>0)
                         <div class="flex justify-between gap-4 last:mt-4">
                             <div class="">
                                 <label class="max-w-[210px] w-full" for="">{{ $service['title'] }}</label>
@@ -82,19 +82,19 @@
                                     {{ $service['service_title'] }}
                                     <span class="text-base-70 pt-1">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
                                     <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
-                                        value="{{ $service['service_item_slug'] }}" />
+                                           value="{{ $service['service_item_slug'] }}" />
                                     <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
-                                        value="{{ $service['price'] }}" />
+                                           value="{{ $service['price'] }}" />
                                     <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
-                                        value="{{ $service['quantity'] }}" />
+                                           value="{{ $service['quantity'] }}" />
                                 </div>
                             </div>
                             <span class="font-semibold">${{ $extraServiceSubtotal }}</span>
                         </div>
-                        @endif
-                    @endforeach
-                
-               
+                    @endif
+                @endforeach
+
+
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] text-alert-green w-full" for="">

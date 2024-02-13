@@ -23,9 +23,21 @@ class TravellerDetail extends Component
     }
 
     #[On('update-traveller-specified-count')]
-    public function updateTravellerSpecifiedCount($category): void
+    public function updateTravellerSpecifiedCount($category, string $action = 'add'): void
     {
-        array_push($this->travellers, $category);
+        if ($action === 'add') {
+            array_push($this->travellers, $category);
+        }
+
+        if ($action === 'sub') {
+            if (in_array($category, $this->travellers)) {
+                $categoryFirstIndex = array_search($category, $this->travellers);
+
+                unset($this->travellers[$categoryFirstIndex]);
+                $this->travellers = array_values($this->travellers);
+            }
+        }
+
         asort($this->travellers);
     }
 }
