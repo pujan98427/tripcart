@@ -109,9 +109,9 @@
                         </div>
                         <div class="border-b border-base-30 my-6 "></div>
                         <div class="space-y-4  ">
-
+                            <h4 class="text-xl">Price Details</h4>
                             <div class="flex r justify-between gap-4 ">
-                                <label class="max-w-[160px] w-full" for="">
+                                <label class="Base Pricemax-w-[160px] text-base-100 w-full" for="">
                                     Base Price
                                     <span class="text-base-70">2 Travelers x $1,120</span>
                                 </label>
