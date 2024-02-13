@@ -226,10 +226,9 @@
                                                            for="{{ $paymentGateway['type'] }}">
                                                         {{ $paymentGateway->name }}</label>
                                                 </span>
-                                                {{-- {{$paymentGateway['type']}}
-                                        @if ($paymentGateway['type'] === 'paypal')
-                                        <p>pujan</p>
-                                        @endif --}}
+                                                @if($paymentGateway['type']->value == 'paypal')
+                                                    <p>pujan</p>
+                                                @endif
                                                 <img class="{{ $paymentGateway['type'] == 'paypal' ? 'max-h-32' : 'max-h-full' }}"
                                                      src="/images/{{ $paymentGateway['type'] }}.png" alt="">
                                             </span>
