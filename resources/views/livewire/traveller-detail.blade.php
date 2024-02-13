@@ -1,9 +1,4 @@
 <div class="">
-    @php
-        $path = public_path('js/nationalities.json');
-        $nationalities = File::get($path);
-        $_nationalities = json_decode($nationalities, true);
-    @endphp
     <form class="mt-6 space-y-4 md:space-y-6">
         @foreach ($travellers as $traveller)
             <div class="space-y-4 md:space-y-6">

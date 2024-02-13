@@ -4,6 +4,13 @@
 @endsection
 
 @section('content')
+
+    @php
+        $path = public_path('js/nationalities.json');
+        $nationalities = \File::get($path);
+        $_nationalities = json_decode($nationalities, true);
+    @endphp
+
     <div class="bg-base-20 min-h-full ">
         <div class="py-4  border-b border-base-20 bg-white">
             <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
@@ -58,7 +65,7 @@
                         </h3>
                         <div class="border-b border-base-30 my-4"></div>
 
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" />
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" />
 
                     </div>
                     <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
@@ -145,7 +152,7 @@
                                                         {{ $paymentGateway->name }}</label>
                                                 </span>
                                                 @if(\App\Enums\PaymentGatewayType::STRIPE== $paymentGateway['type'])
-                                                <img 
+                                                <img
                                                      src="/images/payByCard.png" alt="">
                                                 @else
                                                 <img class="max-h-32"
