@@ -136,9 +136,10 @@ class Search extends Component
     private function applySearch()
     {
         return Trip::query()
-            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'defaultImage.image'])
+            ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('user_id', $this->userId)
             ->where('is_active', true)
+            ->where('initial_factory', false)
             ->when(!empty($this->filterDestinations), function ($query) {
                 $query->whereHas('destinations', function ($q) {
                     $q->whereIn('trip_destination_id', $this->filterDestinations);
@@ -161,7 +162,7 @@ class Search extends Component
                 });
             })
             ->orderBy($this->sortField, $this->sortDirection)
-            ->paginate(2);
+            ->paginate(config('travel-sass.search_per_page'));
     }
 
     public function hydrate()

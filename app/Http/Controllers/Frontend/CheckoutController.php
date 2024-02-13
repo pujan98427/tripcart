@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Frontend\StoreBookingRequest;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripPriceCategory;
-use App\Services\BookingService;
+use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
 use App\Services\TripDate\CheckoutDurationService;
@@ -78,7 +79,7 @@ class CheckoutController extends Controller
         return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates'));
     }
 
-    public function store(string $domain, Request $request)
+    public function store(string $domain, StoreBookingRequest $request)
     {
         if ($request->get('payment_type') === null || $request->get('amount') === null) {
             return redirect()->to(route('checkout', [
@@ -117,18 +118,18 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail');
         }
 
-        BookingService::setCategoryAccounting($request->category, $request->price, $request->traveller);
+        $agency = Agency::whereDomain($domain)->first('user_id');
+        BookingService::setUserId($agency->user_id);
 
-        if (!BookingService::verifyDetails()) {
-            return view('frontend.payment.fail');
-        }
-        // Remove this code after booking has been created in frontend
-        $agency = Agency::whereDomain($domain)->first();
-        /** @var Booking $booking */
-        $booking = Booking::query()->create([
-            'user_id' => $agency->user_id,
-            'amount' => $request->get('amount'),
-        ]);
+        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+
+        BookingService::setTraveller($request->person);
+
+//        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+//            return view('frontend.payment.fail');
+//        }
+
+        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), $trip->id);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }

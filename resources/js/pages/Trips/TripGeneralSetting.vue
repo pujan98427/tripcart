@@ -163,6 +163,7 @@ const fetchTripData = () => {
     axios
         .get(`/api/v1/trips/${generalTrip.value.slug}`)
         .then((response: AxiosResponse) => {
+            showDescription.value = true;
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
@@ -222,6 +223,7 @@ function createInitialTrip(): void {
         .get('/api/v1/trip/default')
         .then((response: AxiosResponse) => {
             // @ts-expect-error
+            showDescription.value = true;
             tripStore.setOldSlug(response.data.trip.slug);
         })
         .catch((error: AxiosError) => {
@@ -333,14 +335,9 @@ const debouncedSlugGenerator = useDebounceFn(
     { maxWait: 1000 },
 );
 
-function debounceTextEditor(){
-    showDescription.value = true;
-}
-
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
-watch(() => generalTrip.value.description, debounceTextEditor);
 
 /**
  * Trip image handling
