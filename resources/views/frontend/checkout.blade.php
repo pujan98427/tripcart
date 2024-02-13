@@ -96,13 +96,13 @@
                                             <input type="radio" name="payment_option" id="pay-full"
                                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" />
 
-                                            <label for="pay-deposit"
-                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-tl-xl rounded-tr-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                            <label for="pay-full"
+                                                   class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
                                                 Pay in full
                                                 <span class="block font-normal mt-2">Pay the total ($6000).</span>
                                             </label>
                                         </div>
-                                        <div class=" gap-4  relative">
+                                        {{-- <div class=" gap-4  relative">
                                             <input type="radio" id="pay-later" name="payment_option"
                                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
 
@@ -118,9 +118,7 @@
                                                     info
                                                 </button>
                                             </label>
-
-
-                                        </div>
+                                        </div> --}}
 
                                     </div>
                                 </div>
@@ -146,11 +144,13 @@
                                                            for="{{ $paymentGateway['type'] }}">
                                                         {{ $paymentGateway->name }}</label>
                                                 </span>
-                                                @if($paymentGateway['type']->value == 'paypal')
-                                                    <p>pujan</p>
+                                                @if(\App\Enums\PaymentGatewayType::STRIPE== $paymentGateway['type'])
+                                                <img 
+                                                     src="/images/payByCard.png" alt="">
+                                                @else
+                                                <img class="max-h-32"
+                                                src="/images/{{ $paymentGateway['type'] }}.png" alt="">
                                                 @endif
-                                                <img class="{{ $paymentGateway['type'] == 'paypal' ? 'max-h-32' : 'max-h-full' }}"
-                                                     src="/images/{{ $paymentGateway['type'] }}.png" alt="">
                                             </span>
                                         </div>
                                     @endforeach

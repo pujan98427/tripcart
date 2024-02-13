@@ -55,9 +55,10 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[210px] w-full" for="">
                     Base Price
+                    <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach($initialPriceForReference as $price)
                         <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
-                            <div class="text-base-70 pt-1">Travelers ({{ $price['label'] }})
+                            <div class="text-base-70 pt-1"> Travelers ({{ $price['label'] }})
                                 x US${{ $price['selling_price'] }}</div>
                             @if($travellerDetail[$price['category']])
                                 <input type="hidden" name="category[{{ $loop->index }}][category]" form="checkout-form"
