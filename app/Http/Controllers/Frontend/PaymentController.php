@@ -7,9 +7,13 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Booking;
+use App\Models\BookingTraveller;
+use App\Models\Bookkeeping;
+use App\Models\ExtraServiceItem;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
+use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Carbon\Carbon;
@@ -30,9 +34,22 @@ class PaymentController extends Controller
 
         $agency = Agency::where('domain', $domain)->first();
 
-        $booking = Booking::with(['travellers', 'bookkeepings'])->where('user_id', $agency->user_id)
+        $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
+            ->where('user_id', $agency->user_id)
             ->where('id', $paymentDetail->booking_id)
             ->first();
+
+        $travellerSumAmount = 0;
+        $extraServiceSumAmount = 0;
+        $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
+            if ($b->accountable_type === TripPriceCategory::class) {
+                $travellerSumAmount += $b->base_price;
+            }
+
+            if ($b->accountable_type === ExtraServiceItem::class) {
+                $extraServiceSumAmount += $b->base_price;
+            }
+        });
 
         $trip = Trip::where('id', $booking->trip_id)
             ->where('user_id', $booking->user_id)
@@ -58,7 +75,9 @@ class PaymentController extends Controller
                 'booking' => $booking,
                 'paymentProcessor' => $paymentProcessor->name,
                 'endsOn' => $endsOn,
-                'trip' => $trip
+                'trip' => $trip,
+                'travellerSum' => $travellerSumAmount,
+                'extraServiceSum' => $extraServiceSumAmount
             ]);
         }
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class TripDatePrice extends Model
@@ -24,5 +25,10 @@ class TripDatePrice extends Model
     public function groupDiscounts(): MorphMany
     {
         return $this->morphMany(TripGroupDiscount::class, 'discountable');
+    }
+
+    public function priceCategory(): BelongsTo
+    {
+        return $this->belongsTo(TripPriceCategory::class);
     }
 }
