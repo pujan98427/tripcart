@@ -13,7 +13,7 @@
             }
         @endphp
         @if ($decodedContent->blocks && count($decodedContent->blocks)> 0)
-            <p>{{ $decodedContent->blocks[0]->data->text }}</p>
+            <p>{{ strip_tags(html_entity_decode($decodedContent->blocks[0]->data->text)) }}</p>
         @endif
     @endif
 </div>

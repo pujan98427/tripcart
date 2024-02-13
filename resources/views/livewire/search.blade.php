@@ -318,8 +318,6 @@
                                 </select>
                             @endif
                         </div>
-                        {{--
-                        <x-editor-description :content="$destination->description" />--}}
                         <div class="mt-2 line-clamp-2">
                             <x-single-editor-description :content="$description" />
                         </div>
@@ -605,120 +603,126 @@
                                                     x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
                                                 </span>%
                                                 OFF </span>
-                                            @endif
-                                        </div>
+                                                    @endif
+                                                </div>
 
-                                        <div class="md:max-w-[340px] flex-1">
-                                            <h3 class="text-3xl">{{ $trip->name }}</h3>
-                                            {{-- <div class="flex gap-2 items-center mt-2">
-                                                        <strong class="text-lg font-semibold">4.9</strong>
-                                                        <span class="inline-block text-[#FBB040]">
-                                                    <StarSvg />
-                                                </span>
-                                                        <span>(12 reviews)</span>
-                                                    </div> --}}
-                                                <div class="mt-2 line-clamp-2">
-                                                    <x-single-editor-description :content="$trip->description" />
-                                                </div>
-                                            <div class="space-y-2 mt-4">
-                                                <div class="flex max-[767px]:justify-between text-sm">
-                                                    <strong
-                                                        class="font-semibold flex-[0_0_110px] ">Destination:</strong>
-                                                    <a href="" class="hover:text-primary-100" >{{ $trip->destinations->pluck('name')->implode(', ') }}</span></a><span>
-                                                </div>
-                                                <div class="flex max-[767px]:justify-between text-sm">
-                                                    <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
-                                                    <span>
+                                                <div class="md:max-w-[340px] flex-1">
+                                                    <h3 class="text-3xl">{{ $trip->name }}</h3>
+                                                    {{-- <div class="flex gap-2 items-center mt-2">
+                                                                <strong class="text-lg font-semibold">4.9</strong>
+                                                                <span class="inline-block text-[#FBB040]">
+                                                            <StarSvg />
+                                                        </span>
+                                                                <span>(12 reviews)</span>
+                                                            </div> --}}
+                                                    <div class="mt-2 line-clamp-2">
+                                                        <x-single-editor-description :content="$trip->description" />
+                                                    </div>
+                                                    <div class="space-y-2 mt-4">
+                                                        <div class="flex max-[767px]:justify-between text-sm">
+                                                            <strong
+                                                                class="font-semibold flex-[0_0_110px] ">Destination:</strong>
+                                                            <a href=""
+                                                               class="hover:text-primary-100">{{ $trip->destinations->pluck('name')->implode(', ') }}</span></a><span>
+                                                        </div>
+                                                        <div class="flex max-[767px]:justify-between text-sm">
+                                                            <strong
+                                                                class="font-semibold flex-[0_0_110px] ">Activities:</strong>
+                                                            <span>
                                                         <a href="">{{ $trip->activities->pluck('name')->implode(', ') }}</a>
                                                         @php
-                                                        $rem_count = $trip->activities->count()-2;
+                                                            $rem_count = $trip->activities->count()-2;
                                                         @endphp
                                                         <button
                                                             class="text-primary-100 hover:text-primary-100/90 font-normal"
                                                             wire:click="toggleTripActivities">
                                                             +{{ $rem_count }} more
                                                         </button>
+
                                                         @if($isOpenCategory)
-                                                            <span>
+                                                                    <span>
                                                                 @foreach ($trip->activities->skip(2) as $rem_activity)
-                                                                    <a class="hover:text-primary-100" href="#">{{ $rem_activity->name }}</a>
-                                                                    @if (!$loop->last)
-                                                                        ,
-                                                                    @endif
-                                                                @endforeach
+                                                                            <a class="hover:text-primary-100"
+                                                                               href="#">{{ $rem_activity->name }}</a>
+                                                                            @if (!$loop->last)
+                                                                                ,
+                                                                            @endif
+                                                                        @endforeach
                                                             </span>
-                                                        @endif
+                                                                @endif
 
                                                     </span>
-                                                </div>
-                                                @if ($trip->difficultyLevel)
-                                                    <div class="flex max-[767px]:justify-between text-sm">
-                                                        <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
-                                                        </strong>
-                                                        <span>{{ $trip->difficultyLevel->title }} </span>
-                                                    </div>
-                                                @endif
-                                                @if ($trip->age_range)
-                                                    <div class="flex max-[767px]:justify-between text-sm">
-                                                        <strong class="font-semibold flex-[0_0_110px] ">Age
-                                                            Range:</strong>
-                                                        <span>{{ implode(' - ', $trip->age_range) }} years </span>
-                                                    </div>
-                                                @endif
+                                                        </div>
+                                                        @if ($trip->difficultyLevel)
+                                                            <div class="flex max-[767px]:justify-between text-sm">
+                                                                <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
+                                                                </strong>
+                                                                <span>{{ $trip->difficultyLevel->title }} </span>
+                                                            </div>
+                                                        @endif
+                                                        @if ($trip->age_range)
+                                                            <div class="flex max-[767px]:justify-between text-sm">
+                                                                <strong class="font-semibold flex-[0_0_110px] ">Age
+                                                                    Range:</strong>
+                                                                <span>{{ implode(' - ', $trip->age_range) }} years </span>
+                                                            </div>
+                                                        @endif
 
-                                            </div>
-                                        </div>
-                                        <div class="md:max-w-[211px] w-full">
-                                            @if ($trip->defaultPrice)
-                                            <div class="flex justify-between gap-6">
-                                                <div class="  flex-1">
-                                                    <p class="text-sm">Price/day</p>
-                                                    <strong class=" ">
-                                                        @if ($trip->defaultPrice !== null)
-                                                        ${{
+                                                    </div>
+                                                </div>
+                                                <div class="md:max-w-[211px] w-full">
+                                                    @if ($trip->defaultPrice)
+                                                        <div class="flex justify-between gap-6">
+                                                            <div class="  flex-1">
+                                                                <p class="text-sm">Price/day</p>
+                                                                <strong class=" ">
+                                                                    @if ($trip->defaultPrice !== null)
+                                                                        ${{
                                                         ceil($trip->defaultPrice->selling_price/$trip->duration_value_day)
                                                         }}
-                                                        @endif
-                                                    </strong>
-                                                    <p class="mt-2 text-sm">Days</p>
-                                                    <strong class="font-semibold">
-                                                        {{ $trip->duration_value_day }}
-                                                    </strong>
-                                                </div>
-                                                <div class="md:max-w-[116px] md:w-full md:text-right">
-                                                    <p class=" text-sm ">From
-                                                        <del class="text-[#DE2D2D]">
-                                                            @if ($trip->defaultPrice !== null)
-                                                            ${{ $trip->defaultPrice->crossed_price }}
-                                                            @endif
-                                                        </del>
-                                                    </p>
-                                                    <strong class="text-2xl ">USD
-                                                        @if ($trip->defaultPrice !== null)
-                                                        ${{ $trip->defaultPrice->selling_price }}
-                                                        @endif
-                                                    </strong>
-                                                    <p class="text-xs">
-                                                        You save
-                                                        @if ($trip->defaultPrice !== null)
-                                                        ${{ $trip->defaultPrice->crossed_price -
+                                                                    @endif
+                                                                </strong>
+                                                                <p class="mt-2 text-sm">Days</p>
+                                                                <strong class="font-semibold">
+                                                                    {{ $trip->duration_value_day }}
+                                                                </strong>
+                                                            </div>
+                                                            <div class="md:max-w-[116px] md:w-full md:text-right">
+                                                                <p class=" text-sm ">From
+                                                                    <del class="text-[#DE2D2D]">
+                                                                        @if ($trip->defaultPrice !== null)
+                                                                            ${{ $trip->defaultPrice->crossed_price }}
+                                                                        @endif
+                                                                    </del>
+                                                                </p>
+                                                                <strong class="text-2xl ">USD
+                                                                    @if ($trip->defaultPrice !== null)
+                                                                        ${{ $trip->defaultPrice->selling_price }}
+                                                                    @endif
+                                                                </strong>
+                                                                <p class="text-xs">
+                                                                    You save
+                                                                    @if ($trip->defaultPrice !== null)
+                                                                        ${{ $trip->defaultPrice->crossed_price -
                                                         $trip->defaultPrice->selling_price }}
-                                                        @endif
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            @endif
-                                            <a href="" class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2 text-white border-primary-100   font-medium transition-all  bg-gradient-custom">View Details</a>
-                                            <div class="">
-                                                <p class="text-sm mt-2">Next Departures</p>
-                                                <ul class="list-none mt-1 text-sm">
-                                                    <li class=" flex items-center gap-1.5" >
-                                                        <span class="text-[#58C27D]">
-                                                            <x-svgs.CheckedSmallSvg />
-                                                        </span> 02 Jan (10 seats available)
-                                                            </li>
-                                                        </ul>
-                                                    </div>
+                                                                    @endif
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    <a href="{{ "/".$seoTripSlug."/".$trip->slug }}"
+                                                       class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2 text-white border-primary-100   font-medium transition-all  bg-gradient-custom">
+                                                        View Details</a>
+                                                    {{--                                                    <div class="">--}}
+                                                    {{--                                                        <p class="text-sm mt-2">Next Departures</p>--}}
+                                                    {{--                                                        <ul class="list-none mt-1 text-sm">--}}
+                                                    {{--                                                            <li class=" flex items-center gap-1.5">--}}
+                                                    {{--                                                        <span class="text-[#58C27D]">--}}
+                                                    {{--                                                            <x-svgs.CheckedSmallSvg />--}}
+                                                    {{--                                                        </span> 02 Jan (10 seats available)--}}
+                                                    {{--                                                            </li>--}}
+                                                    {{--                                                        </ul>--}}
+                                                    {{--                                                    </div>--}}
                                                 </div>
                                             </div>
                                         </div>
