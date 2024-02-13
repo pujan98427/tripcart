@@ -40,22 +40,29 @@
 
                 </div>
                 <div class="max-w-[603px] mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
-
                     <h3 class="text-lg mb-6">Payment Summary:</h3>
                     <div class="space-y-4">
                         <div class="flex  justify-between">
                             <p class=" ">
                                 Base Price
-                                <span class="block text-base-70 mt-1">2 Travelers x $1,120</span>
+                                @foreach($booking->bookkeepings as $keeping)
+                                    @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
+                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x US${{ $keeping->base_price }}</span>
+                                    @endif
+                                @endforeach
                             </p>
-                            <strong class=" font-semibold">$2,240</strong>
+                            <strong class=" font-semibold">US${{ $travellerSum }}</strong>
                         </div>
                         <div class="flex  justify-between">
                             <p class=" ">
-                                Single Supplement
-                                <span class="block text-base-70 mt-1">2 Travelers x $2,500</span>
+                                Extra services
+                                @foreach($booking->bookkeepings as $keeping)
+                                    @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
+                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x US${{ $keeping->base_price }}</span>
+                                    @endif
+                                @endforeach
                             </p>
-                            <strong class=" font-semibold">$5,000</strong>
+                            <strong class=" font-semibold">US${{ $extraServiceSum }}</strong>
                         </div>
                         <div class="flex items-center  text-alert-yellow justify-between">
                             <p class="  ">Discount</p>
