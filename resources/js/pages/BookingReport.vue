@@ -30,6 +30,7 @@ function fetchBookings(): void {
         .get("/api/v1/bookings")
         .then((response: AxiosResponse) => {
             bookings.value = response.data.data;
+            isLoading.value = false;
         })
         .catch((error: AxiosError) => {
             toast.error("Booking not found");
@@ -42,13 +43,16 @@ onMounted(fetchBookings);
 <template>
     <Layout>
         <Header />
-        <main class="flex h-full relative">
+        <main>
             <AsideMenu />
-            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[298px]">
+                <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
                         <SearchField class="max-w-[320px]" />
+                    </div>
+                    <div class="mt-8" v-if="isLoading">
+                        <TableLoader />
                     </div>
                     <div
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
