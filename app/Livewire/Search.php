@@ -69,7 +69,7 @@ class Search extends Component
         $this->seoTripSlug = $agency->user->seo->trip;
         $this->seoDestinationSlug = $agency->user->seo->destination;
         $this->seoActivitySlug = $agency->user->seo->activity;
-        $this->title = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
+        $this->setDefaultTitle();
 
         if (!empty($this->destinationSlug)) {
             $destination = TripDestination::query()
@@ -143,6 +143,11 @@ class Search extends Component
         $this->maxPrice = $prices->maxPrice;
     }
 
+    private function setDefaultTitle(): void
+    {
+        $this->title = Str::title(Str::replace('-', ' ', $this->seoTripSlug));
+    }
+
     #[Layout('layouts.app')]
     public function render()
     {
@@ -211,6 +216,8 @@ class Search extends Component
         $this->reset('filterPrices');
         $this->reset('minPrice');
         $this->reset('maxPrice');
+        $this->reset('description');
+        $this->setDefaultTitle();
         $this->resetPage();
         $this->applySearch();
     }
