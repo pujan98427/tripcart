@@ -4,48 +4,48 @@
 @tailwind utilities;
 
 @font-face {
-    font-family: 'Inter';
-    src: url('/public/fonts/Inter-Regular.woff2') format('woff2');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/public/fonts/Inter-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter';
-    src: url('/public/fonts/Inter-Medium.woff2') format('woff2');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/public/fonts/Inter-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter';
-    src: url('/public/fonts/Inter-SemiBold.woff2') format('woff2');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/public/fonts/Inter-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter';
-    src: url('/public/fonts/Inter-Bold.woff2') format('woff2');
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
+  font-family: 'Inter';
+  src: url('/public/fonts/Inter-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
 }
 
 @layer base {
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        @apply font-semibold;
-        @apply text-base-100;
-    }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold;
+    @apply text-base-100;
+  }
 
 }
 
@@ -54,82 +54,86 @@
 
 // login form
 .custom-shadow {
-    position: relative;
-    z-index: 1;
+  position: relative;
+  z-index: 1;
 
-    &::before,
-    &::after {
-        content: "";
-        height: 65px;
-        top: calc(100% - 103px);
-        position: absolute;
-        width: calc(100% - 20px);
-        background: rgba(0, 0, 0, 0.1);
-        -webkit-filter: blur(25px);
-        filter: blur(25px);
-        z-index: -1;
-    }
+  &::before,
+  &::after {
+    content: "";
+    height: 65px;
+    top: calc(100% - 103px);
+    position: absolute;
+    width: calc(100% - 20px);
+    background: rgba(0, 0, 0, 0.1);
+    -webkit-filter: blur(25px);
+    filter: blur(25px);
+    z-index: -1;
+  }
 
-    &::before {
-        right: 0;
-        -webkit-transform-origin: left;
-        transform-origin: left;
-        -webkit-transform: skewY(10.5deg);
-        transform: skewY(10.5deg);
-    }
+  &::before {
+    right: 0;
+    -webkit-transform-origin: left;
+    transform-origin: left;
+    -webkit-transform: skewY(10.5deg);
+    transform: skewY(10.5deg);
+  }
 
-    &:after {
-        left: 0;
-        -webkit-transform-origin: right;
-        transform-origin: right;
-        -webkit-transform: skewY(-10.5deg);
-        transform: skewY(-10.5deg);
+  &:after {
+    left: 0;
+    -webkit-transform-origin: right;
+    transform-origin: right;
+    -webkit-transform: skewY(-10.5deg);
+    transform: skewY(-10.5deg);
 
-    }
+  }
 }
 
 //
 .pw-show {
-    svg path {
-        @apply stroke-primary-50;
-    }
+  svg path {
+    @apply stroke-primary-50;
+  }
 }
 
 //default a tag
-p{
-    a{
-        @apply underline underline-offset-4;;
-        &:hover{
-            @apply   underline-offset-[6px];
-        }
+p {
+  a {
+    @apply underline underline-offset-4;
+  ;
 
+    &:hover {
+      @apply underline-offset-[6px];
     }
+
+  }
 }
+
 //dashboard aside
 .d-menu-list-item {
-    &.active {
-        > a {
+  &.active {
+    > a {
 
-            @apply text-primary-100;
-        }
-        &::before{
-            @apply text-primary-100;
-        }
+      @apply text-primary-100;
     }
 
-    &.active .highlight,
-    &:hover .highlight {
-        @apply w-1;
-        @apply visible;
+    &::before {
+      @apply text-primary-100;
     }
+  }
+
+  &.active .highlight,
+  &:hover .highlight {
+    @apply w-1;
+    @apply visible;
+  }
 }
 
 .d-menu-list-content {
-    &:not(.open) .d-menu-toggle {
-        transform: rotate(180deg)
-    }
+  &:not(.open) .d-menu-toggle {
+    transform: rotate(180deg)
+  }
 
-    &.open {
-        @apply bg-primary-100;
-    }
+  &.open {
+    @apply bg-primary-100;
+  }
 }
