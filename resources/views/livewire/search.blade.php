@@ -669,7 +669,7 @@
                                             @if ($trip->defaultPrice)
                                             <div class="flex justify-between gap-6">
                                                 <div class="  flex-1">
-                                                    <p>Price/day</p>
+                                                    <p class="text-sm">Price/day</p>
                                                     <strong class=" ">
                                                         @if ($trip->defaultPrice !== null)
                                                         ${{
@@ -677,13 +677,13 @@
                                                         }}
                                                         @endif
                                                     </strong>
-                                                    <p class="mt-2">Days</p>
+                                                    <p class="mt-2 text-sm">Days</p>
                                                     <strong class="font-semibold">
                                                         {{ $trip->duration_value_day }}
                                                     </strong>
                                                 </div>
                                                 <div class="md:max-w-[116px] md:w-full md:text-right">
-                                                    <p class="  ">From
+                                                    <p class=" text-sm ">From
                                                         <del class="text-[#DE2D2D]">
                                                             @if ($trip->defaultPrice !== null)
                                                             ${{ $trip->defaultPrice->crossed_price }}
@@ -695,7 +695,7 @@
                                                         ${{ $trip->defaultPrice->selling_price }}
                                                         @endif
                                                     </strong>
-                                                    <p>
+                                                    <p class="text-xs">
                                                         You save
                                                         @if ($trip->defaultPrice !== null)
                                                         ${{ $trip->defaultPrice->crossed_price -
@@ -705,7 +705,7 @@
                                                 </div>
                                             </div>
                                             @endif
-                                            <x-button class="mt-4 w-full py-2.5">View Details</x-button>
+                                            <a href="" class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2 text-white border-primary-100   font-medium transition-all  bg-gradient-custom">View Details</a>
                                             <div class="">
                                                 <p class="text-sm mt-2">Next Departures</p>
                                                 <ul class="list-none mt-1 text-sm">
