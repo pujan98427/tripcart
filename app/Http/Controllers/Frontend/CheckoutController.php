@@ -118,11 +118,11 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail');
         }
 
-        BookingService::setCategoryAccounting($request->category);
-
         $agency = Agency::whereDomain($domain)->first('user_id');
-        
         BookingService::setUserId($agency->user_id);
+
+        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+
         BookingService::setTraveller($request->person);
 
 //        if (!BookingService::verifyDetails($request->amount, $request->discount)) {

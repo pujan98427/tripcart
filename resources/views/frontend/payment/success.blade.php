@@ -1,9 +1,11 @@
 @extends('layouts.master')
+
 @section('title')
     Trip Details
 @endsection
+
 @section('content')
-    <div class=" min-h-full relative">
+    <div class="min-h-full relative pb-16">
         <div class=" ">
             <div class="py-4  border-b border-base-20 bg-white header">
                 <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
@@ -151,6 +153,9 @@
                     <div class="max-w-[603px] mx-auto mt-14">
                         <h2 class="text-3xl mb-4">
                             Passenger {{ $loop->iteration }}:
+                            @if($traveller->email || $loop->index === 0)
+                                The leader
+                            @endif
                         </h2>
                         <div class="border-b border-base-30"></div>
                         <div class="flex items-center justify-between mt-6">
@@ -182,39 +187,8 @@
                         </div>
                     </div>
                 @endforeach
-                <div class="max-w-[603px] mx-auto mt-14">
-                    <h2 class="text-3xl mb-4">
-                        Passenger 2:
-                    </h2>
-                    <div class="border-b border-base-30"></div>
-                    <div class="flex  justify-between mt-6">
-                        <div class="space-y-6">
-                            <div class="">
-                                <span class="text-base-70 ">Full Name:</span>
-                                <h3 class="">Mr. Dominic Reynolds </h3>
-                            </div>
-                            <div class="">
-                                <span class="text-base-70 ">Nationality</span>
-                                <h3 class="">American</h3>
-                            </div>
-                        </div>
-
-                        <div class="space-y-6">
-                            <div class="">
-                                <span class="text-base-70 ">Email Address:</span>
-                                <h3 class="">Mr. Dominic Reynolds </h3>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
 
             </div>
         </div>
-
-        <footer class="bg-base-70 footer absolute bottom-0 left-0 right-0 text-white text-center py-6 px-4 ">
-            <p>Copyright © WP Travel Engine. All Rights Reserved.</p>
-        </footer>
     </div>
 @endsection
