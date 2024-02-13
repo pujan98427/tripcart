@@ -38,12 +38,7 @@ class SetterService
 
     public static function setExtraAccounting(array $extras): void
     {
-        $extraSlugs = [];
-
-        array_walk($extras, function ($extra) use (&$extraSlugs) {
-            $extraSlugs[] = $extra['extra'];
-        });
-
+        $extraSlugs = array_column($extras, 'extra');
 
         $persistedExtras = ExtraServiceItem::where('user_id', static::$userId)
             ->whereIn('slug', $extraSlugs)
@@ -51,6 +46,10 @@ class SetterService
             ->mapWithKeys(function ($e) {
                 return [$e->slug => $e->id];
             });
+
+        if (!static::$bookingAccounting instanceof Collection) {
+            static::$bookingAccounting = collect();
+        }
 
         foreach ($extras as $extra) {
             static::$bookingAccounting->push([
