@@ -9,6 +9,7 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripPrice;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithoutUrlPagination;
@@ -22,6 +23,7 @@ class Search extends Component
     public $activitySlug;
 
     public $title = "Search";
+    public $description = null;
     public $destinations = [];
     public $activities = [];
     public $difficultyLevels = [];
@@ -59,19 +61,24 @@ class Search extends Component
             $this->account = Route::current()->parameter('account');
         }
 
-        $agency = Agency::where('domain', $this->account)->first();
+        $agency = Agency::with('user', 'user.Seo')->where('domain', $this->account)->first();
         $this->userId = $agency->user->id;
+        $this->title = Str::title(Str::replace('-', ' ', $agency->user->seo->trip));
 
         if (!empty($this->destinationSlug)) {
-            $destinationId = TripDestination::query()
+            $destination = TripDestination::query()
                 ->where(
                     [
                         'slug' => $this->destinationSlug,
                         'user_id' => $this->userId
                     ]
                 )
-                ->value('id');
-            $this->filterDestinations[] = $destinationId;
+                ->select('id', 'name', 'slug', 'description')
+                ->first();
+
+            $this->filterDestinations[] = $destination->id;
+            $this->title = $destination->name;
+            $this->description = $destination->description;
         }
 
         if (!empty($this->activitySlug)) {

@@ -1,6 +1,6 @@
 @assets
-<link rel="stylesheet" href="{{ secure_asset('noUiSlider/dist/nouislider.css') }}" />
-<link rel="stylesheet" href="{{ secure_asset('/css/glider.min.css') }}" />
+<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -320,6 +320,9 @@
                         </div>
                         {{--
                         <x-editor-description :content="$destination->description" />--}}
+                        <div class="mt-2 line-clamp-2">
+                            <x-single-editor-description :content="$description" />
+                        </div>
                         <div class="border-b border-base-20 mt-6"></div>
                         <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                             <div class="">
@@ -338,8 +341,8 @@
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
-                                                <button
-                                                    class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+                                                <button onclick="clearFilters()"
+                                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
                                                     Clear all
                                                 </button>
                                             </div>
@@ -359,9 +362,9 @@
                                                         <div class="durationSlider" wire:ignore></div>
                                                         <div class=" flex gap-1 items-center justify-between mt-3">
 
-                                                            <x-input />
+                                                            {{--                                                            <x-input />--}}
 
-                                                            <x-input />
+                                                            {{--                                                            <x-input />--}}
                                                         </div>
 
                                                     </div>
@@ -388,9 +391,9 @@
                                                         </div>
                                                         <div class="flex gap-1 items-center justify-between mt-3">
 
-                                                            <x-input />
+                                                            {{--                                                            <x-input />--}}
 
-                                                            <x-input />
+                                                            {{--                                                            <x-input />--}}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -604,7 +607,7 @@
                                                 OFF </span>
                                             @endif
                                         </div>
-                                        
+
                                         <div class="md:max-w-[340px] flex-1">
                                             <h3 class="text-3xl">{{ $trip->name }}</h3>
                                             {{-- <div class="flex gap-2 items-center mt-2">
@@ -726,8 +729,7 @@
                                 @endforeach
                             </div>
                             <div class=" mt-8">
-                                {{ $trips->onEachSide(2)->links() }}
-                                {{--                                <livewire:pagination :trips="$trips" />--}}
+                                {{ $trips->onEachSide(1)->links('livewire.pagination') }}
                             </div>
                         @endif
                     </div>
@@ -741,8 +743,8 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ secure_asset('noUiSlider/dist/nouislider.js') }}"></script>
-    <script src="{{ secure_asset('/js/glider.min.js') }}"></script>
+    <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
+    <script src="{{ asset('/js/glider.min.js') }}"></script>
     <script>
         const filter = {
             init: function() {
@@ -797,7 +799,7 @@
         const durationSliders = document.querySelectorAll('.durationSlider');
         durationSliders.forEach(function(durationSlider) {
             noUiSlider.create(durationSlider, {
-                start: [{{ $durations->first() }}, {{ $durations->last() }}],
+                start: [0, {{ $durations->last() }}],
                 step: 1,
                 connect: true,
                 tooltips: {
@@ -806,7 +808,7 @@
                     }
                 },
                 range: {
-                    'min': {{ $durations->first() }},
+                    'min': 0,
                     'max': {{ $durations->last() }}
                 }
             });
@@ -822,7 +824,7 @@
         const priceSliders = document.querySelectorAll('.priceSlider');
         priceSliders.forEach(function(priceSlider) {
             noUiSlider.create(priceSlider, {
-                start: [{{ $minPrice }}, {{ $maxPrice }}],
+                start: [0, {{ $maxPrice }}],
                 step: 50,
                 connect: true,
                 tooltips: {
@@ -831,7 +833,7 @@
                     }
                 },
                 range: {
-                    'min': {{ $minPrice }},
+                    'min': 0,
                     'max': {{ $maxPrice }}
                 }
             });
