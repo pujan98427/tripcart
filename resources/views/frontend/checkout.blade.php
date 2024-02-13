@@ -67,84 +67,9 @@
 
                     </div>
                     <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
-                        <div class="flex gap-4">
-                            <figure class="max-w-[120px]">
-                                <img class="rounded-2xl" src="https://picsum.photos/600/400" alt="">
-                            </figure>
-                            <h3>{{ $trip->name }}</h3>
-                        </div>
-                        <div class="border-b border-base-30 my-6 "></div>
-                        <div class="space-y-4  ">
-
-                            <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">Duration:</label>
-                                @if (strtolower($trip->duration_type) === 'day')
-                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }}
-                                        {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
-                                @endif
-                                @if (strtolower($trip->duration_type) === 'hour')
-                                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }}
-                                        {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
-                                @endif
-                            </div>
-
-
-                            <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">Starts on:</label>
-                                <span class="flex-1 font-semibold">{{ $tripDates['start'] }}</span>
-                            </div>
-
-
-                            <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">Ends on:</label>
-                                <span class="flex-1 font-semibold">{{ $tripDates['end'] }}</span>
-                            </div>
-
-
-                            <div class="flex items-center gap-4 lg:gap-12">
-                                <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
-                                <span class="flex-1 font-semibold">2</span>
-                            </div>
-
-                        </div>
-                        <div class="border-b border-base-30 my-6 "></div>
-                        <div class="space-y-4  ">
-                            <h4 class="text-xl">Price Details</h4>
-                            <div class="flex r justify-between gap-4 ">
-                                <label class="Base Pricemax-w-[160px] text-base-100 w-full" for="">
-                                    Base Price
-                                    <span class="text-base-70">2 Travelers x $1,120</span>
-                                </label>
-                                <span class=" font-semibold">$2,240</span>
-                            </div>
-                            <div class="flex r justify-between gap-4 ">
-                                <label class="max-w-[160px] w-full" for="">
-                                    Single Supplement
-                                    <span class="text-base-70">2 Travelers x $2,500</span>
-                                </label>
-                                <span class=" font-semibold">$2,240</span>
-                            </div>
-                            <div class="flex r justify-between gap-4 ">
-                                <label class="max-w-[160px] text-alert-green w-full" for="">
-                                    Discount
-                                </label>
-                                <span class="text-alert-green font-semibold">$2,240</span>
-                            </div>
-                        </div>
-                        <div class="border-b border-base-30 my-6 "></div>
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="font-semibold  text-lg" for="">
-                                Total Price
-                            </label>
-                            <span class=" font-semibold text-xl">$2,240</span>
-                        </div>
-                        <div class="border-b border-base-30 my-6 "></div>
-                        <div class="flex r justify-between gap-4 ">
-                            <label class="font-semibold  text-lg" for="">
-                                Deposit Today:
-                            </label>
-                            <span class=" font-semibold ">US$ 1,200</span>
-                        </div>
+                        <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
+                                           :date="$date"
+                                           :extra-services="$extraServices" type='mobile'/>
                     </div>
 
 
@@ -261,7 +186,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
                                            :date="$date"
-                                           :extra-services="$extraServices" />
+                                           :extra-services="$extraServices" type="desktop"/>
                 </div>
             </div>
 

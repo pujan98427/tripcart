@@ -14,6 +14,8 @@ class TripSummary extends Component
 {
     use CheckoutTraits;
 
+    public $type = 'desktop';
+
     public $trip = [];
 
     public $tripDates = [];
@@ -34,7 +36,7 @@ class TripSummary extends Component
     public $extraServices = [];
     public int $extraServiceSubtotal = 0;
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices, string $type): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -42,6 +44,7 @@ class TripSummary extends Component
         $categories->each(fn($category) => $this->travellerDetail[$category->id] = 0);
         $this->priceCategories = $categories;
         $this->extraServices = $extraServices;
+        $this->type = $type;
         $this->generateInitialPrice();
     }
 
