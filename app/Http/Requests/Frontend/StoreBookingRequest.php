@@ -37,9 +37,9 @@ class StoreBookingRequest extends FormRequest
             'person.*.name' => ['required'],
             'person.*.email' => ['nullable'],
             'person.*.phone' => ['nullable'],
-            'person.*.dob_day' => ['required'],
-            'person.*.dob_month' => ['required'],
-            'person.*.dob_year' => ['required'],
+            'person.*.dob_day' => ['required', 'date_format:d'],
+            'person.*.dob_month' => ['required', 'date_format:m'],
+            'person.*.dob_year' => ['required', 'date_format:Y'],
             'person.*.nationality' => ['required'],
         ];
     }
