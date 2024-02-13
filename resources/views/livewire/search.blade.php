@@ -1,6 +1,6 @@
 @assets
-<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
-<link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
+<link rel="stylesheet" href="{{ secure_asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="stylesheet" href="{{ secure_asset('/css/glider.min.css') }}" />
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -727,8 +727,8 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
-    <script src="{{ asset('/js/glider.min.js') }}"></script>
+    <script src="{{ secure_asset('noUiSlider/dist/nouislider.js') }}"></script>
+    <script src="{{ secure_asset('/js/glider.min.js') }}"></script>
     <script>
         const filter = {
             init: function() {
