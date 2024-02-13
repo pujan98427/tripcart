@@ -1,12 +1,42 @@
-<script setup>
-import Editor from '@/components/Editor.vue';
-import Header from '@/components/Header.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import SearchField from '@/components/SearchField.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import { ref } from 'vue';
-const is_active = ref(true);
+<script setup lang="ts">
+import Header from "@/components/Header.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import SearchField from "@/components/SearchField.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import { createToaster } from "@/toast";
+import { onMounted, ref } from "vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+
+const toast = createToaster();
+const isLoading = ref(true);
+
+interface BookingInterface {
+    id: string;
+    trip: string;
+    travelers?: number;
+    leader: string;
+    amount: number;
+    remaining: number;
+    date: string;
+    status: string;
+}
+
+const bookings = ref<Array<BookingInterface>>([]);
+
+function fetchBookings(): void {
+    axios
+        .get("/api/v1/bookings")
+        .then((response: AxiosResponse) => {
+            bookings.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            toast.error("Booking not found");
+        });
+}
+
+onMounted(fetchBookings);
 </script>
 
 <template>
@@ -14,110 +44,142 @@ const is_active = ref(true);
         <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-            <section class="pl-[298px] flex-1 h-full  relative overflow-hidden">
+            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div class="flex justify-between items-center  mb-6">
+                    <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
                         <SearchField class="max-w-[320px]" />
                     </div>
-                    <div class="mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
-                        <table class="w-full rounded-lg  ">
+                    <div
+                        class="mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
                             <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-base-10 border-b border-base-20">
+                                <tr
+                                    class="rounded-t-2xl bg-base-10 border-b border-base-20"
+                                >
                                     <th
-                                        class="px-6 py-3 w-[140px] flex items-center gap-3  text-base-70 text-left font-medium text-xs">
-    
-                                        <span class="align-middle inline-flex items-center gap-1">Booking ID
-    
-                                            <span class="inline-block transition-all">
+                                        class="px-6 py-3 w-[140px] flex items-center gap-3 text-base-70 text-left font-medium text-xs"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                            >Booking ID
+
+                                            <span
+                                                class="inline-block transition-all"
+                                            >
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b  whitespace-nowrap text-left  text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                    >
                                         Lead Traveller Name
                                     </th>
-    
+
                                     <th
-                                        class="px-6 py-3 border-b  whitespace-nowrap text-left  text-base-70 font-medium text-xs">
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                    >
                                         Trip Name
                                     </th>
-    
-                                    <th class="px-6 py-3   text-base-70 font-medium text-xs text-center">
+
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-xs text-center"
+                                    >
                                         Travellers
                                     </th>
-                                    <th class="px-6 py-3  text-base-70 font-medium text-xs">
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                    >
                                         Amount
                                     </th>
-                                    <th class="px-6 py-3  text-base-70 font-medium text-xs">
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                    >
                                         Remaining
                                     </th>
-                                    <th class="px-6 py-3  text-base-70 font-medium text-xs">
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                    >
                                         Date
                                     </th>
-                                    <th class="px-6 py-3  text-base-70 font-medium text-xs">
+                                    <th
+                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                    >
                                         Status
                                     </th>
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <template v-for="items in 4">
-                                    <tr class=" rounded-2xl border-b border-light last:border-b-0">
+                                <template v-for="booking in bookings">
+                                    <tr
+                                        class="rounded-2xl border-b border-light last:border-b-0"
+                                    >
                                         <td
-                                            class="px-6 py-4   relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <span class="align-middle text-primary-100 inline-block overflow-hidden">
-                                                #12345
+                                            class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
+                                        >
+                                            <span
+                                                class="align-middle text-primary-100 inline-block overflow-hidden"
+                                            >
+                                                #{{ booking.id }}
                                             </span>
                                         </td>
-    
-                                        <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                            Dominic Reynolds
+
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap text-sm"
+                                        >
+                                            {{ booking.leader }}
                                         </td>
-    
+
                                         <td class="px-6 py-4 text-sm">
                                             <span class="line-clamp-1">
-                                                Everest Base Camp...
+                                                {{ booking.trip }}
                                             </span>
                                         </td>
-    
-    
-                                        <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
-                                            08
+
+                                        <td
+                                            class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
+                                        >
+                                            {{ booking.travelers }}
                                         </td>
-                                        <td class="px-6 py-4 text-center whitespace-nowrap">
-                                            $500
+                                        <td
+                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                        >
+                                            {{ booking.amount }}
                                         </td>
-                                        <td class="px-6 py-4 text-center whitespace-nowrap">
-                                            $200
+                                        <td
+                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                        >
+                                            {{ booking.remaining }}
                                         </td>
-                                        <td class="px-6 py-4 text-sm  whitespace-nowrap">
-                                            
-                                                27 Mar 2024
-                                            
+                                        <td
+                                            class="px-6 py-4 text-sm whitespace-nowrap"
+                                        >
+                                            {{ booking.date }}
                                         </td>
-                                        <td class="px-6 py-4 text-center text-sm">
-                                            <span class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                                                :class="is_active == true
+                                        <td
+                                            class="px-6 py-4 text-center text-sm"
+                                        >
+                                            <span
+                                                class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                :class="
+                                                    booking.status ===
+                                                    'Completed'
                                                         ? 'text-alert-green bg-[#E6F5EE]'
                                                         : 'text-[#F79009] bg-[#FFF6EB]'
-                                                    ">
-                                                {{
-                                                    is_active == true
-                                                    ? 'Booked '
-                                                    : 'Pending '
-                                                }}
+                                                "
+                                            >
+                                                {{ booking.status }}
                                             </span>
                                         </td>
                                     </tr>
                                 </template>
                             </tbody>
                         </table>
-
                     </div>
                 </div>
             </section>
-
         </main>
     </Layout>
 </template>
