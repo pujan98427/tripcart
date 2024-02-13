@@ -6,7 +6,7 @@
     @endphp
     <form class="mt-6 space-y-4 md:space-y-6">
         @foreach ($travellers as $traveller)
-            <div>
+            <div class="space-y-4 md:space-y-6">
                 <h4 class="text-2xl inline-flex items-center gap-4">
                     Traveller {{ $loop->iteration }} ({{ $loop->index === 0 ? __('Lead Traveller') : $traveller }})
                 </h4>
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 @if ($traveller === $this->primary_category && $loop->index == 0)
-                    <div class="flex gap-6 flex-col md:flex-row">
+                    <div class="flex gap-4 md:gap-6 flex-col md:flex-row">
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold ">Email Address <span
                                         class="text-alert-red">*</span></label>
