@@ -97,7 +97,7 @@ const model = ref([
             {
                 label: "Booking",
                 icon: BookingSvg,
-                to: { name: "booking-report" },
+                to: "/bookings",
             },
             {
                 label: "Trip Detail",
