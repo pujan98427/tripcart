@@ -51,14 +51,13 @@
         </div>
         <div class="border-b border-base-30 my-6 "></div>
         <div class="space-y-4  ">
-
+            <h4 class="text-xl">Price Details</h4>
             <div class="flex r justify-between gap-4 ">
-                <label class="max-w-[160px] w-full" for="">
+                <label class="max-w-[210px] w-full" for="">
                     Base Price
-                    <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach($initialPriceForReference as $price)
-                        <div wire:key="{{ strtolower($price['label']) }}">
-                            <div class="text-base-70">Travelers ({{ $price['label'] }})
+                        <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
+                            <div class="text-base-70 pt-1">{{ $this->totalTraveller }} Travelers ({{ $price['label'] }})
                                 x US${{ $price['selling_price'] }}</div>
                             @if($travellerDetail[$price['category']])
                                 <input type="hidden" name="category[{{ $loop->index }}][category]" form="checkout-form"
@@ -73,25 +72,29 @@
                 </label>
                 <span class=" font-semibold">US${{ $travellerSubtotal }}</span>
             </div>
-            <div class="flex r justify-between gap-4 ">
-                <label class="max-w-[160px] w-full" for="">
+            <div class=" ">
                     @foreach ($initialServicesForReference as $service)
                         @if ($service['quantity']>0)
-                            {{ $service['title'] }}
-                            <div class="text-base-70">
-                                {{ $service['service_title'] }}
-                                <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
-                                <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
-                                    value="{{ $service['service_item_slug'] }}" />
-                                <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
-                                    value="{{ $service['price'] }}" />
-                                <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
-                                    value="{{ $service['quantity'] }}" />
+                        <div class="flex justify-between gap-4 last:mt-4">
+                            <div class="">
+                                <label class="max-w-[210px] w-full" for="">{{ $service['title'] }}</label>
+                                <div class="text-base-70 text-sm">
+                                    {{ $service['service_title'] }}
+                                    <span class="text-base-70 pt-1">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                                    <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
+                                        value="{{ $service['service_item_slug'] }}" />
+                                    <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
+                                        value="{{ $service['price'] }}" />
+                                    <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
+                                        value="{{ $service['quantity'] }}" />
+                                </div>
                             </div>
+                            <span class="font-semibold">${{ $extraServiceSubtotal }}</span>
+                        </div>
                         @endif
                     @endforeach
-                </label>
-                <span class="font-semibold">${{ $extraServiceSubtotal }}</span>
+                
+               
             </div>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
