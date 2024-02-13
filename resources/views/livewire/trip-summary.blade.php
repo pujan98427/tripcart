@@ -67,17 +67,19 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[160px] w-full" for="">
                     @foreach ($initialServicesForReference as $service)
-                        {{ $service['title'] }}
-                        <div class="text-base-70">
-                            {{ $service['service_title'] }}
-                            <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
-                            <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
-                                   value="{{ $service['service_item_slug'] }}" />
-                            <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
-                                   value="{{ $service['price'] }}" />
-                            <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
-                                   value="{{ $service['quantity'] }}" />
-                        </div>
+                        @if ($service['quantity']>0)
+                            {{ $service['title'] }}
+                            <div class="text-base-70">
+                                {{ $service['service_title'] }}
+                                <span class="text-base-70">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                                <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
+                                    value="{{ $service['service_item_slug'] }}" />
+                                <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
+                                    value="{{ $service['price'] }}" />
+                                <input type="hidden" name="extra[{{ $loop->index }}][quantity]" form="checkout-form"
+                                    value="{{ $service['quantity'] }}" />
+                            </div>
+                        @endif
                     @endforeach
                 </label>
                 <span class="font-semibold">${{ $extraServiceSubtotal }}</span>
