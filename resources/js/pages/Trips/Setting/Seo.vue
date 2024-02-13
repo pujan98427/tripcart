@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
@@ -18,6 +18,7 @@ import RadioToggle from "@/components/RadioToggle.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import { useAuthStore } from '@/store/useAuthStore.js';
+import { debounce } from 'lodash';
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -104,6 +105,35 @@ const updateSeo = (): void => {
 const getRedirectUrlWithSubdomain = () => {
     finalUrl.value = 'https://' + domain + '.' + redirectUrl;
 }
+
+const generateSlug = (name) => {
+    return name
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9-]/g, '');
+};
+
+watch(
+    () => seoData.value.trip,
+    debounce((newName) => {
+            seoData.value.trip = generateSlug(newName);
+    }, 600),
+);
+
+watch(
+    () => seoData.value.destination,
+    debounce((newName) => {
+            seoData.value.destination = generateSlug(newName);
+    }, 600),
+);
+
+watch(
+    () => seoData.value.activity,
+    debounce((newName) => {
+            seoData.value.activity = generateSlug(newName);
+    }, 600),
+);
 
 </script>
 <template>

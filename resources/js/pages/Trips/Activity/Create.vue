@@ -106,6 +106,13 @@ watch(
     }, 600),
 );
 
+watch(
+    () => formData.value.slug,
+    debounce((newName) => {
+        formData.value.slug = generateSlug(newName);
+    }, 600),
+);
+
 const fetchActivity = (slug: string): void => {
     loaded.value = false;
     axios

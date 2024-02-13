@@ -38,6 +38,8 @@ class ActivityController extends Controller
             $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
             if (in_array($request->slug, $userActivitySlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
+            } else {
+                $validatedData['slug'] = $request->slug;
             }
         }
 

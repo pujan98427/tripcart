@@ -91,6 +91,13 @@ watch(
     }, 600),
 );
 
+watch(
+    () => formData.value.slug,
+    debounce((newName) => {
+        formData.value.slug = generateSlug(newName);
+    }, 600),
+);
+
 const fetchParentDestinations = () => {
     axios
         .get('/api/v1/trip/get-parent-destinations')
