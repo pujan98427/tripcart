@@ -38,7 +38,7 @@ class CheckoutController extends Controller
 
         $paymentGateways = $this->credentialService->getPaymentGateways($domain);
 
-        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts'),'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('is_active', 1)
             ->first();
