@@ -1122,7 +1122,7 @@ function priceChange(
                             </Accordion>
                         </div>
                         <button
-                            class="text-base-50 hover:text-primary-100 mt-6"
+                            class="text-alert-red hover:text-alert-red/90 mt-6"
                             @click="removeDateFromList(index)"
                         >
                             <DeleteSvg />

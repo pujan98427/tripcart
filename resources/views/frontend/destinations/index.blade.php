@@ -105,7 +105,7 @@ Destinations
                     srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
                     427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                 @else
-                <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
                 @endif
             </figure>
             <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">

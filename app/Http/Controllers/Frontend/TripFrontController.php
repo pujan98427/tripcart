@@ -48,7 +48,7 @@ class TripFrontController extends Controller
             $breadcrumbs = [
                 ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
-                ['url' => "$home_page_url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+                ['url' => null, 'label' => "$trip->name"],
             ];
             $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo,$home_page_url) {
                 return [

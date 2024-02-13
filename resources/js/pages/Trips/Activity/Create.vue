@@ -303,7 +303,7 @@ function selectThisImage(image) {
                         <div class="flex gap-8 mt-6">
                             <div class="space-y-6 flex-1">
 
-                                <div class="max-w-[352px] w-full">
+                                <div class=" w-full">
                                     <!-- field  -->
                                     <div class="">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">

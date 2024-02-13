@@ -29,7 +29,7 @@ class DestinationFrontController extends Controller
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $breadcrumbs = [
                 ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => '#', 'label' => 'Destinations'],
+                ['url' => null, 'label' => 'Destinations'],
             ];
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
             if (Cache::get($destination_cache_name)) {

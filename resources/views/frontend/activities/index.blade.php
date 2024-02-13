@@ -103,7 +103,7 @@ Trip Details
                 <img class="rounded-lg w-full object-cover h-full group-hover:object-center object-top transition-all ease-in-out" srcset="{{ $activity['image'] }} 428w" sizes="(max-width: 767px) 428px,
                     427px" src="{{ $activity['image'] }}" alt="{{ $activity['image_title'] }}" />
                 @else
-                <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                <img src="https://placehold.co/426x550" alt="" class="w-full rounded-lg">
                 @endif
             </figure>
             <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">

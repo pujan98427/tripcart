@@ -627,7 +627,7 @@ option[disabled]:not([value="null"]) {
 }
 .vs__dropdown-toggle {
     padding: 0 !important;
-    height: 44px;
+    // height: 44px;
     @apply shadow-1;
 }
 
@@ -682,7 +682,8 @@ option[disabled]:not([value="null"]) {
     border:1px solid  var(--vs-border-color);
     top:calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
-    @apply overflow-x-hidden shadow-8;
+    z-index: 9999 !important;
+    @apply overflow-x-hidden shadow-8  ;
 
     li {
         @apply text-sm font-medium  p-4;
@@ -696,9 +697,9 @@ option[disabled]:not([value="null"]) {
 }
 
 // block editor css
-.codex-editor{
-    z-index: 9999;
-}
+// .codex-editor{
+//     z-index: 9999;
+// }
 .codex-editor__redactor {
     padding-bottom: 0 !important;
 }
