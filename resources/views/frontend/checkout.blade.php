@@ -24,11 +24,6 @@
 
         <div class="container-1200 pb-16 mx-auto mt-8">
             <h2 class="text-5xl ">Confirm & Pay</h2>
-            @if($errors->any())
-                @foreach($errors->all() as $error)
-                    <span class="text-red-500">{{ $error }}</span>
-                @endforeach
-            @endif
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
