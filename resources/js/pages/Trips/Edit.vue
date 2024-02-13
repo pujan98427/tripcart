@@ -75,7 +75,6 @@ onBeforeRouteLeave((to, from, next) => {
     return;
 });
 const goBack = (): void => {
-    useTrip.$reset();
     router.push({ name: 'trips-list' });
 };
 </script>
