@@ -139,6 +139,8 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::get('user-payment-gateways', UserPaymentGatewayController::class);
+
+    Route::get('bookings', [\App\Http\Controllers\BookingController::class, 'index']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

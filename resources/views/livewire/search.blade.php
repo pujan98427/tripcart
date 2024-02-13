@@ -599,10 +599,10 @@
                                                         <span
                                                             class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
-                                                <span
-                                                    x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
-                                                </span>%
-                                                OFF </span>
+                                                            <span
+                                                                x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
+                                                            </span>% OFF
+                                                        </span>
                                                     @endif
                                                 </div>
 
@@ -619,40 +619,20 @@
                                                         <x-single-editor-description :content="$trip->description" />
                                                     </div>
                                                     <div class="space-y-2 mt-4">
-                                                        <div class="flex max-[767px]:justify-between text-sm">
-                                                            <strong
-                                                                class="font-semibold flex-[0_0_110px] ">Destination:</strong>
-                                                            <a href=""
-                                                               class="hover:text-primary-100">{{ $trip->destinations->pluck('name')->implode(', ') }}</span></a><span>
-                                                        </div>
-                                                        <div class="flex max-[767px]:justify-between text-sm">
-                                                            <strong
-                                                                class="font-semibold flex-[0_0_110px] ">Activities:</strong>
-                                                            <span>
-                                                        <a href="">{{ $trip->activities->pluck('name')->implode(', ') }}</a>
-                                                        @php
-                                                            $rem_count = $trip->activities->count()-2;
-                                                        @endphp
-                                                        <button
-                                                            class="text-primary-100 hover:text-primary-100/90 font-normal"
-                                                            wire:click="toggleTripActivities">
-                                                            +{{ $rem_count }} more
-                                                        </button>
+                                                        @if ($trip->destinations->count() > 0)
+                                                            <livewire:destinations-comma-separated
+                                                                :destinations="$trip->destinations"
+                                                                :$seoDestinationSlug
+                                                                :key="'destinations-'. $trip->id" />
+                                                        @endif
 
-                                                        @if($isOpenCategory)
-                                                                    <span>
-                                                                @foreach ($trip->activities->skip(2) as $rem_activity)
-                                                                            <a class="hover:text-primary-100"
-                                                                               href="#">{{ $rem_activity->name }}</a>
-                                                                            @if (!$loop->last)
-                                                                                ,
-                                                                            @endif
-                                                                        @endforeach
-                                                            </span>
-                                                                @endif
+                                                        @if ($trip->activities->count() > 0)
+                                                            <livewire:activities-comma-separated
+                                                                :activities="$trip->activities"
+                                                                :$seoActivitySlug
+                                                                :key="$trip->id" />
+                                                        @endif
 
-                                                    </span>
-                                                        </div>
                                                         @if ($trip->difficultyLevel)
                                                             <div class="flex max-[767px]:justify-between text-sm">
                                                                 <strong class="font-semibold flex-[0_0_110px] ">Difficulty:

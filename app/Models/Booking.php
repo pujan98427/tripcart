@@ -45,4 +45,9 @@ class Booking extends Model
         return $this->hasMany(Bookkeeping::class);
     }
 
+    public function trip(): BelongsTo
+    {
+        return $this->belongsTo(Trip::class);
+    }
+
 }

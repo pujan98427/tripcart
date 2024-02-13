@@ -1,8 +1,8 @@
-import tripRoutes from './tripRoutes.js';
+import tripRoutes from "./tripRoutes.js";
 import {
     importPage,
     importPageFromDir,
-} from '@/composables/useRouteImporter.js';
+} from "@/composables/useRouteImporter.js";
 
 // function importPage(pageName) {
 //     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
@@ -10,123 +10,122 @@ import {
 
 let routes = [
     {
-        path: '/',
-        name: 'login',
-        component: importPageFromDir('Auth', 'Login'),
+        path: "/",
+        name: "login",
+        component: importPageFromDir("Auth", "Login"),
         meta: {
-            title: 'Login',
+            title: "Login",
             auth: false,
         },
     },
     {
-        path: '/register',
-        name: 'register',
-        component: importPageFromDir('Auth', 'Register'),
+        path: "/register",
+        name: "register",
+        component: importPageFromDir("Auth", "Register"),
         meta: {
-            title: 'Register',
+            title: "Register",
             auth: false,
         },
     },
     {
-        path: '/verify-email',
-        name: 'verify-email',
-        component: importPageFromDir('Auth', 'VerifyEmail'),
+        path: "/verify-email",
+        name: "verify-email",
+        component: importPageFromDir("Auth", "VerifyEmail"),
         meta: {
-            title: 'Verify Email',
+            title: "Verify Email",
             auth: true,
         },
     },
     {
-        path: '/agency-info',
-        name: 'agency-details',
-        component: importPageFromDir('Auth', 'LoginAgency'),
+        path: "/agency-info",
+        name: "agency-details",
+        component: importPageFromDir("Auth", "LoginAgency"),
         meta: {
-            title: 'Agency Information',
+            title: "Agency Information",
             auth: true,
         },
     },
     {
-        path: '/change-password',
-        name: 'change-password',
-        component: importPageFromDir('Auth', 'ChangePassword'),
+        path: "/change-password",
+        name: "change-password",
+        component: importPageFromDir("Auth", "ChangePassword"),
         meta: {
-            title: 'Change Password',
+            title: "Change Password",
             auth: true,
         },
     },
     {
-        path: '/dashboard',
-        name: 'dashboard',
-        component: importPage('Dashboard'),
+        path: "/dashboard",
+        name: "dashboard",
+        component: importPage("Dashboard"),
         meta: {
-            title: 'Dashboard',
-            auth: true,
-        },
-    },
- 
-    {
-        path: '/checkout',
-        name: 'checkout',
-        component: importPage('Checkout'),
-        meta: {
-            title: 'Checkout',
-            auth: true,
-        },
-    },
-    {
-        path: '/integration',
-        name: 'payment-gateways',
-        component: importPageFromDir('PaymentGateway', 'Index'),
-        meta: {
-            title: 'Integration',
-            auth: true,
-        },
-    },
-    {
-        path: '/integration',
-        name: 'payment-gateways',
-        component: importPageFromDir('PaymentGateway', 'Index'),
-        meta: {
-            title: 'Integration',
-            auth: true,
-        },
-    },
-    {
-        path: '/integration/configure/:paymentGatewayType',
-        name: 'payment-gateways-configure',
-        component: importPageFromDir('PaymentGateway', 'Configure'),
-        meta: {
-            title: 'Payment Gateway Configure',
-            auth: true,
-        },
-    },
-    {
-        path: '/booking-report',
-        name: 'booking-report',
-        component:  importPage('BookingReport'),
-        meta: {
-            title: 'Booking Report',
-        },
-    },
-    {
-        path: '/payment-unsuccessful',
-        name: 'payment-unsuccessful',
-        component: importPage('PaymentUnsuccessful'),
-        meta: {
-            title: 'Checkout Unsuccessful',
-            auth: true,
-        },
-    },
-    {
-        path: '/payment-successful',
-        name: 'payment-successful',
-        component: importPage('PaymentSuccessful'),
-        meta: {
-            title: 'Checkout Successful',
+            title: "Dashboard",
             auth: true,
         },
     },
 
+    {
+        path: "/checkout",
+        name: "checkout",
+        component: importPage("Checkout"),
+        meta: {
+            title: "Checkout",
+            auth: true,
+        },
+    },
+    {
+        path: "/integration",
+        name: "payment-gateways",
+        component: importPageFromDir("PaymentGateway", "Index"),
+        meta: {
+            title: "Integration",
+            auth: true,
+        },
+    },
+    {
+        path: "/integration",
+        name: "payment-gateways",
+        component: importPageFromDir("PaymentGateway", "Index"),
+        meta: {
+            title: "Integration",
+            auth: true,
+        },
+    },
+    {
+        path: "/integration/configure/:paymentGatewayType",
+        name: "payment-gateways-configure",
+        component: importPageFromDir("PaymentGateway", "Configure"),
+        meta: {
+            title: "Payment Gateway Configure",
+            auth: true,
+        },
+    },
+    {
+        path: "/bookings",
+        name: "booking-report",
+        component: importPage("BookingReport"),
+        meta: {
+            title: "Booking Report",
+        },
+    },
+    {
+        path: "/payment-unsuccessful",
+        name: "payment-unsuccessful",
+        component: importPage("PaymentUnsuccessful"),
+        meta: {
+            title: "Checkout Unsuccessful",
+            auth: true,
+        },
+    },
+    {
+        path: "/payment-successful",
+        name: "payment-successful",
+        component: importPage("PaymentSuccessful"),
+        meta: {
+            title: "Checkout Successful",
+            auth: true,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];
