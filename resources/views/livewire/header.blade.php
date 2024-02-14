@@ -19,7 +19,7 @@
                     @endforeach
                 </div>
                 <div class=" ">
-                    <a href="#" class="group border-2 inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom   border-primary-100 font-medium transition-all    bg-gradient-custom  px-5 py-3">
+                    <a href="#" class="group inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom  font-medium transition-all     px-5 py-3">
                             Customized Tours <x-svgs.ArrowLongRightSvg />
                     </a>
                 </div>
@@ -48,11 +48,8 @@
                             @endforeach
                         </div>
                         <div class="py-6">
-                            <a href="#" class="rounded-full ">
-                             <span class="absolute inset-0 rounded-full border-0 border-white transition-all duration-100 ease-linear bg-gradient-custom group-hover:border-[25px] group-hover:z-[1]"></span>
-                                <span class="relative z-[1] inline-flex items-center gap-2">
-                                 Customized Tours <x-svgs.ArrowLongRightSvg/>
-                                </span>
+                            <a href="#" class="group  inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom    font-medium transition-all     px-5 py-3">
+                                Customized Tours <x-svgs.ArrowLongRightSvg />
                             </a>
                         </div>
                     </div>
