@@ -28,7 +28,7 @@
                         </div>
                     </div>
 
-                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9999]">
+                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9998]">
                         <livewire:trip-detail-nav />
                     </div>
 
