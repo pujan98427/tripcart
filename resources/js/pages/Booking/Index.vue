@@ -57,13 +57,13 @@ onMounted(fetchBookings);
                     <div
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                     >
-                        <table class="w-full rounded-lg ">
+                        <table class="w-full rounded-lg">
                             <thead class="w-full">
                                 <tr
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                 >
                                     <th
-                                        class="px-6 py-3   text-base-70 text-left font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 text-left font-medium text-xs"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
@@ -83,7 +83,7 @@ onMounted(fetchBookings);
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs "
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
                                     >
                                         Trip Name
                                     </th>
@@ -123,11 +123,16 @@ onMounted(fetchBookings);
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <span
+                                            <router-link
                                                 class="align-middle text-primary-100 inline-block overflow-hidden"
+                                                :to="{
+                                                    name: 'single-booking-report',
+                                                    params: {
+                                                        slug: booking.id,
+                                                    },
+                                                }"
+                                                >#{{ booking.id }}</router-link
                                             >
-                                                #{{ booking.id }}
-                                            </span>
                                         </td>
 
                                         <td
@@ -136,14 +141,14 @@ onMounted(fetchBookings);
                                             {{ booking.leader }}
                                         </td>
 
-                                        <td class="px-6 py-4 text-sm min-w-[200px]">
-                                           
-                                                {{ booking.trip }}
-                                           
+                                        <td
+                                            class="px-6 py-4 text-sm min-w-[200px]"
+                                        >
+                                            {{ booking.trip }}
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 text-sm text-center "
+                                            class="px-6 py-4 text-sm text-center"
                                         >
                                             {{ booking.travelers }}
                                         </td>

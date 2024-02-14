@@ -1,12 +1,9 @@
-import tripRoutes from "./tripRoutes.js";
 import {
     importPage,
     importPageFromDir,
 } from "@/composables/useRouteImporter.js";
 
-// function importPage(pageName) {
-//     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
-// }
+import tripRoutes from "./tripRoutes.js";
 
 let routes = [
     {
@@ -103,7 +100,15 @@ let routes = [
     {
         path: "/bookings",
         name: "booking-report",
-        component: importPage("BookingReport"),
+        component: importPageFromDir("Booking", "Index"),
+        meta: {
+            title: "Booking Report",
+        },
+    },
+    {
+        path: "/bookings/#:slug",
+        name: "single-booking-report",
+        component: importPageFromDir("Booking", "Show"),
         meta: {
             title: "Booking Report",
         },
