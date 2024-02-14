@@ -605,8 +605,7 @@
                                                                     alt="">
                                                             </div>
                                                         @endif
-                                                        @if($trip->galleries->isNotEmpty()){
-
+                                                        @if($trip->galleries->isNotEmpty())
                                                             <span role="tablist"
                                                                   class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>
                                                             <div
@@ -630,7 +629,6 @@
                                                                     </svg>
                                                                 </button>
                                                             </div>
-                                                        }
                                                         @endif
                                                     </figure>
                                                     @if ($trip->defaultPrice !== null)
@@ -645,7 +643,9 @@
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-3xl"><a href="{{ "/".$seoTripSlug."/".$trip->slug }}" class="hover:text-primary-100">{{ $trip->name }}</a></h3>
+                                                    <h3 class="text-3xl"><a
+                                                            href="{{ "/".$seoTripSlug."/".$trip->slug }}"
+                                                            class="hover:text-primary-100">{{ $trip->name }}</a></h3>
                                                     {{-- <div class="flex gap-2 items-center mt-2">
                                                                 <strong class="text-lg font-semibold">4.9</strong>
                                                                 <span class="inline-block text-[#FBB040]">
