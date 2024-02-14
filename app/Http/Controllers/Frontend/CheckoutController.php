@@ -23,13 +23,13 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
         private readonly PaymentService                      $paymentService,
-    )
-    {
+    ) {
     }
 
     public function index(string $domain, Request $request)
     {
-        if (!$request->query('trip')
+        if (
+            !$request->query('trip')
             && !$request->query('reference')
             && !$request->query('on')
         ) {
@@ -38,7 +38,7 @@ class CheckoutController extends Controller
 
         $paymentGateways = $this->credentialService->getPaymentGateways($domain);
 
-        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts'),'defaultImage.image'])
+        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('is_active', 1)
             ->first();
@@ -51,7 +51,7 @@ class CheckoutController extends Controller
             ->has('extra_service_items', '>', '0')
             ->where('user_id', $trip->user_id)
             ->get();
-        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -91,7 +91,7 @@ class CheckoutController extends Controller
             ]));
         }
 
-        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('slug', $request->query('trip'))
             ->where('is_active', 1)
             ->first();
@@ -100,7 +100,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail');
         }
 
-        $date = TripDate::with(['prices' => fn($query) => $query->with('groupDiscounts')])
+        $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
             ->first();
@@ -122,12 +122,14 @@ class CheckoutController extends Controller
         BookingService::setUserId($agency->user_id);
 
         BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+        BookingService::setTripDatePrice($date->prices);
+        BookingService::setTripPrice($trip->prices);
 
         BookingService::setTraveller($request->person);
 
-//        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
-//            return view('frontend.payment.fail');
-//        }
+        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+            return view('frontend.payment.fail');
+        }
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), $trip->id);
 

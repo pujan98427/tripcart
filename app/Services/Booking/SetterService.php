@@ -3,8 +3,6 @@
 namespace App\Services\Booking;
 
 use App\Models\ExtraServiceItem;
-use App\Models\TripDatePrice;
-use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use Illuminate\Support\Collection;
 
@@ -12,9 +10,9 @@ class SetterService
 {
     public static ?Collection $bookingAccounting = null;
 
-    public static ?TripDatePrice $tripDatePrice = null;
+    public static ?Collection $tripDatePrice = null;
 
-    public static ?TripPrice $tripPrice = null;
+    public static ?Collection $tripPrice = null;
 
     public static ?int $userId = null;
 
@@ -26,10 +24,10 @@ class SetterService
 
         foreach ($categories as $category) {
             static::$bookingAccounting->push([
-                'accountable_id' => $category['category'],
+                'accountable_id' => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
                 'base_price' => $category['price'],
-                'quantity' => $category['quantity']
+                'quantity' => (int) $category['quantity']
             ]);
         }
 
@@ -53,10 +51,10 @@ class SetterService
 
         foreach ($extras as $extra) {
             static::$bookingAccounting->push([
-                'accountable_id' => $persistedExtras[$extra['extra']],
+                'accountable_id' => (int) $persistedExtras[$extra['extra']],
                 'accountable_type' => ExtraServiceItem::class,
                 'base_price' => $extra['price'],
-                'quantity' => $extra['quantity']
+                'quantity' => (int) $extra['quantity']
             ]);
         }
     }
@@ -66,15 +64,13 @@ class SetterService
         static::$travellers = $travellers;
     }
 
-    public static function setTripPrice(TripPrice $price): void
+    public static function setTripPrice(Collection $price): void
     {
         static::$tripPrice = $price;
     }
 
-    public static function setTripDatePrice(TripDatePrice $price): void
+    public static function setTripDatePrice(Collection $price): void
     {
-        $persistedServices = ExtraServiceItem::where('user_id', static::$userId);
-
         static::$tripDatePrice = $price;
     }
 

@@ -6,21 +6,26 @@ namespace App\Services\Booking;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
-use App\Models\TripPriceCategory;
-use Srmklive\PayPal\Services\Str;
+use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
-    public static function verifyDetails(string $total): bool
+    public static function verifyDetails(string $total, ?string $discount): bool
     {
-        $amount = 0;
-        $discount = 0;
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
+        $verification->startProcess();
 
-        //        static::$bookingAccounting->each(function ($account) {
-        //            static::$tripDatePrice->each(function ($datePrice) use ($account) {
-        //                if ($account['accountable_id'] !== $datePrice->trip_price_category)
-        //            });
-        //        });
+        [$generatedSubtotal, $generatedDiscount] = $verification->get();
+
+        if ((int) $discount !== $generatedDiscount) {
+            return false;
+        }
+
+        $formSubtotal = (int) $total + (int) $discount;
+
+        if ($formSubtotal !== $generatedSubtotal) {
+            return false;
+        }
 
         return true;
     }
