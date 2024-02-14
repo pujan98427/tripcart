@@ -2,6 +2,7 @@
 <div
     class="bg-base-10 border overflow-hidden border-base-30 py-6 px-6  lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
     @foreach($tripInfos as $tripInfo)
+    @if ($tripInfo['value'])
     <div class="flex gap-3 flex-[1_0_30%]">
         <div class="text-base-40">
             @if ($tripInfo['name']=='Difficulty')
@@ -46,7 +47,7 @@
             </span>
             @else
             <p class="text-base-100 font-semibold mt-0.5 {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
-                  @if ($tripInfo['name']=='Difficulty')
+                  @if ($tripInfo['name']=='Difficulty' && $tripInfo['tooltip'])
                 <span class="cursor-pointer text-base-50 group relative">
                     <x-svgs.TooltipSvg />
                     <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] -right-[28px]  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-white bg-base-90 text-base-100 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
@@ -67,6 +68,8 @@
         </div>
 
     </div>
+    @endif
+    
     @endforeach
 </div>
 <script src="{{ asset('js/all.min.js') }}"></script>

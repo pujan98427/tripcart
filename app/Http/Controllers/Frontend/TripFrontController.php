@@ -56,8 +56,8 @@ class TripFrontController extends Controller
                     'name' => $item->infoable->name,
                     'placeholder' => $item->infoable->placeholder,
                     'type' => $item->infoable->type,
-                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficulty_level ? $trip->difficulty_level->description : null):null,
-                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->infoable->icon,
+                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
+                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
                     'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
                     'link'=>$this->getTripInfoLink($item->infoable->name,$trip,$seo->destination,$seo->activity,$home_page_url),
                 ];
@@ -68,8 +68,8 @@ class TripFrontController extends Controller
                         'name' => $item->name,
                         'placeholder' => $item->placeholder,
                         'type' => $item->type,
-                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficulty_level ? $trip->difficulty_level->description : null):null,
-                        'icon' => $item->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->icon,
+                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
+                        'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
                         'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
                         'link'=>$this->getTripInfoLink($item->name,$trip,$seo->destination,$seo->activity,$home_page_url),
                     ];
@@ -169,8 +169,8 @@ class TripFrontController extends Controller
                     'name' => $item->infoable->name,
                     'placeholder' => $item->infoable->placeholder,
                     'type' => $item->infoable->type,
-                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficulty_level ? $trip->difficulty_level->description : null):null,
-                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->infoable->icon,
+                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
+                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
                     'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
                     'link'=>$this->getTripInfoLink($item->infoable->name,$trip,$seo->destination,$seo->activity,$home_page_url),
                 ];
@@ -181,8 +181,8 @@ class TripFrontController extends Controller
                         'name' => $item->name,
                         'placeholder' => $item->placeholder,
                         'type' => $item->type,
-                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficulty_level ? $trip->difficulty_level->description : null):null,
-                        'icon' => $item->name == 'Difficulty' ? ($trip->difficulty_level ? $trip->difficulty_level->icon : null) : $item->icon,
+                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
+                        'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
                         'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
                         'link'=>$this->getTripInfoLink($item->name,$trip,$seo->destination,$seo->activity,$home_page_url),
                     ];
