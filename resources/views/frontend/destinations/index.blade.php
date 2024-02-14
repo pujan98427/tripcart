@@ -129,7 +129,7 @@ Destinations
                             {{ $destination['trips_count'] }} tours
                         </p>
                         @endif
-                        <a href="{{ $site_url.'/'.$destination['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View All Tours</a>
+                        <a href="{{ $site_url.'/'.$destination['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all mt-4  bg-gradient-custom">View All Tours</a>
                     </div>
                 </div>
             </div>

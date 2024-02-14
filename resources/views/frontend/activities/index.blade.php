@@ -125,7 +125,7 @@ Trip Details
                             {{ $activity['trips_count'] }} tours
                         </p>
                         @endif
-                        <a href="{{ $site_url.'/'.$activity['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white   font-medium transition-all   bg-gradient-custom">View All Tours</a>
+                        <a href="{{ $site_url.'/'.$activity['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white   font-medium transition-all   bg-gradient-custom mt-4">View All Tours</a>
                     </div>
                 </div>
             </div>
