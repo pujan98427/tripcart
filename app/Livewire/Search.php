@@ -51,12 +51,8 @@ class Search extends Component
     public $sortDirection = 'desc';
     public $sorting = 'created_at,desc';
 
-    public $isOpenCategory = false;
-
-    public function toggleTripActivities()
-    {
-        $this->isOpenCategory = !$this->isOpenCategory;
-    }
+    public $showAllActivityFilters = false;
+    public $showAllActivityFiltersText = 'Show All';
 
     public function mount(): void
     {
@@ -186,6 +182,16 @@ class Search extends Component
             ->paginate(config('travel-sass.search_per_page'));
     }
 
+    public function rendered()
+    {
+        $this->dispatch('contentChanged');
+    }
+
+    public function dehydrate()
+    {
+        $this->dispatch('contentChanged');
+    }
+
     public function hydrate()
     {
         $this->destinations->loadCount('trips');
@@ -202,6 +208,7 @@ class Search extends Component
     {
         $this->resetPage();
         $this->applySearch();
+        $this->dispatch('contentChanged');
     }
 
     #[On('clear-filters')]
@@ -216,8 +223,6 @@ class Search extends Component
         $this->reset('filterPrices');
         $this->reset('minPrice');
         $this->reset('maxPrice');
-        $this->reset('description');
-        $this->setDefaultTitle();
         $this->resetPage();
         $this->applySearch();
     }
@@ -241,5 +246,15 @@ class Search extends Component
         $this->resetPage();
         $filterPrices = array_map('intval', $filterPrices);
         $this->filterPrices = $filterPrices;
+    }
+
+    public function toggleShowAllActivityFilters()
+    {
+        if (!$this->showAllActivityFilters) {
+            $this->showAllActivityFiltersText = 'Show Less';
+        } else {
+            $this->reset('showAllActivityFiltersText');
+        }
+        $this->showAllActivityFilters = !$this->showAllActivityFilters;
     }
 }

@@ -135,7 +135,6 @@
                                 </div>
                             </div>
 
-
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
                         <div class="active">
@@ -241,7 +240,17 @@
                             <div
                                 class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
                                 <div class="mt-4 space-y-6">
+
+                                    @php
+                                        $activityLimit = 0;
+                                    @endphp
+
                                     @foreach ($activities as $activity)
+                                        @php
+                                            if($activityLimit == 4)
+                                                break;
+                                            $activityLimit++
+                                        @endphp
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
                                             <span class="inline-flex items-center">
@@ -259,8 +268,34 @@
                                             <span class="text-base-50">{{ $activity->trips_count }}</span>
                                         </div>
                                     @endforeach
-                                    <x-button-primary-blue class="py-[7px] px-6 w-full mt-6">Show All
-                                    </x-button-primary-blue>
+
+                                    @if($showAllActivityFilters)
+                                        @foreach ($activities->skip(4) as $activity)
+                                            <div class="flex items-center justify-between">
+                                                <div class="inline-flex items-center">
+                                            <span class="inline-flex items-center">
+                                                <input class="hidden simple-checkbox" type="checkbox"
+                                                       wire:model.live="filterActivities" value="{{ $activity->id }}"
+                                                       id="{{ $activity->slug }}" />
+                                                <label for="{{ $activity->slug }}"
+                                                       class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                            </span>
+                                                    <label for="{{ $activity->slug }}"
+                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                        {{ $activity->name }}
+                                                    </label>
+                                                </div>
+                                                <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                            </div>
+                                        @endforeach
+                                    @endif
+
+                                    @if ($activities->count() > 4)
+                                        <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
+                                                               class="py-[7px] px-6 w-full mt-6">
+                                            {{ $showAllActivityFiltersText }}
+                                        </x-button-primary-blue>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -545,7 +580,7 @@
                         @if ($trips->total() > 0)
                             <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
                                 @foreach($trips as $trip)
-                                    <div class="bg-white" v-for="items in 3">
+                                    <div class="bg-white">
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative z-10 md:max-w-[321px] w-full">
@@ -558,7 +593,7 @@
                                                                     <img
                                                                         class="rounded-2xl  align-top w-full h-full object-cover"
                                                                         src="{{ Storage::url( DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
-                                                                        width="321" height="250" alt="">
+                                                                        width="321" height="350" alt="">
                                                                 @endforeach
                                                             </div>
                                                         @else
@@ -619,32 +654,39 @@
                                                                 <span>(12 reviews)</span>
                                                             </div> --}}
                                                     <div class="mt-2 line-clamp-2">
-                                                        <x-single-editor-description :content="$trip->description" />
+                                                        <x-single-editor-description
+                                                            :content="$trip->description" />
                                                     </div>
                                                     <div class="space-y-2 mt-4">
                                                         @if ($trip->destinations->count() > 0)
-                                                            <livewire:destinations-comma-separated
+                                                            <x-destinations-comma-separated
                                                                 :destinations="$trip->destinations"
                                                                 :$seoDestinationSlug
-                                                                :key="'destinations-'. $trip->id" />
+                                                                :tripId="$trip->id"
+                                                                :showMore="false"
+                                                                :key="'destinations-'.$trip->id" />
                                                         @endif
 
                                                         @if ($trip->activities->count() > 0)
-                                                            <livewire:activities-comma-separated
+                                                            <x-activities-comma-separated
                                                                 :activities="$trip->activities"
-                                                                :$seoActivitySlug
-                                                                :key="$trip->id" />
+                                                                :seoActivitySlug="$seoActivitySlug"
+                                                                :tripId="$trip->id"
+                                                                :showMore="false"
+                                                                :key="'activities-'.$trip->id" />
                                                         @endif
 
                                                         @if ($trip->difficultyLevel)
-                                                            <div class="flex max-[767px]:justify-between text-sm">
+                                                            <div
+                                                                class="flex max-[767px]:justify-between text-sm">
                                                                 <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
                                                                 </strong>
                                                                 <span>{{ $trip->difficultyLevel->title }} </span>
                                                             </div>
                                                         @endif
                                                         @if ($trip->age_range)
-                                                            <div class="flex max-[767px]:justify-between text-sm">
+                                                            <div
+                                                                class="flex max-[767px]:justify-between text-sm">
                                                                 <strong class="font-semibold flex-[0_0_110px] ">Age
                                                                     Range:</strong>
                                                                 <span>{{ implode(' - ', $trip->age_range) }} years </span>
@@ -846,24 +888,24 @@
             Livewire.dispatch('clear-filters');
         }
 
-        window.addEventListener('load', function() {
+        // window.addEventListener('load', function() {
+        document.addEventListener('contentChanged', () => {
             document.querySelectorAll('.slider').forEach(function(sliderContainer) {
-                new Glider(sliderContainer, {
+                const glider = new Glider(sliderContainer, {
                     slidesToShow: 1,
                     loop: true,
                     slidesToScroll: 1,
                     draggable: true,
                     rewind: true,
                     duration: 0.5,
-                    dots: '.pagination',
+                    dots: sliderContainer.parentNode.querySelector('.pagination'),
                     arrows: {
-                        prev: '.slider-prev',
-                        next: '.slider-next'
+                        prev: sliderContainer.parentNode.querySelector('.slider-prev'),
+                        next: sliderContainer.parentNode.querySelector('.slider-next')
                     }
                 });
             });
         });
-
 
     </script>
 @endpush

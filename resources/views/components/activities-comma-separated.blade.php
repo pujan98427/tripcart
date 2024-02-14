@@ -1,35 +1,46 @@
 <div class="flex max-[767px]:justify-between text-sm">
     <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
-    @if(!$showMore)
-        <span>
+    <span id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,3) as $activity)
-                <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-primary-100/90">
+            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-primary-100/90">
                     {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
-            @endforeach
+        @endforeach
 
-            @if ($activities->count() > 3)
-                @php
-                    $remainingCount = $activities->count()-3;
-                @endphp
-                <button
-                    class="text-primary-100 hover:text-primary-100/90 font-normal"
-                    wire:click="setShowMore(true)">
-                    +{{ $remainingCount }} more
-                </button>
-            @endif
-        </span>
-    @endif
-    @if($showMore)
-        <span>
-            @foreach ($activities as $activity)
-                <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-primary-100/90">
-                    {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
-            @endforeach
+        @if ($activities->count() > 3)
+            @php
+                $remainingCount = $activities->count()-3;
+            @endphp
             <button
                 class="text-primary-100 hover:text-primary-100/90 font-normal"
-                wire:click="setShowMore(false)">
+                onclick="showMoreActivities({{$tripId}})">
+                    +{{ $remainingCount }} more
+                </button>
+        @endif
+    </span>
+
+    <span id="activities-show-more-{{$tripId}}" style="display: none;">
+            @foreach ($activities as $activity)
+            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-primary-100/90">
+                    {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
+        @endforeach
+            <button
+                class="text-primary-100 hover:text-primary-100/90 font-normal"
+                onclick="showLessActivities({{$tripId}})">
                 show less
             </button>
-        </span>
-    @endif
+    </span>
+
 </div>
+@push('scripts')
+    <script>
+        function showMoreActivities(triId) {
+            document.getElementById('activities-show-more-' + triId).style.display = 'block';
+            document.getElementById('activities-show-less-' + triId).style.display = 'none';
+        }
+
+        function showLessActivities(triId) {
+            document.getElementById('activities-show-more-' + triId).style.display = 'none';
+            document.getElementById('activities-show-less-' + triId).style.display = 'block';
+        }
+    </script>
+@endpush

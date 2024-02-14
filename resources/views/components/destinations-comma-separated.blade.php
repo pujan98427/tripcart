@@ -1,36 +1,48 @@
 <div class="flex max-[767px]:justify-between text-sm">
     <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
-    @if(!$showMore)
-        <span>
+
+    <span id="destinations-show-less-{{$tripId}}">
             @foreach ($destinations->slice(0,3) as $destination)
-                <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
+            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
-            @endforeach
+        @endforeach
 
-            @if ($destinations->count() > 3)
-                @php
-                    $remainingCount = $destinations->count()-3;
-                @endphp
-                <button
-                    class="text-primary-100 hover:text-primary-100/90 font-normal"
-                    wire:click="setShowMore(true)">
-                    +{{ $remainingCount }} more
-                </button>
-            @endif
-        </span>
-    @endif
-    @if($showMore)
-        <span>
-            @foreach ($destinations as $destination)
-                <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
-                    {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
-
-            @endforeach
+        @if ($destinations->count() > 3)
+            @php
+                $remainingCount = $destinations->count()-3;
+            @endphp
             <button
                 class="text-primary-100 hover:text-primary-100/90 font-normal"
-                wire:click="setShowMore(false)">
+                onclick="showMoreDestinations({{$tripId}})">
+                    +{{ $remainingCount }} more
+                </button>
+        @endif
+    </span>
+
+    <span id="destinations-show-more-{{$tripId}}" style="display: none;">
+            @foreach ($destinations as $destination)
+            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
+                    {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
+
+        @endforeach
+            <button
+                class="text-primary-100 hover:text-primary-100/90 font-normal"
+                onclick="showLessDestinations({{$tripId}})">
                 show less
             </button>
-        </span>
-    @endif
+    </span>
+
 </div>
+@push('scripts')
+    <script>
+        function showMoreDestinations(triId) {
+            document.getElementById('destinations-show-more-' + triId).style.display = 'block';
+            document.getElementById('destinations-show-less-' + triId).style.display = 'none';
+        }
+
+        function showLessDestinations(triId) {
+            document.getElementById('destinations-show-more-' + triId).style.display = 'none';
+            document.getElementById('destinations-show-less-' + triId).style.display = 'block';
+        }
+    </script>
+@endpush
