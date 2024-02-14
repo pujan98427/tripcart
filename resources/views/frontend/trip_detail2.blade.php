@@ -87,7 +87,7 @@
                     <strong class="text-xl block">{{$pricing['discount_price']}}</strong>
                 </div>
                 <div class="">
-                    <x-button class="rounded-lg py-2.5 px-4 z-[9999]">Choose your date</x-button>
+                    <a href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all   z-[9999]" >Choose your date</a>
                 </div>
 
             </div>

@@ -44,9 +44,9 @@
         </li>
         {{-- @endfor --}}
     </ul>
-    <x-button type="button" id="trip-choose-date" class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize">
+    <a  href='#availability' class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group   text-white  bg-gradient-custom font-medium transition-all   ">
         Choose your date
-    </x-button>
+    </a>
     <x-button-primary-blue type="button" id="trip-inquire"
                            class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Inquire Now
     </x-button-primary-blue>
