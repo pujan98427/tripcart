@@ -16,11 +16,11 @@ class BookingService extends SetterService
         $amount = 0;
         $discount = 0;
 
-//        static::$bookingAccounting->each(function ($account) {
-//            static::$tripDatePrice->each(function ($datePrice) use ($account) {
-//                if ($account['accountable_id'] !== $datePrice->trip_price_category)
-//            });
-//        });
+        //        static::$bookingAccounting->each(function ($account) {
+        //            static::$tripDatePrice->each(function ($datePrice) use ($account) {
+        //                if ($account['accountable_id'] !== $datePrice->trip_price_category)
+        //            });
+        //        });
 
         return true;
     }
@@ -30,10 +30,12 @@ class BookingService extends SetterService
         $booking = Booking::create([
             'user_id' => static::$userId,
             'trip_id' => $tripId,
+            'session_id' => session()->getId(),
             'slug' => Str::random(),
             'subtotal' => (int)$total + (int)$discount,
             'discount' => (int)$discount,
             'amount' => (int)$total,
+            'paid_amount' => (int)$total,
             'starts_at' => $startDate,
             'is_payment_settled' => 1
         ]);

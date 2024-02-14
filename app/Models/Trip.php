@@ -27,6 +27,7 @@ class Trip extends Model
         'duration_value_day',
         'starting_date_time',
         'age_range',
+        'excerpt',
         'description',
         'is_active',
         'video_url',

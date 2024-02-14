@@ -246,7 +246,7 @@ class TripFrontController extends Controller
                 return $trip->activities->pluck('name')->toArray();
                 break;
             case 'Difficulty':
-                return $trip->difficulty_level ? $trip->difficulty_level->title : null;
+                return $trip->difficultyLevel ? $trip->difficultyLevel->title : null;
                 break;
             case 'Group Size':
                 return count($trip->prices) ? [$trip->prices->first()->min_pax, $trip->prices->first()->max_pax?:'Unlimited'] : null;

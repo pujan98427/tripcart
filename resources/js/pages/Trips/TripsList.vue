@@ -311,6 +311,7 @@ const isAllChecked = computed(() => {
                                                                 .blocks[0],
                                                         ]"
                                                     />
+                                                    <span v-else>  ―  </span>
                                                 </span>
                                             </td>
                                             <td

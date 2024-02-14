@@ -55,7 +55,7 @@ onMounted(fetchBookings);
                         <TableLoader />
                     </div>
                     <div
-                        class="mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                     >
                         <table class="w-full rounded-lg">
                             <thead class="w-full">
@@ -63,7 +63,7 @@ onMounted(fetchBookings);
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                 >
                                     <th
-                                        class="px-6 py-3 w-[140px] flex items-center gap-3 text-base-70 text-left font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 text-left font-medium text-xs"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
@@ -123,11 +123,16 @@ onMounted(fetchBookings);
                                         <td
                                             class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <span
+                                            <router-link
                                                 class="align-middle text-primary-100 inline-block overflow-hidden"
+                                                :to="{
+                                                    name: 'single-booking-report',
+                                                    params: {
+                                                        slug: booking.id,
+                                                    },
+                                                }"
+                                                >#{{ booking.id }}</router-link
                                             >
-                                                #{{ booking.id }}
-                                            </span>
                                         </td>
 
                                         <td
@@ -136,26 +141,26 @@ onMounted(fetchBookings);
                                             {{ booking.leader }}
                                         </td>
 
-                                        <td class="px-6 py-4 text-sm">
-                                            <span class="line-clamp-1">
-                                                {{ booking.trip }}
-                                            </span>
+                                        <td
+                                            class="px-6 py-4 text-sm min-w-[200px]"
+                                        >
+                                            {{ booking.trip }}
                                         </td>
 
                                         <td
-                                            class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
+                                            class="px-6 py-4 text-sm text-center"
                                         >
                                             {{ booking.travelers }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap"
                                         >
-                                            {{ booking.amount }}
+                                            US${{ booking.amount }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap"
                                         >
-                                            {{ booking.remaining }}
+                                            US${{ booking.remaining }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-sm whitespace-nowrap"
