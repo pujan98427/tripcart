@@ -54,6 +54,11 @@ class PriceController extends Controller
             if (!array_key_exists($price['for'], $categoryArray)) {
                 continue;
             }
+
+            if($price['crossedPrice'] < $price['sellingPrice']){
+                return response()->json("Crossed price cannot be less than selling price for {$price['for']}", 422);
+            }
+
             $tripPrice = TripPrice::create([
                 'trip_id' => $trip->id,
                 'trip_price_category_id' => $categoryArray[$price['for']],

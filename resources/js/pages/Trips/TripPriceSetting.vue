@@ -131,7 +131,11 @@ function savePricing(): void {
             emits('saved', 'DateSetting');
         })
         .catch((error: AxiosError) => {
-            toast.error('Error while saving price');
+            if(error.response.status == 422){
+                toast.error(error.response.data)
+            } else{
+                toast.error('Error while saving price');
+            }
         });
 }
 
