@@ -18,6 +18,9 @@ Route::get('/destination/listing', [DestinationFrontController::class, 'indexLis
 Route::get('/activity/listing', [ActivityFrontController::class, 'indexList']);
 Route::get('/trip/search/{des}/{slug}', [DestinationFrontController::class, 'showIndex']);
 
+Route::get('/test-mail',function(){
+    return view('mail.test-booking');
+});
 Route::get('/{capture_route?}', function () {
     return view('app');
 })->where('capture_route', '(.*)');
