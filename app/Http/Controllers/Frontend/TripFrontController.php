@@ -43,7 +43,8 @@ class TripFrontController extends Controller
             //     ]);
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
-            $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+            if ($trip) {
+                $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
             $home_page_url = "https://$domain.$url";
             $breadcrumbs = [
                 ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
@@ -91,6 +92,9 @@ class TripFrontController extends Controller
                 'faqs' => $trip['faqs'],
                 'dates' => $trip['dates'],
             ]);
+            }else{
+                return 404;
+            }
             // } else {
             //     return 404;
             // }
