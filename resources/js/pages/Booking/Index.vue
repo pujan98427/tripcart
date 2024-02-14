@@ -155,12 +155,12 @@ onMounted(fetchBookings);
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap"
                                         >
-                                            {{ booking.amount }}
+                                            US${{ booking.amount }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-center whitespace-nowrap"
                                         >
-                                            {{ booking.remaining }}
+                                            US${{ booking.remaining }}
                                         </td>
                                         <td
                                             class="px-6 py-4 text-sm whitespace-nowrap"

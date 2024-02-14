@@ -18,9 +18,9 @@ class BookingResource extends JsonResource
             'id' => $this->slug,
             'trip' => $this->trip->name,
             'travelers' => $this->travellers_count,
-            'leader' => $this->travellers->count() ? $this->travellers[0]->full_name : '',
+            'leader' => $this->travellers->count() ? $this->travellers[0]->honorific . ' ' . $this->travellers[0]->full_name : '',
             'amount' => $this->amount,
-            'remaining' => 0,
+            'remaining' => $this->amount - $this->paid_amount,
             'date' => $this->created_at->format('d M Y'),
             'status' => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : 'Pending'
         ];
