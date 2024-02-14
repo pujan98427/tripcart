@@ -14,12 +14,15 @@ use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\Trip;
 use App\Models\TripPriceCategory;
+use App\Notifications\AdminBookingDetails;
+use App\Notifications\ClientBookingDetails;
 use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -70,6 +73,9 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         if ($paymentDetail) {
+            Notification::send($agency->user, new AdminBookingDetails($paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount));
+            Notification::route('mail', $booking->travellers->first()->email)
+                ->notify(new ClientBookingDetails($booking->travellers->first()->full_name,$paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount));
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
