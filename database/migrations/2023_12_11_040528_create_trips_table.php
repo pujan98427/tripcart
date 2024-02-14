@@ -5,7 +5,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
@@ -20,6 +21,7 @@ return new class extends Migration {
             $table->dateTime('starting_date_time')->nullable();
             $table->json('age_range')->nullable();
             $table->text('video_url')->nullable();
+            $table->longText('excerpt')->nullable();
             $table->longText('description')->nullable();
             $table->boolean('is_active')->default(true);
             $table->string('itinerary_title')->nullable();
