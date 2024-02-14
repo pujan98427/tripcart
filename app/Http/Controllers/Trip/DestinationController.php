@@ -38,7 +38,7 @@ class DestinationController extends Controller
 
         if ($request->has('slug')) {
             $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
-            if (in_array($validatedData['slug'], $userDestinationSlugs, true)) {
+            if (in_array($request->slug, $userDestinationSlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
             } else{
                 $validatedData['slug'] = $request->slug;
