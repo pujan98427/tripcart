@@ -570,30 +570,33 @@
                                                                     alt="">
                                                             </div>
                                                         @endif
+                                                        @if($trip->galleries->isNotEmpty()){
 
-                                                        <span role="tablist"
-                                                              class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>
-                                                        <div
-                                                            class="absolute inset-0  px-4 z-10 flex items-center justify-between">
-                                                            <button
-                                                                class="slider-prev text-white hover:text-primary-100">
-                                                                <svg width="8" height="14" viewBox="0 0 8 14"
-                                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M7 13L1 7L7 1" stroke="currentcolor"
-                                                                          stroke-width="2" stroke-linecap="round"
-                                                                          stroke-linejoin="round" />
-                                                                </svg>
-                                                            </button>
-                                                            <button
-                                                                class="slider-next text-white hover:text-primary-100">
-                                                                <svg width="8" height="14" viewBox="0 0 8 14"
-                                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M1 13L7 7L1 1" stroke="currentcolor"
-                                                                          stroke-width="2" stroke-linecap="round"
-                                                                          stroke-linejoin="round" />
-                                                                </svg>
-                                                            </button>
-                                                        </div>
+                                                            <span role="tablist"
+                                                                  class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>
+                                                            <div
+                                                                class="absolute inset-0  px-4 z-10 flex items-center justify-between">
+                                                                <button
+                                                                    class="slider-prev text-white hover:text-primary-100">
+                                                                    <svg width="8" height="14" viewBox="0 0 8 14"
+                                                                         fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M7 13L1 7L7 1" stroke="currentcolor"
+                                                                              stroke-width="2" stroke-linecap="round"
+                                                                              stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                                <button
+                                                                    class="slider-next text-white hover:text-primary-100">
+                                                                    <svg width="8" height="14" viewBox="0 0 8 14"
+                                                                         fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M1 13L7 7L1 1" stroke="currentcolor"
+                                                                              stroke-width="2" stroke-linecap="round"
+                                                                              stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                        }
+                                                        @endif
                                                     </figure>
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
@@ -607,7 +610,7 @@
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-3xl">{{ $trip->name }}</h3>
+                                                    <h3 class="text-3xl"><a href="{{ "/".$seoTripSlug."/".$trip->slug }}" class="hover:text-primary-100">{{ $trip->name }}</a></h3>
                                                     {{-- <div class="flex gap-2 items-center mt-2">
                                                                 <strong class="text-lg font-semibold">4.9</strong>
                                                                 <span class="inline-block text-[#FBB040]">
