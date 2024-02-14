@@ -349,6 +349,7 @@ function paginationData(pagination_param, page_no) {
                                                     <editorjs-render
                                                         v-if="
                                                             destination.description &&
+                                                            destination.description.blocks &&
                                                             destination
                                                                 .description
                                                                 .blocks.length >

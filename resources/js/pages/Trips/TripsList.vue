@@ -302,6 +302,7 @@ const isAllChecked = computed(() => {
                                                     <editorjs-render
                                                         v-if="
                                                             trip.description &&
+                                                            trip.description.blocks &&
                                                             trip.description
                                                                 .blocks.length >
                                                                 0

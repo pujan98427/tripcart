@@ -335,6 +335,7 @@ const isAllChecked = computed(() => {
                                                     <editorjs-render
                                                         v-if="
                                                             activity.description &&
+                                                            activity.description.blocks &&
                                                             activity.description
                                                                 .blocks.length >
                                                                 0
