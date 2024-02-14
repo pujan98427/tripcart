@@ -111,6 +111,8 @@ class TripController extends Controller
                 }
             }
 
+            $validatedData['difficulty_level_id'] = null;
+
             if ($request->has('difficulty_level')) {
                 if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->whereUserId(auth()->id())->first()) {
                     $validatedData['difficulty_level_id'] = $difficulty->id;
