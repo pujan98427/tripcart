@@ -8,7 +8,7 @@
         @if ($galleries->count()>0)
             <button
                 id="openGallery"
-                class="absolute bottom-10 right-4  md:bottom-6 md:right-20  bg-white  lg:inline-flex hidden text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 " onclick="openGallery({{ $galleries->pluck('image') }})">
+                class="absolute bottom-10 right-4 shadow-1 md:bottom-6 md:right-20  bg-white  lg:inline-flex hidden text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 " onclick="openGallery({{ $galleries->pluck('image') }})">
                 <span>
                     <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path

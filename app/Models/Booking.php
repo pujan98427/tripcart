@@ -42,6 +42,11 @@ class Booking extends Model
         return $this->hasMany(BookingTraveller::class);
     }
 
+    public function leadTraveller(): HasOne
+    {
+        return $this->hasOne(BookingTraveller::class)->whereNotNull('email');
+    }
+
     public function bookkeepings(): HasMany
     {
         return $this->hasMany(Bookkeeping::class);

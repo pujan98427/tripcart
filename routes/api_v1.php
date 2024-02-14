@@ -11,7 +11,9 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{ActivityController,
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Trip\{
+    ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -128,7 +130,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('payment-gateways')->group(function () {
         Route::get('/', [PaymentGatewayController::class, 'index']);
-        Route::post('send-request', [PaymentGatewayController::class, 'sendRequestPaymentGatewayMail']
+        Route::post(
+            'send-request',
+            [PaymentGatewayController::class, 'sendRequestPaymentGatewayMail']
         );
     });
 
@@ -140,7 +144,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 
-    Route::get('bookings', [\App\Http\Controllers\BookingController::class, 'index']);
+    Route::get('bookings', [BookingController::class, 'index']);
+    Route::get('bookings/{slug}', [BookingController::class, 'show']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

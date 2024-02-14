@@ -3,17 +3,92 @@ import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import { ref } from "vue";
-import { useRoute } from "vue-router";
-
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { createToaster } from "@/toast";
 
 const location = useRoute();
+const router = useRouter();
+const toast = createToaster();
 
-interface Booking {}
+interface Booking {
+    trip: {
+        name: string;
+        duration: string;
+    };
+    date: {
+        start: string;
+        end: string;
+    };
+    travelers?: {
+        leader?: {
+            name: string;
+            email: string;
+            phone: string;
+            nationality: string;
+            updated: string;
+        };
+        total: number;
+    };
+    payment?: {
+        id: number | string;
+        status: string;
+        vendor: string;
+        total: number;
+        paid: number;
+        due_amount: number;
+        updated: string;
+    };
+}
 
-const booking = ref<Booking>({});
+const booking = ref<Booking>({
+    trip: {
+        name: "",
+        duration: "",
+    },
+    date: {
+        start: "",
+        end: "",
+    },
+    travelers: {
+        leader: {
+            name: "",
+            email: "",
+            phone: "",
+            nationality: "",
+            updated: "",
+        },
+        total: 0,
+    },
+    payment: {
+        id: "",
+        status: "",
+        vendor: "",
+        total: 0,
+        paid: 0,
+        due_amount: 0,
+        updated: "",
+    },
+});
 
-console.log(location.params.slug);
+function fetchBooking(): void {
+    axios
+        .get(`/api/v1/bookings/${location.params.slug}`)
+        .then((response: AxiosResponse) => {
+            booking.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+}
+
+onMounted(fetchBooking);
+
+function goBack(): void {
+    router.go(-1);
+}
 </script>
 
 <template>
@@ -24,97 +99,180 @@ console.log(location.params.slug);
             <section class="pl-[298px]">
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">
-                        <button class="group hover:text-primary-100"><span class="inline-block text-base-50 group-hover:text-primary-100 mr-2"><ArrowLeftSvg /></span> Booking #{{ location.params.slug }}</button> 
+                        <button
+                            class="group hover:text-primary-100"
+                            @click="goBack"
+                        >
+                            <span
+                                class="inline-block text-base-50 group-hover:text-primary-100 mr-2"
+                                ><ArrowLeftSvg
+                            /></span>
+                            Booking #{{ location.params.slug }}
+                        </button>
                     </h2>
-                    <div class="border-t border-base-30 mt-4 "></div>
-                    <div class="flex flex-col lg:flex-row ">
-                        <div class="space-y-6  lg:border-r border-base-20 py-4 lg:py-8 lg:pr-8 flex-1">
+                    <div class="border-t border-base-30 mt-4"></div>
+                    <div class="flex flex-col lg:flex-row">
+                        <div
+                            class="space-y-6 lg:border-r border-base-20 py-4 lg:py-8 lg:pr-8 flex-1"
+                        >
                             <h3>Trip Details:</h3>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Name:</label>
-                                <strong class="font-semibold flex-1">Everest Base Camp Trek: See the majestic Mt.Everest</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Name:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.trip.name
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Duration:</label>
-                                <strong class="font-semibold flex-1">14 Days</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Duration:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.trip.duration
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Starts on:</label>
-                                <strong class="font-semibold flex-1">Kathmandu, Nepal 13 Apr, 2024</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Starts on:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.date.start
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Ends on:</label>
-                                <strong class="font-semibold flex-1">Kathmandu, Nepal 27 Apr, 2024</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Ends on:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.date.end
+                                }}</strong>
                             </div>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">No. of Travellers:</label>
-                                <strong class="font-semibold flex-1">2</strong>
+                            <div class="flex gap-4" v-if="booking.travelers">
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >No. of Travellers:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.total
+                                }}</strong>
                             </div>
                         </div>
-                        <div class="space-y-6 lg:border-r border-base-20 shrink py-4 lg:py-8 lg:px-8 basis-[337px]">
+                        <div
+                            class="space-y-6 lg:border-r border-base-20 shrink py-4 lg:py-8 lg:px-8 basis-[337px]"
+                        >
                             <h3>Payment Details:</h3>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Payment ID:</label>
-                                <strong class="font-semibold text-primary-100 flex-1">#67895</strong>
+                            <div class="flex gap-4" v-if="booking?.payment">
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Payment ID:</label
+                                >
+                                <strong
+                                    class="font-semibold text-primary-100 flex-1"
+                                    >{{ booking?.payment.id }}</strong
+                                >
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Status:</label>
-                                <strong class="font-semibold flex-1">Pending</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Status:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking?.payment?.status
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Gateway:</label>
-                                <strong class="font-semibold flex-1">Booking only</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Gateway:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.payment.vendor
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Total Cost:</label>
-                                <strong class="font-semibold flex-1">$6000</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Total Cost:</label
+                                >
+                                <strong class="font-semibold flex-1"
+                                    >US${{ booking.payment.total }}</strong
+                                >
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Paid:</label>
-                                <strong class="font-semibold flex-1">$1200</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Paid:</label
+                                >
+                                <strong class="font-semibold flex-1"
+                                    >US${{ booking.payment.paid }}</strong
+                                >
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Due Amount:</label>
-                                <strong class="font-semibold flex-1">$4800</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Due Amount:</label
+                                >
+                                <strong class="font-semibold flex-1"
+                                    >US${{ booking.payment.due_amount }}</strong
+                                >
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Last Updated:</label>
-                                <strong class="font-semibold flex-1">3 Jan, 2024</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Last Updated:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.payment.updated
+                                }}</strong>
                             </div>
                         </div>
-                        <div class="space-y-6  py-4 lg:py-8 lg:pl-8 flex-1">
+                        <div class="space-y-6 py-4 lg:py-8 lg:pl-8 flex-1">
                             <h3>Billing Details:</h3>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Full Name:</label>
-                                <strong class="font-semibold  flex-1">Dominic Reynolds</strong>
+                            <div
+                                class="flex gap-4"
+                                v-if="booking.travelers.leader"
+                            >
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Full Name:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.leader.name
+                                }}</strong>
+                            </div>
+                            <div
+                                class="flex gap-4"
+                                v-if="booking.travelers.leader"
+                            >
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Email:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.leader.email
+                                }}</strong>
+                            </div>
+                            <div
+                                class="flex gap-4"
+                                v-if="booking.travelers.leader"
+                            >
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Phone:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.leader.phone
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Email:</label>
-                                <strong class="font-semibold flex-1">reydominic@gmail.com</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Nationality:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.leader.nationality
+                                }}</strong>
                             </div>
                             <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Phone:</label>
-                                <strong class="font-semibold flex-1">1234-567-890</strong>
-                            </div>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Address:</label>
-                                <strong class="font-semibold flex-1">Docklands 3008</strong>
-                            </div>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">City:</label>
-                                <strong class="font-semibold flex-1">Melbourne</strong>
-                            </div>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Country:</label>
-                                <strong class="font-semibold flex-1">Australia</strong>
-                            </div>
-                            <div class="flex gap-4">
-                                <label class="text-base-70  basis-[128px]" for="">Last Updated:</label>
-                                <strong class="font-semibold flex-1">3 Jan, 2024</strong>
+                                <label class="text-base-70 basis-[128px]" for=""
+                                    >Last Updated:</label
+                                >
+                                <strong class="font-semibold flex-1">{{
+                                    booking.travelers.leader.updated
+                                }}</strong>
                             </div>
                         </div>
                     </div>
-                    <div class="border-t border-base-30  "></div>
+                    <div class="border-t border-base-30"></div>
                 </div>
             </section>
         </main>

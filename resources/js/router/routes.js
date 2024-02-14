@@ -106,7 +106,7 @@ let routes = [
         },
     },
     {
-        path: "/bookings/#:slug",
+        path: "/bookings/:slug",
         name: "single-booking-report",
         component: importPageFromDir("Booking", "Show"),
         meta: {
