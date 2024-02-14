@@ -28,7 +28,7 @@ class TripController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $trips = Trip::query()
-            ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active'])
+            ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description'])
             ->whereUserId(auth()->id())
             ->whereInitialFactory(false)
             ->latest()

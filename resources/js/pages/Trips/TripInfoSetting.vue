@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import IconList from '@/components/IconList.vue';
-import Input from '@/components/Input.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import Modal from '@/components/Modal.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { useTripStore } from '@/store/useTripStore.js';
-import AddSvg from '@/svgs/AddSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, ref } from 'vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import IconList from "@/components/IconList.vue";
+import Input from "@/components/Input.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import Modal from "@/components/Modal.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useTripStore } from "@/store/useTripStore.js";
+import AddSvg from "@/svgs/AddSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { storeToRefs } from "pinia";
+import { onMounted, ref } from "vue";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -39,10 +39,10 @@ interface InfoError {
 
 const dragConfig = {
     animation: 200,
-    group: 'description',
+    group: "description",
     disabled: false,
-    ghostClass: 'ghost',
-    handle: '.info-drag',
+    ghostClass: "ghost",
+    handle: ".info-drag",
 };
 const infoError = ref<Array<InfoError>>([]);
 
@@ -57,27 +57,27 @@ function errorMessage(index: number, field: string): Array<string | null> {
 }
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 function save(): void {
     if (!useTrip.isTripSaved) {
-        toast.warning('Please save the trip first');
+        toast.warning("Please save the trip first");
         return;
     }
     infoError.value = [];
     useTrip
         .saveInfo()
         .then((response) => {
-            toast.success('Infos saved successfully');
-            emits('saved', 'TripMapSetting');
+            toast.success("Infos saved successfully");
+            emits("saved", "TripMapSetting");
         })
         .catch((error) => {
             if (error.response.status === 422) {
-                toast.error('Please, validate your data before saving');
+                toast.error("Please, validate your data before saving");
                 infoError.value = error.response.data.errors;
             } else {
-                toast.error('Unable to save Trip Info.');
+                toast.error("Unable to save Trip Info.");
             }
         });
 }
@@ -87,7 +87,7 @@ function toggleTripInfoModal() {
 }
 
 function closeModal() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     newTripInfoModal.value = false;
 }
 
@@ -97,8 +97,8 @@ interface newInfoInterface {
 }
 
 const newInfo = ref<newInfoInterface>({
-    name: '',
-    icon: '',
+    name: "",
+    icon: "",
 });
 
 interface infoValidationErrorsInterface {
@@ -117,23 +117,23 @@ const createTripInfo = (): void => {
             ...newInfo.value,
         })
         .then((response: AxiosResponse) => {
-            toast.success('Added successfully');
+            toast.success("Added successfully");
             infos.value.push(response.data.data);
             closeModal();
             newInfo.value = {};
         })
         .catch((error: AxiosError) => {
-            toast.error('Please, validate your data before saving');
+            toast.error("Please, validate your data before saving");
             infoValidationErrors.value = error.response.data.errors;
         });
 };
 const globalInfos = ref([
-    'age-range',
-    'destination',
-    'group-size',
-    'activities',
-    'difficulty',
-    'best-seasons',
+    "age-range",
+    "destination",
+    "group-size",
+    "activities",
+    "difficulty",
+    "best-seasons",
 ]);
 </script>
 <template>
@@ -152,7 +152,9 @@ const globalInfos = ref([
                     v-for="(info, index) in infos"
                     :key="index"
                 >
-                    <div class=" basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5">
+                    <div
+                        class="basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5"
+                    >
                         <label
                             for="name"
                             class="text-sm font-semibold text-base-100"
@@ -258,7 +260,9 @@ const globalInfos = ref([
                         </div>
                     </div>
                     <div class="flex gap-4">
-                        <Button class="py-[7px] px-6"> Save</Button>
+                        <Button button-type="submit" class="py-[7px] px-6">
+                            Save</Button
+                        >
                     </div>
                 </div>
             </form>
