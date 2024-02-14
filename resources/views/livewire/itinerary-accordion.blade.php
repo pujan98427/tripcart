@@ -19,9 +19,9 @@
                 <x-editor-description :content="$description" />
                 <div>
                     <div class="relative">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2  overflow-hidden ">
+                        <div class="sm:grid  sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden ">
                                 @foreach ($images as $image)
-                                <figure class=" relative group   max-h-[150px] " wire:click="toggleGallery">
+                                <figure class=" relative group   max-h-[150px]  max-[640px]:min-w-[207px]" wire:click="toggleGallery">
                                     <img class="w-full h-full object-cover cursor-pointer rounded-2xl "
                                         srcset="{{ $image['image'] }} 480w, {{ $image['image'] }} 800w" sizes="(max-width: 600px) 480px,
                                         800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}"
@@ -41,7 +41,7 @@
                         </div>
                         @if ($images_count>3)
                             <button
-                                class="absolute bottom-4 right-4  bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 " wire:click="toggleGallery">
+                                class="absolute bottom-4 right-4 shadow-1 bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 " wire:click="toggleGallery">
                                 <span>
                                     + {{ $images_count-3 }}
                                 </span>
