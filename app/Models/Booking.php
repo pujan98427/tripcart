@@ -13,10 +13,12 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'trip_id',
+        'session_id',
         'slug',
         'subtotal',
         'discount',
         'amount',
+        'paid_amount',
         'starts_at',
         'is_payment_settled'
     ];
@@ -49,5 +51,4 @@ class Booking extends Model
     {
         return $this->belongsTo(Trip::class);
     }
-
 }
