@@ -333,7 +333,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="w-full">
+                <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1024px]:px-4 ">
                         <div class="flex items-center justify-between">
                             <h1 class="text-5xl">{{ $title }}</h1>
@@ -757,9 +757,9 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <div class=" mt-8">
+                           
                                 {{ $trips->onEachSide(1)->links('livewire.pagination') }}
-                            </div>
+                            
                         @endif
                     </div>
                 </div>
