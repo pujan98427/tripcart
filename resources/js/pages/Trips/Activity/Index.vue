@@ -401,7 +401,7 @@ const isAllChecked = computed(() => {
                                                     </router-link>
 
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                         @click="
                                                             toggleDeleteModal(
                                                                 activity.slug,

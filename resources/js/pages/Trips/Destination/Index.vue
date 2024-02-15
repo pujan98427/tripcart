@@ -418,7 +418,7 @@ function paginationData(pagination_param, page_no) {
                                                     </router-link>
 
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                         @click="
                                                             toggleDeleteModal(
                                                                 destination.slug,

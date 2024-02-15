@@ -439,7 +439,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     </span>
 
                                     <span
-                                        class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                        class="inline-block relative hoverElement text-base-50 hover:text-alert-red cursor-pointer"
                                         @click="deleteExtraService(index)"
                                     >
                                         <DeleteSvg />
@@ -715,7 +715,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     </td>
                                     <td class="px-6 py-4">
                                         <span
-                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                             @click="
                                                 deleteEditServiceItem(index)
                                             "

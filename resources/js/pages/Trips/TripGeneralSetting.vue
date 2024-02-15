@@ -979,10 +979,10 @@ function closeModal2() {
             </div>
         </div>
 
-        <div class="mt-6 inline-flex items-center gap-1.5">
+        <div class="mt-6 ">
             <label
                 for="email_address"
-                class="text-sm font-semibold text-base-100"
+                class="text-sm font-semibold text-base-100 block"
             >
                 Description</label
             >
