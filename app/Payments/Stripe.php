@@ -64,27 +64,6 @@ class Stripe extends Payment
         }
     }
 
-    public function success(array $request, PaymentModel $payment): PaymentModel|null
-    {
-        $this->setConfig();
-        \Stripe\Stripe::setApiKey($this->config['secret_key']);
-
-        $sessionId = $request['session_id'];
-        $response = Session::retrieve($sessionId);
-
-        if (isset($response['status'])
-            && $response['status'] == 'complete'
-            && $this->paymentRepository->updateStatus(
-                $payment,
-                PaymentStatusType::COMPLETED,
-                $this->booking->user_id
-            )) {
-            return $payment;
-        }
-
-        return null;
-    }
-
     /**
      * @throws UserPaymentCredentialNotFoundException
      */
@@ -99,4 +78,34 @@ class Stripe extends Payment
         ];
     }
 
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
+    {
+        $this->setConfig();
+        \Stripe\Stripe::setApiKey($this->config['secret_key']);
+
+        $sessionId = $request['session_id'];
+        $response = Session::retrieve($sessionId);
+        if (isset($response['status'])
+            && $response['status'] == 'complete'
+            && $payment['session_id'] === session()->getId()
+            && $this->verifyAmount($response->toArray())
+            && $this->paymentRepository->updateStatus(
+                $payment,
+                PaymentStatusType::COMPLETED,
+                $this->booking->user_id
+            )) {
+            return $payment;
+        }
+
+        return null;
+    }
+
+    private function verifyAmount(array $response): bool
+    {
+        if ((float)$response['amount_total'] == (float)$this->booking->amount * 100) {
+            return true;
+        }
+
+        return false;
+    }
 }

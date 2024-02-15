@@ -21,17 +21,17 @@ abstract class Payment
     protected PaymentGateway $paymentGateway;
     protected Booking $booking;
 
-    abstract public function processPayment(): string;
-
-    abstract public function success(array $request, PaymentModel $payment): PaymentModel|null;
-
-    abstract public function setConfig(): void;
-
     public function __construct(
         protected readonly PaymentGatewayRepository $paymentGatewayRepository,
         protected readonly PaymentRepository $paymentRepository,
     ) {
     }
+
+    abstract public function processPayment(): string;
+
+    abstract public function success(array $request, PaymentModel $payment): PaymentModel|null;
+
+    abstract public function setConfig(): void;
 
     /**
      * @throws UserPaymentCredentialNotFoundException
@@ -62,18 +62,6 @@ abstract class Payment
         return $credentials;
     }
 
-    protected function createPayment(PaymentStatusType $status, string $token = null): PaymentModel
-    {
-        $paymentData = [
-            'payment_gateway_id' => $this->paymentGateway->id,
-            'booking_id' => $this->booking->id,
-            'status' => $status,
-            'token' => $token,
-        ];
-
-        return $this->paymentRepository->create($paymentData);
-    }
-
     public function cancelPayment(PaymentModel $payment, int $userId): bool
     {
         return $this->paymentRepository->updateStatus($payment, PaymentStatusType::CANCELED, $userId);
@@ -87,5 +75,18 @@ abstract class Payment
     public function setBooking(Booking $booking): void
     {
         $this->booking = $booking;
+    }
+
+    protected function createPayment(PaymentStatusType $status, string $token = null): PaymentModel
+    {
+        $paymentData = [
+            'payment_gateway_id' => $this->paymentGateway->id,
+            'booking_id' => $this->booking->id,
+            'status' => $status,
+            'token' => $token,
+            'session_id' => session()->getId()
+        ];
+
+        return $this->paymentRepository->create($paymentData);
     }
 }

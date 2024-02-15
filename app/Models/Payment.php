@@ -13,6 +13,7 @@ class Payment extends Model
         'booking_id',
         'status',
         'token',
+        'session_id'
     ];
 
     protected $casts = [

@@ -73,29 +73,6 @@ class Paypal extends Payment
         }
     }
 
-    public function success(array $request, PaymentModel $payment): PaymentModel|null
-    {
-        $this->setConfig();
-        $this->setProvider();
-
-        $this->provider->setApiCredentials($this->config);
-
-        $this->provider->getAccessToken();
-
-        $response = $this->provider->capturePaymentOrder($request['token']);
-
-        if (isset($response['status'])
-            && $response['status'] == 'COMPLETED'
-            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
-        ) {
-            return $payment;
-        } else {
-            Log::error("Payment error for id: $payment->id.");
-        }
-
-        return null;
-    }
-
     public function setConfig(): void
     {
         $paymentMode = config('payment.mode') !== 'live' ? 'sandbox' : 'live';
@@ -125,5 +102,40 @@ class Paypal extends Payment
     private function setProvider(): void
     {
         $this->provider = new PayPalClient($this->config);
+    }
+
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
+    {
+        $this->setConfig();
+        $this->setProvider();
+
+        $this->provider->setApiCredentials($this->config);
+
+        $this->provider->getAccessToken();
+
+        $response = $this->provider->capturePaymentOrder($request['token']);
+
+        if (isset($response['status'])
+            && $response['status'] == 'COMPLETED'
+            && $payment['session_id'] === session()->getId()
+            && $this->verifyAmount($response)
+            && $this->paymentRepository->updateStatus($payment, PaymentStatusType::COMPLETED, $this->booking->user_id)
+        ) {
+            return $payment;
+        } else {
+            Log::error("Payment error for id: $payment->id. Response json: " . json_encode($response));
+        }
+        return null;
+    }
+
+    private function verifyAmount(array $response): bool
+    {
+        if (!empty($amountDetail = $response['purchase_units'][0]['payments']['captures'][0])) {
+            if ((float)$amountDetail['amount']['value'] == (float)$this->booking->amount) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

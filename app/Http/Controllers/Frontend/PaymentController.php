@@ -1,13 +1,12 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Booking;
-use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
 use App\Models\ExtraServiceItem;
 use App\Models\Payment;
@@ -16,10 +15,8 @@ use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Notifications\AdminBookingDetails;
 use App\Notifications\ClientBookingDetails;
-use App\Response\ApiResponse;
 use App\Services\Payment\PaymentService;
 use Carbon\Carbon;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
@@ -31,9 +28,30 @@ class PaymentController extends Controller
     {
     }
 
+    public function fail(): View
+    {
+        return view('frontend.payment.fail');
+    }
+
+    public function cancel(string $domain, Payment $payment): View
+    {
+        $message = 'Something went wrong.';
+        if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
+            $message = 'Your are not allowed to cancel this payment';
+        } elseif ($this->paymentService->cancelPayment($payment)) {
+            $message = 'Your payment has been cancelled';
+        }
+
+        return view('frontend.payment.cancel', compact('payment', 'message'));
+    }
+
     public function success(Request $request, string $domain, Payment $payment): View|RedirectResponse
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
+
+        if (!$paymentDetail) {
+            return redirect()->to(route('payments.fail', ['account' => $domain]));
+        }
 
         $agency = Agency::where('domain', $domain)->first();
 
@@ -73,9 +91,31 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         if ($paymentDetail) {
-            Notification::send($agency->user, new AdminBookingDetails($paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount));
+            Notification::send(
+                $agency->user,
+                new AdminBookingDetails(
+                    $paymentDetail,
+                    $booking,
+                    $paymentProcessor->name,
+                    $endsOn,
+                    $trip,
+                    $travellerSumAmount,
+                    $extraServiceSumAmount
+                )
+            );
             Notification::route('mail', $booking->travellers->first()->email)
-                ->notify(new ClientBookingDetails($booking->travellers->first()->full_name,$paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount));
+                ->notify(
+                    new ClientBookingDetails(
+                        $booking->travellers->first()->full_name,
+                        $paymentDetail,
+                        $booking,
+                        $paymentProcessor->name,
+                        $endsOn,
+                        $trip,
+                        $travellerSumAmount,
+                        $extraServiceSumAmount
+                    )
+                );
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
@@ -88,36 +128,5 @@ class PaymentController extends Controller
         }
 
         return redirect()->to(route('payments.fail', ['account' => $domain]));
-    }
-
-    public function fail(): View
-    {
-        return view('frontend.payment.fail');
-    }
-
-    public function cancel(string $domain, Payment $payment): View
-    {
-        $message = 'Something went wrong.';
-        if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
-            $message = 'Your are not allowed to cancel this payment';
-        } elseif ($this->paymentService->cancelPayment($payment)) {
-            $message = 'Your payment has been cancelled';
-        }
-
-        return view('frontend.payment.cancel', compact('payment', 'message'));
-    }
-
-    public function book(Request $request): JsonResponse
-    {
-        // Remove this code after booking has been created in frontend
-        /** @var Booking $booking */
-        $booking = Booking::query()->create([
-            'user_id' => auth()->id(),
-            'amount' => $request->get('amount'),
-        ]);
-
-        return ApiResponse::success(
-            ['link' => $this->paymentService->processPayment($booking, $request->get('paymentType'))]
-        );
     }
 }
