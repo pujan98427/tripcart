@@ -56,6 +56,7 @@ onMounted(fetchBookings);
                     </div>
                     <div
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                        v-else
                     >
                         <table class="w-full rounded-lg">
                             <thead class="w-full">

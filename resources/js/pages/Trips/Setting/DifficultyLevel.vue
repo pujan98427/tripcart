@@ -3,6 +3,7 @@ import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Header from '@/components/Header.vue';
 import Input from '@/components/Input.vue';
+import TableLoader from '@/components/TableLoader.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
@@ -19,6 +20,7 @@ import { onMounted, ref } from 'vue';
 import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 const toast = createToaster();
+const loading = ref(true);
 interface difficultyLevelDataInterface {
     title?: string;
     slug?: string;
@@ -62,6 +64,9 @@ const fetchDifficulyLevels = (): void => {
             difficultyLevelDatas.value = response.data.data;
         })
         .catch((error) => {
+        })
+        .finally(() => {
+            loading.value = false;
         });
 };
 
@@ -153,13 +158,15 @@ const computeIcon = (label):void=>{
         <Header />
         <main class="">
             <AsideMenu />
-
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">
                         Difficulty Level
                     </h2>
                     <div class="border-t border-base-20 my-6"></div>
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
                     <div class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="difficultyLevelDatas.length">
                         <table class="w-full rounded-lg border-collapse table-fixed ">

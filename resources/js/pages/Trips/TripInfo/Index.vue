@@ -3,7 +3,7 @@ import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Header from '@/components/Header.vue';
 import IconList from '@/components/IconList.vue';
-import Input from '@/components/Input.vue';
+import TableLoader from '@/components/TableLoader.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import Layout from '@/layouts/Layout.vue';
@@ -19,6 +19,7 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
+const loading = ref(true);
 const globalInfos = ref([
     'age-range',
     'destination',
@@ -46,6 +47,9 @@ const fetchTripInfos = (): void => {
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
+        })
+        .finally(() => {
+            loading.value = false;
         });
 };
 
@@ -119,6 +123,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">Trip Info</h2>
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
                     <div class="text-left  mt-8 border border-base-20 rounded-lg  small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="tripinfos.length">
                         <table class="w-full rounded-lg ">

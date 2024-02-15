@@ -9,7 +9,7 @@ import { createToaster } from '@/toast';
 import Button from '@/components/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Input from '@/components/Input.vue';
-import Editor from '@/components/Editor.vue';
+import TableLoader from '@/components/TableLoader.vue';
 import SearchField from '@/components/SearchField.vue';
 import ValidationError from '@/components/ValidationError.vue';
 
@@ -50,11 +50,13 @@ const fetchPaymentGateways = (): void => {
         .get('/api/v1/payment-gateways')
         .then((response: AxiosResponse) => {
             paymentGateways.value = response.data;
-            loading.value = false;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error(error.response.data.message);
+        })
+        .finally(() => {
+            loading.value = false;
         });
 };
 const sendRequestPayment = (): void => {
@@ -127,7 +129,10 @@ function closeModal() {
                             </button>
                         </nav>
                     </div>
-                    <template v-for="(item, index) in navigation" :key="item.label">
+                    <div class="mt-8" v-if="isLoading">
+                        <TableLoader />
+                    </div>
+                    <template v-for="(item, index) in navigation" :key="item.label" >
                         <div v-for="(paymentGateway, index) in paymentGateways.data" v-if="item.current" :key="index"
                              class="">
                             <div class=" flex  items-center py-4">
@@ -207,8 +212,8 @@ function closeModal() {
                                 Message
                             </label>
                         </div>
-                        <div class="mt-4 min-h-[115px]">
-                            <textarea v-model="formData.message" class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                        <div class="mt-4 ">
+                            <textarea v-model="formData.message" class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4 min-h-[115px]"
                                       placeholder="Enter Message"/>
                             <ValidationError :errors="validationErrors.message" />
                         </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TableLoader from '@/components/TableLoader.vue';
 import Button from '@/components/Button.vue';
 import Heading from '@/components/Header.vue';
 import SwitchToggle from '@/components/SwitchToggle.vue';
@@ -21,6 +22,7 @@ const serviceIndex = ref([]);
 const router = useRouter();
 const toast = createToaster();
 const extraService = ref([]);
+const loading = ref(true);
 function handleNewExtraService() {
     router.push({
         name: 'trip-extra-services-create',
@@ -47,6 +49,9 @@ const fetchExtraServices = () => {
             extraService.value = response.data.data;
         })
         .catch((error) => {
+        })
+        .finally(() => {
+            loading.value = false;
         });
 };
 
@@ -95,13 +100,16 @@ const cancelModal = () => {
                             Add New Services
                         </Button>
                     </div>
-
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
                         <EmptyCase v-if="extraService.length < 1" title="You don't have any Extra Service yet">
                         </EmptyCase>
-                    <div
+                        <div
                         class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                         v-if="extraService.length > 0"
-                    >
+                        >
                         <table class="w-full rounded-lg">
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
@@ -188,7 +196,8 @@ const cancelModal = () => {
                                 </tr>
                             </tbody>
                         </table>
-                    </div>
+                        </div>
+                    </template>
                 </div>
             </section>
             <DeleteModal v-if="showModal" @confirmDelete="deleteExtraService()" @cancelDelete="cancelModal"/>

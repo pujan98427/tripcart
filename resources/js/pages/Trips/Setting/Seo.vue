@@ -8,13 +8,13 @@ import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
+import TableLoader from '@/components/TableLoader.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import ValidationError from "@/components/ValidationError.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import { useAuthStore } from '@/store/useAuthStore.js';
@@ -26,6 +26,7 @@ const isSeoDataFetched = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 const finalUrl = ref("");
+const loading = ref(true);
 interface seoDataInterface {
     trip: string
     destination: string
@@ -88,6 +89,9 @@ const fetchSeo = (): void => {
         })
         .catch((error) => {
         })
+        .finally(() => {
+            loading.value = false;
+        });
 }
 
 const updateSeo = (): void => {
@@ -143,6 +147,9 @@ watch(
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
                     <div class="text-left  " v-if="isSeoDataFetched">
                         <h2 class="text-2xl text-base-90">SEO</h2>
                         <div class="border-t border-base-20 my-6"></div>
