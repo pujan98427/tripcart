@@ -82,6 +82,12 @@ class TripController extends Controller
                     }
                     $trip->destinations()->sync($destinationIds);
                 }
+            } else{
+                $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
+
+                foreach($savedTripDestinationIds as $tripDestinationTripId){
+                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where('trip_id',$trip->id)->delete();
+                }
             }
 
             if ($request->has('activities')) {
