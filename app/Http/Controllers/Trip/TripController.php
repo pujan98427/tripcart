@@ -210,6 +210,12 @@ class TripController extends Controller
         return ApiResponse::created('Created successfully', Response::HTTP_OK);
     }
 
+    public function clearTripExtraService(string $trip)
+    {
+        $_trip = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+        DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
+        return ApiResponse::created('Extra services updated successfully', Response::HTTP_OK);
+    }
     public function getTripExtraService(string $slug)
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();

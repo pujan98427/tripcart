@@ -295,20 +295,34 @@ const createTripExtraService = () => {
             return;
         }
     }
-
-    axios
-        .post(
-            `/api/v1/trip-extra-service/${
-                useTrip.getOldSlug
-            }/${selectExtraServices.value.map((data) => data.slug)}`,
-        )
-        .then((response: AxiosResponse) => {
-            toast.success('Created Successfully');
-            emits('saved', 'TripInfoSetting');
-        })
-        .catch((error: AxiosError) => {
-            toast.success('Failed to create');
-        });
+    if (selectExtraServices.value.length) {
+        axios
+            .post(
+                `/api/v1/trip-extra-service/${
+                    useTrip.getOldSlug
+                }/${selectExtraServices.value.map((data) => data.slug)}`,
+            )
+            .then((response: AxiosResponse) => {
+                toast.success('Created Successfully');
+                emits('saved', 'TripInfoSetting');
+            })
+            .catch((error: AxiosError) => {
+                toast.error('Failed to save extra info');
+            });
+    }else{
+        axios
+            .post(
+                `/api/v1/clear-trip-extra-service/${
+                    useTrip.getOldSlug
+                }`,
+            )
+            .then((response: AxiosResponse) => {
+                emits('saved', 'TripInfoSetting');
+            })
+            .catch((error: AxiosError) => {
+                toast.error('Failed to save extra info');
+            });
+    }
 };
 
 /*
