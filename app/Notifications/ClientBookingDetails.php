@@ -42,7 +42,7 @@ class ClientBookingDetails extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                    ->subject("Congratulation on your booking here is the mail for it.")
+                    ->subject("Your Booking order has been placed")
                     ->markdown('mail.client-booking',[
                         'traveller_name' => $this->traveller_name,
                         'payment' => $this->paymentDetail,

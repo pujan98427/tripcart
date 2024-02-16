@@ -25,8 +25,8 @@
         background-color: rgb(242 247 252 / var(--tw-bg-opacity));
     }
     .no-underline {
-    text-decoration-line: none;
-}
+        text-decoration-line: none;
+    }
     .px-4 {
         padding-left: 1rem
             /* 16px */
@@ -102,9 +102,9 @@
         ;
     }
     .my-6 {
-    margin-top: 1.5rem/* 24px */;
-    margin-bottom: 1.5rem/* 24px */;
-}
+        margin-top: 1.5rem/* 24px */;
+        margin-bottom: 1.5rem/* 24px */;
+    }
 
     .mb-6 {
         margin-bottom: 1.5rem
@@ -243,10 +243,10 @@
                 * var(--tw-space-y-reverse));
     }
     .space-x-6 > :not([hidden]) ~ :not([hidden]) {
-    --tw-space-x-reverse: 0;
-    margin-right: calc(1.5rem/* 24px */ * var(--tw-space-x-reverse));
-    margin-left: calc(1.5rem/* 24px */ * calc(1 - var(--tw-space-x-reverse)));
-}
+        --tw-space-x-reverse: 0;
+        margin-right: calc(1.5rem/* 24px */ * var(--tw-space-x-reverse));
+        margin-left: calc(1.5rem/* 24px */ * calc(1 - var(--tw-space-x-reverse)));
+    }
     .flex {
         display: flex;
     }
@@ -310,8 +310,8 @@
         color: #ffff;
     }
     .w-2\/4 {
-    width: 50%;
-}
+        width: 50%;
+    }
 </style>
 <div class="max-w-[590px] mx-auto p-8  bg-primary-10">
     <figure class="max-w-[211px] mx-auto my-0 ">

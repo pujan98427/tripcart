@@ -41,7 +41,7 @@ class AdminBookingDetails extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-                    ->subject("Congratulation on your booking here is the mail for it.")
+                    ->subject("New Booking Order has been received")
                     ->markdown('mail.admin-booking',[
                         'notifiable'=>$notifiable,
                         'payment' => $this->paymentDetail,

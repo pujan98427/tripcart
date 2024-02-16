@@ -34,28 +34,30 @@ class SetterService
         return new static;
     }
 
-    public static function setExtraAccounting(array $extras): void
+    public static function setExtraAccounting(array|null $extras): void
     {
-        $extraSlugs = array_column($extras, 'extra');
+        if ($extras) {
+            $extraSlugs = array_column($extras, 'extra');
 
-        $persistedExtras = ExtraServiceItem::where('user_id', static::$userId)
-            ->whereIn('slug', $extraSlugs)
-            ->get(['id', 'slug'])
-            ->mapWithKeys(function ($e) {
-                return [$e->slug => $e->id];
-            });
+            $persistedExtras = ExtraServiceItem::where('user_id', static::$userId)
+                ->whereIn('slug', $extraSlugs)
+                ->get(['id', 'slug'])
+                ->mapWithKeys(function ($e) {
+                    return [$e->slug => $e->id];
+                });
 
-        if (!static::$bookingAccounting instanceof Collection) {
-            static::$bookingAccounting = collect();
-        }
+            if (!static::$bookingAccounting instanceof Collection) {
+                static::$bookingAccounting = collect();
+            }
 
-        foreach ($extras as $extra) {
-            static::$bookingAccounting->push([
-                'accountable_id' => (int) $persistedExtras[$extra['extra']],
-                'accountable_type' => ExtraServiceItem::class,
-                'base_price' => $extra['price'],
-                'quantity' => (int) $extra['quantity']
-            ]);
+            foreach ($extras as $extra) {
+                static::$bookingAccounting->push([
+                    'accountable_id' => (int) $persistedExtras[$extra['extra']],
+                    'accountable_type' => ExtraServiceItem::class,
+                    'base_price' => $extra['price'],
+                    'quantity' => (int) $extra['quantity']
+                ]);
+            }
         }
     }
 
