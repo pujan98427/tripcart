@@ -544,12 +544,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                        <input
-                                            type="text"
-                                            class="XtraTitle openInput text-sm font-medium pt-5"
+                                        <textarea
+                                            class="XtraTitle openInput resize-none text-sm font-medium pt-5 w-full"
                                             placeholder="Title here"
                                             v-model="service.title"
-                                        />
+                                            v-autoResize
+                                        ></textarea>
                                         <ValidationError
                                             :errors="
                                                 errorMessage(index, 'title')
@@ -686,12 +686,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                        <input
+                                        <textarea
                                             type="text"
-                                            class="XtraTitle openInput text-sm font-medium pt-5"
+                                            class="XtraTitle openInput resize-none text-sm font-medium pt-5"
                                             placeholder="Title here"
                                             v-model="service.title"
-                                        />
+                                            v-autoResize
+                                        ></textarea>
                                         <ValidationError
                                             :errors="
                                                 errorMessage(index, 'title')
