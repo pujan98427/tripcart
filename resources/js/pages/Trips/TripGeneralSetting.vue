@@ -684,8 +684,8 @@ function closeModal2() {
                                 class="w-full border border-base-30 destinationInput rounded text-left customFocus"
                                 :class="
                                     generalTrip.destinations.length <= 0
-                                        ? 'p-3'
-                                        : 'p-1'
+                                        ? 'px-3 py-[11px]'
+                                        : 'px-1 py-[5px]'
                                 "
                             >
                                 <p
