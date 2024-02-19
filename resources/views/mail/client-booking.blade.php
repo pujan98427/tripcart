@@ -146,7 +146,7 @@
                 <hr class="my-6"></hr>
             @endforeach
             <div class="text-center">
-                <img class="" src="/images/newsletter-image.png" alt="">
+                <img class="" src="{{ asset('/images/newsletter-image.png') }}" alt="">
                 <strong class="text-lg text-center block mt-2"> Have questions or need assistance?</strong>
                 <p class="text-center block mt-3">If you need any help whatsoever or just want to chat, our customer support team
                     is here to help.</p>
@@ -155,10 +155,10 @@
                     Send Email</button>
                     <a href="" class="font-semibold mt-6 block text-primary-100 no-underline">Following us?</a>
                     <div class="mt-6 space-x-6">
-                        <a href="" class="inline-block" ><img src="/images/facebook.svg" alt=""></a>
-                        <a href="" class="inline-block"><img src="/images/twitter.svg" alt=""></a>
-                        <a href="" class="inline-block"><img src="/images/instagram.svg" alt=""></a>
-                        <a href="" class="inline-block"><img src="/images/pinterest.svg" alt=""></a>
+                        <a href="" class="inline-block" ><img src="{{ asset('/images/facebook.svg') }}" alt=""></a>
+                        <a href="" class="inline-block"><img src="{{ asset('/images/twitter.svg') }}" alt=""></a>
+                        <a href="" class="inline-block"><img src="{{ asset('/images/instagram.svg') }}" alt=""></a>
+                        <a href="" class="inline-block"><img src="{{ asset('/images/pinterest.svg') }}" alt=""></a>
                     </div>
             </div>
         </div>
