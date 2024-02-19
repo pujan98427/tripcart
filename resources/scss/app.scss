@@ -137,3 +137,7 @@ p {
     @apply bg-primary-100;
   }
 }
+
+code {
+    @apply bg-[#24292e] px-2 py-1 rounded-md text-[#E1E4E8];
+}
