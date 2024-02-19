@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('local/{account}')->group(function () {
-    Route::get('/', [HomeController::class, 'index']);
+    Route::get('/', [HomeController::class, 'index'])->name('agency.home');
     Route::get('search', Search::class);
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
