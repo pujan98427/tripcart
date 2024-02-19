@@ -1,37 +1,37 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
-import DifficultyCreateModal from '@/components/Difficulty/CreateModal.vue';
-import Editor from '@/components/Editor.vue';
-import Input from '@/components/Input.vue';
-import Modal from '@/components/Modal.vue';
-import SelectField from '@/components/SelectField.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { useAuthStore } from '@/store/useAuthStore.js';
-import { useTripStore } from '@/store/useTripStore';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import ChevronFatDownSvg from '@/svgs/ChevronFatDownSvg.vue';
-import CrossSvg from '@/svgs/CrossSvg.vue';
-import FatCrossSvg from '@/svgs/FatCrossSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import LinkSvg from '@/svgs/LinkSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import { createToaster } from '@/toast';
-import Slider from '@vueform/slider';
-import VSelect from 'vue-select';
-import '@vueform/slider/themes/default.css';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import 'vue-select/dist/vue-select.css';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import useImageModal from '@/composables/useImageModal.js';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
+import Editor from "@/components/Editor.vue";
+import Input from "@/components/Input.vue";
+import Modal from "@/components/Modal.vue";
+import SelectField from "@/components/SelectField.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
+import { useTripStore } from "@/store/useTripStore";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import { createToaster } from "@/toast";
+import Slider from "@vueform/slider";
+import VSelect from "vue-select";
+import "@vueform/slider/themes/default.css";
+import { useDebounceFn } from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { storeToRefs } from "pinia";
+import { onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import "vue-select/dist/vue-select.css";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -67,10 +67,11 @@ const {
     previewImages,
     removeUploadedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 
 onMounted(() => {
-    if (route.name === 'trips-edit') {
+    if (route.name === "trips-edit") {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
         fetchTripData();
@@ -87,7 +88,7 @@ onMounted(() => {
     fetchSeo();
     tripStore.fetchCategories(true);
     getGalleryImages();
-    window.addEventListener('click', emitAfterClickOutside, false);
+    window.addEventListener("click", emitAfterClickOutside, false);
 });
 
 interface createDestinationInterface {
@@ -143,8 +144,8 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 const destinationFormData = ref<createDestinationInterface>({
-    name: '',
-    parent_id: '',
+    name: "",
+    parent_id: "",
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
@@ -152,7 +153,7 @@ const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
 });
 
 const activityFormData = ref<createActivityInterface>({
-    name: '',
+    name: "",
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
@@ -167,40 +168,40 @@ const fetchTripData = () => {
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch trip data');
+            toast.error("Unable to fetch trip data");
         });
 };
 
 const getDurations = () => {
     axios
-        .get('/api/v1/get-durations')
+        .get("/api/v1/get-durations")
         .then((response: AxiosResponse) => {
             duration.value = response.data.data.durations;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch durations');
+            toast.error("Unable to fetch durations");
         });
 };
 
 const getActivities = () => {
     axios
-        .get('/api/v1/get-trip-activities')
+        .get("/api/v1/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch activities');
+            toast.error("Unable to fetch activities");
         });
 };
 
 const getDifficultyLevels = () => {
     axios
-        .get('/api/v1/get-difficulty-level')
+        .get("/api/v1/get-difficulty-level")
         .then((response: AxiosResponse) => {
             difficultyLevelsData.value = response.data.data.difficulties;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch difficulty levels');
+            toast.error("Unable to fetch difficulty levels");
         });
 };
 const saveDifficulty = (difficulty) => {
@@ -209,7 +210,7 @@ const saveDifficulty = (difficulty) => {
 };
 const getParentAndChildDestinations = (): void => {
     axios
-        .get('/api/v1/trip/get-parent-and-child-destinations')
+        .get("/api/v1/trip/get-parent-and-child-destinations")
         .then((response) => {
             savedDestinations.value = response.data;
         })
@@ -220,14 +221,14 @@ const getParentAndChildDestinations = (): void => {
 
 function createInitialTrip(): void {
     axios
-        .get('/api/v1/trip/default')
+        .get("/api/v1/trip/default")
         .then((response: AxiosResponse) => {
             // @ts-expect-error
             showDescription.value = true;
             tripStore.setOldSlug(response.data.trip.slug);
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to create trip');
+            toast.error("Unable to create trip");
         });
 }
 
@@ -235,7 +236,7 @@ function createInitialTrip(): void {
  * Emit after save
  */
 const emits = defineEmits<{
-    (event: 'saved', menu: string): void;
+    (event: "saved", menu: string): void;
 }>();
 
 const resetValidationErrors = () => {
@@ -256,26 +257,26 @@ const resetValidationErrors = () => {
 const updateTrip = (): void => {
     resetValidationErrors();
     const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('name', generalTrip.value.name);
-    form.append('slug', generalTrip.value.slug);
-    form.append('duration_type', generalTrip.value.duration_type);
-    form.append('duration_value_day', generalTrip.value.duration_value_day);
-    form.append('description', JSON.stringify(generalTrip.value.description));
-    form.append('video_url', generalTrip.value.video_url ?? '');
+    form.append("_method", "PUT");
+    form.append("name", generalTrip.value.name);
+    form.append("slug", generalTrip.value.slug);
+    form.append("duration_type", generalTrip.value.duration_type);
+    form.append("duration_value_day", generalTrip.value.duration_value_day);
+    form.append("description", JSON.stringify(generalTrip.value.description));
+    form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
-        'difficulty_level',
+        "difficulty_level",
         generalTrip.value.difficulty_level
             ? generalTrip.value.difficulty_level.slug
             : null,
     );
-    form.append('activities', JSON.stringify(generalTrip.value.activities));
-    form.append('destinations', generalTrip.value.destinations);
-    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-    form.append('age_range', JSON.stringify(generalTrip.value.age_range));
+    form.append("activities", JSON.stringify(generalTrip.value.activities));
+    form.append("destinations", generalTrip.value.destinations);
+    form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
         form.append(
-            'gallery_ids',
+            "gallery_ids",
             JSON.stringify(
                 generalTrip.value.selectedImages.map((image) => image.id),
             ),
@@ -283,14 +284,14 @@ const updateTrip = (): void => {
     }
 
     axios({
-        method: 'POST',
+        method: "POST",
         url: `/api/v1/trips/${tripStore.getOldSlug}`,
         data: form,
     })
         .then((response: AxiosResponse) => {
             const message = tripStore.isInitialTrip
-                ? 'Created successfully'
-                : 'Updated successfully';
+                ? "Created successfully"
+                : "Updated successfully";
 
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
@@ -298,7 +299,7 @@ const updateTrip = (): void => {
 
             resetValidationErrors();
             toast.success(message);
-            emits('saved', 'ItinerarySetting');
+            emits("saved", "ItinerarySetting");
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {
@@ -306,8 +307,8 @@ const updateTrip = (): void => {
                 validationErrors.value = error.response?.data?.errors;
             }
             const errorMessage = tripStore.isInitialTrip
-                ? 'Unable to create trip'
-                : 'Unable to update trip';
+                ? "Unable to create trip"
+                : "Unable to update trip";
             toast.error(errorMessage);
         });
 };
@@ -320,8 +321,8 @@ function generateSlug(name: string): string {
     return name
         .trim()
         .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '');
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "");
 }
 
 const debouncedSlugGenerator = useDebounceFn(
@@ -348,12 +349,12 @@ const uploadInGalleryGeneralTrip = () => {
         .then((response) => {
             getGalleryImages();
             validationErrors.value.images = [];
-            toast.success('Image uploaded successfully');
+            toast.success("Image uploaded successfully");
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
             ErrorModal.value = true;
-            toast.error('Unable to upload images');
+            toast.error("Unable to upload images");
         });
 };
 
@@ -384,7 +385,7 @@ const updateSelectedImages = (image): void => {
 
 const fetchParentDestinations = () => {
     axios
-        .get('/api/v1/trip/get-parent-destinations')
+        .get("/api/v1/trip/get-parent-destinations")
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations;
         })
@@ -401,35 +402,34 @@ const removeImage = (index) => {
 
 const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-seo')
+        .get("/api/v1/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 
 const createDestination = (): void => {
     const form = new FormData();
-    form.append('name', destinationFormData.value.name);
-    form.append('parent_id', destinationFormData.value.parent_id.label ?? '');
+    form.append("name", destinationFormData.value.name);
+    form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
 
     axios({
-        method: 'POST',
-        url: '/api/v1/trip/destinations',
+        method: "POST",
+        url: "/api/v1/trip/destinations",
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
             destinationFormData.value = {
-                name: '',
-                parent_id: '',
+                name: "",
+                parent_id: "",
             };
             getParentAndChildDestinations();
             fetchParentDestinations();
             generalTrip.value.destinations.push(response.data.data.label);
-            toast.success('Created successfully');
+            toast.success("Created successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -439,20 +439,20 @@ const createDestination = (): void => {
 
 const createActivity = (): void => {
     const form = new FormData();
-    form.append('name', activityFormData.value.name);
+    form.append("name", activityFormData.value.name);
 
     axios({
-        method: 'POST',
-        url: '/api/v1/trip/activities',
+        method: "POST",
+        url: "/api/v1/trip/activities",
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
             activitiesData.value.push(response.data.data);
             generalTrip.value.activities.push(response.data.data);
-            toast.success('Created successfully');
+            toast.success("Created successfully");
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -492,7 +492,7 @@ const toggleImageModalGeneral = (): void => {
 };
 
 function closeModal() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
@@ -501,15 +501,15 @@ function closeModal() {
 
 const emitAfterClickOutside = (event) => {
     if (
-        !event.target.closest('.select-dropdown') &&
-        !event.target.closest('.destinationInput')
+        !event.target.closest(".select-dropdown") &&
+        !event.target.closest(".destinationInput")
     ) {
         showDropdown.value = false;
     }
 };
 
 onUnmounted(() => {
-    window.removeEventListener('click', emitAfterClickOutside, false);
+    window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
     generalTrip.value.description = note;
@@ -520,7 +520,7 @@ function updateSlugDirectly(slug: string): void {
 }
 
 function closeModal2() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
 </script>
@@ -703,7 +703,7 @@ function closeModal2() {
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
-                                            class="scale-[0.8]  text-base-50 inheritHoverColorWhite w-3 inline-block"
+                                            class="scale-[0.8] text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
                                     </span>
                                 </p>
@@ -979,7 +979,7 @@ function closeModal2() {
             </div>
         </div>
 
-        <div class="mt-6 ">
+        <div class="mt-6">
             <label
                 for="email_address"
                 class="text-sm font-semibold text-base-100 block"
@@ -988,7 +988,10 @@ function closeModal2() {
             >
         </div>
 
-        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]" v-if="showDescription">
+        <div
+            class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]"
+            v-if="showDescription"
+        >
             <Editor
                 :note="generalTrip.description"
                 class=""
@@ -1142,7 +1145,12 @@ function closeModal2() {
                             @change="previewImages"
                         />
 
-                        <label for="gallery-upload">
+                        <label
+                            for="gallery-upload"
+                            @dragover.prevent="() => {}"
+                            @dragleave.prevent="() => {}"
+                            @drop.prevent="imageDrop($event)"
+                        >
                             <div
                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                             >

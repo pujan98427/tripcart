@@ -1,30 +1,39 @@
 <script setup lang="ts">
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import Input from '@/components/Input.vue';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import useImageModal from '@/composables/useImageModal.js';
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import Input from "@/components/Input.vue";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
 import { onMounted, ref } from "vue";
-import CheckBox from '@/components/CheckBox.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import Button from '@/components/Button.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import { createToaster } from '@/toast';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import CrossSvg from '@/svgs/CrossSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import Modal from '@/components/Modal.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Heading from '@/components/Header.vue';
-import TableLoader from '@/components/TableLoader.vue';
+import CheckBox from "@/components/CheckBox.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Button from "@/components/Button.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import { createToaster } from "@/toast";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import Modal from "@/components/Modal.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Heading from "@/components/Header.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 
 import axios, { AxiosError, AxiosResponse } from "axios";
-import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
+import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
-const { selectedImage, fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery } = useGalleryFunctions();
+const {
+    selectedImage,
+    fileInput,
+    imageUrls,
+    filesArray,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+    imageDrop,
+} = useGalleryFunctions();
 const loading = ref(true);
 const ErrorModal = ref(false);
 onMounted(() => {
@@ -42,7 +51,6 @@ interface formDataInterface {
     caption: string;
 }
 
-
 interface ValidationErrorsInterface {
     title: Array<string>;
     caption: Array<string>;
@@ -57,30 +65,32 @@ const ValidationErrors = ref<ValidationErrorsInterface>({
 
 const formData = ref<formDataInterface>({
     id: null,
-    title: '',
-    caption: '',
+    title: "",
+    caption: "",
 });
 
 const uploadInGalleryIndex = (): void => {
-    uploadInGallery().then(response => {
-        getGalleryImages();
-        ImageValidationErrors.value = {};
-        toast.success('Image uploaded successfully');
-    }).catch(error => {
-        ImageValidationErrors.value = error.response.data.errors;
-        ErrorModal.value = true;
-        if(error.response.status == 422){
-            toast.error('Image size must be less than 2MB')
-        } else{
-            toast.error('Unable to upload images');
-        }
-    });
-}
+    uploadInGallery()
+        .then((response) => {
+            getGalleryImages();
+            ImageValidationErrors.value = {};
+            toast.success("Image uploaded successfully");
+        })
+        .catch((error) => {
+            ImageValidationErrors.value = error.response.data.errors;
+            ErrorModal.value = true;
+            if (error.response.status == 422) {
+                toast.error("Image size must be less than 2MB");
+            } else {
+                toast.error("Unable to upload images");
+            }
+        });
+};
 
 const removeUploadedImageIndex = (index): void => {
     removeUploadedImage(index);
     ImageValidationErrors.value = {};
-}
+};
 
 const deleteImageFromGallery = (imageId): void => {
     axios
@@ -88,27 +98,30 @@ const deleteImageFromGallery = (imageId): void => {
         .then((response: AxiosResponse) => {
             getGalleryImages();
             toggleImageModal();
-            toast.success('Image deleted successfully');
+            toast.success("Image deleted successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             ImageValidationErrors.value = error.response.data.errors;
         });
-}
+};
 
 const updateImageInfo = (): void => {
     axios
-        .put(`/api/v1/gallery/update-image-info/${imageId.value}`, formData.value)
+        .put(
+            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            formData.value,
+        )
         .then((response: AxiosResponse) => {
             getGalleryImages();
             toggleImageModal();
-            toast.success('Image Info updated successfully');
+            toast.success("Image Info updated successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             ValidationErrors.value = error.response.data.errors;
-        })
-}
+        });
+};
 
 const toggleModalGallery = (image): void => {
     formData.value.title = image.title;
@@ -119,11 +132,11 @@ const toggleModalGallery = (image): void => {
         title: [],
         caption: [],
     };
-}
+};
 
 const getGalleryImages = () => {
     axios
-        .get('/api/v1/gallery/get-uploaded-images-for-gallery')
+        .get("/api/v1/gallery/get-uploaded-images-for-gallery")
         .then((response) => {
             images.value = response.data.data;
         })
@@ -132,9 +145,9 @@ const getGalleryImages = () => {
             toast.error("Unable to fetch gallery images");
         })
         .finally(() => {
-            loading.value = false
+            loading.value = false;
         });
-}
+};
 /*
     Bulk Delete Action
  */
@@ -143,16 +156,16 @@ const checkedImages = ref([]);
 
 const cancelDeleteSelected = () => {
     checkedImages.value = [];
-}
+};
 
 const toggleDeleteModal = (slug: string): void => {
-    show_delete_modal.value = !show_delete_modal.value
-}
+    show_delete_modal.value = !show_delete_modal.value;
+};
 
 const deleteSelected = () => {
     axios
-        .post('/api/v1/gallery/delete-selected-images', {
-            image_ids: checkedImages.value
+        .post("/api/v1/gallery/delete-selected-images", {
+            image_ids: checkedImages.value,
         })
         .then(() => {
             getGalleryImages();
@@ -161,24 +174,24 @@ const deleteSelected = () => {
         })
         .catch((error) => {
             toast.error("Unable to delete images");
-        })
-}
+        });
+};
 
 const cancelDelete = (): void => {
     show_delete_modal.value = false;
-}
+};
 
 const confirmDelete = (): void => {
     show_delete_modal.value = false;
     if (checkedImages.value.length > 0) {
-        deleteSelected()
+        deleteSelected();
         checkedImages.value = [];
     }
-}
+};
 
 function closeModal2() {
-        document.body.classList.remove('overflow-hidden');
-        ErrorModal.value = false;
+    document.body.classList.remove("overflow-hidden");
+    ErrorModal.value = false;
 }
 </script>
 
@@ -189,58 +202,91 @@ function closeModal2() {
             <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-
                     <div class="flex items-center justify-between">
                         <h2 class="text-2xl text-base-90">Media Library</h2>
                     </div>
                     <form @submit.prevent="uploadInGalleryIndex">
                         <div class="">
                             <div class="mt-8">
-                                <input type="file" name="gallery-upload" ref="fileInput" id="gallery-upload"
-                                    accept="image/*" style="display: none;" multiple @change="previewImages" />
+                                <input
+                                    type="file"
+                                    name="gallery-upload"
+                                    ref="fileInput"
+                                    id="gallery-upload"
+                                    accept="image/*"
+                                    style="display: none"
+                                    multiple
+                                    @change="previewImages"
+                                />
 
-                                <label for="gallery-upload">
+                                <label
+                                    for="gallery-upload"
+                                    @dragover.prevent="() => {}"
+                                    @dragleave.prevent="() => {}"
+                                    @drop.prevent="imageDrop($event)"
+                                >
                                     <div
-                                        class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
-                                        <span class="inline-block text-center text-primary-100">
+                                        class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full"
+                                    >
+                                        <span
+                                            class="inline-block text-center text-primary-100"
+                                        >
                                             <UploadSvg />
                                         </span>
                                         <p class="text-sm mt-3">
-                                            <span class="font-semibold text-primary-100">Click to upload</span>
+                                            <span
+                                                class="font-semibold text-primary-100"
+                                                >Click to upload</span
+                                            >
                                             or drag and drop
                                         </p>
-                                        <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                                        <p class="text-xs mt-1">
+                                            PNG, JPG, Max upload size 2MB.
+                                        </p>
                                     </div>
                                 </label>
                             </div>
                             <template v-if="imageUrls.length > 0">
-                                <ul class="flex flex-wrap gap-4 mt-4 ">
-                                    <li v-for="(url, index) in imageUrls" :key="url"
-                                        class="flex-[0_0_165px] h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
+                                <ul class="flex flex-wrap gap-4 mt-4">
+                                    <li
+                                        v-for="(url, index) in imageUrls"
+                                        :key="url"
+                                        class="flex-[0_0_165px] h-full w-full p-2 cursor-pointer rounded-xl border border-base-30"
+                                    >
+                                        <div
+                                            class="relative bg-base-20 rounded-lg"
                                         >
-                                        <div class=" relative bg-base-20 rounded-lg">
-                                            <button type="button" @click="removeUploadedImageIndex(index)"
-                                            class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90">
-                                            <DeleteSvg />
+                                            <button
+                                                type="button"
+                                                @click="
+                                                    removeUploadedImageIndex(
+                                                        index,
+                                                    )
+                                                "
+                                                class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
+                                            >
+                                                <DeleteSvg />
                                             </button>
-                                            <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg">
+                                            <div
+                                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                                            >
                                                 <div
-                                                    class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
+                                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                                >
                                                     <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                        <img :src="url" alt="Preview"
-                                                            class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
-
+                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                                    >
+                                                        <img
+                                                            :src="url"
+                                                            alt="Preview"
+                                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                                        />
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div>
-
                                     </li>
                                 </ul>
-
                             </template>
                             <!-- <span class="text-alert-red text-sm flex items-start mt-4"
                                 v-for="(errors, index, position) in ImageValidationErrors" :key="index">
@@ -252,109 +298,198 @@ function closeModal2() {
                                 </span>
                             </span> -->
                         </div>
-                        <Button type="submit" classes="py-[7px] px-6 mt-6" v-if="imageUrls.length > 0">
+                        <Button
+                            type="submit"
+                            classes="py-[7px] px-6 mt-6"
+                            v-if="imageUrls.length > 0"
+                        >
                             Upload Image
                         </Button>
-                        <div class="border-t border-base-30 my-10" v-if="imageUrls.length > 0"></div>
+                        <div
+                            class="border-t border-base-30 my-10"
+                            v-if="imageUrls.length > 0"
+                        ></div>
                     </form>
-                    <div class="mt-8 " v-if="loading">
+                    <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>
-                        <ul class="flex flex-wrap gap-4 mt-16" v-if="images.length > 0">
-                            <li v-for="(image, key) in images" :key="key"
-                                class="flex-[0_0_165px]  h-full w-full  p-2  cursor-pointer  rounded-xl border border-base-30"
-                                >
-                                <div class=" relative bg-base-20 rounded-lg">
-                                    <div class="absolute -top-[18px] -right-[18px]   z-10">
+                        <ul
+                            class="flex flex-wrap gap-4 mt-16"
+                            v-if="images.length > 0"
+                        >
+                            <li
+                                v-for="(image, key) in images"
+                                :key="key"
+                                class="flex-[0_0_165px] h-full w-full p-2 cursor-pointer rounded-xl border border-base-30"
+                            >
+                                <div class="relative bg-base-20 rounded-lg">
+                                    <div
+                                        class="absolute -top-[18px] -right-[18px] z-10"
+                                    >
                                         <span class="flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox1" type="checkbox" :id="image.id + '-' + key
-                                                    " :value="image.id" v-model="checkedImages" />
-                                                <label :for="image.id + '-' + key"
-                                                    class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox1"
+                                                    type="checkbox"
+                                                    :id="image.id + '-' + key"
+                                                    :value="image.id"
+                                                    v-model="checkedImages"
+                                                />
+                                                <label
+                                                    :for="image.id + '-' + key"
+                                                    class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
+                                                ></label>
                                             </span>
                                         </span>
                                     </div>
-                                    <div class=" before:content-[''] before:block before:pt-[70%] rounded-lg" @click="toggleModalGallery(image)">
-                                        <div class=" absolute top-0 left-0  bottom-0 right-0 rounded-lg overflow-hidden">
-
+                                    <div
+                                        class="before:content-[''] before:block before:pt-[70%] rounded-lg"
+                                        @click="toggleModalGallery(image)"
+                                    >
+                                        <div
+                                            class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
+                                        >
                                             <div
-                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                <img :src="image.path" :alt="key"
-                                                    class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
+                                                class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
+                                            >
+                                                <img
+                                                    :src="image.path"
+                                                    :alt="key"
+                                                    class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
+                                                />
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
-
                             </li>
                         </ul>
                     </template>
                 </div>
-                <template v-for="(errors, index, position) in ImageValidationErrors">
-                    <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
-
+                <template
+                    v-for="(errors, index, position) in ImageValidationErrors"
+                >
+                    <Modal
+                        v-if="ErrorModal"
+                        title=""
+                        @closeModal="closeModal2"
+                        :maxHeight="'max-h-auto'"
+                        :max-width="'max-w-[444px]'"
+                    >
                         <div class="text-center">
-                        <span class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                            <DeleteAlertSvg />
-                        </span>
-                        <ul class="mt-6 space-y-3 inline-block">
-                            <li class="" v-for="error in errors" :key="error">
-                                        <span class="border-b font-medium border-alert-red"> -{{ error }}</span>
-                            </li>
-
-                        </ul>
-                    </div>
+                            <span
+                                class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
+                            >
+                                <DeleteAlertSvg />
+                            </span>
+                            <ul class="mt-6 space-y-3 inline-block">
+                                <li
+                                    class=""
+                                    v-for="error in errors"
+                                    :key="error"
+                                >
+                                    <span
+                                        class="border-b font-medium border-alert-red"
+                                    >
+                                        -{{ error }}</span
+                                    >
+                                </li>
+                            </ul>
+                        </div>
                     </Modal>
                 </template>
 
-                <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+                <DeleteModal
+                    v-if="show_delete_modal"
+                    @confirmDelete="confirmDelete"
+                    @cancelDelete="cancelDelete"
+                />
 
-                <MultiDelete v-if="checkedImages.length > 0" :imageIds="checkedImages"  @deleteClicked="toggleDeleteModal"
-                    @deleteCancelled="cancelDeleteSelected"></MultiDelete>
-                    <Modal v-if="imageModal" title="Edit Image Detail" :maxHeight="'max-h-auto'" @closeModal="closeModal">
+                <MultiDelete
+                    v-if="checkedImages.length > 0"
+                    :imageIds="checkedImages"
+                    @deleteClicked="toggleDeleteModal"
+                    @deleteCancelled="cancelDeleteSelected"
+                ></MultiDelete>
+                <Modal
+                    v-if="imageModal"
+                    title="Edit Image Detail"
+                    :maxHeight="'max-h-auto'"
+                    @closeModal="closeModal"
+                >
                     <form @submit.prevent="updateImageInfo">
                         <div class="mt-4 border-t border-base-20"></div>
-                        <div class=" mt-8">
+                        <div class="mt-8">
                             <div class="space-y-6">
-                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="title" class="text-sm font-semibold text-base-100">Alt Text</label>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[165px] items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="title"
+                                            class="text-sm font-semibold text-base-100"
+                                            >Alt Text</label
+                                        >
                                     </div>
                                     <div class="flex-1">
-                                        <Input type="text" placeholder="Enter Image Alt Text" class="w-full"
-                                            v-model="formData.title" />
-                                        <ValidationError :errors="ValidationErrors.title" />
+                                        <Input
+                                            type="text"
+                                            placeholder="Enter Image Alt Text"
+                                            class="w-full"
+                                            v-model="formData.title"
+                                        />
+                                        <ValidationError
+                                            :errors="ValidationErrors.title"
+                                        />
                                     </div>
                                 </div>
-                                <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                                    <div class="basis-[165px]  items-center gap-1.5">
-                                        <label for="caption" class="text-sm font-semibold text-base-100">Caption</label>
+                                <div
+                                    class="flex flex-col items-center tablet-md:flex-row gap-4"
+                                >
+                                    <div
+                                        class="basis-[165px] items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="caption"
+                                            class="text-sm font-semibold text-base-100"
+                                            >Caption</label
+                                        >
                                     </div>
                                     <div class="flex-1">
-                                        <Input type="text" placeholder="Enter Image Caption" class="w-full"
-                                            v-model="formData.caption" />
-                                        <ValidationError :errors="ValidationErrors.caption" />
+                                        <Input
+                                            type="text"
+                                            placeholder="Enter Image Caption"
+                                            class="w-full"
+                                            v-model="formData.caption"
+                                        />
+                                        <ValidationError
+                                            :errors="ValidationErrors.caption"
+                                        />
                                     </div>
-
                                 </div>
-
                             </div>
 
                             <div class="flex items-center gap-4 mt-8">
-                                <Button classes="py-[7px] px-6 inline-flex" type="submit">Save</Button>
+                                <Button
+                                    classes="py-[7px] px-6 inline-flex"
+                                    type="submit"
+                                    >Save</Button
+                                >
 
-                                <ButtonOutline @click="deleteImageFromGallery(imageId)" class="py-[7px] px-6">
+                                <ButtonOutline
+                                    @click="deleteImageFromGallery(imageId)"
+                                    class="py-[7px] px-6"
+                                >
                                     Delete
                                 </ButtonOutline>
                             </div>
                         </div>
                     </form>
-
                 </Modal>
-
             </section>
         </main>
     </layout>
@@ -375,7 +510,7 @@ function closeModal2() {
     </Layout> -->
 </template>
 <style scoped>
-.pulse-primary{
+.pulse-primary {
     -webkit-animation: pulse-shadow-primary 1.5s infinite;
 }
 @keyframes pulse-shadow-primary {
@@ -390,20 +525,19 @@ function closeModal2() {
         -ms-transform: scale(1);
         -webkit-transform: scale(1);
         transform: scale(1);
-        box-shadow: 0 0 0 20px #F3FAFA;
+        box-shadow: 0 0 0 20px #f3fafa;
     }
     100% {
         -moz-transform: scale(0.9);
         -ms-transform: scale(0.9);
         -webkit-transform: scale(0.9);
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 #E9F5F5;
+        box-shadow: 0 0 0 0 #e9f5f5;
     }
 }
-.pulse-alert{
+.pulse-alert {
     -webkit-animation: pulse-shadow-alert 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-alert {
     0% {
@@ -428,4 +562,3 @@ function closeModal2() {
     }
 }
 </style>
-

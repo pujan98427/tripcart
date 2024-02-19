@@ -181,6 +181,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 <textarea
                                                     placeholder="Title here"
                                                     class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"
+                                                    v-model="service.title"
                                                     v-autoResize
                                                 ></textarea>
                                                 <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->

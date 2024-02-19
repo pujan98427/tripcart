@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import Input from '@/components/Input.vue';
-import RadioToggle from '@/components/RadioToggle.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { useTripStore } from '@/store/useTripStore';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, ref } from 'vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import Modal from '@/components/Modal.vue';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import useImageModal from '@/composables/useImageModal.js';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useTripStore } from "@/store/useTripStore";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { storeToRefs } from "pinia";
+import { onMounted, ref } from "vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import Modal from "@/components/Modal.vue";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -29,6 +29,7 @@ const {
     previewImages,
     removeUploadedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -50,7 +51,7 @@ const validationError = ref<validationErrorInterface>({
 });
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 onMounted(() => {
@@ -62,28 +63,28 @@ const createMapSetting = (): void => {
     //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
 
     const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('title', map.value.title);
-    form.append('iframe', map.value.iframe ?? '');
-    form.append('map_type', map.value.map_type);
-    form.append('gallery_id', map.value.selectedImage?.id ?? '');
+    form.append("_method", "PUT");
+    form.append("title", map.value.title);
+    form.append("iframe", map.value.iframe ?? "");
+    form.append("map_type", map.value.map_type);
+    form.append("gallery_id", map.value.selectedImage?.id ?? "");
 
     if (
         map.value.originalImageId &&
         map.value.originalImageId != map.value.selectedImage?.id
     ) {
-        form.append('previous_image_id', map.value.originalImageId ?? '');
+        form.append("previous_image_id", map.value.originalImageId ?? "");
     }
 
     axios({
-        method: 'POST',
+        method: "POST",
         url: `/api/v1/trip/${tripSlug}/update-trip-map`,
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
-            toast.success('Saved successfully');
-            emits('saved', 'TripFaqSetting');
+            toast.success("Saved successfully");
+            emits("saved", "TripFaqSetting");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -135,12 +136,12 @@ const uploadInGalleryMap = (): void => {
         .then((response) => {
             getGalleryImages();
             validationError.value.image = [];
-            toast.success('Image uploaded successfully');
+            toast.success("Image uploaded successfully");
         })
         .catch((error) => {
             validationError.value.image = error.response.data.errors;
             ErrorModal.value = true;
-            toast.error('Unable to upload images');
+            toast.error("Unable to upload images");
         });
 };
 
@@ -153,11 +154,11 @@ const removeImageFromGallery = (id) => {
             })
             .then((response: AxiosResponse) => {
                 removeSelectedImage();
-                toast.success('Image deleted successfully');
+                toast.success("Image deleted successfully");
             })
             .catch((error: AxiosError) => {
                 // @ts-expect-error
-                toast.error('Unable to delete image');
+                toast.error("Unable to delete image");
             });
     }
     removeSelectedImage();
@@ -179,7 +180,7 @@ function selectThisImage(image) {
 }
 
 function closeModal2() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
 </script>
@@ -355,7 +356,12 @@ function closeModal2() {
                                 @change="previewImages"
                             />
 
-                            <label for="gallery-upload">
+                            <label
+                                for="gallery-upload"
+                                @dragover.prevent="() => {}"
+                                @dragleave.prevent="() => {}"
+                                @drop.prevent="imageDrop($event)"
+                            >
                                 <div
                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                 >
