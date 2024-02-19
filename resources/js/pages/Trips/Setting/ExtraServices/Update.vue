@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import Heading from '@/components/Header.vue';
-import Input from '@/components/Input.vue';
-import Subdued from '@/components/Subdued.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Heading from "@/components/Header.vue";
+import Input from "@/components/Input.vue";
+import Subdued from "@/components/Subdued.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosResponse } from "axios";
+import { onMounted, ref } from "vue";
+import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
 
 const toast = createToaster();
@@ -38,9 +38,9 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 const addExtraService = (): void => {
     extraService.value.extra_service_items.push({
-        title: '',
-        price: '',
-        description: '',
+        title: "",
+        price: "",
+        description: "",
     });
 };
 
@@ -50,8 +50,7 @@ const fetchSingleExtraService = () => {
         .then((response) => {
             extraService.value = response.data;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 
 const updateExtraServiceItem = () => {
@@ -61,40 +60,43 @@ const updateExtraServiceItem = () => {
             serviceItems: extraService.value.extra_service_items,
         })
         .then((response: AxiosResponse) => {
-            toast.success('Updated Successfully');
+            toast.success("Updated Successfully");
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error('Error while creating extra service');
+            toast.error("Error while creating extra service");
         });
 };
-const deleteServiceItem = (index,slug= null) => {
+const deleteServiceItem = (index, slug = null) => {
     if (slug) {
         axios
             .delete(`/api/v1/extra-services-item/${slug}`)
             .then((response: AxiosResponse) => {
                 extraService.value.extra_service_items.splice(index, 1);
-                toast.success('Deleted Successfully');
+                toast.success("Deleted Successfully");
             })
             .catch((error) => {
-                toast.error('Error while deleting extra service item');
+                toast.error("Error while deleting extra service item");
             });
-    }else{
+    } else {
         extraServiceItemValidationErrors.value = [];
         extraService.value.extra_service_items.splice(index, 1);
     }
 };
 
 /*
-*  Validation Error Message in Extra Service Item
+ *  Validation Error Message in Extra Service Item
  */
 function errorMessage(index: number, field: string): Array<string | null> {
-    if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
-        return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];
+    if (
+        extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]
+    ) {
+        return extraServiceItemValidationErrors.value[
+            `serviceItems.${index}.${field}`
+        ];
     }
     return [];
 }
-
 </script>
 
 <template>
@@ -105,11 +107,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="updateExtraServiceItem">
-                        <h2 class="text-xl text-base-90">Add New Extra Services</h2>
+                        <h2 class="text-xl text-base-90">
+                            Add New Extra Services
+                        </h2>
                         <subdued>
-                            Add one or more of this extra service. Traveller will be able to selecct one of the option.
+                            Add one or more of this extra service. Traveller
+                            will be able to selecct one of the option.
                         </subdued>
-                        <div class="border-t border-base-20 mt-4 mb-10 "></div>
+                        <div class="border-t border-base-20 mt-4 mb-10"></div>
                         <input
                             type="text"
                             class="text-4xl openInput text-base-100 font-medium p-1 w-full"
@@ -168,14 +173,20 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
-
-                                                <textarea v-model="service.title" placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"></textarea>
-                                                <ValidationError :errors="errorMessage(
-                                                index,
-                                                'title',
-                                            )
-                                                " />
+                                                <textarea
+                                                    v-model="service.title"
+                                                    placeholder="Title here"
+                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"
+                                                    v-autoResize
+                                                ></textarea>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'title',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
@@ -185,11 +196,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     placeholder="$ 250"
                                                     v-model="service.price"
                                                 />
-                                                <ValidationError :errors="errorMessage(
-                                                index,
-                                                'price',
-                                            )
-                                                " />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'price',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
@@ -201,11 +215,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         service.description
                                                     "
                                                 />
-                                                <ValidationError :errors="errorMessage(
-                                                index,
-                                                'description',
-                                            )
-                                                " />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'description',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4">

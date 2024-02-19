@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import Heading from '@/components/Header.vue';
-import Input from '@/components/Input.vue';
-import Subdued from '@/components/Subdued.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosResponse } from 'axios';
-import { ref, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Heading from "@/components/Header.vue";
+import Input from "@/components/Input.vue";
+import Subdued from "@/components/Subdued.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import AddSvg from "@/svgs/AddSvg.vue";
 
 const router = useRouter();
@@ -28,18 +28,18 @@ interface extraServiceValidationErrorsInterface {
 }
 
 const extraService = ref<ExtraServiceInterface>({
-    title: '',
+    title: "",
 });
 
 const extraServiceValidationErrors = ref<extraServiceValidationErrorsInterface>(
     {
-        title: '',
+        title: "",
     },
 );
 
 onMounted(() => {
     addExtraService();
-})
+});
 
 interface extraServiceItemInterface {
     title?: string;
@@ -61,44 +61,45 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 const addExtraService = (): void => {
     formData.value.push({
-        title: '',
-        price: '',
-        description: '',
+        title: "",
+        price: "",
+        description: "",
     });
 };
 
 const createExtraService = () => {
     axios
-        .post('/api/v1/extra-services', {
+        .post("/api/v1/extra-services", {
             title: extraService.value.title,
             serviceItems: formData.value,
         })
         .then((response: AxiosResponse) => {
-            router.push({ name: 'trip-extra-services' });
-            toast.success('Created Successfully');
+            router.push({ name: "trip-extra-services" });
+            toast.success("Created Successfully");
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error('Error while creating extra service');
+            toast.error("Error while creating extra service");
         });
 };
 const deleteServiceItem = (index) => {
-    extraServiceItemValidationErrors.value =[];
+    extraServiceItemValidationErrors.value = [];
     formData.value.splice(index, 1);
-}
+};
 
 /*
-*  Validation Error Message in Extra Service Item
+ *  Validation Error Message in Extra Service Item
  */
 function errorMessage(index: number, field: string): Array<string | null> {
-    if (extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]) {
-        return extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`];
+    if (
+        extraServiceItemValidationErrors.value[`serviceItems.${index}.${field}`]
+    ) {
+        return extraServiceItemValidationErrors.value[
+            `serviceItems.${index}.${field}`
+        ];
     }
     return [];
 }
-
-
-
 </script>
 
 <template>
@@ -109,91 +110,140 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="createExtraService">
-                        <h2 class="text-xl text-base-90">Add New Extra Services</h2>
+                        <h2 class="text-xl text-base-90">
+                            Add New Extra Services
+                        </h2>
                         <subdued>
-                            Add one or more of this extra service. Traveller will be able to selecct one of the option.
+                            Add one or more of this extra service. Traveller
+                            will be able to selecct one of the option.
                         </subdued>
-                        <div class="border-t border-base-20 mt-4 mb-10 "></div>
-                        <input type="text" class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                            placeholder="Untitled" autofocus v-model="extraService.title" />
-                        <ValidationError :errors="extraServiceValidationErrors.title" />
+                        <div class="border-t border-base-20 mt-4 mb-10"></div>
+                        <input
+                            type="text"
+                            class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                            placeholder="Untitled"
+                            autofocus
+                            v-model="extraService.title"
+                        />
+                        <ValidationError
+                            :errors="extraServiceValidationErrors.title"
+                        />
 
                         <div class="border-t border-base-20 mb-6 mt-4"></div>
 
                         <div
-                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
-                                            <span class="align-middle inline-flex items-center gap-1">Title
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                        >
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1"
+                                                >Title
                                                 <span class="inline-block">
                                                     <ArrowDownSvg />
                                                 </span>
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                        >
                                             Price
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs">
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                        >
                                             Description
                                         </th>
 
-                                        <th class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs">
+                                        <th
+                                            class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                        >
                                             Actions
                                         </th>
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template v-for="(service, index) in formData" :key="index">
-                                        <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                                    <template
+                                        v-for="(service, index) in formData"
+                                        :key="index"
+                                    >
+                                        <tr
+                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        >
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
-                                                <textarea  placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"></textarea>
+                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <textarea
+                                                    placeholder="Title here"
+                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"
+                                                    v-autoResize
+                                                ></textarea>
                                                 <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
-                                            <ValidationError :errors="errorMessage(
-                                                index,
-                                                'title',
-                                            )
-                                                " />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'title',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
-                                                <input type="text" class="openInput text-sm font-medium" placeholder="$ 250"
-                                                    v-model="service.price" />
-                                                <ValidationError :errors="errorMessage(
-                                                index,
-                                                'price',
-                                            )
-                                                " />
+                                                <input
+                                                    type="text"
+                                                    class="openInput text-sm font-medium"
+                                                    placeholder="$ 250"
+                                                    v-model="service.price"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'price',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
-                                                <textarea v-model="service.description
-                                                    " class="w-full border p-2"></textarea>
-                                                <ValidationError :errors="errorMessage(
-                                                index,
-                                                'description',
-                                            )
-                                                " />
+                                                <textarea
+                                                    v-model="
+                                                        service.description
+                                                    "
+                                                    class="w-full border p-2"
+                                                ></textarea>
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'description',
+                                                        )
+                                                    "
+                                                />
                                             </td>
 
                                             <td class="px-6 py-4">
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                    @click="deleteServiceItem(index)">
+                                                    @click="
+                                                        deleteServiceItem(index)
+                                                    "
+                                                >
                                                     <DeleteSvg />
                                                     <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                    <span
-                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                    Delete
-                                                </span>
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
+                                                    </span>
                                                 </span>
                                             </td>
                                         </tr>
@@ -201,7 +251,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 </tbody>
                             </table>
                         </div>
-                        <ButtonOutline class="py-[7px] px-6 mt-4" @click="addExtraService">
+                        <ButtonOutline
+                            class="py-[7px] px-6 mt-4"
+                            @click="addExtraService"
+                        >
                             <AddSvg />
                             Add More Options
                         </ButtonOutline>
@@ -217,7 +270,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                 :to="{
                                     name: 'trip-extra-services',
-                                }">
+                                }"
+                            >
                                 <ButtonOutline class="py-[7px] px-6">
                                     Cancel
                                 </ButtonOutline>
@@ -230,10 +284,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
     </layout>
 </template>
 <style>
-[contenteditable=true]:empty:before{
-  content: attr(placeholder);
-  pointer-events: none;
-  color: rgb(185, 192, 212 , 1);
-  display: block; /* For Firefox */
+[contenteditable="true"]:empty:before {
+    content: attr(placeholder);
+    pointer-events: none;
+    color: rgb(185, 192, 212, 1);
+    display: block; /* For Firefox */
 }
 </style>
