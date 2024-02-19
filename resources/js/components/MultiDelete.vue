@@ -12,7 +12,7 @@ const emits = defineEmits(["deleteClicked", "deleteCancelled"]);
 <template>
   <div class="fixed bottom-0 w-full left-[280px]">
     <div class="bg-white border-top border-light space-x-4 px-8 py-4">
-      <span>{{ props.imageIds.length }} Items Selected</span>
+      <span>{{ props.imageIds.length }} Item{{props.imageIds.length > 1 ? 's' : ''}} Selected</span>
       <Button class="py-[7px] px-6" @click="$emit('deleteClicked')">
         Delete
       </Button>

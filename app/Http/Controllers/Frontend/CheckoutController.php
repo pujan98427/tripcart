@@ -17,9 +17,12 @@ use App\Services\TripDate\CheckoutDurationService;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Traits\AgencyHomePage;
 
 class CheckoutController extends Controller
 {
+    use AgencyHomePage;
+
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
         private readonly PaymentService                      $paymentService,
@@ -81,14 +84,16 @@ class CheckoutController extends Controller
 
     public function store(string $domain, StoreBookingRequest $request)
     {
+        $checkoutRoute = route('checkout', [
+            'account' => $domain,
+            'trip' => $request->query('trip'),
+            'reference' => $request->query('reference'),
+            'on' => $request->query('on'),
+            'utm_referrer' => 'self_checkout'
+        ]);
+
         if ($request->get('payment_type') === null || $request->get('amount') === null) {
-            return redirect()->to(route('checkout', [
-                'account' => $domain,
-                'trip' => $request->query('trip'),
-                'reference' => $request->query('reference'),
-                'on' => $request->query('on'),
-                'utm_referrer' => 'self_checkout'
-            ]));
+            return redirect()->to($checkoutRoute);
         }
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
@@ -97,7 +102,11 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$trip) {
-            return view('frontend.payment.fail');
+            return view('frontend.payment.fail', [
+                'error' => 'Trip does not exist.',
+                'checkout' => $checkoutRoute,
+                'home' => $this->useAgencyHomePage($domain)
+            ]);
         }
 
         $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
@@ -106,7 +115,11 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$date || $date->prices->count() < 1) {
-            return view('frontend.payment.fail');
+            return view('frontend.payment.fail', [
+                'error' => 'Trip date and date price is not configured.',
+                'checkout' => $checkoutRoute,
+                'home' => $this->useAgencyHomePage($domain)
+            ]);
         }
 
         $isCheckoutDateAllowed = CheckoutDateExistsService::setStartDate($date->starting_at)
@@ -115,7 +128,11 @@ class CheckoutController extends Controller
             ->check($request->query('on'));
 
         if (!$isCheckoutDateAllowed) {
-            return view('frontend.payment.fail');
+            return view('frontend.payment.fail', [
+                'error' => 'Trip departure is invalid.',
+                'checkout' => $checkoutRoute,
+                'home' => $this->useAgencyHomePage($domain)
+            ]);
         }
 
         $agency = Agency::whereDomain($domain)->first('user_id');
@@ -128,7 +145,11 @@ class CheckoutController extends Controller
         BookingService::setTraveller($request->person);
 
         if (!BookingService::verifyDetails($request->amount, $request->discount)) {
-            return view('frontend.payment.fail');
+            return view('frontend.payment.fail', [
+                'error' => 'Verification of the trip price failed or is altered while requesting.',
+                'checkout' => $checkoutRoute,
+                'home' => $this->useAgencyHomePage($domain)
+            ]);
         }
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), $trip->id);
