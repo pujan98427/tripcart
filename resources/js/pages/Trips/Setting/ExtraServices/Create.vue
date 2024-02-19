@@ -97,6 +97,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
     return [];
 }
 
+
+
 </script>
 
 <template>
@@ -151,8 +153,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
-                                                <textarea v-model="service.title" placeholder="Title here"
-                                                    class="XtraTitle openInput w-full text-sm font-medium pt-5"></textarea>
+                                                <textarea  placeholder="Title here"
+                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"></textarea>
+                                                <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'title',
@@ -226,3 +229,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
         </main>
     </layout>
 </template>
+<style>
+[contenteditable=true]:empty:before{
+  content: attr(placeholder);
+  pointer-events: none;
+  color: rgb(185, 192, 212 , 1);
+  display: block; /* For Firefox */
+}
+</style>

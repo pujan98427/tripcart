@@ -156,7 +156,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
                                             <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" /> -->
-                                            <textarea class="tripInfoTitle openInput w-full text-sm font-medium pt-5"
+                                            <textarea class="tripInfoTitle openInput w-full resize-none text-sm font-medium pt-5"
                                                 placeholder="Enter info text" v-model="info.name" ></textarea>
                                             <ValidationError :errors="errorMessage(
                                                 index,

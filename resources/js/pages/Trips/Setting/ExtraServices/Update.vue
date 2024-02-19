@@ -170,7 +170,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             >
 
                                                 <textarea v-model="service.title" placeholder="Title here"
-                                                    class="XtraTitle openInput w-full text-sm font-medium pt-5"></textarea>
+                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"></textarea>
                                                 <ValidationError :errors="errorMessage(
                                                 index,
                                                 'title',
@@ -240,6 +240,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         >
                             Add More Options
                         </ButtonOutline>
+                        <div class="border-t border-base-20 mb-6 mt-6"></div>
                         <div class="flex gap-4 mt-4">
                             <Button type="submit" class="py-[7px] px-6">
                                 Save
