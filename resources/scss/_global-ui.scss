@@ -683,6 +683,7 @@ option[disabled]:not([value="null"]) {
     top:calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
     z-index: 9999 !important;
+    padding:0 !important;
     @apply overflow-x-hidden shadow-8  ;
 
     li {
