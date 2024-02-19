@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import Editor from '@/components/Editor.vue';
-import Input from '@/components/Input.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { useTripStore } from '@/store/useTripStore';
-import AddSvg from '@/svgs/AddSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
-import { createToaster } from '@/toast';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
-import Modal from '@/components/Modal.vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
+import Button from "@/components/Button.vue";
+import Editor from "@/components/Editor.vue";
+import Input from "@/components/Input.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useTripStore } from "@/store/useTripStore";
+import AddSvg from "@/svgs/AddSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import { createToaster } from "@/toast";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { storeToRefs } from "pinia";
+import { onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
+import Modal from "@/components/Modal.vue";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
 
-import useImageModal from '@/composables/useImageModal.js';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import CheckBox from '@/components/CheckBox.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
+import useImageModal from "@/composables/useImageModal.js";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import CheckBox from "@/components/CheckBox.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -33,6 +33,7 @@ const {
     previewImages,
     removeUploadedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -87,10 +88,10 @@ const fetchTripItineraries = (): void => {
                     {
                         key: 0,
                         index: 0,
-                        day: '',
-                        title: '',
-                        description: '',
-                        accommodation: '',
+                        day: "",
+                        title: "",
+                        description: "",
+                        accommodation: "",
                         meals: [],
                         selectedImages: [],
                     },
@@ -99,18 +100,17 @@ const fetchTripItineraries = (): void => {
                 itinerariesList.value = res;
             }
         })
-        .catch((error: AxiosError) => {
-        });
+        .catch((error: AxiosError) => {});
 };
 
 const fetchMeals = () => {
     axios
-        .get('/api/v1/trip/get-meal-list')
+        .get("/api/v1/trip/get-meal-list")
         .then((response: AxiosResponse) => {
             mealList.value = response.data.data.meals;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch meals');
+            toast.error("Unable to fetch meals");
         });
 };
 
@@ -118,7 +118,7 @@ onMounted(() => {
     fetchMeals();
     fetchTripItineraries();
     getGalleryImages();
-    const itineraryTitle = document.getElementById('itinerary_title');
+    const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
 });
 const addItinerary = (): void => {
@@ -128,10 +128,10 @@ const addItinerary = (): void => {
     itinerariesList.value.push({
         key: newKey,
         index: itinerariesListLength,
-        day: '',
-        title: '',
-        description: '',
-        accommodation: '',
+        day: "",
+        title: "",
+        description: "",
+        accommodation: "",
         meals: [],
         selectedImages: [],
     });
@@ -183,7 +183,7 @@ const toggleMealSelection = (itinerary, mealId): void => {
 };
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 const saveItineraries = (): void => {
@@ -198,17 +198,17 @@ const saveItineraries = (): void => {
                     itineraries: itinerariesList.value,
                 })
                 .then((response: AxiosResponse) => {
-                    toast.success('Saved successfully');
-                    emits('saved', 'IncludesSetting');
+                    toast.success("Saved successfully");
+                    emits("saved", "IncludesSetting");
                 })
                 .catch((error: AxiosError) => {
-                    toast.error('Unable to save itineraries');
+                    toast.error("Unable to save itineraries");
                     // @ts-expect-error
                     validationErrors.value = error.response.data.errors;
                 });
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to save itinerary title');
+            toast.error("Unable to save itinerary title");
             // @ts-expect-error
             validationTitleErrors.value = error.response.data.errors;
         });
@@ -216,8 +216,8 @@ const saveItineraries = (): void => {
 
 const getButtonLabel = (itinerary) => {
     return itinerary.meals.length === mealList.value.length
-        ? 'Deselect All'
-        : 'Select All';
+        ? "Deselect All"
+        : "Select All";
 };
 
 function updateDescription(index: string | number, data: object) {
@@ -233,12 +233,12 @@ const uploadInGalleryItinerary = () => {
         .then((response) => {
             getGalleryImages();
             validationErrors.value.images = [];
-            toast.success('Image uploaded successfully');
+            toast.success("Image uploaded successfully");
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
             ErrorModal.value = true;
-            toast.error('Unable to upload images');
+            toast.error("Unable to upload images");
         });
 };
 
@@ -278,14 +278,13 @@ const toggleImageModalItinerary = (index): void => {
 };
 
 function closeModal2() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
 watch(() => itinerariesList.value, debouncedTextEditor);
-function debouncedTextEditor(){
+function debouncedTextEditor() {
     showdescription.value = true;
 }
-
 </script>
 
 <template>
@@ -381,7 +380,7 @@ function debouncedTextEditor(){
                             </div>
 
                             <div
-                            v-if="showdescription"
+                                v-if="showdescription"
                                 class="border-t border-b py-6 border-base-20 mt-4 rounded-lg min-h-[230px]"
                             >
                                 <Editor
@@ -661,7 +660,12 @@ function debouncedTextEditor(){
                                 @change="previewImages"
                             />
 
-                            <label for="gallery-upload">
+                            <label
+                                for="gallery-upload"
+                                @dragleave.prevent="() => {}"
+                                @dragover.prevent="() => {}"
+                                @drop.prevent="imageDrop($event)"
+                            >
                                 <div
                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                 >
