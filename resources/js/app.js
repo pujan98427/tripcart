@@ -1,21 +1,23 @@
-import './bootstrap';
+import "./bootstrap";
 
-import { createApp } from 'vue';
-import App from './App.vue';
-import router from './router/router.js';
-import { createPinia } from 'pinia';
-import { createI18n } from 'vue-i18n';
-import optimistic from '@/directives/optimistic.js';
+import App from "./App.vue";
+import autoResize from "./directives/auto-resize.js";
+import { createApp } from "vue";
+import { createI18n } from "vue-i18n";
+import { createPinia } from "pinia";
+import optimistic from "@/directives/optimistic.js";
+import router from "./router/router.js";
 
 const pinia = createPinia();
 const i18n = createI18n({
     legacy: false,
-    locale: 'en',
-    fallbackLocale: 'en',
+    locale: "en",
+    fallbackLocale: "en",
 });
 
 const app = createApp(App);
 
-app.directive('optimistic', optimistic);
+app.directive("optimistic", optimistic);
+app.directive("autoResize", autoResize);
 
-app.use(pinia).use(router).use(i18n).mount('#app');
+app.use(pinia).use(router).use(i18n).mount("#app");
