@@ -128,7 +128,7 @@ const deleteSelected = () => {
         })
         .then(() => {
             fetchActivities();
-            toast.error('Deleted successfully');
+            toast.success('Deleted successfully');
         })
         .catch((error) => {
             toast.error('Unable to delete');

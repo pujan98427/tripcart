@@ -153,7 +153,7 @@ const deleteSelected = () => {
         .then(() => {
             getGalleryImages();
             cancelDelete();
-            toast.error("Images deleted successfully");
+            toast.success("Images deleted successfully");
         })
         .catch((error) => {
             toast.error("Unable to delete images");
@@ -308,7 +308,7 @@ function closeModal2() {
 
                 <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
 
-                <MultiDelete v-if="checkedImages.length > 1" :imageIds="checkedImages"  @deleteClicked="toggleDeleteModal"
+                <MultiDelete v-if="checkedImages.length > 0" :imageIds="checkedImages"  @deleteClicked="toggleDeleteModal"
                     @deleteCancelled="cancelDeleteSelected"></MultiDelete>
                     <Modal v-if="imageModal" title="Edit Image Detail" :maxHeight="'max-h-auto'" @closeModal="closeModal">
                     <form @submit.prevent="updateImageInfo">
