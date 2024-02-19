@@ -1,5 +1,5 @@
 <x-mail::message>
-    <div class="bg-white py-8 px-6 rounded-2xl mt-6">
+    <div class="bg-white py-8 px-6 rounded-2xl ">
         <strong class="text-center block">Dear {{ $traveller_name }}</strong>
         <p class="text-center mt-4">
             We're thrilled to share the excitement with you as your upcoming adventure is officially booked! 🎉 Get ready for an incredible journey filled with unforgettable moments and breathtaking experiences.
@@ -118,26 +118,26 @@
                 </p>
                 <hr class="mt-4 mb-6"></hr>
                 <div class="flex">
-                    <div class="w-2/4 space-y-6">
+                    <div class="w-2/4 ">
                         <div>
                             <span class="text-base-70 ">Full Name:</span>
                             <strong class=" block mt-2">{{ $traveller->honorific }} {{ $traveller->full_name }}</strong>
                         </div>
                         @if($traveller->phone)
-                            <div>
+                            <div class="mt-6">
                                 <span class="text-base-70 ">Phone:</span>
                                 <strong class=" block mt-2">{{ $traveller->phone }}</strong>
                             </div>
                         @endif
                     </div>
-                    <div class="w-2/4 t space-y-6">
+                    <div class="w-2/4 ">
                         @if ($traveller->email)
                             <div>
                                 <span class="text-base-70 ">Email Address:</span>
                                 <strong class=" block mt-2">{{ $traveller->email }}</strong>
                             </div>
                         @endif
-                        <div>
+                        <div class="mt-6">
                             <span class="text-base-70 ">Nationality</span>
                             <strong class=" block mt-2">{{ $traveller->nationality }}</strong>
                         </div>
