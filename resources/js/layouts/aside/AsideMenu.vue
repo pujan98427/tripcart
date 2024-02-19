@@ -4,6 +4,7 @@ import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
 import AppearanceSvg from "@/svgs/AppearanceSvg.vue";
 import BookingSvg from "@/svgs/BookingSvg.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
+import NavigationSvg from "@/svgs/NavigationSvg.vue";
 import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
@@ -98,6 +99,11 @@ const model = ref([
                 label: "Booking",
                 icon: BookingSvg,
                 to: "/bookings",
+            },
+            {
+                label: "Navigation",
+                icon: NavigationSvg,
+                to: "/navigation",
             },
             {
                 label: "Trip Detail",
