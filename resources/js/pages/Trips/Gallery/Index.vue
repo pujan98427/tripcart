@@ -69,7 +69,11 @@ const uploadInGalleryIndex = (): void => {
     }).catch(error => {
         ImageValidationErrors.value = error.response.data.errors;
         ErrorModal.value = true;
-        toast.error('Unable to upload images');
+        if(error.response.status == 422){
+            toast.error('Image size must be less than 2MB')
+        } else{
+            toast.error('Unable to upload images');
+        }
     });
 }
 
