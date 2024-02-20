@@ -11,13 +11,9 @@ import MediaSvg from "@/svgs/MediaSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import SiteSettingsSvg from "@/svgs/SiteSettingsSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
-import { ref } from "vue";
+import { shallowRef } from "vue";
 
-const model = ref([
-    // {
-    //     label: "Home",
-    //     items: [{ label: "Dashboard", icon: DashboardSvg, to: "/" }],
-    // },
+const model = shallowRef([
     {
         items: [
             {
