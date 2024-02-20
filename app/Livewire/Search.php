@@ -219,7 +219,7 @@ class Search extends Component
     {
         $this->resetPage();
         $this->applySearch();
-        $this->dispatch('contentChanged');
+        // $this->dispatch('contentChanged');
     }
 
     #[On('clear-filters')]
