@@ -47,7 +47,7 @@ const emitElseSubmit = () => {
     </button> -->
     <button
         :type="props.buttonType"
-        class="group relative  overflow-hidden  rounded border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100"
+        class="group relative  overflow-hidden  rounded border text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100"
         :class="classes"
         @click="emitElseSubmit"
     >
