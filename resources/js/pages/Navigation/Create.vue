@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ref } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from '@/components/Header.vue';
@@ -11,7 +12,34 @@ import Button from "@/components/Button.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import DestinationSvg from "@/svgs/DestinationSvg.vue";
+import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
+import TripSvg from "@/svgs/TripSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import vSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
+
+
+const MenuItem = ref([]);
+const toggleMenuEntry = ref(false);
+MenuItem.value = [
+    {
+        label: 'Destinations',
+        icon: DestinationSvg,
+    },
+    {
+        label: 'Activities',
+        icon: ActivitiesSvg,
+    },
+    {
+        label: 'Trips',
+        icon: TripSvg,
+    },
+  
+];
+function toggleMenu() {
+    toggleMenuEntry.value = !toggleMenuEntry.value;
+}
 </script>
 
 <template>
@@ -104,7 +132,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
                                 </tbody>
                             </table>
                         </div>
-                        <ButtonOutline class="py-[7px] px-6 mt-6">
+                        <ButtonOutline class="py-[7px] px-6 mt-6" @click="toggleMenu">
                             <AddSvg />
                             Add Menu Item
                         </ButtonOutline>
@@ -114,32 +142,79 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
                     <Button type="submit" class="px-6 py-2"> Save</Button>
                 </div>
                 <!-- translate-x-full -->
-                <div
-                    class="pointer-events-none fixed  inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-0 ">
-                    <div class="max-w-md w-screen pointer-events-auto small-scroll overflow-y-auto">
-                        <div class="bg-white pb-9  shadow-xl h-full">
-                            <div class="flex items-center p-4 justify-between bg-white sticky top-0 border-b border-base-30">
-                                <h3 class=" font-semibold">Edit menu item</h3>
-                                <button class="text-alert-red  hover:text-alert-red/90">
-                                    <CrossSvg />
-                                </button>
-                            </div>
-                            <div class="px-4 mt-4">
-                                <label for="">Name</label>
-                                <Input class="mt-1.5" type="text" placeholder="Enter Name" />
+                <transition name="slide">
+                    <div
+                        class="pointer-events-none  fixed  inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-0 " v-if="toggleMenuEntry">
+                        <div class="max-w-[384px] w-screen pointer-events-auto small-scroll mt-[82px] shadow-14 overflow-y-auto">
+                            <div class="bg-white pb-9  h-full ">
+                                <div
+                                    class="flex items-center p-4 justify-between bg-white sticky top-0 border-b border-base-30">
+                                    <h3 class=" font-semibold">Edit menu item</h3>
+                                    <button class="text-alert-red  hover:text-alert-red/90"
+                                        @click="toggleMenuEntry = false">
+                                    
+                                        <CrossSvg />
+                                    </button>
+                                </div>
+                                <div class="px-4 mt-4">
+                                    <label class="font-medium text-sm" for="">Name</label>
+                                    <Input class="mt-1.5" type="text" placeholder="Enter Name" />
+
+                                </div>
+                                <div class="px-4 mt-6">
+                                    <label class="font-medium text-sm" for="">Link</label>
+                                    <v-select class="w-full" :options="MenuItem" clearable selectOnTab 
+                                        placeholder="Search or paste a link">
+                                        <template v-slot:no-options>
+                                            <span>{{ option.icon }}</span>
+                                        </template>
+                                        <template #list-header>
+                                            <div
+                                                class=" p-3  border-b border-base-20 bg-white sticky top-0 left-0 w-full">
+                                                <div class="flex items-center justify-between">
+                                                    <button 
+                                                    class="text-base-100 group text-sm inline-flex items-center gap-2 font-medium  hover:text-primary-100 ">
+                                                    <span class="text-base-50 group-hover:text-primary-100"><ArrowLeftSvg /></span>Back
+                                                </button>
+                                                <p class="text-base-50 text-sm font-medium">4 results</p>
+                                                </div>
+                                                
+                                            </div>
+                                        </template>
+                                    </v-select>
+                                </div>
+                                <div class="fixed bottom-0 w-full">
+                                    <div class="border-b border-base-30 mb-4"></div>
+                                    <div class="px-4 flex items-center justify-between mb-4">
+                                        <Button  class="px-6 py-2"> Save</Button>
+                                        <ButtonOutline class="px-6 py-2">Cancel</ButtonOutline>
+                                    </div>
+
+                                </div>
 
                             </div>
-                            <div class="px-4 mt-6">
-                                <label for="">Link</label>
-                                <Input class="mt-1.5" type="text" placeholder="Enter Name" />
-                            </div>
-
                         </div>
-                    </div>
 
-                </div>
+                    </div>
+                </transition>
             </section>
 
         </main>
     </Layout>
 </template>
+<style>
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(100%);
+}
+
+.slide-enter-to,
+.slide-leave-from {
+  transform: translateX(0);
+}
+</style>
