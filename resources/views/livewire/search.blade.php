@@ -1,6 +1,6 @@
 @assets
-<link rel="stylesheet" href="{{ secure_asset('noUiSlider/dist/nouislider.css') }}" />
-<link rel="stylesheet" href="{{ secure_asset('/css/glider.min.css') }}" />
+<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -766,8 +766,8 @@
     </div>
 </div>
 @push('scripts')
-    <script src="{{ secure_asset('noUiSlider/dist/nouislider.js') }}"></script>
-    <script src="{{ secure_asset('/js/glider.min.js') }}"></script>
+    <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
+    <script src="{{ asset('/js/glider.min.js') }}"></script>
     <script>
         const filter = {
             init: function() {
@@ -882,23 +882,26 @@
             Livewire.dispatch('clear-filters');
         }
 
-        // window.addEventListener('load', function() {
-        document.addEventListener('contentChanged', () => {
-            document.querySelectorAll('.slider').forEach(function(sliderContainer) {
-                new Glider(sliderContainer, {
-                    slidesToShow: 1,
-                    loop: true,
-                    slidesToScroll: 1,
-                    draggable: true,
-                    rewind: true,
-                    duration: 0.5,
-                    dots: sliderContainer.parentNode.querySelector('.pagination'),
-                    arrows: {
-                        prev: sliderContainer.parentNode.querySelector('.slider-prev'),
-                        next: sliderContainer.parentNode.querySelector('.slider-next')
-                    }
-                });
+        document.addEventListener('contentChanged', function() {
+            setTimeout(() => {
+                document.querySelectorAll('.slider').forEach(function(sliderContainer) {
+                if (!sliderContainer.classList.contains('draggable')) {
+                    new Glider(sliderContainer, {
+                        slidesToShow: 1,
+                        loop: true,
+                        slidesToScroll: 1,
+                        draggable: true,
+                        rewind: true,
+                        duration: 0.5,
+                        dots: sliderContainer.parentNode.querySelector('.pagination'),
+                        arrows: {
+                            prev: sliderContainer.parentNode.querySelector('.slider-prev'),
+                            next: sliderContainer.parentNode.querySelector('.slider-next')
+                        }
+                    });
+                }
             });
+            }, 1000);
         });
 
     </script>
