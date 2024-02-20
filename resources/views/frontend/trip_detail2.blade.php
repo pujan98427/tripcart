@@ -29,7 +29,14 @@
                     </div>
 
                     <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9998]">
-                        <livewire:trip-detail-nav />
+                        <livewire:trip-detail-nav :trip="
+                            ['overview'=>true,'itinerary'=>$itineraries && count($itineraries)>0?true:false,
+                            'includeExclude'=>$includeExcludes?true:false,
+                            'availability'=>$dates && count($dates['dates']) > 0?true:false,
+                            'faq'=>$faqs && count($faqs)?true:false,
+                            'map'=>$map?true:false,
+                            'reviews'=>false
+                            ]"/>
                     </div>
 
                     <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">

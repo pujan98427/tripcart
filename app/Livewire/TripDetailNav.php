@@ -8,7 +8,7 @@ class TripDetailNav extends Component
 {
     public $currentSection;
     public $sticking = false;
-
+    public $trip;
     public $tripDetailMenu = [
         [
             'name' => 'Overview',
@@ -39,6 +39,16 @@ class TripDetailNav extends Component
             'id' => 'reviews',
         ],
     ];
+    public $finalMenu = [];
+
+    public function mount($trip): void
+    {
+        foreach ($this->tripDetailMenu as $key=>$menu) {
+            if ($trip[$menu['id']]==true) {
+                array_push($this->finalMenu,$menu);
+            }
+        }
+    }
 
 
     public function render()
