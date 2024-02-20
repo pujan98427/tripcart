@@ -1,9 +1,9 @@
 <script setup>
-import { ref, onBeforeMount, watch } from 'vue';
-import AppMenuItem from './AppMenuItem.vue';
-import { useRoute } from 'vue-router';
-import { useLayout } from './composables/layout';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import { ref, onBeforeMount, watch } from "vue";
+import AppMenuItem from "./AppMenuItem.vue";
+import { useRoute } from "vue-router";
+import { useLayout } from "./composables/layout";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 const route = useRoute();
 
@@ -34,14 +34,14 @@ const itemKey = ref(null);
 
 onBeforeMount(() => {
     itemKey.value = props.parentItemKey
-        ? props.parentItemKey + '-' + props.index
+        ? props.parentItemKey + "-" + props.index
         : String(props.index);
 
     const activeItem = layoutState.activeMenuItem;
 
     isActiveMenu.value =
         activeItem === itemKey.value || activeItem
-            ? activeItem.startsWith(itemKey.value + '-')
+            ? activeItem.startsWith(itemKey.value + "-")
             : false;
 });
 
@@ -49,7 +49,7 @@ watch(
     () => layoutConfig.activeMenuItem.value,
     (newVal) => {
         isActiveMenu.value =
-            newVal === itemKey.value || newVal.startsWith(itemKey.value + '-');
+            newVal === itemKey.value || newVal.startsWith(itemKey.value + "-");
     },
 );
 const itemClick = (event, item) => {
@@ -114,7 +114,11 @@ const checkActiveRoute = (item) => {
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
             <span class="inline-flex items-center gap-3">
-                <item.icon class="text-base-50 group-hover:text-primary-100" />
+                <template v-if="item.icon">
+                    <item.icon
+                        class="text-base-50 group-hover:text-primary-100"
+                    />
+                </template>
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
             <span
@@ -145,13 +149,15 @@ const checkActiveRoute = (item) => {
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
 
             <span class="inline-flex items-center gap-3">
-                <item.icon
-                    class="text-base-50 group-hover:text-primary-100"
-                    :class="[
-                        item.class,
-                        { ' text-primary-100': checkActiveRoute(item) },
-                    ]"
-                />
+                <template v-if="item.icon">
+                    <item.icon
+                        class="text-base-50 group-hover:text-primary-100"
+                        :class="[
+                            item.class,
+                            { ' text-primary-100': checkActiveRoute(item) },
+                        ]"
+                    />
+                </template>
                 <span class="layout-menuitem-text">{{ item.label }}</span>
             </span>
             <span
