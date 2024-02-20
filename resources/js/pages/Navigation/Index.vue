@@ -1,10 +1,34 @@
 <script lang="ts" setup>
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import Header from '@/components/Header.vue';
+import Header from "@/components/Header.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { onMounted, ref } from "vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from "@/toast";
+
+interface NavigationInterface {
+    slug: string;
+    name: string;
+    links: string;
+}
+
+const navigations = ref<Array<NavigationInterface>>([]);
+const toast = createToaster();
+
+function fetchMenu(): void {
+    axios
+        .get("/api/v1/navigation")
+        .then((response: AxiosResponse) => {
+            navigations.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            toast.error("Unable to fetch the navigation menu");
+        });
+}
+
+onMounted(fetchMenu);
 </script>
 
 <template>
@@ -19,11 +43,14 @@ import AddSvg from "@/svgs/AddSvg.vue";
                     <div class="flex gap-8">
                         <div class="basis-[325px]">
                             <h3 class="text-lg">Menus</h3>
-                            <p class="mt-2">Menus, or link lists, help your customers navigate around your travel website.</p>
+                            <p class="mt-2">
+                                Menus, or link lists, help your customers
+                                navigate around your travel website.
+                            </p>
                         </div>
                         <div class="flex-1">
                             <div class="border border-base-20 rounded-lg">
-                                <table class="w-full rounded-lg shadow-1 ">
+                                <table class="w-full rounded-lg shadow-1">
                                     <thead class="w-full">
                                         <tr class="rounded-t-2xl bg-base-10">
                                             <th
@@ -40,46 +67,59 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                             <th
                                                 class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                             >
-                                            Menu items
+                                                Menu items
                                             </th>
-    
-                                            
                                         </tr>
                                     </thead>
                                     <tbody class="w-full">
-                                        
+                                        <template v-if="navigations.length">
                                             <tr
                                                 class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                                v-for="item in 3"
+                                                v-for="navigation in navigations"
                                             >
                                                 <td
                                                     class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
-                                                  <router-link to="#" class="underline-offset-4 text-sm font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
-                                                    Main Menu
-                                                  </router-link>
+                                                    <router-link
+                                                        to="#"
+                                                        class="underline-offset-4 text-sm font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
+                                                    >
+                                                        {{ navigation.name }}
+                                                    </router-link>
                                                 </td>
-    
+
                                                 <td class="px-6 py-4 text-sm">
-                                                  <span>Home, Destinations, Activities</span>
+                                                    <span>{{
+                                                        navigation.links
+                                                    }}</span>
                                                 </td>
-    
                                             </tr>
-                                      
+                                        </template>
+                                        <tr
+                                            v-else
+                                            class="bg-base-150 rounded-2xl border-b border-light border-b-0"
+                                        >
+                                            <td
+                                                class="px-6 py-4 text-sm text-center"
+                                                colspan="2"
+                                            >
+                                                Add menus to view them.
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <router-link :to="{name: 'navigation-create'}" class="py-[7px] px-6 mt-4 group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border  text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100">
+                            <router-link
+                                :to="{ name: 'navigation-create' }"
+                                class="py-[7px] px-6 mt-4 group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100"
+                            >
                                 <AddSvg />
-                                    Add More Options
+                                Add Menu
                             </router-link>
-                         
-
                         </div>
                     </div>
                 </div>
             </section>
-          
         </main>
     </Layout>
 </template>

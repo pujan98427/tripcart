@@ -7,6 +7,7 @@ use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
+use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
@@ -49,6 +50,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
 
+    Route::delete('navigation/{slug}/particular/{id}', [AgencyNavigationController::class, 'particular']);
+    Route::apiResource('navigation', AgencyNavigationController::class);
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
