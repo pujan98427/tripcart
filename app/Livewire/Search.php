@@ -34,6 +34,7 @@ class Search extends Component
     public $minPrice = null;
     public $maxPrice = null;
 
+    public $parentFilterDestinations = [];
     public $filterDestinations = [];
     public $filterActivities = [];
     public $filterDifficultyLevels = [];
@@ -60,7 +61,7 @@ class Search extends Component
             $this->account = Route::current()->parameter('account');
         }
 
-        $agency = Agency::with('user', 'user.Seo')->where('domain', $this->account)->first();
+        $agency = Agency::with('user', 'user.seo')->where('domain', $this->account)->first();
         $this->userId = $agency->user->id;
         $this->seoTripSlug = $agency->user->seo->trip;
         $this->seoDestinationSlug = $agency->user->seo->destination;
@@ -75,10 +76,15 @@ class Search extends Component
                         'user_id' => $this->userId
                     ]
                 )
-                ->select('id', 'name', 'slug', 'description')
+                ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
 
-            $this->filterDestinations[] = $destination->id;
+            if ($destination->parent_id === null) {
+                $this->parentFilterDestinations[] = $destination->id;
+            } else {
+                $this->filterDestinations[] = $destination->id;
+            }
+
             $this->title = $destination->name;
             $this->description = $destination->description;
         }
@@ -108,7 +114,8 @@ class Search extends Component
                 ]
             )
             ->withCount('trips')
-            ->get()->sortByDesc('created_by');
+            ->get()
+            ->sortByDesc('created_by');
 
         $this->durations = Trip::whereUserId($agency->user->id)
             ->where('duration_value_day', '<>', null)
@@ -157,9 +164,18 @@ class Search extends Component
             ->where('user_id', $this->userId)
             ->where('is_active', true)
             ->where('initial_factory', false)
-            ->when(!empty($this->filterDestinations), function ($query) {
-                $query->whereHas('destinations', function ($q) {
-                    $q->whereIn('trip_destination_id', $this->filterDestinations);
+            ->when(!empty($this->filterDestinations) || !empty($this->parentFilterDestinations), function ($query) {
+                $filters = $this->filterDestinations;
+                $parentFilters = $this->parentFilterDestinations;
+                foreach ($parentFilters as $parentFilterId) {
+                    $filters[] = $parentFilterId;
+                    $parentDestination = TripDestination::with('childDestinations')->whereId($parentFilterId)->first();
+                    $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
+                    $filters = array_unique($filters);
+                }
+
+                $query->whereHas('destinations', function ($q) use ($filters) {
+                    $q->whereIn('trip_destination_id', $filters);
                 });
             })
             ->when(!empty($this->filterActivities), function ($query) {
@@ -182,12 +198,7 @@ class Search extends Component
             ->paginate(config('travel-sass.search_per_page'));
     }
 
-    public function rendered()
-    {
-        $this->dispatch('contentChanged');
-    }
-
-    public function dehydrate()
+    public function rendered($view, $html)
     {
         $this->dispatch('contentChanged');
     }

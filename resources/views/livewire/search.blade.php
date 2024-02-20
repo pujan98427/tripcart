@@ -179,7 +179,7 @@
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
                                             <span class="inline-flex items-center">
-                                                <input wire:model.live="filterDestinations"
+                                                <input wire:model.live="parentFilterDestinations"
                                                        value="{{ $destination->id }}" class="hidden simple-checkbox"
                                                        type="checkbox" id="{{ $destination->slug }}" />
                                                 <label for="{{ $destination->slug }}"
@@ -191,14 +191,8 @@
                                                     </label>
                                                 </div>
                                                 <span class="text-base-50">
-                                            @if ($destination->trips_count === 0)
-                                                        {{ $destination->childDestinations->sum('trips_count') }}
-                                                    @else
-                                                        {{ ($destination->trips_count -
-                                                        $destination->childDestinations->sum('trips_count')) +
-                                                        $destination->childDestinations->sum('trips_count') }}
-                                                    @endif
-                                        </span>
+                                                    {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}
+                                                </span>
                                             </div>
                                             @if (isset($destination->childDestinations))
                                                 @foreach ($destination->childDestinations as $childDestination)
@@ -891,7 +885,7 @@
         // window.addEventListener('load', function() {
         document.addEventListener('contentChanged', () => {
             document.querySelectorAll('.slider').forEach(function(sliderContainer) {
-                const glider = new Glider(sliderContainer, {
+                new Glider(sliderContainer, {
                     slidesToShow: 1,
                     loop: true,
                     slidesToScroll: 1,
