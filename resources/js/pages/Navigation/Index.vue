@@ -81,7 +81,12 @@ onMounted(fetchMenu);
                                                     class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
-                                                        to="#"
+                                                        :to="{
+                                                            name: 'navigation-update',
+                                                            params: {
+                                                                slug: navigation.slug,
+                                                            },
+                                                        }"
                                                         class="underline-offset-4 text-sm font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
                                                     >
                                                         {{ navigation.name }}
@@ -97,7 +102,7 @@ onMounted(fetchMenu);
                                         </template>
                                         <tr
                                             v-else
-                                            class="bg-base-150 rounded-2xl border-b border-light border-b-0"
+                                            class="bg-base-150 rounded-2xl border-light border-b-0"
                                         >
                                             <td
                                                 class="px-6 py-4 text-sm text-center"
