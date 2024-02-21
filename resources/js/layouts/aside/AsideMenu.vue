@@ -99,7 +99,7 @@ const model = shallowRef([
             {
                 label: "Navigation",
                 icon: NavigationSvg,
-                to: "/navigation",
+                to: "/navigations",
             },
             {
                 label: "Trip Detail",

@@ -19,7 +19,7 @@ const toast = createToaster();
 
 function fetchMenu(): void {
     axios
-        .get("/api/v1/navigation")
+        .get("/api/v1/navigations")
         .then((response: AxiosResponse) => {
             navigations.value = response.data.data;
         })

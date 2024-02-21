@@ -89,7 +89,7 @@ let routes = [
         },
     },
     {
-        path: "/navigation",
+        path: "/navigations",
         name: "navigation",
         component: importPageFromDir("Navigation", "Index"),
         meta: {
@@ -98,7 +98,7 @@ let routes = [
         },
     },
     {
-        path: "/navigation/create",
+        path: "/navigations/create",
         name: "navigation-create",
         component: importPageFromDir("Navigation", "Create"),
         meta: {

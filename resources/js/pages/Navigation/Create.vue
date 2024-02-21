@@ -33,7 +33,7 @@ const router = useRouter();
 
 function fetchAvailableMenuItems(): void {
     axios
-        .get("/api/v1/navigation/lists")
+        .get("/api/v1/navigations/lists")
         .then((response: AxiosResponse) => {
             availableMenuItem.value = response.data;
         })
@@ -127,7 +127,7 @@ const menuError = ref({});
 
 function storeMenu(): void {
     axios
-        .post("/api/v1/navigation", {
+        .post("/api/v1/navigations", {
             name: menuTitle.value,
             items: menuItems.value,
         })
