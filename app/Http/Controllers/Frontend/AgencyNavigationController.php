@@ -28,7 +28,7 @@ class AgencyNavigationController extends Controller
                 'agency_id' => auth()->user()->agency->id,
                 'title' => $request->name,
                 'slug' => Str::slug($request->name),
-                'preview_items' => implode(' ', array_column($request->items, 'name')),
+                'preview_items' => implode(', ', array_column($request->items, 'name')),
                 'menu_items' => $request->items
             ]);
         } catch (\Exception $e) {
