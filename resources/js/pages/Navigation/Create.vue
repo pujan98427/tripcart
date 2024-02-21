@@ -15,6 +15,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
+import { useRouter } from "vue-router";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
@@ -28,6 +29,7 @@ interface AvailableMenuItems {
 
 const availableMenuItem = ref<Array<AvailableMenuItems>>([]);
 const toast = createToaster();
+const router = useRouter();
 
 function fetchAvailableMenuItems(): void {
     axios
@@ -131,6 +133,9 @@ function storeMenu(): void {
         })
         .then((response: AxiosResponse) => {
             toast.success("Menu saved successfully");
+            router.push({
+                name: "navigation",
+            });
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {
