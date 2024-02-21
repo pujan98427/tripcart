@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
+use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
 use App\Response\ApiResponse;
 use App\Services\AgencyNavigationLinksService;
@@ -36,6 +37,33 @@ class AgencyNavigationController extends Controller
         }
 
         return response()->json([], 201);
+    }
+
+    public function show(string $slug)
+    {
+        $menu = AgencyNavigation::where('slug', $slug)
+            ->where('agency_id', auth()->user()->agency->id)
+            ->first(['title', 'menu_items']);
+
+        return new ShowResource($menu);
+    }
+
+    public function update(string $slug, StoreAgencyNavigationRequest $request)
+    {
+        try {
+            $navigation = AgencyNavigation::where('slug', $slug)
+                ->where('agency_id', auth()->user()->agency->id)
+                ->first();
+
+            $navigation->title = $request->name;
+            $navigation->preview_items = implode(', ', array_column($request->items, 'name'));
+            $navigation->menu_items = $request->items;
+            $navigation->save();
+
+            return response()->json([], 204);
+        } catch (\Exception $e) {
+            return response()->json([], 400);
+        }
     }
 
     public function navigation()

@@ -107,6 +107,15 @@ let routes = [
         },
     },
     {
+        path: "/navigations/edit/:slug",
+        name: "navigation-update",
+        component: importPageFromDir("Navigation", "Edit"),
+        meta: {
+            title: "Navigation",
+            auth: true,
+        },
+    },
+    {
         path: "/integration/configure/:paymentGatewayType",
         name: "payment-gateways-configure",
         component: importPageFromDir("PaymentGateway", "Configure"),
