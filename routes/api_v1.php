@@ -50,6 +50,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
 
+    Route::get('navigation/lists', [AgencyNavigationController::class, 'navigation']);
     Route::delete('navigation/{slug}/particular/{id}', [AgencyNavigationController::class, 'particular']);
     Route::apiResource('navigation', AgencyNavigationController::class);
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
