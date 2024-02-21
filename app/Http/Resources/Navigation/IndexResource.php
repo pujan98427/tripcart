@@ -16,7 +16,7 @@ class IndexResource extends JsonResource
     {
         return [
             'slug' => $this->slug,
-            'name' => $this->name,
+            'name' => $this->title,
             'links' => $this->preview_items
         ];
     }
