@@ -12,6 +12,7 @@ import Button from "@/components/Button.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 
@@ -119,6 +120,36 @@ function updateMenuItem(index: number | string): void {
 
     toggleMenuEntry.value = true;
 }
+
+const menuError = ref({});
+
+function storeMenu(): void {
+    axios
+        .post("/api/v1/navigation", {
+            name: menuTitle.value,
+            items: menuItems.value,
+        })
+        .then((response: AxiosResponse) => {
+            toast.success("Menu saved successfully");
+        })
+        .catch((error: AxiosError) => {
+            if (error.response.status === 422) {
+                // @ts-expect-error
+                menuError.value = error.response.data.errors;
+            }
+            toast.error("Unable to store menu.");
+        });
+}
+
+function errorMessage(
+    index: number | string,
+    field: string,
+): Array<string | null> {
+    if (menuError.value[`items.${index}.${field}`]) {
+        return menuError.value[`items.${index}.${field}`];
+    }
+    return [];
+}
 </script>
 
 <template>
@@ -138,24 +169,27 @@ function updateMenuItem(index: number | string): void {
                         </router-link>
                     </h2>
                     <div class="border-b border-base-20 my-6"></div>
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-100"
-                                >Title</label
+                    <div>
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[200px] inline-flex items-center gap-1.5"
                             >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                    >Title</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <Input
+                                    type="string"
+                                    placeholder="Main Menu"
+                                    class="w-full"
+                                    v-model="menuTitle"
+                                />
+                            </div>
                         </div>
-                        <div class="flex-1">
-                            <Input
-                                type="string"
-                                placeholder="Main Menu"
-                                class="w-full"
-                                v-model="menuTitle"
-                            />
-                        </div>
+                        <ValidationError :errors="menuError?.name ?? []" />
                     </div>
                     <div class="border-b border-base-20 my-6"></div>
                     <div class="max-w-[860px] ml-auto">
@@ -201,6 +235,22 @@ function updateMenuItem(index: number | string): void {
                                                     </span>
                                                     {{ item.name }}</span
                                                 >
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'name',
+                                                        )
+                                                    "
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        errorMessage(
+                                                            index,
+                                                            'link',
+                                                        )
+                                                    "
+                                                />
                                             </td>
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap text-right"
@@ -271,7 +321,9 @@ function updateMenuItem(index: number | string): void {
                         </ButtonOutline>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button type="submit" class="px-6 py-2"> Save</Button>
+                    <Button class="px-6 py-2" @button-clicked="storeMenu"
+                        >Save</Button
+                    >
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">

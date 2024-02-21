@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
 use App\Models\AgencyNavigation;
+use App\Response\ApiResponse;
 use App\Services\AgencyNavigationLinksService;
 use Illuminate\Http\Request;
+use Illuminate\support\Str;
 
 class AgencyNavigationController extends Controller
 {
@@ -16,6 +19,23 @@ class AgencyNavigationController extends Controller
             ->get();
 
         return IndexResource::collection($navigations);
+    }
+
+    public function store(StoreAgencyNavigationRequest $request)
+    {
+        try {
+            AgencyNavigation::create([
+                'agency_id' => auth()->user()->agency->id,
+                'title' => $request->name,
+                'slug' => Str::slug($request->name),
+                'preview_items' => implode(' ', array_column($request->items, 'name')),
+                'menu_items' => $request->items
+            ]);
+        } catch (\Exception $e) {
+            return ApiResponse::error(message: 'Error while storing menu item.', statusCode: 400);
+        }
+
+        return response()->json([], 201);
     }
 
     public function navigation()
