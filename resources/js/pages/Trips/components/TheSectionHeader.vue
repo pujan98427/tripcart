@@ -81,7 +81,7 @@ function toggleHandler(index) {
                 @click.prevent="toggleSeoModal">
                 <span>
                     <RankSvg />
-                </span> 32 / 100
+                </span> SEO
             </button>
             <ButtonOutlinePrimary classes="py-[6px] px-6" @button-clicked="savedAsDraft" :disabled="!useTrip.isTripSaved">
                 Draft
