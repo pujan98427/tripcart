@@ -16,6 +16,7 @@ class TripSingleResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
             'duration_value_day' => $this->duration_value_day,
@@ -34,16 +35,23 @@ class TripSingleResource extends JsonResource
                 ];
             }),
             'video_url' => $this->video_url ?? null,
-            'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
+            'description' => $this->description ? json_decode(
+                $this->description,
+                false,
+                512,
+                JSON_THROW_ON_ERROR
+            ) : null,
             'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
             'other_info' => $this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
-            'selectedImages' => $this->galleries ? $this->galleries()->get()->map((function ($image) {
-                return [
-                    'id' => $image->id,
-                    'path' => GalleryService::getFullImagePath($image->image)
-                ];
-            })) : null,
+            'selectedImages' => $this->galleries ? $this->galleries()->get()->map(
+                (function ($image) {
+                    return [
+                        'id' => $image->id,
+                        'path' => GalleryService::getFullImagePath($image->image)
+                    ];
+                })
+            ) : null,
             'bufferTime' => $this->bufferTimeGenerator()
         ];
     }

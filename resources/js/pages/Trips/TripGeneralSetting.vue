@@ -1,37 +1,37 @@
-<script setup lang="ts">
-import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
-import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
-import Editor from "@/components/Editor.vue";
-import Input from "@/components/Input.vue";
-import Modal from "@/components/Modal.vue";
-import SelectField from "@/components/SelectField.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
-import { useTripStore } from "@/store/useTripStore";
-import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
-import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import { createToaster } from "@/toast";
-import Slider from "@vueform/slider";
-import VSelect from "vue-select";
-import "@vueform/slider/themes/default.css";
-import { useDebounceFn } from "@vueuse/core";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import "vue-select/dist/vue-select.css";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import useImageModal from "@/composables/useImageModal.js";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+<script lang="ts" setup>
+import Button from '@/components/Button.vue';
+import ButtonOutline from '@/components/ButtonOutline.vue';
+import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
+import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
+import DifficultyCreateModal from '@/components/Difficulty/CreateModal.vue';
+import Editor from '@/components/Editor.vue';
+import Input from '@/components/Input.vue';
+import Modal from '@/components/Modal.vue';
+import SelectField from '@/components/SelectField.vue';
+import ValidationError from '@/components/ValidationError.vue';
+import { useAuthStore } from '@/store/useAuthStore.js';
+import { useTripStore } from '@/store/useTripStore';
+import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import ChevronFatDownSvg from '@/svgs/ChevronFatDownSvg.vue';
+import CrossSvg from '@/svgs/CrossSvg.vue';
+import FatCrossSvg from '@/svgs/FatCrossSvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import LinkSvg from '@/svgs/LinkSvg.vue';
+import UploadSvg from '@/svgs/UploadSvg.vue';
+import { createToaster } from '@/toast';
+import Slider from '@vueform/slider';
+import VSelect from 'vue-select';
+import '@vueform/slider/themes/default.css';
+import { useDebounceFn } from '@vueuse/core';
+import axios, { AxiosError, AxiosResponse } from 'axios';
+import { storeToRefs } from 'pinia';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import 'vue-select/dist/vue-select.css';
+import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
+import useImageModal from '@/composables/useImageModal.js';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
+import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -67,11 +67,11 @@ const {
     previewImages,
     removeUploadedImage,
     uploadInGallery,
-    imageDrop,
+    imageDrop
 } = useGalleryFunctions();
 
 onMounted(() => {
-    if (route.name === "trips-edit") {
+    if (route.name === 'trips-edit') {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
         fetchTripData();
@@ -88,7 +88,7 @@ onMounted(() => {
     fetchSeo();
     tripStore.fetchCategories(true);
     getGalleryImages();
-    window.addEventListener("click", emitAfterClickOutside, false);
+    window.addEventListener('click', emitAfterClickOutside, false);
 });
 
 interface createDestinationInterface {
@@ -140,24 +140,24 @@ const validationErrors = ref<ValidationErrorsInterface>({
     description: [],
     activities: [],
     video_url: [],
-    images: [],
+    images: []
 });
 
 const destinationFormData = ref<createDestinationInterface>({
-    name: "",
-    parent_id: "",
+    name: '',
+    parent_id: ''
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
-    name: [],
+    name: []
 });
 
 const activityFormData = ref<createActivityInterface>({
-    name: "",
+    name: ''
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
-    name: [],
+    name: []
 });
 
 const fetchTripData = () => {
@@ -168,40 +168,40 @@ const fetchTripData = () => {
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to fetch trip data");
+            toast.error('Unable to fetch trip data');
         });
 };
 
 const getDurations = () => {
     axios
-        .get("/api/v1/get-durations")
+        .get('/api/v1/get-durations')
         .then((response: AxiosResponse) => {
             duration.value = response.data.data.durations;
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to fetch durations");
+            toast.error('Unable to fetch durations');
         });
 };
 
 const getActivities = () => {
     axios
-        .get("/api/v1/get-trip-activities")
+        .get('/api/v1/get-trip-activities')
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to fetch activities");
+            toast.error('Unable to fetch activities');
         });
 };
 
 const getDifficultyLevels = () => {
     axios
-        .get("/api/v1/get-difficulty-level")
+        .get('/api/v1/get-difficulty-level')
         .then((response: AxiosResponse) => {
             difficultyLevelsData.value = response.data.data.difficulties;
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to fetch difficulty levels");
+            toast.error('Unable to fetch difficulty levels');
         });
 };
 const saveDifficulty = (difficulty) => {
@@ -210,7 +210,7 @@ const saveDifficulty = (difficulty) => {
 };
 const getParentAndChildDestinations = (): void => {
     axios
-        .get("/api/v1/trip/get-parent-and-child-destinations")
+        .get('/api/v1/trip/get-parent-and-child-destinations')
         .then((response) => {
             savedDestinations.value = response.data;
         })
@@ -221,14 +221,14 @@ const getParentAndChildDestinations = (): void => {
 
 function createInitialTrip(): void {
     axios
-        .get("/api/v1/trip/default")
+        .get('/api/v1/trip/default')
         .then((response: AxiosResponse) => {
             // @ts-expect-error
             showDescription.value = true;
             tripStore.setOldSlug(response.data.trip.slug);
         })
         .catch((error: AxiosError) => {
-            toast.error("Unable to create trip");
+            toast.error('Unable to create trip');
         });
 }
 
@@ -236,7 +236,7 @@ function createInitialTrip(): void {
  * Emit after save
  */
 const emits = defineEmits<{
-    (event: "saved", menu: string): void;
+    (event: 'saved', menu: string): void;
 }>();
 
 const resetValidationErrors = () => {
@@ -250,48 +250,48 @@ const resetValidationErrors = () => {
         description: [],
         activities: [],
         video_url: [],
-        images: [],
+        images: []
     };
 };
 
 const updateTrip = (): void => {
     resetValidationErrors();
     const form = new FormData();
-    form.append("_method", "PUT");
-    form.append("name", generalTrip.value.name);
-    form.append("slug", generalTrip.value.slug);
-    form.append("duration_type", generalTrip.value.duration_type);
-    form.append("duration_value_day", generalTrip.value.duration_value_day);
-    form.append("description", JSON.stringify(generalTrip.value.description));
-    form.append("video_url", generalTrip.value.video_url ?? "");
+    form.append('_method', 'PUT');
+    form.append('name', generalTrip.value.name);
+    form.append('slug', generalTrip.value.slug);
+    form.append('duration_type', generalTrip.value.duration_type);
+    form.append('duration_value_day', generalTrip.value.duration_value_day);
+    form.append('description', JSON.stringify(generalTrip.value.description));
+    form.append('video_url', generalTrip.value.video_url ?? '');
     form.append(
-        "difficulty_level",
+        'difficulty_level',
         generalTrip.value.difficulty_level
             ? generalTrip.value.difficulty_level.slug
-            : null,
+            : null
     );
-    form.append("activities", JSON.stringify(generalTrip.value.activities));
-    form.append("destinations", generalTrip.value.destinations);
-    form.append("is_active", generalTrip.value.is_active ? "1" : "0");
-    form.append("age_range", JSON.stringify(generalTrip.value.age_range));
+    form.append('activities', JSON.stringify(generalTrip.value.activities));
+    form.append('destinations', generalTrip.value.destinations);
+    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
+    form.append('age_range', JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
         form.append(
-            "gallery_ids",
+            'gallery_ids',
             JSON.stringify(
-                generalTrip.value.selectedImages.map((image) => image.id),
-            ),
+                generalTrip.value.selectedImages.map((image) => image.id)
+            )
         );
     }
 
     axios({
-        method: "POST",
+        method: 'POST',
         url: `/api/v1/trips/${tripStore.getOldSlug}`,
-        data: form,
+        data: form
     })
         .then((response: AxiosResponse) => {
             const message = tripStore.isInitialTrip
-                ? "Created successfully"
-                : "Updated successfully";
+                ? 'Created successfully'
+                : 'Updated successfully';
 
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
@@ -299,7 +299,7 @@ const updateTrip = (): void => {
 
             resetValidationErrors();
             toast.success(message);
-            emits("saved", "ItinerarySetting");
+            emits('saved', 'ItinerarySetting');
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {
@@ -307,8 +307,8 @@ const updateTrip = (): void => {
                 validationErrors.value = error.response?.data?.errors;
             }
             const errorMessage = tripStore.isInitialTrip
-                ? "Unable to create trip"
-                : "Unable to update trip";
+                ? 'Unable to create trip'
+                : 'Unable to update trip';
             toast.error(errorMessage);
         });
 };
@@ -321,8 +321,8 @@ function generateSlug(name: string): string {
     return name
         .trim()
         .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+        .replace(/\s+/g, '-')
+        .replace(/[^a-z0-9-]/g, '');
 }
 
 const debouncedSlugGenerator = useDebounceFn(
@@ -333,7 +333,7 @@ const debouncedSlugGenerator = useDebounceFn(
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
-    { maxWait: 1000 },
+    { maxWait: 1000 }
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -349,12 +349,12 @@ const uploadInGalleryGeneralTrip = () => {
         .then((response) => {
             getGalleryImages();
             validationErrors.value.images = [];
-            toast.success("Image uploaded successfully");
+            toast.success('Image uploaded successfully');
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
             ErrorModal.value = true;
-            toast.error("Unable to upload images");
+            toast.error('Unable to upload images');
         });
 };
 
@@ -376,7 +376,7 @@ const updateSelectedImages = (image): void => {
     ) {
         generalTrip.value.selectedImages =
             generalTrip.value.selectedImages.filter(
-                (sImg) => sImg.id !== imageId,
+                (sImg) => sImg.id !== imageId
             );
     } else {
         generalTrip.value.selectedImages.push(image);
@@ -385,7 +385,7 @@ const updateSelectedImages = (image): void => {
 
 const fetchParentDestinations = () => {
     axios
-        .get("/api/v1/trip/get-parent-destinations")
+        .get('/api/v1/trip/get-parent-destinations')
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations;
         })
@@ -402,34 +402,35 @@ const removeImage = (index) => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get('/api/v1/get-seo')
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {});
+        .catch((error) => {
+        });
 };
 
 const createDestination = (): void => {
     const form = new FormData();
-    form.append("name", destinationFormData.value.name);
-    form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
+    form.append('name', destinationFormData.value.name);
+    form.append('parent_id', destinationFormData.value.parent_id.label ?? '');
 
     axios({
-        method: "POST",
-        url: "/api/v1/trip/destinations",
+        method: 'POST',
+        url: '/api/v1/trip/destinations',
         data: form,
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { 'Content-Type': 'multipart/form-data' }
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
             destinationFormData.value = {
-                name: "",
-                parent_id: "",
+                name: '',
+                parent_id: ''
             };
             getParentAndChildDestinations();
             fetchParentDestinations();
             generalTrip.value.destinations.push(response.data.data.label);
-            toast.success("Created successfully");
+            toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -439,20 +440,20 @@ const createDestination = (): void => {
 
 const createActivity = (): void => {
     const form = new FormData();
-    form.append("name", activityFormData.value.name);
+    form.append('name', activityFormData.value.name);
 
     axios({
-        method: "POST",
-        url: "/api/v1/trip/activities",
+        method: 'POST',
+        url: '/api/v1/trip/activities',
         data: form,
-        headers: { "Content-Type": "multipart/form-data" },
+        headers: { 'Content-Type': 'multipart/form-data' }
     })
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
             activitiesData.value.push(response.data.data);
             generalTrip.value.activities.push(response.data.data);
-            toast.success("Created successfully");
+            toast.success('Created successfully');
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -492,7 +493,7 @@ const toggleImageModalGeneral = (): void => {
 };
 
 function closeModal() {
-    document.body.classList.remove("overflow-hidden");
+    document.body.classList.remove('overflow-hidden');
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
@@ -501,15 +502,15 @@ function closeModal() {
 
 const emitAfterClickOutside = (event) => {
     if (
-        !event.target.closest(".select-dropdown") &&
-        !event.target.closest(".destinationInput")
+        !event.target.closest('.select-dropdown') &&
+        !event.target.closest('.destinationInput')
     ) {
         showDropdown.value = false;
     }
 };
 
 onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
+    window.removeEventListener('click', emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
     generalTrip.value.description = note;
@@ -520,7 +521,7 @@ function updateSlugDirectly(slug: string): void {
 }
 
 function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
+    document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
 </script>
@@ -528,24 +529,24 @@ function closeModal2() {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header>General</the-section-header>
+            <the-section-header :page-id="generalTrip.id">General</the-section-header>
             <div class="border-b border-base-20 pt-4 mb-6"></div>
             <!-- field  -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
-                        for="email_address"
                         class="text-sm font-semibold text-base-100"
+                        for="email_address"
                     >
                         Section Title</label
                     >
                 </div>
                 <div class="flex-1">
                     <Input
-                        type="string"
-                        placeholder="Title goes here..."
                         v-model="generalTrip.name"
                         class="w-full"
+                        placeholder="Title goes here..."
+                        type="string"
                     />
                     <ValidationError :errors="validationErrors.name" />
                 </div>
@@ -554,33 +555,33 @@ function closeModal2() {
             <div class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
-                        for="email_address"
                         class="text-sm font-semibold text-base-100"
-                        >URL</label
+                        for="email_address"
+                    >URL</label
                     >
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center">
                         <Input
-                            type="url"
-                            class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                             :value="`https://${domain}.${redirectUrl}/${
                                 seoData.trip ?? ''
                             }`"
+                            class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                             readonly
+                            type="url"
                         />
                         <Input
-                            type="text"
-                            class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                             :value="`${generalTrip.slug}/`"
+                            class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                             placeholder="add-trip-slug"
+                            type="text"
                             @change="updateSlugDirectly($event.target.value)"
                         />
                         <a
-                            class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                             :href="`https://${domain}.${redirectUrl}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"
+                            class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                             target="_blank"
                         >
                             <LinkSvg />
@@ -597,28 +598,28 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Duration</label
+                                for="email_address"
+                            >Duration</label
                             >
                         </div>
                         <div class="">
                             <div class="flex items-center gap-1.5">
                                 <div class="">
                                     <Input
-                                        type="text"
-                                        class="max-w-[100px]"
                                         v-model="generalTrip.duration_value_day"
+                                        class="max-w-[100px]"
+                                        type="text"
                                     />
                                 </div>
 
                                 <div class="">
                                     <SelectField
-                                        :lists="duration"
-                                        valueKey="slug"
-                                        nameKey="title"
                                         v-model="generalTrip.duration_type"
+                                        :lists="duration"
                                         class="min-w-[100px] w-full"
+                                        nameKey="title"
+                                        valueKey="slug"
                                     />
                                     <ValidationError
                                         :errors="validationErrors.duration_type"
@@ -638,28 +639,28 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Age Range</label
+                                for="email_address"
+                            >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
                             <Input
-                                type="number"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
-                                :inputPadding="true"
                                 v-model="generalTrip.age_range[0]"
+                                :inputPadding="true"
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
+                                type="number"
                             />
                             <Slider
                                 id="title-size"
-                                :tooltips="false"
                                 v-model="generalTrip.age_range"
+                                :tooltips="false"
                             ></Slider>
                             <Input
-                                type="number"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                :inputPadding="true"
                                 v-model="generalTrip.age_range[1]"
+                                :inputPadding="true"
+                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
+                                type="number"
                             />
                         </div>
                     </div>
@@ -672,21 +673,21 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Destination</label
+                                for="email_address"
+                            >Destination</label
                             >
                         </div>
                         <div class="flex-1 relative">
                             <button
-                                type="button"
-                                @click="toggleDropdown"
-                                class="w-full border border-base-30 destinationInput rounded text-left customFocus"
                                 :class="
                                     generalTrip.destinations.length <= 0
                                         ? 'px-3 py-[11px]'
                                         : 'px-1 py-[5px]'
                                 "
+                                class="w-full border border-base-30 destinationInput rounded text-left customFocus"
+                                type="button"
+                                @click="toggleDropdown"
                             >
                                 <p
                                     v-if="generalTrip.destinations.length <= 0"
@@ -696,22 +697,22 @@ function closeModal2() {
                                 </p>
                                 <p v-else class="">
                                     <span
-                                        class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[3px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
+                                        class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[3px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
-                                        >{{ destination }}
+                                    >{{ destination }}
                                         <FatCrossSvg
                                             class="scale-[0.8] text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
                                     </span>
                                 </p>
                                 <span
-                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
                                     :class="
                                         showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
+                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
                                 >
                                     <ChevronFatDownSvg />
                                 </span>
@@ -722,27 +723,27 @@ function closeModal2() {
                                 class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]"
                             >
                                 <div
-                                    class=""
                                     v-for="destination in savedDestinations"
+                                    class=""
                                 >
                                     <div
-                                        class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
                                         :class="
                                             destination.child_destinations
                                                 .length > 0
                                                 ? 'border-b border-base-20'
                                                 : ''
                                         "
+                                        class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
                                     >
                                         <span class="inline-flex items-center">
                                             <input
-                                                class="hidden simple-checkbox2"
-                                                type="checkbox"
+                                                :id="destination.slug"
                                                 v-model="
                                                     generalTrip.destinations
                                                 "
                                                 :value="destination.name"
-                                                :id="destination.slug"
+                                                class="hidden simple-checkbox2"
+                                                type="checkbox"
                                             />
                                             <label
                                                 :for="destination.slug"
@@ -758,22 +759,22 @@ function closeModal2() {
                                     </div>
 
                                     <div
-                                        class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md"
+                                        v-for="child in destination.child_destinations"
                                         v-if="
                                             destination.child_destinations
                                                 .length > 0
                                         "
-                                        v-for="child in destination.child_destinations"
+                                        class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md"
                                     >
                                         <span class="flex items-center">
                                             <input
-                                                class="hidden simple-checkbox2"
-                                                type="checkbox"
+                                                :id="child.slug"
                                                 v-model="
                                                     generalTrip.destinations
                                                 "
                                                 :value="child.name"
-                                                :id="child.slug"
+                                                class="hidden simple-checkbox2"
+                                                type="checkbox"
                                             />
                                             <label
                                                 :for="child.slug"
@@ -792,8 +793,8 @@ function closeModal2() {
                                     class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                 >
                                     <button
-                                        type="button"
                                         class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                        type="button"
                                         @click="toggleDestinationModal"
                                     >
                                         Add New Destination
@@ -809,20 +810,20 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Activities</label
+                                for="email_address"
+                            >Activities</label
                             >
                         </div>
                         <div class="flex-1">
                             <v-select
-                                class="w-full"
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
+                                class="w-full"
                                 clearable
-                                selectOnTab
                                 multiple
                                 placeholder="select trip activities"
+                                selectOnTab
                             >
                                 <template v-slot:no-options>
                                     <span></span>
@@ -832,8 +833,8 @@ function closeModal2() {
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                     >
                                         <button
-                                            type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            type="button"
                                             @click="toggleActivityModal"
                                         >
                                             Add New Activity
@@ -852,19 +853,19 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
-                                >Difficulty Level</label
+                                for="email_address"
+                            >Difficulty Level</label
                             >
                         </div>
                         <div class="flex-1">
                             <v-select
-                                class="w-full"
                                 v-model="generalTrip.difficulty_level"
                                 :options="difficultyLevelsData"
+                                class="w-full"
                                 clearable
-                                selectOnTab
                                 placeholder="Select difficulty level"
+                                selectOnTab
                             >
                                 <template v-slot:no-options>
                                     <span></span>
@@ -874,8 +875,8 @@ function closeModal2() {
                                         class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full"
                                     >
                                         <button
-                                            type="button"
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            type="button"
                                             @click="toggleDifficultyModal"
                                         >
                                             Add New Difficulty Level
@@ -894,18 +895,18 @@ function closeModal2() {
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
+                                for="email_address"
                             >
                                 Video URL</label
                             >
                         </div>
                         <div class="flex-1">
                             <Input
-                                type="url"
-                                placeholder="Paste your link here..."
                                 v-model="generalTrip.video_url"
                                 class="w-full"
+                                placeholder="Paste your link here..."
+                                type="url"
                             />
                             <ValidationError
                                 :errors="validationErrors.video_url"
@@ -921,8 +922,8 @@ function closeModal2() {
                             class="basis-[165px] inline-flex items-center gap-1.5"
                         >
                             <label
-                                for="email_address"
                                 class="text-sm font-semibold text-base-100"
+                                for="email_address"
                             >
                                 Add Gallery</label
                             >
@@ -942,17 +943,17 @@ function closeModal2() {
                                 </span>
                                 <p class="text-sm">
                                     <span class="font-semibold text-primary-100"
-                                        >Open Image Gallery</span
+                                    >Open Image Gallery</span
                                     >
                                 </p>
                             </div>
                         </div>
                         <div
-                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
                             v-if="
                                 generalTrip.selectedImages &&
                                 generalTrip.selectedImages.length > 0
                             "
+                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
                         >
                             <div
                                 v-for="(
@@ -962,13 +963,13 @@ function closeModal2() {
                                 class="w-[82px] h-[58px] mx-auto group relative"
                             >
                                 <img
-                                    class="rounded-md w-full h-full object-cover"
                                     :src="selectedImage.path"
+                                    class="rounded-md w-full h-full object-cover"
                                 />
                                 <button
+                                    class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                     type="button"
                                     @click="() => removeSelectedImage(index)"
-                                    class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                 >
                                     <DeleteSvg />
                                 </button>
@@ -981,16 +982,16 @@ function closeModal2() {
 
         <div class="mt-6">
             <label
-                for="email_address"
                 class="text-sm font-semibold text-base-100 block"
+                for="email_address"
             >
                 Description</label
             >
         </div>
 
         <div
-            class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]"
             v-if="showDescription"
+            class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]"
         >
             <Editor
                 :note="generalTrip.description"
@@ -1000,16 +1001,16 @@ function closeModal2() {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button classes="py-[7px] px-6 inline-flex mt-8" button-type="submit">
+        <Button button-type="submit" classes="py-[7px] px-6 inline-flex mt-8">
             Save & Continue
         </Button>
     </form>
 
     <Modal
         v-if="newDestinationModal"
+        :max-height="'max-height-auto'"
         :overflow-true="'overflow-y-hidden'"
         title="Add New Destinations"
-        :max-height="'max-height-auto'"
         @closeModal="closeModal"
     >
         <form @submit.prevent="createDestination">
@@ -1019,18 +1020,18 @@ function closeModal2() {
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label
-                            for="name"
                             class="text-sm font-semibold text-base-100"
+                            for="name"
                         >
                             Name</label
                         >
                     </div>
                     <div class="flex-1">
                         <Input
-                            type="text"
-                            placeholder="Enter Destination Name"
-                            class="w-full"
                             v-model="destinationFormData.name"
+                            class="w-full"
+                            placeholder="Enter Destination Name"
+                            type="text"
                         />
                     </div>
                 </div>
@@ -1039,20 +1040,20 @@ function closeModal2() {
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label
-                            for="parent_dest"
                             class="text-sm font-semibold text-base-100"
+                            for="parent_dest"
                         >
                             Select Parent</label
                         >
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
                         <v-select
-                            class="w-full"
                             v-model="destinationFormData.parent_id"
                             :options="parentDestinations"
+                            class="w-full"
                             clearable
-                            selectOnTab
                             placeholder="Select Parent Destination"
+                            selectOnTab
                         >
                             <template v-slot:no-options>
                                 <span></span>
@@ -1062,7 +1063,7 @@ function closeModal2() {
                 </div>
 
                 <div class="">
-                    <Button type="submit" class="px-6 py-2"> Add</Button>
+                    <Button class="px-6 py-2" type="submit"> Add</Button>
                 </div>
             </div>
         </form>
@@ -1072,8 +1073,8 @@ function closeModal2() {
 
     <Modal
         v-if="newActivityModal"
-        title="Add New Activity"
         :max-height="'max-height-auto'"
+        title="Add New Activity"
         @closeModal="closeModal"
     >
         <form @submit.prevent="createActivity">
@@ -1083,18 +1084,18 @@ function closeModal2() {
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label
-                            for="email_address"
                             class="text-sm font-semibold text-base-100"
+                            for="email_address"
                         >
                             Name</label
                         >
                     </div>
                     <div class="flex-1">
                         <Input
-                            type="text"
-                            placeholder="Enter Activity Name"
-                            class="w-full"
                             v-model="activityFormData.name"
+                            class="w-full"
+                            placeholder="Enter Activity Name"
+                            type="text"
                         />
                         <ValidationError
                             :errors="activityValidationErrors.name"
@@ -1103,7 +1104,7 @@ function closeModal2() {
                 </div>
 
                 <div class="flex gap-4">
-                    <Button type="submit" class="px-6 py-2"> Add</Button>
+                    <Button class="px-6 py-2" type="submit"> Add</Button>
                 </div>
             </div>
         </form>
@@ -1111,9 +1112,9 @@ function closeModal2() {
     <!-- Difficulty Modal -->
     <Modal
         v-if="newDifficultyModal"
-        title="Add New Difficulty"
-        :overflow-true="'overflow-y-hidden'"
         :max-height="'max-height-auto'"
+        :overflow-true="'overflow-y-hidden'"
+        title="Add New Difficulty"
         @close-modal="closeModal"
     >
         <DifficultyCreateModal
@@ -1126,8 +1127,8 @@ function closeModal2() {
 
     <Modal
         v-if="imageModal"
-        title="Add image(s) to gallery"
         :max-height="'max-height-auto'"
+        title="Add image(s) to gallery"
         @closeModal="closeModal"
     >
         <form @submit.prevent="uploadInGalleryGeneralTrip">
@@ -1135,13 +1136,13 @@ function closeModal2() {
                 <div class="">
                     <div class="mt-4">
                         <input
-                            type="file"
-                            name="gallery-upload"
-                            ref="fileInput"
                             id="gallery-upload"
+                            ref="fileInput"
                             accept="image/*"
-                            style="display: none"
                             multiple
+                            name="gallery-upload"
+                            style="display: none"
+                            type="file"
                             @change="previewImages"
                         />
 
@@ -1161,7 +1162,7 @@ function closeModal2() {
                                 </span>
                                 <p class="text-sm mt-3">
                                     <span class="font-semibold text-primary-100"
-                                        >Click to upload</span
+                                    >Click to upload</span
                                     >
                                     or drag and drop
                                 </p>
@@ -1181,11 +1182,11 @@ function closeModal2() {
                             >
                                 <div class="relative bg-base-20 rounded-lg">
                                     <button
+                                        class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                         type="button"
                                         @click="
                                             removeUploadedImageGeneral(index)
                                         "
-                                        class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                     >
                                         <DeleteSvg />
                                     </button>
@@ -1214,15 +1215,15 @@ function closeModal2() {
             </div>
 
             <Button
-                type="submit"
-                classes="py-[7px] px-6 mt-6"
                 v-if="imageUrls.length > 0"
+                classes="py-[7px] px-6 mt-6"
+                type="submit"
             >
                 Upload Image
             </Button>
             <div
-                class="border-t border-base-30 my-10"
                 v-if="imageUrls.length > 0"
+                class="border-t border-base-30 my-10"
             ></div>
         </form>
 
@@ -1239,10 +1240,7 @@ function closeModal2() {
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
                                     <input
-                                        type="checkbox"
-                                        class="hidden simple-checkbox1"
                                         :id="image.id"
-                                        :value="image"
                                         :checked="
                                             Array.isArray(
                                                 generalTrip.selectedImages,
@@ -1251,6 +1249,9 @@ function closeModal2() {
                                                 .map((img) => img.id)
                                                 .includes(image.id)
                                         "
+                                        :value="image"
+                                        class="hidden simple-checkbox1"
+                                        type="checkbox"
                                         @change="updateSelectedImages(image)"
                                     />
 
@@ -1272,8 +1273,8 @@ function closeModal2() {
                                     class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
                                 >
                                     <img
-                                        :src="image.path"
                                         :alt="key"
+                                        :src="image.path"
                                         class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                     />
                                 </div>
@@ -1287,10 +1288,10 @@ function closeModal2() {
     <template v-for="(errors, index, position) in validationErrors.images">
         <Modal
             v-if="ErrorModal"
+            :max-width="'max-w-[444px]'"
+            :maxHeight="'max-h-auto'"
             title=""
             @closeModal="closeModal2"
-            :maxHeight="'max-h-auto'"
-            :max-width="'max-w-[444px]'"
         >
             <div class="text-center">
                 <span
@@ -1299,7 +1300,7 @@ function closeModal2() {
                     <DeleteAlertSvg />
                 </span>
                 <ul class="mt-6 space-y-3 inline-block">
-                    <li class="" v-for="error in errors" :key="error">
+                    <li v-for="error in errors" :key="error" class="">
                         <span class="border-b font-medium border-alert-red">
                             -{{ error }}</span
                         >

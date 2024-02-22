@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Enums;
+
+use App\Models\Trip;
+use App\Models\TripActivity;
+use App\Models\TripDestination;
+
+enum PageSeoSettingType: string
+{
+    case TRIP = Trip::class;
+    case DESTINATION = TripDestination::class;
+    case ACTIVITY = TripActivity::class;
+}

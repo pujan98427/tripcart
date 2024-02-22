@@ -2,19 +2,19 @@
 
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
-use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
+use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -24,8 +24,7 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -151,6 +150,12 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('bookings', [BookingController::class, 'index']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
+
+
+    Route::prefix('page-seo-settings')->group(function () {
+        Route::get('{seoableId}/{seoableType}', [PageSeoSettingController::class, 'show']);
+        Route::post('/', [PageSeoSettingController::class, 'store']);
+    });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
