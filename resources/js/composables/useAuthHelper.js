@@ -8,13 +8,13 @@ export default function useAuthHelper() {
 
     const redirectIfAuthenticated = () => {
         if (!authStore.isVerified) {
-            router.push({
+            return router.push({
                 name: "verify-email",
             });
         }
 
         if (!authStore.isAgencyConfigured) {
-            router.push({
+            return router.push({
                 name: "agency-details",
             });
         }
@@ -24,7 +24,7 @@ export default function useAuthHelper() {
             authStore.isAgencyConfigured &&
             authStore.isAuthenticated
         ) {
-            router.push({
+            return router.push({
                 name: "dashboard",
             });
         }
