@@ -1,0 +1,101 @@
+<script setup lang="ts">
+
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import Button from "@/components/Button.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted, ref } from "vue";
+import VSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
+import { useAuthStore } from '@/store/useAuthStore';
+import { createToaster } from '@/toast';
+
+const toast = createToaster();
+const useAuth = useAuthStore();
+const currencies = ref([]);
+const savedCurrency = ref([]);
+const showSelect = ref(false);
+
+onMounted(() => {
+   setTimeout(() =>{
+    getCurrencies();
+   }, 2000);
+    getSavedCurrency();
+})
+
+const getSavedCurrency = () => {
+    axios
+        .get('/api/v1/saved-currency')
+        .then((response: AxiosResponse) => {
+            savedCurrency.value = response.data.data.currency;
+        })
+}
+
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            currencies.value = response.data;
+            if(savedCurrency.value != null){
+                currencies.value.map((data) => {
+                    if(data.symbol == savedCurrency.value){
+                        savedCurrency.value = data;
+                    }
+                })
+            }
+            showSelect.value = true;
+        })
+        .catch((error: AxiosError) => {
+        })
+}
+
+const saveCurrency = () => {
+    axios
+        .post('/api/v1/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+        })
+        .catch((error: AxiosError) => {
+            toast.error(error.response.data.message);
+        })
+}
+
+</script>
+
+<template>
+    <Layout>
+        <Header />
+        <main class="">
+            <AsideMenu />
+            <section class="pl-[298px]  ">
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <h1>Currency Setting Page</h1>
+
+                    <label for="currency" class="text-sm font-semibold text-base-100 block my-6">
+                        Select Currency
+                    </label>
+
+                    <form @submit.prevent="saveCurrency" v-if="showSelect">
+                        <v-select
+                            class="w-full"
+                            v-model="savedCurrency"
+                            :options="currencies"
+                            clearable
+                            selectOnTab
+                            placeholder="select currency"
+                        >
+                            <template v-slot:no-options>
+                            <span></span>
+                            </template>
+                        </v-select>
+
+                        <Button type="submit" classes="py-[7px] px-6 block mt-6">
+                            Save
+                        </Button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </Layout>
+</template>

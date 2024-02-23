@@ -90,32 +90,12 @@ class PaymentController extends Controller
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
+        $currency = $agency->currency;
+
         if ($paymentDetail) {
-            Notification::send(
-                $agency->user,
-                new AdminBookingDetails(
-                    $paymentDetail,
-                    $booking,
-                    $paymentProcessor->name,
-                    $endsOn,
-                    $trip,
-                    $travellerSumAmount,
-                    $extraServiceSumAmount
-                )
-            );
+            Notification::send($agency->user, new AdminBookingDetails($paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
             Notification::route('mail', $booking->travellers->first()->email)
-                ->notify(
-                    new ClientBookingDetails(
-                        $booking->travellers->first()->full_name,
-                        $paymentDetail,
-                        $booking,
-                        $paymentProcessor->name,
-                        $endsOn,
-                        $trip,
-                        $travellerSumAmount,
-                        $extraServiceSumAmount
-                    )
-                );
+                ->notify(new ClientBookingDetails($booking->travellers->first()->full_name,$paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
@@ -123,7 +103,8 @@ class PaymentController extends Controller
                 'endsOn' => $endsOn,
                 'trip' => $trip,
                 'travellerSum' => $travellerSumAmount,
-                'extraServiceSum' => $extraServiceSumAmount
+                'extraServiceSum' => $extraServiceSumAmount,
+                'currency' => $currency,
             ]);
         }
 

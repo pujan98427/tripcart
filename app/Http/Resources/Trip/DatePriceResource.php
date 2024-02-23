@@ -18,7 +18,7 @@ class DatePriceResource extends JsonResource
         return [
             'for' => $this->provisionPriceCategory(),
             'crossedPrice' => $this->crossed_price,
-            'sellingPrice' => (int)$this->selling_price,
+            'sellingPrice' => $this->selling_price,
             'sellingType' => $this->selling_type,
             'isSellingPriceChanged' => $this->has_group_discount,
             'discounts' => count($this->groupDiscounts) ? GroupDiscountResource::collection($this->groupDiscounts) : []

@@ -166,6 +166,14 @@ export default [
         },
     },
     {
+        path: '/trip/currency',
+        name: 'currency-setting',
+        component: importFromTrips('CurrencySetting'),
+        meta: {
+            title: 'Currency',
+        },
+    },
+    {
         path: '/trip/activities',
         name: 'activities-view',
         component: importFromTrips('Activities'),
@@ -217,6 +225,5 @@ export default [
             title: 'Media',
         },
     },
-  
-   
+
 ];

@@ -24,7 +24,7 @@
                         <livewire:trip-info :tripInfos="$tripInfos" />
 
                         <div class="lg:hidden mt-6 ">
-                            <livewire:trip-booking-widget :pricing="$pricing" />
+                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" />
                         </div>
                     </div>
 
@@ -60,7 +60,7 @@
 
                     @if($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
-                            <livewire:departure-availability :dates="$dates" />
+                            <livewire:departure-availability :dates="$dates" :currency="$currency" />
                         </section>
                     @endif
 
@@ -79,7 +79,7 @@
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
-                        <livewire:trip-booking-widget :pricing="$pricing" />
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency"/>
 
                     </div>
                 </div>

@@ -20,6 +20,7 @@ class TripFrontController extends Controller
         $domain = $request->route('account');
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
+        $currency = $agency->currency;
         $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
             // if (Cache::has($slug)) {
@@ -91,6 +92,7 @@ class TripFrontController extends Controller
                 'map' => $trip['map'],
                 'faqs' => $trip['faqs'],
                 'dates' => $trip['dates'],
+                'currency' => $currency,
             ]);
             }else{
                 return 404;

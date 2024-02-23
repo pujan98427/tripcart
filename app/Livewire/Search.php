@@ -54,6 +54,7 @@ class Search extends Component
 
     public $showAllActivityFilters = false;
     public $showAllActivityFiltersText = 'Show All';
+    public $currency = '';
 
     public function mount(): void
     {
@@ -61,7 +62,9 @@ class Search extends Component
             $this->account = Route::current()->parameter('account');
         }
 
-        $agency = Agency::with('user', 'user.seo')->where('domain', $this->account)->first();
+        $agency = Agency::with('user', 'user.Seo')->where('domain', $this->account)->first();
+        $this->currency = $agency->currency;
+      
         $this->userId = $agency->user->id;
         $this->seoTripSlug = $agency->user->seo->trip;
         $this->seoDestinationSlug = $agency->user->seo->destination;

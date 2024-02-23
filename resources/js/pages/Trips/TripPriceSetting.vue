@@ -19,11 +19,13 @@ import ValidationError from '@/components/ValidationError.vue';
 import TheDerivedGroupDiscount from '@/pages/Trips/components/TheDerivedGroupDiscount.vue';
 import { useRoute } from 'vue-router';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import { useAuthStore } from "@/store/useAuthStore.js";
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization('en', messages);
 const location = useRoute();
+const useAuth = useAuthStore();
 
 /**
  * Pricing
@@ -37,7 +39,7 @@ interface DiscountInterface {
 
 interface PricingInterface {
     for: string;
-    sellingPrice: number;
+    sellingPrice?: number;
     sellingType: 'per_person' | 'per_group';
     crossedPrice?: number;
     minPax: number;
@@ -90,6 +92,10 @@ function fetchPriceCategory(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
+            pricing.value.map((price) => {
+                price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
+                price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
+            })
             if (pricing.value.length < 1) {
                 populatePriceAndDiscount();
             }
@@ -124,6 +130,8 @@ function savePricing(): void {
         return;
     }
 
+    priceError.value = [];
+
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
@@ -131,11 +139,12 @@ function savePricing(): void {
             emits('saved', 'DateSetting');
         })
         .catch((error: AxiosError) => {
-            if(error.response.status == 422){
-                toast.error(error.response.data)
-            } else{
-                toast.error('Error while saving price');
-            }
+            priceError.value = error.response.data.errors;
+            pricing.value.map((price) => {
+                price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
+                price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
+            })
+            toast.error('Error while saving price');
         });
 }
 
@@ -221,6 +230,45 @@ function populateDiscountField(pricingIndex: number | string): void {
         amount: pricing.value[pricingIndex].sellingPrice,
     });
 }
+
+const changeSellingPriceInput = (showUnit = true, index) => {
+    if(showUnit){
+        if(!pricing.value[index].sellingPrice.includes(useAuth.user.currency)){
+            pricing.value[index].sellingPrice =  `${useAuth.user.currency ?? ''}${pricing.value[index].sellingPrice}`
+        }
+    } else{
+        if(pricing.value[index].sellingPrice.includes(useAuth.user.currency)){
+            pricing.value[index].sellingPrice =  pricing.value[index].sellingPrice.replace(useAuth.user.currency, '');
+        }
+    }
+}
+
+const changeCrossedPriceInput = (showUnit = true, index) => {
+    if(showUnit){
+        if(!pricing.value[index].crossedPrice.includes(useAuth.user.currency)){
+            pricing.value[index].crossedPrice =  `${useAuth.user.currency ?? ''}${pricing.value[index].crossedPrice}`
+        }
+    } else{
+        if(pricing.value[index].crossedPrice.includes(useAuth.user.currency)){
+            pricing.value[index].crossedPrice =  pricing.value[index].crossedPrice.replace(useAuth.user.currency, '');
+        }
+    }
+}
+
+/*
+* Error Message
+*/
+
+function errorMessage(
+    index: number | string,
+    field: string,
+): Array<string | null> {
+    if (priceError.value[`pricing.${index}.${field}`]) {
+        return priceError.value[`pricing.${index}.${field}`];
+    }
+    return [];
+}
+
 </script>
 
 <template>
@@ -257,34 +305,40 @@ function populateDiscountField(pricingIndex: number | string): void {
                                         >
                                     </div>
                                     <div
-                                        class="flex items-center gap-1.5 flex-1"
+                                        class="flex-1"
                                     >
-                                        <div class="w-full">
-                                            <Input
-                                                type="number"
-                                                placeholder="$ 250"
-                                                class="w-full"
-                                                min="1"
-                                                v-model.number="
-                                                    pricing[index].sellingPrice
-                                                "
-                                                v-optimistic
-                                            />
+                                        <div class="flex items-center gap-1.5 ">
+                                            <div class="w-full">
+                                                <Input
+                                                    type="text"
+                                                    @focusout="changeSellingPriceInput(true, index)"
+                                                    @focusin="changeSellingPriceInput(false, index)"
+                                                    placeholder="250"
+                                                    class="w-full"
+                                                    min="1"
+                                                    v-model="
+                                                        pricing[index].sellingPrice
+                                                    "
+                                                    v-optimistic
+                                                />
+                                            </div>
+                                            <div>
+                                                <SelectField
+                                                    :lists="sellingTypes"
+                                                    valueKey="slug"
+                                                    nameKey="title"
+                                                    class="w-full"
+                                                    v-model="
+                                                        pricing[index].sellingType
+                                                    "
+                                                />
+                                            </div>
                                         </div>
-                                        <div>
-                                            <SelectField
-                                                :lists="sellingTypes"
-                                                valueKey="slug"
-                                                nameKey="title"
-                                                class="w-full"
-                                                v-model="
-                                                    pricing[index].sellingType
-                                                "
-                                            />
-                                        </div>
+                                        <ValidationError
+                                            :errors=" errorMessage(index,'sellingPrice')"
+                                        />
                                     </div>
                                 </div>
-                                <ValidationError :errors="[]" />
                             </div>
                             <!-- field -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -300,12 +354,17 @@ function populateDiscountField(pricingIndex: number | string): void {
                                 </div>
                                 <div class="flex-1">
                                     <Input
-                                        type="number"
-                                        placeholder="$ 320"
+                                        type="text"
+                                        @focusout="changeCrossedPriceInput(true, index)"
+                                        @focusin="changeCrossedPriceInput(false, index)"
+                                        placeholder="320"
                                         class="w-full"
                                         min="1"
                                         v-model="pricing[index].crossedPrice"
                                         v-optimistic
+                                    />
+                                    <ValidationError
+                                        :errors=" errorMessage(index,'crossedPrice')"
                                     />
                                 </div>
                             </div>
@@ -403,7 +462,7 @@ function populateDiscountField(pricingIndex: number | string): void {
                             <div v-if="pricing[index].groupDiscountEnabled">
                                 <div class="border-b border-base-20 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
-                                    Group discount for selling price - ${{
+                                    Group discount for selling price - {{useAuth.user.currency}}{{
                                         pricing[index].sellingPrice ?? 0
                                     }}
                                 </p>

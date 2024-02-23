@@ -10,7 +10,7 @@
         </div>
         <div class="space-y-2 flex-[0_1_100px]">
 
-            <strong class="font-semibold ">{{ $this->item->price }}</strong>
+            <strong class="font-semibold ">{{$currency}}{{ $this->item->price }}</strong>
 
         </div>
         <div class=" flex-[1_0_150px]">

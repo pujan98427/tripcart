@@ -49,6 +49,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
 
+    Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
+    Route::post('currency', [AgencyController::class, 'saveCurrency']);
+    Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
     Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
     Route::delete('navigations/{slug}/particular/{id}', [AgencyNavigationController::class, 'particular']);
     Route::apiResource('navigations', AgencyNavigationController::class);

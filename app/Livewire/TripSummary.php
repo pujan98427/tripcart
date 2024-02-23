@@ -35,8 +35,9 @@ class TripSummary extends Component
     public int $travellerDiscount = 0;
     public $extraServices = [];
     public int $extraServiceSubtotal = 0;
+    public $currency = '';
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices, string $type): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices, string $type, $currency): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -45,6 +46,7 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices = $extraServices;
         $this->type = $type;
+        $this->currency = $currency;
         $this->generateInitialPrice();
     }
 

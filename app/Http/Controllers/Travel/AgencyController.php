@@ -10,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Illuminate\Support\Str;
+use Psy\Util\Json;
 use Symfony\Component\HttpFoundation\Response;
 
 class AgencyController extends Controller
@@ -44,5 +45,46 @@ class AgencyController extends Controller
         ]);
 
         return ApiResponse::noContent();
+    }
+
+    public function getCurrencyList()
+    {
+        $path = public_path('js/currencies.json');
+        $currencies = \File::get($path);
+        return json_decode($currencies, true);
+    }
+
+    public function saveCurrency(Request $request)
+    {
+        $validated = $request->validate([
+            'currency' => 'string|min:1|max:7|nullable',
+        ]);
+
+        if(!$validated){
+            return ApiResponse::error([], "Currency Not Detected");
+        }
+
+        $agency = Agency::where('user_id', auth()->id())->first();
+
+        if(!$agency){
+            return ApiResponse::error([], "User Not Found");
+        }
+
+        $agency->currency = $request->currency;
+
+        $agency->save();
+
+        return ApiResponse::success([], "Saved Successfully");
+    }
+
+    public function getSavedCurrency()
+    {
+        $agency = Agency::where('user_id', auth()->id())->first();
+
+        if(!$agency){
+            return ApiResponse::error([], "User Not Found");
+        }
+
+        return ApiResponse::success(['currency' => $agency->currency], 'Fetched Successfully');
     }
 }

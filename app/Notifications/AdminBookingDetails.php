@@ -10,11 +10,11 @@ use Illuminate\Notifications\Notification;
 class AdminBookingDetails extends Notification
 {
     use Queueable;
-    public $paymentDetail,$booking,$paymentProcessorName,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount;
+    public $paymentDetail,$booking,$paymentProcessorName,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency;
     /**
      * Create a new notification instance.
      */
-    public function __construct($paymentDetail,$booking,$paymentProcessorName,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount)
+    public function __construct($paymentDetail,$booking,$paymentProcessorName,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency)
     {
         $this->paymentDetail = $paymentDetail;
         $this->booking = $booking;
@@ -23,6 +23,7 @@ class AdminBookingDetails extends Notification
         $this->trip = $trip;
         $this->travellerSumAmount = $travellerSumAmount;
         $this->extraServiceSumAmount = $extraServiceSumAmount;
+        $this->currency = $currency;
     }
 
     /**
@@ -50,6 +51,7 @@ class AdminBookingDetails extends Notification
                         'endsOn' => $this->endsOn,
                         'trip' => $this->trip,
                         'travellerSum' => $this->travellerSumAmount,
-                        'extraServiceSum' => $this->extraServiceSumAmount]);
+                        'extraServiceSum' => $this->extraServiceSumAmount,
+                        'currency' => $this->currency]);
     }
 }

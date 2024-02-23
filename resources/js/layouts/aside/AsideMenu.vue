@@ -122,6 +122,11 @@ const model = shallowRef([
                 icon: DashboardSvg,
                 to: "/trip/activities",
             },
+            {
+                label: "Currency",
+                icon: DashboardSvg,
+                to: "/trip/currency",
+            },
         ],
     },
     {

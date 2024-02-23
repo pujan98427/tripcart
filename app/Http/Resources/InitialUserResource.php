@@ -26,7 +26,8 @@ class InitialUserResource extends JsonResource
             'avatar' => $this->avatarable($this->avatar),
             'agency_configured' => $this->agency(),
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
-            'domain' => $this->agency_domain()
+            'domain' => $this->get_agency_domain_and_currency('domain'),
+            'currency' => $this->get_agency_domain_and_currency('currency'),
         ];
     }
 
@@ -35,10 +36,10 @@ class InitialUserResource extends JsonResource
         return Agency::where('user_id', $this->id)->count();
     }
 
-    private function agency_domain(): string|null
+    private function get_agency_domain_and_currency($colName): string|null
     {
         if ($agency = Agency::where('user_id', $this->id)->first()) {
-            return $agency->domain;
+            return $agency->$colName;
         } else {
             return null;
         }

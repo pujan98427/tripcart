@@ -11,6 +11,7 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
+import { useAuthStore } from "@/store/useAuthStore.js";
 import { debounce } from 'lodash';
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -19,9 +20,12 @@ import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import Input from "@/components/Input.vue";
 
 const router = useRouter();
 const route = useRoute();
+const useAuth = useAuthStore();
+
 const routeSlug = ref(null);
 const showEditModal = ref(false);
 const showData = ref(false);
@@ -182,10 +186,20 @@ const createExtraService = () => {
         return;
     }
 
+    extraServiceValidationErrors.value = [];
+    extraServiceItemValidationErrors.value = [];
+
+    const tempCreate = formData.value.map((item) => {
+        if(item.price.includes(useAuth.user.currency)){
+            item.price = item.price.replace(useAuth.user.currency, '');
+        }
+        return item;
+    });
+
     axios
         .post('/api/v1/extra-services', {
             title: formExtraServiceTitle.value.title,
-            serviceItems: formData.value,
+            serviceItems: tempCreate,
         })
         .then((response: AxiosResponse) => {
             // Added the created value in list of vue-select
@@ -206,7 +220,8 @@ const createExtraService = () => {
                     selectExtraServices.value.map((data) => data.slug),
                 );
             }
-
+            extraServiceValidationErrors.value = [];
+            extraServiceItemValidationErrors.value = [];
             showCreateExtraServiceModal.value = false;
             formData.value = [];
             formExtraServiceTitle.value = [];
@@ -215,6 +230,9 @@ const createExtraService = () => {
         .catch((error: AxiosError) => {
             extraServiceValidationErrors.value = [];
             extraServiceItemValidationErrors.value = error.response.data.errors;
+            formData.value.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price;
+            })
             toast.error('Error while creating extra service');
         });
 };
@@ -231,6 +249,21 @@ const deleteServiceItem = (index) => {
     formData.value.splice(index, 1);
 };
 
+const changeInput = (showUnit = true, price, index) => {
+    if(showUnit){
+        if(!formData.value[index].price.includes(useAuth.user.currency)){
+            formData.value[index].price =  `${useAuth.user.currency ?? ''}${price}`
+        }
+    } else{
+        if(formData.value[index].price.includes(useAuth.user.currency)) {
+            formData.value[index].price = price.replace(useAuth.user.currency, '');
+        }else{
+            formData.value[index].price = price;
+        }
+    }
+}
+
+
 /*
  * Edit Modal Functions
  */
@@ -240,6 +273,10 @@ const fetchSingleExtraService = (slug) => {
         .get(`/api/v1/single-extra-service/${slug}`)
         .then((response: AxiosResponse) => {
             singleExtraService.value = response.data;
+            singleExtraService.value.extra_service_items.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price
+                return item;
+            });
         })
         .catch((error: AxiosError) => {
         });
@@ -266,13 +303,23 @@ const addEditExtraService = (): void => {
  * Update Extra Service
  */
 const updateExtraService = () => {
+    editExtraServiceValidationErrors.value =[];
+
+    const tempEdit = singleExtraService.value.extra_service_items.map((item) => {
+        if(item.price.includes(useAuth.user.currency)) {
+            item.price = item.price.replace(useAuth.user.currency, '');
+        }
+        return item;
+    });
+
     axios
         .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
             title: singleExtraService.value.title,
-            serviceItems: singleExtraService.value.extra_service_items,
+            serviceItems: tempEdit,
         })
         .then((response: AxiosResponse) => {
             showEditModal.value = false;
+            editExtraServiceValidationErrors.value =[];
             fetchExtraServiceWithItems(
                 selectExtraServices.value.map((data) => data.slug),
             );
@@ -280,9 +327,26 @@ const updateExtraService = () => {
         })
         .catch((error: AxiosError) => {
             editExtraServiceValidationErrors.value = error.response.data.errors;
+            singleExtraService.value.extra_service_items.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price;
+            })
             toast.error('Error while creating extra service');
         });
 };
+
+const changeEditInput = (showUnit = true, price, index) => {
+    if(showUnit){
+        if(!singleExtraService.value.extra_service_items[index].price.includes(useAuth.user.currency)){
+            singleExtraService.value.extra_service_items[index].price =  `${useAuth.user.currency ?? ''}${price}`
+        }
+    }else{
+        if(singleExtraService.value.extra_service_items[index].price.includes(useAuth.user.currency)) {
+            singleExtraService.value.extra_service_items[index].price =  price.replace(useAuth.user.currency, '');
+        }else{
+            singleExtraService.value.extra_service_items[index].price =  price;
+        }
+    }
+}
 
 /*
  *  Add Extra Service in Trip
@@ -429,7 +493,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     >
                                         ↳ {{ item.title }} ―
                                         <span class="font-normal">
-                                            {{ item.price }}</span
+                                           {{useAuth.user.currency}}{{ item.price }}</span
                                         ></span
                                     >
                                 </p>
@@ -559,9 +623,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
                                     <td class="px-6 py-4 text-sm">
                                         <input
+                                            @focusout="changeInput(true, service.price, index)"
+                                            @focusin="changeInput(false, service.price, index)"
                                             type="text"
                                             class="openInput text-sm font-medium"
-                                            placeholder="$ 250"
+                                            placeholder="250"
                                             v-model="service.price"
                                         />
                                         <ValidationError
@@ -703,8 +769,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <td class="px-6 py-4 text-sm">
                                         <input
                                             type="text"
+                                            @focusout="changeEditInput(true, service.price, index)"
+                                            @focusin="changeEditInput(false, service.price, index)"
                                             class="openInput text-sm font-medium"
-                                            placeholder="Cost here"
+                                            placeholder="250"
                                             v-model="service.price"
                                         />
                                         <ValidationError

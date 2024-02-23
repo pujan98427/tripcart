@@ -50,13 +50,13 @@ class PriceController extends Controller
             $price->delete();
         });
 
-        foreach ($request->pricing as $price) {
+        foreach ($request->pricing as $key=>$price) {
             if (!array_key_exists($price['for'], $categoryArray)) {
                 continue;
             }
 
             if($price['crossedPrice'] < $price['sellingPrice']){
-                return response()->json("Crossed price cannot be less than selling price for {$price['for']}", 422);
+                return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than selling price for {$price['for']}"]]], 422);
             }
 
             $tripPrice = TripPrice::create([

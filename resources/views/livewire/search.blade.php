@@ -678,6 +678,47 @@
                                                         Range:</strong>
                                                     <span>{{ implode(' - ', $trip->age_range) }} years </span>
                                                 </div>
+    @endif
+    </strong>
+    <p class="text-xs">
+    You save
+    @if ($trip->defaultPrice !== null)
+    {{$currency}}{{ $trip->defaultPrice->crossed_price -
+    $trip->defaultPrice->selling_price }}
+    @endif
+    </p>
+    </div>
+    </div>
+    @endif
+    <a href="{{ "/".$seoTripSlug."/".$trip->slug }}"
+    class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2 text-white border-primary-100   font-medium transition-all  bg-gradient-custom">
+    View Details</a>
+    {{--                                                    <div class="">--}}
+    {{--                                                        <p class="text-sm mt-2">Next Departures</p>--}}
+    {{--                                                        <ul class="list-none mt-1 text-sm">--}}
+    {{--                                                            <li class=" flex items-center gap-1.5">--}}
+    {{--                                                        <span class="text-[#58C27D]">--}}
+    {{--                                                            <x-svgs.CheckedSmallSvg />--}}
+    {{--                                                        </span> 02 Jan (10 seats available)--}}
+    {{--                                                            </li>--}}
+    {{--                                                        </ul>--}}
+    {{--                                                    </div>--}}
+    </div>
+    </div>
+    </div>
+    @if (!$loop->last)
+    <div class="border-dashed border-b border-base-30 mt-6"></div>
+    @endif
+    </div>
+    @endforeach
+    </div>
+    <div class=" mt-8">
+    {{ $trips->onEachSide(1)->links('livewire.pagination') }}
+    </div>
+    @endif
+    </div>
+    </div>
+=======
                                                 @endif
 
                                             </div>
@@ -755,11 +796,11 @@
                     </div>
                 </div>
 
-            </div>
-        </div>
+    </div>
+    </div>
     </div>
     <div>
-        <x-footer />
+    <x-footer />
     </div>
 </div>
 @push('scripts')

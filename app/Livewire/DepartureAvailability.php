@@ -10,10 +10,12 @@ class DepartureAvailability extends Component
     public $selectedIndex = 0;
     public $bookingCardClass = 'hidden';
     public $bookingButtonSelfClass = 'block';
+    public $currency = '';
 
-    public function mount($dates): void
+    public function mount($dates, $currency): void
     {
         $this->dates = $dates;
+        $this->$currency = $currency;
     }
 
     public function toggleHandler($index): void

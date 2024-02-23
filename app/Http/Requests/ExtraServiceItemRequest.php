@@ -27,7 +27,7 @@ class ExtraServiceItemRequest extends FormRequest
         foreach($serviceItems as $key => $items){
                 $rules["serviceItems.$key.title"] = ['required', 'string', 'min:1'];
                 $rules["serviceItems.$key.description"] = ['nullable', 'string'];
-                $rules["serviceItems.$key.price"] = ['nullable', 'string'];
+                $rules["serviceItems.$key.price"] = ['nullable', 'numeric', 'string'];
         }
 
         return $rules;
@@ -41,6 +41,7 @@ class ExtraServiceItemRequest extends FormRequest
 
         foreach($serviceItems as $key => $items){
             $errors["serviceItems.$key.title.required"] = "The title is required";
+            $errors["serviceItems.$key.price.numeric"] = "The price must be a number";
         }
 
         return $errors;

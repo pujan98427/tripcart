@@ -21,6 +21,7 @@ class Agency extends Model
         'travel_category_id',
         'has_custom_domain',
         'domain', // ! the domain is not unique in database level
+        'currency',
         'custom_domain'
     ];
 

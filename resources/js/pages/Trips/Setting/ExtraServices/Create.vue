@@ -14,9 +14,11 @@ import axios, { AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 
 const router = useRouter();
 const toast = createToaster();
+const useAuth = useAuthStore();
 const formData = ref<extraServiceItemInterface>([]);
 
 interface ExtraServiceInterface {
@@ -68,10 +70,20 @@ const addExtraService = (): void => {
 };
 
 const createExtraService = () => {
+
+    extraServiceItemValidationErrors.value =[];
+
+    const tempCreate = formData.value.map((item) => {
+        if(item.price.includes(useAuth.user.currency)){
+            item.price = item.price.replace(useAuth.user.currency, '');
+        }
+        return item;
+    });
+
     axios
         .post("/api/v1/extra-services", {
             title: extraService.value.title,
-            serviceItems: formData.value,
+            serviceItems: tempCreate,
         })
         .then((response: AxiosResponse) => {
             router.push({ name: "trip-extra-services" });
@@ -79,7 +91,10 @@ const createExtraService = () => {
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error("Error while creating extra service");
+            formData.value.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price;
+            })
+            toast.error('Error while creating extra service');
         });
 };
 const deleteServiceItem = (index) => {
@@ -99,6 +114,20 @@ function errorMessage(index: number, field: string): Array<string | null> {
         ];
     }
     return [];
+}
+
+const changeInput = (showUnit = true, price, index) => {
+    if(showUnit){
+        if(!formData.value[index].price.includes(useAuth.user.currency)){
+            formData.value[index].price =  `${useAuth.user.currency ?? ''}${price}`
+        }
+    } else{
+        if(formData.value[index].price.includes(useAuth.user.currency)) {
+            formData.value[index].price = price.replace(useAuth.user.currency, '');
+        }else{
+            formData.value[index].price = price;
+        }
+    }
 }
 </script>
 
@@ -196,20 +225,15 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
-                                                <input
-                                                    type="text"
-                                                    class="openInput text-sm font-medium"
-                                                    placeholder="$ 250"
-                                                    v-model="service.price"
-                                                />
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'price',
-                                                        )
-                                                    "
-                                                />
+                                                <input type="text" class="openInput text-sm font-medium" placeholder="250"
+                                                       @focusout="changeInput(true, service.price, index)"
+                                                       @focusin="changeInput(false, service.price, index)"
+                                                    v-model="service.price" />
+                                                <ValidationError :errors="errorMessage(
+                                                index,
+                                                'price',
+                                            )
+                                                " />
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">

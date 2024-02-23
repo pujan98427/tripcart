@@ -2,12 +2,14 @@ import { computed, ref } from 'vue';
 
 import axios from 'axios';
 import { defineStore } from 'pinia';
+import { useAuthStore } from "@/store/useAuthStore.js";
 
 export const useTripStore = defineStore('useTripStore', () => {
     /**
      * Initial trip while creating
      */
     const initialTrip = ref(true);
+    const useAuth = useAuthStore();
 
     const isInitialTrip = computed(() => {
         return initialTrip.value;
@@ -135,6 +137,10 @@ export const useTripStore = defineStore('useTripStore', () => {
     const pricing = ref([]);
 
     function savePricing() {
+        pricing.value.map((price) => {
+            price.sellingPrice = price.sellingPrice.replace(useAuth.user.currency, '')
+            price.crossedPrice = price.crossedPrice.replace(useAuth.user.currency, '')
+        })
         return new Promise((resolve, reject) => {
             axios
                 .post(`/api/v1/trip/${oldSlug.value}/prices`, {

@@ -55,7 +55,7 @@
                             </h3>
 
                             <div class="border-b border-base-30 my-4"></div>
-                            @livewire('extra-service', ['extraServices' => $extraServices])
+                            <livewire:extra-service :extra-services="$extraServices" :currency="$currency" />
                         </div>
                     @endif
                     <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
@@ -71,7 +71,7 @@
                     <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
                                            :date="$date"
-                                           :extra-services="$extraServices" type='mobile'/>
+                                           :extra-services="$extraServices" type='mobile' :currency="$currency" />
                     </div>
 
 
@@ -188,7 +188,7 @@
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
                                            :date="$date"
-                                           :extra-services="$extraServices" type="desktop"/>
+                                           :extra-services="$extraServices" type="desktop" :currency="$currency" />
                 </div>
             </div>
 

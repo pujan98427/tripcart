@@ -31,6 +31,8 @@ class CheckoutController extends Controller
 
     public function index(string $domain, Request $request)
     {
+        $currency = Agency::where('domain', $domain)->first()->currency;
+
         if (
             !$request->query('trip')
             && !$request->query('reference')
@@ -79,7 +81,7 @@ class CheckoutController extends Controller
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates'));
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency'));
     }
 
     public function store(string $domain, StoreBookingRequest $request)

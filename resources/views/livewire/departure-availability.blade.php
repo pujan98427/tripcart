@@ -27,7 +27,7 @@
                                             Instant Confirmation</span>
                     @if($date['price']['discount'])
                         <span
-                                class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">${{ $date['price']['discount'] }}
+                                class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">{{$currency}}{{ $date['price']['discount'] }}
                                                 off</span>
                     @endif
                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12 ">
@@ -51,41 +51,44 @@
                         <div
                                 class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                             <div class="space-y-1 text-center">
-                                <strong class="text-3xl block  ">US${{ $date['price']['selling'] }}</strong>
+                                <strong class="text-3xl block">{{$currency}}{{ $date['price']['selling'] }}</strong>
                                 <span
-                                        class=" inline-block lg:whitespace-nowrap text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4">
-                                                            US${{ $date['price']['crossed'] }}</span>
-                            </div>
-                            <div class="space-y-1 md:text-center">
-                                <span class="text-base-70 block  font-semibold ">{{ $date['available'] }}</span>
-                                <span class="block  ">Available</span>
-                            </div>
+                                        class=" inline-block lg:whitespace-nowrap text-lg  font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4"
+                                >
+                                    {{$currency}}{{ $date['price']['crossed'] }}
+                                </span>
+</div>
+<div class="space-y-1 md:text-center">
+<span class="text-base-70 block  font-semibold ">{{ $date['available'] }}</span>
+<span class="block  ">Available</span>
+</div>
 
-                        </div>
-                        <div class="">
-                            {{--                            <x-button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>--}}
-                            <a
-                                    class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  font-medium transition-all  bg-gradient-custom"
-                                    href="{{ $date['booking'] }}"
-                                    target="_blank"
-                            >
-                                Book Now
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                {{--                @endif--}}
-            @endforeach
-        </div>
+</div>
+<div class="">
+{{--                            <x-button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>--}}
+<a
+class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all  bg-gradient-custom"
+href="{{ $date['booking'] }}"
+target="_blank"
+>
+Book Now
+</a>
+</div>
+</div>
+</div>
+{{--                @endif--}}
+@endforeach
+</div>
 
-        @if(count($dates['dates'][$selectedIndex]) > 5)
-            <div class="{{ $bookingButtonSelfClass }} text-center">
-                <x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10 "
-                                       wire:click="toggleBookingCards">Show More Upcoming
-                    Dates
-                </x-button-primary-blue>
-            </div>
-        @endif
 
-    </div>
+@if(count($dates['dates'][$selectedIndex]) > 5)
+<div class="{{ $bookingButtonSelfClass }} text-center">
+<x-button-primary-blue type="button" class="mt-6 lg:mt-8 py-3 px-10 "
+wire:click="toggleBookingCards">Show More Upcoming
+Dates
+</x-button-primary-blue>
+</div>
+@endif
+
+</div>
 </div>

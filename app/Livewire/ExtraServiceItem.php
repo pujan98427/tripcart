@@ -9,10 +9,12 @@ class ExtraServiceItem extends Component
     public $extra_service_items = [];
     public $item = [];
     public int $quantity = 0;
+    public $currency = '';
 
-    public function mount($extra_service_items)
+    public function mount($extra_service_items, $currency)
     {
         $this->extra_service_items = $extra_service_items;
+        $this->currency = $currency;
 
         if ($this->extra_service_items) {
             $defaultItem = $extra_service_items->first();

@@ -13,9 +13,11 @@ import axios, { AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 
 const toast = createToaster();
 const route = useRoute();
+const useAuth = useAuthStore();
 const routeSlug = ref(null);
 const extraService = ref([]);
 
@@ -49,22 +51,42 @@ const fetchSingleExtraService = () => {
         .get(`/api/v1/single-extra-service/${routeSlug.value}`)
         .then((response) => {
             extraService.value = response.data;
+            extraService.value.extra_service_items.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price
+                return item;
+            });
         })
         .catch((error) => {});
 };
 
 const updateExtraServiceItem = () => {
+    extraServiceItemValidationErrors.value = [];
+
+    const temp = extraService.value.extra_service_items.map((item) => {
+        if(item.price.includes(useAuth.user.currency)){
+            item.price = item.price.replace(useAuth.user.currency, '');
+        }
+        return item;
+    });
+
     axios
         .put(`/api/v1/extra-services/${extraService.value.slug}`, {
             title: extraService.value.title,
-            serviceItems: extraService.value.extra_service_items,
+            serviceItems: temp,
         })
         .then((response: AxiosResponse) => {
-            toast.success("Updated Successfully");
+            extraService.value.extra_service_items.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price;
+            })
+            extraServiceItemValidationErrors.value = [];
+            toast.success('Updated Successfully');
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error("Error while creating extra service");
+            extraService.value.extra_service_items.map((item) => {
+                item.price = (useAuth.user.currency ?? '') + item.price;
+            })
+            toast.error('Error while creating extra service');
         });
 };
 const deleteServiceItem = (index, slug = null) => {
@@ -96,6 +118,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
         ];
     }
     return [];
+}
+const changeInput = (showUnit = true, price, index) => {
+    if(showUnit){
+        if(!extraService.value.extra_service_items[index].price.includes(useAuth.user.currency)){
+            extraService.value.extra_service_items[index].price =  `${useAuth.user.currency ?? ''}${price}`
+        }
+    } else{
+        if(extraService.value.extra_service_items[index].price.includes(useAuth.user.currency)) {
+            extraService.value.extra_service_items[index].price = price.replace(useAuth.user.currency, '');
+        }else{
+            extraService.value.extra_service_items[index].price = price;
+        }
+    }
 }
 </script>
 
@@ -192,8 +227,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <td class="px-6 py-4 text-sm">
                                                 <input
                                                     type="text"
+                                                    @focusout="changeInput(true, service.price, index)"
+                                                    @focusin="changeInput(false, service.price, index)"
                                                     class="openInput text-sm font-medium"
-                                                    placeholder="$ 250"
+                                                    placeholder="250"
                                                     v-model="service.price"
                                                 />
                                                 <ValidationError

@@ -7,10 +7,12 @@ use Livewire\Component;
 class TripBookingWidget extends Component
 {
     public $pricing = [];
+    public $currency = '';
 
-    public function mount($pricing): void
+    public function mount($pricing, $currency): void
     {
         $this->pricing = $pricing;
+        $this->currency = $currency;
     }
 
     public function render()

@@ -45,32 +45,32 @@
                                 Base Price
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x US${{ $keeping->base_price }}</span>
+                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}</span>
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold">US${{ $travellerSum }}</strong>
+                            <strong class=" font-semibold">{{$currency}}{{ $travellerSum }}</strong>
                         </div>
                         <div class="flex  justify-between">
                             <p class=" ">
                                 Extra services
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x US${{ $keeping->base_price }}</span>
+                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold">US${{ $extraServiceSum }}</strong>
+                            <strong class=" font-semibold">{{$currency}}{{ $extraServiceSum }}</strong>
                         </div>
                         <div class="flex items-center  text-alert-yellow justify-between">
                             <p class="  ">Discount</p>
-                            <p class="font-semibold ">- US${{ $booking->discount }}</p>
+                            <p class="font-semibold ">- {{$currency}}{{ $booking->discount }}</p>
                         </div>
                     </div>
                     <div class="block border-t  border-base-30 mt-6 mb-8"></div>
                     <div class="flex items-center text-lg font-semibold justify-between">
                         <p>Total Price</p>
-                        <p>US${{ $booking->amount }}</p>
+                        <p>{{$currency}}{{ $booking->amount }}</p>
                     </div>
                     {{--                    <div class="block border-t  border-base-30 mt-6 mb-8"></div>--}}
                     {{--                    <div class="flex items-center text-lg font-semibold justify-between">--}}
@@ -113,7 +113,7 @@
                                 </span>
                                 Total:
                             </p>
-                            <p class="text-lg">US${{ $booking->amount }}</p>
+                            <p class="text-lg">{{$currency}}{{ $booking->amount }}</p>
                         </div>
                         <div class="flex  justify-between">
                             <p class="text-base-70 inline-flex items-center gap-3">
