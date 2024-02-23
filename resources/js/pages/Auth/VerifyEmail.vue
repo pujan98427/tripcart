@@ -6,10 +6,12 @@ import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore.js";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from "@/toast";
 
 const router = useRouter();
 const authStore = useAuthStore();
 const showResendButton = ref(true);
+const toast = createToaster();
 
 onMounted(async () => {
     await authStore.getUser().then(() => {
@@ -20,19 +22,16 @@ onMounted(async () => {
 });
 
 const resendVerificationEmail = () => {
+    axios.get("/sanctum/csrf-cookie");
     axios
-        .get("/sanctum/csrf-cookie")
-        .then((data: AxiosResponse) => {
-            axios
-                .post("/email/verification-notification", {
-                    email: authStore.user.data.email,
-                })
-                .then((data: AxiosResponse) => {
-                })
-                .catch((err: AxiosError) => {
-                });
+        .post("/email/verification-notification")
+        .then(() => {
+            toast.info(
+                "An email for verification has been sent to you. Check your email.",
+            );
         })
-        .catch((error: AxiosError) => {
+        .catch(() => {
+            toast.error("Error while sending verification email.");
         });
 };
 
@@ -46,7 +45,7 @@ function resendEmailVerification() {
 </script>
 <template>
     <AuthContainer>
-        <Card title="" subTitle="" class="text-center">
+        <Card title="" sub-title="" class="text-center">
             <div class="">
                 <h2 class="text-3xl text-center mb-6">
                     Please confirm your e-mail
@@ -63,14 +62,14 @@ function resendEmailVerification() {
                             please reach out</span
                         >
                     </p>
-                    <p class="mt-8" v-if="showResendButton">
+                    <p v-if="showResendButton" class="mt-8">
                         <Button
                             classes="py-3 px-10 font-semibold"
                             @click="resendEmailVerification"
                             >Resend verification link
                         </Button>
                     </p>
-                    <p class="mt-8" v-else>
+                    <p v-else class="mt-8">
                         <Button classes="py-3 px-10 font-semibold" disabled
                             >Resend verification link
                         </Button>
