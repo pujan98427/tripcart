@@ -1,48 +1,48 @@
 <script setup lang="ts">
-import Header from '@/components/Header.vue';
-import Layout from '@/layouts/Layout.vue';
-import TripAside from '@/pages/Trips/nav/TripAside.vue';
-import { useTripStore } from '@/store/useTripStore';
-import axios from 'axios';
-import { computed, ref, defineAsyncComponent } from 'vue';
-import { onBeforeRouteLeave, useRouter } from 'vue-router';
-import TripGeneralSetting from './TripGeneralSetting.vue';
-import GoBackButton from './nav/GoBackButton.vue';
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import TripAside from "@/pages/Trips/nav/TripAside.vue";
+import { useTripStore } from "@/store/useTripStore";
+import axios from "axios";
+import { computed, ref, defineAsyncComponent } from "vue";
+import { onBeforeRouteLeave, useRouter } from "vue-router";
+import TripGeneralSetting from "./TripGeneralSetting.vue";
+import GoBackButton from "./nav/GoBackButton.vue";
 
-const currentSection = ref<string>('GeneralSetting');
+const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
 const useTrip = useTripStore();
 const router = useRouter();
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
-        case 'GeneralSetting':
+        case "GeneralSetting":
             return TripGeneralSetting;
-        case 'ItinerarySetting':
+        case "ItinerarySetting":
             return defineAsyncComponent(
-                () => import('./TripItinerarySetting.vue'),
+                () => import("./TripItinerarySetting.vue"),
             );
-        case 'IncludesSetting':
+        case "IncludesSetting":
             return defineAsyncComponent(
-                () => import('./TripIncludesSetting.vue'),
+                () => import("./TripIncludesSetting.vue"),
             );
-        case 'PriceSetting':
-            return defineAsyncComponent(() => import('./TripPriceSetting.vue'));
-        case 'DateSetting':
-            return defineAsyncComponent(() => import('./TripDateSetting.vue'));
-        case 'ExtraService':
+        case "PriceSetting":
+            return defineAsyncComponent(() => import("./TripPriceSetting.vue"));
+        case "DateSetting":
+            return defineAsyncComponent(() => import("./TripDateSetting.vue"));
+        case "ExtraService":
             return defineAsyncComponent(
-                () => import('./TripExtraServiceSetting.vue'),
+                () => import("./TripExtraServiceSetting.vue"),
             );
-        case 'TripInfoSetting':
-            return defineAsyncComponent(() => import('./TripInfoSetting.vue'));
-        case 'TripMapSetting':
-            return defineAsyncComponent(() => import('./TripMapSetting.vue'));
-        case 'TripFaqSetting':
-            return defineAsyncComponent(() => import('./TripFaqSetting.vue'));
-        case 'TripOthersSetting':
+        case "TripInfoSetting":
+            return defineAsyncComponent(() => import("./TripInfoSetting.vue"));
+        case "TripMapSetting":
+            return defineAsyncComponent(() => import("./TripMapSetting.vue"));
+        case "TripFaqSetting":
+            return defineAsyncComponent(() => import("./TripFaqSetting.vue"));
+        case "TripOthersSetting":
             return defineAsyncComponent(
-                () => import('./TripOthersSetting.vue'),
+                () => import("./TripOthersSetting.vue"),
             );
         default:
             return TripGeneralSetting;
@@ -58,13 +58,13 @@ function toggleProfileControl() {
 }
 
 function showNextComponent(menu: string) {
-    if (menu !== 'CycleComplete') {
+    if (menu !== "CycleComplete") {
         currentSection.value = menu;
     }
 }
 
 onBeforeRouteLeave((to, from, next) => {
-    if (to.name === '402') {
+    if (to.name === "402") {
         useTrip.$reset();
         next();
     } else {
@@ -73,10 +73,10 @@ onBeforeRouteLeave((to, from, next) => {
             next();
         } else {
             const commandDelete = window.confirm(
-                'The trip has not been saved. Are you sure you want to discard it?',
+                "The trip has not been saved. Are you sure you want to discard it?",
             );
             if (commandDelete) {
-                axios.delete(`/api/v1/trip/${useTrip.getOldSlug}`);
+                axios.delete(`/api/v1/trips/${useTrip.getOldSlug}`);
                 next();
                 useTrip.$reset();
             } else {
@@ -87,7 +87,7 @@ onBeforeRouteLeave((to, from, next) => {
     return;
 });
 const goBack = (): void => {
-    router.push({ name: 'trips-list' });
+    router.push({ name: "trips-list" });
 };
 </script>
 <template>
@@ -118,11 +118,11 @@ const goBack = (): void => {
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
-                    > <component
-                                :is="customizeField"
-                                @saved="showNextComponent"
-                            ></component>
-
+                    >
+                        <component
+                            :is="customizeField"
+                            @saved="showNextComponent"
+                        ></component>
                     </div>
                 </div>
             </section>
