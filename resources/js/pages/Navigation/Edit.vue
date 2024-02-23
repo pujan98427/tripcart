@@ -13,6 +13,7 @@ import DragSvg from "@/svgs/DragSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import draggable from "vuedraggable";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import { useRouter, useRoute } from "vue-router";
@@ -24,7 +25,7 @@ const asyncOffcanvas = defineAsyncComponent(
 interface AvailableMenuItems {
     label: string;
     link: string;
-    links?: Array<Omit<AvailableMenuItems, "links">>;
+    links?: Array<AvailableMenuItems>;
 }
 
 const availableMenuItem = ref<Array<AvailableMenuItems>>([]);
@@ -37,6 +38,7 @@ interface MenuItemsInterface {
     slug?: string;
     name: string;
     link: string;
+    links: Array<MenuItemsInterface>;
 }
 
 const menuTitle = ref<string>("");
@@ -57,7 +59,6 @@ function fetchMenu(): void {
     axios
         .get(`/api/v1/navigations/${menuSlug}`)
         .then((response: AxiosResponse) => {
-            console.log(response);
             menuTitle.value = response.data.data.name;
             menuItems.value = response.data.data.items;
         })
@@ -112,6 +113,7 @@ function saveNewMenu(): void {
         menuItems.value.push({
             name: newMenu.value.name,
             link: newMenu.value.link,
+            links: [],
         });
     } else {
         menuItems.value[updateItemIndex.value].name = newMenu.value.name;
@@ -181,6 +183,22 @@ function errorMessage(
     }
     return [];
 }
+
+/**
+ * Drag menus
+ */
+
+const dragConfig = {
+    animation: 200,
+    group: "navigationMenus",
+    disabled: false,
+    ghostClass: "ghost",
+    handle: ".menu-drag",
+};
+
+function arrangeMenus(): void {
+    console.log(menuItems.value);
+}
 </script>
 
 <template>
@@ -247,91 +265,99 @@ function errorMessage(
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody class="w-full">
-                                    <template v-if="menuItems.length">
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                            v-for="(item, index) in menuItems"
-                                            :key="index"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                <template v-if="menuItems.length">
+                                    <draggable
+                                        item-key="menu-list"
+                                        v-bind="dragConfig"
+                                        v-model="menuItems"
+                                        @end="arrangeMenus"
+                                        tag="tbody"
+                                        class="w-full"
+                                    >
+                                        <template #item="{ element, index }">
+                                            <tr
+                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                             >
-                                                <span
-                                                    class="inline-flex items-center gap-4"
-                                                    ><span
-                                                        class="inline-block text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    >
-                                                        <DragSvg />
-                                                    </span>
-                                                    {{ item.name }}</span
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'name',
-                                                        )
-                                                    "
-                                                />
-                                                <ValidationError
-                                                    :errors="
-                                                        errorMessage(
-                                                            index,
-                                                            'link',
-                                                        )
-                                                    "
-                                                />
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-right"
-                                            >
-                                                <span class="space-x-6">
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    >
-                                                        <EditSvg
-                                                            @click="
-                                                                updateMenuItem(
-                                                                    index,
-                                                                )
-                                                            "
-                                                        />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        class="inline-flex items-center gap-4"
+                                                        ><span
+                                                            class="menu-drag inline-block text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
+                                                            <DragSvg />
+                                                        </span>
+                                                        {{ element.name }}</span
+                                                    >
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'name',
+                                                            )
+                                                        "
+                                                    />
+                                                    <ValidationError
+                                                        :errors="
+                                                            errorMessage(
+                                                                index,
+                                                                'link',
+                                                            )
+                                                        "
+                                                    />
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-right"
+                                                >
+                                                    <span class="space-x-6">
+                                                        <span
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        >
+                                                            <EditSvg
+                                                                @click="
+                                                                    updateMenuItem(
+                                                                        index,
+                                                                    )
+                                                                "
+                                                            />
                                                             <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Edit
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Edit
+                                                            </span>
+                                                        </span>
+                                                        <span
+                                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                        >
+                                                            <DeleteSvg
+                                                                @click="
+                                                                    deleteMenuItem(
+                                                                        index,
+                                                                    )
+                                                                "
+                                                            />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Delete
+                                                            </span>
                                                         </span>
                                                     </span>
-                                                    <span
-                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                    >
-                                                        <DeleteSvg
-                                                            @click="
-                                                                deleteMenuItem(
-                                                                    index,
-                                                                )
-                                                            "
-                                                        />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Delete
-                                                        </span>
-                                                    </span>
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    </template>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </draggable>
+                                </template>
+                                <tfoot class="w-full" v-else>
                                     <tr
                                         class="bg-base-150 rounded-2xl border-light border-b-0"
-                                        v-else
                                     >
                                         <td
                                             class="px-6 py-4 whitespace-nowrap text-center"
@@ -340,7 +366,7 @@ function errorMessage(
                                             Menu doesn't have any items.
                                         </td>
                                     </tr>
-                                </tbody>
+                                </tfoot>
                             </table>
                         </div>
                         <ButtonOutline
