@@ -365,11 +365,40 @@ function closeModal() {
                             </span>
 
                             </div>
-                            <figure class="mt-6">
-                                <img
-                                    alt=""
-                                    src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                            </figure>
+                            <div class="border border-base-30 rounded-lg mt-6">
+                                <div class="flex  items-center gap-4 p-6">
+                                    <figure>
+                                        <img
+                                            alt=""
+                                            class="rounded-full w-16 h-16 "
+                                            src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                    </figure>
+                                    <div>
+                                        <h4 class="text-xl">Elena Santiago
+                                           
+                                        </h4>
+                                        <span class="text-base-70">
+                                            2 hrs
+                                        </span>
+                                    </div>
+                                </div>
+                                <figure >
+                                    <img
+                                        alt=""
+                                        src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                </figure>
+                                <div class=" p-6">
+                                        <router-link class="text-lg block hover:text-primary-100" to="/">
+                                            https://pujan.codewingproducts.com/trip/trip-title/
+                                        </router-link>
+                                        <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
+                                           
+                                        </h4>
+                                        <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
+                                    
+                                </div>
+
+                            </div>
 
                             <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
                                 <div class="space-y-1  text-center font-medium text-[#F79009]">
@@ -395,31 +424,22 @@ function closeModal() {
                                         <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                     </p>
                                 </div>
-                                <div class="grid tablet-md:grid-cols-6 mt-4 gap-2">
-                                    <div class="w-[82px] group h-[58px] mx-auto relative">
-                                        <img
-                                            class="rounded-md w-full h-full object-cover"
-                                            src="https://img.freepik.com/free-photo/painting-representing-krishna_23-2151073080.jpg?t=st=1708489222~exp=1708492822~hmac=fb211c2877f5f86b2b684b1ef18c918ac2f9a8165bbbc992b2b9d7fc775b24d3&w=1380" />
-                                        <button
-                                            class="bg-white absolute opacity-0 group-hover:opacity-100 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                            type="button">
-                                            <DeleteSvg />
-                                        </button>
-                                    </div>
-                                </div>
                             </div>
                             <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
                                 <label class="font-medium text-sm" for="">Title</label>
-                                <Input
-                                    placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
-                                    type="text" />
+                               
+                                    <select class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
+                                            <option value="" v-for="items in 5">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days</option>
+                                        
+                                    
+                                   
+                                </select>   
                             </div>
                             <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
 
                                 <label class="font-medium text-sm" for="">Description</label>
                                 <textarea
-                                    v-autoResize
-                                    class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                    class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
                                     placeholder="Title here"></textarea>
 
                             </div>
