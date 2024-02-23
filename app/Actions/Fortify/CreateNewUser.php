@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enums\UserType;
 use App\Models\User;
 use App\Services\InitialResourceCreatorService;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +41,7 @@ class CreateNewUser implements CreatesNewUsers
             'slug' => Str::slugify(User::class, $input['first_name'] . ' ' . $input['last_name']),
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
+            'user_type' => UserType::TRAVELADMIN->value
         ]);
 
         InitialResourceCreatorService::initialResourceCreate($user);
