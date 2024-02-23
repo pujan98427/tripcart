@@ -1,0 +1,118 @@
+
+  //convert hex to rgb
+@function toRGB($color) {
+    @return "#{red($color)},#{green($color)},#{blue($color)}";
+}
+
+  // primary colors
+$primary-color-1  : #F2F7FC;
+$primary-color-10 : toRGB($primary-color-1);
+$primary-color-2  : #DCEAFC;
+$primary-color-20 : toRGB($primary-color-2);
+$primary-color-3  : #C6DEFD;
+$primary-color-30 : toRGB($primary-color-3);
+$primary-color-4  : #AFD1FD;
+$primary-color-40 : toRGB($primary-color-4);
+$primary-color-5  : #99C4FD;
+$primary-color-50 : toRGB($primary-color-5);
+$primary-color-6  : #83B8FE;
+$primary-color-60 : toRGB($primary-color-6);
+$primary-color-7  : #6DABFE;
+$primary-color-70 : toRGB($primary-color-7);
+$primary-color-8  : #569EFE;
+$primary-color-80 : toRGB($primary-color-8);
+$primary-color-9  : #4092FF;
+$primary-color-90 : toRGB($primary-color-9);
+$primary-color-10 : #2A85FF;
+$primary-color-100: toRGB($primary-color-10);
+
+  // base colors
+$base-color-1  : #F9F9FB;
+$base-color-10 : toRGB($base-color-1);
+$base-color-2  : #EFF1F5;
+$base-color-20 : toRGB($base-color-2);
+$base-color-3  : #DCDFEA;
+$base-color-30 : toRGB($base-color-3);
+$base-color-4  : #B9C0D4;
+$base-color-40 : toRGB($base-color-4);
+$base-color-5  : #7D89AF;
+$base-color-50 : toRGB($base-color-5);
+$base-color-6  : #5D6B98;
+$base-color-60 : toRGB($base-color-6);
+$base-color-7  : #4A5578;
+$base-color-70 : toRGB($base-color-7);
+$base-color-8  : #404968;
+$base-color-80 : toRGB($base-color-8);
+$base-color-9  : #30374F;
+$base-color-90 : toRGB($base-color-9);
+$base-color-10 : #111322;
+$base-color-100: toRGB($base-color-10);
+
+  // other colors
+  $light-grey     : #F9F9FB;
+  $light-grey-color : toRGB($light-grey);
+  $gray-50  : #F9FAFB;
+  $gray-50-color : toRGB($gray-50);
+  $dark  : #F9FAFB;
+  $dark-color : toRGB($dark);
+  $alert-green  : #12B76A;
+  $alert-green-color : toRGB($alert-green);
+  $alert-red  : #E93D3D;
+  $alert-red-color : toRGB($alert-red);
+  $alert-yellow  : #F79009;
+  $alert-yellow-color : toRGB($alert-yellow);
+  $alert-error  : #F04438;
+  $alert-error-color : toRGB($alert-error);
+  $white  : #ffff;
+  $white-color : toRGB($white);
+
+
+$theme-colors: ();
+
+$theme-colors: map-merge(
+    (
+          //primary color
+        'primary-color-10' : $primary-color-10,
+        'primary-color-20' : $primary-color-20,
+        'primary-color-30' : $primary-color-30,
+        'primary-color-40' : $primary-color-40,
+        'primary-color-50' : $primary-color-50,
+        'primary-color-60' : $primary-color-60,
+        'primary-color-70' : $primary-color-70,
+        'primary-color-80' : $primary-color-80,
+        'primary-color-90' : $primary-color-90,
+        'primary-color-100': $primary-color-100,
+            //base color
+        'base-color-10' : $base-color-10,
+        'base-color-20' : $base-color-20,
+        'base-color-30' : $base-color-30,
+        'base-color-40' : $base-color-40,
+        'base-color-50' : $base-color-50,
+        'base-color-60' : $base-color-60,
+        'base-color-70' : $base-color-70,
+        'base-color-80' : $base-color-80,
+        'base-color-90' : $base-color-90,
+        'base-color-100': $base-color-100,
+
+        //other color
+        'light-grey-color' : $light-grey-color,
+        'gray-50-color' : $gray-50-color,
+        'dark-color' : $dark-color,
+        'alert-green-color' : $alert-green-color,
+        'alert-red-color' : $alert-red-color,
+        'alert-yellow-color' : $alert-yellow-color,
+        'alert-error-color' : $alert-error-color,
+        'white-color' : $white-color,
+     
+    ),
+    $theme-colors
+
+);
+
+  // generate color in root
+:root {
+    @each $color, $value in $theme-colors {
+      --#{$color}: #{$value};
+    }
+   
+  }

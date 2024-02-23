@@ -208,6 +208,7 @@ function closeModal2() {
                             <Input
                                 type="text"
                                 class="w-full"
+                                placeholder="Title goes here..."
                                 v-model="map.title"
                             />
                             <p class="text-base-50 text-xs mt-1">
@@ -323,7 +324,7 @@ function closeModal2() {
                                         : ''
                                 "
                                 class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
-                                placeholder="Enter Description"
+                                placeholder="Map Iframe goes here..."
                             />
                         </div>
                     </div>

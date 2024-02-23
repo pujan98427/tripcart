@@ -13,6 +13,7 @@ body {
     @apply text-base bg-white font-normal text-base-100;
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
+
 .codex-editor ::selection,
 ::selection {
     @apply bg-primary-100 text-white;
@@ -22,12 +23,15 @@ body {
     filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.1),
             0px 60px 50px -30px rgba(0, 0, 0, 0.2));
 }
+
 .openInput {
+
     &:focus,
     &:focus-visible {
         @apply outline-none;
     }
 }
+
 input:not(.openInput),
 select,
 .customFocus,
@@ -100,7 +104,7 @@ input.simple-checkbox {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
-                @apply content-[''] absolute top-0.5 left-0.5  bg-primary-100 w-full h-full text-sm text-primary-100;
+                @apply content-[''] absolute top-0.5 left-0.5 bg-primary-100 w-full h-full text-sm text-primary-100;
                 -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 -webkit-mask-repeat: no-repeat;
@@ -127,6 +131,7 @@ input.simple-checkbox1 {
         }
     }
 }
+
 input.simple-checkbox2 {
     &:checked {
         @apply accent-primary-100;
@@ -135,13 +140,13 @@ input.simple-checkbox2 {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
-                @apply content-[''] absolute top-[1px] left-[0.9px]  bg-primary-100 w-full h-full text-sm text-primary-100;
+                @apply content-[''] absolute top-[1px] left-[0.9px] bg-primary-100 w-full h-full text-sm text-primary-100;
                 -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
                 -webkit-mask-repeat: no-repeat;
                 mask-repeat: no-repeat;
                 -webkit-mask-size: 90%;
-                mask-size:90%;
+                mask-size: 90%;
             }
         }
     }
@@ -169,6 +174,7 @@ input.radioUI {
         @apply border-primary-100;
     }
 }
+
 input.radioUIBlack {
     -webkit-appearance: none;
     appearance: none;
@@ -189,7 +195,7 @@ input.radioUIBlack {
 
     &:focus {
         @apply border-base-100 outline-none;
-        
+
     }
 }
 
@@ -361,6 +367,7 @@ select.sass-ui {
     vertical-align: middle;
 
     option {
+
         &:hover,
         &:checked {
             @apply bg-primary-100 text-white;
@@ -425,27 +432,34 @@ button[disabled] {
 .container-1320 {
     width: min(calc(100% - 32px), 1320px);
 }
+
 .container-1200 {
     width: min(calc(100% - 32px), 1200px);
 }
 
 .ce-block {
     word-break: break-word;
+
     h1 {
         @apply text-5xl;
     }
+
     h2 {
         @apply text-3xl;
     }
+
     h3 {
         @apply text-xl;
     }
+
     h4 {
         @apply text-lg;
     }
+
     h5 {
         @apply text-base;
     }
+
     h6 {
         @apply text-sm;
     }
@@ -453,27 +467,35 @@ button[disabled] {
 
 .editor-content {
     word-break: break-word;
+
     ul {
         @apply list-disc pl-5 ml-3;
     }
+
     ol {
         @apply list-decimal pl-5 ml-3;
     }
+
     h1 {
         @apply text-5xl;
     }
+
     h2 {
         @apply text-3xl;
     }
+
     h3 {
         @apply text-xl;
     }
+
     h4 {
         @apply text-lg;
     }
+
     h5 {
         @apply text-base;
     }
+
     h6 {
         @apply text-sm;
     }
@@ -593,7 +615,7 @@ option[disabled]:not([value="null"]) {
 .dp__input_wrap .dp__input {
     @apply h-11 py-2.5 text-[inherit] rounded-lg;
     font-size: inherit !important;
-    
+
 }
 
 .dp__action_button {
@@ -604,27 +626,31 @@ option[disabled]:not([value="null"]) {
 
 
 // v select
-.v-select{
-    --vs-controls-color:#7D89AF;
-    .vs__open-indicator{
-        --vs-controls-size:0.75;
+.v-select {
+    --vs-controls-color: #7D89AF;
+
+    .vs__open-indicator {
+        --vs-controls-size: 0.75;
     }
 }
+
 .vs__dropdown-toggle {
     --vs-dropdown-option--active-bg: #2A85FF;
     --vs-border-color: #DCDFEA;
     --vs-search-input-placeholder-color: #B9C0D4;
-    --vs-border-radius:4px;
+    --vs-border-radius: 4px;
 }
+
 .vs--open .vs__dropdown-toggle {
     border-bottom-color: #DCDFEA !important;
-    --vs-border-radius:4px;
-    border-bottom-left-radius:var(--vs-border-radius) !important;
-    border-bottom-right-radius:var(--vs-border-radius) !important;
+    --vs-border-radius: 4px;
+    border-bottom-left-radius: var(--vs-border-radius) !important;
+    border-bottom-right-radius: var(--vs-border-radius) !important;
     border-radius: var(--vs-border-radius) !important;
-    outline : 1px solid  #2a85ff;
-        box-shadow: 0px 0px 0px 4px #DCEAFC, 0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
+    outline: 1px solid #2a85ff;
+    box-shadow: 0px 0px 0px 4px #DCEAFC, 0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
 }
+
 .vs__dropdown-toggle {
     padding: 0 !important;
     // height: 44px;
@@ -651,50 +677,56 @@ option[disabled]:not([value="null"]) {
     display: inline-flex;
     font-size: 12px !important;
 
-    @apply  gap-1 font-medium  hover:bg-primary-100  ;
-    
+    @apply gap-1 font-medium hover:bg-primary-100;
+
     &:hover {
         .vs__deselect {
             --vs-controls-color: #fff;
-            
+
         }
     }
 }
-.vs--multiple{
+
+.vs--multiple {
     .vs__selected {
-        @apply  hover:text-white;
+        @apply hover:text-white;
 
     }
 }
+
 .vs__clear,
 .vs__deselect {
-    svg{
+    svg {
         transform: scale(0.8);
     }
 }
-.vs__selected-options{
+
+.vs__selected-options {
     padding: 0 4px !important;
 }
+
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2A85FF;
-    --vs-border-color:#EAECF0;
-    --vs-border-radius:4px;
-    border:1px solid  var(--vs-border-color);
-    top:calc(100% + 3px) !important;
+    --vs-border-color: #EAECF0;
+    --vs-border-radius: 4px;
+    border: 1px solid var(--vs-border-color);
+    top: calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;
     z-index: 9999 !important;
-    padding:0 !important;
-    @apply overflow-x-hidden shadow-8  ;
+    padding: 0 !important;
+    @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply text-sm font-medium  p-4;
-        &:not(:last-child){
+        @apply text-sm font-medium p-4;
+
+        &:not(:last-child) {
             @apply border-b border-base-20;
         }
     }
 }
-.vs__actions{
-    padding:4px 11px 0 3px !important;
+
+.vs__actions {
+    padding: 4px 11px 0 3px !important;
 }
 
 // block editor css
@@ -839,13 +871,15 @@ option[disabled]:not([value="null"]) {
 .list-leave-active {
     position: absolute;
 }
+
 .bg-gradient-custom {
-    background: 
-    linear-gradient(rgba(0,0,0,0), rgba(42, 133, 255, 1)),        
-    linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
+    background:
+        linear-gradient(rgba(0, 0, 0, 0), rgba(42, 133, 255, 1)),
+        linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
 }
+
 .bg-gradient-custom:hover {
-    background: 
-    linear-gradient(rgba(0,0,0,0.2), rgba(42, 133, 255, 1)),        
-    linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.2), rgba(42, 133, 255, 1)),
+        linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
 }

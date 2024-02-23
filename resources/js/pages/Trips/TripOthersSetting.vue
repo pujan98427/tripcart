@@ -52,13 +52,14 @@ const updateOtherInfo = () => {
 <template>
     <div>
         <the-section-header>Others</the-section-header>
-        <div class="mt-4  ">
+        <div class="border-b border-base-30 mt-4 mb-6"></div>
+        
             <Editor
                 :note="generalTrip.other_info"
                 class=""
                 @save-note="saveNote"
             />
-        </div>
+        
 
         <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
             Save & Continue

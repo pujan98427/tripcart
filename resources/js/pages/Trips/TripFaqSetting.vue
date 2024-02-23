@@ -188,7 +188,9 @@ function deleteFaq(index: number | string): void {
                                         <h3 class="flex items-center gap-3">
                                             <span class="text-base-50 faq-drag">
                                                 <DragSvg /> </span
-                                            >{{ element.title }}
+                                            ><span class="faqEmpty">
+                                                {{ element.title }}
+                                            </span>
                                         </h3>
                                     </template>
                                     <div class="mt-6 space-y-4">
@@ -214,6 +216,7 @@ function deleteFaq(index: number | string): void {
                                                         type="text"
                                                         class="w-full"
                                                         v-model="element.title"
+                                                        placeholder="Provide a question"
                                                     />
                                                     <ValidationError
                                                         :errors="
@@ -316,3 +319,9 @@ function deleteFaq(index: number | string): void {
         </Button>
     </div>
 </template>
+<style>
+.faqEmpty:empty:before{
+    content: "Ask your question here...";
+    color:#DCDFEA;
+}
+</style>
