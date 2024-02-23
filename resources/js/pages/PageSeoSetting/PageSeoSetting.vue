@@ -8,9 +8,11 @@ import TwitterSvg from '@/svgs/TwitterSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import CheckBox from '@/components/CheckBox.vue';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
+import { integer } from '@vuelidate/validators';
+import { formatDate } from '@vueuse/core';
 
 let pageDescription = '';
 const toast = createToaster();
@@ -63,12 +65,29 @@ const formData = ref<FormDataInterface>({
     title: null,
     description: null,
     index: false,
-    no_index: false
+    no_index: false,
+    no_follow: false,
+    no_archive: false,
+    no_image_index: false,
+    no_snippet: false
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
     description: []
+});
+const title = 's dfsd fsd f';
+
+const generalTitleCount = computed<integer>(() => {
+    return (formData.value.title !== null) ? formData.value.title.length : 0;
+});
+
+const generalPermalinkCount = computed<integer>(() => {
+    return (props.slug !== null) ? props.slug.length : 0;
+});
+
+const generalDescriptionCount = computed<integer>(() => {
+    return (formData.value.description !== null) ? formData.value.description.length : 0;
 });
 
 onMounted(() => {
@@ -79,11 +98,7 @@ const fetchSeoSetting = (): void => {
     axios
         .get(`/api/v1/page-seo-settings/${props.pageId}/${props.pageType}`)
         .then((response: AxiosResponse) => {
-            console.log('props', props);
-            console.log('response.data', response.data);
-            console.log('response.data.data', response.data.data);
             if (!response.data.data) {
-                console.log('props.description', props.description);
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
                         const text = block.data.text.replace(/(<([^>]+)>)/gi, '');
@@ -98,7 +113,6 @@ const fetchSeoSetting = (): void => {
             }
         })
         .catch((error: AxiosError) => {
-            console.log('error', error);
             toast.error(error.response.data.message);
         });
 };
@@ -121,6 +135,7 @@ const saveGeneralSeoSetting = (): void => {
                 toast.error('Please, validate your data before saving');
                 validationErrors.value = error.response.data.errors;
             }
+            toast.error(error.response.data.message);
         });
 };
 
@@ -202,7 +217,8 @@ function closeModal() {
                                     <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Title</label>
                                         <div class="flex items-center">
-                                            <span class="text-base-70 text-sm font-medium">86 / 60 (761 / 580px)</span>
+                                            <span class="text-base-70 text-sm font-medium">{{ generalTitleCount
+                                                }} / 60 </span>
                                             <span class="inline-block ml-4 relative overflow-hidden">
                                         <span class="space-x-0.5 w-[168px]">
                                             <span
@@ -240,7 +256,7 @@ function closeModal() {
                                     <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Permalink</label>
                                         <div class="flex items-center">
-                                            <span class="text-base-70  text-sm font-medium">108 / 75</span>
+                                            <span class="text-base-70  text-sm font-medium">{{ generalPermalinkCount }} / 75</span>
                                             <span class="inline-block ml-4 relative overflow-hidden">
                                         <span class="space-x-0.5 w-[168px]">
                                             <span
@@ -279,7 +295,7 @@ function closeModal() {
                                         <label class="font-medium text-sm" for="">Description</label>
                                         <div class="flex items-center">
                                             <span
-                                                class="text-base-70 font-medium  text-sm">133 / 160 (807px / 920px)</span>
+                                                class="text-base-70 font-medium  text-sm">{{ generalDescriptionCount }} / 1000 </span>
                                             <span class="inline-block ml-4 relative overflow-hidden">
                                         <span class="space-x-0.5 w-[168px]">
                                             <span

@@ -8,6 +8,7 @@ use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
+use Illuminate\Support\ItemNotFoundException;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Throwable;
 
@@ -38,6 +39,10 @@ class Handler extends ExceptionHandler
 
         if ($e instanceof UserPaymentCredentialNotFoundException) {
             return ApiResponse::error([], $e->getMessage(), HttpResponse::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        if ($e instanceof ItemNotFoundException) {
+            return ApiResponse::error([], $e->getMessage());
         }
 
         return parent::render($request, $e);
