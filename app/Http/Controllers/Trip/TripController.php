@@ -56,7 +56,7 @@ class TripController extends Controller
         ], 200);
     }
 
-    public function update(TripRequest $request,string $slug): JsonResponse
+    public function update(TripRequest $request, string $slug): JsonResponse
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
 
@@ -82,11 +82,11 @@ class TripController extends Controller
                     }
                     $trip->destinations()->sync($destinationIds);
                 }
-            } else{
+            } else {
                 $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
 
-                foreach($savedTripDestinationIds as $tripDestinationTripId){
-                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where('trip_id',$trip->id)->delete();
+                foreach ($savedTripDestinationIds as $tripDestinationTripId) {
+                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where('trip_id', $trip->id)->delete();
                 }
             }
 
@@ -148,7 +148,7 @@ class TripController extends Controller
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
 
-        $trip->delete();
+        $trip->forceDelete();
 
         return ApiResponse::noContent();
     }
