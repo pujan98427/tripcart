@@ -13,7 +13,8 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
 import { integer } from '@vuelidate/validators';
 import { formatDate } from '@vueuse/core';
-
+const facebookOn = ref(true);
+const twitterOn = ref(false);
 let pageDescription = '';
 const toast = createToaster();
 const navigation = ref([
@@ -177,6 +178,13 @@ const emits = defineEmits(['closeModal']);
 function closeModal() {
     emits('closeModal');
 }
+const selectedOption = ref('Facebook');
+
+function handleOptionChange(event) {
+  selectedOption.value = event.target.value;
+}
+
+
 </script>
 <template>
     <Modal :max-height="'max-height-auto'" title="SEO Setting" @close-modal="closeModal">
@@ -244,9 +252,15 @@ function closeModal() {
                                         </div>
                                     </div>
 
-                                    <Input
+                                    <!-- <Input
                                         v-model="formData.title" class="text-base-50 mt-1.5"
-                                        type="text" />
+                                        type="text" /> -->
+                                        <select class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
+                                            <option value="" v-for="items in 5">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days</option>
+                                        
+                                    
+                                   
+                                </select>  
                                     <p class="text-base-70 text-[0.812rem] mt-1.5">This is what will appear in the first
                                         line when
                                         this post
@@ -346,106 +360,176 @@ function closeModal() {
                         <div v-if="item.label === 'Social'" class="">
                             <div class="p-1 rounded-lg inline-block bg-base-10 space-x-1">
                             <span class="inline-block">
-                                <input id="" class="hidden peer" name="" type="radio" value="Facebook">
+                                <input id="facebook_toggle" class="hidden peer" name="" type="radio" v-model="selectedOption" value="Facebook"  >
                                 <label
                                     class="inline-flex gap-2 py-2 rounded-md cursor-pointer  text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-500 peer-checked:shadow-8 hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
-                                    for="">
+                                    for="facebook_toggle">
                                     <span>
                                         <FacebookSvg />
                                     </span> Facebook </label>
                             </span>
                                 <span class="inline-block">
-                                <input id="" class="hidden peer" name="" type="radio" value=" Twitter">
+                                <input id="twitter_toggle" class="hidden peer" name="" type="radio"  @change="handleOptionChange" v-model="selectedOption" value="Twitter">
                                 <label
                                     class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-500 peer-checked:shadow-8 hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
-                                    for="y1gpo8nldgn">
+                                    for="twitter_toggle">
                                     <span>
                                         <TwitterSvg />
                                     </span> Twitter </label>
                             </span>
 
                             </div>
-                            <div class="border border-base-30 rounded-lg mt-6">
-                                <div class="flex  items-center gap-4 p-6">
-                                    <figure>
+                            <!-- facebook -->
+                            <div v-if="selectedOption === 'Facebook'" >
+                                <div class="border border-base-30 rounded-lg mt-6">
+                                    <div class="flex  items-center gap-4 p-6">
+                                        <figure>
+                                            <img
+                                                alt=""
+                                                class="rounded-full w-16 h-16 "
+                                                src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                        </figure>
+                                        <div>
+                                            <h4 class="text-xl">Elena Santiago
+                                
+                                            </h4>
+                                            <span class="text-base-70">
+                                                2 hrs
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <figure >
                                         <img
                                             alt=""
-                                            class="rounded-full w-16 h-16 "
                                             src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
                                     </figure>
-                                    <div>
-                                        <h4 class="text-xl">Elena Santiago
-                                           
-                                        </h4>
-                                        <span class="text-base-70">
-                                            2 hrs
-                                        </span>
+                                    <div class=" p-6">
+                                            <router-link class="text-lg block hover:text-primary-100" to="/">
+                                                https://pujan.codewingproducts.com/trip/trip-title/
+                                            </router-link>
+                                            <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
+                                
+                                            </h4>
+                                            <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
+                                
                                     </div>
                                 </div>
-                                <figure >
-                                    <img
-                                        alt=""
-                                        src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                </figure>
-                                <div class=" p-6">
-                                        <router-link class="text-lg block hover:text-primary-100" to="/">
-                                            https://pujan.codewingproducts.com/trip/trip-title/
+                                <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
+                                    <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                        <label>
+                                            Customize the title, description and images of your post used while sharing on
+                                            Facebook
+                                            and
+                                            Twitter.
+                                        </label>
+                                        <router-link
+                                            class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
+                                            to="/">Read More
                                         </router-link>
-                                        <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
-                                           
-                                        </h4>
-                                        <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
-                                    
+                                    </div>
                                 </div>
-
-                            </div>
-
-                            <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
-                                <div class="space-y-1  text-center font-medium text-[#F79009]">
-                                    <label>
-
-                                        Customize the title, description and images of your post used while sharing on
-                                        Facebook
-                                        and
-                                        Twitter.
-                                    </label>
-                                    <router-link
-                                        class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
-                                        to="/">Read More
-                                    </router-link>
+                                <div class="mt-6">
+                                    <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
+                                    <span class="inline-block text-center text-primary-100">
+                                        <UploadSvg />
+                                    </span>
+                                        <p class="text-sm">
+                                            <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                        </p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="mt-6">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
-                                <span class="inline-block text-center text-primary-100">
-                                    <UploadSvg />
-                                </span>
-                                    <p class="text-sm">
-                                        <span class="font-semibold text-primary-100">Open Image Gallery</span>
-                                    </p>
+                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                    <label class="font-medium text-sm" for="">Title</label>
+                                    <Input
+                                        placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
+                                        type="text" />
                                 </div>
+                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                    <label class="font-medium text-sm" for="">Description</label>
+                                    <textarea
+                                        class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
+                                        placeholder="Title here"></textarea>
+                                </div>
+                                <Button class="py-[7px] px-6 mt-6">
+                                    Save
+                                </Button>
                             </div>
-                            <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
-                                <label class="font-medium text-sm" for="">Title</label>
-                               
-                                    <select class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
-                                            <option value="" v-for="items in 5">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days</option>
-                                        
-                                    
-                                   
-                                </select>   
-                            </div>
-                            <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
 
-                                <label class="font-medium text-sm" for="">Description</label>
-                                <textarea
-                                    class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
-                                    placeholder="Title here"></textarea>
-
+                              <!-- twitter -->
+                              <div v-if="selectedOption === 'Twitter'">
+                                <div class="border border-base-30 rounded-lg mt-6">
+                                    <div class="flex  items-center gap-4 p-6">
+                                        <figure>
+                                            <img
+                                                alt=""
+                                                class="rounded-full w-16 h-16 "
+                                                src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                        </figure>
+                                        <div>
+                                            <h4 class="text-xl">Elena Santiago
+                                
+                                            </h4>
+                                            <span class="text-base-70">
+                                                2 hrs
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <figure >
+                                        <img
+                                            alt=""
+                                            src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                    </figure>
+                                    <div class=" p-6">
+                                            <router-link class="text-lg block hover:text-primary-100" to="/">
+                                                https://pujan.codewingproducts.com/trip/trip-title/
+                                            </router-link>
+                                            <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
+                                
+                                            </h4>
+                                            <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
+                                
+                                    </div>
+                                </div>
+                                <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
+                                    <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                        <label>
+                                            Customize the title, description and images of your post used while sharing on
+                                            Facebook
+                                            and
+                                            Twitter.
+                                        </label>
+                                        <router-link
+                                            class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
+                                            to="/">Read More
+                                        </router-link>
+                                    </div>
+                                </div>
+                                <div class="mt-6">
+                                    <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
+                                    <span class="inline-block text-center text-primary-100">
+                                        <UploadSvg />
+                                    </span>
+                                        <p class="text-sm">
+                                            <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                    <label class="font-medium text-sm" for="">Title</label>
+                                    <Input
+                                        placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
+                                        type="text" />
+                                </div>
+                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                    <label class="font-medium text-sm" for="">Description</label>
+                                    <textarea
+                                        class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
+                                        placeholder="Title here"></textarea>
+                                </div>
+                                <Button class="py-[7px] px-6 mt-6">
+                                    Save
+                                </Button>
                             </div>
-                            <Button class="py-[7px] px-6 mt-6">
-                                Save
-                            </Button>
                         </div>
                         <!-- advance -->
                         <div v-if="item.label === 'Advanced'" class="">
