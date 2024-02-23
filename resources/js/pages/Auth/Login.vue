@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
-import Input from '@/components/Input.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import ValidationErrorVue from '@/components/ValidationErrorVue.vue';
-import XDivider from '@/components/XDivider.vue';
-import AuthContainer from '@/components/auth/AuthContainer.vue';
-import Card from '@/components/auth/Card.vue';
-import SocialButton from '@/components/auth/SocialButton.vue';
-import useAuthHelper from '@/composables/useAuthHelper';
-import loginWindow from '@/helpers/popupWindow';
-import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
-import { useAuthStore } from '@/store/useAuthStore';
-import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
-import EyeSvg from '@/svgs/EyeSvg.vue';
-import GoogleSvg from '@/svgs/GoogleSvg.vue';
-import useVuelidate from '@vuelidate/core';
-import { email } from '@vuelidate/validators';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import Button from "@/components/Button.vue";
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import Input from "@/components/Input.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import ValidationErrorVue from "@/components/ValidationErrorVue.vue";
+import XDivider from "@/components/XDivider.vue";
+import AuthContainer from "@/components/auth/AuthContainer.vue";
+import Card from "@/components/auth/Card.vue";
+import SocialButton from "@/components/auth/SocialButton.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
+import loginWindow from "@/helpers/popupWindow";
+import { requiredWithCustomMessage } from "@/helpers/validatorHelper";
+import { useAuthStore } from "@/store/useAuthStore";
+import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
+import GoogleSvg from "@/svgs/GoogleSvg.vue";
+import useVuelidate from "@vuelidate/core";
+import { email } from "@vuelidate/validators";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { useRouter } from "vue-router";
 const { redirectIfAuthenticated } = useAuthHelper();
 
 const authStore = useAuthStore();
@@ -37,8 +37,8 @@ interface errorMessageInterface {
 }
 
 const credentials = reactive<credentialInterface>({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
 });
 
 const errorMessage = ref<errorMessageInterface>({
@@ -47,8 +47,8 @@ const errorMessage = ref<errorMessageInterface>({
 });
 
 const rules = {
-    email: { required$: requiredWithCustomMessage('email'), email },
-    password: { required$: requiredWithCustomMessage('password') },
+    email: { required$: requiredWithCustomMessage("email"), email },
+    password: { required$: requiredWithCustomMessage("password") },
 };
 
 const v$ = useVuelidate(rules, credentials);
@@ -58,12 +58,12 @@ const loginSubmit = async (): Promise<void> => {
 
     if (isValid) {
         axios
-            .get('/sanctum/csrf-cookie')
+            .get("/sanctum/csrf-cookie")
             .then((response: AxiosResponse) => {
                 axios
-                    .post('/login', credentials)
+                    .post("/login", credentials)
                     .then((res: AxiosResponse) => {
-                        router.push({ name: 'dashboard' });
+                        router.push({ name: "dashboard" });
                         authStore.fetchUser();
                         router.go(0);
                     })
@@ -74,18 +74,17 @@ const loginSubmit = async (): Promise<void> => {
                         }
                     });
             })
-            .catch((error: AxiosError) => {
-            });
+            .catch((error: AxiosError) => {});
     }
 };
 
 onMounted(() => {
     setTimeout(redirectIfAuthenticated, 500);
-    window.addEventListener('message', apprehendOAuthSignal, false);
+    window.addEventListener("message", apprehendOAuthSignal, false);
 });
 
 onBeforeUnmount(() => {
-    window.addEventListener('message', apprehendOAuthSignal);
+    window.addEventListener("message", apprehendOAuthSignal);
 });
 
 let popupWindow: Window | false = false;
@@ -95,7 +94,7 @@ const authLogin = (provider) => {
     }
     popupWindow = loginWindow();
     axios
-        .get('/sanctum/csrf-cookie')
+        .get("/sanctum/csrf-cookie")
         .then((response) => {
             axios
                 .get(`/api/v1/oauth/${provider}`)
@@ -103,11 +102,9 @@ const authLogin = (provider) => {
                     // @ts-expect-error
                     popupWindow.location.href = response.data.url;
                 })
-                .catch((error) => {
-                });
+                .catch((error) => {});
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 const apprehendOAuthSignal = (event) => {
     if (event.origin !== window.origin || !event.data.userEmail) {
@@ -118,15 +115,17 @@ const apprehendOAuthSignal = (event) => {
         .then((user) => {
             redirectIfAuthenticated();
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 
 function gotoCreateAccount() {
-    router.push({ name: 'register' });
+    axios.post("/logout");
+    authStore.deAuthenticateUser();
+    router.push({ name: "register" });
 }
+
 const passwordType = computed(() => {
-    return passwordTypePassword.value ? 'password' : 'text';
+    return passwordTypePassword.value ? "password" : "text";
 });
 </script>
 
