@@ -217,5 +217,6 @@ export default [
             title: 'Media',
         },
     },
+  
    
 ];

@@ -8,6 +8,7 @@ import NavigationSvg from "@/svgs/NavigationSvg.vue";
 import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
+import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import SiteSettingsSvg from "@/svgs/SiteSettingsSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
@@ -146,6 +147,11 @@ const model = shallowRef([
                 label: "Media",
                 icon: MediaSvg,
                 to: "/media",
+            },
+            {
+                label: "Domain Settings",
+                icon: GlobeSvg,
+                to: "/domain-setting",
             },
         ],
     },

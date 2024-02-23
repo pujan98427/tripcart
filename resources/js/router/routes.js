@@ -60,6 +60,15 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: "/domain-setting",
+        name: "domain-setting",
+        component: importPage("DomainSetting"),
+        meta: {
+            title: "Domain Setting",
+            auth: true,
+        },
+    },
 
     {
         path: "/checkout",
