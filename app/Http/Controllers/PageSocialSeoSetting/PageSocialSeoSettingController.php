@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Http\Controllers\PageSocialSeoSetting;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\PageSocialSeoSetting\PageSocialSeoSettingRequest;
+use App\Http\Resources\PageSocialSettingResource\PageSocialSeoSettingResource;
+use App\Response\ApiResponse;
+use App\Services\PageSocialSeoSetting\PageSocialSeoSettingService;
+use Illuminate\Http\JsonResponse;
+
+class PageSocialSeoSettingController extends Controller
+{
+    public function __construct(private readonly PageSocialSeoSettingService $pageSocialSeoSettingService)
+    {
+    }
+
+    public function store(PageSocialSeoSettingRequest $request): JsonResponse
+    {
+        return ApiResponse::success(
+            PageSocialSeoSettingResource::make(
+                $this->pageSocialSeoSettingService->updateOrCreate($request->validated())
+            )->resolve(),
+            'SEO Setting saved successfully'
+        );
+    }
+
+    public function show(int $seoableId, string $seoableType): JsonResponse
+    {
+        $pageSocialSeoSetting = $this->pageSocialSeoSettingService->getSeoSetting($seoableId, $seoableType);
+        if (!$pageSocialSeoSetting) {
+            return ApiResponse::success(null);
+        }
+
+        return ApiResponse::success(PageSocialSeoSettingResource::make($pageSocialSeoSetting)->resolve());
+    }
+}

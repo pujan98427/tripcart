@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\PageSeoSettingType;
+use App\Enums\PageSocialSeoSettingType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+
+class PageSocialSeoSetting extends Model
+{
+    protected $fillable = [
+        'seoable_id',
+        'seoable_type',
+        'type',
+        'title',
+        'description',
+    ];
+
+    protected $casts = [
+        'seoable_type' => PageSeoSettingType::class,
+        'type' => PageSocialSeoSettingType::class,
+    ];
+
+    public function seoable(): MorphTo
+    {
+        return $this->morphTo();
+    }
+}

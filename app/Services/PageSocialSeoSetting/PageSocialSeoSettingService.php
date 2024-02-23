@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Services\PageSocialSeoSetting;
+
+use App\Enums\PageSeoSettingType;
+use App\Models\PageSocialSeoSetting;
+use App\Repositories\PageSocialSeoSettingRepository;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\ItemNotFoundException;
+
+class PageSocialSeoSettingService
+{
+    public function __construct(private readonly PageSocialSeoSettingRepository $pageSocialSeoSettingRepository)
+    {
+    }
+
+    public function updateOrCreate($data)
+    {
+        $data['seoable_type'] = $this->getSeoableTypeClass($data['seoable_type']);
+
+        if (!$this->checkSeoableAccess($data['seoable_type']->value, $data['seoable_id'])) {
+            throw new ItemNotFoundException("Item not found to save this seo setting");
+        }
+
+        return $this->pageSocialSeoSettingRepository->updateOrCreate($data);
+    }
+
+    private function getSeoableTypeClass(string $seoableType): PageSeoSettingType
+    {
+        $seoableType = strtoupper($seoableType);
+        return constant("App\Enums\PageSeoSettingType::{$seoableType}");
+    }
+
+    private function checkSeoableAccess(string $class, int $id): bool
+    {
+        /** @var Model $class */
+        return (bool)$class::query()
+            ->where([
+                'id' => $id,
+                'user_id' => auth()->id()
+            ])
+            ->count();
+    }
+
+    public function getSeoSetting(int $seoableId, string $seoableType): PageSocialSeoSetting|null
+    {
+        return $this->pageSocialSeoSettingRepository->getSeoSetting(
+            $seoableId,
+            $this->getSeoableTypeClass($seoableType)
+        );
+    }
+}

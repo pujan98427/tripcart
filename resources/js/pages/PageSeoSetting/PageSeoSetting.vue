@@ -173,10 +173,14 @@ function toggleHandler(index) {
     navigation.value[index].current = true;
 }
 
-const emits = defineEmits(['closeModal']);
+const emits = defineEmits(['closeModal', 'openSeoGallery']);
 
 function closeModal() {
     emits('closeModal');
+}
+
+function openSeoGallery() {
+    emits('openSeoGallery');
 }
 const selectedOption = ref('Facebook');
 
@@ -257,10 +261,10 @@ function handleOptionChange(event) {
                                         type="text" /> -->
                                         <select class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
                                             <option value="" v-for="items in 5">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days</option>
-                                        
-                                    
-                                   
-                                </select>  
+
+
+
+                                </select>
                                     <p class="text-base-70 text-[0.812rem] mt-1.5">This is what will appear in the first
                                         line when
                                         this post
@@ -391,7 +395,7 @@ function handleOptionChange(event) {
                                         </figure>
                                         <div>
                                             <h4 class="text-xl">Elena Santiago
-                                
+
                                             </h4>
                                             <span class="text-base-70">
                                                 2 hrs
@@ -408,10 +412,10 @@ function handleOptionChange(event) {
                                                 https://pujan.codewingproducts.com/trip/trip-title/
                                             </router-link>
                                             <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
-                                
+
                                             </h4>
                                             <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
-                                
+
                                     </div>
                                 </div>
                                 <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
@@ -467,7 +471,7 @@ function handleOptionChange(event) {
                                         </figure>
                                         <div>
                                             <h4 class="text-xl">Elena Santiago
-                                
+
                                             </h4>
                                             <span class="text-base-70">
                                                 2 hrs
@@ -484,10 +488,10 @@ function handleOptionChange(event) {
                                                 https://pujan.codewingproducts.com/trip/trip-title/
                                             </router-link>
                                             <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
-                                
+
                                             </h4>
                                             <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
-                                
+
                                     </div>
                                 </div>
                                 <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">

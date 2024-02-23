@@ -419,7 +419,8 @@ function closeSeoModal() {
                         </form>
                     </div>
 
-                    <Modal v-if="imageModal" title="Add image(s) to gallery" @closeModal="closeModal">
+                    <Modal v-if="imageModal" title="Add image(s) to gallery"
+                           @closeModal="closeModal">
                         <form @submit.prevent="uploadInGalleryDestination">
                             <div class="">
                                 <div class="">
@@ -543,14 +544,15 @@ function closeSeoModal() {
                         </Modal>
                     </template>
 
-                    <PageSeoSetting
-                        v-if="destinationSeo"
-                        :description="formData.description"
-                        :page-id="formData.id"
-                        :slug="formData.slug"
-                        :title="formData.name"
-                        page-type="destination"
-                        @closeModal="closeSeoModal"
+                    <PageSeoSetting v-if="destinationSeo"
+                                    :description="formData.description"
+                                    :page-id="formData.id"
+                                    :slug="formData.slug"
+                                    :title="formData.name"
+                                    page-type="destination"
+                                    style="z-index: 1"
+                                    @closeModal="closeSeoModal"
+                                    @openSeoGallery="toggleImageModalDestination"
                     />
                 </div>
             </section>
