@@ -1,12 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory } from "vue-router";
 
-import routes from './routes';
-import { useAuthStore } from '@/store/useAuthStore';
+import routes from "./routes";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    
 });
 
 router.beforeEach(async (to, from, next) => {
@@ -20,14 +19,18 @@ router.beforeEach(async (to, from, next) => {
 
     if (to.matched.some((route) => route.meta.auth === true)) {
         if (authStore.isAuthenticated) {
-            if (authStore.isVerified) {
-                next();
+            if (!authStore.isVerified) {
+                if (to.name.trim() === "verify-email") {
+                    next();
+                } else {
+                    return false;
+                }
             } else {
-                next({ name: 'verify-email' });
+                next();
             }
         } else {
             next({
-                name: 'login',
+                name: "login",
             });
         }
     } else {
@@ -43,12 +46,12 @@ axios.interceptors.response.use(
     function (error) {
         if (
             [401, 419].includes(error.response.status) &&
-            !error.response.request.responseURL.endsWith('api/user')
+            !error.response.request.responseURL.endsWith("api/user")
         ) {
             const authStore = useAuthStore();
             authStore.deAuthenticateUser();
             router.push({
-                name: 'login',
+                name: "login",
             });
         }
         return Promise.reject(error);
