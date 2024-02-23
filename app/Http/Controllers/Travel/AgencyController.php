@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Models\Agency;
 use App\Models\TravelCategory;
+use App\Notifications\CustomDomainRequestMail;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Psy\Util\Json;
 use Symfony\Component\HttpFoundation\Response;
@@ -86,5 +88,29 @@ class AgencyController extends Controller
         }
 
         return ApiResponse::success(['currency' => $agency->currency], 'Fetched Successfully');
+    }
+
+    public function updateDomain(Request $request)
+    {
+        $agency = auth()->user()->agency;
+        $this->validate($request,[
+            'subdomain'=>"required|unique:agencies,domain,{$agency->id}",
+            'has_custom_domain'=>'boolean',
+            'custom_domain'=>'required_if:subdomain,null|nullable|url'
+        ]);
+        $agency->update([
+            'domain'=>$request->domain && (!$request->has_custom_domain)?$request->domain:$agency->domain,
+            'has_custom_domain'=>$request->has_custom_domain,
+            'custom_domain'=>$request->has_custom_domain?$request->custom_domain:null
+        ]);
+        if ($request->has_custom_domain && $request->custom_domain) {
+            Notification::route('mail', config('mail.admin_email'))
+                ->notify(
+                    new CustomDomainRequestMail(
+                        $request->custom_domain
+                    )
+                );
+        }
+        return ApiResponse::created('Updated successfully');
     }
 }

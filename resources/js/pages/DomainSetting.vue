@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import Editor from '@/components/Editor.vue';
@@ -10,8 +10,34 @@ import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import { ref } from 'vue';
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
 
+interface agencyDataInterface {
+    subdomain:string,
+    has_custom_domain:boolean,
+    custom_domain:string
+}
+
+const agencyData = ref<agencyDataInterface>({
+    subdomain:null,
+    has_custom_domain:false,
+    custom_domain:null
+})
+
+const updateDomain = (): void => {
+    axios
+        .put('/api/v1/domain', agencyData.value)
+        .then((response: AxiosResponse) => {
+            toast.success('Updated successfully');
+        })
+        .catch((error: AxiosError) => {
+            toast.error("Error while updating Domain");
+        })
+}
+//use uath store to get domain info
 </script>
 
 <template>
@@ -32,7 +58,12 @@ import { ref } from 'vue';
                                 </label>
                             </div>
                             <div class="flex items-center gap-1.5 flex-1">
-                                <Input type="text" placeholder="Text here..." class="w-full" />
+                                <Input type="text" placeholder="subdomain"
+                                    class="w-full" disabled
+                                    v-if="agencyData.has_custom_domain"/>
+                                <Input type="text" placeholder="subdomain"
+                                    class="w-full"
+                                    v-model="agencyData.subdomain" v-else/>
                             </div>
                         </div>
                         <div>
@@ -46,7 +77,7 @@ import { ref } from 'vue';
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-1">
-                                    <SwitchToggle />
+                                    <SwitchToggle v-model="agencyData.has_custom_domain" />
                                 </div>
                             </div>
                         </div>
@@ -58,12 +89,16 @@ import { ref } from 'vue';
                                 </label>
                             </div>
                             <div class=" flex-1">
-                                <Input type="text" placeholder="https://codewing.co/" class="w-full" />
+                                <Input type="text" placeholder="https://codewing.co"
+                                    class="w-full"
+                                    v-model="agencyData.custom_domain" v-if="agencyData.has_custom_domain"/>
+                                <Input type="text" placeholder="https://codewing.co"
+                                    class="w-full" disabled
+                                    v-else/>
                                 <p class="text-xs mt-1 leading-[1.7]">Picture a serene island with lush greenery and a peaceful lake or shoreline. On this island, a lone man sits by the water's edge, his fishing rod cast out into the calm waters.
                                     <router-Link :to="{ name: 'domain-setting' }" class="text-primary-100 italic">Learn More</router-Link> </p>
                             </div>
                         </div>
-                     
                         <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
                             <div class="basis-[248px] inline-flex items-center gap-1.5">
                                 <label for="email_address" class="text-sm font-semibold text-base-100">
@@ -96,7 +131,7 @@ import { ref } from 'vue';
                         <div class="border-b border-base-20"></div>
                         <div class="flex items-center gap-4">
                             <ButtonOutline class="py-1.5 px-6">Test Domain</ButtonOutline>
-                            <Button class="py-1.5 px-6">Save</Button>
+                            <Button @click="updateDomain" class="py-1.5 px-6">Save</Button>
                         </div>
                     </div>
                 </div>
