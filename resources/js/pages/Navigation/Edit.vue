@@ -243,53 +243,35 @@ function arrangeMenus(): void {
                     <div class="border-b border-base-20 my-6"></div>
                     <div class="max-w-[860px] ml-auto">
                         <div class="border border-base-20 rounded-lg">
-                            <table class="w-full rounded-lg shadow-1">
-                                <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                        >
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1"
-                                            >
-                                                Menu Items
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
-                                                </span>
-                                            </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-right border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <template v-if="menuItems.length">
-                                    <draggable
-                                        item-key="menu-list"
-                                        v-bind="dragConfig"
-                                        v-model="menuItems"
-                                        @end="arrangeMenus"
-                                        tag="tbody"
-                                        class="w-full"
-                                    >
-                                        <template #item="{ element, index }">
-                                            <tr
-                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                            >
-                                                <td
-                                                    class="px-6 py-4 whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
-                                                >
-                                                    <span
-                                                        class="inline-flex items-center gap-4"
-                                                        ><span
-                                                            class="menu-drag inline-block text-base-50 hover:text-primary-100 cursor-pointer"
+                            <div class="flex items-center border-b border-base-20 bg-base-10 text-sm font-medium justify-between">
+                                <div class="px-6 py-3 flex items-center gap-2">
+                                    Menu Items
+                                    <span class="inline-block">
+                                        <ArrowDownSvg />
+                                    </span>
+                                </div>
+                                <div class="px-6 py-3">
+                                    Actions
+                                    
+                                </div>
+                            </div>
+                            <template v-if="menuItems.length">
+                                <draggable
+                                    item-key="menu-list"
+                                    v-bind="dragConfig"
+                                    v-model="menuItems"
+                                    @end="arrangeMenus"
+                                    tag="div"
+                                    class="w-full"
+                                >
+                                    <template #item="{ element, index }">
+                                        <div class="flex items-center border-b border-base-20  text-sm font-medium justify-between">
+                                            <div class="px-6 py-3 flex items-center gap-4">
+                                                    <span class="menu-drag inline-block text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
                                                             <DragSvg />
                                                         </span>
-                                                        {{ element.name }}</span
-                                                    >
+                                                        {{ element.name }}
                                                     <ValidationError
                                                         :errors="
                                                             errorMessage(
@@ -306,11 +288,9 @@ function arrangeMenus(): void {
                                                             )
                                                         "
                                                     />
-                                                </td>
-                                                <td
-                                                    class="px-6 py-4 whitespace-nowrap text-right"
-                                                >
-                                                    <span class="space-x-6">
+                                            </div>
+                                            <div class="px-6 py-3">
+                                                <span class="space-x-6">
                                                         <span
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
@@ -331,7 +311,7 @@ function arrangeMenus(): void {
                                                             </span>
                                                         </span>
                                                         <span
-                                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                         >
                                                             <DeleteSvg
                                                                 @click="
@@ -350,25 +330,15 @@ function arrangeMenus(): void {
                                                             </span>
                                                         </span>
                                                     </span>
-                                                </td>
-                                            </tr>
-                                        </template>
-                                    </draggable>
-                                </template>
-                                <tfoot class="w-full" v-else>
-                                    <tr
-                                        class="bg-base-150 rounded-2xl border-light border-b-0"
-                                    >
-                                        <td
-                                            class="px-6 py-4 whitespace-nowrap text-center"
-                                            colspan="2"
-                                        >
-                                            Menu doesn't have any items.
-                                        </td>
-                                    </tr>
-                                </tfoot>
-                            </table>
+                                                
+                                            </div>
+                                        </div>
+                                    </template>
+                                </draggable>
+                            </template>
+                            
                         </div>
+                       
                         <ButtonOutline
                             class="py-[7px] px-6 mt-6"
                             @click="toggleMenu"
