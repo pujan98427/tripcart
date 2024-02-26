@@ -90,6 +90,16 @@ class AgencyController extends Controller
         return ApiResponse::success(['currency' => $agency->currency], 'Fetched Successfully');
     }
 
+    public function getDomain()
+    {
+        $agency = auth()->user()->agency;
+        return ApiResponse::success([
+            'subdomain'=>$agency->domain,
+            'has_custom_domain'=>boolval($agency->has_custom_domain),
+            'custom_domain'=>$agency->custom_domain,
+        ],'Domain information fetched');
+    }
+
     public function updateDomain(Request $request)
     {
         $agency = auth()->user()->agency;
@@ -112,5 +122,15 @@ class AgencyController extends Controller
                 );
         }
         return ApiResponse::created('Updated successfully');
+    }
+
+    function checkConnection(Request $request)
+    {
+        if($socket =@ fsockopen($request->url, 80, $errno, $errstr, 30)) {
+            fclose($socket);
+            return ApiResponse::noContent('204');
+        } else {
+            return ApiResponse::noContent('418');
+        }
     }
 }

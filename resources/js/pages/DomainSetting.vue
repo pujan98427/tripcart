@@ -9,7 +9,7 @@ import ToolTip from '@/components/ToolTip.vue';
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 
@@ -23,10 +23,15 @@ interface agencyDataInterface {
 
 const agencyData = ref<agencyDataInterface>({
     subdomain:null,
-    has_custom_domain:false,
+    has_custom_domain:null,
     custom_domain:null
 })
 
+const connectionStatus = ref(null);
+
+onMounted(() => {
+    getDomain();
+});
 const updateDomain = (): void => {
     axios
         .put('/api/v1/domain', agencyData.value)
@@ -37,7 +42,32 @@ const updateDomain = (): void => {
             toast.error("Error while updating Domain");
         })
 }
-//use uath store to get domain info
+const getDomain = (): void => {
+    axios
+        .get('/api/v1/domain')
+        .then((response: AxiosResponse) => {
+            agencyData.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            toast.error("Error while accessing domain information");
+        })
+}
+
+const testConnection = ():void =>{
+    if (agencyData.value.has_custom_domain && agencyData.value.custom_domain) {
+        let url =agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, '');
+        axios
+        .post(`/api/v1/check-connection/`,{url:url})
+        .then((response: AxiosResponse) => {
+            connectionStatus.value = true;
+        })
+        .catch((error: AxiosError) => {
+            if (error.response.status==418) {
+                connectionStatus.value = false;
+            }
+        })
+    }
+}
 </script>
 
 <template>
@@ -76,7 +106,7 @@ const updateDomain = (): void => {
                                         <ToolTip>this is tooltip</ToolTip>
                                     </span>
                                 </div>
-                                <div class="flex items-center gap-1.5 flex-1">
+                                <div class="flex items-center gap-1.5 flex-1" v-if="agencyData.has_custom_domain!== null">
                                     <SwitchToggle v-model="agencyData.has_custom_domain" />
                                 </div>
                             </div>
@@ -99,16 +129,16 @@ const updateDomain = (): void => {
                                     <router-Link :to="{ name: 'domain-setting' }" class="text-primary-100 italic">Learn More</router-Link> </p>
                             </div>
                         </div>
-                        <div class="flex flex-col tablet-md:flex-row gap-4 mt-4">
+                        <div class="flex flex-col tablet-md:flex-row gap-4 mt-4" v-if="agencyData.has_custom_domain">
                             <div class="basis-[248px] inline-flex items-center gap-1.5">
                                 <label for="email_address" class="text-sm font-semibold text-base-100">
                                     Domain Status
 
                                 </label>
                             </div>
-                            <div class="flex items-center gap-10 flex-1"> 
+                            <div class="flex items-center gap-10 flex-1" v-if="connectionStatus!==null"> 
                                 <!-- if not active class="text-base-50"-->
-                                <div class="inline-flex items-center gap-1.5 ">
+                                <div class="inline-flex items-center gap-1.5 " v-if="connectionStatus">
                                     <!-- if not active class="text-base-50"-->
                                     <span class="inline-block  text-alert-green">
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -117,7 +147,7 @@ const updateDomain = (): void => {
                                     </span>
                                     Pinging
                                 </div>
-                                <div class="inline-flex items-center gap-1.5">
+                                <div class="inline-flex items-center gap-1.5" v-else>
                                     <span class="inline-block text-alert-red">
                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M10 20C7.34784 20 4.8043 18.9464 2.92893 17.0711C1.05357 15.1957 0 12.6522 0 10C0 7.34784 1.05357 4.8043 2.92893 2.92893C4.8043 1.05357 7.34784 0 10 0C12.6522 0 15.1957 1.05357 17.0711 2.92893C18.9464 4.8043 20 7.34784 20 10C20 12.6522 18.9464 15.1957 17.0711 17.0711C15.1957 18.9464 12.6522 20 10 20ZM15 9H5V11H15V9Z" fill="currentcolor"/>
@@ -130,7 +160,7 @@ const updateDomain = (): void => {
                         </div>
                         <div class="border-b border-base-20"></div>
                         <div class="flex items-center gap-4">
-                            <ButtonOutline class="py-1.5 px-6">Test Domain</ButtonOutline>
+                            <ButtonOutline class="py-1.5 px-6" @click="testConnection">Test Domain</ButtonOutline>
                             <Button @click="updateDomain" class="py-1.5 px-6">Save</Button>
                         </div>
                     </div>

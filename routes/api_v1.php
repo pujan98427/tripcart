@@ -77,6 +77,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
+    Route::get('domain', [AgencyController::class, 'getDomain']);
+    Route::post('check-connection', [AgencyController::class, 'checkConnection']);
     Route::put('domain', [AgencyController::class, 'updateDomain']);
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
