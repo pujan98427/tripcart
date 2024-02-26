@@ -12,16 +12,15 @@ import { useAuthStore } from '@/store/useAuthStore';
 import { createToaster } from '@/toast';
 
 const toast = createToaster();
-const useAuth = useAuthStore();
 const currencies = ref([]);
 const savedCurrency = ref([]);
 const showSelect = ref(false);
 
 onMounted(() => {
-   setTimeout(() =>{
-    getCurrencies();
-   }, 2000);
-    getSavedCurrency();
+    if(showSelect){
+        getSavedCurrency();
+    }
+        getCurrencies();
 })
 
 const getSavedCurrency = () => {
