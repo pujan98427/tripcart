@@ -271,7 +271,6 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                             <template v-if="menuItems.length">
                                 <the-nested-draggable
                                     v-model="menuItems"
-                                    :level="1"
                                     @on-update="
                                         (value) => updateImplementation(value)
                                     "
