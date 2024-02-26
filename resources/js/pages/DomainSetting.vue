@@ -39,7 +39,9 @@ const updateDomain = (): void => {
             toast.success('Updated successfully');
         })
         .catch((error: AxiosError) => {
-            toast.error("Error while updating Domain");
+            if (error.response.status==422) {
+                toast.error(error.response.data.message);
+            }
         })
 }
 const getDomain = (): void => {

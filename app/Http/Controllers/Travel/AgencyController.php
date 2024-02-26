@@ -106,7 +106,7 @@ class AgencyController extends Controller
         $this->validate($request,[
             'subdomain'=>"required|unique:agencies,domain,{$agency->id}",
             'has_custom_domain'=>'boolean',
-            'custom_domain'=>'required_if:subdomain,null|nullable|url'
+            'custom_domain'=>'required_if:subdomain,null|nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
         ]);
         $agency->update([
             'domain'=>$request->domain && (!$request->has_custom_domain)?$request->domain:$agency->domain,
