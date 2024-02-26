@@ -103,26 +103,6 @@ const model = shallowRef([
                 to: "/navigations",
             },
             {
-                label: "Trip Detail",
-                icon: DashboardSvg,
-                to: "/trip/trip-name",
-            },
-            {
-                label: "Trip Listing",
-                icon: DashboardSvg,
-                to: "/trip/list",
-            },
-            {
-                label: "Destination",
-                icon: DashboardSvg,
-                to: "/trip/destination",
-            },
-            {
-                label: "Activities",
-                icon: DashboardSvg,
-                to: "/trip/activities",
-            },
-            {
                 label: "Currency",
                 icon: DashboardSvg,
                 to: "/trip/currency",
