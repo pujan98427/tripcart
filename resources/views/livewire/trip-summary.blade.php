@@ -81,7 +81,7 @@
                                 <label class="max-w-[210px] w-full" for="">{{ $service['title'] }}</label>
                                 <div class="text-base-70 text-sm">
                                     {{ $service['service_title'] }}
-                                    <span class="text-base-70 pt-1">{{ $service['quantity'] }} x ${{ $service['price'] }}</span>
+                                    <span class="text-base-70 pt-1">{{ $service['quantity'] }} x {{$currency}}{{ $service['price'] }}</span>
                                     <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
                                            value="{{ $service['service_item_slug'] }}" />
                                     <input type="hidden" name="extra[{{ $loop->index }}][price]" form="checkout-form"
@@ -90,7 +90,7 @@
                                            value="{{ $service['quantity'] }}" />
                                 </div>
                             </div>
-                            <span class="font-semibold">${{ $extraServiceSubtotal }}</span>
+                            <span class="font-semibold">{{$currency}}{{ $extraServiceSubtotal }}</span>
                         </div>
                     @endif
                 @endforeach
