@@ -83,7 +83,7 @@ class AgencyNavigationLinksService
         $destinations->each(function ($d) use (&$links, $destination) {
             $links[] = [
                 'label' => $d->name,
-                'links' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug)
             ];
         });
 
