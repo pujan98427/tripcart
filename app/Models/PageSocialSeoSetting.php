@@ -6,6 +6,7 @@ use App\Enums\PageSeoSettingType;
 use App\Enums\PageSocialSeoSettingType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 class PageSocialSeoSetting extends Model
 {
@@ -25,5 +26,10 @@ class PageSocialSeoSetting extends Model
     public function seoable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function galleries(): MorphToMany
+    {
+        return $this->morphToMany(Gallery::class, 'galleryable')->withTimestamps();
     }
 }

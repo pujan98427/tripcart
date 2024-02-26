@@ -56,6 +56,12 @@ const isDestinationDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 const isParentDestination = ref(false);
+let fromSeoSetting = false;
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null
+});
+let seoSocialType = ref(null);
 
 interface FormDataInterface {
     id: number;
@@ -242,7 +248,8 @@ const uploadInGalleryDestination = (): void => {
  * Modal functions
  */
 
-const toggleImageModalDestination = (): void => {
+const toggleImageModalDestination = (socialType): void => {
+    seoSocialType = socialType;
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
@@ -257,9 +264,19 @@ function closeModal2() {
     ErrorModal.value = false;
 }
 
-function selectThisImage(image) {
-    selectedImage.value = image;
+function selectThisImage(image, socialType = null) {
+    seoSocialType = socialType;
+
+    if (seoSocialType) {
+        seoSelectedImage.value[seoSocialType] = image;
+    } else {
+        selectedImage.value = image;
+    }
 }
+
+const removeSeoSelectedImage = () => {
+    seoSelectedImage.value = null;
+};
 
 const destinationSeo = ref(false);
 
@@ -270,6 +287,7 @@ function toggleSeoModal() {
 function closeSeoModal() {
     document.body.classList.remove('overflow-hidden');
     destinationSeo.value = false;
+    seoSocialType = null;
 }
 </script>
 
@@ -368,7 +386,7 @@ function closeSeoModal() {
                                         <div class="mt-1">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                @click="toggleImageModalDestination">
+                                                @click="toggleImageModalDestination(false)">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>
@@ -488,14 +506,21 @@ function closeSeoModal() {
                                 <li v-for="(image, index) in images" :key="image"
                                     class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30">
                                     <div class=" relative bg-base-20 rounded-lg cursor-pointer"
-                                         @click="selectThisImage(image)">
+                                         @click="selectThisImage(image, seoSocialType)">
                                         <div class="absolute -top-[18px] -right-[18px]   z-10 ">
                                             <span class="flex items-center">
                                                 <span class="inline-flex items-center">
 
-                                                    <input :id="image.id" v-model="selectedImage" :value="image"
+                                                    <input v-if="seoSelectedImage[seoSocialType]" :id="image.id"
+                                                           v-model="seoSelectedImage[seoSocialType]" :value="image"
                                                            class="openInput hidden simple-checkbox1"
-                                                           type="radio" />
+                                                           type="radio"
+                                                    />
+
+                                                    <input v-else :id="image.id" v-model="selectedImage" :value="image"
+                                                           class="openInput hidden simple-checkbox1"
+                                                           type="radio"
+                                                    />
 
                                                     <label :for="image.id"
                                                            class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"></label>
@@ -545,14 +570,19 @@ function closeSeoModal() {
                     </template>
 
                     <PageSeoSetting v-if="destinationSeo"
+                                    ref="pageSeoSettingModal"
                                     :description="formData.description"
                                     :page-id="formData.id"
+                                    :seoSelectedImage="seoSelectedImage"
                                     :slug="formData.slug"
                                     :title="formData.name"
+                                    :url="`https://${domain}.${redirectUrl}/${seoData.destination ?? '' }/${formData.slug}`"
                                     page-type="destination"
-                                    style="z-index: 1"
+                                    style="z-index: 9999"
                                     @closeModal="closeSeoModal"
                                     @openSeoGallery="toggleImageModalDestination"
+                                    @removeSeoSelectedImage="removeSeoSelectedImage"
+                                    @selectSeoImage="selectThisImage"
                     />
                 </div>
             </section>

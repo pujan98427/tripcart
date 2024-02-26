@@ -16,7 +16,7 @@ class PageSocialSeoSettingService
     {
     }
 
-    public function updateOrCreate($data)
+    public function updateOrCreate($data): PageSocialSeoSetting
     {
         $data['seoable_type'] = $this->getSeoableTypeClass($data['seoable_type']);
 
@@ -24,7 +24,15 @@ class PageSocialSeoSettingService
             throw new ItemNotFoundException("Item not found to save this seo setting");
         }
 
-        return $this->pageSocialSeoSettingRepository->updateOrCreate($data);
+        $pageSocialSeoSetting = $this->pageSocialSeoSettingRepository->updateOrCreate($data);
+
+        if (!empty($data['gallery_id'])) {
+            $pageSocialSeoSetting->galleries()->sync([
+                $data['gallery_id']
+            ]);
+        }
+
+        return $pageSocialSeoSetting;
     }
 
     private function getSeoableTypeClass(string $seoableType): PageSeoSettingType
@@ -44,11 +52,12 @@ class PageSocialSeoSettingService
             ->count();
     }
 
-    public function getSeoSetting(int $seoableId, string $seoableType): PageSocialSeoSetting|null
+    public function getSeoSetting(int $seoableId, string $seoableType, string $type): PageSocialSeoSetting|null
     {
         return $this->pageSocialSeoSettingRepository->getSeoSetting(
             $seoableId,
-            $this->getSeoableTypeClass($seoableType)
+            $this->getSeoableTypeClass($seoableType),
+            $type
         );
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Http\Resources\PageSocialSettingResource;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,10 +17,13 @@ class PageSocialSeoSettingResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $firstGallery = $this->galleries()->first();
         return [
             'type' => $this->type,
             'title' => $this->title,
             'description' => $this->description,
+            'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image_id' => $firstGallery ? $firstGallery->id : null,
         ];
     }
 }

@@ -26,9 +26,10 @@ class PageSocialSeoSettingRequest extends FormRequest
         return [
             'seoable_id' => ['required', 'numeric'],
             'seoable_type' => ['required', 'string'],
-            'type' => ['required', Rule::in(PageSocialSeoSettingType::class)],
+            'type' => ['required', Rule::enum(PageSocialSeoSettingType::class)],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
+            'gallery_id' => ['nullable', 'numeric']
         ];
     }
 }

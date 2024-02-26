@@ -27,9 +27,9 @@ class PageSocialSeoSettingController extends Controller
         );
     }
 
-    public function show(int $seoableId, string $seoableType): JsonResponse
+    public function show(int $seoableId, string $seoableType, string $type): JsonResponse
     {
-        $pageSocialSeoSetting = $this->pageSocialSeoSettingService->getSeoSetting($seoableId, $seoableType);
+        $pageSocialSeoSetting = $this->pageSocialSeoSettingService->getSeoSetting($seoableId, $seoableType, $type);
         if (!$pageSocialSeoSetting) {
             return ApiResponse::success(null);
         }
