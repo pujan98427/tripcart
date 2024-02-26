@@ -64,7 +64,7 @@ class Search extends Component
 
         $agency = Agency::with('user', 'user.Seo')->where('domain', $this->account)->first();
         $this->currency = $agency->currency;
-      
+
         $this->userId = $agency->user->id;
         $this->seoTripSlug = $agency->user->seo->trip;
         $this->seoDestinationSlug = $agency->user->seo->destination;
@@ -228,6 +228,7 @@ class Search extends Component
     #[On('clear-filters')]
     public function clearFilters(): void
     {
+        $this->reset('parentFilterDestinations');
         $this->reset('filterDestinations');
         $this->reset('filterActivities');
         $this->reset('filterDifficultyLevels');
