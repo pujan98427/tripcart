@@ -16,30 +16,30 @@
                     Base Price
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x US${{ $keeping->base_price }}</span>
+                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}</span>
                         @endif
                     @endforeach
                 </p>
-                <strong class="text-base-90 w-2/4 text-right">US${{ $travellerSum }}</strong>
+                <strong class="text-base-90 w-2/4 text-right">{{$currency}}{{ $travellerSum }}</strong>
             </div>
             <div class="flex  justify-between">
                 <p class="w-2/4">
                     Extra services
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x US${{ $keeping->base_price }}</span>
+                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
                         @endif
                     @endforeach
                 </p>
-                <strong class=" text-base-90 w-2/4 text-right">US${{ $extraServiceSum }}</strong>
+                <strong class=" text-base-90 w-2/4 text-right">{{$currency}}{{ $extraServiceSum }}</strong>
             </div>
             <div class="flex  text-alert-green ">
                 <p class=" w-2/4  ">Discount</p>
-                <strong class=" w-2/4 text-right">- US${{ $booking->discount }}</strong>
+                <strong class=" w-2/4 text-right">- {{$currency}}{{ $booking->discount }}</strong>
             </div>
             <div class="flex text-lg bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
-                <strong class="w-2/4 text-right">US${{ $booking->amount }}</strong>
+                <strong class="w-2/4 text-right">{{$currency}}{{ $booking->amount }}</strong>
             </div>
         </div>
         <hr class="mt-6 mb-8">
@@ -71,19 +71,8 @@
                 </span>
                 Total:
             </p>
-            <p class="text-lg">{{$currency}}{{ $booking->amount }}</p>
+            <p class="text-lg w-2/4 text-right">{{$currency}}{{ $booking->amount }}</p>
         </div>
-        <div class="flex  justify-between">
-            <p class="text-base-70 inline-flex items-center gap-3">
-                <span class="  ">
-                    <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.3332 5.33332H1.6665M9.1665 8.66666H4.99984M1.6665 3.83332L1.6665 10.1667C1.6665 11.1001 1.6665 11.5668 1.84816 11.9233C2.00795 12.2369 2.26292 12.4919 2.57652 12.6517C2.93304 12.8333 3.39975 12.8333 4.33317 12.8333L15.6665 12.8333C16.5999 12.8333 17.0666 12.8333 17.4232 12.6517C17.7368 12.4919 17.9917 12.2369 18.1515 11.9233C18.3332 11.5668 18.3332 11.1001 18.3332 10.1667V3.83332C18.3332 2.8999 18.3332 2.43319 18.1515 2.07667C17.9917 1.76307 17.7368 1.5081 17.4232 1.34831C17.0666 1.16666 16.5999 1.16666 15.6665 1.16666L4.33317 1.16666C3.39975 1.16666 2.93304 1.16666 2.57652 1.34831C2.26292 1.5081 2.00795 1.76307 1.84816 2.07667C1.6665 2.43319 1.6665 2.8999 1.6665 3.83332Z" stroke="#4A5578" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    Total:
-                </p>
-                <p class="text-lg w-2/4 text-right">US${{ $booking->amount }}</p>
-            </div>
             <div class="flex  justify-between">
                 <p class="text-base-70 w-2/4 leading-[1.5] ">
                     <span class="  mr-3">
