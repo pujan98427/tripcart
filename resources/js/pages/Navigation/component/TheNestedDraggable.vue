@@ -64,7 +64,7 @@ function updateLink(
                 >
                     <div class="px-6 py-3 flex items-center gap-4">
                         <span
-                            class="menu-drag inline-block text-base-50 hover:text-primary-100 cursor-pointer"
+                            class="menu-drag inline-block text-base-50 hover:text-primary-100 cursor-move"
                         >
                             <DragSvg />
                         </span>
