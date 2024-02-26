@@ -3,7 +3,6 @@ import { ref, computed, defineAsyncComponent, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -262,9 +261,6 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                             >
                                 <div class="px-6 py-3 flex items-center gap-2">
                                     Menu Items
-                                    <span class="inline-block">
-                                        <ArrowDownSvg />
-                                    </span>
                                 </div>
                                 <div class="px-6 py-3">Actions</div>
                             </div>
