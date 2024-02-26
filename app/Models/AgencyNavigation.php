@@ -33,31 +33,36 @@ class AgencyNavigation extends Model
     {
         return [
             [
-                'id' => 'gASdasjhdsKt',
                 'name' => 'Home',
-                'href' => '/'
+                'link' => '/'
             ],
             [
-                'id' => 'ASabaasmBG',
                 'name' => 'Trips',
-                'href' => null,
-                'submenu' => [
+                'link' => null,
+                'links' => [
                     [
-                        'id' => 'SDFSDcssdfs',
                         'name' => 'Everest Trip',
-                        'href' => '/trips/everest-trip'
+                        'link' => '/trips/everest-trip',
+                        'links' => [
+                            [
+                                'name' => 'Everest Trip - 3 days',
+                                'link' => '/trips/everest-trip-short'
+                            ],
+                            [
+                                'name' => 'Everest Trip - 15 days',
+                                'link' => '/trips/everest-trip-long'
+                            ]
+                        ]
                     ],
                     [
-                        'id' => 'FVFewrweccdf',
                         'name' => 'ABC Trek',
-                        'href' => '/trips/abc-treck'
+                        'link' => '/trips/abc-treck'
                     ]
                 ]
             ],
             [
-                'id' => 'kdjsbf kewEW',
                 'name' => 'Privacy and Policy',
-                'href' => '/pages/privacy-policy'
+                'link' => '/pages/privacy-policy'
             ],
         ];
     }
