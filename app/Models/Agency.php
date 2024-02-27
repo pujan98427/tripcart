@@ -39,4 +39,9 @@ class Agency extends Model
     {
         return $this->hasMany(AgencyNavigation::class);
     }
+
+    public function defaultOfMany(): HasOne
+    {
+        return $this->hasOne(AgencyNavigation::class)->oldestOfMany();
+    }
 }
