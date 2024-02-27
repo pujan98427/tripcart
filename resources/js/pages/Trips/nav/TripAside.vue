@@ -2,7 +2,8 @@
 import { ref, computed } from 'vue';
 import SettingSvg from '@/svgs/SettingSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
-import ItinerarySvg from '@/svgs/ItinerarySvg.vue';
+import MapSvg from '@/svgs/MapSvg.vue';
+import MarkerPinSvg from '@/svgs/MarkerPinSvg.vue';
 import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
 import DollarSvg from '@/svgs/DollarSvg.vue';
 import DateSvg from '@/svgs/DateSvg.vue';
@@ -38,7 +39,7 @@ const asideMenus = [
     },
     {
         name: 'Itinerary',
-        icon: ItinerarySvg,
+        icon: MarkerPinSvg,
         event: 'ItinerarySetting',
         TripId: 'trips_itinerary',
     },
@@ -71,7 +72,7 @@ const asideMenus = [
     },
     {
         name: 'Map',
-        icon: ItinerarySvg,
+        icon: MapSvg,
         event: 'TripMapSetting',
     },
     {

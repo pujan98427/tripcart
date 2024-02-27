@@ -16,7 +16,7 @@ const props = defineProps({
       class=" block px-6 py-3   "
     >
       <div class="relative">
-        <span class="inline-block align-middle mr-3.5">
+        <span class="inline-block align-middle mr-3.5 max-w-[20px] w-full">
           <slot></slot>
         </span>
         <span class="align-middle">{{ props.label }}</span>
