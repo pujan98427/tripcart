@@ -56,7 +56,6 @@ const isDestinationDraft = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 const isParentDestination = ref(false);
-let fromSeoSetting = false;
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null
@@ -386,7 +385,7 @@ function closeSeoModal() {
                                         <div class="mt-1">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                @click="toggleImageModalDestination(false)">
+                                                @click="toggleImageModalDestination(null)">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>
@@ -534,7 +533,7 @@ function closeSeoModal() {
 
                                                 <div
                                                     class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img :alt="key" :src="image.path"
+                                                    <img :alt="'image' + index" :src="image.path"
                                                          class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
 
                                                 </div>
@@ -570,7 +569,6 @@ function closeSeoModal() {
                     </template>
 
                     <PageSeoSetting v-if="destinationSeo"
-                                    ref="pageSeoSettingModal"
                                     :description="formData.description"
                                     :page-id="formData.id"
                                     :seoSelectedImage="seoSelectedImage"

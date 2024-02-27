@@ -7,18 +7,13 @@ import ToolTip from '@/components/ToolTip.vue';
 import TwitterSvg from '@/svgs/TwitterSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
-import CheckBox from '@/components/CheckBox.vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
 import { integer } from '@vuelidate/validators';
-import { formatDate } from '@vueuse/core';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import ValidationError from '@/components/ValidationError.vue';
 
-const facebookOn = ref(true);
-const twitterOn = ref(false);
-let seoSelectedImage = ref({});
 let pageDescription = '';
 const toast = createToaster();
 const navigation = ref([
@@ -287,6 +282,13 @@ const saveSocialSeoSetting = (): void => {
 };
 
 const removeSocialImage = (socialId: number) => {
+    const socialType = selectedOption.value.toLowerCase();
+    if (!socialFormData.value[socialType].image) {
+        removeSeoSelectedImage();
+        toast.success('Image removed successfully');
+        return;
+    }
+
     axios
         .delete(`/api/v1/page-social-seo-settings/${socialId}`)
         .then((response: AxiosResponse) => {
@@ -589,12 +591,13 @@ const selectSeoImage = (image, socialType) => {
                                     </div>
                                     <div class="mt-6">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg @click="openSeoGallery" />
-                                    </span>
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="openSeoGallery">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
                                             <p class="text-sm">
-                                                <span class="font-semibold text-primary-100" @click="openSeoGallery">Open Image Gallery</span>
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                             </p>
                                         </div>
                                     </div>
@@ -693,12 +696,13 @@ const selectSeoImage = (image, socialType) => {
                                     </div>
                                     <div class="mt-6">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg @click="openSeoGallery" />
-                                    </span>
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="openSeoGallery">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
                                             <p class="text-sm">
-                                                <span class="font-semibold text-primary-100" @click="openSeoGallery">Open Image Gallery</span>
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                             </p>
                                         </div>
                                     </div>
