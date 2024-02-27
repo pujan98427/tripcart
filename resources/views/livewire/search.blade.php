@@ -449,11 +449,13 @@
                                                                     <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
                                                                     <input class="hidden simple-checkbox"
-                                                                           type="checkbox" id="{{ $destination->slug }}" />
-                                                                    <label for="{{ $destination->slug }}"
+                                                                            wire:model.live="parentFilterDestinations"
+                                                                            value="{{ $destination->id }}"
+                                                                           type="checkbox" id="{{ $destination->slug }}-mobile" />
+                                                                    <label for="{{ $destination->slug }}-mobile"
                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                                 </span>
-                                                                        <label for="{{ $destination->slug }}"
+                                                                        <label for="{{ $destination->slug }}-mobile"
                                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                             {{ $destination->name }}
                                                                         </label>
@@ -467,13 +469,14 @@
                                                                             <div class="flex items-center justify-between">
                                                                                 <div class="inline-flex items-center">
                                                                     <span class="inline-flex items-center">
-                                                                        <input class="hidden simple-checkbox"
+                                                                        <input wire:model.live="filterDestinations"
+                                                                               value="{{ $childDestination->id }}"class="hidden simple-checkbox"
                                                                                type="checkbox"
-                                                                               id="{{ $childDestination->slug }}" />
-                                                                        <label for="{{ $childDestination->slug }}"
+                                                                               id="{{ $childDestination->slug }}-mobile" />
+                                                                        <label for="{{ $childDestination->slug }}-mobile"
                                                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                                     </span>
-                                                                                    <label for="{{ $childDestination->slug }}"
+                                                                                    <label for="{{ $childDestination->slug }}-mobile"
                                                                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
@@ -507,11 +510,12 @@
                                                                 <div class="inline-flex items-center">
                                                                 <span class="inline-flex items-center">
                                                                     <input class="hidden simple-checkbox"
-                                                                           type="checkbox" id="{{ $activity->slug }}" />
-                                                                    <label for="{{ $activity->slug }}"
+                                                                        wire:model.live="filterActivities" value="{{ $activity->id }}"
+                                                                           type="checkbox" id="{{ $activity->slug }}-mobile" />
+                                                                    <label for="{{ $activity->slug }}-mobile"
                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                                 </span>
-                                                                    <label for="{{ $activity->slug }}"
+                                                                    <label for="{{ $activity->slug }}-mobile"
                                                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $activity->name }}
                                                                     </label>
@@ -541,11 +545,13 @@
                                                                 <span class="inline-flex items-center">
                                                                     <input class="hidden simple-checkbox"
                                                                            type="checkbox"
-                                                                           id="{{ $difficultyLevel->slug }}" />
-                                                                    <label for="{{ $difficultyLevel->slug }}"
+                                                                           wire:model.live="filterDifficultyLevels"
+                                                                           value="{{ $difficultyLevel->id }}"
+                                                                           id="{{ $difficultyLevel->slug }}-mobile" />
+                                                                    <label for="{{ $difficultyLevel->slug }}-mobile"
                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                                 </span>
-                                                                    <label for="{{ $difficultyLevel->slug }}"
+                                                                    <label for="{{ $difficultyLevel->slug }}-mobile"
                                                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
