@@ -71,11 +71,13 @@ interface FormDataInterface {
 
 interface SocialFormDataInterface {
     facebook: {
+        id: number;
         type: string;
         title: string;
         description: string;
     },
     twitter: {
+        id: number;
         type: string;
         title: string;
         description: string;
@@ -127,11 +129,13 @@ const socialValidationErrors = ref<SocialValidationErrorsInterface>({
 
 const socialFormData = ref<SocialFormDataInterface>({
     facebook: {
+        id: null,
         type: null,
         title: null,
         description: null
     },
     twitter: {
+        id: null,
         type: null,
         title: null,
         description: null
@@ -154,10 +158,6 @@ onMounted(() => {
     fetchSeoSetting();
 
 });
-
-// watch(props, () => {
-//     console.log('props', props);
-// });
 
 const fetchSeoSetting = (): void => {
     axios
@@ -286,6 +286,18 @@ const saveSocialSeoSetting = (): void => {
         });
 };
 
+const removeSocialImage = (socialId: number) => {
+    axios
+        .delete(`/api/v1/page-social-seo-settings/${socialId}`)
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+            removeSeoSelectedImage();
+        })
+        .catch((error) => {
+            toast.error('Unable to delete image');
+        });
+};
+
 function toggleHandler(index) {
     navigation.value.forEach((item) => {
         item.current = false;
@@ -314,7 +326,9 @@ function handleOptionChange(event) {
 }
 
 const removeSeoSelectedImage = () => {
-    emits('removeSeoSelectedImage');
+    const socialType = selectedOption.value.toLowerCase();
+
+    emits('removeSeoSelectedImage', socialType);
 };
 
 const selectSeoImage = (image, socialType) => {
@@ -345,18 +359,16 @@ const selectSeoImage = (image, socialType) => {
                         <!-- general -->
                         <div v-if="item.label === 'General'" class="">
                             <form @submit.prevent="saveGeneralSeoSetting">
-                                <p class="text-base-90 text-[0.812rem]">
-                                    https://travelsaas.e.saas.com/everest-base-camp-trek:-see-the-majestic-mt...</p>
-                                <h3 class="text-xl text-primary-100 mt-2">Everest Base Camp Trek: See the Majestic Mt.
-                                    Everest - 7
-                                    Days</h3>
-                                <p class="text-base-90 text-[0.812rem] mt-3">Travel is the movement of people between
-                                    relatively
-                                    distant
-                                    geographical locations, and
-                                    can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or
-                                    other
-                                    means...</p>
+                                <a v-if="props.url"
+                                   :href="props.url"
+                                   class="text-lg block hover:text-primary-100"
+                                   target="_blank">
+                                    {{ props.url }}
+                                </a>
+                                <h3 class="text-xl text-primary-100 mt-2">
+                                    {{ formData.title }}
+                                </h3>
+                                <p class="text-base-90 text-[0.812rem] mt-3">{{ formData.description }}</p>
                                 <div class="bg-primary-10 px-6 py-4 rounded-lg mt-6 ">
                                     <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Title</label>
@@ -579,7 +591,7 @@ const selectSeoImage = (image, socialType) => {
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
                                     <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
+                                        <UploadSvg @click="openSeoGallery" />
                                     </span>
                                             <p class="text-sm">
                                                 <span class="font-semibold text-primary-100" @click="openSeoGallery">Open Image Gallery</span>
@@ -594,7 +606,7 @@ const selectSeoImage = (image, socialType) => {
                                             <button
                                                 class="bg-white group-hover:opacity-100 opacity-0  absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                                 type="button"
-                                                @click="removeSeoSelectedImage()"
+                                                @click="removeSocialImage(socialFormData.facebook.id)"
                                             >
                                                 <DeleteSvg />
                                             </button>
@@ -683,7 +695,7 @@ const selectSeoImage = (image, socialType) => {
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
                                     <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
+                                        <UploadSvg @click="openSeoGallery" />
                                     </span>
                                             <p class="text-sm">
                                                 <span class="font-semibold text-primary-100" @click="openSeoGallery">Open Image Gallery</span>
@@ -698,7 +710,7 @@ const selectSeoImage = (image, socialType) => {
                                             <button
                                                 class="bg-white group-hover:opacity-100 opacity-0  absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
                                                 type="button"
-                                                @click="removeSeoSelectedImage()"
+                                                @click="removeSocialImage(socialFormData.twitter.id)"
                                             >
                                                 <DeleteSvg />
                                             </button>

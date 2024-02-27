@@ -166,6 +166,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('page-social-seo-settings')->group(function () {
         Route::get('{seoableId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
+        Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 });

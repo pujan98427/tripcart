@@ -9,6 +9,7 @@ use App\Models\PageSocialSeoSetting;
 use App\Repositories\PageSocialSeoSettingRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ItemNotFoundException;
+use Illuminate\Validation\UnauthorizedException;
 
 class PageSocialSeoSettingService
 {
@@ -27,9 +28,7 @@ class PageSocialSeoSettingService
         $pageSocialSeoSetting = $this->pageSocialSeoSettingRepository->updateOrCreate($data);
 
         if (!empty($data['gallery_id'])) {
-            $pageSocialSeoSetting->galleries()->sync([
-                $data['gallery_id']
-            ]);
+            $pageSocialSeoSetting->galleries()->sync([$data['gallery_id']]);
         }
 
         return $pageSocialSeoSetting;
@@ -59,5 +58,14 @@ class PageSocialSeoSettingService
             $this->getSeoableTypeClass($seoableType),
             $type
         );
+    }
+
+    public function deleteImage(PageSocialSeoSetting $pageSocialSeoSetting): bool
+    {
+        if (auth()->id() !== $pageSocialSeoSetting->seoable->user_id) {
+            throw new UnauthorizedException("You are not allowed to remove this image");
+        }
+
+        return (bool)$pageSocialSeoSetting->galleries()->detach();
     }
 }

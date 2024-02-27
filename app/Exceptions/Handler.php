@@ -9,6 +9,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\ItemNotFoundException;
+use Illuminate\Validation\UnauthorizedException;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Throwable;
 
@@ -42,6 +43,10 @@ class Handler extends ExceptionHandler
         }
 
         if ($e instanceof ItemNotFoundException) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+
+        if ($e instanceof UnauthorizedException) {
             return ApiResponse::error([], $e->getMessage());
         }
 

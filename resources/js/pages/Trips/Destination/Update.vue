@@ -274,8 +274,8 @@ function selectThisImage(image, socialType = null) {
     }
 }
 
-const removeSeoSelectedImage = () => {
-    seoSelectedImage.value = null;
+const removeSeoSelectedImage = (socialType) => {
+    seoSelectedImage.value[socialType] = null;
 };
 
 const destinationSeo = ref(false);
@@ -511,7 +511,7 @@ function closeSeoModal() {
                                             <span class="flex items-center">
                                                 <span class="inline-flex items-center">
 
-                                                    <input v-if="seoSelectedImage[seoSocialType]" :id="image.id"
+                                                    <input v-if="seoSocialType" :id="image.id"
                                                            v-model="seoSelectedImage[seoSocialType]" :value="image"
                                                            class="openInput hidden simple-checkbox1"
                                                            type="radio"
