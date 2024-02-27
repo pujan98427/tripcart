@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -18,6 +19,7 @@ class TripResource extends JsonResource
         return [
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
+            'image' => $this->defaultImage ? GalleryService::getFullImagePath($this->defaultImage->image->image) : null,
             'description' => json_decode($this->description, true),
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,

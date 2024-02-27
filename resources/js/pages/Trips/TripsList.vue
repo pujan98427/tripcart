@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import DeleteModal from '@/components/DeleteModal.vue';
-import EmptyCase from '@/components/EmptyCase.vue';
-import Header from '@/components/Header.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import Pagination from '@/components/Pagination.vue';
-import TableLoader from '@/components/TableLoader.vue';
-import EditorjsRender from '@/editorjs/EditorjsRender.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
-import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import { createToaster } from '@/toast';
-import { computed } from '@vue/reactivity';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+import Header from "@/components/Header.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import Pagination from "@/components/Pagination.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import { createToaster } from "@/toast";
+import { computed } from "@vue/reactivity";
+import { useDebounceFn } from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
 const router = useRouter();
 const loading = ref(true);
 const show_delete_modal = ref(false);
-const deleteSlug = ref('');
+const deleteSlug = ref("");
 onMounted(() => {
     fetchTripList();
 });
 
 const fetchTripList = (): void => {
     axios
-        .get('/api/v1/trips', { params: filters.value })
+        .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
             trips.value = response.data;
             loading.value = false;
@@ -46,7 +46,7 @@ const fetchTripList = (): void => {
 
 function addNewTrips() {
     router.push({
-        name: 'trips-create',
+        name: "trips-create",
     });
 }
 
@@ -69,13 +69,13 @@ watch(
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
-        case 'prev':
+        case "prev":
             filters.value.page = filters.value.page - 1;
             break;
-        case 'page':
+        case "page":
             filters.value.page = page_no;
             break;
-        case 'next':
+        case "next":
             filters.value.page = filters.value.page + 1;
             break;
         default:
@@ -88,7 +88,7 @@ const deleteTrip = (tripSlug): void => {
         .post(`/api/v1/trips/${tripSlug}/force-delete`)
         .then((response: AxiosResponse) => {
             fetchTripList();
-            toast.success('Deleted Successfully !');
+            toast.success("Deleted Successfully !");
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
@@ -128,15 +128,15 @@ const cancelDelete = (): void => {
 
 const deleteSelected = () => {
     axios
-        .post('/api/v1/trips/delete-selected-trips', {
+        .post("/api/v1/trips/delete-selected-trips", {
             trip_slugs: checkedTrips.value,
         })
         .then(() => {
             fetchTripList();
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
         })
         .catch((error) => {
-            toast.error('Unable to delete');
+            toast.error("Unable to delete");
         });
 };
 
@@ -215,11 +215,11 @@ const isAllChecked = computed(() => {
                                             <span
                                                 class="inline-flex items-center gap-1"
                                                 >Trips
-<!--                                                <span-->
-<!--                                                    class="inline-block transition-all"-->
-<!--                                                >-->
-<!--                                                    <ArrowDownSvg />-->
-<!--                                                </span>-->
+                                                <!--                                                <span-->
+                                                <!--                                                    class="inline-block transition-all"-->
+                                                <!--                                                >-->
+                                                <!--                                                    <ArrowDownSvg />-->
+                                                <!--                                                </span>-->
                                             </span>
                                         </th>
                                         <th
@@ -268,6 +268,17 @@ const isAllChecked = computed(() => {
                                                 </span>
                                                 <span
                                                     class="align-middle pl-8 inline-block mr-3"
+                                                    v-if="trip.image"
+                                                >
+                                                    <img
+                                                        :src="trip.image"
+                                                        :alt="trip.name"
+                                                        class="w-10 h-10 rounded-lg"
+                                                    />
+                                                </span>
+                                                <span
+                                                    class="align-middle pl-8 inline-block mr-3"
+                                                    v-else
                                                 >
                                                     <PlaceholderSvg
                                                         class="w-10 h-10 rounded-lg"
@@ -302,7 +313,8 @@ const isAllChecked = computed(() => {
                                                     <editorjs-render
                                                         v-if="
                                                             trip.description &&
-                                                            trip.description.blocks &&
+                                                            trip.description
+                                                                .blocks &&
                                                             trip.description
                                                                 .blocks.length >
                                                                 0
@@ -312,7 +324,7 @@ const isAllChecked = computed(() => {
                                                                 .blocks[0],
                                                         ]"
                                                     />
-                                                    <span v-else>  ―  </span>
+                                                    <span v-else> ― </span>
                                                 </span>
                                             </td>
                                             <td

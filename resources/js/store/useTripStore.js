@@ -1,10 +1,10 @@
-import { computed, ref } from 'vue';
+import { computed, ref } from "vue";
 
-import axios from 'axios';
-import { defineStore } from 'pinia';
+import axios from "axios";
+import { defineStore } from "pinia";
 import { useAuthStore } from "@/store/useAuthStore.js";
 
-export const useTripStore = defineStore('useTripStore', () => {
+export const useTripStore = defineStore("useTripStore", () => {
     /**
      * Initial trip while creating
      */
@@ -35,27 +35,27 @@ export const useTripStore = defineStore('useTripStore', () => {
     /**
      * General Trip
      */
-    const oldSlug = ref('');
+    const oldSlug = ref("");
 
     const generalTrip = ref({
-        name: '',
-        slug: '',
-        duration_value_day: '1',
-        duration_type: 'Day',
+        name: "",
+        slug: "",
+        duration_value_day: "1",
+        duration_type: "Day",
         age_range: [10, 70],
         destinations: [],
         activities: [],
-        video_url: '',
-        description: '',
-        difficulty_level: '',
-        itinerary_title: 'Itinerary',
-        is_active: '1',
+        video_url: "",
+        description: "",
+        difficulty_level: "",
+        itinerary_title: "Itinerary",
+        is_active: "1",
         images: [],
         selectedImages: [],
-        other_info: '',
+        other_info: "",
         bufferTime: {
-            time: '',
-            duration: '',
+            time: "",
+            duration: "",
         },
     });
 
@@ -78,10 +78,10 @@ export const useTripStore = defineStore('useTripStore', () => {
         {
             key: 1,
             index: 0,
-            day: '',
-            title: '',
-            description: '',
-            accommodation: '',
+            day: "",
+            title: "",
+            description: "",
+            accommodation: "",
             meals: [],
             selectedImages: [],
         },
@@ -91,20 +91,20 @@ export const useTripStore = defineStore('useTripStore', () => {
      * Includes & Excludes
      */
     const includesExcludes = ref({
-        includes_title: '',
-        includes_list: '',
-        excludes_title: '',
-        excludes_list: '',
+        includes_title: "",
+        includes_list: "",
+        excludes_title: "",
+        excludes_list: "",
     });
 
     /**
      * Map
      */
     const map = ref({
-        id: '',
-        title: '',
-        iframe: '',
-        map_type: 'iframe',
+        id: "",
+        title: "",
+        iframe: "",
+        map_type: "iframe",
         selectedImage: null,
         originalImageId: null,
     });
@@ -114,9 +114,9 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const faqs = ref([
         {
-            title: '',
-            description: '',
-            type: 'faq',
+            title: "",
+            description: "",
+            type: "faq",
         },
     ]);
 
@@ -137,10 +137,20 @@ export const useTripStore = defineStore('useTripStore', () => {
     const pricing = ref([]);
 
     function savePricing() {
-        pricing.value.map((price) => {
-            price.sellingPrice = price.sellingPrice.replace(useAuth.user.currency, '')
-            price.crossedPrice = price.crossedPrice.replace(useAuth.user.currency, '')
-        })
+        pricing.value.forEach((price) => {
+            if (price.sellingPrice) {
+                price.sellingPrice = price.sellingPrice.replace(
+                    useAuth.user.currency,
+                    "",
+                );
+            }
+            if (price.crossedPrice) {
+                price.crossedPrice = price.crossedPrice.replace(
+                    useAuth.user.currency,
+                    "",
+                );
+            }
+        });
         return new Promise((resolve, reject) => {
             axios
                 .post(`/api/v1/trip/${oldSlug.value}/prices`, {
@@ -163,12 +173,12 @@ export const useTripStore = defineStore('useTripStore', () => {
      */
     const infos = ref([
         {
-            name: '',
-            id: '',
-            value: '',
-            order: '',
-            slug: '',
-            type: '',
+            name: "",
+            id: "",
+            value: "",
+            order: "",
+            slug: "",
+            type: "",
         },
     ]);
 
@@ -202,70 +212,70 @@ export const useTripStore = defineStore('useTripStore', () => {
     function $reset() {
         initialTrip.value = true;
         tripSaved.value = false;
-        oldSlug.value = '';
+        oldSlug.value = "";
         generalTrip.value = {
-            name: '',
-            slug: '',
-            duration_value_day: '1',
-            duration_type: 'Day',
+            name: "",
+            slug: "",
+            duration_value_day: "1",
+            duration_type: "Day",
             age_range: [10, 70],
             destinations: [],
             activities: [],
-            video_url: '',
-            description: '',
-            difficulty_level: '',
-            itinerary_title: 'Itinerary',
-            is_active: '1',
+            video_url: "",
+            description: "",
+            difficulty_level: "",
+            itinerary_title: "Itinerary",
+            is_active: "1",
             images: [],
             selectedImages: [],
-            other_info: '',
+            other_info: "",
             bufferTime: {
-                time: '',
-                duration: '',
+                time: "",
+                duration: "",
             },
         };
         itinerariesList.value = [
             {
                 key: 1,
                 index: 0,
-                day: '',
-                title: '',
-                description: '',
-                accommodation: '',
+                day: "",
+                title: "",
+                description: "",
+                accommodation: "",
                 meals: [],
                 selectedImages: [],
             },
         ];
         includesExcludes.value = [];
         map.value = {
-            id: '',
-            title: '',
-            iframe: '',
-            map_type: 'iframe',
+            id: "",
+            title: "",
+            iframe: "",
+            map_type: "iframe",
             selectedImage: null,
             originalImageId: null,
         };
         faqs.value = [
             {
-                title: '',
-                description: '',
-                type: 'faq',
+                title: "",
+                description: "",
+                type: "faq",
             },
         ];
         pricing.value = [];
         infos.value = [
             {
-                name: '',
-                id: '',
-                value: '',
-                order: '',
-                slug: '',
-                type: '',
+                name: "",
+                id: "",
+                value: "",
+                order: "",
+                slug: "",
+                type: "",
             },
         ];
         dates.value = [];
         extraService.value = [];
-        extraServiceWithItems.value =[];
+        extraServiceWithItems.value = [];
         selectExtraServices.value = [];
     }
 
@@ -274,12 +284,11 @@ export const useTripStore = defineStore('useTripStore', () => {
     function fetchCategories(immediate = false) {
         if (immediate || priceCategories.value.length < 1) {
             axios
-                .get('/api/v1/travel/swift/price-categories')
+                .get("/api/v1/travel/swift/price-categories")
                 .then((response) => {
                     priceCategories.value = response.data.data;
                 })
-                .catch((error) => {
-                });
+                .catch((error) => {});
         }
     }
 
