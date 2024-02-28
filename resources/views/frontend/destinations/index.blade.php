@@ -1,151 +1,158 @@
 @extends('layouts.master')
 @section('title')
-Destinations
+    Destinations
 @endsection
 @section('styles')
-<style>
-    .loader {
-        width: 64px;
-        --b: 8px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        padding: 1px;
-        background: conic-gradient(#0000 10%, #018BFF) content-box;
-        -webkit-mask:
-            repeating-conic-gradient(#0000 0deg, #000 1deg 20deg, #0000 21deg 36deg),
-            radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
-        -webkit-mask-composite: destination-in;
-        mask-composite: intersect;
-        animation: l5 1s infinite steps(10);
-    }
-
-    @keyframes l5 {
-        to {
-            transform: rotate(1turn)
+    <style>
+        .loader {
+            width: 64px;
+            --b: 8px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            padding: 1px;
+            background: conic-gradient(#0000 10%, #018BFF) content-box;
+            -webkit-mask:
+                repeating-conic-gradient(#0000 0deg, #000 1deg 20deg, #0000 21deg 36deg),
+                radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
+            -webkit-mask-composite: destination-in;
+            mask-composite: intersect;
+            animation: l5 1s infinite steps(10);
         }
-    }
 
-    .loader-text {
-        width: fit-content;
-        font-weight: 500;
-        font-family: monospace;
-        font-size: 20px;
-        clip-path: inset(0 3ch 0 0);
-        animation: l4 1s steps(4) infinite;
-    }
-
-    .loader-text:before {
-        content: "Loading..."
-    }
-
-    @keyframes l4 {
-        to {
-            clip-path: inset(0 -1ch 0 0)
+        @keyframes l5 {
+            to {
+                transform: rotate(1turn)
+            }
         }
-    }
-</style>
+
+        .loader-text {
+            width: fit-content;
+            font-weight: 500;
+            font-family: monospace;
+            font-size: 20px;
+            clip-path: inset(0 3ch 0 0);
+            animation: l4 1s steps(4) infinite;
+        }
+
+        .loader-text:before {
+            content: "Loading..."
+        }
+
+        @keyframes l4 {
+            to {
+                clip-path: inset(0 -1ch 0 0)
+            }
+        }
+    </style>
 @endsection
 @section('content')
-<div class="shadow-11">
-    @livewire('header')
-</div>
-<div class="container-1320 mx-auto">
-    @if ($breadcrumb_settings['enabled'])
-    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-    @endif
-    <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
-        <h2 class="text-6xl text-center">Destinations</h2>
-        <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a
-            curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust
-            dreams.</p>
+    <div class="shadow-11">
+        @livewire('header', ['navigations' => $navigations])
     </div>
+    <div class="container-1320 mx-auto">
+        @if ($breadcrumb_settings['enabled'])
+            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+        @endif
+        <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
+            <h2 class="text-6xl text-center">Destinations</h2>
+            <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a
+                curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust
+                dreams.</p>
+        </div>
 
-</div>
-<div class="container-1320 mx-auto">
-    <div class=" grid-cols-3 gap-5 hidden md:grid">
-        @foreach ($destinations as $destination)
-        <div class="relative group overflow-hidden">
-            <figure class="w-full h-full min-h-[250px]">
-                @if ($destination['image'])
-
-                <img class="rounded-lg w-full object-cover h-full" srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
-                    427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
-                @else
-                <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
-                @endif
-            </figure>
-            <div class="absolute bottom-0 text-center left-0 right-0  ">
-                <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
-                    <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                        <h3 class="text-2xl text-white"><a href="" class="hover:text-primary-100">{{
-                                $destination['name']
-                                }}</a> </h3>
-                        @if ($destination['trips_count']>0)
-                        <p class=" text-white mt-2 text-lg">
-                            {{ $destination['trips_count'] }} tours
-                        </p>
+    </div>
+    <div class="container-1320 mx-auto">
+        <div class=" grid-cols-3 gap-5 hidden md:grid">
+            @foreach ($destinations as $destination)
+                <div class="relative group overflow-hidden">
+                    <figure class="w-full h-full min-h-[250px]">
+                        @if ($destination['image'])
+                            <img class="rounded-lg w-full object-cover h-full" srcset="{{ $destination['image'] }} 428w"
+                                sizes="(max-width: 767px) 428px,
+                    427px"
+                                src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
+                        @else
+                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
                         @endif
-                    </div>
-                    <div
-                        class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                        <a href="{{ $site_url.'/'.$destination['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View All Tours</a>
+                    </figure>
+                    <div class="absolute bottom-0 text-center left-0 right-0  ">
+                        <div
+                            class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                            <div
+                                class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
+                                <h3 class="text-2xl text-white"><a href=""
+                                        class="hover:text-primary-100">{{ $destination['name'] }}</a> </h3>
+                                @if ($destination['trips_count'] > 0)
+                                    <p class=" text-white mt-2 text-lg">
+                                        {{ $destination['trips_count'] }} tours
+                                    </p>
+                                @endif
+                            </div>
+                            <div
+                                class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
+                                <a href="{{ $site_url . '/' . $destination['slug'] . '/' }}"
+                                    class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View
+                                    All Tours</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
-        @endforeach
-    </div>
-    <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out ">
-        @foreach ($destinations as $destination)
-        <div
-            class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
-            <figure class="w-full h-full ">
-                @if ($destination['image'])
-                <img class="rounded-lg w-full group-hover:object-center object-top min-h-[150px] group-hover:min-h-[250px] transition-all ease-in-out object-cover h-full"
-                    srcset="{{ $destination['image'] }} 428w" sizes="(max-width: 767px) 428px,
-                    427px" src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
-                @else
-                <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
-                @endif
-            </figure>
-            <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
-                <h3 class="text-xl text-white"><a href="" class="hover:text-primary-100">{{ $destination['name']
-                        }}</a> </h3>
-                @if ($destination['trips_count']>0)
-                <p class=" text-white mt-2 text-lg">
-                    {{ $destination['trips_count'] }} tours
-                </p>
-                @endif
-            </div>
-            <div class="absolute bottom-0 text-center left-0 right-0  ">
-                <div class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
-                    <div
-                        class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                        <h3 class="text-xl  text-white"><a href="" class="hover:text-primary-100">{{
-                                $destination['name']
-                                }}</a> </h3>
-                        @if ($destination['trips_count']>0)
-                        <p class=" text-white mt-2 text-lg">
-                            {{ $destination['trips_count'] }} tours
-                        </p>
+        <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out ">
+            @foreach ($destinations as $destination)
+                <div
+                    class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
+                    <figure class="w-full h-full ">
+                        @if ($destination['image'])
+                            <img class="rounded-lg w-full group-hover:object-center object-top min-h-[150px] group-hover:min-h-[250px] transition-all ease-in-out object-cover h-full"
+                                srcset="{{ $destination['image'] }} 428w"
+                                sizes="(max-width: 767px) 428px,
+                    427px"
+                                src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
+                        @else
+                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
                         @endif
-                        <a href="{{ $site_url.'/'.$destination['slug'].'/' }}" class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all mt-4  bg-gradient-custom">View All Tours</a>
+                    </figure>
+                    <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
+                        <h3 class="text-xl text-white"><a href=""
+                                class="hover:text-primary-100">{{ $destination['name'] }}</a> </h3>
+                        @if ($destination['trips_count'] > 0)
+                            <p class=" text-white mt-2 text-lg">
+                                {{ $destination['trips_count'] }} tours
+                            </p>
+                        @endif
+                    </div>
+                    <div class="absolute bottom-0 text-center left-0 right-0  ">
+                        <div
+                            class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                            <div
+                                class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
+                                <h3 class="text-xl  text-white"><a href=""
+                                        class="hover:text-primary-100">{{ $destination['name'] }}</a> </h3>
+                                @if ($destination['trips_count'] > 0)
+                                    <p class=" text-white mt-2 text-lg">
+                                        {{ $destination['trips_count'] }} tours
+                                    </p>
+                                @endif
+                                <a href="{{ $site_url . '/' . $destination['slug'] . '/' }}"
+                                    class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all mt-4  bg-gradient-custom">View
+                                    All Tours</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
-        @endforeach
+
+
+
+
     </div>
+    <div class="md:mt-16 mt-6 text-center">
+        <div class="loader w-20 text-primary-100 mx-auto"></div>
+        <div class="loader-text mx-auto mt-5"></div>
 
 
-
-
-</div>
-<div class="md:mt-16 mt-6 text-center">
-    <div class="loader w-20 text-primary-100 mx-auto"></div>
-    <div class="loader-text mx-auto mt-5"></div>
-
-
-</div>
-
+    </div>
 @endsection
