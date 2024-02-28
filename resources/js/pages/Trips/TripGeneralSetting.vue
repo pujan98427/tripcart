@@ -70,6 +70,13 @@ const {
     imageDrop
 } = useGalleryFunctions();
 
+
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null
+});
+let seoSocialType = ref(null);
+
 onMounted(() => {
     if (route.name === 'trips-edit') {
         tripStore.setOldSlug(route.params.slug);
@@ -369,17 +376,23 @@ const removeSelectedImage = (index): void => {
     generalTrip.value.selectedImages.splice(index, 1);
 };
 
-const updateSelectedImages = (image): void => {
-    const imageId = image.id;
-    if (
-        generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
-    ) {
-        generalTrip.value.selectedImages =
-            generalTrip.value.selectedImages.filter(
-                (sImg) => sImg.id !== imageId
-            );
+const updateSelectedImages = (image, socialType = null): void => {
+    seoSocialType = socialType;
+
+    if (seoSocialType) {
+        seoSelectedImage.value[seoSocialType] = image;
     } else {
-        generalTrip.value.selectedImages.push(image);
+        const imageId = image.id;
+        if (
+            generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
+        ) {
+            generalTrip.value.selectedImages =
+                generalTrip.value.selectedImages.filter(
+                    (sImg) => sImg.id !== imageId
+                );
+        } else {
+            generalTrip.value.selectedImages.push(image);
+        }
     }
 };
 
@@ -486,7 +499,8 @@ function eachHandleDestination() {
 /**
  * Modal functions
  */
-const toggleImageModalGeneral = (): void => {
+const toggleImageModalGeneral = (socialType = null): void => {
+    seoSocialType = socialType;
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
@@ -524,12 +538,36 @@ function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
+
+const removeSeoSelectedImage = (socialType) => {
+    seoSelectedImage.value[socialType] = null;
+};
+
+function updateAgeRange(event) {
+    console.log(event.target.innerText);
+
+      const newValue = parseInt(event.target.innerText);
+      console.log(newValue);
+
+      if (!isNaN(newValue)) {
+        this.generalTrip.age_range[1] = newValue;
+      }
+}
 </script>
 
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header :page-id="generalTrip.id">General</the-section-header>
+            <the-section-header
+                :page-id="generalTrip.id ? generalTrip.id : null"
+                :seoSelectedImage="seoSelectedImage"
+                :trip-url="`https://${domain}.${redirectUrl}/${seoData.trip  ?? '' }/${generalTrip.slug}`"
+                @removeSeoSelectedImage="removeSeoSelectedImage"
+                @toggleImageModalGeneral="toggleImageModalGeneral"
+                @updateSelectedImages="updateSelectedImages"
+            >
+                General
+            </the-section-header>
             <div class="border-b border-base-20 pt-4 mb-6"></div>
             <!-- field  -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -645,23 +683,44 @@ function closeModal2() {
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
-                            <Input
+                            <!-- <Input
                                 v-model="generalTrip.age_range[0]"
                                 :inputPadding="true"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
+                                class="basis-[30px] w-full grow font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
                                 type="number"
-                            />
+                            /> -->
+                            <div
+                            contenteditable="true"
+                            @input="updateAgeRange"
+                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30  text-base-100"
+                                >
+                                {{ generalTrip.age_range[0] }}
+                            </div>
                             <Slider
                                 id="title-size"
                                 v-model="generalTrip.age_range"
                                 :tooltips="false"
                             ></Slider>
-                            <Input
+
+                            <div
+                            contenteditable="true"
+                            @input="updateAgeRange"
+                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30   text-base-100"
+                                >
+                                {{ generalTrip.age_range[1] }}
+                            </div>
+
+                                  <!-- <Input
                                 v-model="generalTrip.age_range[1]"
                                 :inputPadding="true"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
                                 type="number"
-                            />
+                            /> -->
+                             <!-- <label class="sliderInput inline-grid align-top items-center border py-1.5 px-1  " >
+                                <input type="number" @input="updateParentValue"  v-model="generalTrip.age_range[1]"   />
+                            </label> -->
+
+
                         </div>
                     </div>
 
@@ -934,7 +993,7 @@ function closeModal2() {
                         <div class="mt-4">
                             <div
                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                @click="toggleImageModalGeneral"
+                                @click="toggleImageModalGeneral(null)"
                             >
                                 <span
                                     class="inline-block text-center text-primary-100"
@@ -1233,26 +1292,32 @@ function closeModal2() {
                     v-for="(image, index) in images"
                     :key="image"
                     class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30 cursor-pointer"
-                    @click="updateSelectedImages(image)"
+                    @click="updateSelectedImages(image, seoSocialType)"
                 >
                     <div class="relative bg-base-20 rounded-lg">
                         <div class="absolute -top-[18px] -right-[18px] z-10">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
-                                    <input
-                                        :id="image.id"
-                                        :checked="
-                                            Array.isArray(
-                                                generalTrip.selectedImages,
-                                            ) &&
-                                            generalTrip.selectedImages
-                                                .map((img) => img.id)
-                                                .includes(image.id)
+                                    <input v-if="seoSocialType" :id="image.id"
+                                           v-model="seoSelectedImage[seoSocialType]" :value="image"
+                                           class="openInput hidden simple-checkbox1"
+                                           type="radio"
+                                    />
+
+                                    <input v-else
+                                           :id="image.id"
+                                           :checked="
+                                        Array.isArray(
+                                            generalTrip.selectedImages,
+                                        ) &&
+                                        generalTrip.selectedImages
+                                            .map((img) => img.id)
+                                            .includes(image.id)
                                         "
-                                        :value="image"
-                                        class="hidden simple-checkbox1"
-                                        type="checkbox"
-                                        @change="updateSelectedImages(image)"
+                                           :value="image"
+                                           class="hidden simple-checkbox1"
+                                           type="checkbox"
+                                           @change="updateSelectedImages(image, seoSocialType)"
                                     />
 
                                     <label
@@ -1367,5 +1432,25 @@ function closeModal2() {
         transform: scale(0.9);
         box-shadow: 0 0 0 0 #fee2e2;
     }
+}
+.sliderInput::after{
+    content: attr(data-value) ' ';
+    visibility: hidden;
+    white-space: pre-wrap;
+}
+.sliderInput::after,
+.sliderInput input{
+    width: auto;
+    min-width: 1em;
+    grid-area: 1 / 2;
+    font: inherit;
+    padding: 0.25em;
+    margin: 0;
+    resize: none;
+    background: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
 }
 </style>

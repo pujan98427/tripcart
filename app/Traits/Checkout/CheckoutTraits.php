@@ -10,7 +10,7 @@ trait CheckoutTraits
         $this->travellerDiscount = 0;
         foreach ($this->initialPriceForReference as $price) {
 
-            $this->travellerSubtotal += $this->travellerDetail[$price['category']] * (int)$price['selling_price'];
+            $this->travellerSubtotal += $this->travellerDetail[$price['category']] * (int)$price['crossed_price'];
 
             $discount = (int)$price['crossed_price'] > (int)$price['selling_price'] ? (int)$price['crossed_price'] - (int)$price['selling_price'] : 0;
             $this->travellerDiscount += $this->travellerDetail[$price['category']] * $discount;

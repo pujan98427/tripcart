@@ -27,7 +27,15 @@ const tripSeo = ref(false);
 const props = defineProps({
     pageId: {
         type: Number,
+        default: null
+    },
+    tripUrl: {
+        type: String,
         required: true
+    },
+    seoSelectedImage: {
+        type: Object,
+        default: null
     }
 });
 
@@ -41,7 +49,6 @@ function savedAsPublished(): void {
             });
         })
         .catch((error: AxiosError) => {
-            console.log(error);
             toast.error(error.response.data.message);
         });
 }
@@ -64,10 +71,24 @@ function toggleSeoModal() {
     tripSeo.value = !tripSeo.value;
 }
 
-function closeModal() {
+function closeSeoModal() {
     document.body.classList.remove('overflow-hidden');
     tripSeo.value = false;
 }
+
+const emits = defineEmits(['toggleImageModalGeneral', 'updateSelectedImages', 'removeSeoSelectedImage']);
+
+const toggleImageModalGeneral = (socialType: string) => {
+    emits('toggleImageModalGeneral', socialType);
+};
+
+function selectSeoImage(image, socialType = null) {
+    emits('updateSelectedImages', image, socialType);
+}
+
+const removeSeoSelectedImage = (socialType = null) => {
+    emits('removeSeoSelectedImage', socialType);
+};
 
 </script>
 
@@ -77,9 +98,9 @@ function closeModal() {
             <slot></slot>
         </h2>
         <div class="flex items-center justify-end gap-4">
-            <button
-                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
-                @click.prevent="toggleSeoModal">
+            <button v-if="props.pageId"
+                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                    @click.prevent="toggleSeoModal">
                 <span>
                     <RankSvg />
                 </span> SEO
@@ -98,13 +119,19 @@ function closeModal() {
         </div>
     </div>
     <PageSeoSetting
-        v-if="tripSeo"
+        v-if="tripSeo && props.pageId"
         :description="useTrip.generalTrip.description"
         :page-id="props.pageId"
+        :seoSelectedImage="props.seoSelectedImage"
         :slug="useTrip.generalTrip.slug"
         :title="useTrip.generalTrip.name"
+        :url="tripUrl "
         page-type="trip"
-        @closeModal="closeModal"
+        style="z-index: 9999"
+        @closeModal="closeSeoModal"
+        @openSeoGallery="toggleImageModalGeneral"
+        @removeSeoSelectedImage="removeSeoSelectedImage"
+        @selectSeoImage="selectSeoImage"
     />
 </template>
 <style>

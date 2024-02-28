@@ -9,6 +9,7 @@ use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
+use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -161,6 +162,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('page-seo-settings')->group(function () {
         Route::get('{seoableId}/{seoableType}', [PageSeoSettingController::class, 'show']);
         Route::post('/', [PageSeoSettingController::class, 'store']);
+    });
+
+    Route::prefix('page-social-seo-settings')->group(function () {
+        Route::get('{seoableId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
+        Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
+        Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 });
 

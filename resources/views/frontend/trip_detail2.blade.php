@@ -3,9 +3,9 @@
     Trip Details
 @endsection
 @section('content')
-    @livewire('header')
+    @livewire('header', ['navigations' => $navigations->menu_items])
 
-    {{-- Image gallery Section--}}
+    {{-- Image gallery Section --}}
 
     <livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries" />
 
@@ -16,9 +16,9 @@
             @endif
             <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
                 <div class="">
-                    <h1 class="text-6xl">{{$tripTitle}}</h1>
+                    <h1 class="text-6xl">{{ $tripTitle }}</h1>
 
-                    {{-- Trip Info Section--}}
+                    {{-- Trip Info Section --}}
 
                     <div class="mb-10">
                         <livewire:trip-info :tripInfos="$tripInfos" />
@@ -29,14 +29,15 @@
                     </div>
 
                     <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9998]">
-                        <livewire:trip-detail-nav :trip="
-                            ['overview'=>true,'itinerary'=>$itineraries && count($itineraries)>0?true:false,
-                            'includeExclude'=>$includeExcludes?true:false,
-                            'availability'=>$dates && count($dates['dates']) > 0?true:false,
-                            'faq'=>$faqs && count($faqs)?true:false,
-                            'map'=>$map?true:false,
-                            'reviews'=>false
-                            ]"/>
+                        <livewire:trip-detail-nav :trip="[
+                            'overview' => true,
+                            'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
+                            'includeExclude' => $includeExcludes ? true : false,
+                            'availability' => $dates && count($dates['dates']) > 0 ? true : false,
+                            'faq' => $faqs && count($faqs) ? true : false,
+                            'map' => $map ? true : false,
+                            'reviews' => false,
+                        ]" />
                     </div>
 
                     <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
@@ -47,8 +48,7 @@
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($itineraries && count($itineraries))
-                            <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary"
-                                                            :itineraries="$itineraries" />
+                            <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary" :itineraries="$itineraries" />
                         @endif
                     </section>
 
@@ -58,7 +58,7 @@
                         @endif
                     </section>
 
-                    @if($dates && count($dates['dates']) > 0)
+                    @if ($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:departure-availability :dates="$dates" :currency="$currency" />
                         </section>
@@ -79,22 +79,25 @@
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
-                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency"/>
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" />
 
                     </div>
                 </div>
             </div>
 
         </div>
-        <div class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-white">
+        <div
+            class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-white">
             <div class="flex py-4 px-5 items-center justify-between ">
                 <div class="">
                     <span class="text-sm font-semibold mb-1"> From <del
-                                class="text-base-40">{{$pricing['starting_price']}}</del></span>
-                    <strong class="text-xl block">{{$pricing['discount_price']}}</strong>
+                            class="text-base-40">{{ $pricing['starting_price'] }}</del></span>
+                    <strong class="text-xl block">{{ $pricing['discount_price'] }}</strong>
                 </div>
                 <div class="">
-                    <a href="#availability" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all   z-[9999]" >Choose your date</a>
+                    <a href="#availability"
+                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all   z-[9999]">Choose
+                        your date</a>
                 </div>
 
             </div>
@@ -105,6 +108,5 @@
 @endsection
 
 @push('scripts')
-    <script>
-    </script>
+    <script></script>
 @endpush
