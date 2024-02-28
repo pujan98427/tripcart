@@ -2,7 +2,7 @@
 @section('title')
     Trip Details
 @endsection
-@section('meta')
+{{-- @section('meta')
     @if ($seoData)
         <meta name="robots" content="{{ $seoData->index?' index ':'' }}{{ $seoData->no_index?' noindex ':'' }}{{ $seoData->no_follow?' nofollow ':'' }}{{ $seoData->no_image_index?' noimageindex ':'' }}{{ $seoData->no_snippet?' nosnippet ':'' }}{{ $seoData->no_archive?' noarchive ':'' }}">
         <meta name="description"
@@ -21,7 +21,7 @@
             content="Transform your coaching practice with our interactive Wheel of Life tool. Boost lead generation and client engagement today!">
         <meta property="twitter:image" content="{{ url('/images/meta-banner.png') }}">
     @endif
-@endsection
+@endsection --}}
 @section('content')
     @livewire('header', ['navigations' => $navigations])
 
