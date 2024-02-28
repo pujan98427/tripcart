@@ -55,6 +55,7 @@ class Search extends Component
     public $showAllActivityFilters = false;
     public $showAllActivityFiltersText = 'Show All';
     public $currency = '';
+    public $navigations = [];
 
     public function mount(): void
     {
@@ -62,7 +63,8 @@ class Search extends Component
             $this->account = Route::current()->parameter('account');
         }
 
-        $agency = Agency::with('user', 'user.Seo')->where('domain', $this->account)->first();
+        $agency = Agency::with('user', 'user.Seo', 'defaultOfManyMenu')->where('domain', $this->account)->first();
+        $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;
 
         $this->userId = $agency->user->id;
@@ -110,7 +112,8 @@ class Search extends Component
 
         $this->destinations = TripDestination::whereUserId($agency->user->id)
             ->where('parent_id', null)
-            ->with([
+            ->with(
+                [
                     'childDestinations' => function ($query) {
                         $query->withCount('trips');
                     }
