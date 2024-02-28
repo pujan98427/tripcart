@@ -61,7 +61,7 @@
                                 <input type="hidden" name="category[{{ $loop->index }}][category]"
                                     form="checkout-form" value="{{ $price['category'] }}" />
                                 <input type="hidden" name="category[{{ $loop->index }}][price]" form="checkout-form"
-                                    value="{{ $price['selling_price'] }}" />
+                                    value="{{ $price['crossed_price'] }}" />
                                 <input type="hidden" name="category[{{ $loop->index }}][quantity]"
                                     form="checkout-form" value="{{ $travellerDetail[$price['category']] }}" />
                             @endif

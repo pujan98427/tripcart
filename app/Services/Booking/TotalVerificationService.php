@@ -61,7 +61,7 @@ class TotalVerificationService
         if (!$filteredDatePrice->has_group_discount) {
             if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
                 if (!$priceHasGroupDiscount) {
-                    $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+                    $this->total += (int) $filteredDatePrice->crossed_price * $travelers['quantity'];
                     $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
                     $this->discount += $discountAmount * $travelers['quantity'];
                 } else {
@@ -76,7 +76,7 @@ class TotalVerificationService
                                 $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
                                 $this->discount += $discountAmount * $travelers['quantity'];
                             } else {
-                                $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+                                $this->total += (int) $filteredDatePrice->crossed_price * $travelers['quantity'];
                                 $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
                                 $this->discount += $discountAmount * $travelers['quantity'];
                             }
@@ -85,7 +85,7 @@ class TotalVerificationService
                 }
                 return;
             } else {
-                $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+                $this->total += (int) $filteredDatePrice->crossed_price * $travelers['quantity'];
                 $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
                 $this->discount += $discountAmount * $travelers['quantity'];
                 return;
@@ -103,7 +103,7 @@ class TotalVerificationService
                     $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
                     $this->discount += $discountAmount * $travelers['quantity'];
                 } else {
-                    $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+                    $this->total += (int) $filteredDatePrice->crossed_price * $travelers['quantity'];
                     $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
                     $this->discount += $discountAmount * $travelers['quantity'];
                 }
@@ -111,7 +111,7 @@ class TotalVerificationService
             return;
         }
 
-        $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
+        $this->total += (int) $filteredDatePrice->crossed_price * $travelers['quantity'];
         $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
         $this->discount += $discountAmount * $travelers['quantity'];
     }

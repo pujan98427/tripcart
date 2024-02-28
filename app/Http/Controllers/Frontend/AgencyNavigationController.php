@@ -91,10 +91,18 @@ class AgencyNavigationController extends Controller
         ], 200);
     }
 
-    public function particular(string $slug, string $id)
+    public function destroy(string $slug)
     {
-        $navigation = AgencyNavigation::where('agency_id', auth()->user()->agency->id)
-            ->where('slug', $slug)
+        $menu = AgencyNavigation::where('slug', $slug)
+            ->where('agency_id', auth()->user()->agency->id)
             ->first();
+
+        if (!$menu) {
+            return ApiResponse::error(message: 'Navigation menu not found', statusCode: 404);
+        }
+
+        $menu->delete();
+
+        return response()->json([], 204);
     }
 }
