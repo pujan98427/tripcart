@@ -26,4 +26,11 @@ trait AgencyHomePage
             'account' => $agency->domain
         ]);
     }
+
+    public static function useStaticAgencyHomePage(string $domain, ?Agency $agency = null): string
+    {
+        $s = new static();
+
+        return $s->useAgencyHomePage($domain, $agency);
+    }
 }
