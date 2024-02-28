@@ -15,7 +15,8 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{ActivityController,
+use App\Http\Controllers\Trip\{
+    ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -25,7 +26,8 @@ use App\Http\Controllers\Trip\{ActivityController,
     MapController,
     PriceController,
     TripController,
-    TripInfoController};
+    TripInfoController
+};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -54,7 +56,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('currency', [AgencyController::class, 'saveCurrency']);
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
     Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
-    Route::delete('navigations/{slug}/particular/{id}', [AgencyNavigationController::class, 'particular']);
     Route::apiResource('navigations', AgencyNavigationController::class);
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
