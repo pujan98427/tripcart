@@ -46,13 +46,14 @@ class Stripe extends Payment
                     route(
                         'payments.success',
                         [
-                            'payment' => $payment->id,
+                            'paymentId' => encrypt($payment->id),
                             'session_id' => '{CHECKOUT_SESSION_ID}',
                             'account' => $subdomain,
                         ]
                     )
                 ),
-                'cancel_url' => route('payments.cancel', ['payment' => $payment->id, 'account' => $subdomain]),
+                'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                ),
             ]);
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);

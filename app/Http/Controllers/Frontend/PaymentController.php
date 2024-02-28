@@ -93,9 +93,33 @@ class PaymentController extends Controller
         $currency = $agency->currency;
 
         if ($paymentDetail) {
-            Notification::send($agency->user, new AdminBookingDetails($paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
+            Notification::send(
+                $agency->user,
+                new AdminBookingDetails(
+                    $paymentDetail,
+                    $booking,
+                    $paymentProcessor->name,
+                    $endsOn,
+                    $trip,
+                    $travellerSumAmount,
+                    $extraServiceSumAmount,
+                    $currency
+                )
+            );
             Notification::route('mail', $booking->travellers->first()->email)
-                ->notify(new ClientBookingDetails($booking->travellers->first()->full_name,$paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
+                ->notify(
+                    new ClientBookingDetails(
+                        $booking->travellers->first()->full_name,
+                        $paymentDetail,
+                        $booking,
+                        $paymentProcessor->name,
+                        $endsOn,
+                        $trip,
+                        $travellerSumAmount,
+                        $extraServiceSumAmount,
+                        $currency
+                    )
+                );
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
