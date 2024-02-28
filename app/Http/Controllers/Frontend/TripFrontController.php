@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Frontend\TripResource;
+use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
+use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Models\Agency;
 use App\Models\CustomTripInfo;
 use App\Models\Seo;
@@ -45,7 +47,12 @@ class TripFrontController extends Controller
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
-                // $seoData = $trip->seoSetting;
+                $seoData = $trip->seoSetting;
+                $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
+                $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
+                $seoData = (new PageSeoSettingResource($seoData));
+                $seoFbData = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
+                $seoTwitterData = $seoFbData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = "https://$domain.$url";
                 $breadcrumbs = [
@@ -95,7 +102,9 @@ class TripFrontController extends Controller
                     'dates' => $trip['dates'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
-                    // 'seoData'=>$seoData
+                    'seoData'=>$seoData,
+                    'seoFacebook'=>$seoFbData,
+                    'seoTwitter'=>$seoTwitterData
                 ]);
             } else {
                 return 404;
