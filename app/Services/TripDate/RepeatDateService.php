@@ -3,15 +3,20 @@
 namespace App\Services\TripDate;
 
 use App\Enums\DateRepeatInEnum;
+use App\Models\Agency;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
 use App\Services\RRule\Recurrence;
+use App\Traits\AgencyHomePage;
+use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class RepeatDateService
 {
+    use AgencyHomePage, CheckoutURI;
+
     public static array $daysInWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
     public static int $duration = 0;
@@ -24,7 +29,7 @@ class RepeatDateService
 
     public static string $tripSlug = '';
 
-    public static string $domain = '';
+    public static ?Agency $agency = null;
 
     public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability): array
     {
@@ -41,7 +46,12 @@ class RepeatDateService
             'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
             'available' => $availability,
-            'booking' => route('checkout', ['account' => static::$domain, 'trip' => static::$tripSlug, 'reference' => $dateSlug, 'on' => $startingDate->format('Y-m-d'), 'utm_referrer' => 'self'])
+            'booking' => static::checkoutURIUsingStatic(
+                static::useStaticAgencyHomePage('', static::$agency),
+                static::$tripSlug,
+                $dateSlug,
+                $startingDate->format('Y-m-d')
+            )
         ];
     }
 
