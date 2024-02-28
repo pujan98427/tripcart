@@ -45,6 +45,7 @@ class TripFrontController extends Controller
             // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
+                // $seoData = $trip->seoSetting;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = "https://$domain.$url";
                 $breadcrumbs = [
@@ -93,7 +94,8 @@ class TripFrontController extends Controller
                     'faqs' => $trip['faqs'],
                     'dates' => $trip['dates'],
                     'currency' => $currency,
-                    'navigations' => $agency->navigationMenuProvider()
+                    'navigations' => $agency->navigationMenuProvider(),
+                    // 'seoData'=>$seoData
                 ]);
             } else {
                 return 404;

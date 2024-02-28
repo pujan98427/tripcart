@@ -336,7 +336,16 @@ const removeSeoSelectedImage = () => {
 const selectSeoImage = (image, socialType) => {
     emits('selectSeoImage', image, socialType);
 };
-
+const changeNoIndex = (): void => {
+    if (formData.value.no_index==true) {
+        formData.value.index = false;
+    }
+}
+const changeIndex = (): void => {
+    if (formData.value.index==true) {
+        formData.value.no_index = false;
+    }
+}
 </script>
 <template>
     <Modal :max-height="'max-height-auto'" title="SEO Setting" @close-modal="closeModal">
@@ -756,6 +765,7 @@ const selectSeoImage = (image, socialType) => {
                                                     class="hidden simple-checkbox"
                                                     type="checkbox"
                                                     value="true"
+                                                    @change="changeIndex"
                                                 />
                                                 <label
                                                     class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
@@ -782,6 +792,7 @@ const selectSeoImage = (image, socialType) => {
                                                 v-model="formData.no_index"
                                                 class="hidden simple-checkbox"
                                                 type="checkbox"
+                                                @change="changeNoIndex"
                                             />
                                             <label
                                                 class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
@@ -916,6 +927,7 @@ const selectSeoImage = (image, socialType) => {
                                     </label>
                                     <Input
                                         class="mt-6"
+                                        disabled
                                         placeholder="https://travelsaas.e.saas.com/everest-base-camp-trek-see-the-majestic-mt-everest-7-days"
                                         type="text" />
                                 </div>
