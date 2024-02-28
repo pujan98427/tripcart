@@ -18,10 +18,11 @@ use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialServic
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
+use App\Traits\Checkout\CheckoutURI;
 
 class CheckoutController extends Controller
 {
-    use AgencyHomePage;
+    use AgencyHomePage, CheckoutURI;
 
     public function __construct(
         private readonly UserPaymentGatewayCredentialService $credentialService,
@@ -86,13 +87,20 @@ class CheckoutController extends Controller
 
     public function store(string $domain, StoreBookingRequest $request)
     {
-        $checkoutRoute = route('checkout', [
-            'account' => $domain,
-            'trip' => $request->query('trip'),
-            'reference' => $request->query('reference'),
-            'on' => $request->query('on'),
-            'utm_referrer' => 'self_checkout'
-        ]);
+        $agency = Agency::where('domain', $domain)->first();
+
+        if (!$agency) {
+            // TODO: create a blade file and render
+            return abort(404);
+        }
+
+        $checkoutRoute = $this->checkoutURI(
+            $this->useAgencyHomePage('', $agency),
+            $request->query('trip'),
+            $request->query('reference'),
+            $request->query('on'),
+            'self_checkout'
+        );
 
         if ($request->get('payment_type') === null || $request->get('amount') === null) {
             return redirect()->to($checkoutRoute);
