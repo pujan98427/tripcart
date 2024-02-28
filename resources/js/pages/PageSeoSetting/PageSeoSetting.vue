@@ -7,14 +7,13 @@ import ToolTip from '@/components/ToolTip.vue';
 import TwitterSvg from '@/svgs/TwitterSvg.vue';
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
-import CheckBox from '@/components/CheckBox.vue';
 import { computed, onMounted, ref } from 'vue';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
 import { integer } from '@vuelidate/validators';
-import { formatDate } from '@vueuse/core';
-const facebookOn = ref(true);
-const twitterOn = ref(false);
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import ValidationError from '@/components/ValidationError.vue';
+
 let pageDescription = '';
 const toast = createToaster();
 const navigation = ref([
@@ -43,6 +42,14 @@ const props = defineProps({
     description: {
         type: String,
         default: null
+    },
+    seoSelectedImage: {
+        type: Object,
+        default: null
+    },
+    url: {
+        type: String,
+        default: null
     }
 });
 
@@ -57,9 +64,35 @@ interface FormDataInterface {
     no_snippet: boolean;
 }
 
+interface SocialFormDataInterface {
+    facebook: {
+        id: number;
+        type: string;
+        title: string;
+        description: string;
+    },
+    twitter: {
+        id: number;
+        type: string;
+        title: string;
+        description: string;
+    },
+}
+
 interface ValidationErrorsInterface {
     title: Array<string>;
     description: Array<string>;
+}
+
+interface SocialValidationErrorsInterface {
+    facebook: {
+        title: Array<string>;
+        description: Array<string>;
+    },
+    twitter: {
+        title: Array<string>;
+        description: Array<string>;
+    },
 }
 
 const formData = ref<FormDataInterface>({
@@ -77,7 +110,32 @@ const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
     description: []
 });
-const title = 's dfsd fsd f';
+
+const socialValidationErrors = ref<SocialValidationErrorsInterface>({
+    facebook: {
+        title: [],
+        description: []
+    },
+    twitter: {
+        title: [],
+        description: []
+    }
+});
+
+const socialFormData = ref<SocialFormDataInterface>({
+    facebook: {
+        id: null,
+        type: null,
+        title: null,
+        description: null
+    },
+    twitter: {
+        id: null,
+        type: null,
+        title: null,
+        description: null
+    }
+});
 
 const generalTitleCount = computed<integer>(() => {
     return (formData.value.title !== null) ? formData.value.title.length : 0;
@@ -93,6 +151,7 @@ const generalDescriptionCount = computed<integer>(() => {
 
 onMounted(() => {
     fetchSeoSetting();
+
 });
 
 const fetchSeoSetting = (): void => {
@@ -111,6 +170,36 @@ const fetchSeoSetting = (): void => {
                 formData.value.title = '{title} {sep} ' + props.title;
             } else {
                 formData.value = response.data.data;
+            }
+        })
+        .catch((error: AxiosError) => {
+            toast.error(error.response.data.message);
+        });
+};
+
+const fetchSocialSeoSetting = (): void => {
+    const socialType = selectedOption.value.toLowerCase();
+    axios
+        .get(`/api/v1/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`)
+        .then((response: AxiosResponse) => {
+            if (!response.data.data) {
+                if (props.description && props.description.blocks) {
+                    props.description.blocks.forEach(function(block) {
+                        const text = block.data.text.replace(/(<([^>]+)>)/gi, '');
+                        pageDescription += text.replace(/&nbsp;/g, '') + ' ';
+                    });
+                }
+
+                socialFormData.value[socialType].description = pageDescription;
+                socialFormData.value[socialType].title = props.title;
+            } else {
+                socialFormData.value[socialType] = response.data.data;
+                if (socialFormData.value[socialType].image) {
+                    selectSeoImage({
+                        id: socialFormData.value[socialType].image_id,
+                        path: socialFormData.value[socialType].image
+                    }, selectedOption.value.toLowerCase());
+                }
             }
         })
         .catch((error: AxiosError) => {
@@ -150,7 +239,6 @@ const saveAdvancedSeoSetting = (): void => {
     advancedFormData.no_archive = formData.value.no_archive;
     advancedFormData.no_image_index = formData.value.no_image_index;
     advancedFormData.no_snippet = formData.value.no_snippet;
-    console.log('advancedFormData', advancedFormData);
 
     axios
         .post(`/api/v1/page-seo-settings`, { ...advancedFormData })
@@ -166,24 +254,88 @@ const saveAdvancedSeoSetting = (): void => {
         });
 };
 
+const saveSocialSeoSetting = (): void => {
+    const socialType = selectedOption.value.toLowerCase();
+    let socialData = {};
+    socialData.seoable_id = props.pageId;
+    socialData.seoable_type = props.pageType;
+    socialData.type = socialType;
+    socialData.title = socialFormData.value[socialType].title;
+    socialData.description = socialFormData.value[socialType].description;
+    if (props.seoSelectedImage[socialType]) {
+        socialData.gallery_id = props.seoSelectedImage[socialType].id;
+    }
+
+    axios
+        .post(`/api/v1/page-social-seo-settings`, { ...socialData })
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+            socialValidationErrors.value[socialType] = {};
+        })
+        .catch((error: AxiosError) => {
+            if (error.response?.status === 422) {
+                toast.error('Please, validate your data before saving');
+                socialValidationErrors.value[socialType] = error.response.data.errors;
+            }
+            toast.error(error.response.data.message);
+        });
+};
+
+const removeSocialImage = (socialId: number) => {
+    const socialType = selectedOption.value.toLowerCase();
+    if (!socialFormData.value[socialType].image) {
+        removeSeoSelectedImage();
+        toast.success('Image removed successfully');
+        return;
+    }
+
+    axios
+        .delete(`/api/v1/page-social-seo-settings/${socialId}`)
+        .then((response: AxiosResponse) => {
+            toast.success(response.data.message);
+            removeSeoSelectedImage();
+        })
+        .catch((error) => {
+            toast.error('Unable to delete image');
+        });
+};
+
 function toggleHandler(index) {
     navigation.value.forEach((item) => {
         item.current = false;
     });
     navigation.value[index].current = true;
+    if (navigation.value[index].label === 'Social') {
+        fetchSocialSeoSetting();
+    }
 }
 
-const emits = defineEmits(['closeModal']);
+const emits = defineEmits(['closeModal', 'openSeoGallery', 'removeSeoSelectedImage', 'selectSeoImage']);
 
 function closeModal() {
     emits('closeModal');
 }
-const selectedOption = ref('Facebook');
 
-function handleOptionChange(event) {
-  selectedOption.value = event.target.value;
+function openSeoGallery() {
+    emits('openSeoGallery', selectedOption.value.toLowerCase());
 }
 
+const selectedOption: Ref<UnwrapRef<string>> = ref('Facebook');
+
+function handleOptionChange(event) {
+    selectedOption.value = event.target.value;
+    fetchSocialSeoSetting();
+}
+
+const removeSeoSelectedImage = () => {
+    const socialType = selectedOption.value.toLowerCase();
+
+    emits('removeSeoSelectedImage', socialType);
+};
+
+const selectSeoImage = (image, socialType) => {
+    emits('selectSeoImage', image, socialType);
+};
 
 </script>
 <template>
@@ -209,18 +361,16 @@ function handleOptionChange(event) {
                         <!-- general -->
                         <div v-if="item.label === 'General'" class="">
                             <form @submit.prevent="saveGeneralSeoSetting">
-                                <p class="text-base-90 text-[0.812rem]">
-                                    https://travelsaas.e.saas.com/everest-base-camp-trek:-see-the-majestic-mt...</p>
-                                <h3 class="text-xl text-primary-100 mt-2">Everest Base Camp Trek: See the Majestic Mt.
-                                    Everest - 7
-                                    Days</h3>
-                                <p class="text-base-90 text-[0.812rem] mt-3">Travel is the movement of people between
-                                    relatively
-                                    distant
-                                    geographical locations, and
-                                    can involve travel by foot, bicycle, automobile, train, boat, bus, airplane, or
-                                    other
-                                    means...</p>
+                                <a v-if="props.url"
+                                   :href="props.url"
+                                   class="text-lg block hover:text-primary-100"
+                                   target="_blank">
+                                    {{ props.url }}
+                                </a>
+                                <h3 class="text-xl text-primary-100 mt-2">
+                                    {{ formData.title }}
+                                </h3>
+                                <p class="text-base-90 text-[0.812rem] mt-3">{{ formData.description }}</p>
                                 <div class="bg-primary-10 px-6 py-4 rounded-lg mt-6 ">
                                     <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Title</label>
@@ -255,12 +405,13 @@ function handleOptionChange(event) {
                                     <!-- <Input
                                         v-model="formData.title" class="text-base-50 mt-1.5"
                                         type="text" /> -->
-                                        <select class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
-                                            <option value="" v-for="items in 5">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days</option>
-                                        
-                                    
-                                   
-                                </select>  
+                                    <select v-model="formData.title"
+                                            class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
+                                        <option :value="formData.title">{{ formData.title }}
+                                        </option>
+
+
+                                    </select>
                                     <p class="text-base-70 text-[0.812rem] mt-1.5">This is what will appear in the first
                                         line when
                                         this post
@@ -360,7 +511,8 @@ function handleOptionChange(event) {
                         <div v-if="item.label === 'Social'" class="">
                             <div class="p-1 rounded-lg inline-block bg-base-10 space-x-1">
                             <span class="inline-block">
-                                <input id="facebook_toggle" class="hidden peer" name="" type="radio" v-model="selectedOption" value="Facebook"  >
+                                <input id="facebook_toggle" v-model="selectedOption" class="hidden peer" name=""
+                                       type="radio" value="Facebook" @change="handleOptionChange">
                                 <label
                                     class="inline-flex gap-2 py-2 rounded-md cursor-pointer  text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-500 peer-checked:shadow-8 hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                     for="facebook_toggle">
@@ -369,7 +521,8 @@ function handleOptionChange(event) {
                                     </span> Facebook </label>
                             </span>
                                 <span class="inline-block">
-                                <input id="twitter_toggle" class="hidden peer" name="" type="radio"  @change="handleOptionChange" v-model="selectedOption" value="Twitter">
+                                <input id="twitter_toggle" v-model="selectedOption" class="hidden peer" name=""
+                                       type="radio" value="Twitter" @change="handleOptionChange">
                                 <label
                                     class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-500 peer-checked:shadow-8 hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                     for="twitter_toggle">
@@ -380,155 +533,213 @@ function handleOptionChange(event) {
 
                             </div>
                             <!-- facebook -->
-                            <div v-if="selectedOption === 'Facebook'" >
-                                <div class="border border-base-30 rounded-lg mt-6">
-                                    <div class="flex  items-center gap-4 p-6">
-                                        <figure>
-                                            <img
-                                                alt=""
-                                                class="rounded-full w-16 h-16 "
-                                                src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                        </figure>
-                                        <div>
-                                            <h4 class="text-xl">Elena Santiago
-                                
-                                            </h4>
-                                            <span class="text-base-70">
+                            <div v-if="selectedOption === 'Facebook'">
+                                <form @submit.prevent="saveSocialSeoSetting">
+                                    <div class="border border-base-30 rounded-lg mt-6">
+                                        <div class="flex  items-center gap-4 p-6">
+                                            <figure>
+                                                <img
+                                                    alt=""
+                                                    class="rounded-full w-16 h-16 "
+                                                    src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                            </figure>
+                                            <div>
+                                                <h4 class="text-xl">Elena Santiago Facebook
+
+                                                </h4>
+                                                <span class="text-base-70">
                                                 2 hrs
                                             </span>
+                                            </div>
+                                        </div>
+                                        <figure>
+                                            <img v-if="props.seoSelectedImage.facebook"
+                                                 :src="props.seoSelectedImage.facebook.path"
+                                                 alt="" />
+                                            <img v-else
+                                                 alt=""
+                                                 src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380" />
+                                        </figure>
+                                        <div class=" p-6">
+                                            <a v-if="props.url"
+                                               :href="props.url"
+                                               class="text-lg block hover:text-primary-100"
+                                               target="_blank">
+                                                {{ props.url }}
+                                            </a>
+                                            <h4 class="text-3xl mt-1">{{ socialFormData.facebook.title }}
+                                            </h4>
+                                            <p class="mt-1 text-lg">{{ socialFormData.facebook.description }}</p>
+
                                         </div>
                                     </div>
-                                    <figure >
-                                        <img
-                                            alt=""
-                                            src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                    </figure>
-                                    <div class=" p-6">
-                                            <router-link class="text-lg block hover:text-primary-100" to="/">
-                                                https://pujan.codewingproducts.com/trip/trip-title/
+                                    <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
+                                        <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                            <label>
+                                                Customize the title, description and images of your post used while
+                                                sharing
+                                                on
+                                                Facebook
+                                                and
+                                                Twitter.
+                                            </label>
+                                            <router-link
+                                                class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
+                                                to="/">Read More
                                             </router-link>
-                                            <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
-                                
-                                            </h4>
-                                            <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
-                                
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
-                                    <div class="space-y-1  text-center font-medium text-[#F79009]">
-                                        <label>
-                                            Customize the title, description and images of your post used while sharing on
-                                            Facebook
-                                            and
-                                            Twitter.
-                                        </label>
-                                        <router-link
-                                            class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
-                                            to="/">Read More
-                                        </router-link>
+                                    <div class="mt-6">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="openSeoGallery">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="mt-6">
-                                    <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
-                                    </span>
-                                        <p class="text-sm">
-                                            <span class="font-semibold text-primary-100">Open Image Gallery</span>
-                                        </p>
+                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                        <div v-if="props.seoSelectedImage.facebook"
+                                             class="w-[82px] group h-[58px] mx-auto relative ">
+                                            <img :src="props.seoSelectedImage.facebook.path"
+                                                 class="rounded-md w-full h-full object-cover" />
+                                            <button
+                                                class="bg-white group-hover:opacity-100 opacity-0  absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                type="button"
+                                                @click="removeSocialImage(socialFormData.facebook.id)"
+                                            >
+                                                <DeleteSvg />
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
-                                    <label class="font-medium text-sm" for="">Title</label>
-                                    <Input
-                                        placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
-                                        type="text" />
-                                </div>
-                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
-                                    <label class="font-medium text-sm" for="">Description</label>
-                                    <textarea
-                                        class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
-                                        placeholder="Title here"></textarea>
-                                </div>
-                                <Button class="py-[7px] px-6 mt-6">
-                                    Save
-                                </Button>
+                                    <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                        <label class="font-medium text-sm" for="">Title</label>
+                                        <Input
+                                            v-model="socialFormData.facebook.title"
+                                            placeholder="Title"
+                                            type="text" />
+                                        <ValidationError :errors="socialValidationErrors.facebook.title" />
+                                    </div>
+                                    <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                        <label class="font-medium text-sm" for="">Description</label>
+                                        <textarea
+                                            v-model="socialFormData.facebook.description"
+                                            class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
+                                            placeholder="Description" />
+                                        <ValidationError :errors="socialValidationErrors.facebook.description" />
+                                    </div>
+                                    <Button class="py-[7px] px-6 mt-6" type="submit">
+                                        Save
+                                    </Button>
+                                </form>
                             </div>
 
-                              <!-- twitter -->
-                              <div v-if="selectedOption === 'Twitter'">
-                                <div class="border border-base-30 rounded-lg mt-6">
-                                    <div class="flex  items-center gap-4 p-6">
-                                        <figure>
-                                            <img
-                                                alt=""
-                                                class="rounded-full w-16 h-16 "
-                                                src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                        </figure>
-                                        <div>
-                                            <h4 class="text-xl">Elena Santiago
-                                
-                                            </h4>
-                                            <span class="text-base-70">
+                            <!-- twitter -->
+                            <div v-if="selectedOption === 'Twitter'">
+                                <form @submit.prevent="saveSocialSeoSetting">
+                                    <div class="border border-base-30 rounded-lg mt-6">
+                                        <div class="flex  items-center gap-4 p-6">
+                                            <figure>
+                                                <img
+                                                    alt=""
+                                                    class="rounded-full w-16 h-16 "
+                                                    src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                            </figure>
+                                            <div>
+                                                <h4 class="text-xl">Elena Santiago Twitter
+
+                                                </h4>
+                                                <span class="text-base-70">
                                                 2 hrs
                                             </span>
+                                            </div>
+                                        </div>
+                                        <figure>
+                                            <img v-if="props.seoSelectedImage.twitter"
+                                                 :src="props.seoSelectedImage.twitter.path"
+                                                 alt="" />
+                                            <img v-else
+                                                 alt=""
+                                                 src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                        </figure>
+                                        <div class=" p-6">
+                                            <a v-if="props.url"
+                                               :href="props.url"
+                                               class="text-lg block hover:text-primary-100"
+                                               target="_blank">
+                                                {{ props.url }}
+                                            </a>
+                                            <h4 class="text-3xl mt-1">{{ socialFormData.twitter.title }}
+                                            </h4>
+                                            <p class="mt-1 text-lg">{{ socialFormData.twitter.description }}</p>
+
                                         </div>
                                     </div>
-                                    <figure >
-                                        <img
-                                            alt=""
-                                            src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                    </figure>
-                                    <div class=" p-6">
-                                            <router-link class="text-lg block hover:text-primary-100" to="/">
-                                                https://pujan.codewingproducts.com/trip/trip-title/
+                                    <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
+                                        <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                            <label>
+                                                Customize the title, description and images of your post used while
+                                                sharing
+                                                on
+                                                Facebook
+                                                and
+                                                Twitter.
+                                            </label>
+                                            <router-link
+                                                class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
+                                                to="/">Read More
                                             </router-link>
-                                            <h4 class="text-3xl mt-1">Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days
-                                
-                                            </h4>
-                                            <p class="mt-1 text-lg">Travel is the movement of people between relatively distant geographical locations, and can involve travel by foot, bicycle, automobile, train, boat, bus, airplane...</p>
-                                
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
-                                    <div class="space-y-1  text-center font-medium text-[#F79009]">
-                                        <label>
-                                            Customize the title, description and images of your post used while sharing on
-                                            Facebook
-                                            and
-                                            Twitter.
-                                        </label>
-                                        <router-link
-                                            class=" text-inherit  underline-offset-4 hover:underline-offset-[6px] underline"
-                                            to="/">Read More
-                                        </router-link>
+                                    <div class="mt-6">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="openSeoGallery">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="mt-6">
-                                    <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
-                                    <span class="inline-block text-center text-primary-100">
-                                        <UploadSvg />
-                                    </span>
-                                        <p class="text-sm">
-                                            <span class="font-semibold text-primary-100">Open Image Gallery</span>
-                                        </p>
+                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                        <div v-if="props.seoSelectedImage.twitter"
+                                             class="w-[82px] group h-[58px] mx-auto relative ">
+                                            <img :src="props.seoSelectedImage.twitter.path"
+                                                 class="rounded-md w-full h-full object-cover" />
+                                            <button
+                                                class="bg-white group-hover:opacity-100 opacity-0  absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                type="button"
+                                                @click="removeSocialImage(socialFormData.twitter.id)"
+                                            >
+                                                <DeleteSvg />
+                                            </button>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
-                                    <label class="font-medium text-sm" for="">Title</label>
-                                    <Input
-                                        placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
-                                        type="text" />
-                                </div>
-                                <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
-                                    <label class="font-medium text-sm" for="">Description</label>
-                                    <textarea
-                                        class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
-                                        placeholder="Title here"></textarea>
-                                </div>
-                                <Button class="py-[7px] px-6 mt-6">
-                                    Save
-                                </Button>
+                                    <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                        <label class="font-medium text-sm" for="">Title</label>
+                                        <Input
+                                            v-model="socialFormData.twitter.title"
+                                            placeholder="Everest Base Camp Trek: See The Majestic Mt. Everest - 7 Days"
+                                            type="text" />
+                                        <ValidationError :errors="socialValidationErrors.twitter.title" />
+                                    </div>
+                                    <div class="bg-primary-10 p-6 rounded-lg mt-6 ">
+                                        <label class="font-medium text-sm" for="">Description</label>
+                                        <textarea
+                                            v-model="socialFormData.twitter.description"
+                                            class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
+                                            placeholder="Title here"></textarea>
+                                        <ValidationError :errors="socialValidationErrors.twitter.description" />
+                                    </div>
+                                    <Button class="py-[7px] px-6 mt-6" type="submit">
+                                        Save
+                                    </Button>
+                                </form>
                             </div>
                         </div>
                         <!-- advance -->

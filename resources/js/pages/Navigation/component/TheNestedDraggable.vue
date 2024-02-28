@@ -101,13 +101,11 @@ function updateLink(
                         </span>
                     </div>
                 </div>
-                <template v-if="element.links.length">
-                    <the-nested-draggable
-                        v-model="element.links"
-                        class="child-menu"
-                        @on-update="(value) => updateLink(value, index)"
-                    />
-                </template>
+                <the-nested-draggable
+                    v-model="element.links"
+                    class="child-menu"
+                    @on-update="(value) => updateLink(value, index)"
+                />
             </div>
         </template>
     </draggable>

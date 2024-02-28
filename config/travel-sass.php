@@ -20,5 +20,10 @@ return [
     /**
      * Search page per item count
      */
-    'search_per_page' => env('SEARCH_PER_PAGE', 10)
+    'search_per_page' => env('SEARCH_PER_PAGE', 10),
+
+    /**
+     * Local route subdomain or sub-domain usage
+     */
+    'use_local_subdomain' => (bool) env('LOCAL_SUBDOMAIN_SETUP', false),
 ];

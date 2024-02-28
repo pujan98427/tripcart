@@ -70,6 +70,13 @@ const {
     imageDrop
 } = useGalleryFunctions();
 
+
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null
+});
+let seoSocialType = ref(null);
+
 onMounted(() => {
     if (route.name === 'trips-edit') {
         tripStore.setOldSlug(route.params.slug);
@@ -369,17 +376,23 @@ const removeSelectedImage = (index): void => {
     generalTrip.value.selectedImages.splice(index, 1);
 };
 
-const updateSelectedImages = (image): void => {
-    const imageId = image.id;
-    if (
-        generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
-    ) {
-        generalTrip.value.selectedImages =
-            generalTrip.value.selectedImages.filter(
-                (sImg) => sImg.id !== imageId
-            );
+const updateSelectedImages = (image, socialType = null): void => {
+    seoSocialType = socialType;
+
+    if (seoSocialType) {
+        seoSelectedImage.value[seoSocialType] = image;
     } else {
-        generalTrip.value.selectedImages.push(image);
+        const imageId = image.id;
+        if (
+            generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
+        ) {
+            generalTrip.value.selectedImages =
+                generalTrip.value.selectedImages.filter(
+                    (sImg) => sImg.id !== imageId
+                );
+        } else {
+            generalTrip.value.selectedImages.push(image);
+        }
     }
 };
 
@@ -486,7 +499,8 @@ function eachHandleDestination() {
 /**
  * Modal functions
  */
-const toggleImageModalGeneral = (): void => {
+const toggleImageModalGeneral = (socialType = null): void => {
+    seoSocialType = socialType;
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
@@ -524,14 +538,10 @@ function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
-function updateAgeRange(event) {
-    console.log(event.target.innerText);
-    
-      const newValue = parseInt(event.target.innerText);
-      console.log(newValue);
-      
+function updateAgeRange(count: string, index: number): void {
+      const newValue = parseInt(count);
       if (!isNaN(newValue)) {
-        this.generalTrip.age_range[1] = newValue;
+        generalTrip.value.age_range[index] = newValue;
       }
 }
 </script>
@@ -539,7 +549,16 @@ function updateAgeRange(event) {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header :page-id="generalTrip.id">General</the-section-header>
+            <the-section-header
+                :page-id="generalTrip.id ? generalTrip.id : null"
+                :seoSelectedImage="seoSelectedImage"
+                :trip-url="`https://${domain}.${redirectUrl}/${seoData.trip  ?? '' }/${generalTrip.slug}`"
+                @removeSeoSelectedImage="removeSeoSelectedImage"
+                @toggleImageModalGeneral="toggleImageModalGeneral"
+                @updateSelectedImages="updateSelectedImages"
+            >
+                General
+            </the-section-header>
             <div class="border-b border-base-20 pt-4 mb-6"></div>
             <!-- field  -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -663,7 +682,7 @@ function updateAgeRange(event) {
                             /> -->
                             <div
                             contenteditable="true"
-                            @input="updateAgeRange"
+                            @input="updateAgeRange($event.target.textContent, 0)"
                                 class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30  text-base-100"
                                 >
                                 {{ generalTrip.age_range[0] }}
@@ -673,15 +692,15 @@ function updateAgeRange(event) {
                                 v-model="generalTrip.age_range"
                                 :tooltips="false"
                             ></Slider>
-                      
+
                             <div
                             contenteditable="true"
-                            @input="updateAgeRange"
+                            @input="updateAgeRange($event.target.textContent, 1)"
                                 class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30   text-base-100"
                                 >
                                 {{ generalTrip.age_range[1] }}
                             </div>
-                            
+
                                   <!-- <Input
                                 v-model="generalTrip.age_range[1]"
                                 :inputPadding="true"
@@ -691,12 +710,11 @@ function updateAgeRange(event) {
                              <!-- <label class="sliderInput inline-grid align-top items-center border py-1.5 px-1  " >
                                 <input type="number" @input="updateParentValue"  v-model="generalTrip.age_range[1]"   />
                             </label> -->
-                          
-                            
+
+
                         </div>
-                        
                     </div>
-                    
+
                     <!-- field  -->
                     <div
                         class="flex flex-col items-center tablet-md:flex-row gap-4"
@@ -966,7 +984,7 @@ function updateAgeRange(event) {
                         <div class="mt-4">
                             <div
                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                @click="toggleImageModalGeneral"
+                                @click="toggleImageModalGeneral(null)"
                             >
                                 <span
                                     class="inline-block text-center text-primary-100"
@@ -1265,26 +1283,32 @@ function updateAgeRange(event) {
                     v-for="(image, index) in images"
                     :key="image"
                     class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30 cursor-pointer"
-                    @click="updateSelectedImages(image)"
+                    @click="updateSelectedImages(image, seoSocialType)"
                 >
                     <div class="relative bg-base-20 rounded-lg">
                         <div class="absolute -top-[18px] -right-[18px] z-10">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
-                                    <input
-                                        :id="image.id"
-                                        :checked="
-                                            Array.isArray(
-                                                generalTrip.selectedImages,
-                                            ) &&
-                                            generalTrip.selectedImages
-                                                .map((img) => img.id)
-                                                .includes(image.id)
+                                    <input v-if="seoSocialType" :id="image.id"
+                                           v-model="seoSelectedImage[seoSocialType]" :value="image"
+                                           class="openInput hidden simple-checkbox1"
+                                           type="radio"
+                                    />
+
+                                    <input v-else
+                                           :id="image.id"
+                                           :checked="
+                                        Array.isArray(
+                                            generalTrip.selectedImages,
+                                        ) &&
+                                        generalTrip.selectedImages
+                                            .map((img) => img.id)
+                                            .includes(image.id)
                                         "
-                                        :value="image"
-                                        class="hidden simple-checkbox1"
-                                        type="checkbox"
-                                        @change="updateSelectedImages(image)"
+                                           :value="image"
+                                           class="hidden simple-checkbox1"
+                                           type="checkbox"
+                                           @change="updateSelectedImages(image, seoSocialType)"
                                     />
 
                                     <label

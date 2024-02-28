@@ -39,8 +39,14 @@ class Paypal extends Payment
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
-                    "return_url" => route('payments.success', ['account' => $subdomain, 'payment' => $payment->id]),
-                    "cancel_url" => route('payments.cancel', ['account' => $subdomain, 'payment' => $payment->id]),
+                    "return_url" => route(
+                        'payments.success',
+                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                    ),
+                    "cancel_url" => route(
+                        'payments.cancel',
+                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                    ),
                 ],
                 "purchase_units" => [
                     0 => [

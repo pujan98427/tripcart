@@ -47,6 +47,11 @@ const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
 const btnText = ref('Create');
 const createMode = ref(true);
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null
+});
+let seoSocialType = ref(null);
 
 interface FormDataInterface {
     id: number;
@@ -259,7 +264,8 @@ const uploadInGalleryActivity = (): void => {
  * Modal functions
  */
 
-const toggleImageModalActivity = (): void => {
+const toggleImageModalActivity = (socialType): void => {
+    seoSocialType = socialType;
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
@@ -270,8 +276,14 @@ function closeModal2() {
     ErrorModal.value = false;
 }
 
-function selectThisImage(image) {
-    selectedImage.value = image;
+function selectThisImage(image, socialType = null) {
+    seoSocialType = socialType;
+
+    if (seoSocialType) {
+        seoSelectedImage.value[seoSocialType] = image;
+    } else {
+        selectedImage.value = image;
+    }
 }
 
 const activitySeo = ref(false);
@@ -284,6 +296,10 @@ function closeSeoModal() {
     document.body.classList.remove('overflow-hidden');
     activitySeo.value = false;
 }
+
+const removeSeoSelectedImage = (socialType) => {
+    seoSelectedImage.value[socialType] = null;
+};
 </script>
 
 <template>
@@ -359,8 +375,7 @@ function closeSeoModal() {
                                     </div>
                                     <div class="mt-1">
                                         <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                             @click="toggleImageModalActivity
-                                                ">
+                                             @click="toggleImageModalActivity(null)">
                                             <span class="inline-block text-center text-primary-100">
                                                 <UploadSvg />
                                             </span>
@@ -478,13 +493,17 @@ function closeSeoModal() {
                         <ul class="flex flex-wrap gap-4 mt-8 ">
                             <li v-for="(image, index) in images" :key="image"
                                 class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
-                                @click="selectThisImage(image)">
+                                @click="selectThisImage(image, seoSocialType)">
                                 <div class=" relative bg-base-20 rounded-lg">
                                     <div class="absolute -top-[18px] -right-[18px]   z-10">
                                         <span class="flex items-center">
                                             <span class="inline-flex items-center">
-
-                                                <input :id="image.id" v-model="selectedImage" :value="image"
+                                                 <input v-if="seoSocialType" :id="image.id"
+                                                        v-model="seoSelectedImage[seoSocialType]" :value="image"
+                                                        class="openInput hidden simple-checkbox1"
+                                                        type="radio"
+                                                 />
+                                                <input v-else :id="image.id" v-model="selectedImage" :value="image"
                                                        class="openInput hidden simple-checkbox1"
                                                        type="radio" />
 
@@ -500,7 +519,7 @@ function closeSeoModal() {
 
                                             <div
                                                 class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                <img :alt="key" :src="image.path"
+                                                <img :alt="'image' + index" :src="image.path"
                                                      class="absolute top-0 left-0  -translate-x-2/4  -translate-y-2/4   rounded-lg " />
 
                                             </div>
@@ -539,10 +558,16 @@ function closeSeoModal() {
                     v-if="activitySeo"
                     :description="formData.description"
                     :page-id="formData.id"
+                    :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.name"
+                    :url="`https://${domain}.${redirectUrl}/${seoData.activity ?? '' }/${formData.slug}`"
                     page-type="activity"
+                    style="z-index: 9999"
                     @closeModal="closeSeoModal"
+                    @openSeoGallery="toggleImageModalActivity"
+                    @removeSeoSelectedImage="removeSeoSelectedImage"
+                    @selectSeoImage="selectThisImage"
                 />
             </section>
         </main>

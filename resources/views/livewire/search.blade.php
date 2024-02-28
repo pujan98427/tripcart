@@ -1,101 +1,101 @@
 @assets
-<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
-<link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
-<style>
-    .noUi-target {
-        --range-height: 8px;
-        --range-radius: 4px;
-        --inner-bg: #E5E5E5;
-        --slider-handle-height: 24px;
-        --slider-handle-width: 24px;
-        --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
-        --slider-handle-border: 1.5px solid var(--primary-color, #2A85FF);
-    }
+    <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+    <link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />
+    <style>
+        .noUi-target {
+            --range-height: 8px;
+            --range-radius: 4px;
+            --inner-bg: #E5E5E5;
+            --slider-handle-height: 24px;
+            --slider-handle-width: 24px;
+            --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+            --slider-handle-border: 1.5px solid var(--primary-color, #2A85FF);
+        }
 
-    .noUi-target {
-        border-radius: var(--range-radius);
-        background: var(--inner-bg);
-        border: 0;
-    }
+        .noUi-target {
+            border-radius: var(--range-radius);
+            background: var(--inner-bg);
+            border: 0;
+        }
 
-    .noUi-horizontal .noUi-handle {
-        top: -9px;
-    }
+        .noUi-horizontal .noUi-handle {
+            top: -9px;
+        }
 
-    .noUi-horizontal,
-    .noUi-connects {
-        height: var(--range-height);
-    }
+        .noUi-horizontal,
+        .noUi-connects {
+            height: var(--range-height);
+        }
 
-    .noUi-connect {
-        background: var(--primary-color, #2A85FF);
-        border-radius: var(--range-radius);
-    }
+        .noUi-connect {
+            background: var(--primary-color, #2A85FF);
+            border-radius: var(--range-radius);
+        }
 
-    .noUi-target .noUi-handle:after,
-    .noUi-handle:before {
-        display: none;
-    }
+        .noUi-target .noUi-handle:after,
+        .noUi-handle:before {
+            display: none;
+        }
 
-    .noUi-handle {
-        cursor: grab;
-        background: var(--slider-handle-bg, #fff) !important;
-        border: var(--slider-handle-border, 0) !important;
-        border-radius: 9999px;
-        height: var(--slider-handle-height, 16px) !important;
-        /* right: calc(var(--slider-handle-width, 16px)/2*-1);
-        top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
-        width: var(--slider-handle-width, 16px) !important;
-    }
+        .noUi-handle {
+            cursor: grab;
+            background: var(--slider-handle-bg, #fff) !important;
+            border: var(--slider-handle-border, 0) !important;
+            border-radius: 9999px;
+            height: var(--slider-handle-height, 16px) !important;
+            /* right: calc(var(--slider-handle-width, 16px)/2*-1);
+            top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+            width: var(--slider-handle-width, 16px) !important;
+        }
 
-    .noUi-handle .noUi-active {
-        cursor: grabbing;
-    }
+        .noUi-handle .noUi-active {
+            cursor: grabbing;
+        }
 
-    .slider {
-        position: absolute !important;
-    }
+        .slider {
+            position: absolute !important;
+        }
 
-    .glider-dots {
-        user-select: none;
-    }
+        .glider-dots {
+            user-select: none;
+        }
 
-    .glider-dot {
-        display: block;
-        cursor: pointer;
-        color: #ccc;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.5);
-        width: 12px;
-        height: 12px;
-        margin: 7px
-    }
+        .glider-dot {
+            display: block;
+            cursor: pointer;
+            color: #ccc;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.5);
+            width: 12px;
+            height: 12px;
+            margin: 7px
+        }
 
-    .glider-dot:focus,
-    .glider-dot:hover {
-        background: #fff
-    }
+        .glider-dot:focus,
+        .glider-dot:hover {
+            background: #fff
+        }
 
-    .glider-dot.active {
-        background: #fff
-    }
-</style>
+        .glider-dot.active {
+            background: #fff
+        }
+    </style>
 @endassets
 
-{{--@extends('layouts.master')--}}
+{{-- @extends('layouts.master') --}}
 @section('title')
     {{ $title }}
 @endsection
 <div>
     <div class="border-b border-base-30">
-        @livewire('header')
+        @livewire('header', ['navigations' => $navigations])
     </div>
     <div class="">
         <div class="container-1320 mx-auto">
-            {{-- @if ($breadcrumb_settings['enabled'])--}}
+            {{-- @if ($breadcrumb_settings['enabled']) --}}
             {{--
-            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />--}}
-            {{-- @endif--}}
+            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" /> --}}
+            {{-- @endif --}}
         </div>
 
         <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
@@ -108,7 +108,7 @@
                             </h2>
                             <div>
                                 <button onclick="clearFilters()"
-                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+                                    class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
                                     Clear all
                                 </button>
                             </div>
@@ -122,7 +122,7 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
+                                style="max-height: max-content;">
                                 <div class="mt-4">
                                     <div class="durationSlider" wire:ignore></div>
 
@@ -146,7 +146,7 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
+                                style="max-height: max-content;">
                                 <div class="mt-4">
                                     <div class="min-h-[50px]">
                                         <div class="priceSlider" wire:ignore></div>
@@ -154,9 +154,9 @@
 
                                     <div class="flex gap-1 items-center justify-between mt-3">
                                         {{--
-                                        <x-input />--}}
+                                        <x-input /> --}}
                                         {{--
-                                        <x-input />--}}
+                                        <x-input /> --}}
                                     </div>
                                 </div>
                             </div>
@@ -179,42 +179,43 @@
                                         @foreach ($destinations as $destination)
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input wire:model.live="parentFilterDestinations"
-                                                       value="{{ $destination->id }}" class="hidden simple-checkbox"
-                                                       type="checkbox" id="{{ $destination->slug }}" />
-                                                <label for="{{ $destination->slug }}"
-                                                       class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                            </span>
+                                                    <span class="inline-flex items-center">
+                                                        <input wire:model.live="parentFilterDestinations"
+                                                            value="{{ $destination->id }}"
+                                                            class="hidden simple-checkbox" type="checkbox"
+                                                            id="{{ $destination->slug }}" />
+                                                        <label for="{{ $destination->slug }}"
+                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                    </span>
                                                     <label for="{{ $destination->slug }}"
-                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
                                                 <span class="text-base-50">
-                                            {{ $destination->parentTripsCount +
-                                            $destination->childDestinations->sum('trips_count') }}
-                                        </span>
+                                                    {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}
+                                                </span>
                                             </div>
                                             @if (isset($destination->childDestinations))
                                                 @foreach ($destination->childDestinations as $childDestination)
                                                     <div class="pl-3">
                                                         <div class="flex items-center justify-between">
                                                             <div class="inline-flex items-center">
-                                                <span class="inline-flex items-center">
-                                                    <input wire:model.live="filterDestinations"
-                                                           value="{{ $childDestination->id }}"
-                                                           class="hidden simple-checkbox" type="checkbox"
-                                                           id="{{ $childDestination->slug }}" />
-                                                    <label for="{{ $childDestination->slug }}"
-                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                                </span>
+                                                                <span class="inline-flex items-center">
+                                                                    <input wire:model.live="filterDestinations"
+                                                                        value="{{ $childDestination->id }}"
+                                                                        class="hidden simple-checkbox" type="checkbox"
+                                                                        id="{{ $childDestination->slug }}" />
+                                                                    <label for="{{ $childDestination->slug }}"
+                                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                </span>
                                                                 <label for="{{ $childDestination->slug }}"
-                                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                     {{ $childDestination->name }}
                                                                 </label>
                                                             </div>
-                                                            <span class="text-base-50">{{ $childDestination->trips_count }}</span>
+                                                            <span
+                                                                class="text-base-50">{{ $childDestination->trips_count }}</span>
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -242,21 +243,22 @@
 
                                     @foreach ($activities as $activity)
                                         @php
-                                            if($activityLimit == 4)
-                                            break;
-                                            $activityLimit++
+                                            if ($activityLimit == 4) {
+                                                break;
+                                            }
+                                            $activityLimit++;
                                         @endphp
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox" type="checkbox"
-                                                       wire:model.live="filterActivities" value="{{ $activity->id }}"
-                                                       id="{{ $activity->slug }}" />
+                                                <span class="inline-flex items-center">
+                                                    <input class="hidden simple-checkbox" type="checkbox"
+                                                        wire:model.live="filterActivities" value="{{ $activity->id }}"
+                                                        id="{{ $activity->slug }}" />
+                                                    <label for="{{ $activity->slug }}"
+                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                </span>
                                                 <label for="{{ $activity->slug }}"
-                                                       class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                            </span>
-                                                <label for="{{ $activity->slug }}"
-                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
@@ -264,19 +266,19 @@
                                         </div>
                                     @endforeach
 
-                                    @if($showAllActivityFilters)
+                                    @if ($showAllActivityFilters)
                                         @foreach ($activities->skip(4) as $activity)
                                             <div class="flex items-center justify-between">
                                                 <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox" type="checkbox"
-                                                       wire:model.live="filterActivities" value="{{ $activity->id }}"
-                                                       id="{{ $activity->slug }}" />
-                                                <label for="{{ $activity->slug }}"
-                                                       class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                            </span>
+                                                    <span class="inline-flex items-center">
+                                                        <input class="hidden simple-checkbox" type="checkbox"
+                                                            wire:model.live="filterActivities"
+                                                            value="{{ $activity->id }}" id="{{ $activity->slug }}" />
+                                                        <label for="{{ $activity->slug }}"
+                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                    </span>
                                                     <label for="{{ $activity->slug }}"
-                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
@@ -287,7 +289,7 @@
 
                                     @if ($activities->count() > 4)
                                         <x-button-primary-blue wire:click="toggleShowAllActivityFilters()"
-                                                               class="py-[7px] px-6 w-full mt-6">
+                                            class="py-[7px] px-6 w-full mt-6">
                                             {{ $showAllActivityFiltersText }}
                                         </x-button-primary-blue>
                                     @endif
@@ -308,15 +310,16 @@
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
                                             <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input wire:model.live="filterDifficultyLevels"
-                                                       value="{{ $difficultyLevel->id }}" class="hidden simple-checkbox"
-                                                       type="checkbox" id="{{ $difficultyLevel->slug }}" />
+                                                <span class="inline-flex items-center">
+                                                    <input wire:model.live="filterDifficultyLevels"
+                                                        value="{{ $difficultyLevel->id }}"
+                                                        class="hidden simple-checkbox" type="checkbox"
+                                                        id="{{ $difficultyLevel->slug }}" />
+                                                    <label for="{{ $difficultyLevel->slug }}"
+                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
-                                                       class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                            </span>
-                                                <label for="{{ $difficultyLevel->slug }}"
-                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
@@ -334,14 +337,15 @@
                             <h1 class="text-5xl">{{ $title }}</h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)"
-                                        class="sass-ui text-sm border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
-                                    <option value="created_at,desc" {{ $sorting==="created_at,desc" ? 'selected' : '' }}>
+                                    class="sass-ui text-sm border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
+                                    <option value="created_at,desc"
+                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         Latest
                                     </option>
-                                    <option value="name,asc" {{ $sorting==="name,asc" ? 'selected' : '' }}>
+                                    <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
                                     </option>
-                                    <option value="name,desc" {{ $sorting==="name,desc" ? 'selected' : '' }}>
+                                    <option value="name,desc" {{ $sorting === 'name,desc' ? 'selected' : '' }}>
                                         Z-A
                                     </option>
                                 </select>
@@ -363,13 +367,14 @@
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
                                     <div class="max-w-md w-screen pointer-events-auto ">
                                         <div class="bg-white pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
-                                            <div class="flex items-center pt-9 justify-between bg-white sticky top-0 z-[999]">
+                                            <div
+                                                class="flex items-center pt-9 justify-between bg-white sticky top-0 z-[999]">
                                                 <button class="text-base-50 remove-mobile-filter hover:text-base-100">
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
                                                 <button onclick="clearFilters()"
-                                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+                                                    class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
                                                     Clear all
                                                 </button>
                                             </div>
@@ -383,17 +388,17 @@
                                                     </span>
                                                 </div>
                                                 <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
-                                                     style="max-height: max-content;">
+                                                    style="max-height: max-content;">
                                                     <div class="mt-4 pl-3 pr-5 min-h-[50px]">
                                                         <div class="durationSlider " wire:ignore></div>
 
                                                         <div class="flex gap-1 items-center justify-between mt-3">
 
                                                             {{--
-                                                            <x-input />--}}
+                                                            <x-input /> --}}
 
                                                             {{--
-                                                            <x-input />--}}
+                                                            <x-input /> --}}
                                                         </div>
 
                                                     </div>
@@ -411,7 +416,7 @@
                                                     </span>
                                                 </div>
                                                 <div class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                     style="max-height: max-content;">
+                                                    style="max-height: max-content;">
                                                     <div class="mt-4 pl-3 pr-5">
                                                         <div class="min-h-[50px]">
                                                             <div class="priceSlider" wire:ignore></div>
@@ -420,10 +425,10 @@
                                                         <div class="flex gap-1 items-center justify-between mt-3">
 
                                                             {{--
-                                                            <x-input />--}}
+                                                            <x-input /> --}}
 
                                                             {{--
-                                                            <x-input />--}}
+                                                            <x-input /> --}}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -447,43 +452,49 @@
                                                             @foreach ($destinations as $destination)
                                                                 <div class="flex items-center justify-between">
                                                                     <div class="inline-flex items-center">
-                                                                <span class="inline-flex items-center">
-                                                                    <input class="hidden simple-checkbox"
-                                                                            wire:model.live="parentFilterDestinations"
-                                                                            value="{{ $destination->id }}"
-                                                                           type="checkbox" id="{{ $destination->slug }}-mobile" />
-                                                                    <label for="{{ $destination->slug }}-mobile"
-                                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                                                </span>
+                                                                        <span class="inline-flex items-center">
+                                                                            <input class="hidden simple-checkbox"
+                                                                                wire:model.live="parentFilterDestinations"
+                                                                                value="{{ $destination->id }}"
+                                                                                type="checkbox"
+                                                                                id="{{ $destination->slug }}-mobile" />
+                                                                            <label
+                                                                                for="{{ $destination->slug }}-mobile"
+                                                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                        </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
-                                                                               class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                             {{ $destination->name }}
                                                                         </label>
                                                                     </div>
-                                                                    <span class="text-base-50">{{ $destination->trips_count
-                                                                }}</span>
+                                                                    <span
+                                                                        class="text-base-50">{{ $destination->trips_count }}</span>
                                                                 </div>
                                                                 @if (isset($destination->childDestinations))
                                                                     @foreach ($destination->childDestinations as $childDestination)
                                                                         <div class="pl-3">
-                                                                            <div class="flex items-center justify-between">
+                                                                            <div
+                                                                                class="flex items-center justify-between">
                                                                                 <div class="inline-flex items-center">
-                                                                    <span class="inline-flex items-center">
-                                                                        <input wire:model.live="filterDestinations"
-                                                                               value="{{ $childDestination->id }}"class="hidden simple-checkbox"
-                                                                               type="checkbox"
-                                                                               id="{{ $childDestination->slug }}-mobile" />
-                                                                        <label for="{{ $childDestination->slug }}-mobile"
-                                                                               class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                                                    </span>
-                                                                                    <label for="{{ $childDestination->slug }}-mobile"
-                                                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                                    <span
+                                                                                        class="inline-flex items-center">
+                                                                                        <input
+                                                                                            wire:model.live="filterDestinations"
+                                                                                            value="{{ $childDestination->id }}"class="hidden simple-checkbox"
+                                                                                            type="checkbox"
+                                                                                            id="{{ $childDestination->slug }}-mobile" />
+                                                                                        <label
+                                                                                            for="{{ $childDestination->slug }}-mobile"
+                                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                                    </span>
+                                                                                    <label
+                                                                                        for="{{ $childDestination->slug }}-mobile"
+                                                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
                                                                                 </div>
-                                                                                <span class="text-base-50">{{
-                                                                    $childDestination->trips_count
-                                                                    }}</span>
+                                                                                <span
+                                                                                    class="text-base-50">{{ $childDestination->trips_count }}</span>
                                                                             </div>
                                                                         </div>
                                                                     @endforeach
@@ -508,20 +519,22 @@
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
                                                                 <div class="inline-flex items-center">
-                                                                <span class="inline-flex items-center">
-                                                                    <input class="hidden simple-checkbox"
-                                                                        wire:model.live="filterActivities" value="{{ $activity->id }}"
-                                                                           type="checkbox" id="{{ $activity->slug }}-mobile" />
+                                                                    <span class="inline-flex items-center">
+                                                                        <input class="hidden simple-checkbox"
+                                                                            wire:model.live="filterActivities"
+                                                                            value="{{ $activity->id }}"
+                                                                            type="checkbox"
+                                                                            id="{{ $activity->slug }}-mobile" />
+                                                                        <label for="{{ $activity->slug }}-mobile"
+                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
-                                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                                                </span>
-                                                                    <label for="{{ $activity->slug }}-mobile"
-                                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $activity->name }}
                                                                     </label>
                                                                 </div>
-                                                                <span class="text-base-50">{{ $activity->trips_count
-                                                                }}</span>
+                                                                <span
+                                                                    class="text-base-50">{{ $activity->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -542,22 +555,23 @@
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
                                                                 <div class="inline-flex items-center">
-                                                                <span class="inline-flex items-center">
-                                                                    <input class="hidden simple-checkbox"
-                                                                           type="checkbox"
-                                                                           wire:model.live="filterDifficultyLevels"
-                                                                           value="{{ $difficultyLevel->id }}"
-                                                                           id="{{ $difficultyLevel->slug }}-mobile" />
+                                                                    <span class="inline-flex items-center">
+                                                                        <input class="hidden simple-checkbox"
+                                                                            type="checkbox"
+                                                                            wire:model.live="filterDifficultyLevels"
+                                                                            value="{{ $difficultyLevel->id }}"
+                                                                            id="{{ $difficultyLevel->slug }}-mobile" />
+                                                                        <label
+                                                                            for="{{ $difficultyLevel->slug }}-mobile"
+                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
-                                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                                                </span>
-                                                                    <label for="{{ $difficultyLevel->slug }}-mobile"
-                                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
                                                                 </div>
-                                                                <span class="text-base-50">{{ $difficultyLevel->trips_count
-                                                                }}</span>
+                                                                <span
+                                                                    class="text-base-50">{{ $difficultyLevel->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -572,14 +586,15 @@
 
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)"
-                                        class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden   max-w-[260px]">
-                                    <option value="created_at,desc" {{ $sorting==="created_at,desc" ? 'selected' : '' }}>
+                                    class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden   max-w-[260px]">
+                                    <option value="created_at,desc"
+                                        {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         Latest
                                     </option>
-                                    <option value="name,asc" {{ $sorting==="name,asc" ? 'selected' : '' }}>
+                                    <option value="name,asc" {{ $sorting === 'name,asc' ? 'selected' : '' }}>
                                         A-Z
                                     </option>
-                                    <option value="name,desc" {{ $sorting==="name,desc" ? 'selected' : '' }}>
+                                    <option value="name,desc" {{ $sorting === 'name,desc' ? 'selected' : '' }}>
                                         Z-A
                                     </option>
                                 </select>
@@ -587,48 +602,56 @@
                         </div>
                     </div>
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
-                        <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }} trip{{$trips->total() > 1 ? 's' : ''}} found</p>
+                        <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }}
+                            trip{{ $trips->total() > 1 ? 's' : '' }} found</p>
                         @if ($trips->total() > 0)
                             <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
-                                @foreach($trips as $trip)
+                                @foreach ($trips as $trip)
                                     <div class="bg-white">
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative z-10 md:max-w-[321px] w-full">
-                                                    <figure class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full ">
+                                                    <figure
+                                                        class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full ">
                                                         @if ($trip->galleries->isNotEmpty())
                                                             <div
                                                                 class="slider absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
                                                                 @foreach ($trip->galleries as $image)
                                                                     <img class="rounded-2xl  align-top w-full h-full object-cover"
-                                                                         src="{{ Storage::url( DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
-                                                                         width="321" height="350" alt="">
+                                                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                        width="321" height="350" alt="">
                                                                 @endforeach
                                                             </div>
                                                         @else
-                                                            <div class="absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
-                                                                <img class="rounded-2xl" src="https://placehold.co/321x250" alt="">
+                                                            <div
+                                                                class="absolute top-0  overflow-hidden rounded-2xl  w-full h-full">
+                                                                <img class="rounded-2xl"
+                                                                    src="https://placehold.co/321x250" alt="">
                                                             </div>
                                                         @endif
-                                                        @if($trip->galleries->isNotEmpty())
+                                                        @if ($trip->galleries->isNotEmpty())
                                                             <span role="tablist"
-                                                                  class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>
+                                                                class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>
                                                             <div
                                                                 class="absolute inset-0  px-4 z-10 flex items-center justify-between">
-                                                                <button class="slider-prev text-white hover:text-primary-100">
-                                                                    <svg width="8" height="14" viewBox="0 0 8 14" fill="none"
-                                                                         xmlns="http://www.w3.org/2000/svg">
+                                                                <button
+                                                                    class="slider-prev text-white hover:text-primary-100">
+                                                                    <svg width="8" height="14"
+                                                                        viewBox="0 0 8 14" fill="none"
+                                                                        xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M7 13L1 7L7 1" stroke="currentcolor"
-                                                                              stroke-width="2" stroke-linecap="round"
-                                                                              stroke-linejoin="round" />
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
                                                                     </svg>
                                                                 </button>
-                                                                <button class="slider-next text-white hover:text-primary-100">
-                                                                    <svg width="8" height="14" viewBox="0 0 8 14" fill="none"
-                                                                         xmlns="http://www.w3.org/2000/svg">
+                                                                <button
+                                                                    class="slider-next text-white hover:text-primary-100">
+                                                                    <svg width="8" height="14"
+                                                                        viewBox="0 0 8 14" fill="none"
+                                                                        xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1 13L7 7L1 1" stroke="currentcolor"
-                                                                              stroke-width="2" stroke-linecap="round"
-                                                                              stroke-linejoin="round" />
+                                                                            stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
                                                                     </svg>
                                                                 </button>
                                                             </div>
@@ -638,16 +661,18 @@
                                                         <span
                                                             class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
-                                                <span
-                                                    x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
-                                                </span>% OFF
-                                            </span>
+                                                            <span
+                                                                x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
+                                                            </span>% OFF
+                                                        </span>
                                                     @endif
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-3xl"><a href="{{ " /".$seoTripSlug."/".$trip->slug }}"
-                                                                            class="hover:text-primary-100">{{ $trip->name }}</a></h3>
+                                                    <h3 class="text-3xl"><a
+                                                            href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
+                                                            class="hover:text-primary-100">{{ $trip->name }}</a>
+                                                    </h3>
                                                     {{-- <div class="flex gap-2 items-center mt-2">
                                                         <strong class="text-lg font-semibold">4.9</strong>
                                                         <span class="inline-block text-[#FBB040]">
@@ -661,19 +686,20 @@
                                                     <div class="space-y-2 mt-4">
                                                         @if ($trip->destinations->count() > 0)
                                                             <x-destinations-comma-separated :destinations="$trip->destinations"
-                                                                                            :$seoDestinationSlug :tripId="$trip->id" :showMore="false"
-                                                                                            :key="'destinations-'.$trip->id" />
+                                                                :$seoDestinationSlug :tripId="$trip->id" :showMore="false"
+                                                                :key="'destinations-' . $trip->id" />
                                                         @endif
 
                                                         @if ($trip->activities->count() > 0)
                                                             <x-activities-comma-separated :activities="$trip->activities"
-                                                                                          :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id"
-                                                                                          :showMore="false" :key="'activities-'.$trip->id" />
+                                                                :seoActivitySlug="$seoActivitySlug" :tripId="$trip->id" :showMore="false"
+                                                                :key="'activities-' . $trip->id" />
                                                         @endif
 
                                                         @if ($trip->difficultyLevel)
                                                             <div class="flex max-[767px]:justify-between text-sm">
-                                                                <strong class="font-semibold flex-[0_0_110px] ">Difficulty:
+                                                                <strong
+                                                                    class="font-semibold flex-[0_0_110px] ">Difficulty:
                                                                 </strong>
                                                                 <span>{{ $trip->difficultyLevel->title }} </span>
                                                             </div>
@@ -682,7 +708,8 @@
                                                             <div class="flex max-[767px]:justify-between text-sm">
                                                                 <strong class="font-semibold flex-[0_0_110px] ">Age
                                                                     Range:</strong>
-                                                                <span>{{ implode(' - ', $trip->age_range) }} years </span>
+                                                                <span>{{ implode(' - ', $trip->age_range) }} years
+                                                                </span>
                                                             </div>
                                                         @endif
 
@@ -695,8 +722,8 @@
                                                                 <p class="text-sm">Price/day</p>
                                                                 <strong class=" ">
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{$currency}}
-                                                                        {{ ceil($trip->defaultPrice->selling_price/$trip->duration_value_day) }}
+                                                                        {{ $currency }}
+                                                                        {{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
                                                                 </strong>
                                                                 <p class="mt-2 text-sm">Days</p>
@@ -708,30 +735,29 @@
                                                                 <p class=" text-sm ">From
                                                                     <del class="text-[#DE2D2D]">
                                                                         @if ($trip->defaultPrice !== null)
-                                                                            {{$currency}}
+                                                                            {{ $currency }}
                                                                             {{ $trip->defaultPrice->crossed_price }}
                                                                         @endif
                                                                     </del>
                                                                 </p>
                                                                 <strong class="text-2xl ">
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{$currency}}
+                                                                        {{ $currency }}
                                                                         {{ $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </strong>
                                                                 <p class="text-xs">
                                                                     You save
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{$currency}}
-                                                                        {{ $trip->defaultPrice->crossed_price -
-                                                                        $trip->defaultPrice->selling_price }}
+                                                                        {{ $currency }}
+                                                                        {{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
                                                                     @endif
                                                                 </p>
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <a href="{{ " /".$seoTripSlug."/".$trip->slug }}"
-                                                       class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
+                                                    <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
+                                                        class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
                                                 text-white border-primary-100 font-medium transition-all
                                                 bg-gradient-custom">
                                                         View Details</a>
@@ -795,7 +821,8 @@
                         const parentElement = filterToggle.parentElement;
                         const filterContentWrapper = filterToggle.nextElementSibling;
                         if (parentElement.classList.contains('active')) {
-                            filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
+                            filterContentWrapper.dataset.clientHeight =
+                                `${filterContentWrapper.clientHeight}px`;
                             filterContentWrapper.style.maxHeight = `0px`;
                             parentElement.classList.remove('active');
                             return;
@@ -833,7 +860,9 @@
 
 
         function setFilterDurations(values, handle, unencoded, tap, positions, noUiSlider) {
-            Livewire.dispatch('set-filter-durations', { filterDurations: values });
+            Livewire.dispatch('set-filter-durations', {
+                filterDurations: values
+            });
         }
 
         // Price noUiSlider
@@ -858,7 +887,9 @@
         });
 
         function setFilterPrices(values, handle, unencoded, tap, positions, noUiSlider) {
-            Livewire.dispatch('set-filter-prices', { filterPrices: values });
+            Livewire.dispatch('set-filter-prices', {
+                filterPrices: values
+            });
         }
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {

@@ -19,14 +19,14 @@ use Illuminate\Support\Facades\Route;
 
 $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
-    Route::get('/', [HomeController::class, 'index']);
+    Route::get('/', [HomeController::class, 'index'])->name('agency.home');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
 
     Route::prefix('payments')->group(function () {
-        Route::get('success/{payment}', [PaymentController::class, 'success'])->name('payments.success');
-        Route::get('cancel/{payment}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+        Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
+        Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
         Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });

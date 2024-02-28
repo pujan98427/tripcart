@@ -18,7 +18,7 @@ class TripFrontController extends Controller
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = Agency::with('defaultOfManyMenu')->where('domain', $domain)->first();
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         $url = env('HOSTING_DOMAIN_URL');
@@ -46,55 +46,56 @@ class TripFrontController extends Controller
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-            $home_page_url = "https://$domain.$url";
-            $breadcrumbs = [
-                ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
-                ['url' => null, 'label' => "$trip->name"],
-            ];
-            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo,$home_page_url) {
-                return [
-                    'name' => $item->infoable->name,
-                    'placeholder' => $item->infoable->placeholder,
-                    'type' => $item->infoable->type,
-                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
-                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                    'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                    'link'=>$this->getTripInfoLink($item->infoable->name,$trip,$seo->destination,$seo->activity,$home_page_url),
+                $home_page_url = "https://$domain.$url";
+                $breadcrumbs = [
+                    ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
+                    ['url' => null, 'label' => "$trip->name"],
                 ];
-            });
-            if (count($savedInfos)<1) {
-                $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip,$seo,$home_page_url) {
+                $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                     return [
-                        'name' => $item->name,
-                        'placeholder' => $item->placeholder,
-                        'type' => $item->type,
-                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
-                        'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-                        'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
-                        'link'=>$this->getTripInfoLink($item->name,$trip,$seo->destination,$seo->activity,$home_page_url),
+                        'name' => $item->infoable->name,
+                        'placeholder' => $item->infoable->placeholder,
+                        'type' => $item->infoable->type,
+                        'tooltip' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                        'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
+                        'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
+                        'link' => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
                     ];
                 });
-            }
-            $trip = (new TripResource($trip))->resolve();
-            // Cache::put($trip->slug, $trip);
-            return view('frontend.trip_detail2', [
-                'itineraries' => $trip['itineraries'],
-                'breadcrumbs' => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'tripTitle' => $trip['title'],
-                'tripDescription' => $trip['description'],
-                'tripInfos' => $savedInfos,
-                'pricing' => $trip['pricing'],
-                'galleries' => $trip['galleries'],
-                'slide_galleries' => $trip['slide_galleries'],
-                'includeExcludes' => $trip['includeExcludes'],
-                'map' => $trip['map'],
-                'faqs' => $trip['faqs'],
-                'dates' => $trip['dates'],
-                'currency' => $currency,
-            ]);
-            }else{
+                if (count($savedInfos) < 1) {
+                    $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
+                        return [
+                            'name' => $item->name,
+                            'placeholder' => $item->placeholder,
+                            'type' => $item->type,
+                            'tooltip' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                            'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
+                            'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
+                            'link' => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
+                        ];
+                    });
+                }
+                $trip = (new TripResource($trip))->resolve();
+                // Cache::put($trip->slug, $trip);
+                return view('frontend.trip_detail2', [
+                    'itineraries' => $trip['itineraries'],
+                    'breadcrumbs' => $breadcrumbs,
+                    'breadcrumb_settings' => $breadcrumb_settings,
+                    'tripTitle' => $trip['title'],
+                    'tripDescription' => $trip['description'],
+                    'tripInfos' => $savedInfos,
+                    'pricing' => $trip['pricing'],
+                    'galleries' => $trip['galleries'],
+                    'slide_galleries' => $trip['slide_galleries'],
+                    'includeExcludes' => $trip['includeExcludes'],
+                    'map' => $trip['map'],
+                    'faqs' => $trip['faqs'],
+                    'dates' => $trip['dates'],
+                    'currency' => $currency,
+                    'navigations' => $agency->navigationMenuProvider()
+                ]);
+            } else {
                 return 404;
             }
             // } else {
@@ -161,35 +162,35 @@ class TripFrontController extends Controller
         $seo = Seo::whereUserId($trip->user_id)->first();
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $home_page_url = "https://$domain.$url";
-            $breadcrumbs = [
-                ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
-                ['url' => "$home_page_url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+        $breadcrumbs = [
+            ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
+            ['url' => "$home_page_url/$seo->trip/$trip->slug", 'label' => "$trip->name"],
+        ];
+        $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
+            return [
+                'name' => $item->infoable->name,
+                'placeholder' => $item->infoable->placeholder,
+                'type' => $item->infoable->type,
+                'tooltip' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
+                'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
+                'link' => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
             ];
-            $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo,$home_page_url) {
+        });
+        if (count($savedInfos) < 1) {
+            $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                 return [
-                    'name' => $item->infoable->name,
-                    'placeholder' => $item->infoable->placeholder,
-                    'type' => $item->infoable->type,
-                    'tooltip' => $item->infoable->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
-                    'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                    'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                    'link'=>$this->getTripInfoLink($item->infoable->name,$trip,$seo->destination,$seo->activity,$home_page_url),
+                    'name' => $item->name,
+                    'placeholder' => $item->placeholder,
+                    'type' => $item->type,
+                    'tooltip' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                    'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
+                    'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
+                    'link' => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
                 ];
             });
-            if (count($savedInfos)<1) {
-                $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip,$seo,$home_page_url) {
-                    return [
-                        'name' => $item->name,
-                        'placeholder' => $item->placeholder,
-                        'type' => $item->type,
-                        'tooltip' => $item->name == 'Difficulty' ?($trip->difficultyLevel ? $trip->difficultyLevel->description : null):null,
-                        'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-                        'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
-                        'link'=>$this->getTripInfoLink($item->name,$trip,$seo->destination,$seo->activity,$home_page_url),
-                    ];
-                });
-            }
+        }
         $trip = (new TripResource($trip))->resolve();
         return view('frontend.trip_detail2', [
             'itineraries' => $trip['itineraries'],
@@ -251,7 +252,7 @@ class TripFrontController extends Controller
                 return $trip->difficultyLevel ? $trip->difficultyLevel->title : null;
                 break;
             case 'Group Size':
-                return count($trip->prices) ? [$trip->prices->first()->min_pax, $trip->prices->first()->max_pax?:'Unlimited'] : null;
+                return count($trip->prices) ? [$trip->prices->first()->min_pax, $trip->prices->first()->max_pax ?: 'Unlimited'] : null;
                 break;
             default:
                 return null;
@@ -259,17 +260,17 @@ class TripFrontController extends Controller
         }
     }
 
-    private function getTripInfoLink($type,$trip,$destination_slug,$activity_slug,$home_page_url)
+    private function getTripInfoLink($type, $trip, $destination_slug, $activity_slug, $home_page_url)
     {
         switch ($type) {
             case 'Destination':
-                return $trip->destinations->map(function($destination) use($destination_slug,$home_page_url){
-                    return $home_page_url.'/'.$destination_slug.'/'.$destination->slug.'/';
+                return $trip->destinations->map(function ($destination) use ($destination_slug, $home_page_url) {
+                    return $home_page_url . '/' . $destination_slug . '/' . $destination->slug . '/';
                 });
                 break;
             case 'Activities':
-                return $trip->activities->map(function($activity) use($activity_slug,$home_page_url){
-                    return $home_page_url.'/'.$activity_slug.'/'.$activity->slug.'/';
+                return $trip->activities->map(function ($activity) use ($activity_slug, $home_page_url) {
+                    return $home_page_url . '/' . $activity_slug . '/' . $activity->slug . '/';
                 });
                 break;
             default:
