@@ -16,6 +16,12 @@ trait AgencyHomePage
             return $agency->custom_domain;
         }
 
+        if (config('travel-saas.use_local_subdomain')) {
+            $parseURL = parse_url(config('app.url'));
+
+            return $parseURL['scheme'] . '//' . $agency->domain . '.' . $parseURL['host'];
+        }
+
         return route('agency.home', [
             'account' => $agency->domain
         ]);
