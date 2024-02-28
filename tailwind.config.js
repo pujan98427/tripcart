@@ -80,6 +80,7 @@ module.exports = {
                 12:   '0px 8px 40px  rgba(0, 0, 0, 0.08)',
                 13:   '0px 3px 8px 0px rgba(0, 0, 0, 0.16)',
                 14: '-4px 4px 32px 0px rgba(0, 0, 0, 0.16)',
+                15: '0px 20px 40px -20px #00000029',
                 
                 
             },

@@ -524,14 +524,10 @@ function closeModal2() {
     document.body.classList.remove('overflow-hidden');
     ErrorModal.value = false;
 }
-function updateAgeRange(event) {
-    console.log(event.target.innerText);
-    
-      const newValue = parseInt(event.target.innerText);
-      console.log(newValue);
-      
+function updateAgeRange(count: string, index: number): void {
+      const newValue = parseInt(count);
       if (!isNaN(newValue)) {
-        this.generalTrip.age_range[1] = newValue;
+        generalTrip.value.age_range[index] = newValue;
       }
 }
 </script>
@@ -663,7 +659,7 @@ function updateAgeRange(event) {
                             /> -->
                             <div
                             contenteditable="true"
-                            @input="updateAgeRange"
+                            @input="updateAgeRange($event.target.textContent, 0)"
                                 class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30  text-base-100"
                                 >
                                 {{ generalTrip.age_range[0] }}
@@ -676,7 +672,7 @@ function updateAgeRange(event) {
                       
                             <div
                             contenteditable="true"
-                            @input="updateAgeRange"
+                            @input="updateAgeRange($event.target.textContent, 1)"
                                 class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30   text-base-100"
                                 >
                                 {{ generalTrip.age_range[1] }}

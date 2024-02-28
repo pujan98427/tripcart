@@ -28,7 +28,8 @@ body {
 
     &:focus,
     &:focus-visible {
-        @apply outline-none;
+        @apply outline-none ;
+        box-shadow: none !important;
     }
 }
 
