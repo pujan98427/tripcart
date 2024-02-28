@@ -90,7 +90,7 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    private function urlPath(string $url): string
+    public function urlPath(string $url): string
     {
         $parsedUrl = parse_url($url);
 
