@@ -9,6 +9,7 @@ use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
 use App\Models\Payment as PaymentModel;
+use App\Services\Booking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
@@ -18,9 +19,12 @@ class Paypal extends Payment
 {
     private PayPalClient $provider;
 
-    public function processPayment(): string
+    public function processPayment() : string | int
     {
         try {
+
+            $currency = BookingService::getCurrencyCode($this->booking, true);
+
             $subdomain = Route::current()->parameter('account');
             $this->setConfig();
             $this->setProvider();
@@ -35,13 +39,19 @@ class Paypal extends Payment
             $response = $this->provider->createOrder([
                 "intent" => "CAPTURE",
                 "application_context" => [
-                    "return_url" => route('payments.success', ['account' => $subdomain, 'payment' => $payment->id]),
-                    "cancel_url" => route('payments.cancel', ['account' => $subdomain, 'payment' => $payment->id]),
+                    "return_url" => route(
+                        'payments.success',
+                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                    ),
+                    "cancel_url" => route(
+                        'payments.cancel',
+                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                    ),
                 ],
                 "purchase_units" => [
                     0 => [
                         "amount" => [
-                            "currency_code" => "USD",
+                            "currency_code" => $currency,
                             "value" => "$orderAmount"
                         ]
                     ]
@@ -69,7 +79,7 @@ class Paypal extends Payment
 
             throw new PaymentException('Paypal Payment process error');
         } catch (Exception $exception) {
-            throw new PaymentException($exception->getMessage());
+            return 404;
         }
     }
 

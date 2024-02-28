@@ -3,6 +3,7 @@
 
 namespace App\Services\Booking;
 
+use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
@@ -49,6 +50,29 @@ class BookingService extends SetterService
         static::travellers($booking);
 
         return $booking;
+    }
+    public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
+    {
+        $agency = Agency::where('user_id', $booking->user_id)->first();
+
+        $currencySymbol = $agency->currency;
+
+        $path = public_path('js/currencies.json');
+        $currencies = \File::get($path);
+        $currencyJson = json_decode($currencies, true);
+
+        $requiredFormattedCurrencyCode = '';
+        foreach ($currencyJson as $currency){
+            if($currency['symbol'] == $currencySymbol){
+                $requiredFormattedCurrencyCode = $currency['code'];
+                if($isCodeInUpperCase){
+                    $requiredFormattedCurrencyCode = strtoupper($currency['code']);
+                }
+                break;
+            }
+        }
+        return $requiredFormattedCurrencyCode;
+
     }
 
     private static function bookkeeping(Booking $booking): void

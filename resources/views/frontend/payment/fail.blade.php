@@ -45,7 +45,7 @@
                 <h2>Please provide <code>$checkout</code> to show 'Try Again Now' button.</h2>
             @endif
             <a href="{{ $home }}"
-                class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6">
+                class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6">
                 Go back to home
                 <span class="ml-1.5">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"

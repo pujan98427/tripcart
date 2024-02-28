@@ -10,6 +10,7 @@ use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
 use App\Exceptions\UserPaymentCredentialNotFoundException;
 use App\Models\Payment as PaymentModel;
+use App\Services\Booking\BookingService;
 use Exception;
 use Illuminate\Support\Facades\Route;
 use Stripe\Checkout\Session;
@@ -17,7 +18,7 @@ use Stripe\Checkout\Session;
 class Stripe extends Payment
 {
 
-    public function processPayment(): string
+    public function processPayment(): string | int
     {
         try {
             $subdomain = Route::current()->parameter('account');
@@ -28,11 +29,13 @@ class Stripe extends Payment
 
             $payment = $this->createPayment(PaymentStatusType::STARTED);
 
+            $currency  = BookingService::getCurrencyCode($this->booking, false);
+
             $session = Session::create([
                 'line_items' => [
                     [
                         'price_data' => [
-                            'currency' => 'usd',
+                            'currency' => $currency,
                             'product_data' => [
                                 'name' => 'Booking for id: ' . $this->booking->id,
                             ],
@@ -46,13 +49,14 @@ class Stripe extends Payment
                     route(
                         'payments.success',
                         [
-                            'payment' => $payment->id,
+                            'paymentId' => encrypt($payment->id),
                             'session_id' => '{CHECKOUT_SESSION_ID}',
                             'account' => $subdomain,
                         ]
                     )
                 ),
-                'cancel_url' => route('payments.cancel', ['payment' => $payment->id, 'account' => $subdomain]),
+                'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                ),
             ]);
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
@@ -60,7 +64,7 @@ class Stripe extends Payment
 
             return $session->url;
         } catch (Exception $exception) {
-            throw new PaymentException($exception->getMessage());
+            return 404;
         }
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Http\Controllers\Frontend;
 
@@ -16,6 +16,7 @@ use App\Models\TripPriceCategory;
 use App\Notifications\AdminBookingDetails;
 use App\Notifications\ClientBookingDetails;
 use App\Services\Payment\PaymentService;
+use App\Traits\AgencyHomePage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -24,6 +25,8 @@ use Illuminate\View\View;
 
 class PaymentController extends Controller
 {
+    use AgencyHomePage;
+
     public function __construct(private readonly PaymentService $paymentService)
     {
     }
@@ -33,8 +36,16 @@ class PaymentController extends Controller
         return view('frontend.payment.fail');
     }
 
-    public function cancel(string $domain, Payment $payment): View
+    public function cancel(string $domain, Payment $payment, Request $request): View
     {
+        $checkoutURI = route('checkout', [
+            'account' => $domain,
+            'trip' => $request->query('trip'),
+            'reference' => $request->query('reference'),
+            'on' => $request->query('on'),
+            'utm_referrer' => 'self_reattempt'
+        ]);
+
         $message = 'Something went wrong.';
         if ($payment->booking && $payment->booking->user->agency->domain !== $domain) {
             $message = 'Your are not allowed to cancel this payment';
@@ -42,7 +53,12 @@ class PaymentController extends Controller
             $message = 'Your payment has been cancelled';
         }
 
-        return view('frontend.payment.cancel', compact('payment', 'message'));
+        return view('frontend.payment.cancel', [
+            'payment' => $payment,
+            'message' => $message,
+            'checkout' => $checkoutURI,
+            'home' => $this->useAgencyHomePage($domain)
+        ]);
     }
 
     public function success(Request $request, string $domain, Payment $payment): View|RedirectResponse
@@ -55,7 +71,7 @@ class PaymentController extends Controller
 
         $agency = Agency::where('domain', $domain)->first();
 
-        $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
+        $booking = Booking::with(['travellers', 'bookkeepings' => fn ($query) => $query->with('accountable')])
             ->where('user_id', $agency->user_id)
             ->where('id', $paymentDetail->booking_id)
             ->first();
@@ -93,9 +109,33 @@ class PaymentController extends Controller
         $currency = $agency->currency;
 
         if ($paymentDetail) {
-            Notification::send($agency->user, new AdminBookingDetails($paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
+            Notification::send(
+                $agency->user,
+                new AdminBookingDetails(
+                    $paymentDetail,
+                    $booking,
+                    $paymentProcessor->name,
+                    $endsOn,
+                    $trip,
+                    $travellerSumAmount,
+                    $extraServiceSumAmount,
+                    $currency
+                )
+            );
             Notification::route('mail', $booking->travellers->first()->email)
-                ->notify(new ClientBookingDetails($booking->travellers->first()->full_name,$paymentDetail,$booking,$paymentProcessor->name,$endsOn,$trip,$travellerSumAmount,$extraServiceSumAmount, $currency));
+                ->notify(
+                    new ClientBookingDetails(
+                        $booking->travellers->first()->full_name,
+                        $paymentDetail,
+                        $booking,
+                        $paymentProcessor->name,
+                        $endsOn,
+                        $trip,
+                        $travellerSumAmount,
+                        $extraServiceSumAmount,
+                        $currency
+                    )
+                );
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,
