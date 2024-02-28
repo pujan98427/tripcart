@@ -51,7 +51,6 @@ class Agency extends Model
 
     public function navigationMenuProvider(): array|Collection
     {
-        // dd($this->user_id);
         if ($this->defaultOfManyMenu) {
             return $this->defaultOfManyMenu->menu_items;
         }
