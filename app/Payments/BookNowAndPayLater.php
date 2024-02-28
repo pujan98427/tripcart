@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Payments;
 
@@ -31,7 +31,7 @@ class BookNowAndPayLater extends Payment
 
             $payment = $this->paymentRepository->create($paymentData);
 
-            return route('payments.success', ['account' => $subdomain, 'payment' => $payment->id]);
+            return route('payments.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
         } catch (Exception $exception) {
             throw new PaymentException($exception->getMessage());
         }
