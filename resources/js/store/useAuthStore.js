@@ -15,6 +15,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         signature: '',
         domain:'',
         currency: '',
+        has_custom_domain:false,
+        custom_domain:''
     });
 
     const isAuthenticated = computed(() => {

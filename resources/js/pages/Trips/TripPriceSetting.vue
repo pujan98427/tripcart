@@ -1,29 +1,27 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import SelectField from '@/components/SelectField.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import sellingTypes from '@/config/sellingTypes.js';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import ToolTip from '@/components/ToolTip.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import { useTripStore } from '@/store/useTripStore.js';
-import { createToaster } from '@/toast';
-import { storeToRefs } from 'pinia';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import useLocalization from '@/composables/useLocalization';
-import messages from '@/lang/tripPrice.json';
-import ValidationError from '@/components/ValidationError.vue';
-import TheDerivedGroupDiscount from '@/pages/Trips/components/TheDerivedGroupDiscount.vue';
-import { useRoute } from 'vue-router';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import { onMounted, ref } from "vue";
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import SelectField from "@/components/SelectField.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import sellingTypes from "@/config/sellingTypes.js";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import { useTripStore } from "@/store/useTripStore.js";
+import { createToaster } from "@/toast";
+import { storeToRefs } from "pinia";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import useLocalization from "@/composables/useLocalization";
+import messages from "@/lang/tripPrice.json";
+import ValidationError from "@/components/ValidationError.vue";
+import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
+import { useRoute } from "vue-router";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore.js";
 
 const toast = createToaster();
 const useTrip = useTripStore();
-const { t } = useLocalization('en', messages);
+const { t } = useLocalization("en", messages);
 const location = useRoute();
 const useAuth = useAuthStore();
 
@@ -40,7 +38,7 @@ interface DiscountInterface {
 interface PricingInterface {
     for: string;
     sellingPrice?: number;
-    sellingType: 'per_person' | 'per_group';
+    sellingType: "per_person" | "per_group";
     crossedPrice?: number;
     minPax: number;
     maxPax?: number;
@@ -77,7 +75,7 @@ function populatePriceAndDiscount(): void {
         pricing.value.push({
             for: category.slug,
             sellingPrice: null,
-            sellingType: 'per_person',
+            sellingType: "per_person",
             crossedPrice: null,
             minPax: 1,
             maxPax: null,
@@ -93,21 +91,23 @@ function fetchPriceCategory(): void {
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
             pricing.value.map((price) => {
-                price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
-                price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
-            })
+                price.crossedPrice =
+                    (useAuth.user.currency ?? "") + price.crossedPrice;
+                price.sellingPrice =
+                    (useAuth.user.currency ?? "") + price.sellingPrice;
+            });
             if (pricing.value.length < 1) {
                 populatePriceAndDiscount();
             }
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to load the prices');
+            toast.error("Unable to load the prices");
         });
 }
 
 function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     useTrip.fetchCategories();
-    if (location.name === 'trips-edit') {
+    if (location.name === "trips-edit") {
         if (!pricing.value.length) {
             fetchPriceCategory();
         }
@@ -121,12 +121,12 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 onMounted(fetchPriceCategoryAndCheckIfItIsEditPage);
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 function savePricing(): void {
     if (!useTrip.isTripSaved) {
-        toast.warning('Please save the trip first');
+        toast.warning("Please save the trip first");
         return;
     }
 
@@ -136,15 +136,17 @@ function savePricing(): void {
         .savePricing()
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
-            emits('saved', 'DateSetting');
+            emits("saved", "DateSetting");
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;
             pricing.value.map((price) => {
-                price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
-                price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
-            })
-            toast.error('Error while saving price');
+                price.crossedPrice =
+                    (useAuth.user.currency ?? "") + price.crossedPrice;
+                price.sellingPrice =
+                    (useAuth.user.currency ?? "") + price.sellingPrice;
+            });
+            toast.error("Error while saving price");
         });
 }
 
@@ -232,32 +234,44 @@ function populateDiscountField(pricingIndex: number | string): void {
 }
 
 const changeSellingPriceInput = (showUnit = true, index) => {
-    if(showUnit){
-        if(!pricing.value[index].sellingPrice.includes(useAuth.user.currency)){
-            pricing.value[index].sellingPrice =  `${useAuth.user.currency ?? ''}${pricing.value[index].sellingPrice}`
+    if (showUnit) {
+        if (
+            !pricing.value[index].sellingPrice.includes(useAuth.user.currency)
+        ) {
+            pricing.value[index].sellingPrice = `${
+                useAuth.user.currency ?? ""
+            }${pricing.value[index].sellingPrice}`;
         }
-    } else{
-        if(pricing.value[index].sellingPrice.includes(useAuth.user.currency)){
-            pricing.value[index].sellingPrice =  pricing.value[index].sellingPrice.replace(useAuth.user.currency, '');
+    } else {
+        if (pricing.value[index].sellingPrice.includes(useAuth.user.currency)) {
+            pricing.value[index].sellingPrice = pricing.value[
+                index
+            ].sellingPrice.replace(useAuth.user.currency, "");
         }
     }
-}
+};
 
 const changeCrossedPriceInput = (showUnit = true, index) => {
-    if(showUnit){
-        if(!pricing.value[index].crossedPrice.includes(useAuth.user.currency)){
-            pricing.value[index].crossedPrice =  `${useAuth.user.currency ?? ''}${pricing.value[index].crossedPrice}`
+    if (showUnit) {
+        if (
+            !pricing.value[index].crossedPrice.includes(useAuth.user.currency)
+        ) {
+            pricing.value[index].crossedPrice = `${
+                useAuth.user.currency ?? ""
+            }${pricing.value[index].crossedPrice}`;
         }
-    } else{
-        if(pricing.value[index].crossedPrice.includes(useAuth.user.currency)){
-            pricing.value[index].crossedPrice =  pricing.value[index].crossedPrice.replace(useAuth.user.currency, '');
+    } else {
+        if (pricing.value[index].crossedPrice.includes(useAuth.user.currency)) {
+            pricing.value[index].crossedPrice = pricing.value[
+                index
+            ].crossedPrice.replace(useAuth.user.currency, "");
         }
     }
-}
+};
 
 /*
-* Error Message
-*/
+ * Error Message
+ */
 
 function errorMessage(
     index: number | string,
@@ -268,27 +282,26 @@ function errorMessage(
     }
     return [];
 }
-
 </script>
 
 <template>
     <div>
-        <the-section-header>{{ t('title') }}</the-section-header>
+        <the-section-header>{{ t("title") }}</the-section-header>
         <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <template v-if="useTrip.priceCategories.length">
                 <div
                     class="flex items-start gap-4 flex-1"
-                    v-for="(category, index) in useTrip.priceCategories"
-                    :key="category.slug"
+                    v-for="(price, index) in pricing"
+                    :key="price.for"
                 >
                     <div class="flex-1">
                         <div
                             class="border-b border-base-20 my-4"
                             v-if="index !== 0"
                         ></div>
-                        <h2>{{ category.name }}</h2>
+                        <h2>{{ useTrip.priceCategories[index].name }}</h2>
                         <div class="mt-6 space-y-6">
                             <div>
                                 <div
@@ -301,24 +314,30 @@ function errorMessage(
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t('selling_price') }}</label
+                                            {{ t("selling_price") }}</label
                                         >
                                     </div>
-                                    <div
-                                        class="flex-1"
-                                    >
-                                        <div class="flex items-center gap-1.5 ">
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-1.5">
                                             <div class="w-full">
                                                 <Input
                                                     type="text"
-                                                    @focusout="changeSellingPriceInput(true, index)"
-                                                    @focusin="changeSellingPriceInput(false, index)"
+                                                    @focusout="
+                                                        changeSellingPriceInput(
+                                                            true,
+                                                            index,
+                                                        )
+                                                    "
+                                                    @focusin="
+                                                        changeSellingPriceInput(
+                                                            false,
+                                                            index,
+                                                        )
+                                                    "
                                                     placeholder="250"
                                                     class="w-full"
                                                     min="1"
-                                                    v-model="
-                                                        pricing[index].sellingPrice
-                                                    "
+                                                    v-model="price.sellingPrice"
                                                     v-optimistic
                                                 />
                                             </div>
@@ -328,14 +347,17 @@ function errorMessage(
                                                     valueKey="slug"
                                                     nameKey="title"
                                                     class="w-full"
-                                                    v-model="
-                                                        pricing[index].sellingType
-                                                    "
+                                                    v-model="price.sellingType"
                                                 />
                                             </div>
                                         </div>
                                         <ValidationError
-                                            :errors=" errorMessage(index,'sellingPrice')"
+                                            :errors="
+                                                errorMessage(
+                                                    index,
+                                                    'sellingPrice',
+                                                )
+                                            "
                                         />
                                     </div>
                                 </div>
@@ -349,22 +371,31 @@ function errorMessage(
                                         for="email_address"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        {{ t('crossed_price') }}
+                                        {{ t("crossed_price") }}
                                     </label>
                                 </div>
                                 <div class="flex-1">
                                     <Input
                                         type="text"
-                                        @focusout="changeCrossedPriceInput(true, index)"
-                                        @focusin="changeCrossedPriceInput(false, index)"
+                                        @focusout="
+                                            changeCrossedPriceInput(true, index)
+                                        "
+                                        @focusin="
+                                            changeCrossedPriceInput(
+                                                false,
+                                                index,
+                                            )
+                                        "
                                         placeholder="320"
                                         class="w-full"
                                         min="1"
-                                        v-model="pricing[index].crossedPrice"
+                                        v-model="price.crossedPrice"
                                         v-optimistic
                                     />
                                     <ValidationError
-                                        :errors=" errorMessage(index,'crossedPrice')"
+                                        :errors="
+                                            errorMessage(index, 'crossedPrice')
+                                        "
                                     />
                                 </div>
                             </div>
@@ -378,21 +409,21 @@ function errorMessage(
                                         for="email_address"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        {{ t('min_pax') }}</label
+                                        {{ t("min_pax") }}</label
                                     >
                                 </div>
                                 <div
                                     class="flex items-center gap-4 tablet-md:gap-20 flex-1"
                                 >
-                                    <div class="w-full basis-[220px] xl:max-w-[294px]">
+                                    <div
+                                        class="w-full basis-[220px] xl:max-w-[294px]"
+                                    >
                                         <Input
                                             type="number"
                                             placeholder="1"
                                             class="w-full"
                                             min="1"
-                                            v-model.number="
-                                                pricing[index].minPax
-                                            "
+                                            v-model.number="price.minPax"
                                             v-optimistic
                                         />
                                     </div>
@@ -406,7 +437,7 @@ function errorMessage(
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
                                             >
-                                                {{ t('max_pax') }}</label
+                                                {{ t("max_pax") }}</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -415,7 +446,7 @@ function errorMessage(
                                                 placeholder="Unlimited"
                                                 class="w-full"
                                                 min="1"
-                                                v-model="pricing[index].maxPax"
+                                                v-model="price.maxPax"
                                             />
                                         </div>
                                     </div>
@@ -433,14 +464,14 @@ function errorMessage(
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t('group_discount') }}</label
+                                            {{ t("group_discount") }}</label
                                         >
                                         <span
                                             class="inline-block text-base-50 hoverElement relative cursor-pointer"
                                         >
                                             <HelpToolSvg />
                                             <ToolTip>{{
-                                                t('group_discount_info')
+                                                t("group_discount_info")
                                             }}</ToolTip>
                                         </span>
                                     </div>
@@ -448,10 +479,7 @@ function errorMessage(
                                         class="flex items-center gap-1.5 flex-1"
                                     >
                                         <SwitchToggle
-                                            v-model="
-                                                pricing[index]
-                                                    .groupDiscountEnabled
-                                            "
+                                            v-model="price.groupDiscountEnabled"
                                             @update:model-value="
                                                 populateDiscountField(index)
                                             "
@@ -459,12 +487,12 @@ function errorMessage(
                                     </div>
                                 </div>
                             </div>
-                            <div v-if="pricing[index].groupDiscountEnabled">
+                            <div v-if="price.groupDiscountEnabled">
                                 <div class="border-b border-base-20 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
-                                    Group discount for selling price - {{useAuth.user.currency}}{{
-                                        pricing[index].sellingPrice ?? 0
-                                    }}
+                                    Group discount for selling price -
+                                    {{ useAuth.user.currency
+                                    }}{{ price.sellingPrice ?? 0 }}
                                 </p>
                                 <div class="max-w-[527px] flex gap-5 mt-6">
                                     <div class="">
@@ -474,7 +502,7 @@ function errorMessage(
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
-                                                >{{ t('no_of_person') }}</label
+                                                >{{ t("no_of_person") }}</label
                                             >
                                         </div>
                                         <div class="space-y-4">
@@ -482,7 +510,7 @@ function errorMessage(
                                                 class="flex items-center"
                                                 v-for="(
                                                     discount, discountIndex
-                                                ) in pricing[index].discounts"
+                                                ) in price.discounts"
                                             >
                                                 <Input
                                                     v-model="discount.min"
@@ -518,15 +546,13 @@ function errorMessage(
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
-                                                >{{ t('price_person') }}</label
+                                                >{{ t("price_person") }}</label
                                             >
                                         </div>
                                         <div class="space-y-4">
                                             <div
                                                 class="flex items-center"
-                                                v-for="discount in pricing[
-                                                    index
-                                                ].discounts"
+                                                v-for="discount in price.discounts"
                                             >
                                                 <Input
                                                     v-model="discount.amount"
@@ -539,7 +565,7 @@ function errorMessage(
                                 </div>
                             </div>
                             <the-derived-group-discount
-                                v-if="pricing[index].groupDiscountEnabled"
+                                v-if="price.groupDiscountEnabled"
                                 :price-index="index"
                             />
                         </div>
@@ -549,7 +575,7 @@ function errorMessage(
         </div>
         <div class="border-b border-base-20 mt-6"></div>
         <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
-            {{ t('save') }}
+            {{ t("save") }}
         </Button>
     </div>
 </template>
