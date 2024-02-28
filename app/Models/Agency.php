@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use App\Services\AgencyNavigationLinksService;
+use App\Traits\AgencyHomePage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Collection;
 
 class Agency extends Model
 {
-    use HasFactory;
+    use HasFactory, AgencyHomePage;
 
     protected $table = 'agencies';
 
@@ -40,8 +43,41 @@ class Agency extends Model
         return $this->hasMany(AgencyNavigation::class);
     }
 
-    public function defaultOfMany(): HasOne
+    public function defaultOfManyMenu(): HasOne
     {
-        return $this->hasOne(AgencyNavigation::class)->oldestOfMany();
+        return $this->hasOne(AgencyNavigation::class)
+            ->oldestOfMany();
+    }
+
+    public function navigationMenuProvider(): array|Collection
+    {
+        // dd($this->user_id);
+        if ($this->defaultOfManyMenu) {
+            return $this->defaultOfManyMenu->menu_items;
+        }
+
+        $seo = Seo::where('user_id', $this->user_id)->first();
+
+        $linkService = new AgencyNavigationLinksService($this->domain);
+
+        return [
+            [
+                'name' => 'Home',
+                'link' => '/',
+                'links' => []
+            ], [
+                'name' => 'Trips',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->trip),
+                'links' => []
+            ], [
+                'name' => 'Destinations',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->destination),
+                'links' => []
+            ], [
+                'name' => 'Activities',
+                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->activity),
+                'links' => []
+            ]
+        ];
     }
 }
