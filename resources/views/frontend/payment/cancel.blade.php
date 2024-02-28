@@ -3,12 +3,11 @@
     Trip Details
 @endsection
 @section('content')
-    @livewire('header')
     <div class="bg-base-20 min-h-full ">
-        <div class="py-4  border-b border-base-20 bg-white header">
+        <div class="py-4  border-b border-base-20 bg-white">
             <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
-                <SiteBranding class="inline-flex" main />
-                <div class=" text-lg text-alert-green inline-flex gap-2">
+                <livewire:site-branding main location="/" />
+                <div class="text-sm md:text-lg  text-alert-green whitespace-nowrap inline-flex gap-2">
                     <span>
                         <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -19,14 +18,14 @@
                     Secure Payment
                 </div>
             </div>
-
         </div>
 
         <div
             class=" flex items-center justify-center flex-column min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] ">
             <div class="text-center max-w-[332px] m-auto">
                 <span class="inline-block">
-                    <svg width="56" height="57" viewBox="0 0 56 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg width="56" height="57" viewBox="0 0 56 57" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M28.0003 19.5824V28.9157M28.0003 38.2491H28.0237M51.3337 28.9157C51.3337 41.8024 40.887 52.2491 28.0003 52.2491C15.1137 52.2491 4.66699 41.8024 4.66699 28.9157C4.66699 16.0291 15.1137 5.5824 28.0003 5.5824C40.887 5.5824 51.3337 16.0291 51.3337 28.9157Z"
                             stroke="#F04438" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
@@ -40,9 +39,10 @@
                     to="/">
                     Go back to home
                     <span class="ml-1.5">
-                        <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.16634 8.91577H13.833M13.833 8.91577L9.83301 12.9158M13.833 8.91577L9.83301 4.91577"
-                                  stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                                stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
                 </router-link>
