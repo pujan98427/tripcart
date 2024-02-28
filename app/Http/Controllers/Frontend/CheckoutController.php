@@ -115,7 +115,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Trip does not exist.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage($domain)
+                'home' => $this->useAgencyHomePage('', $agency)
             ]);
         }
 
@@ -128,7 +128,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Trip date and date price is not configured.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage($domain)
+                'home' => $this->useAgencyHomePage('', $agency)
             ]);
         }
 
@@ -141,11 +141,10 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Trip departure is invalid.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage($domain)
+                'home' => $this->useAgencyHomePage('', $agency)
             ]);
         }
 
-        $agency = Agency::whereDomain($domain)->first('user_id');
         BookingService::setUserId($agency->user_id);
 
         BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
@@ -158,7 +157,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the trip price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage($domain)
+                'home' => $this->useAgencyHomePage('', $agency)
             ]);
         }
 
