@@ -19,15 +19,18 @@ class InitialUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $agency = Agency::where('user_id', $this->id)->first();
         return [
             'name' => $this->first_name . ' ' . $this->last_name,
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
             'avatar' => $this->avatarable($this->avatar),
-            'agency_configured' => $this->agency(),
+            'agency_configured' => $agency ? true : false,
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
-            'domain' => $this->get_agency_domain_and_currency('domain'),
-            'currency' => $this->get_agency_domain_and_currency('currency'),
+            'domain' => $agency ? $agency->domain : '',
+            'has_custom_domain' => $agency ? $agency->has_custom_domain : '',
+            'custom_domain' => $agency ? $agency->custom_domain : '',
+            'currency' => $agency ? $agency->currency : '',
         ];
     }
 
