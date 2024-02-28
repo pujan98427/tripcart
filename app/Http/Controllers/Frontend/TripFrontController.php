@@ -18,7 +18,7 @@ class TripFrontController extends Controller
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
-        $agency = Agency::with('defaultOfMany')->where('domain', $domain)->first();
+        $agency = Agency::with('defaultOfManyMenu')->where('domain', $domain)->first();
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         $url = env('HOSTING_DOMAIN_URL');
@@ -93,7 +93,7 @@ class TripFrontController extends Controller
                     'faqs' => $trip['faqs'],
                     'dates' => $trip['dates'],
                     'currency' => $currency,
-                    'navigations' => $agency->defaultOfMany
+                    'navigations' => $agency->navigationMenuProvider()
                 ]);
             } else {
                 return 404;

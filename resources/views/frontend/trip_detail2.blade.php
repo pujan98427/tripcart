@@ -3,7 +3,7 @@
     Trip Details
 @endsection
 @section('content')
-    @livewire('header', ['navigations' => $navigations->menu_items])
+    @livewire('header', ['navigations' => $navigations])
 
     {{-- Image gallery Section --}}
 
