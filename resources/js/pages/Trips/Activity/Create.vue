@@ -309,14 +309,17 @@ const removeSeoSelectedImage = (socialType) => {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <button
-                        v-if="!createMode"
-                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
-                        @click.prevent="toggleSeoModal">
-                            <span>
-                                <RankSvg />
-                            </span> SEO
-                    </button>
+                   
+                    <div class="text-right mb-4">
+                            <button
+                                v-if="!createMode"
+                                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                                @click.prevent="toggleSeoModal">
+                                <span>
+                                    <RankSvg />
+                                </span> SEO
+                            </button>
+                        </div>
                     <form v-if="loaded" @submit.prevent="getFormName">
                         <div>
                             <input v-model="formData.name" autofocus
