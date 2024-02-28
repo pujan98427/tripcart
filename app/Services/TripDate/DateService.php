@@ -68,7 +68,7 @@ class DateService extends RepeatDateService
         $agency = Agency::where('user_id', $userId)
             ->first('domain');
 
-        parent::$domain = $agency->domain;
+        parent::$agency = $agency;
 
         return new static;
     }
@@ -105,7 +105,7 @@ class DateService extends RepeatDateService
         });
 
         $expandedDates = $expandedDates->reject(null)
-            ->sortBy([fn(array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
+            ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
 
         $sortingDate = [];
 
