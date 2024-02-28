@@ -27,7 +27,7 @@ abstract class Payment
     ) {
     }
 
-    abstract public function processPayment(): string;
+    abstract public function processPayment(): string | int;
 
     abstract public function success(array $request, PaymentModel $payment): PaymentModel|null;
 

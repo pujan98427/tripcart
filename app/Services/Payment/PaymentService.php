@@ -28,7 +28,7 @@ class PaymentService
     public function processPayment(
         Booking $booking,
         string $paymentGatewayType
-    ): string {
+    ): string | int {
         $this->setPayment($paymentGatewayType);
         $this->payment->setBooking($booking);
 
