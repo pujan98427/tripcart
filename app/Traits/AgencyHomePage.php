@@ -22,13 +22,13 @@ trait AgencyHomePage
         }
 
         if (App::environment('production')) {
-            $parseURL = parse_url(config('app.url'));
+            $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
 
             return $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
         }
 
         if (config('travel-sass.use_local_subdomain')) {
-            $parseURL = parse_url(config('app.url'));
+            $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
 
             $uri = $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
 

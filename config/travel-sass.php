@@ -26,4 +26,9 @@ return [
      * Local route subdomain or sub-domain usage
      */
     'use_local_subdomain' => (bool) env('LOCAL_SUBDOMAIN_SETUP', false),
+
+    /**
+     * Subdomain hosting url
+     */
+    'subdomain_hosting_url' => env('HOSTING_DOMAIN', 'localhost:8000')
 ];
