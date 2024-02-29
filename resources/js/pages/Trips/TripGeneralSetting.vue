@@ -1344,7 +1344,7 @@ function updateAgeRange(count: string, index: number): void {
                                     class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
                                 >
                                     <img
-                                        :alt="key"
+                                        :alt="index + '-image'"
                                         :src="image.path"
                                         class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                     />
