@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import EditorJS from '@editorjs/editorjs';
-import Header from '@editorjs/header';
-import List from '@editorjs/list';
-import EditorjsRender from '@/editorjs/EditorjsRender.vue';
-import { ref } from 'vue';
+import EditorJS from "@editorjs/editorjs";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import { ref } from "vue";
 
 interface PropsInterface {
     note?: object;
-    placeholder: string;
+    placeholder?: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    placeholder: 'Type text or paste a link',
+    placeholder: "Type text or paste a link",
 });
 
 const notes = ref(props.note);
@@ -20,7 +20,7 @@ const editorId = props?.note?.time
     : Math.floor(Math.random() * 10000);
 
 const editor = new EditorJS({
-    holder: 'editorjs' + editorId,
+    holder: "editorjs" + editorId,
     placeholder: props.placeholder,
     config: {
         minHeight: 100,
@@ -28,7 +28,7 @@ const editor = new EditorJS({
     tools: {
         header: {
             class: Header,
-            inlineToolbar: ['link'],
+            inlineToolbar: ["link"],
         },
         list: {
             class: List,
@@ -42,13 +42,13 @@ const editor = new EditorJS({
 });
 
 const emit = defineEmits<{
-    (event: 'saveNote', value: object): object;
+    (event: "saveNote", value: object): object;
 }>();
 
 function autoSave(): void {
     editor.save().then((savedData) => {
         notes.value = savedData;
-        emit('saveNote', notes.value);
+        emit("saveNote", notes.value);
     });
 }
 </script>

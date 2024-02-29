@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
-import { Switch } from '@headlessui/vue';
+import { ref, watch } from "vue";
+import { Switch } from "@headlessui/vue";
 
 interface propsInterface {
     modelValue?: boolean | 0 | 1;
@@ -12,14 +12,14 @@ const props = withDefaults(defineProps<propsInterface>(), {
     isDefault: false,
 });
 
-const switchEnabled = ref<boolean | 0 | 1>(props.modelValue);
+const switchEnabled = ref<boolean>(!!props.modelValue);
 
 const emit = defineEmits<{
-    (event: 'update:modelValue', value: boolean | 0 | 1): void;
+    (event: "update:modelValue", value: boolean | 0 | 1): void;
 }>();
 
 watch(switchEnabled, (newValue) => {
-    emit('update:modelValue', newValue);
+    emit("update:modelValue", newValue);
 });
 </script>
 
