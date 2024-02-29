@@ -4,9 +4,9 @@
 @endsection
 @section('meta')
     @if ($seoData)
-        <meta name="robots" content="{{ $seoData->index?' index ':'' }}{{ $seoData->no_index?' noindex ':'' }}{{ $seoData->no_follow?' nofollow ':'' }}{{ $seoData->no_image_index?' noimageindex ':'' }}{{ $seoData->no_snippet?' nosnippet ':'' }}{{ $seoData->no_archive?' noarchive ':'' }}">
+        <meta name="robots" content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
         <meta name="description"
-            content="{{ $seoData->description }}">
+            content="{{ $seoData['description'] }}">
         <meta property="og:locale" content="en_US">
         <meta property="og:type" content="website">
     @endif

@@ -50,9 +50,9 @@ class TripFrontController extends Controller
                 $seoData = $trip->seoSetting;
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
                 $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
-                $seoData = (new PageSeoSettingResource($seoData));
+                $seoData = $seoData ? (new PageSeoSettingResource($seoData))->resolve() : null;
                 $seoFbData = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
-                $seoTwitterData = $seoFbData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
+                $seoTwitterData = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = "https://$domain.$url";
                 $breadcrumbs = [
