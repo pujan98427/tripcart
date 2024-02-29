@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
+use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
 use App\Models\Trip;
@@ -33,6 +35,10 @@ class Search extends Component
     public $durations = [];
     public $minPrice = null;
     public $maxPrice = null;
+    //seo variables
+    public $seoData=null;
+    public $seoFacebook=null;
+    public $seoTwitter=null;
 
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
@@ -92,6 +98,13 @@ class Search extends Component
 
             $this->title = $destination->name;
             $this->description = $destination->description;
+            //seo data populate
+            $seo_data = $destination->seoSetting;
+            $seoFbData = $destination->seoSocialSetting()->whereType('facebook')->first();
+            $seoTwitterData = $destination->seoSocialSetting()->whereType('twitter')->first();
+            $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
+            $this->seoFacebook = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
+            $this->seoTwitter = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
         }
 
         if (!empty($this->activitySlug)) {
@@ -107,6 +120,14 @@ class Search extends Component
 
             $this->filterActivities[] = $activity->id;
             $this->title = $activity->name;
+            $this->description = $activity->description;
+            //seo data populate
+            $seo_data = $activity->seoSetting;
+            $seoFbData = $activity->seoSocialSetting()->whereType('facebook')->first();
+            $seoTwitterData = $activity->seoSocialSetting()->whereType('twitter')->first();
+            $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
+            $this->seoFacebook = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
+            $this->seoTwitter = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
         }
 
 

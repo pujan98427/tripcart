@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import ButtonOutlinePrimary from '@/components/ButtonOutlinePrimary.vue';
-import Heading from '@/components/Header.vue';
-import Input from '@/components/Input.vue';
-import Subdued from '@/components/Subdued.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import StarSvg from '@/svgs/StarSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
+import Heading from "@/components/Header.vue";
+import Input from "@/components/Input.vue";
+import Subdued from "@/components/Subdued.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import StarSvg from "@/svgs/StarSvg.vue";
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted, ref } from "vue";
 
 const toast = createToaster();
 
@@ -33,7 +33,7 @@ const categories = ref<Array<CategoryInterface>>([]);
  * Sorting
  */
 
-const sorting = ref<'asc' | 'desc'>('asc');
+const sorting = ref<"asc" | "desc">("asc");
 
 function sortCategories(__categories: Array<CategoryInterface>): void {
     categories.value = __categories.sort(
@@ -52,7 +52,7 @@ function sortCategories(__categories: Array<CategoryInterface>): void {
             return 0;
         },
     );
-    if (sorting.value === 'asc') {
+    if (sorting.value === "asc") {
         categories.value.reverse();
     }
 }
@@ -62,22 +62,24 @@ function sortCategories(__categories: Array<CategoryInterface>): void {
  */
 function fetchPriceCategories(): void {
     axios
-        .get('/api/v1/travel/price-categories')
+        .get("/api/v1/travel/price-categories")
         .then((response: AxiosResponse) => {
             sortCategories(response.data.data);
         })
         .catch((error: AxiosResponse) => {
-            toast.warning('Unable to fetch price categories');
+            toast.warning("Unable to fetch price categories");
         });
 }
 
 onMounted(fetchPriceCategories);
 
 interface NewCategoryInterface {
-    name?: string;
+    name: string | false;
 }
 
-const newCategory = ref<NewCategoryInterface>({});
+const newCategory = ref<NewCategoryInterface>({
+    name: false,
+});
 
 interface CategoryErrorInterface {
     name: string[];
@@ -88,35 +90,39 @@ const categoryError = ref<CategoryErrorInterface>({
 });
 
 function addNewCategory(): void {
-    newCategory.value.name = 'Adult';
+    newCategory.value.name = "Adult";
     setTimeout(() => {
-        const tripInfoTitle = document.querySelectorAll('.tripCategoryTitle');
+        const tripInfoTitle = document.querySelectorAll(".tripCategoryTitle");
         if (tripInfoTitle.length > 0) {
             const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
-            lastElement.classList.add('lastElementStyle');
+            lastElement.classList.add("lastElementStyle");
             lastElement.focus();
         }
     }, 100);
 }
 
+function removeNewCategory(): void {
+    newCategory.value.name = false;
+}
+
 function saveNewCategory(): void {
     axios
-        .post('/api/v1/travel/price-categories', newCategory.value)
+        .post("/api/v1/travel/price-categories", newCategory.value)
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
-            newCategory.value.name = '';
+            newCategory.value.name = false;
             categoryError.value.name = [];
             fetchPriceCategories();
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to create price category');
+            toast.error("Unable to create price category");
             if (error.response.status === 422) {
                 categoryError.value = error.response.data.errors;
             }
         });
 }
 
-function updateCategory(slug: string, condition: string = 'status'): void {
+function updateCategory(slug: string, condition: string = "status"): void {
     axios
         .put(`/api/v1/travel/price-categories/${slug}?change=${condition}`)
         .then((response: AxiosResponse) => {
@@ -125,7 +131,7 @@ function updateCategory(slug: string, condition: string = 'status'): void {
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
-            if (['status', 'default'].includes(condition)) {
+            if (["status", "default"].includes(condition)) {
                 fetchPriceCategories();
             }
         });
@@ -136,15 +142,15 @@ function deleteCategory(slug: string): void {
         .delete(`/api/v1/travel/price-categories/${slug}`)
         .then((response: AxiosResponse) => {
             fetchPriceCategories();
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
         })
         .catch((error: AxiosError) => {
-            toast.error('Deleted successfully');
+            toast.error("Deleted successfully");
         });
 }
 
 function orderCategories(): void {
-    sorting.value = sorting.value === 'asc' ? 'desc' : 'asc';
+    sorting.value = sorting.value === "asc" ? "desc" : "asc";
     sortCategories(categories.value);
 }
 </script>
@@ -274,7 +280,7 @@ function orderCategories(): void {
                                 </tr>
                                 <tr
                                     class="border-b border-light last:border-b-0"
-                                    v-if="newCategory.name"
+                                    v-if="newCategory.name !== false"
                                 >
                                     <td class="px-6 py-4">
                                         <input
@@ -287,12 +293,21 @@ function orderCategories(): void {
                                         />
                                     </td>
                                     <td class="px-6 py-4"></td>
-                                    <td class="px-6 py-4">
+                                    <td
+                                        class="px-6 py-4 flex items-center space-x-2"
+                                    >
                                         <button-outline-primary
                                             @button-clicked="saveNewCategory"
                                             classes="py-2 px-6"
                                         >
                                             Add
+                                        </button-outline-primary>
+                                        <button-outline-primary
+                                            @button-clicked="removeNewCategory"
+                                            classes="py-2 px-6"
+                                            danger
+                                        >
+                                            Delete
                                         </button-outline-primary>
                                     </td>
                                 </tr>

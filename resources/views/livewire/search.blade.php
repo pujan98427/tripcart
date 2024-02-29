@@ -1,3 +1,27 @@
+@section('meta')
+    @if ($seoData)
+    <meta name="robots" content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
+    <meta name="description"
+        content="{{ $seoData['description'] }}">
+        <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+    @endif
+    @if ($seoFacebook)
+        <meta property="og:title" content="{{ $seoFacebook['title'] }}">
+        <meta property="og:description"
+            content="{{ $seoFacebook['description'] }}">
+        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
+        <meta property="og:image" content="{{$seoFacebook['image'] }}">
+    @endif
+    @if ($seoTwitter)
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="{{ url('/') }}">
+        <meta property="twitter:title" content="{{ $seoTwitter['title'] }}">
+        <meta property="twitter:description"
+            content="{{ $seoTwitter['description'] }}">
+        <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
+    @endif
+@endsection
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
 <link rel="stylesheet" href="{{ asset('/css/glider.min.css') }}" />

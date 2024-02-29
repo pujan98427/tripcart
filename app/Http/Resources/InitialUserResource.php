@@ -4,13 +4,14 @@ namespace App\Http\Resources;
 
 use App\Models\Agency;
 use App\Services\EncipherService;
+use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class InitialUserResource extends JsonResource
 {
-    use Avatarable;
+    use Avatarable, AgencyHomePage;
 
     /**
      * Transform the resource into an array.
@@ -20,6 +21,7 @@ class InitialUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = Agency::where('user_id', $this->id)->first();
+
         return [
             'name' => $this->first_name . ' ' . $this->last_name,
             'email' => $this->email,
@@ -28,15 +30,11 @@ class InitialUserResource extends JsonResource
             'agency_configured' => $agency ? true : false,
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
             'domain' => $agency ? $agency->domain : '',
-            'has_custom_domain' => $agency ? $agency->has_custom_domain : '',
+            'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
+            'agency_domain' => $this->useAgencyHomePage('', $agency)
         ];
-    }
-
-    private function agency(): bool
-    {
-        return Agency::where('user_id', $this->id)->count();
     }
 
     private function get_agency_domain_and_currency($colName): string|null

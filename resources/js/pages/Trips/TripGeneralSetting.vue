@@ -1,37 +1,37 @@
 <script lang="ts" setup>
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import DeleteAlertSvg from '@/svgs/DeleteAlertSvg.vue';
-import DifficultyCreateModal from '@/components/Difficulty/CreateModal.vue';
-import Editor from '@/components/Editor.vue';
-import Input from '@/components/Input.vue';
-import Modal from '@/components/Modal.vue';
-import SelectField from '@/components/SelectField.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { useAuthStore } from '@/store/useAuthStore.js';
-import { useTripStore } from '@/store/useTripStore';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import ChevronFatDownSvg from '@/svgs/ChevronFatDownSvg.vue';
-import CrossSvg from '@/svgs/CrossSvg.vue';
-import FatCrossSvg from '@/svgs/FatCrossSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import LinkSvg from '@/svgs/LinkSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import { createToaster } from '@/toast';
-import Slider from '@vueform/slider';
-import VSelect from 'vue-select';
-import '@vueform/slider/themes/default.css';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { storeToRefs } from 'pinia';
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import 'vue-select/dist/vue-select.css';
-import useGalleryFunctions from '@/composables/useGalleryFunctions.js';
-import useImageModal from '@/composables/useImageModal.js';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
+import Editor from "@/components/Editor.vue";
+import Input from "@/components/Input.vue";
+import Modal from "@/components/Modal.vue";
+import SelectField from "@/components/SelectField.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
+import { useTripStore } from "@/store/useTripStore";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import { createToaster } from "@/toast";
+import Slider from "@vueform/slider";
+import VSelect from "vue-select";
+import "@vueform/slider/themes/default.css";
+import { useDebounceFn } from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { storeToRefs } from "pinia";
+import { onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import "vue-select/dist/vue-select.css";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -67,18 +67,17 @@ const {
     previewImages,
     removeUploadedImage,
     uploadInGallery,
-    imageDrop
+    imageDrop,
 } = useGalleryFunctions();
-
 
 let seoSelectedImage = ref({
     facebook: null,
-    twitter: null
+    twitter: null,
 });
 let seoSocialType = ref(null);
 
 onMounted(() => {
-    if (route.name === 'trips-edit') {
+    if (route.name === "trips-edit") {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
         fetchTripData();
@@ -95,7 +94,7 @@ onMounted(() => {
     fetchSeo();
     tripStore.fetchCategories(true);
     getGalleryImages();
-    window.addEventListener('click', emitAfterClickOutside, false);
+    window.addEventListener("click", emitAfterClickOutside, false);
 });
 
 interface createDestinationInterface {
@@ -147,24 +146,24 @@ const validationErrors = ref<ValidationErrorsInterface>({
     description: [],
     activities: [],
     video_url: [],
-    images: []
+    images: [],
 });
 
 const destinationFormData = ref<createDestinationInterface>({
-    name: '',
-    parent_id: ''
+    name: "",
+    parent_id: "",
 });
 
 const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
-    name: []
+    name: [],
 });
 
 const activityFormData = ref<createActivityInterface>({
-    name: ''
+    name: "",
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
-    name: []
+    name: [],
 });
 
 const fetchTripData = () => {
@@ -175,40 +174,40 @@ const fetchTripData = () => {
             generalTrip.value = response.data.data.trip;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch trip data');
+            toast.error("Unable to fetch trip data");
         });
 };
 
 const getDurations = () => {
     axios
-        .get('/api/v1/get-durations')
+        .get("/api/v1/get-durations")
         .then((response: AxiosResponse) => {
             duration.value = response.data.data.durations;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch durations');
+            toast.error("Unable to fetch durations");
         });
 };
 
 const getActivities = () => {
     axios
-        .get('/api/v1/get-trip-activities')
+        .get("/api/v1/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch activities');
+            toast.error("Unable to fetch activities");
         });
 };
 
 const getDifficultyLevels = () => {
     axios
-        .get('/api/v1/get-difficulty-level')
+        .get("/api/v1/get-difficulty-level")
         .then((response: AxiosResponse) => {
             difficultyLevelsData.value = response.data.data.difficulties;
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to fetch difficulty levels');
+            toast.error("Unable to fetch difficulty levels");
         });
 };
 const saveDifficulty = (difficulty) => {
@@ -217,7 +216,7 @@ const saveDifficulty = (difficulty) => {
 };
 const getParentAndChildDestinations = (): void => {
     axios
-        .get('/api/v1/trip/get-parent-and-child-destinations')
+        .get("/api/v1/trip/get-parent-and-child-destinations")
         .then((response) => {
             savedDestinations.value = response.data;
         })
@@ -228,14 +227,14 @@ const getParentAndChildDestinations = (): void => {
 
 function createInitialTrip(): void {
     axios
-        .get('/api/v1/trip/default')
+        .get("/api/v1/trip/default")
         .then((response: AxiosResponse) => {
             // @ts-expect-error
             showDescription.value = true;
             tripStore.setOldSlug(response.data.trip.slug);
         })
         .catch((error: AxiosError) => {
-            toast.error('Unable to create trip');
+            toast.error("Unable to create trip");
         });
 }
 
@@ -243,7 +242,7 @@ function createInitialTrip(): void {
  * Emit after save
  */
 const emits = defineEmits<{
-    (event: 'saved', menu: string): void;
+    (event: "saved", menu: string): void;
 }>();
 
 const resetValidationErrors = () => {
@@ -257,48 +256,48 @@ const resetValidationErrors = () => {
         description: [],
         activities: [],
         video_url: [],
-        images: []
+        images: [],
     };
 };
 
 const updateTrip = (): void => {
     resetValidationErrors();
     const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('name', generalTrip.value.name);
-    form.append('slug', generalTrip.value.slug);
-    form.append('duration_type', generalTrip.value.duration_type);
-    form.append('duration_value_day', generalTrip.value.duration_value_day);
-    form.append('description', JSON.stringify(generalTrip.value.description));
-    form.append('video_url', generalTrip.value.video_url ?? '');
+    form.append("_method", "PUT");
+    form.append("name", generalTrip.value.name);
+    form.append("slug", generalTrip.value.slug);
+    form.append("duration_type", generalTrip.value.duration_type);
+    form.append("duration_value_day", generalTrip.value.duration_value_day);
+    form.append("description", JSON.stringify(generalTrip.value.description));
+    form.append("video_url", generalTrip.value.video_url ?? "");
     form.append(
-        'difficulty_level',
+        "difficulty_level",
         generalTrip.value.difficulty_level
             ? generalTrip.value.difficulty_level.slug
-            : null
+            : null,
     );
-    form.append('activities', JSON.stringify(generalTrip.value.activities));
-    form.append('destinations', generalTrip.value.destinations);
-    form.append('is_active', generalTrip.value.is_active ? '1' : '0');
-    form.append('age_range', JSON.stringify(generalTrip.value.age_range));
+    form.append("activities", JSON.stringify(generalTrip.value.activities));
+    form.append("destinations", generalTrip.value.destinations);
+    form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
         form.append(
-            'gallery_ids',
+            "gallery_ids",
             JSON.stringify(
-                generalTrip.value.selectedImages.map((image) => image.id)
-            )
+                generalTrip.value.selectedImages.map((image) => image.id),
+            ),
         );
     }
 
     axios({
-        method: 'POST',
+        method: "POST",
         url: `/api/v1/trips/${tripStore.getOldSlug}`,
-        data: form
+        data: form,
     })
         .then((response: AxiosResponse) => {
             const message = tripStore.isInitialTrip
-                ? 'Created successfully'
-                : 'Updated successfully';
+                ? "Created successfully"
+                : "Updated successfully";
 
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
@@ -306,7 +305,7 @@ const updateTrip = (): void => {
 
             resetValidationErrors();
             toast.success(message);
-            emits('saved', 'ItinerarySetting');
+            emits("saved", "ItinerarySetting");
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {
@@ -314,8 +313,8 @@ const updateTrip = (): void => {
                 validationErrors.value = error.response?.data?.errors;
             }
             const errorMessage = tripStore.isInitialTrip
-                ? 'Unable to create trip'
-                : 'Unable to update trip';
+                ? "Unable to create trip"
+                : "Unable to update trip";
             toast.error(errorMessage);
         });
 };
@@ -328,8 +327,8 @@ function generateSlug(name: string): string {
     return name
         .trim()
         .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '');
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "");
 }
 
 const debouncedSlugGenerator = useDebounceFn(
@@ -340,7 +339,7 @@ const debouncedSlugGenerator = useDebounceFn(
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
-    { maxWait: 1000 }
+    { maxWait: 1000 },
 );
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
@@ -356,12 +355,12 @@ const uploadInGalleryGeneralTrip = () => {
         .then((response) => {
             getGalleryImages();
             validationErrors.value.images = [];
-            toast.success('Image uploaded successfully');
+            toast.success("Image uploaded successfully");
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
             ErrorModal.value = true;
-            toast.error('Unable to upload images');
+            toast.error("Unable to upload images");
         });
 };
 
@@ -384,11 +383,13 @@ const updateSelectedImages = (image, socialType = null): void => {
     } else {
         const imageId = image.id;
         if (
-            generalTrip.value.selectedImages.map((img) => img.id).includes(imageId)
+            generalTrip.value.selectedImages
+                .map((img) => img.id)
+                .includes(imageId)
         ) {
             generalTrip.value.selectedImages =
                 generalTrip.value.selectedImages.filter(
-                    (sImg) => sImg.id !== imageId
+                    (sImg) => sImg.id !== imageId,
                 );
         } else {
             generalTrip.value.selectedImages.push(image);
@@ -398,7 +399,7 @@ const updateSelectedImages = (image, socialType = null): void => {
 
 const fetchParentDestinations = () => {
     axios
-        .get('/api/v1/trip/get-parent-destinations')
+        .get("/api/v1/trip/get-parent-destinations")
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations;
         })
@@ -415,35 +416,34 @@ const removeImage = (index) => {
 
 const fetchSeo = (): void => {
     axios
-        .get('/api/v1/get-seo')
+        .get("/api/v1/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 
 const createDestination = (): void => {
     const form = new FormData();
-    form.append('name', destinationFormData.value.name);
-    form.append('parent_id', destinationFormData.value.parent_id.label ?? '');
+    form.append("name", destinationFormData.value.name);
+    form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
 
     axios({
-        method: 'POST',
-        url: '/api/v1/trip/destinations',
+        method: "POST",
+        url: "/api/v1/trip/destinations",
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
             newDestinationModal.value = false;
             destinationFormData.value = {
-                name: '',
-                parent_id: ''
+                name: "",
+                parent_id: "",
             };
             getParentAndChildDestinations();
             fetchParentDestinations();
             generalTrip.value.destinations.push(response.data.data.label);
-            toast.success('Created successfully');
+            toast.success("Created successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -453,20 +453,20 @@ const createDestination = (): void => {
 
 const createActivity = (): void => {
     const form = new FormData();
-    form.append('name', activityFormData.value.name);
+    form.append("name", activityFormData.value.name);
 
     axios({
-        method: 'POST',
-        url: '/api/v1/trip/activities',
+        method: "POST",
+        url: "/api/v1/trip/activities",
         data: form,
-        headers: { 'Content-Type': 'multipart/form-data' }
+        headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
             newActivityModal.value = false;
             activityFormData.value = [];
             activitiesData.value.push(response.data.data);
             generalTrip.value.activities.push(response.data.data);
-            toast.success('Created successfully');
+            toast.success("Created successfully");
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -507,7 +507,7 @@ const toggleImageModalGeneral = (socialType = null): void => {
 };
 
 function closeModal() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
@@ -516,15 +516,15 @@ function closeModal() {
 
 const emitAfterClickOutside = (event) => {
     if (
-        !event.target.closest('.select-dropdown') &&
-        !event.target.closest('.destinationInput')
+        !event.target.closest(".select-dropdown") &&
+        !event.target.closest(".destinationInput")
     ) {
         showDropdown.value = false;
     }
 };
 
 onUnmounted(() => {
-    window.removeEventListener('click', emitAfterClickOutside, false);
+    window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
     generalTrip.value.description = note;
@@ -535,14 +535,14 @@ function updateSlugDirectly(slug: string): void {
 }
 
 function closeModal2() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
 function updateAgeRange(count: string, index: number): void {
-      const newValue = parseInt(count);
-      if (!isNaN(newValue)) {
+    const newValue = parseInt(count);
+    if (!isNaN(newValue)) {
         generalTrip.value.age_range[index] = newValue;
-      }
+    }
 }
 </script>
 
@@ -552,7 +552,9 @@ function updateAgeRange(count: string, index: number): void {
             <the-section-header
                 :page-id="generalTrip.id ? generalTrip.id : null"
                 :seoSelectedImage="seoSelectedImage"
-                :trip-url="`https://${domain}.${redirectUrl}/${seoData.trip  ?? '' }/${generalTrip.slug}`"
+                :trip-url="`https://${domain}.${redirectUrl}/${
+                    seoData.trip ?? ''
+                }/${generalTrip.slug}`"
                 @removeSeoSelectedImage="removeSeoSelectedImage"
                 @toggleImageModalGeneral="toggleImageModalGeneral"
                 @updateSelectedImages="updateSelectedImages"
@@ -586,13 +588,13 @@ function updateAgeRange(count: string, index: number): void {
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
-                    >URL</label
+                        >URL</label
                     >
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center">
                         <Input
-                            :value="`https://${domain}.${redirectUrl}/${
+                            :value="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }`"
                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
@@ -607,7 +609,7 @@ function updateAgeRange(count: string, index: number): void {
                             @change="updateSlugDirectly($event.target.value)"
                         />
                         <a
-                            :href="`https://${domain}.${redirectUrl}/${
+                            :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"
                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
@@ -629,7 +631,7 @@ function updateAgeRange(count: string, index: number): void {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Duration</label
+                                >Duration</label
                             >
                         </div>
                         <div class="">
@@ -670,7 +672,7 @@ function updateAgeRange(count: string, index: number): void {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Age Range</label
+                                >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -681,10 +683,12 @@ function updateAgeRange(count: string, index: number): void {
                                 type="number"
                             /> -->
                             <div
-                            contenteditable="true"
-                            @input="updateAgeRange($event.target.textContent, 0)"
-                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30  text-base-100"
-                                >
+                                contenteditable="true"
+                                @input="
+                                    updateAgeRange($event.target.textContent, 0)
+                                "
+                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1 border border-base-30 text-base-100"
+                            >
                                 {{ generalTrip.age_range[0] }}
                             </div>
                             <Slider
@@ -694,24 +698,24 @@ function updateAgeRange(count: string, index: number): void {
                             ></Slider>
 
                             <div
-                            contenteditable="true"
-                            @input="updateAgeRange($event.target.textContent, 1)"
-                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1  border border-base-30   text-base-100"
-                                >
+                                contenteditable="true"
+                                @input="
+                                    updateAgeRange($event.target.textContent, 1)
+                                "
+                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1 border border-base-30 text-base-100"
+                            >
                                 {{ generalTrip.age_range[1] }}
                             </div>
 
-                                  <!-- <Input
+                            <!-- <Input
                                 v-model="generalTrip.age_range[1]"
                                 :inputPadding="true"
                                 class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
                                 type="number"
                             /> -->
-                             <!-- <label class="sliderInput inline-grid align-top items-center border py-1.5 px-1  " >
+                            <!-- <label class="sliderInput inline-grid align-top items-center border py-1.5 px-1  " >
                                 <input type="number" @input="updateParentValue"  v-model="generalTrip.age_range[1]"   />
                             </label> -->
-
-
                         </div>
                     </div>
 
@@ -725,7 +729,7 @@ function updateAgeRange(count: string, index: number): void {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Destination</label
+                                >Destination</label
                             >
                         </div>
                         <div class="flex-1 relative">
@@ -752,7 +756,7 @@ function updateAgeRange(count: string, index: number): void {
                                         ) in generalTrip.destinations"
                                         class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[3px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
-                                    >{{ destination }}
+                                        >{{ destination }}
                                         <FatCrossSvg
                                             class="scale-[0.8] text-base-50 inheritHoverColorWhite w-3 inline-block"
                                         />
@@ -862,7 +866,7 @@ function updateAgeRange(count: string, index: number): void {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Activities</label
+                                >Activities</label
                             >
                         </div>
                         <div class="flex-1">
@@ -905,7 +909,7 @@ function updateAgeRange(count: string, index: number): void {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Difficulty Level</label
+                                >Difficulty Level</label
                             >
                         </div>
                         <div class="flex-1">
@@ -993,7 +997,7 @@ function updateAgeRange(count: string, index: number): void {
                                 </span>
                                 <p class="text-sm">
                                     <span class="font-semibold text-primary-100"
-                                    >Open Image Gallery</span
+                                        >Open Image Gallery</span
                                     >
                                 </p>
                             </div>
@@ -1212,7 +1216,7 @@ function updateAgeRange(count: string, index: number): void {
                                 </span>
                                 <p class="text-sm mt-3">
                                     <span class="font-semibold text-primary-100"
-                                    >Click to upload</span
+                                        >Click to upload</span
                                     >
                                     or drag and drop
                                 </p>
@@ -1289,26 +1293,37 @@ function updateAgeRange(count: string, index: number): void {
                         <div class="absolute -top-[18px] -right-[18px] z-10">
                             <span class="flex items-center">
                                 <span class="inline-flex items-center">
-                                    <input v-if="seoSocialType" :id="image.id"
-                                           v-model="seoSelectedImage[seoSocialType]" :value="image"
-                                           class="openInput hidden simple-checkbox1"
-                                           type="radio"
+                                    <input
+                                        v-if="seoSocialType"
+                                        :id="image.id"
+                                        v-model="
+                                            seoSelectedImage[seoSocialType]
+                                        "
+                                        :value="image"
+                                        class="openInput hidden simple-checkbox1"
+                                        type="radio"
                                     />
 
-                                    <input v-else
-                                           :id="image.id"
-                                           :checked="
-                                        Array.isArray(
-                                            generalTrip.selectedImages,
-                                        ) &&
-                                        generalTrip.selectedImages
-                                            .map((img) => img.id)
-                                            .includes(image.id)
+                                    <input
+                                        v-else
+                                        :id="image.id"
+                                        :checked="
+                                            Array.isArray(
+                                                generalTrip.selectedImages,
+                                            ) &&
+                                            generalTrip.selectedImages
+                                                .map((img) => img.id)
+                                                .includes(image.id)
                                         "
-                                           :value="image"
-                                           class="hidden simple-checkbox1"
-                                           type="checkbox"
-                                           @change="updateSelectedImages(image, seoSocialType)"
+                                        :value="image"
+                                        class="hidden simple-checkbox1"
+                                        type="checkbox"
+                                        @change="
+                                            updateSelectedImages(
+                                                image,
+                                                seoSocialType,
+                                            )
+                                        "
                                     />
 
                                     <label
@@ -1329,7 +1344,7 @@ function updateAgeRange(count: string, index: number): void {
                                     class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
                                 >
                                     <img
-                                        :alt="key"
+                                        :alt="index + '-image'"
                                         :src="image.path"
                                         class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                     />
@@ -1424,13 +1439,13 @@ function updateAgeRange(count: string, index: number): void {
         box-shadow: 0 0 0 0 #fee2e2;
     }
 }
-.sliderInput::after{
-    content: attr(data-value) ' ';
+.sliderInput::after {
+    content: attr(data-value) " ";
     visibility: hidden;
     white-space: pre-wrap;
 }
 .sliderInput::after,
-.sliderInput input{
+.sliderInput input {
     width: auto;
     min-width: 1em;
     grid-area: 1 / 2;

@@ -12,11 +12,12 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         email_verified: false,
         avatar: "",
         agency_configured: false,
-        signature: '',
-        domain:'',
-        currency: '',
-        has_custom_domain:false,
-        custom_domain:''
+        signature: "",
+        domain: "",
+        currency: "",
+        has_custom_domain: false,
+        custom_domain: "",
+        agency_domain: "",
     });
 
     const isAuthenticated = computed(() => {
@@ -88,7 +89,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             email_verified: false,
             avatar: "",
             agency_configured: false,
-            currency: '',
+            currency: "",
+            agency_domain: "",
         };
     }
 
