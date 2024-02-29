@@ -584,7 +584,7 @@ function selectThisImage(image) {
                                                     >
                                                         <img
                                                             :src="image.path"
-                                                            :alt="key"
+                                                            :alt="index +'image'"
                                                             class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                                         />
                                                     </div>
