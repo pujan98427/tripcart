@@ -20,13 +20,19 @@ trait AgencyHomePage
         if (App::environment('production')) {
             $parseURL = parse_url(config('app.url'));
 
-            return $parseURL['scheme'] . '//' . $agency->domain . '.' . $parseURL['host'];
+            return $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
         }
 
-        if (config('travel-saas.use_local_subdomain')) {
+        if (config('travel-sass.use_local_subdomain')) {
             $parseURL = parse_url(config('app.url'));
 
-            return $parseURL['scheme'] . '//' . $agency->domain . '.' . $parseURL['host'];
+            $uri = $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
+
+            if (array_key_exists('port', $parseURL)) {
+                $uri .= ':' . $parseURL['port'];
+            }
+
+            return $uri;
         }
 
         return route('agency.home', [
