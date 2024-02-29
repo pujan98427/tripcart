@@ -13,6 +13,10 @@ trait AgencyHomePage
             $agency = Agency::where('domain', $domain)->first();
         }
 
+        if (!$agency) {
+            return '';
+        }
+
         if ($agency->has_custom_domain) {
             return $agency->custom_domain;
         }
