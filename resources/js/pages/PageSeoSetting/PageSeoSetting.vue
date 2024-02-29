@@ -500,7 +500,7 @@ const changeIndex = (): void => {
                                     <textarea
                                         v-model="formData.description"
                                         v-autoResize
-                                        class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                        class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                                         placeholder="Description here"
                                     >
 
@@ -629,7 +629,7 @@ const changeIndex = (): void => {
                                         <label class="font-medium text-sm" for="">Description</label>
                                         <textarea
                                             v-model="socialFormData.facebook.description"
-                                            class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1  min-h-[92px] py-2.5 px-4"
+                                            class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1  min-h-[92px] py-2.5 px-4"
                                             placeholder="Description" />
                                         <ValidationError :errors="socialValidationErrors.facebook.description" />
                                     </div>
