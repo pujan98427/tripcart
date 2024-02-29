@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Models\Agency;
+use Illuminate\Support\Facades\App;
 
 trait AgencyHomePage
 {
@@ -14,6 +15,12 @@ trait AgencyHomePage
 
         if ($agency->has_custom_domain) {
             return $agency->custom_domain;
+        }
+
+        if (App::environment('production')) {
+            $parseURL = parse_url(config('app.url'));
+
+            return $parseURL['scheme'] . '//' . $agency->domain . '.' . $parseURL['host'];
         }
 
         if (config('travel-saas.use_local_subdomain')) {
