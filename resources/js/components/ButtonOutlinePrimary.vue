@@ -6,7 +6,7 @@ interface ButtonProps {
     grow?: boolean;
     classes?: string;
     IsFrontEndWheel?: boolean;
-    danger: boolean;
+    danger?: boolean;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
