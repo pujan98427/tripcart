@@ -546,12 +546,7 @@ const changeIndex = (): void => {
                                 <form @submit.prevent="saveSocialSeoSetting">
                                     <div class="border border-base-30 rounded-lg mt-6">
                                         <div class="flex  items-center gap-4 p-6">
-                                            <figure>
-                                                <img
-                                                    alt=""
-                                                    class="rounded-full w-16 h-16 "
-                                                    src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                            </figure>
+                                            <div class="rounded-full w-16 h-16 bg-base-20"></div>
                                             <div>
                                                 <h4 class="text-xl">Elena Santiago Facebook
 
@@ -565,9 +560,7 @@ const changeIndex = (): void => {
                                             <img v-if="props.seoSelectedImage.facebook"
                                                  :src="props.seoSelectedImage.facebook.path"
                                                  alt="" />
-                                            <img v-else
-                                                 alt=""
-                                                 src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380" />
+                                            
                                         </figure>
                                         <div class=" p-6">
                                             <a v-if="props.url"
@@ -583,7 +576,7 @@ const changeIndex = (): void => {
                                         </div>
                                     </div>
                                     <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
-                                        <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                        <div class="space-y-1   font-medium text-[#F79009]">
                                             <label>
                                                 Customize the title, description and images of your post used while
                                                 sharing
@@ -610,7 +603,7 @@ const changeIndex = (): void => {
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                    <div class=" mt-4 ">
                                         <div v-if="props.seoSelectedImage.facebook"
                                              class="w-[82px] group h-[58px] mx-auto relative ">
                                             <img :src="props.seoSelectedImage.facebook.path"
@@ -651,12 +644,7 @@ const changeIndex = (): void => {
                                 <form @submit.prevent="saveSocialSeoSetting">
                                     <div class="border border-base-30 rounded-lg mt-6">
                                         <div class="flex  items-center gap-4 p-6">
-                                            <figure>
-                                                <img
-                                                    alt=""
-                                                    class="rounded-full w-16 h-16 "
-                                                    src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
-                                            </figure>
+                                            <div class="rounded-full w-16 h-16 bg-base-20"></div>
                                             <div>
                                                 <h4 class="text-xl">Elena Santiago Twitter
 
@@ -670,9 +658,7 @@ const changeIndex = (): void => {
                                             <img v-if="props.seoSelectedImage.twitter"
                                                  :src="props.seoSelectedImage.twitter.path"
                                                  alt="" />
-                                            <img v-else
-                                                 alt=""
-                                                 src="https://img.freepik.com/premium-photo/fackbook-post-screen-design-facebook-reactions_41204-3159.jpg?w=1380">
+                                            
                                         </figure>
                                         <div class=" p-6">
                                             <a v-if="props.url"
@@ -688,7 +674,7 @@ const changeIndex = (): void => {
                                         </div>
                                     </div>
                                     <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4  rounded-md mt-6">
-                                        <div class="space-y-1  text-center font-medium text-[#F79009]">
+                                        <div class="space-y-1   font-medium text-[#F79009]">
                                             <label>
                                                 Customize the title, description and images of your post used while
                                                 sharing
@@ -715,7 +701,7 @@ const changeIndex = (): void => {
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="grid tablet-md:grid-cols-4 mt-4 gap-2">
+                                    <div class=" mt-4 ">
                                         <div v-if="props.seoSelectedImage.twitter"
                                              class="w-[82px] group h-[58px] mx-auto relative ">
                                             <img :src="props.seoSelectedImage.twitter.path"
