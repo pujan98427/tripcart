@@ -560,9 +560,7 @@ function selectThisImage(image) {
                                                             type="radio"
                                                             :id="image.id"
                                                             :value="image"
-                                                            v-model="
-                                                                selectedImage
-                                                            "
+                                                            v-model="selectedImage"
                                                             class="openInput hidden simple-checkbox1"
                                                         />
 
