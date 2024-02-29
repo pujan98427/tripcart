@@ -158,16 +158,19 @@ const fetchSeoSetting = (): void => {
     axios
         .get(`/api/v1/page-seo-settings/${props.pageId}/${props.pageType}`)
         .then((response: AxiosResponse) => {
+           
             if (!response.data.data) {
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
-                        const text = block.data.text.replace(/(<([^>]+)>)/gi, '');
-                        pageDescription += text.replace(/&nbsp;/g, '') + ' ';
+                        if(block.data.text){
+                            const text = block.data.text.replace(/(<([^>]+)>)/gi, '');
+                            pageDescription += text.replace(/&nbsp;/g, '') + ' ';
+                        }
                     });
                 }
-
                 formData.value.description = pageDescription;
                 formData.value.title = '{title} {sep} ' + props.title;
+                
             } else {
                 formData.value = response.data.data;
             }
@@ -182,6 +185,8 @@ const fetchSocialSeoSetting = (): void => {
     axios
         .get(`/api/v1/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`)
         .then((response: AxiosResponse) => {
+            console.log(response);
+            
             if (!response.data.data) {
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
@@ -346,6 +351,17 @@ const changeIndex = (): void => {
         formData.value.no_index = false;
     }
 }
+const titlePercentage = computed(() => {
+    return ((generalTitleCount.value / 60) * 100).toFixed(0);
+});
+const permalinkPercentage = computed(() => {
+    return ((generalPermalinkCount.value / 75) * 100).toFixed(0);
+});
+const generalDescriptionPercentage = computed(() => {
+    return ((generalDescriptionCount.value / 1000) * 100).toFixed(0);
+});
+
+
 </script>
 <template>
     <Modal :max-height="'max-height-auto'" title="SEO Setting" @close-modal="closeModal">
@@ -379,7 +395,8 @@ const changeIndex = (): void => {
                                 <h3 class="text-xl text-primary-100 mt-2">
                                     {{ formData.title }}
                                 </h3>
-                                <p class="text-base-90 text-[0.812rem] mt-3">{{ formData.description }}</p>
+                           
+                                <p class="text-base-90 text-[0.812rem] mt-3 line-clamp-2">{{ formData.description }}</p>
                                 <div class="bg-primary-10 px-6 py-4 rounded-lg mt-6 ">
                                     <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Title</label>
@@ -398,7 +415,7 @@ const changeIndex = (): void => {
                                         </span>
                                         <span
                                             class="space-x-0.5 absolute top-0 left-0 inline-block  whitespace-nowrap overflow-hidden"
-                                            style="width: 90%;">
+                                            :style="{ width: `${titlePercentage}%` }">
                                             <span
                                                 class="inline-block bg-[#E33D2B] rounded-tl-sm rounded-bl-sm w-8 h-1.5"></span>
                                             <span class="inline-block bg-[#E33D2B]  w-8 h-1.5"></span>
@@ -442,8 +459,9 @@ const changeIndex = (): void => {
                                                 class="inline-block bg-[#CCD4DD] rounded-tr-sm rounded-br-sm w-8 h-1.5"></span>
                                         </span>
                                         <span
+                                        
                                             class="space-x-0.5 absolute top-0 left-0 inline-block  whitespace-nowrap overflow-hidden"
-                                            style="width: 90%;">
+                                            :style="{ width: `${permalinkPercentage}%` }">
                                             <span
                                                 class="inline-block bg-[#E33D2B] rounded-tl-sm rounded-bl-sm w-8 h-1.5"></span>
                                             <span class="inline-block bg-[#E33D2B]  w-8 h-1.5"></span>
@@ -482,7 +500,7 @@ const changeIndex = (): void => {
                                         </span>
                                         <span
                                             class="space-x-0.5 absolute top-0 left-0 inline-block  whitespace-nowrap overflow-hidden "
-                                            style="width: 90%;">
+                                            :style="{ width: `${generalDescriptionPercentage}%` }">
                                             <span
                                                 class="inline-block bg-[linear-gradient(to_right,#E33E2B_0%,#F06818_100%)] rounded-tl-sm rounded-bl-sm w-8 h-1.5"></span>
                                             <span
@@ -819,7 +837,7 @@ const changeIndex = (): void => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip class="max-w-[194px!important]">Enable clear navigation paths for users by setting up and customizing breadcrumb trails
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -897,7 +915,7 @@ const changeIndex = (): void => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip class="max-w-[194px!important]">Enable clear navigation paths for users by setting up and customizing breadcrumb trails
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -907,7 +925,7 @@ const changeIndex = (): void => {
                                     <label class="font-semibold text-lg" for="">Canonical URL
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                     <HelpToolSvg />
-                                    <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                    <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails
                                     </ToolTip>
                                 </span>
                                     </label>
