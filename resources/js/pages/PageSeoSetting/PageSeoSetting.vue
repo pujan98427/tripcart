@@ -98,7 +98,7 @@ interface SocialValidationErrorsInterface {
 const formData = ref<FormDataInterface>({
     title: null,
     description: null,
-    index: false,
+    index: true,
     no_index: false,
     no_follow: false,
     no_archive: false,
@@ -167,7 +167,7 @@ const fetchSeoSetting = (): void => {
                 }
 
                 formData.value.description = pageDescription;
-                formData.value.title = '{title} {sep} ' + props.title;
+                formData.value.title = props.title;
             } else {
                 formData.value = response.data.data;
             }
@@ -213,6 +213,7 @@ const saveGeneralSeoSetting = (): void => {
     generalFormData.seoable_type = props.pageType;
     generalFormData.title = formData.value.title;
     generalFormData.description = formData.value.description;
+    generalFormData.index = formData.value.index;
 
     axios
         .post(`/api/v1/page-seo-settings`, { ...generalFormData })
@@ -233,6 +234,7 @@ const saveAdvancedSeoSetting = (): void => {
     let advancedFormData = {};
     advancedFormData.seoable_id = props.pageId;
     advancedFormData.seoable_type = props.pageType;
+    advancedFormData.title = formData.value.title;
     advancedFormData.index = formData.value.index;
     advancedFormData.no_index = formData.value.no_index;
     advancedFormData.no_follow = formData.value.no_follow;
@@ -411,16 +413,9 @@ const changeIndex = (): void => {
                                         </div>
                                     </div>
 
-                                    <!-- <Input
-                                        v-model="formData.title" class="text-base-50 mt-1.5"
-                                        type="text" /> -->
-                                    <select v-model="formData.title"
-                                            class="sass-ui mt-1.5 text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded w-full  block ">
-                                        <option :value="formData.title">{{ formData.title }}
-                                        </option>
-
-
-                                    </select>
+                                    <Input
+                                        v-model="formData.title" class="text-base-70 mt-1.5"
+                                        type="text" />
                                     <p class="text-base-70 text-[0.812rem] mt-1.5">This is what will appear in the first
                                         line when
                                         this post
@@ -500,6 +495,7 @@ const changeIndex = (): void => {
                                     <textarea
                                         v-model="formData.description"
                                         v-autoResize
+                                        rows="2"
                                         class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
                                         placeholder="Description here"
                                     >
@@ -914,7 +910,7 @@ const changeIndex = (): void => {
                                     <Input
                                         class="mt-6"
                                         disabled
-                                        placeholder="https://travelsaas.e.saas.com/everest-base-camp-trek-see-the-majestic-mt-everest-7-days"
+                                        :placeholder=" props.url "
                                         type="text" />
                                 </div>
                                 <Button class="py-[7px] px-6 mt-6" type="submit">
