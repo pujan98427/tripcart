@@ -617,97 +617,49 @@
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full">
-                                                    {{--                                                    <figure--}}
-                                                    {{--                                                        class="overflow-hidden rounded-2xl  pt-[75%] w-full  ">--}}
-                                                    @if ($trip->galleries->count() >1)
-                                                        <div
-                                                            id="carouselExampleCaptions{{$trip->id}}"
-                                                            class="relative"
-                                                            data-te-carousel-init
-                                                            data-te-ride="carousel">
-                                                            <!--Carousel indicators-->
+                                                    <div
+                                                        id="carouselExampleCaptions{{$trip->id}}"
+                                                        class="relative"
+                                                        data-te-carousel-init
+                                                        data-te-ride="false">
+
+                                                        <!--Carousel indicators-->
+                                                        @if ($trip->galleries->count() >1)
                                                             <div
-                                                                class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center p-0"
+                                                                class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%]
+                                                                mb-4 flex list-none justify-center p-0"
                                                                 data-te-carousel-indicators>
                                                                 @foreach ($trip->galleries as $image)
                                                                     <button
                                                                         type="button"
                                                                         data-te-target="#carouselExampleCaptions{{$trip->id}}"
-                                                                        data-te-slide-to="{{ $loop->index }}"
-                                                                        {{ $loop->index !== 0 ? "" : "data-te-carousel-active" }}
+                                                                        data-te-slide-to="{{$loop->index}}"
+                                                                        data-te-carousel-active
                                                                         class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
-                                                                        aria-current="{{ $loop->index !== 0 ? "false" : "true" }}"
+                                                                        aria-current="{{  ($loop->index < 1) ? "true" : "false"}}"
                                                                         aria-label="Slide {{ $loop->index+1 }}"></button>
                                                                 @endforeach
                                                             </div>
+                                                        @endif
 
-                                                            <!--Carousel items-->
-                                                            <div
-                                                                class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
-                                                                <!--First item-->
-                                                                @foreach ($trip->galleries as $image)
-                                                                    {{--                                                                    <div--}}
-                                                                    {{--                                                                        class="relative float-left -mr-[100%] w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-                                                                    {{--                                                                        {{ $loop->index !== 0 ? "" : "data-te-carousel-active" }}--}}
-                                                                    {{--                                                                        data-te-carousel-item--}}
-                                                                    {{--                                                                        style="backface-visibility: hidden">--}}
+                                                        <!--Carousel items-->
+                                                        <div
+                                                            class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
+                                                            @foreach ($trip->galleries as $image)
+                                                                <div
+                                                                    class="relative float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                    {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
+                                                                    data-te-carousel-item
+                                                                    style="backface-visibility: hidden">
+                                                                    <img
+                                                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                        class="rounded-2xl align-top h-full object-cover block w-full"
+                                                                        alt="..." />
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
 
-                                                                    {{--                                                                        <img--}}
-                                                                    {{--                                                                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"--}}
-                                                                    {{--                                                                            class="block w-full"--}}
-                                                                    {{--                                                                            width="321" height="350"--}}
-                                                                    {{--                                                                            alt="..." />--}}
-                                                                    {{--                                                                    </div>--}}
-                                                                    <div
-                                                                        class="relative float-left -mr-[100%] w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
-                                                                        {{ $loop->index < 1 ? "data-te-carousel-active" : "" }}
-                                                                        data-te-carousel-item
-                                                                        style="backface-visibility: hidden">
-                                                                        <img
-                                                                            src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20({{$loop->index+1}}).jpg"
-                                                                            class="block w-full"
-                                                                            alt="..." />
-
-                                                                    </div>
-                                                                @endforeach
-
-                                                                <!--First item-->
-                                                                {{--                                                                <div--}}
-                                                                {{--                                                                    class="relative float-left -mr-[100%] w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-                                                                {{--                                                                    data-te-carousel-active--}}
-                                                                {{--                                                                    data-te-carousel-item--}}
-                                                                {{--                                                                    style="backface-visibility: hidden">--}}
-                                                                {{--                                                                    <img--}}
-                                                                {{--                                                                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(15).jpg"--}}
-                                                                {{--                                                                        class="block w-full"--}}
-                                                                {{--                                                                        alt="..." />--}}
-
-                                                                {{--                                                                </div>--}}
-                                                                {{--                                                                <!--Second item-->--}}
-                                                                {{--                                                                <div--}}
-                                                                {{--                                                                    class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-                                                                {{--                                                                    data-te-carousel-item--}}
-                                                                {{--                                                                    style="backface-visibility: hidden">--}}
-                                                                {{--                                                                    <img--}}
-                                                                {{--                                                                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(22).jpg"--}}
-                                                                {{--                                                                        class="block w-full"--}}
-                                                                {{--                                                                        alt="..." />--}}
-
-                                                                {{--                                                                </div>--}}
-                                                                {{--                                                                <!--Third item-->--}}
-                                                                {{--                                                                <div--}}
-                                                                {{--                                                                    class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-                                                                {{--                                                                    data-te-carousel-item--}}
-                                                                {{--                                                                    style="backface-visibility: hidden">--}}
-                                                                {{--                                                                    <img--}}
-                                                                {{--                                                                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(23).jpg"--}}
-                                                                {{--                                                                        class="block w-full"--}}
-                                                                {{--                                                                        alt="..." />--}}
-                                                                {{--                                                                    --}}
-                                                                {{--                                                                </div>--}}
-
-                                                            </div>
-
+                                                        @if ($trip->galleries->count() >1)
                                                             <!--Carousel controls - prev item-->
                                                             <button
                                                                 class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
@@ -758,53 +710,8 @@
                                                                 >Next</span
                                                                 >
                                                             </button>
-                                                        </div>
-                                                    @endif
-                                                    {{--                                                        @if ($trip->galleries->isNotEmpty())--}}
-                                                    {{--                                                            <div--}}
-                                                    {{--                                                                class="slider absolute top-0  overflow-hidden rounded-2xl  w-full h-full">--}}
-                                                    {{--                                                                @foreach ($trip->galleries as $image)--}}
-                                                    {{--                                                                    <img--}}
-                                                    {{--                                                                        class="rounded-2xl  align-top w-full h-full object-cover"--}}
-                                                    {{--                                                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"--}}
-                                                    {{--                                                                        width="321" height="350" alt="">--}}
-                                                    {{--                                                                @endforeach--}}
-                                                    {{--                                                            </div>--}}
-                                                    {{--                                                        @else--}}
-                                                    {{--                                                            <div--}}
-                                                    {{--                                                                class="absolute top-0  overflow-hidden rounded-2xl  w-full h-full">--}}
-                                                    {{--                                                                <img class="rounded-2xl"--}}
-                                                    {{--                                                                     src="https://placehold.co/321x250" alt="">--}}
-                                                    {{--                                                            </div>--}}
-                                                    {{--                                                        @endif--}}
-                                                    {{--                                                        @if ($trip->galleries->isNotEmpty())--}}
-                                                    {{--                                                            <span role="tablist"--}}
-                                                    {{--                                                                  class="pagination flex flex-wrap justify-center m-0 p-0 absolute bottom-4 w-full"></span>--}}
-                                                    {{--                                                            <div--}}
-                                                    {{--                                                                class="absolute inset-0  px-4 z-10 flex items-center justify-between">--}}
-                                                    {{--                                                                <button--}}
-                                                    {{--                                                                    class="slider-prev text-white hover:text-primary-100">--}}
-                                                    {{--                                                                    <svg width="8" height="14"--}}
-                                                    {{--                                                                         viewBox="0 0 8 14" fill="none"--}}
-                                                    {{--                                                                         xmlns="http://www.w3.org/2000/svg">--}}
-                                                    {{--                                                                        <path d="M7 13L1 7L7 1" stroke="currentcolor"--}}
-                                                    {{--                                                                              stroke-width="2" stroke-linecap="round"--}}
-                                                    {{--                                                                              stroke-linejoin="round" />--}}
-                                                    {{--                                                                    </svg>--}}
-                                                    {{--                                                                </button>--}}
-                                                    {{--                                                                <button--}}
-                                                    {{--                                                                    class="slider-next text-white hover:text-primary-100">--}}
-                                                    {{--                                                                    <svg width="8" height="14"--}}
-                                                    {{--                                                                         viewBox="0 0 8 14" fill="none"--}}
-                                                    {{--                                                                         xmlns="http://www.w3.org/2000/svg">--}}
-                                                    {{--                                                                        <path d="M1 13L7 7L1 1" stroke="currentcolor"--}}
-                                                    {{--                                                                              stroke-width="2" stroke-linecap="round"--}}
-                                                    {{--                                                                              stroke-linejoin="round" />--}}
-                                                    {{--                                                                    </svg>--}}
-                                                    {{--                                                                </button>--}}
-                                                    {{--                                                            </div>--}}
-                                                    {{--                                                        @endif--}}
-                                                    {{--                                                    </figure>--}}
+                                                        @endif
+                                                    </div>
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
                                                             class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
@@ -933,150 +840,6 @@
             </div>
         </div>
     </div>
-
-    <!-- TW Elements is free under AGPL, with commercial license required for specific uses. See more details: https://tw-elements.com/license/ and contact us for queries at tailwind@mdbootstrap.com -->
-    {{--    @foreach ($trips as $trip)--}}
-    {{--        <span>{{$trip->name}}</span><br />--}}
-    {{--        <div--}}
-    {{--            id="carouselExampleCaptions{{$trip->id}}"--}}
-    {{--            class="relative"--}}
-    {{--            data-te-carousel-init--}}
-    {{--            data-te-ride="carousel">--}}
-    {{--            <!--Carousel indicators-->--}}
-    {{--            <div--}}
-    {{--                class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center p-0"--}}
-    {{--                data-te-carousel-indicators>--}}
-    {{--                <button--}}
-    {{--                    type="button"--}}
-    {{--                    data-te-target="#carouselExampleCaptions{{$trip->id}}"--}}
-    {{--                    data-te-slide-to="0"--}}
-    {{--                    data-te-carousel-active--}}
-    {{--                    class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"--}}
-    {{--                    aria-current="true"--}}
-    {{--                    aria-label="Slide 1"></button>--}}
-    {{--                <button--}}
-    {{--                    type="button"--}}
-    {{--                    data-te-target="#carouselExampleCaptions{{$trip->id}}"--}}
-    {{--                    data-te-slide-to="1"--}}
-    {{--                    class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"--}}
-    {{--                    aria-label="Slide 2"></button>--}}
-    {{--                <button--}}
-    {{--                    type="button"--}}
-    {{--                    data-te-target="#carouselExampleCaptions{{$trip->id}}"--}}
-    {{--                    data-te-slide-to="2"--}}
-    {{--                    class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"--}}
-    {{--                    aria-label="Slide 3"></button>--}}
-    {{--            </div>--}}
-
-    {{--            <!--Carousel items-->--}}
-    {{--            <div--}}
-    {{--                class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">--}}
-    {{--                <!--First item-->--}}
-    {{--                <div--}}
-    {{--                    class="relative float-left -mr-[100%] w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-    {{--                    data-te-carousel-active--}}
-    {{--                    data-te-carousel-item--}}
-    {{--                    style="backface-visibility: hidden">--}}
-    {{--                    <img--}}
-    {{--                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(15).jpg"--}}
-    {{--                        class="block w-full"--}}
-    {{--                        alt="..." />--}}
-    {{--                    <div--}}
-    {{--                        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">--}}
-    {{--                        <h5 class="text-xl">First slide label</h5>--}}
-    {{--                        <p>--}}
-    {{--                            Some representative placeholder content for the first slide.--}}
-    {{--                        </p>--}}
-    {{--                    </div>--}}
-    {{--                </div>--}}
-    {{--                <!--Second item-->--}}
-    {{--                <div--}}
-    {{--                    class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-    {{--                    data-te-carousel-item--}}
-    {{--                    style="backface-visibility: hidden">--}}
-    {{--                    <img--}}
-    {{--                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(22).jpg"--}}
-    {{--                        class="block w-full"--}}
-    {{--                        alt="..." />--}}
-    {{--                    <div--}}
-    {{--                        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">--}}
-    {{--                        <h5 class="text-xl">Second slide label</h5>--}}
-    {{--                        <p>--}}
-    {{--                            Some representative placeholder content for the second slide.--}}
-    {{--                        </p>--}}
-    {{--                    </div>--}}
-    {{--                </div>--}}
-    {{--                <!--Third item-->--}}
-    {{--                <div--}}
-    {{--                    class="relative float-left -mr-[100%] hidden w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"--}}
-    {{--                    data-te-carousel-item--}}
-    {{--                    style="backface-visibility: hidden">--}}
-    {{--                    <img--}}
-    {{--                        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(23).jpg"--}}
-    {{--                        class="block w-full"--}}
-    {{--                        alt="..." />--}}
-    {{--                    <div--}}
-    {{--                        class="absolute inset-x-[15%] bottom-5 hidden py-5 text-center text-white md:block">--}}
-    {{--                        <h5 class="text-xl">Third slide label</h5>--}}
-    {{--                        <p>--}}
-    {{--                            Some representative placeholder content for the third slide.--}}
-    {{--                        </p>--}}
-    {{--                    </div>--}}
-    {{--                </div>--}}
-    {{--            </div>--}}
-
-    {{--            <!--Carousel controls - prev item-->--}}
-    {{--            <button--}}
-    {{--                class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"--}}
-    {{--                type="button"--}}
-    {{--                data-te-target="#carouselExampleCaptions{{$trip->id}}"--}}
-    {{--                data-te-slide="prev">--}}
-    {{--                <span class="inline-block h-8 w-8">--}}
-    {{--                  <svg--}}
-    {{--                      xmlns="http://www.w3.org/2000/svg"--}}
-    {{--                      fill="none"--}}
-    {{--                      viewBox="0 0 24 24"--}}
-    {{--                      stroke-width="1.5"--}}
-    {{--                      stroke="currentColor"--}}
-    {{--                      class="h-6 w-6">--}}
-    {{--                    <path--}}
-    {{--                        stroke-linecap="round"--}}
-    {{--                        stroke-linejoin="round"--}}
-    {{--                        d="M15.75 19.5L8.25 12l7.5-7.5" />--}}
-    {{--                  </svg>--}}
-    {{--                </span>--}}
-    {{--                <span--}}
-    {{--                    class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"--}}
-    {{--                >Previous</span--}}
-    {{--                >--}}
-    {{--            </button>--}}
-    {{--            <!--Carousel controls - next item-->--}}
-    {{--            <button--}}
-    {{--                class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"--}}
-    {{--                type="button"--}}
-    {{--                data-te-target="#carouselExampleCaptions{{$trip->id}}"--}}
-    {{--                data-te-slide="next">--}}
-    {{--                <span class="inline-block h-8 w-8">--}}
-    {{--                  <svg--}}
-    {{--                      xmlns="http://www.w3.org/2000/svg"--}}
-    {{--                      fill="none"--}}
-    {{--                      viewBox="0 0 24 24"--}}
-    {{--                      stroke-width="1.5"--}}
-    {{--                      stroke="currentColor"--}}
-    {{--                      class="h-6 w-6">--}}
-    {{--                    <path--}}
-    {{--                        stroke-linecap="round"--}}
-    {{--                        stroke-linejoin="round"--}}
-    {{--                        d="M8.25 4.5l7.5 7.5-7.5 7.5" />--}}
-    {{--                  </svg>--}}
-    {{--                </span>--}}
-    {{--                <span--}}
-    {{--                    class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"--}}
-    {{--                >Next</span--}}
-    {{--                >--}}
-    {{--            </button>--}}
-    {{--        </div>--}}
-    {{--    @endforeach--}}
     <div>
         <x-footer />
     </div>
@@ -1201,29 +964,6 @@
             });
             Livewire.dispatch('clear-filters');
         }
-
-        {{--document.addEventListener('contentChanged', function() {--}}
-        {{--    // setTimeout(() => {--}}
-        {{--    document.querySelectorAll('.slider').forEach(function(sliderContainer) {--}}
-        {{--        if (!sliderContainer.classList.contains('draggable')) {--}}
-        {{--            new Glider(sliderContainer, {--}}
-        {{--                slidesToShow: 1,--}}
-        {{--                loop: true,--}}
-        {{--                slidesToScroll: 1,--}}
-        {{--                draggable: true,--}}
-        {{--                rewind: true,--}}
-        {{--                duration: 0.5,--}}
-        {{--                dots: sliderContainer.parentNode.querySelector('.pagination'),--}}
-        {{--                arrows: {--}}
-        {{--                    prev: sliderContainer.parentNode.querySelector('.slider-prev'),--}}
-        {{--                    next: sliderContainer.parentNode.querySelector('.slider-next')--}}
-        {{--                }--}}
-        {{--            });--}}
-        {{--        }--}}
-        {{--    });--}}
-        {{--    // }, 1000);--}}
-        {{--});--}}
-
 
     </script>
 @endpush
