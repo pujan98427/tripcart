@@ -3,12 +3,16 @@
     Trip Details
 @endsection
 @section('meta')
+    <link rel="canonical" href="{{ url()->current() }}" />
     @if ($seoData)
         <meta name="robots" content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
+        <meta name="title" content="{{ $seoData['title'] }}" />
         <meta name="description"
             content="{{ $seoData['description'] }}">
         <meta property="og:locale" content="en_US">
         <meta property="og:type" content="website">
+    @else
+        <meta name="robots" content="follow index">
     @endif
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">

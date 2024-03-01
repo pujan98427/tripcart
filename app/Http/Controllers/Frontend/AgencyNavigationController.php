@@ -75,7 +75,8 @@ class AgencyNavigationController extends Controller
         return response()->json([
             [
                 'label' => 'Home',
-                'link' => '/'
+                'link' => '/',
+                'gid' => ':id/home'
             ],
             [
                 'label' => 'Trip',

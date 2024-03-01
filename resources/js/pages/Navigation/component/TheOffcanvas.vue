@@ -10,6 +10,7 @@ import { ref, computed } from "vue";
 interface AvailableMenuItems {
     label: string;
     link?: string;
+    gid: string;
     links?: Array<Omit<AvailableMenuItems, "links">>;
 }
 
@@ -22,6 +23,7 @@ interface PropsInterface {
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "",
     link: "",
+    gid: "",
 });
 
 const selectedLink = ref<string>(props.link);
@@ -30,6 +32,7 @@ const emits = defineEmits<{
     (e: "close"): void;
     (e: "update:name", value: string): void;
     (e: "update:link", value: string): void;
+    (e: "update:gid", value: string): void;
     (e: "save"): void;
 }>();
 
@@ -37,6 +40,7 @@ function updateFromDropDown(option: AvailableMenuItems): void {
     if (props.name.trim() === "") {
         emits("update:name", option.label);
     }
+    emits("update:gid", option.gid);
     emits("update:link", option.link);
 }
 
@@ -48,6 +52,7 @@ const processedMenus = computed(() => {
             label: i.label,
             link: i.link,
             selectable: !i.hasOwnProperty("links"),
+            gid: !i.hasOwnProperty("links") ? i.gid : "",
         });
 
         if (i.hasOwnProperty("links")) {
@@ -56,6 +61,7 @@ const processedMenus = computed(() => {
                     label: l.label,
                     link: l.link,
                     selectable: true,
+                    gid: l.gid,
                 });
             });
         }
