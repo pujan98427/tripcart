@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\Http\Controllers\Frontend;
 
@@ -31,19 +31,17 @@ class PaymentController extends Controller
     {
     }
 
-    public function fail(): View
+    public function fail(string $domain): View
     {
-        return view('frontend.payment.fail');
+        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
     }
 
     public function cancel(string $domain, Payment $payment, Request $request): View
     {
-        $checkoutURI = route('checkout', [
+        $checkoutURI = route('trip.detail', [
             'account' => $domain,
-            'trip' => $request->query('trip'),
-            'reference' => $request->query('reference'),
-            'on' => $request->query('on'),
-            'utm_referrer' => 'self_reattempt'
+            'trip' => $payment->booking->user->seo->trip,
+            'slug' => $payment->booking->trip->slug
         ]);
 
         $message = 'Something went wrong.';
@@ -71,7 +69,7 @@ class PaymentController extends Controller
 
         $agency = Agency::where('domain', $domain)->first();
 
-        $booking = Booking::with(['travellers', 'bookkeepings' => fn ($query) => $query->with('accountable')])
+        $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('user_id', $agency->user_id)
             ->where('id', $paymentDetail->booking_id)
             ->first();

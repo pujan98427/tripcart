@@ -38,20 +38,19 @@
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"
-                    class="block mt-8 py-2.5 w-full px-4 group rounded-lg text-white font-medium transition-all bg-gradient-custom">
+                   class="block mt-8 py-2.5 w-full px-4 group rounded-lg text-white font-medium transition-all bg-gradient-custom">
                     Try Again Now
                 </a>
-            @elseif (!isset($checkout) && App::environment('local', 'staging'))
-                <h2>Please provide <code>$checkout</code> to show 'Try Again Now' button.</h2>
             @endif
             <a href="{{ $home }}"
-                class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6">
+               class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6">
                 Go back to home
                 <span class="ml-1.5">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
+                         xmlns="http://www.w3.org/2000/svg">
                         <path d="M3.16634 8.91577H13.833M13.833 8.91577L9.83301 12.9158M13.833 8.91577L9.83301 4.91577"
-                            stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" />
+                              stroke="currentcolor" stroke-width="1.67" stroke-linecap="round"
+                              stroke-linejoin="round" />
                     </svg>
                 </span>
             </a>
