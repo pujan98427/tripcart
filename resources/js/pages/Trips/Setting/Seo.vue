@@ -380,6 +380,7 @@ const finalUrl = computed<string>(() => {
                                     <!--    field -->
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4"
+                                        v-if="seoData.is_breadcrumb_enabled"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -422,6 +423,7 @@ const finalUrl = computed<string>(() => {
                                     <!--    field -->
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4"
+                                        v-if="seoData.is_breadcrumb_enabled"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
