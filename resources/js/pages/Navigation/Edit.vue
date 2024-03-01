@@ -22,6 +22,7 @@ const asyncOffcanvas = defineAsyncComponent(
 interface AvailableMenuItems {
     label: string;
     link: string;
+    gid: string;
     links?: Array<AvailableMenuItems>;
 }
 
@@ -34,6 +35,7 @@ const menuSlug = location.params.slug;
 interface MenuItemsInterface {
     name: string;
     link?: string;
+    gid?: string;
     links?: Array<MenuItemsInterface>;
 }
 
@@ -84,6 +86,7 @@ function closeOffcanvas(): void {
     newMenu.value = {
         name: "",
         link: "",
+        gid: "",
     };
 
     toggleMenuEntry.value = false;
@@ -100,9 +103,17 @@ const computedMenuTitle = computed<string>(() => {
 /**
  * Adding new menu item
  */
-const newMenu = ref({
+
+interface NewMenuInterface {
+    name: string;
+    link: string;
+    gid: string;
+}
+
+const newMenu = ref<NewMenuInterface>({
     name: "",
     link: "",
+    gid: "",
 });
 
 const updateItemIndex = ref<Array<number | string> | false>(false);
@@ -112,12 +123,14 @@ function saveNewMenu(): void {
         menuItems.value.push({
             name: newMenu.value.name,
             link: newMenu.value.link,
+            gid: newMenu.value.gid,
             links: [],
         });
     } else {
         if (updateItemIndex.value.length === 1) {
             menuItems.value[updateItemIndex.value[0]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 2) {
@@ -127,6 +140,9 @@ function saveNewMenu(): void {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
             ].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[
+                updateItemIndex.value[1]
+            ].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 3) {
@@ -136,6 +152,9 @@ function saveNewMenu(): void {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
             ].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[
+                updateItemIndex.value[1]
+            ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
 
@@ -186,6 +205,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
             link: menuItems.value[arrayIndexes[0]].link,
+            gid: menuItems.value[arrayIndexes[0]].gid,
         };
     }
 
@@ -193,6 +213,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].name,
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].link,
+            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].gid,
         };
     }
 
@@ -204,6 +225,9 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
             ].link,
+            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+            ].gid,
         };
     }
 
@@ -294,6 +318,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                         @close="closeOffcanvas"
                         v-model:name="newMenu.name"
                         v-model:link="newMenu.link"
+                        v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
                         @save="saveNewMenu"
                     />
