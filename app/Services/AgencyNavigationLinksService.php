@@ -8,7 +8,6 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Traits\AgencyHomePage;
-use URL;
 
 class AgencyNavigationLinksService
 {
@@ -24,19 +23,21 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'All trips',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip),
+                'gid' => ':id/trip'
             ]
         ];
 
         $trips = Trip::where('user_id', $userId)
             ->where('initial_factory', 0)
             ->where('is_active', 1)
-            ->get(['name', 'slug']);
+            ->get(['name', 'slug', 'id']);
 
         $trips->each(function ($t) use (&$links, $trip) {
             $links[] = [
                 'label' => $t->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip . URL_SEPARATOR . $t->slug)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip . URL_SEPARATOR . $t->slug),
+                'gid' => ':id/trip/' . $t->id
             ];
         });
 
@@ -49,18 +50,20 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'All activities',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity),
+                'gid' => ':id/activity'
             ]
         ];
 
         $activities = TripActivity::where('user_id', $userId)
             ->where('is_active', 1)
-            ->get(['name', 'slug']);
+            ->get(['name', 'slug', 'id']);
 
         $activities->each(function ($a) use (&$links, $activity) {
             $links[] = [
                 'label' => $a->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity . URL_SEPARATOR . $a->slug)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity . URL_SEPARATOR . $a->slug),
+                'gid' => ':id/activity/' . $a->id
             ];
         });
 
@@ -72,18 +75,20 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'All destinations',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination),
+                'gid' => ':id/destination'
             ]
         ];
 
         $destinations = TripDestination::where('user_id', $userId)
             ->where('is_active', 1)
-            ->get(['name', 'slug']);
+            ->get(['name', 'slug', 'id']);
 
         $destinations->each(function ($d) use (&$links, $destination) {
             $links[] = [
                 'label' => $d->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug)
+                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug),
+                'gid' => ':id/destination/' . $d->id
             ];
         });
 
