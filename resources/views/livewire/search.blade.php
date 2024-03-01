@@ -46,8 +46,6 @@
         border: 0;
     }
 
-    }
-
     .noUi-horizontal .noUi-handle {
         top: -9px;
     }
@@ -109,6 +107,19 @@
     .glider-dot.active {
         background: #fff
     }
+    .filter-content {
+        overflow: hidden;
+        max-height: 500px !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+    .filter-content.hide {
+            max-height: 0 !important;
+            transition: max-height 0.5s ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+    }
 </style>
 @endassets
 
@@ -144,16 +155,16 @@
                             </div>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="active">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                        <div  x-data="{ activeDuration: false }">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDuration = !activeDuration">
                                 <h3 class="text-lg">Duration</h3>
                                 <span class="text-base-50 toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
-                                <div class="mt-4">
+                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
+                                 >
+                                <div class="mt-4 pl-3 pr-5">
                                     <div class="durationSlider" wire:ignore></div>
 
                                     <div class=" flex gap-1 items-center justify-between mt-3">
@@ -168,16 +179,17 @@
 
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="active">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                        <div  x-data="{ activePrice: false }">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
                                 <h3 class="text-lg">Price</h3>
                                 <span class="text-base-50 toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
-                                <div class="mt-4">
+                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
+                            :class="activePrice ? 'hide' : ''"
+                                 >
+                                <div class="mt-4 pl-3 pr-5">
                                     <div class="min-h-[50px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
@@ -194,16 +206,16 @@
 
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="active">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                        <div x-data="{ activeDestination: false }">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
                                 <h3 class="text-lg">Destination</h3>
                                 <span class="text-base-50 toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class="overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
-                                <div class="mt-4 space-y-6 ">
+                                class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDestination ? 'hide' : ''">
+                                <div class="mt-4 space-y-6 " >
 
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
@@ -257,15 +269,15 @@
                             </div>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="active">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                        <div x-data="{ activeActivities: false }">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeActivities = !activeActivities">
                                 <h3 class="text-lg">Activities</h3>
                                 <span class="text-base-50 toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeActivities ? 'hide' : ''">
                                 <div class="mt-4 space-y-6">
 
                                     @php
@@ -329,15 +341,15 @@
                             </div>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
-                        <div class="active">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer">
+                        <div x-data="{ activeDifficulty: false }">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
                                 <h3 class="text-lg">Difficulty Level</h3>
                                 <span class="text-base-50 toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDifficulty ? 'hide' : ''">
                                 <div class="mt-4 space-y-6">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
@@ -411,17 +423,19 @@
                                                 </button>
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
-                                            <div class="active">
+                                            <div x-data="{ activeDuration: false }" >
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activeDuration = !activeDuration"
+                                                    >
                                                     <h3 class="text-lg">Duration</h3>
                                                     <span class="text-base-50 toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] "
-                                                    style="max-height: max-content;">
+                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
+                                                    >
                                                     <div class="mt-4 pl-3 pr-5 min-h-[50px]">
                                                         <div class="durationSlider " wire:ignore></div>
 
@@ -440,17 +454,18 @@
 
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
-                                            <div class="active">
+                                            <div x-data="{ activePrice: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
                                                     <h3 class="text-lg">Price</h3>
                                                     <span class="text-base-50 toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                                    style="max-height: max-content;">
+                                                    class=" overflow-hidden transition-all duration-[350ms]  filter-content  ease-[cubic-bezier (0.5,0,0,1.25)]"
+                                                    :class="activePrice ? 'hide' : ''"
+                                                    >
                                                     <div class="mt-4 pl-3 pr-5">
                                                         <div class="min-h-[50px]">
                                                             <div class="priceSlider" wire:ignore></div>
@@ -470,16 +485,16 @@
 
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
-                                            <div class="active">
+                                            <div x-data="{ activeDestination: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
                                                     <h3 class="text-lg">Destination</h3>
                                                     <span class="text-base-50 toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class="overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                    class="overflow-hidden transition-all duration-[350ms]   filter-content ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDestination ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6 ">
 
                                                         @if (count($destinations))
@@ -540,16 +555,16 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
-                                            <div class="active">
+                                            <div x-data="{ activeActivities: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                    class="flex items-center justify-between cursor-pointer" x-on:click="activeActivities = !activeActivities">
                                                     <h3 class="text-lg">Activities</h3>
                                                     <span class="text-base-50 toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                    class=" overflow-hidden transition-all  filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeActivities ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
@@ -576,16 +591,16 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-base-30 my-6"></div>
-                                            <div class="active">
+                                            <div x-data="{ activeDifficulty: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
                                                     <h3 class="text-lg">Difficulty Level</h3>
                                                     <span class="text-base-50 toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]">
+                                                    class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDifficulty ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -851,28 +866,40 @@
                 mobileFilterContent.classList.add('translate-x-full');
             },
             handleFilter: function() {
-                filterToggles = document.querySelectorAll('.filter-toggle');
-                filterToggles.forEach(filterToggle => {
-                    const filterContentWrapper = filterToggle.nextElementSibling;
-                    filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
-                    let filterContentHeight = filterContentWrapper.dataset.clientHeight;
-                    filterContentWrapper.style.height = filterContentHeight;
-
-                    filterToggle.addEventListener('click', () => {
-                        const parentElement = filterToggle.parentElement;
-                        const filterContentWrapper = filterToggle.nextElementSibling;
-                        if (parentElement.classList.contains('active')) {
-                            filterContentWrapper.dataset.clientHeight =
-                                `${filterContentWrapper.clientHeight}px`;
-                            filterContentWrapper.style.maxHeight = `0px`;
-                            parentElement.classList.remove('active');
-                            return;
+                setTimeout(() => {
+                function isFilterTab(parent, child) {
+                    let node = child.parentNode;
+                    while (node != null) {
+                        if (node === parent) {
+                            return true;
                         }
-                        filterContentWrapper.style.maxHeight = filterContentHeight;
-                        parentElement.classList.add('active');
-                        return;
-                    });
-                });
+                        node = node.parentNode;
+                    }
+                    return false;
+                }
+            }, 1000);
+                // filterToggles = document.querySelectorAll('.filter-toggle');
+                // filterToggles.forEach(filterToggle => {
+                //     const filterContentWrapper = filterToggle.nextElementSibling;
+                //     filterContentWrapper.dataset.clientHeight = `${filterContentWrapper.clientHeight}px`;
+                //     let filterContentHeight = filterContentWrapper.dataset.clientHeight;
+                //     filterContentWrapper.style.height = filterContentHeight;
+
+                //     filterToggle.addEventListener('click', () => {
+                //         const parentElement = filterToggle.parentElement;
+                //         const filterContentWrapper = filterToggle.nextElementSibling;
+                //         if (parentElement.classList.contains('active')) {
+                //             filterContentWrapper.dataset.clientHeight =
+                //                 `${filterContentWrapper.clientHeight}px`;
+                //             filterContentWrapper.style.maxHeight = `0px`;
+                //             parentElement.classList.remove('active');
+                //             return;
+                //         }
+                //         filterContentWrapper.style.maxHeight = filterContentHeight;
+                //         parentElement.classList.add('active');
+                //         return;
+                //     });
+                // });
             }
         };
 
@@ -968,5 +995,6 @@
             });
             // }, 1000);
         });
+      
     </script>
 @endpush

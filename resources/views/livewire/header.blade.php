@@ -270,19 +270,19 @@
 
 @push('scripts')
     <script>
-        document.addEventListener('handleNavigation', function() {
-            setTimeout(() => {
-                function isDescendant(parent, child) {
-                    let node = child.parentNode;
-                    while (node != null) {
-                        if (node === parent) {
-                            return true;
-                        }
-                        node = node.parentNode;
-                    }
-                    return false;
-                }
-            }, 1000);
-        });
+        // document.addEventListener('handleNavigation', function() {
+        //     setTimeout(() => {
+        //         function isDescendant(parent, child) {
+        //             let node = child.parentNode;
+        //             while (node != null) {
+        //                 if (node === parent) {
+        //                     return true;
+        //                 }
+        //                 node = node.parentNode;
+        //             }
+        //             return false;
+        //         }
+        //     }, 1000);
+        // });
     </script>
 @endpush

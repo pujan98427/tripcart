@@ -24,7 +24,7 @@
                     <span class=""> Previous </span>
                 </a>
             @endif
-            <div class="space-x-2 flex justify-center items-center ">
+            <div class="space-x-2 hidden md:flex justify-center items-center ">
                 @foreach ($elements as $element)
                     {{-- "Three Dots" Separator --}}
                     @if (is_string($element))
@@ -40,11 +40,11 @@
                             @if ($page == $paginator->currentPage())
                                 <span aria-current="page">
                                         <span
-                                            class="bg-primary-100 text-white relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium border border-gray-300 cursor-default leading-5">{{ $page }}</span>
+                                            class="bg-primary-100 text-white relative inline-flex items-center px-4 rounded-lg py-2 -ml-px text-sm font-medium border border-primary-100 cursor-default leading-5">{{ $page }}</span>
                                     </span>
                             @else
                                 <a wire:click="gotoPage({{ $page }})"
-                                   class="cursor-pointer hover:bg-primary-100 hover:text-white relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150"
+                                   class="cursor-pointer hover:bg-primary-100 hover:text-white relative inline-flex items-center rounded-lg px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150"
                                    title="{{ __('Go to page :page', ['page' => $page]) }}">
                                     {{ $page }}
                                 </a>
