@@ -699,9 +699,13 @@ const removeSeoSelectedImage = (socialType) => {
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.name"
-                    :url="`https://${domain}.${redirectUrl}/${
+                    :url="`${
+                            authStore.user.agency_domain
+                        }/${
                         seoData.activity ?? ''
-                    }/${formData.slug}`"
+                    }/${
+                            formData.slug
+                        }/`"
                     page-type="activity"
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"

@@ -743,7 +743,12 @@ function closeSeoModal() {
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.name"
-                        :url="`https://${domain}.${redirectUrl}/${
+                        :url="`${
+                            authStore.user.agency_domain
+                        }/${
+                            formData.slug
+                        }/`"
+                            :url="`https://${domain}.${redirectUrl}/${
                             seoData.destination ?? ''
                         }/${formData.slug}`"
                         page-type="destination"

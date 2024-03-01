@@ -552,9 +552,9 @@ function updateAgeRange(count: string, index: number): void {
             <the-section-header
                 :page-id="generalTrip.id ? generalTrip.id : null"
                 :seoSelectedImage="seoSelectedImage"
-                :trip-url="`https://${domain}.${redirectUrl}/${
+                :trip-url="`${authStore.user.agency_domain}/${
                     seoData.trip ?? ''
-                }/${generalTrip.slug}`"
+                }/${generalTrip.slug}/`"
                 @removeSeoSelectedImage="removeSeoSelectedImage"
                 @toggleImageModalGeneral="toggleImageModalGeneral"
                 @updateSelectedImages="updateSelectedImages"
