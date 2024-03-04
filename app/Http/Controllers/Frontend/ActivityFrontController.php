@@ -27,7 +27,7 @@ class ActivityFrontController extends Controller
             ];
             return view('frontend.activities.index', compact('activities', 'breadcrumbs'));
         } else {
-            return 404;
+            abort(404);
         }
     }
     public function show(Request $request, $domain, $activity_url, $activity_slug)
@@ -43,10 +43,10 @@ class ActivityFrontController extends Controller
                 Cache::put($activity->slug, $activity);
                 return view('frontend.activities.show', compact('activity'));
             } else {
-                return 404;
+                abort(404);
             }
         } else {
-            return 404;
+            abort(404);
         }
     }
 

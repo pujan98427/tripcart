@@ -108,7 +108,7 @@ class DestinationFrontController extends Controller
                 ]);
             }
         } else {
-            return 404;
+            abort(404);
         }
     }
     public function show(Request $request, $domain, $destination_url, $destintation_slug)
@@ -148,7 +148,7 @@ class DestinationFrontController extends Controller
                 Cache::put($destination->slug, $destination);
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
-                return 404;
+                abort(404);
             }
         } elseif ($destination_url === $seo->activity) {
             if (Cache::has($destintation_slug)) {
@@ -169,10 +169,10 @@ class DestinationFrontController extends Controller
                 Cache::put($activity->slug, $activity);
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
-                return 404;
+                abort(404);
             }
         } else {
-            return 404;
+            abort(404);
         }
     }
     public function indexList()
@@ -248,7 +248,7 @@ class DestinationFrontController extends Controller
                 Cache::put($destination->slug, $destination);
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
-                return 404;
+                abort(404);
             }
         } elseif ($destination_url === $seo->activity) {
             if (Cache::has($destintation_slug)) {
@@ -269,10 +269,10 @@ class DestinationFrontController extends Controller
                 Cache::put($activity->slug, $activity);
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } else {
-                return 404;
+                abort(404);
             }
         } else {
-            return 404;
+            abort(404);
         }
     }
 }
