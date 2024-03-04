@@ -29,6 +29,7 @@
     }
     .noUi-horizontal .noUi-tooltip{
         top:120% !important;
+        
         bottom: unset !important;
         position: relative !important;
     }
