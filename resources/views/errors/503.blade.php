@@ -8,7 +8,7 @@
         {{-- @livewire('header', ['navigations' => $navigations]) --}}
     </div>
     <div class="">
-        <div class=" py-16 mx-auto text-center  bg-[url('/images/background.png')]" style="background" >
+        <div class=" py-16 mx-auto text-center  " style="background-image:url(/images/background.png)" >
             <div class="max-w-[500px] mx-auto">
                 <img src="/images/503.png" alt="">
                 <p class="text-primary-100 text-xl font-medium">Oops!</p>
