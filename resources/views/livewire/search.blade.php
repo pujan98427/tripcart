@@ -53,33 +53,7 @@
         cursor: grabbing;
     }
 
-    .slider {
-        position: absolute !important;
-    }
-
-    .glider-dots {
-        user-select: none;
-    }
-
-    .glider-dot {
-        display: block;
-        cursor: pointer;
-        color: #ccc;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.5);
-        width: 12px;
-        height: 12px;
-        margin: 7px
-    }
-
-    .glider-dot:focus,
-    .glider-dot:hover {
-        background: #fff
-    }
-
-    .glider-dot.active {
-        background: #fff
-    }
+   
 </style>
 @endassets
 
@@ -616,10 +590,10 @@
                                     <div class="bg-white">
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
-                                                <div class="relative md:max-w-[321px] w-full">
+                                                <div class="relative md:max-w-[321px] w-full z-[1]">
                                                     <div
                                                         id="carouselExampleCaptions{{$trip->id}}"
-                                                        class="relative"
+                                                        class="relative "
                                                         data-te-carousel-init
                                                         data-te-ride="false">
 
@@ -635,7 +609,7 @@
                                                                         data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                         data-te-slide-to="{{$loop->index}}"
                                                                         data-te-carousel-active
-                                                                        class="mx-[3px] box-content h-[3px] w-[30px] flex-initial cursor-pointer border-0 border-y-[10px] border-solid border-transparent bg-white bg-clip-padding p-0 -indent-[999px] opacity-50 transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+                                                                        class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer  bg-[#ffffff] hover:opacity-100 opacity-60  bg-clip-padding p-0 -indent-[999px]  transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none "
                                                                         aria-current="{{  ($loop->index < 1) ? "true" : "false"}}"
                                                                         aria-label="Slide {{ $loop->index+1 }}"></button>
                                                                 @endforeach
@@ -647,7 +621,7 @@
                                                             class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
                                                             @foreach ($trip->galleries as $image)
                                                                 <div
-                                                                    class="relative float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                    class="relative  float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
                                                                     {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
                                                                     data-te-carousel-item
                                                                     style="backface-visibility: hidden">
