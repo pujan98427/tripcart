@@ -9,6 +9,19 @@
         <meta property="og:type" content="website">
     @else
         <meta name="robots" content="follow index">
+        <meta name="title" content="{{ $title }}">
+        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
+            @php
+                if (gettype($description) === 'object') {
+                    $decodeddescription = $description;
+                } else {
+                    $decodeddescription = json_decode($description);
+                }
+            @endphp
+            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
+                <meta name="description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
+            @endif
+        @endif
     @endif
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">
@@ -16,6 +29,21 @@
             content="{{ $seoFacebook['description'] }}">
         <meta property="og:site_name" content="{{ env('APP_NAME') }}">
         <meta property="og:image" content="{{$seoFacebook['image'] }}">
+    @else
+        <meta property="og:title" content="{{ $title }}">
+        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
+            @php
+                if (gettype($description) === 'object') {
+                    $decodeddescription = $description;
+                } else {
+                    $decodeddescription = json_decode($description);
+                }
+            @endphp
+            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
+                <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
+            @endif
+        @endif
+        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
     @endif
     @if ($seoTwitter)
         <meta property="twitter:card" content="summary_large_image">
@@ -24,6 +52,22 @@
         <meta property="twitter:description"
             content="{{ $seoTwitter['description'] }}">
         <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
+    @else
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="{{ url('/') }}">
+        <meta property="twitter:title" content="{{ $title }}">
+        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
+            @php
+                if (gettype($description) === 'object') {
+                    $decodeddescription = $description;
+                } else {
+                    $decodeddescription = json_decode($description);
+                }
+            @endphp
+            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
+                <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
+            @endif
+        @endif
     @endif
 @endsection
 @assets
