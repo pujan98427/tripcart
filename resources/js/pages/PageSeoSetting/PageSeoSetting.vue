@@ -160,6 +160,7 @@ const fetchSeoSetting = (): void => {
         .then((response: AxiosResponse) => {
 
             if (!response.data.data) {
+                pageDescription = '';
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
                         if(block.data.text){
@@ -187,6 +188,7 @@ const fetchSocialSeoSetting = (): void => {
             console.log(response);
 
             if (!response.data.data) {
+                pageDescription = '';
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
                         const text = block.data.text.replace(/(<([^>]+)>)/gi, '');
