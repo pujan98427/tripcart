@@ -13,6 +13,7 @@
 
     @livewireStyles
     @vite('resources/scss/app.scss')
+    @vite('resources/js/livewire.js')
     @stack('styles')
 
 </head>
@@ -25,6 +26,7 @@
 
     @livewireScripts
 </div>
+
 @stack('scripts')
 
 </body>
