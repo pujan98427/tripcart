@@ -17,7 +17,7 @@
         border: 0;
     }
 
-    }
+    
 
     .noUi-horizontal .noUi-handle {
         top: -9px;
@@ -27,7 +27,11 @@
     .noUi-connects {
         height: var(--range-height);
     }
-
+    .noUi-horizontal .noUi-tooltip{
+        top:120% !important;
+        bottom: unset !important;
+        position: relative !important;
+    }
     .noUi-connect {
         background: var(--primary-color, #2A85FF);
         border-radius: var(--range-radius);
@@ -97,16 +101,9 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
+                                 >
                                 <div class="mt-4">
                                     <div class="durationSlider" wire:ignore></div>
-
-                                    <div class=" flex gap-1 items-center justify-between mt-3">
-                                        {{--
-                                        <x-input />
-
-                                        <x-input /> --}}
-                                    </div>
 
                                 </div>
                             </div>
@@ -121,18 +118,17 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                 style="max-height: max-content;">
-                                <div class="mt-4">
-                                    <div class="min-h-[50px]">
-                                        <div class="priceSlider" wire:ignore></div>
+                                >
+                                <div class="mt-4" >
+                                    <div class="">
+                                        <div  class="priceSlider" wire:ignore ></div>
                                     </div>
 
-                                    <div class="flex gap-1 items-center justify-between mt-3">
-                                        {{--
-                                        <x-input /> --}}
-                                        {{--
-                                        <x-input /> --}}
-                                    </div>
+                                    {{-- <div class=" flex gap-1 items-center justify-between mt-3">
+                                        <span class="pricesliderValue1"></span>
+                                        <span class="pricesliderValue2"></span>
+                                       
+                                    </div> --}}
                                 </div>
                             </div>
 
@@ -377,6 +373,7 @@
 
                                                             {{--
                                                             <x-input /> --}}
+                                                         
                                                         </div>
 
                                                     </div>
@@ -595,7 +592,7 @@
                                                         id="carouselExampleCaptions{{$trip->id}}"
                                                         class="relative "
                                                         data-te-carousel-init
-                                                        data-te-ride="false">
+                                                        data-te-ride="carousel">
 
                                                         <!--Carousel indicators-->
                                                         @if ($trip->galleries->count() >1)
@@ -916,9 +913,14 @@
                 }
             });
             priceSlider.noUiSlider.on('set', setFilterPrices);
-
+          
+          
+           
         });
 
+       
+
+      
         function setFilterPrices(values, handle, unencoded, tap, positions, noUiSlider) {
             Livewire.dispatch('set-filter-prices', {
                 filterPrices: values
