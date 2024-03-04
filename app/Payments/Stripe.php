@@ -64,7 +64,7 @@ class Stripe extends Payment
 
             return $session->url;
         } catch (Exception $exception) {
-            return 404;
+            abort(404);
         }
     }
 

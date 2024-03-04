@@ -7,6 +7,7 @@ use App\Http\Resources\SeoResource;
 use App\Models\Seo;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 
 class SeoController extends Controller
 {
@@ -19,13 +20,13 @@ class SeoController extends Controller
     public function update(SeoRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        if(!$validatedData){
+        if (!$validatedData) {
             return ApiResponse::error([], 'SEO not updated');
         }
 
         Seo::updateOrCreate([
-          'user_id' => auth()->id(),
-            ],[
+            'user_id' => auth()->id(),
+        ], [
             'trip' => $request->trip,
             'destination' => $request->destination,
             'activity' => $request->activity,
@@ -36,6 +37,8 @@ class SeoController extends Controller
             'is_post_schema_enabled' => $request->is_post_schema_enabled ? 1 : 0,
             'is_faq_schema_enabled' => $request->is_faq_schema_enabled ? 1 : 0,
         ]);
+
+        Cache::forget(auth()->user()->agency->domain . '__default_navigation');
 
         return ApiResponse::created("Updated successfully", 200);
     }

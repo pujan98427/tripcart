@@ -107,13 +107,13 @@ class TripFrontController extends Controller
                     'seoTwitter'=>$seoTwitterData
                 ]);
             } else {
-                return 404;
+                abort(404);
             }
             // } else {
-            //     return 404;
+            //     abort(404);
             // }
         } else {
-            return 404;
+            abort(404);
         }
     }
 

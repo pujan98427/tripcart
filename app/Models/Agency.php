@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class Agency extends Model
 {
@@ -59,24 +60,26 @@ class Agency extends Model
 
         $linkService = new AgencyNavigationLinksService($this->domain);
 
-        return [
-            [
-                'name' => 'Home',
-                'link' => '/',
-                'links' => []
-            ], [
-                'name' => 'Trips',
-                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->trip),
-                'links' => []
-            ], [
-                'name' => 'Destinations',
-                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->destination),
-                'links' => []
-            ], [
-                'name' => 'Activities',
-                'link' => $linkService->urlPath($this->useAgencyHomePage($this->domain) . '/' . $seo->activity),
-                'links' => []
-            ]
-        ];
+        return Cache::remember($this->domain . '__default_navigation', config('travel-sass.cache_timing'), function () use ($linkService, $seo) {
+            return [
+                [
+                    'name' => 'Home',
+                    'link' => '/',
+                    'links' => []
+                ], [
+                    'name' => 'Trips',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->trip),
+                    'links' => []
+                ], [
+                    'name' => 'Destinations',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->destination),
+                    'links' => []
+                ], [
+                    'name' => 'Activities',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->activity),
+                    'links' => []
+                ]
+            ];
+        });
     }
 }
