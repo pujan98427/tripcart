@@ -748,9 +748,6 @@ function closeSeoModal() {
                         }/${
                             formData.slug
                         }/`"
-                            :url="`https://${domain}.${redirectUrl}/${
-                            seoData.destination ?? ''
-                        }/${formData.slug}`"
                         page-type="destination"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
