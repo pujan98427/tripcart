@@ -158,7 +158,7 @@ const fetchSeoSetting = (): void => {
     axios
         .get(`/api/v1/page-seo-settings/${props.pageId}/${props.pageType}`)
         .then((response: AxiosResponse) => {
-           
+
             if (!response.data.data) {
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
@@ -185,7 +185,7 @@ const fetchSocialSeoSetting = (): void => {
         .get(`/api/v1/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`)
         .then((response: AxiosResponse) => {
             console.log(response);
-            
+
             if (!response.data.data) {
                 if (props.description && props.description.blocks) {
                     props.description.blocks.forEach(function(block) {
@@ -396,7 +396,7 @@ const generalDescriptionPercentage = computed(() => {
                                 <h3 class="text-xl text-primary-100 mt-2">
                                     {{ formData.title }}
                                 </h3>
-                           
+
                                 <p class="text-base-90 text-[0.812rem] mt-3 line-clamp-2">{{ formData.description }}</p>
                                 <div class="bg-primary-10 px-6 py-4 rounded-lg mt-6 ">
                                     <div class="flex items-center justify-between">
@@ -453,7 +453,7 @@ const generalDescriptionPercentage = computed(() => {
                                                 class="inline-block bg-[#CCD4DD] rounded-tr-sm rounded-br-sm w-8 h-1.5"></span>
                                         </span>
                                         <span
-                                        
+
                                             class="space-x-0.5 absolute top-0 left-0 inline-block  whitespace-nowrap overflow-hidden"
                                             :style="{ width: `${permalinkPercentage}%` }">
                                             <span
@@ -573,7 +573,7 @@ const generalDescriptionPercentage = computed(() => {
                                             <img v-if="props.seoSelectedImage.facebook"
                                                  :src="props.seoSelectedImage.facebook.path"
                                                  alt="" />
-                                            
+
                                         </figure>
                                         <div class=" p-6">
                                             <a v-if="props.url"
@@ -671,7 +671,7 @@ const generalDescriptionPercentage = computed(() => {
                                             <img v-if="props.seoSelectedImage.twitter"
                                                  :src="props.seoSelectedImage.twitter.path"
                                                  alt="" />
-                                            
+
                                         </figure>
                                         <div class=" p-6">
                                             <a v-if="props.url"
@@ -779,7 +779,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip>Allow search engines to index and show this page in the search results.
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -806,7 +806,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip>Prevent the page from being indexed and displayed in search results.
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -832,7 +832,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip class="max-w-[194px!important]">Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip class="max-w-[194px!important]">Prevent search engines from following links on the page
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -858,7 +858,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip>Prevents search engines from showing cached links for the page
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -884,7 +884,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip>Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip>Prevent images on this page from being indexed by search engines
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -910,7 +910,7 @@ const generalDescriptionPercentage = computed(() => {
                                         </div>
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                         <HelpToolSvg />
-                                        <ToolTip class="max-w-[194px!important]">Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                        <ToolTip class="max-w-[185px!important]">Prevent a snippet from being shown in the search results.
                                         </ToolTip>
                                     </span>
                                     </div>
@@ -920,7 +920,7 @@ const generalDescriptionPercentage = computed(() => {
                                     <label class="font-semibold text-lg" for="">Canonical URL
                                         <span class="inline-block text-base-50 group relative cursor-pointer">
                                     <HelpToolSvg />
-                                    <ToolTip >Enable clear navigation paths for users by setting up and customizing breadcrumb trails
+                                    <ToolTip>Add the preferred version of a webpage if you have double content.
                                     </ToolTip>
                                 </span>
                                     </label>
