@@ -98,11 +98,19 @@
         height: var(--range-height);
     }
     .noUi-horizontal .noUi-tooltip{
-        top:120% !important;
+        bottom: -43px !important;
+        border-radius: 8px;
+        padding:4px 8px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 80;
+        box-shadow: 0px 4px 6px -2px #10182808;
 
-        bottom: unset !important;
-        position: relative !important;
     }
+    .noUi-horizontal .noUi-handle-upper .noUi-tooltip{
+        left: 0px !important;
+    }
+   
     .noUi-connect {
         background: var(--primary-color, #2A85FF);
         border-radius: var(--range-radius);
@@ -128,35 +136,8 @@
         cursor: grabbing;
     }
 
-    .slider {
-        position: absolute !important;
-    }
-
-    .glider-dots {
-        user-select: none;
-    }
-
-    .glider-dot {
-        display: block;
-        cursor: pointer;
-        color: #ccc;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.5);
-        width: 12px;
-        height: 12px;
-        margin: 7px
-    }
-
-    .glider-dot:focus,
-    .glider-dot:hover {
-        background: #fff
-    }
-
-    .glider-dot.active {
-        background: #fff
-    }
     .filter-content {
-        overflow: hidden;
+        overflow-y: hidden;
         max-height: 500px !important;
         transition: max-height 0.5s ease-in-out;
         animation-iteration-count: infinite;
@@ -211,9 +192,12 @@
                                 </span>
                             </div>
                             <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
-                                 style="max-height: max-content;">
+                                 >
                                 <div class="mt-4 pl-3 pr-5">
-                                    <div class="durationSlider" wire:ignore></div>
+                                    <div class="min-h-[60px]">
+                                        <div class="durationSlider" wire:ignore></div>
+
+                                    </div>
 
                                 </div>
                             </div>
@@ -228,10 +212,10 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                            :class="activePrice ? 'hide' : ''" style="max-height: max-content;"
+                            :class="activePrice ? 'hide' : ''" 
                                  >
                                 <div class="mt-4 pl-3 pr-5">
-                                    <div class="min-h-[50px]">
+                                    <div class="min-h-[60px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
 
@@ -477,7 +461,10 @@
                                                     class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
                                                     >
                                                     <div class="mt-4 pl-3 pr-5 min-h-[50px]">
-                                                        <div class="durationSlider " wire:ignore></div>
+                                                        <div class="min-h-[60px]">
+                                                            <div class="durationSlider " wire:ignore></div>
+
+                                                        </div>
 
                                                         <div class="flex gap-1 items-center justify-between mt-3">
 
@@ -508,7 +495,7 @@
                                                     :class="activePrice ? 'hide' : ''"
                                                     >
                                                     <div class="mt-4 pl-3 pr-5">
-                                                        <div class="min-h-[50px]">
+                                                        <div class="min-h-[60px]">
                                                             <div class="priceSlider" wire:ignore></div>
 
                                                         </div>
@@ -726,20 +713,23 @@
                                                                 @endforeach
                                                             </div>
                                                         @endif
-
+                                                        {{-- overflow-hidden rounded-2xl  pt-[75%] w-full h-full  --}}
                                                         <!--Carousel items-->
                                                         <div
                                                             class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
                                                             @foreach ($trip->galleries as $image)
                                                                 <div
-                                                                    class="relative  float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                    class="relative rounded-2xl float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
                                                                     {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
                                                                     data-te-carousel-item
                                                                     style="backface-visibility: hidden">
-                                                                    <img
-                                                                        src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
-                                                                        class="rounded-2xl align-top h-full object-cover block w-full"
-                                                                        alt="..." />
+                                                                    <figure class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
+                                                                        <img
+                                                                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                            class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                            alt="..." />
+
+                                                                    </figure>
                                                                 </div>
                                                             @endforeach
                                                         </div>
