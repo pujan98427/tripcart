@@ -91,6 +91,7 @@
 
     .noUi-horizontal .noUi-handle {
         top: -9px;
+        right: -4px;
     }
 
     .noUi-horizontal,
@@ -193,7 +194,7 @@
                             </div>
                             <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
                                  >
-                                <div class="mt-4 pl-3 pr-5">
+                                <div class="mt-4 pl-5 pr-2">
                                     <div class="min-h-[60px]">
                                         <div class="durationSlider" wire:ignore></div>
 
@@ -214,7 +215,7 @@
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
                             :class="activePrice ? 'hide' : ''" 
                                  >
-                                <div class="mt-4 pl-3 pr-5">
+                                <div class="mt-4 pl-5 pr-2">
                                     <div class="min-h-[60px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
@@ -460,7 +461,7 @@
                                                 <div
                                                     class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
                                                     >
-                                                    <div class="mt-4 pl-3 pr-5 min-h-[50px]">
+                                                    <div class="mt-4 pl-5 pr-2 min-h-[50px]">
                                                         <div class="min-h-[60px]">
                                                             <div class="durationSlider " wire:ignore></div>
 
@@ -494,7 +495,7 @@
                                                     class=" overflow-hidden transition-all duration-[350ms]  filter-content  ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     :class="activePrice ? 'hide' : ''"
                                                     >
-                                                    <div class="mt-4 pl-3 pr-5">
+                                                    <div class="mt-4 pl-5 pr-2">
                                                         <div class="min-h-[60px]">
                                                             <div class="priceSlider" wire:ignore></div>
 
