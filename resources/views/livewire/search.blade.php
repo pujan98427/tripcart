@@ -91,26 +91,15 @@
 
     .noUi-horizontal .noUi-handle {
         top: -9px;
-        right: -4px;
+      
     }
 
     .noUi-horizontal,
     .noUi-connects {
         height: var(--range-height);
     }
-    .noUi-horizontal .noUi-tooltip{
-        bottom: -43px !important;
-        border-radius: 8px;
-        padding:4px 8px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        opacity: 80;
-        box-shadow: 0px 4px 6px -2px #10182808;
-
-    }
-    .noUi-horizontal .noUi-handle-upper .noUi-tooltip{
-        left: 0px !important;
-    }
+   
+   
    
     .noUi-connect {
         background: var(--primary-color, #2A85FF);
@@ -194,10 +183,16 @@
                             </div>
                             <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
                                  >
-                                <div class="mt-4 pl-5 pr-2">
-                                    <div class="min-h-[60px]">
-                                        <div class="durationSlider" wire:ignore></div>
-
+                                <div class="mt-4 ">
+                                    <div class="">
+                                        <div class="pr-[18px] pl-[7px]">
+                                            <div class="durationSlider" wire:ignore></div>
+                                        </div>
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                            <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
+                                            <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
+    
+                                        </div>
                                     </div>
 
                                 </div>
@@ -215,16 +210,15 @@
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
                             :class="activePrice ? 'hide' : ''" 
                                  >
-                                <div class="mt-4 pl-5 pr-2">
-                                    <div class="min-h-[60px]">
+                                <div class="mt-4 ">
+                                    <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
+                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                        <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                        <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
-                                    {{-- <div class=" flex gap-1 items-center justify-between mt-3">
-                                        <span class="pricesliderValue1"></span>
-                                        <span class="pricesliderValue2"></span>
-
-                                    </div> --}}
+                                    </div>
                                 </div>
                             </div>
 
@@ -461,20 +455,17 @@
                                                 <div
                                                     class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
                                                     >
-                                                    <div class="mt-4 pl-5 pr-2 min-h-[50px]">
-                                                        <div class="min-h-[60px]">
-                                                            <div class="durationSlider " wire:ignore></div>
+                                                    <div class="mt-4  ">
+                                                        <div class="">
+                                                            <div class="pr-[18px] pl-[7px]">
+                                                                <div class="durationSlider" wire:ignore></div>
 
-                                                        </div>
-
-                                                        <div class="flex gap-1 items-center justify-between mt-3">
-
-                                                            {{--
-                                                            <x-input /> --}}
-
-                                                            {{--
-                                                            <x-input /> --}}
-
+                                                            </div>
+                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                                <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
+                                                                <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
+                        
+                                                            </div>
                                                         </div>
 
                                                     </div>
@@ -495,18 +486,13 @@
                                                     class=" overflow-hidden transition-all duration-[350ms]  filter-content  ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     :class="activePrice ? 'hide' : ''"
                                                     >
-                                                    <div class="mt-4 pl-5 pr-2">
-                                                        <div class="min-h-[60px]">
+                                                    <div class="mt-4 ">
+                                                        <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
-
                                                         </div>
-                                                        <div class="flex gap-1 items-center justify-between mt-3">
-
-                                                            {{--
-                                                            <x-input /> --}}
-
-                                                            {{--
-                                                            <x-input /> --}}
+                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                            <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                                            <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -992,11 +978,11 @@
                 start: [0, {{ $durations->last() }}],
                 step: 1,
                 connect: true,
-                tooltips: {
-                    to: function(value) {
-                        return parseInt(value);
-                    }
-                },
+                // tooltips: {
+                //     to: function(value) {
+                //         return parseInt(value);
+                //     }
+                // },
                 range: {
                     'min': 0,
                     'max': {{ $durations->last() }}
@@ -1019,11 +1005,11 @@
                 start: [0, {{ $maxPrice }}],
                 step: 50,
                 connect: true,
-                tooltips: {
-                    to: function(value) {
-                        return parseInt(value);
-                    }
-                },
+                // tooltips: {
+                //     to: function(value) {
+                //         return parseInt(value);
+                //     }
+                // },
                 range: {
                     'min': 0,
                     'max': {{ $maxPrice }}
