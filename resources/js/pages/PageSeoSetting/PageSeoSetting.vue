@@ -441,45 +441,6 @@ const generalDescriptionPercentage = computed(() => {
                                 </div>
                                 <div class="bg-primary-10 px-6 py-4 rounded-lg mt-4 ">
                                     <div class="flex items-center justify-between">
-                                        <label class="font-medium text-sm" for="">Permalink</label>
-                                        <div class="flex items-center">
-                                            <span class="text-base-70  text-sm font-medium">{{ generalPermalinkCount }} / 75</span>
-                                            <span class="inline-block ml-4 relative overflow-hidden">
-                                        <span class="space-x-0.5 w-[168px]">
-                                            <span
-                                                class="inline-block bg-[#CCD4DD] rounded-tl-sm whitespace-nowrap rounded-bl-sm w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#CCD4DD]  w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#CCD4DD]  w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#CCD4DD]  w-8 h-1.5"></span>
-                                            <span
-                                                class="inline-block bg-[#CCD4DD] rounded-tr-sm rounded-br-sm w-8 h-1.5"></span>
-                                        </span>
-                                        <span
-
-                                            class="space-x-0.5 absolute top-0 left-0 inline-block  whitespace-nowrap overflow-hidden"
-                                            :style="{ width: `${permalinkPercentage}%` }">
-                                            <span
-                                                class="inline-block bg-[#E33D2B] rounded-tl-sm rounded-bl-sm w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#E33D2B]  w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#E33D2B]  w-8 h-1.5"></span>
-                                            <span class="inline-block bg-[#E33D2B]  w-8 h-1.5"></span>
-                                            <span
-                                                class="inline-block bg-[#E33D2B] rounded-tr-sm rounded-br-sm w-8 h-1.5"></span>
-                                        </span>
-                                    </span>
-                                        </div>
-                                    </div>
-                                    <Input
-                                        :value="props.slug" class="text-base-50 mt-1.5" readonly
-                                        type="text" />
-                                    <p class="text-base-70 mt-1.5 text-[0.812rem]">This is the unique URL of this page,
-                                        displayed
-                                        below the
-                                        post
-                                        title in the search results.</p>
-                                </div>
-                                <div class="bg-primary-10 px-6 py-4 rounded-lg mt-4 ">
-                                    <div class="flex items-center justify-between">
                                         <label class="font-medium text-sm" for="">Description</label>
                                         <div class="flex items-center">
                                             <span
