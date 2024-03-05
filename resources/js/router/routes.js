@@ -89,6 +89,15 @@ let routes = [
         },
     },
     {
+        path: "/editor",
+        name: "editor",
+        component: importPageFromDir("Editor", "Index"),
+        meta: {
+            title: "Editor",
+            auth: true,
+        },
+    },
+    {
         path: "/integration",
         name: "payment-gateways",
         component: importPageFromDir("PaymentGateway", "Index"),

@@ -173,14 +173,14 @@ export default [
             title: 'Currency',
         },
     },
-    {
-        path: '/trip/activities',
-        name: 'activities-view',
-        component: importFromTrips('Activities'),
-        meta: {
-            title: 'Activities',
-        },
-    },
+    // {
+    //     path: '/trip/activities',
+    //     name: 'activities-view',
+    //     component: importFromTrips('Activities'),
+    //     meta: {
+    //         title: 'Activities',
+    //     },
+    // },
     {
         path: '/trip/settings/price-categories',
         name: 'trip-pricing-category',
