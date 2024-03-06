@@ -30,7 +30,6 @@ import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
                     <EditorAside />
                 </div>
             </aside>
-            <EditorAside />
             <section class="pl-[353px]">
                 <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">
