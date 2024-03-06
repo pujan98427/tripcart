@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\AgencyNavigationLinksService;
+use App\Services\Navigations\ShowService as NavigationShowService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -50,16 +51,33 @@ class Agency extends Model
             ->oldestOfMany();
     }
 
-    public function navigationMenuProvider(): array|Collection
+    public function navigationMenuProvider(): array | Collection
     {
+        $linkService = new AgencyNavigationLinksService($this->domain);
+
         if ($this->defaultOfManyMenu) {
-            return $this->defaultOfManyMenu->menu_items;
+            /**
+             * * Cache will be cleared
+             * ? 1. SEO settings updated => [SeoController::class, 'update']:43
+             * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
+             */
+            return Cache::remember($this->domain . '__default_of_many_menu', config('travel-sass.cache_timing'), function () use ($linkService) {
+                $slugService = new NavigationShowService($this->defaultOfManyMenu->menus);
+
+                return $slugService->flatten()
+                    ->group()
+                    ->slugify()
+                    ->menuForFrontend($linkService, $this->useAgencyHomePage('', $this));
+            });
         }
 
         $seo = Seo::where('user_id', $this->user_id)->first();
 
-        $linkService = new AgencyNavigationLinksService($this->domain);
-
+        /**
+         * * Cache will be cleared
+         * ? 1. SEO settings updated => [SeoController::class, 'update']:42
+         * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:128
+         */
         return Cache::remember($this->domain . '__default_navigation', config('travel-sass.cache_timing'), function () use ($linkService, $seo) {
             return [
                 [
