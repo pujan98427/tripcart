@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AgencyNavigation extends Model
 {
@@ -16,8 +17,7 @@ class AgencyNavigation extends Model
         'agency_id',
         'slug',
         'title',
-        'preview_items',
-        'menu_items'
+        'preview_items'
     ];
 
     protected $casts = [
@@ -27,6 +27,11 @@ class AgencyNavigation extends Model
     public function agency(): BelongsTo
     {
         return $this->belongsTo(Agency::class);
+    }
+
+    public function menus(): HasMany
+    {
+        return $this->hasMany(AgencyNavigationMenu::class);
     }
 
     public function defaultMenuItems(): array
