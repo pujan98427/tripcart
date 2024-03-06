@@ -157,7 +157,9 @@ class Search extends Component
             ->groupBy('duration_value_day')
             ->get()
             ->pluck('duration_value_day');
-
+        if ($this->durations->isEmpty()) {
+            $this->durations = collect([5]);
+        }
         $this->activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
 
         $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
@@ -175,7 +177,7 @@ class Search extends Component
             ->first();
 
         $this->minPrice = $prices->minPrice;
-        $this->maxPrice = $prices->maxPrice;
+        $this->maxPrice = $prices->maxPrice?:100;
     }
 
     private function setDefaultTitle(): void
