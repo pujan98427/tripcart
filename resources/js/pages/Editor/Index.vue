@@ -6,6 +6,7 @@ import PopularPackage from './component/PopularPackage.vue';
 import Destination from './component/Destination.vue';
 import TourPackages from './component/TourPackages.vue';
 import Activity from './component/Activity.vue';
+import TripGallery from './component/TripGallery.vue';
 
 </script>
 <template>
@@ -22,7 +23,7 @@ import Activity from './component/Activity.vue';
                     <Destination />
                     <TourPackages />
                      <Activity />
-                  
+                     <TripGallery />
                 </div>
              
             </section>
