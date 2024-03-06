@@ -657,6 +657,15 @@ option[disabled]:not([value="null"]) {
     // height: 44px;
     @apply shadow-1;
 }
+.no-border .vs__dropdown-toggle {
+    border:0 !important;
+    box-shadow: none;
+}
+.no-border .vs__dropdown-toggle .vs__search:focus ,
+.no-border .vs__search {
+    padding:4px 0 !important;
+    box-shadow: none;
+}
 
 .vs__search,
 .vs__dropdown-toggle .vs__search:focus {

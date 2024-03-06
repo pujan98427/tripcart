@@ -128,7 +128,7 @@
 
     .filter-content {
         overflow-y: hidden;
-        max-height: 500px !important;
+        max-height: 1500px !important;
         transition: max-height 0.5s ease-in-out;
         animation-iteration-count: infinite;
         animation-direction: alternate;
