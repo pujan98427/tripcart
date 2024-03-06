@@ -90,7 +90,7 @@
                             </div>
                             <div
                                 class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                                <a href="{{ $site_url . '/' . $destination['slug'] . '/' }}"
+                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
                                     class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View
                                     All Tours</a>
                             </div>
@@ -135,7 +135,7 @@
                                         {{ $destination['trips_count'] }} tours
                                     </p>
                                 @endif
-                                <a href="{{ $site_url . '/' . $destination['slug'] . '/' }}"
+                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
                                     class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all mt-4  bg-gradient-custom">View
                                     All Tours</a>
                             </div>
@@ -144,15 +144,9 @@
                 </div>
             @endforeach
         </div>
-
-
-
-
     </div>
     <div class="md:mt-16 mt-6 text-center">
         <div class="loader w-20 text-primary-100 mx-auto"></div>
         <div class="loader-text mx-auto mt-5"></div>
-
-
     </div>
 @endsection

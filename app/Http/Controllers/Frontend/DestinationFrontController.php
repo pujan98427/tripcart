@@ -15,9 +15,12 @@ use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
 use App\Models\DifficultyLevel;
+use App\Traits\AgencyHomePage;
 
 class DestinationFrontController extends Controller
 {
+    use AgencyHomePage;
+
     public function index(Request $request, $domain, $destination_url)
     {
         $domain = $domain;
@@ -29,14 +32,23 @@ class DestinationFrontController extends Controller
         ])->where('domain', $domain)->first();
 
         $seo = $agency->user->seo;
-        $url = env('HOSTING_DOMAIN_URL');
-        $site_url = "https://$domain.$url/$destination_url";
+
+        $homeUrl = $this->useAgencyHomePage('', $agency);
+
         if ($destination_url === $seo->destination) {
             $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+
             $breadcrumbs = [
-                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => null, 'label' => 'Destinations'],
+                [
+                    'url' => $homeUrl,
+                    'label' => $seo->homepage_label ?: 'Home'
+                ],
+                [
+                    'url' => null,
+                    'label' => 'Destinations'
+                ],
             ];
+
             $destination_cache_name = "destinations_list_" . $agency->user->slug;
             if (Cache::get($destination_cache_name)) {
                 $destinations = Cache::get($destination_cache_name);
@@ -45,7 +57,7 @@ class DestinationFrontController extends Controller
                     'destinations' => $destinations,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url,
+                    'prefixUrl' => $homeUrl . '/' . $seo->destination,
                     'navigations' => $agency->navigationMenuProvider()
                 ]);
             } else {
@@ -79,7 +91,7 @@ class DestinationFrontController extends Controller
                     'destinations' => $formatted_destinations->resolve(),
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url,
+                    'prefixUrl' => $homeUrl . '/' . $seo->destination,
                     'navigations' => $agency->navigationMenuProvider()
                 ]);
             }
