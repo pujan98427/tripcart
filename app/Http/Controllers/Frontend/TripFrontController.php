@@ -20,7 +20,13 @@ class TripFrontController extends Controller
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
-        $agency = Agency::with('defaultOfManyMenu')->where('domain', $domain)->first();
+
+        $agency = Agency::with([
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $domain)->first();
+
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         $url = env('HOSTING_DOMAIN_URL');
@@ -51,8 +57,8 @@ class TripFrontController extends Controller
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
                 $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
                 $seoData = $seoData ? (new PageSeoSettingResource($seoData))->resolve() : null;
-                $seoFbData = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
-                $seoTwitterData = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
+                $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
+                $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = "https://$domain.$url";
                 $breadcrumbs = [
@@ -102,9 +108,9 @@ class TripFrontController extends Controller
                     'dates' => $trip['dates'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
-                    'seoData'=>$seoData,
-                    'seoFacebook'=>$seoFbData,
-                    'seoTwitter'=>$seoTwitterData
+                    'seoData' => $seoData,
+                    'seoFacebook' => $seoFbData,
+                    'seoTwitter' => $seoTwitterData
                 ]);
             } else {
                 abort(404);

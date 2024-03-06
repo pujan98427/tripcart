@@ -36,9 +36,9 @@ class Search extends Component
     public $minPrice = null;
     public $maxPrice = null;
     //seo variables
-    public $seoData=null;
-    public $seoFacebook=null;
-    public $seoTwitter=null;
+    public $seoData = null;
+    public $seoFacebook = null;
+    public $seoTwitter = null;
 
     public $parentFilterDestinations = [];
     public $filterDestinations = [];
@@ -69,7 +69,12 @@ class Search extends Component
             $this->account = Route::current()->parameter('account');
         }
 
-        $agency = Agency::with('user', 'user.Seo', 'defaultOfManyMenu')->where('domain', $this->account)->first();
+        $agency = Agency::with([
+            'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $this->account)->first();
+
         $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;
 
@@ -103,8 +108,8 @@ class Search extends Component
             $seoFbData = $destination->seoSocialSetting()->whereType('facebook')->first();
             $seoTwitterData = $destination->seoSocialSetting()->whereType('twitter')->first();
             $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
-            $this->seoFacebook = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
-            $this->seoTwitter = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
+            $this->seoFacebook = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
+            $this->seoTwitter = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
         }
 
         if (!empty($this->activitySlug)) {
@@ -126,8 +131,8 @@ class Search extends Component
             $seoFbData = $activity->seoSocialSetting()->whereType('facebook')->first();
             $seoTwitterData = $activity->seoSocialSetting()->whereType('twitter')->first();
             $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
-            $this->seoFacebook = $seoFbData?(new FrontPageSocialSeoSettingResource($seoFbData))->resolve():null;
-            $this->seoTwitter = $seoTwitterData?(new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve():null;
+            $this->seoFacebook = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
+            $this->seoTwitter = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
         }
 
 

@@ -21,7 +21,13 @@ class DestinationFrontController extends Controller
     public function index(Request $request, $domain, $destination_url)
     {
         $domain = $domain;
-        $agency = Agency::with('defaultOfManyMenu')->where('domain', $domain)->first();
+
+        $agency = Agency::with([
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $domain)->first();
+
         $seo = $agency->user->seo;
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$destination_url";

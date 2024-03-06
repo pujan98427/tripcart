@@ -13,7 +13,13 @@ class HomeController extends Controller
     {
         $domain = $request->route('account');
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
-        if ($subdomain = Agency::with('defaultOfManyMenu')->whereDomain($domain)->first()) {
+        $subdomain = Agency::with([
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $domain)->first();
+
+        if ($subdomain) {
             $navigations = $subdomain->navigationMenuProvider();
             return view('organization.home', compact('domain', 'navigations'));
         } else {
