@@ -4,6 +4,7 @@ namespace App\Services\Navigations;
 
 use App\Models\Agency;
 use App\Models\AgencyNavigation;
+use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -65,9 +66,11 @@ class ShowService
      *
      * @return ShowService
      */
-    public function slugify(): ShowService
+    public function slugify(int $userId): ShowService
     {
-        $seo = auth()->user()->seo;
+
+        $seo = Seo::where('user_id', $userId)
+            ->first();
 
         foreach ($this->grouped as $type => $group) {
             if ($type === Agency::class) {
@@ -85,11 +88,13 @@ class ShowService
                         ];
                     });
 
+                $seoTripSlug = $seo ? $seo->trip : 'trip';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip . '/' . $trips[$id];
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug . '/' . $trips[$id];
                     } else {
-                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip;
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug;
                     }
                 }
             }
@@ -105,11 +110,13 @@ class ShowService
                         ];
                     });
 
+                $seoDestinationSlug = $seo ? $seo->destination : 'destination';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination . '/' . $destinations[$id];
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug . '/' . $destinations[$id];
                     } else {
-                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination;
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug;
                     }
                 }
             }
@@ -125,11 +132,13 @@ class ShowService
                         ];
                     });
 
+                $seoActivitySlug = $seo ? $seo->activity : 'activity';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity . '/' . $activities[$id];
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug . '/' . $activities[$id];
                     } else {
-                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity;
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug;
                     }
                 }
             }
