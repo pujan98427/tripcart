@@ -4,6 +4,8 @@ namespace App\Services\Navigations;
 
 use App\Models\Agency;
 use App\Models\AgencyNavigation;
+use App\Models\AgencyNavigationMenu;
+use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -65,9 +67,11 @@ class ShowService
      *
      * @return ShowService
      */
-    public function slugify(): ShowService
+    public function slugify(int $userId): ShowService
     {
-        $seo = auth()->user()->seo;
+
+        $seo = Seo::where('user_id', $userId)
+            ->first();
 
         foreach ($this->grouped as $type => $group) {
             if ($type === Agency::class) {
@@ -85,11 +89,13 @@ class ShowService
                         ];
                     });
 
+                $seoTripSlug = $seo ? $seo->trip : 'trip';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip . '/' . $trips[$id];
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug . '/' . $trips[$id];
                     } else {
-                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip;
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug;
                     }
                 }
             }
@@ -105,11 +111,13 @@ class ShowService
                         ];
                     });
 
+                $seoDestinationSlug = $seo ? $seo->destination : 'destination';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination . '/' . $destinations[$id];
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug . '/' . $destinations[$id];
                     } else {
-                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination;
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug;
                     }
                 }
             }
@@ -125,12 +133,20 @@ class ShowService
                         ];
                     });
 
+                $seoActivitySlug = $seo ? $seo->activity : 'activity';
+
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity . '/' . $activities[$id];
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug . '/' . $activities[$id];
                     } else {
-                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity;
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug;
                     }
+                }
+            }
+
+            if ($type === 'App\Models\AwayLink') {
+                foreach ($group as $g) {
+                    $this->slugged[md5('App\Models\AwayLink' . '-' . $g['resource_id'])] = $g['resource_id'];
                 }
             }
         }
@@ -181,17 +197,17 @@ class ShowService
             $navigations[] = [
                 'name' => $menu->name,
                 'gid' => $menu->general_id,
-                'link' => $linkService->urlPath($homePath . $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)]),
+                'link' => $this->linkProvider($menu, $linkService, $homePath),
                 'links' => $menu->submenus->map(function ($secondMenu) use ($linkService, $homePath) {
                     return [
                         'name' => $secondMenu->name,
                         'gid' => $secondMenu->general_id,
-                        'link' => $linkService->urlPath($homePath . $this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)]),
+                        'link' => $this->linkProvider($secondMenu, $linkService, $homePath),
                         'links' => $secondMenu->submenus->map(function ($lastMenu) use ($linkService, $homePath) {
                             return [
                                 'name' => $lastMenu->name,
                                 'gid' => $lastMenu->general_id,
-                                'link' => $linkService->urlPath($homePath . $this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)]),
+                                'link' => $this->linkProvider($lastMenu, $linkService, $homePath),
                                 'links' => []
                             ];
                         })
@@ -211,5 +227,14 @@ class ShowService
     public function get()
     {
         return $this->grouped;
+    }
+
+    private function linkProvider(AgencyNavigationMenu $menu, AgencyNavigationLinksService $linkService, string $homePath): string
+    {
+        if ($menu->resource_type === 'App\Models\AwayLink') {
+            return $menu->resource_id;
+        }
+
+        return $linkService->urlPath($homePath . $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)]);
     }
 }

@@ -1,12 +1,21 @@
 @extends('layouts.master')
+
 @section('title')
     Checkout
 @endsection
+
 @section('content')
-<div class=" ">
+
+@inject('navigations', 'App\Services\Navigations\InjectNavigation')
+@php
+    $menus = $navigations->menus();
+@endphp
+<div>
+    @if (count($menus))
     <div class="border-b border-base-30">
-        {{-- @livewire('header', ['navigations' => $navigations]) --}}
+        @livewire('header', ['navigations' => $menus])
     </div>
+    @endif
     <div class="">
         <div class=" py-16 mx-auto text-center bg-cover bg-center" style="background-image:url(/images/background.png)" >
             <div class="max-w-[532px] mx-auto px-5">

@@ -66,7 +66,7 @@ class Agency extends Model
 
                 return $slugService->flatten()
                     ->group()
-                    ->slugify()
+                    ->slugify($this->user_id)
                     ->menuForFrontend($linkService, $this->useAgencyHomePage('', $this));
             });
         }
