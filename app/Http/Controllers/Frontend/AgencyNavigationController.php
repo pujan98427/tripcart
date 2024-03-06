@@ -63,7 +63,7 @@ class AgencyNavigationController extends Controller
 
         $showService = new NavigationShowService($menu->menus);
 
-        $slugs = $showService->flatten()->group()->slugify()->generate();
+        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
 
         return response()->json([
             'name' => $menu->title,
