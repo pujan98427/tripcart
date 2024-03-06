@@ -1,0 +1,126 @@
+<?php
+
+namespace App\Services\Navigations;
+
+use App\Models\Agency;
+use App\Models\AgencyNavigationMenu;
+use App\Models\Trip;
+use App\Models\TripActivity;
+use App\Models\TripDestination;
+
+class StoreService
+{
+    public function __construct(
+        public int $navId,
+        public array $items
+    ) {
+    }
+
+    public function store()
+    {
+        foreach ($this->items as $item) {
+            $hasChildren = $this->itemHasChildren($item);
+            $paths = $this->explodeGid($item['gid']);
+            $isCollection = count($paths) < 3;
+
+            $menu = AgencyNavigationMenu::create(
+                array_merge(
+                    [
+                        'agency_navigation_id' => $this->navId,
+                        'parent_id' => null,
+                        'name' => $item['name'],
+                        'general_id' => $item['gid'],
+                        'has_children' => $hasChildren > 0,
+                        'is_collection' => $isCollection
+                    ],
+                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                )
+            );
+
+            if ($hasChildren) {
+                foreach ($item['links'] as $secondMenu) {
+                    $hasChildren = $this->itemHasChildren($secondMenu);
+                    $paths = $this->explodeGid($secondMenu['gid']);
+                    $isCollection = count($paths) < 3;
+
+                    $secondMenuLink = AgencyNavigationMenu::create(
+                        array_merge(
+                            [
+                                'agency_navigation_id' => $this->navId,
+                                'parent_id' => $menu->id,
+                                'name' => $secondMenu['name'],
+                                'general_id' => $secondMenu['gid'],
+                                'has_children' => $hasChildren > 0,
+                                'is_collection' => $isCollection
+                            ],
+                            $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                        )
+                    );
+
+                    if ($hasChildren) {
+                        foreach ($secondMenu['links'] as $lastMenu) {
+                            $hasChildren = $this->itemHasChildren($lastMenu);
+                            $paths = $this->explodeGid($lastMenu['gid']);
+                            $isCollection = count($paths) < 3;
+
+                            AgencyNavigationMenu::create(
+                                array_merge(
+                                    [
+                                        'agency_navigation_id' => $this->navId,
+                                        'parent_id' => $secondMenuLink->id,
+                                        'name' => $lastMenu['name'],
+                                        'general_id' => $lastMenu['gid'],
+                                        'has_children' => $hasChildren > 0,
+                                        'is_collection' => $isCollection
+                                    ],
+                                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                                )
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private function itemHasChildren(array $item): int
+    {
+        return count($item['links']);
+    }
+
+    private function explodeGid(string $gid): array
+    {
+        return explode('/', $gid);
+    }
+
+    private function resourceProvider(string $type, ?string $id = null): array
+    {
+        if ('home' === $type) {
+            return [
+                'resource_type' => Agency::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('trip' === $type) {
+            return [
+                'resource_type' => Trip::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('activity' === $type) {
+            return [
+                'resource_type' => TripActivity::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('destination' === $type) {
+            return [
+                'resource_type' => TripDestination::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+    }
+}
