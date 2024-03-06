@@ -141,6 +141,7 @@ class AgencyNavigationController extends Controller
         }
 
         $nav->menus()->delete();
+        $nav->delete();
 
         Cache::forget($agency->domain . '__default_of_many_menu');
 
