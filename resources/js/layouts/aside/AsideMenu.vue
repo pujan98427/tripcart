@@ -124,9 +124,9 @@ const model = shallowRef([
                 icon: AppearanceSvg,
             },
             {
-                label: "checkout",
+                label: "Editor",
                 icon: AppearanceSvg,
-                to: "/checkout",
+                to: "/editor",
             },
             {
                 label: "Media",

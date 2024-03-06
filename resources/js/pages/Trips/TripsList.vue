@@ -35,6 +35,8 @@ const fetchTripList = (): void => {
     axios
         .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
+            console.log(response.data);
+            
             trips.value = response.data;
             loading.value = false;
         })
