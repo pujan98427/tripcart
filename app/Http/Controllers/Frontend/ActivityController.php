@@ -32,7 +32,8 @@ class ActivityController extends Controller
                     'activities' => $activities,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url
+                    'site_url' => $site_url,
+                    'navigations' => $agency->navigationMenuProvider()
                 ]
             );
         } else {
@@ -45,7 +46,8 @@ class ActivityController extends Controller
                     'activities' => $formatted_activities->resolve(),
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url
+                    'site_url' => $site_url,
+                    'navigations' => $agency->navigationMenuProvider()
                 ]
             );
         }
