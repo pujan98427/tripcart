@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class AgencyNavigationMenu extends Model
+{
+    use HasFactory;
+
+    protected $table = 'agency_navigation_menus';
+
+    protected $fillable = [
+        'agency_navigation_id',
+        'parent_id',
+        'name',
+        'general_id',
+        'has_children',
+        'is_collection',
+        'resource_type',
+        'resource_id'
+    ];
+
+    public function navigation(): BelongsTo
+    {
+        return $this->belongsTo(AgencyNavigation::class);
+    }
+
+    public function submenus(): HasMany
+    {
+        return $this->hasMany(__CLASS__, 'parent_id');
+    }
+}
