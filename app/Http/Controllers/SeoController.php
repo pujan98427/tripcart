@@ -38,7 +38,9 @@ class SeoController extends Controller
             'is_faq_schema_enabled' => $request->is_faq_schema_enabled ? 1 : 0,
         ]);
 
-        Cache::forget(auth()->user()->agency->domain . '__default_navigation');
+        $domain = auth()->user()->agency->domain;
+        Cache::forget($domain . '__default_navigation');
+        Cache::forget($domain . '__default_of_many_menu');
 
         return ApiResponse::created("Updated successfully", 200);
     }
