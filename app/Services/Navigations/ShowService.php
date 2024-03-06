@@ -1,0 +1,215 @@
+<?php
+
+namespace App\Services\Navigations;
+
+use App\Models\Agency;
+use App\Models\AgencyNavigation;
+use App\Models\Trip;
+use App\Models\TripActivity;
+use App\Models\TripDestination;
+use App\Services\AgencyNavigationLinksService;
+use Closure;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
+
+class ShowService
+{
+    public ?SupportCollection $flattened = null;
+
+    public ?SupportCollection $grouped = null;
+
+    public array $slugged = [];
+
+
+    public function __construct(
+        public Collection $menus
+    ) {
+        $this->flattened = collect();
+        $this->grouped = collect();
+    }
+
+    /**
+     * Flatten the nested menu
+     *
+     * @return ShowService
+     */
+    public function flatten(): ShowService
+    {
+        $this->menus->each(function ($menu) {
+            $menu->submenus->each(function ($secondLevel) {
+                $secondLevel->submenus->each(function ($lastLevel) {
+                    $this->flattened->push($lastLevel->only(['resource_type', 'resource_id', 'is_collection']));
+                });
+                $this->flattened->push($secondLevel->only(['resource_type', 'resource_id', 'is_collection']));
+            });
+            $this->flattened->push($menu->only(['resource_type', 'resource_id', 'is_collection']));
+        });
+
+        return $this;
+    }
+
+    /**
+     * Group flattened menu according to resource type
+     *
+     * @return ShowService
+     */
+    public function group(): ShowService
+    {
+        $this->grouped = $this->flattened->groupBy('resource_type');
+
+        return $this;
+    }
+
+    /**
+     * Generate the slug from resource while implementing hash table
+     *
+     * @return ShowService
+     */
+    public function slugify(): ShowService
+    {
+        $seo = auth()->user()->seo;
+
+        foreach ($this->grouped as $type => $group) {
+            if ($type === Agency::class) {
+                $this->slugged[md5(Agency::class . '-' . $group[0]['resource_id'])] =  '/';
+            }
+
+            if ($type === Trip::class) {
+                $ids = $group->pluck('resource_id');
+
+                $trips = Trip::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip . '/' . $trips[$id];
+                    } else {
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seo->trip;
+                    }
+                }
+            }
+
+            if ($type === TripDestination::class) {
+                $ids = $group->pluck('resource_id');
+
+                $destinations = TripDestination::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination . '/' . $destinations[$id];
+                    } else {
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seo->destination;
+                    }
+                }
+            }
+
+            if ($type === TripActivity::class) {
+                $ids = $group->pluck('resource_id');
+
+                $activities = TripActivity::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity . '/' . $activities[$id];
+                    } else {
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seo->activity;
+                    }
+                }
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * Generate the menu using original data
+     *
+     * @return array
+     */
+    public function generate(): array
+    {
+        $navigations = [];
+
+        $this->menus->each(function ($menu) use (&$navigations) {
+            $navigations[] = [
+                'name' => $menu->name,
+                'gid' => $menu->general_id,
+                'link' => $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)],
+                'links' => $menu->submenus->map(function ($secondMenu) {
+                    return [
+                        'name' => $secondMenu->name,
+                        'gid' => $secondMenu->general_id,
+                        'link' => $this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)],
+                        'links' => $secondMenu->submenus->map(function ($lastMenu) {
+                            return [
+                                'name' => $lastMenu->name,
+                                'gid' => $lastMenu->general_id,
+                                'link' => $this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)],
+                                'links' => []
+                            ];
+                        })
+                    ];
+                }),
+            ];
+        });
+
+        return $navigations;
+    }
+
+    public function menuForFrontend(AgencyNavigationLinksService $linkService, string $homePath)
+    {
+        $navigations = [];
+
+        $this->menus->each(function ($menu) use (&$navigations, $linkService, $homePath) {
+            $navigations[] = [
+                'name' => $menu->name,
+                'gid' => $menu->general_id,
+                'link' => $linkService->urlPath($homePath . $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)]),
+                'links' => $menu->submenus->map(function ($secondMenu) use ($linkService, $homePath) {
+                    return [
+                        'name' => $secondMenu->name,
+                        'gid' => $secondMenu->general_id,
+                        'link' => $linkService->urlPath($homePath . $this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)]),
+                        'links' => $secondMenu->submenus->map(function ($lastMenu) use ($linkService, $homePath) {
+                            return [
+                                'name' => $lastMenu->name,
+                                'gid' => $lastMenu->general_id,
+                                'link' => $linkService->urlPath($homePath . $this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)]),
+                                'links' => []
+                            ];
+                        })
+                    ];
+                }),
+            ];
+        });
+
+        return $navigations;
+    }
+
+    /**
+     * Get the grouped data
+     *
+     * @return void
+     */
+    public function get()
+    {
+        return $this->grouped;
+    }
+}

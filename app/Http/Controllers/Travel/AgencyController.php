@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
-use Psy\Util\Json;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Cache;
 
 class AgencyController extends Controller
 {
@@ -62,13 +62,13 @@ class AgencyController extends Controller
             'currency' => 'string|min:1|max:7|nullable',
         ]);
 
-        if(!$validated){
+        if (!$validated) {
             return ApiResponse::error([], "Currency Not Detected");
         }
 
         $agency = Agency::where('user_id', auth()->id())->first();
 
-        if(!$agency){
+        if (!$agency) {
             return ApiResponse::error([], "User Not Found");
         }
 
@@ -83,7 +83,7 @@ class AgencyController extends Controller
     {
         $agency = Agency::where('user_id', auth()->id())->first();
 
-        if(!$agency){
+        if (!$agency) {
             return ApiResponse::error([], "User Not Found");
         }
 
@@ -94,25 +94,28 @@ class AgencyController extends Controller
     {
         $agency = auth()->user()->agency;
         return ApiResponse::success([
-            'subdomain'=>$agency->domain,
-            'has_custom_domain'=>boolval($agency->has_custom_domain),
-            'custom_domain'=>$agency->custom_domain,
-        ],'Domain information fetched');
+            'subdomain' => $agency->domain,
+            'has_custom_domain' => boolval($agency->has_custom_domain),
+            'custom_domain' => $agency->custom_domain,
+        ], 'Domain information fetched');
     }
 
     public function updateDomain(Request $request)
     {
         $agency = auth()->user()->agency;
-        $this->validate($request,[
-            'subdomain'=>"required|unique:agencies,domain,{$agency->id}",
-            'has_custom_domain'=>'boolean',
-            'custom_domain'=>'required_if:subdomain,null|nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+
+        $this->validate($request, [
+            'subdomain' => "required|unique:agencies,domain,{$agency->id}",
+            'has_custom_domain' => 'boolean',
+            'custom_domain' => 'required_if:subdomain,null|nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
         ]);
+
         $agency->update([
-            'domain'=>$request->domain && (!$request->has_custom_domain)?$request->domain:$agency->domain,
-            'has_custom_domain'=>$request->has_custom_domain,
-            'custom_domain'=>$request->has_custom_domain?$request->custom_domain:null
+            'domain' => $request->domain && (!$request->has_custom_domain) ? $request->domain : $agency->domain,
+            'has_custom_domain' => $request->has_custom_domain,
+            'custom_domain' => $request->has_custom_domain ? $request->custom_domain : null
         ]);
+
         if ($request->has_custom_domain && $request->custom_domain) {
             Notification::route('mail', config('mail.admin_email'))
                 ->notify(
@@ -121,12 +124,16 @@ class AgencyController extends Controller
                     )
                 );
         }
+
+        Cache::forget($agency->domain . '__default_navigation');
+        Cache::forget($agency->domain . '__default_of_many_menu');
+
         return ApiResponse::created('Updated successfully');
     }
 
     function checkConnection(Request $request)
     {
-        if($socket =@ fsockopen($request->url, 80, $errno, $errstr, 30)) {
+        if ($socket = @fsockopen($request->url, 80, $errno, $errstr, 30)) {
             fclose($socket);
             return ApiResponse::noContent('204');
         } else {

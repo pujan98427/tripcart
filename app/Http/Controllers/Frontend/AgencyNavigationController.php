@@ -7,10 +7,15 @@ use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
 use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
+use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use App\Services\AgencyNavigationLinksService;
 use Illuminate\Http\Request;
 use Illuminate\support\Str;
+use App\Services\Navigations\StoreService as NavigationStoreService;
+use App\Services\Navigations\ShowService as NavigationShowService;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class AgencyNavigationController extends Controller
 {
@@ -25,43 +30,74 @@ class AgencyNavigationController extends Controller
     public function store(StoreAgencyNavigationRequest $request)
     {
         try {
-            AgencyNavigation::create([
+            DB::beginTransaction();
+
+            $navigations = AgencyNavigation::create([
                 'agency_id' => auth()->user()->agency->id,
                 'title' => $request->name,
                 'slug' => Str::slug($request->name),
                 'preview_items' => implode(', ', array_column($request->items, 'name')),
-                'menu_items' => $request->items
             ]);
+
+            $navService = new NavigationStoreService($navigations->id, $request->items);
+            $navService->store();
+
+            DB::commit();
+
+            return response()->json([], 201);
         } catch (\Exception $e) {
+            DB::rollBack();
+
             return ApiResponse::error(message: 'Error while storing menu item.', statusCode: 400);
         }
-
-        return response()->json([], 201);
     }
 
     public function show(string $slug)
     {
-        $menu = AgencyNavigation::where('slug', $slug)
+        $menu = AgencyNavigation::with([
+            'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+        ])
+            ->where('slug', $slug)
             ->where('agency_id', auth()->user()->agency->id)
-            ->first(['title', 'menu_items']);
+            ->first(['title', 'id']);
 
-        return new ShowResource($menu);
+        $showService = new NavigationShowService($menu->menus);
+
+        $slugs = $showService->flatten()->group()->slugify()->generate();
+
+        return response()->json([
+            'name' => $menu->title,
+            'items' => $slugs
+        ], 200);
     }
 
     public function update(string $slug, StoreAgencyNavigationRequest $request)
     {
         try {
+            DB::beginTransaction();
+
+            $agency = auth()->user()->agency;
+
             $navigation = AgencyNavigation::where('slug', $slug)
-                ->where('agency_id', auth()->user()->agency->id)
+                ->where('agency_id', $agency->id)
                 ->first();
 
             $navigation->title = $request->name;
             $navigation->preview_items = implode(', ', array_column($request->items, 'name'));
-            $navigation->menu_items = $request->items;
             $navigation->save();
+
+            $navigation->menus()->delete();
+
+            $navService = new NavigationStoreService($navigation->id, $request->items);
+            $navService->store();
+
+            DB::commit();
+
+            Cache::forget($agency->domain . '__default_of_many_menu');
 
             return response()->json([], 204);
         } catch (\Exception $e) {
+            DB::rollBack();
             return response()->json([], 400);
         }
     }
@@ -94,15 +130,19 @@ class AgencyNavigationController extends Controller
 
     public function destroy(string $slug)
     {
-        $menu = AgencyNavigation::where('slug', $slug)
-            ->where('agency_id', auth()->user()->agency->id)
+        $agency = auth()->user()->agency;
+
+        $nav = AgencyNavigation::where('slug', $slug)
+            ->where('agency_id', $agency->id)
             ->first();
 
-        if (!$menu) {
+        if (!$nav) {
             return ApiResponse::error(message: 'Navigation menu not found', statusCode: 404);
         }
 
-        $menu->delete();
+        $nav->menus()->delete();
+
+        Cache::forget($agency->domain . '__default_of_many_menu');
 
         return response()->json([], 204);
     }

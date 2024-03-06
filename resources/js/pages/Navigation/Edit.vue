@@ -57,8 +57,8 @@ function fetchMenu(): void {
     axios
         .get(`/api/v1/navigations/${menuSlug}`)
         .then((response: AxiosResponse) => {
-            menuTitle.value = response.data.data.name;
-            menuItems.value = response.data.data.items;
+            menuTitle.value = response.data.name;
+            menuItems.value = response.data.items;
         })
         .catch((error: AxiosError) => {
             console.log(error);
