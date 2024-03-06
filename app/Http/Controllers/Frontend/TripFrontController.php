@@ -11,12 +11,15 @@ use App\Models\CustomTripInfo;
 use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\UserTripInfo;
+use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class TripFrontController extends Controller
 {
+    use AgencyHomePage;
+
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
         $domain = $request->route('account');
@@ -60,12 +63,23 @@ class TripFrontController extends Controller
                 $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
                 $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-                $home_page_url = "https://$domain.$url";
+                $home_page_url = $this->useAgencyHomePage('', $agency);
+
                 $breadcrumbs = [
-                    ['url' => "$home_page_url/", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$home_page_url/$seo->trip", 'label' => 'Trips'],
-                    ['url' => null, 'label' => "$trip->name"],
+                    [
+                        'url' => $home_page_url,
+                        'label' => $seo->homepage_label ?: 'Home'
+                    ],
+                    [
+                        'url' => $home_page_url . '/' . $seo->trip ?? 'trip',
+                        'label' => 'Trips'
+                    ],
+                    [
+                        'url' => null,
+                        'label' => "$trip->name"
+                    ]
                 ];
+
                 $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                     return [
                         'name' => $item->infoable->name,
