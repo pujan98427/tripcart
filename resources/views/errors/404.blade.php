@@ -1,12 +1,21 @@
 @extends('layouts.master')
+
 @section('title')
     Checkout
 @endsection
+
 @section('content')
-<div class=" ">
+
+@inject('navigations', 'App\Services\Navigations\InjectNavigation')
+@php
+    $menus = $navigations->menus();
+@endphp
+<div>
+    @if (count($menus))
     <div class="border-b border-base-30">
-        {{-- @livewire('header', ['navigations' => $navigations]) --}}
+        @livewire('header', ['navigations' => $menus])
     </div>
+    @endif
     <div class="">
         <div class=" py-16 mx-auto text-center bg-cover bg-center" style="background-image:url(/images/background.png)" >
             <div class="max-w-[532px] mx-auto px-5">
@@ -17,7 +26,6 @@
                 <div class="max-w-[332px] mx-auto mt-6">
                     <a href="" class="group rounded-lg  block text-white    font-medium transition-all  bg-gradient-custom px-4 py-3.5 w-full">BACK TO HOMEPAGE</a>
                 </div>
-    
             </div>
             <div class="max-w-[620px] mx-auto mt-16 px-5">
                 <form  class="relative w-full" >
