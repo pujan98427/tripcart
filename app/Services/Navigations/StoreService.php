@@ -33,7 +33,7 @@ class StoreService
                         'has_children' => $hasChildren > 0,
                         'is_collection' => $isCollection
                     ],
-                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                 )
             );
 
@@ -53,7 +53,7 @@ class StoreService
                                 'has_children' => $hasChildren > 0,
                                 'is_collection' => $isCollection
                             ],
-                            $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                            $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                         )
                     );
 
@@ -73,7 +73,7 @@ class StoreService
                                         'has_children' => $hasChildren > 0,
                                         'is_collection' => $isCollection
                                     ],
-                                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null)
+                                    $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                                 )
                             );
                         }
@@ -93,7 +93,7 @@ class StoreService
         return explode('/', $gid);
     }
 
-    private function resourceProvider(string $type, ?string $id = null): array
+    private function resourceProvider(string $type, ?string $id = null, ?string $awayLink = null): array
     {
         if ('home' === $type) {
             return [
@@ -120,6 +120,13 @@ class StoreService
             return [
                 'resource_type' => TripDestination::class,
                 'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('away' === $type) {
+            return [
+                'resource_type' => 'App\Models\AwayLink',
+                'resource_id' => $awayLink
             ];
         }
     }
