@@ -6,30 +6,39 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { createToaster } from "@/toast";
-import { onMounted, ref } from "vue";
+import {onMounted, ref, watch} from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import Pagination from "@/components/Pagination.vue";
+import { useDebounceFn } from '@vueuse/core';
 
 const toast = createToaster();
 const isLoading = ref(true);
+const debounceFn = useDebounceFn(() => {
+    fetchBookings();
+}, 500);
 
-interface BookingInterface {
-    id: string;
-    trip: string;
-    travelers?: number;
-    leader: string;
-    amount: number;
-    remaining: number;
-    date: string;
-    status: string;
-}
+const filters = ref({
+    perPage: 10,
+    page: 1,
+    search_booking: '',
+});
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
 
-const bookings = ref<Array<BookingInterface>>([]);
+const bookings = ref<Array<any>>([]);
 
 function fetchBookings(): void {
     axios
-        .get("/api/v1/bookings")
+        .get("/api/v1/bookings", {params: filters.value})
         .then((response: AxiosResponse) => {
-            bookings.value = response.data.data;
+            bookings.value = response.data;
             isLoading.value = false;
         })
         .catch((error: AxiosError) => {
@@ -38,6 +47,22 @@ function fetchBookings(): void {
 }
 
 onMounted(fetchBookings);
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+        case 'prev':
+            filters.value.page = filters.value.page - 1;
+            break;
+        case 'page':
+            filters.value.page = page_no;
+            break;
+        case 'next':
+            filters.value.page = filters.value.page + 1;
+            break;
+        default:
+            break;
+    }
+}
 </script>
 
 <template>
@@ -49,7 +74,7 @@ onMounted(fetchBookings);
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
-                        <SearchField class="max-w-[320px]" />
+                        <SearchField class="max-w-[320px]" v-model="filters.search_booking" />
                     </div>
                     <div class="mt-8" v-if="isLoading">
                         <TableLoader />
@@ -117,7 +142,7 @@ onMounted(fetchBookings);
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <template v-for="booking in bookings">
+                                <template v-for="booking in bookings.data">
                                     <tr
                                         class="rounded-2xl border-b border-light last:border-b-0"
                                     >
@@ -188,6 +213,16 @@ onMounted(fetchBookings);
                             </tbody>
                         </table>
                     </div>
+                        <Pagination
+                            v-if="
+                                bookings.meta &&
+                                bookings.meta.total > filters.perPage
+                            "
+                            :meta="bookings.meta"
+                            :class="'pb-0'"
+                            :links="bookings.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
                 </div>
             </section>
         </main>

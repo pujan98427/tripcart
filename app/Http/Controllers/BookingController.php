@@ -10,17 +10,9 @@ use App\Response\ApiResponse;
 
 class BookingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $bookings = Booking::with([
-            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
-        ])
-            ->withCount('travellers')
-            ->where('user_id', auth()->id())
-            ->get();
-
-
-        return BookingResource::collection($bookings);
+        return BookingResource::collection(Booking::filteredBookingList());
     }
 
     public function show(string $slug)

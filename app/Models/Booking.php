@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Routing\Pipeline;
 
 class Booking extends Model
 {
@@ -26,6 +27,25 @@ class Booking extends Model
     protected $casts = [
         'starts_at' => 'datetime'
     ];
+
+
+    public static function filteredBookingList()
+    {
+        $bookings = (new Booking())->getAllBookings()->where('user_id', auth()->id())->withCount('travellers');
+        return app(Pipeline::class)
+            ->send($bookings)
+            ->through([
+                \App\QueryFilters\SearchBooking::class,
+            ])
+            ->thenReturn()->paginate(request()->input('perpage', 10));
+    }
+
+    public function getAllBookings()
+    {
+        return Booking::with([
+                'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
+            ]);
+    }
 
     public function completedPayment(): HasOne
     {

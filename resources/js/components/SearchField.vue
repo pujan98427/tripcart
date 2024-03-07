@@ -9,7 +9,9 @@ const props = defineProps({
         required: false,
         default: "Search",
     },
-
+    modelValue: {
+        required: false,
+    },
 });
 
 const emits = defineEmits(["update:modelValue", "buttonClicked"]);
