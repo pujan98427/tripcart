@@ -371,6 +371,12 @@ function closeModal2() {
                 <template
                     v-for="(errors, index, position) in ImageValidationErrors"
                 >
+                <transition enter-active-class="transition ease-out duration-100"
+                            enter-from-class="transform opacity-0 scale-95"
+                            enter-to-class="transform opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75"
+                            leave-from-class="transform opacity-100 scale-100"
+                            leave-to-class="transform opacity-0 scale-95">
                     <Modal
                         v-if="ErrorModal"
                         title=""
@@ -399,6 +405,7 @@ function closeModal2() {
                             </ul>
                         </div>
                     </Modal>
+                    </transition>
                 </template>
 
                 <DeleteModal
@@ -413,6 +420,12 @@ function closeModal2() {
                     @deleteClicked="toggleDeleteModal"
                     @deleteCancelled="cancelDeleteSelected"
                 ></MultiDelete>
+                <transition enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95">
                 <Modal
                     v-if="imageModal"
                     title="Edit Image Detail"
@@ -490,6 +503,7 @@ function closeModal2() {
                         </div>
                     </form>
                 </Modal>
+                </transition>
             </section>
         </main>
     </layout>

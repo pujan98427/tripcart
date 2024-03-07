@@ -1,12 +1,36 @@
 <script setup lang="ts">
-
+import { ref } from 'vue';
 import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
 import HomeSvg from '@/svgs/HomeSvg.vue';
 import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
+import DropdownCard from '@/components/DropdownCard.vue';
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import EyeSvg from '@/svgs/EyeSvg.vue';
+import FileSvg from '@/svgs/FileSvg.vue';
+import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 
+const expandDropdown = ref<boolean>(false);
+    const counter = ref<number>(1);
+function showDropdown() {
+    if (expandDropdown.value) {
+        expandDropdown.value = false;
+        counter.value = 1;
+    } else {
+        expandDropdown.value = true;
+    }
+}
 
+function outsideClicked() {
+    if (expandDropdown.value) {
+        if (counter.value > 1) {
+            counter.value = 1;
+            expandDropdown.value = false;
+        } else {
+            counter.value++;
+        }
+    }
+}
 const pageSelector=[
     {
         label:'home page',
@@ -29,11 +53,62 @@ const pageSelector=[
             <ArrowLeftSvg />
         </button>
         <h1 class="text-sm font-medium ">Travelsaas</h1>
-        <span class="text-xs text-alert-green bg-alert-green/10 px-2 py-1 rounded-2xl">
+        <span class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative  rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green  before:rounded-full">
             Customer
         </span>
-        <span class="text-base-100">
-            <HorizontalDotSvg />
+        <span class="text-base-100 pl-2  relative">
+            <span class=" cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1 " :class="expandDropdown ? 'bg-[#EFF1F5]':''"  @click="showDropdown">
+                <HorizontalDotSvg />
+            </span>
+            <transition enter-active-class="transition ease-out duration-100"
+                enter-from-class="transform opacity-0 scale-95"
+                enter-to-class="transform opacity-100 scale-100"
+                leave-active-class="transition ease-in duration-75"
+                leave-from-class="transform opacity-100 scale-100"
+                leave-to-class="transform opacity-0 scale-95">
+                <DropdownCard
+                    v-if="expandDropdown"
+                    class="min-w-[250px] right-0"
+                    :left="true"
+                    @outside="outsideClicked"
+                >
+                    <div class="px-3 -mt-1 mb-2.5">
+                        <strong class="text-sm block font-medium">Travelsaas 2.0.3</strong>
+                    </div>
+                    <div class="border-b border-base-20"></div>
+                    <div class="mx-1.5 my-1">
+                        <router-link
+                            to="#"
+                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
+                        >
+                            <span class="inline-block mr-3.5">
+                                <EyeSvg /></span
+                            ><span>View</span>
+                        </router-link>
+                    </div>
+                    <div class="mx-1.5 my-1">
+                        <router-link
+                            to="change-password"
+                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
+                        >
+                            <span class="inline-block mr-3.5">
+                                <FileSvg /></span
+                            ><span>View Documentation</span>
+                        </router-link>
+                    </div>
+                    <div class="mx-1.5 mt-1">
+                        <router-link
+                            to="change-password"
+                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
+                        >
+                            <span class="inline-block mr-3.5">
+                                <HelpToolSvg /></span
+                            ><span>Get Support</span>
+                        </router-link>
+                    </div>
+                 
+                </DropdownCard>
+            </Transition>
         </span>
     </div>
     <div class="">
@@ -41,7 +116,7 @@ const pageSelector=[
         :options="pageSelector"
         class="w-full no-border min-w-[136px]"
         clearable
-        placeholder=""
+        placeholder="Select page"
         selectOnTab>
         <template #option="option">
           <span><component :is="option.icon" /> {{ option.label }}</span>

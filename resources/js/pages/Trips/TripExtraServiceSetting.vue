@@ -541,7 +541,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
         </form>
 
         <!--        Create Extra Service Modal   -->
-
+        <transition enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95">
         <Modal
             v-if="showCreateExtraServiceModal"
             title="Add New Extra Services"
@@ -687,149 +692,157 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </div>
             </form>
         </Modal>
+        </transition>
 
         <!--        Edit Extra Service Modal   -->
-
-        <Modal
-            v-if="showEditModal"
-            title="Edit Extra Services"
-            max-width="max-w-[1139px]"
-            @close-modal="closeModal"
-        >
-            <form @submit.prevent="updateExtraService">
-                <div class="border-t border-base-20 my-6"></div>
-                <input
-                    type="text"
-                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                    placeholder="Untitled"
-                    autofocus
-                    v-model="singleExtraService.title"
-                />
-                <div class="border-t border-base-20 mb-6 mt-3"></div>
-                <div
-                    class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                >
-                    <table class="w-full rounded-lg">
-                        <thead class="w-full">
-                            <tr class="rounded-t-2xl bg-base-10">
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                >
-                                    <span
-                                        class="align-middle inline-flex items-center gap-1"
-                                        >Title
-                                    </span>
-                                </th>
-                                <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                >
-                                    Price
-                                </th>
-
-                                <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
-                                >
-                                    Description
-                                </th>
-
-                                <th
-                                    class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
-                                >
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="w-full">
-                            <template
-                                v-for="(
-                                    service, index
-                                ) in singleExtraService.extra_service_items"
-                                :key="index"
+        <transition enter-active-class="transition ease-out duration-100"
+                            enter-from-class="transform opacity-0 scale-95"
+                            enter-to-class="transform opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75"
+                            leave-from-class="transform opacity-100 scale-100"
+                            leave-to-class="transform opacity-0 scale-95">
+                            <Modal
+                                v-if="showEditModal"
+                                title="Edit Extra Services"
+                                max-width="max-w-[1139px]"
+                                @close-modal="closeModal"
                             >
-                                <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                >
-                                    <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                <form @submit.prevent="updateExtraService">
+                                    <div class="border-t border-base-20 my-6"></div>
+                                    <input
+                                        type="text"
+                                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                                        placeholder="Untitled"
+                                        autofocus
+                                        v-model="singleExtraService.title"
+                                    />
+                                    <div class="border-t border-base-20 mb-6 mt-3"></div>
+                                    <div
+                                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                                     >
-                                        <textarea
-                                            type="text"
-                                            class="XtraTitle openInput resize-none text-sm font-medium pt-5"
-                                            placeholder="Title here"
-                                            v-model="service.title"
-                                            v-autoResize
-                                        ></textarea>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'title')
-                                            "
-                                        />
-                                    </td>
+                                        <table class="w-full rounded-lg">
+                                            <thead class="w-full">
+                                                <tr class="rounded-t-2xl bg-base-10">
+                                                    <th
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                                    >
+                                                        <span
+                                                            class="align-middle inline-flex items-center gap-1"
+                                                            >Title
+                                                        </span>
+                                                    </th>
+                                                    <th
+                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                                    >
+                                                        Price
+                                                    </th>
+                    
+                                                    <th
+                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                                    >
+                                                        Description
+                                                    </th>
+                    
+                                                    <th
+                                                        class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                                    >
+                                                        Actions
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="w-full">
+                                                <template
+                                                    v-for="(
+                                                        service, index
+                                                    ) in singleExtraService.extra_service_items"
+                                                    :key="index"
+                                                >
+                                                    <tr
+                                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                    >
+                                                        <td
+                                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                        >
+                                                            <textarea
+                                                                type="text"
+                                                                class="XtraTitle openInput resize-none text-sm font-medium pt-5"
+                                                                placeholder="Title here"
+                                                                v-model="service.title"
+                                                                v-autoResize
+                                                            ></textarea>
+                                                            <ValidationError
+                                                                :errors="
+                                                                    errorMessage(index, 'title')
+                                                                "
+                                                            />
+                                                        </td>
+                    
+                                                        <td class="px-6 py-4 text-sm">
+                                                            <input
+                                                                type="text"
+                                                                @focusout="changeEditInput(true, service.price, index)"
+                                                                @focusin="changeEditInput(false, service.price, index)"
+                                                                class="openInput text-sm font-medium"
+                                                                placeholder="250"
+                                                                v-model="service.price"
+                                                            />
+                                                            <ValidationError
+                                                                :errors="
+                                                                    errorMessage(index, 'price')
+                                                                "
+                                                            />
+                                                        </td>
+                    
+                                                        <td class="px-6 py-4 text-sm">
+                                                            <textarea
+                                                                v-model="service.description"
+                                                                class="w-full border p-2"
+                                                            ></textarea>
+                                                            <ValidationError
+                                                                :errors="
+                                                                    errorMessage(
+                                                                        index,
+                                                                        'description',
+                                                                    )
+                                                                "
+                                                            />
+                                                        </td>
+                                                        <td class="px-6 py-4">
+                                                            <span
+                                                                class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                                @click="
+                                                                    deleteEditServiceItem(index)
+                                                                "
+                                                            >
+                                                                <DeleteSvg />
+                                                                <span
+                                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                                        <span
+                                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
+                                                                        Delete
+                                                                    </span>
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <ButtonOutline
+                                        class="py-[7px] px-6 mt-6"
+                                        @click="addEditExtraService"
+                                    >
+                                        Add More Options
+                                    </ButtonOutline>
+                    
+                                    <div class="border-t border-base-20 mb-6 mt-6"></div>
+                    
+                                    <div class="flex gap-4 mt-6">
+                                        <Button type="submit" class="py-[7px] px-6"> Save</Button>
+                                    </div>
+                                </form>
+                            </Modal>
 
-                                    <td class="px-6 py-4 text-sm">
-                                        <input
-                                            type="text"
-                                            @focusout="changeEditInput(true, service.price, index)"
-                                            @focusin="changeEditInput(false, service.price, index)"
-                                            class="openInput text-sm font-medium"
-                                            placeholder="250"
-                                            v-model="service.price"
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'price')
-                                            "
-                                        />
-                                    </td>
-
-                                    <td class="px-6 py-4 text-sm">
-                                        <textarea
-                                            v-model="service.description"
-                                            class="w-full border p-2"
-                                        ></textarea>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'description',
-                                                )
-                                            "
-                                        />
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <span
-                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                            @click="
-                                                deleteEditServiceItem(index)
-                                            "
-                                        >
-                                            <DeleteSvg />
-                                            <span
-                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                    <span
-                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                    Delete
-                                                </span>
-                                        </span>
-                                    </td>
-                                </tr>
-                            </template>
-                        </tbody>
-                    </table>
-                </div>
-                <ButtonOutline
-                    class="py-[7px] px-6 mt-6"
-                    @click="addEditExtraService"
-                >
-                    Add More Options
-                </ButtonOutline>
-
-                <div class="border-t border-base-20 mb-6 mt-6"></div>
-
-                <div class="flex gap-4 mt-6">
-                    <Button type="submit" class="py-[7px] px-6"> Save</Button>
-                </div>
-            </form>
-        </Modal>
+                        </transition>
     </div>
 </template>

@@ -9,7 +9,7 @@ const tripGallery = () => {
     axios
         .get('/api/v1/trip/gallery')
         .then(response=>{
-            console.log(response.data);
+            // console.log(response.data);
         })
 }
 </script>
