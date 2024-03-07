@@ -26,7 +26,6 @@ const globalInfos = ref([
     'group-size',
     'activities',
     'difficulty',
-    'best-seasons',
 ]);
 interface TripInfoInterface {
     name?: string;

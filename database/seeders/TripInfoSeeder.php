@@ -33,12 +33,6 @@ class TripInfoSeeder extends Seeder
                 'icon' => 'person-hiking'
             ],
             [
-                'name' => 'Best Seasons',
-                'slug' => 'best-seasons',
-                'order' => 4,
-                'icon' => 'cloud-sun'
-            ],
-            [
                 'name' => 'Group Size',
                 'slug' => 'group-size',
                 'order' => 5,
@@ -49,18 +43,6 @@ class TripInfoSeeder extends Seeder
                 'slug' => 'difficulty',
                 'order' => 6,
                 'icon' => ''
-            ],
-            [
-                'name' => 'Accomodation',
-                'slug' => 'accomodation',
-                'order' => 7,
-                'icon' => 'bed'
-            ],
-            [
-                'name' => 'Transportation',
-                'slug' => 'transportation',
-                'order' => 8,
-                'icon' => 'bus'
             ],
         ];
 

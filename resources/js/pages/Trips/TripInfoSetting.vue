@@ -133,7 +133,6 @@ const globalInfos = ref([
     "group-size",
     "activities",
     "difficulty",
-    "best-seasons",
 ]);
 </script>
 <template>
