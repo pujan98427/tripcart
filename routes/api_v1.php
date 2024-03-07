@@ -15,8 +15,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -26,8 +25,7 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -170,6 +168,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
+
+    Route::get('/pages', [\App\Http\Controllers\PageComponent\PageComponentController::class, 'show']);
+    Route::post('/pages', [\App\Http\Controllers\PageComponent\PageComponentController::class, 'store']);
+    Route::delete(
+        '/pages/{pageComponent}',
+        [\App\Http\Controllers\PageComponent\PageComponentController::class, 'destroy']
+    );
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
