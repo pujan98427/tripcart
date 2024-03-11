@@ -45,7 +45,7 @@ class PageComponentService
         $pageComponents = $this->pageComponentRepository->getPageComponents($pageType, $userId);
         foreach ($pageComponents as $pageComponent) {
             $componentBuilder = $this->getComponentBuilder($pageComponent->component_type, $userId);
-            $renderedHtml .= $componentBuilder->renderPage();
+            $renderedHtml .= $componentBuilder->renderPage($pageComponent);
         }
 
         return $renderedHtml;

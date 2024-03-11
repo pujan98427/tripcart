@@ -8,6 +8,7 @@ use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\PageComponent\PageComponentController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
@@ -169,12 +170,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 
-    Route::get('/pages', [\App\Http\Controllers\PageComponent\PageComponentController::class, 'show']);
-    Route::post('/pages', [\App\Http\Controllers\PageComponent\PageComponentController::class, 'store']);
-    Route::delete(
-        '/pages/{pageComponent}',
-        [\App\Http\Controllers\PageComponent\PageComponentController::class, 'destroy']
-    );
+    Route::post('/pages', [PageComponentController::class, 'store']);
+    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

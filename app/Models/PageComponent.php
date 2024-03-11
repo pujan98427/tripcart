@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PageComponentType;
 use App\Enums\PageType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
 
@@ -26,8 +27,14 @@ class PageComponent extends Model implements Sortable
     ];
     protected $casts = [
         'page_type' => PageType::class,
-        'component_Type' => PageComponentType::class
+        'component_Type' => PageComponentType::class,
+        'configs' => 'json'
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function buildSortQuery()
     {

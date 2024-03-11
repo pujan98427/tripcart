@@ -1,10 +1,11 @@
 @section('meta')
     <link rel="canonical" href="{{ url()->current() }}" />
     @if ($seoData)
-        <meta name="robots" content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
+        <meta name="robots"
+              content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
         <meta name="title" content="{{ $seoData['title'] }}" />
         <meta name="description"
-        content="{{ $seoData['description'] }}">
+              content="{{ $seoData['description'] }}">
         <meta property="og:locale" content="en_US">
         <meta property="og:type" content="website">
     @else
@@ -15,7 +16,7 @@
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">
         <meta property="og:description"
-            content="{{ $seoFacebook['description'] }}">
+              content="{{ $seoFacebook['description'] }}">
         <meta property="og:site_name" content="{{ env('APP_NAME') }}">
         <meta property="og:image" content="{{$seoFacebook['image'] }}">
     @else
@@ -28,7 +29,7 @@
         <meta property="twitter:url" content="{{ url('/') }}">
         <meta property="twitter:title" content="{{ $seoTwitter['title'] }}">
         <meta property="twitter:description"
-            content="{{ $seoTwitter['description'] }}">
+              content="{{ $seoTwitter['description'] }}">
         <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
     @else
         <meta property="twitter:card" content="summary_large_image">
@@ -58,16 +59,16 @@
 
     .noUi-horizontal .noUi-handle {
         top: -9px;
-      
+
     }
 
     .noUi-horizontal,
     .noUi-connects {
         height: var(--range-height);
     }
-   
-   
-   
+
+
+
     .noUi-connect {
         background: var(--primary-color, #2A85FF);
         border-radius: var(--range-radius);
@@ -100,11 +101,12 @@
         animation-iteration-count: infinite;
         animation-direction: alternate;
     }
+
     .filter-content.hide {
-            max-height: 0 !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
+        max-height: 0 !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
     }
 </style>
 @endassets
@@ -158,7 +160,7 @@
                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-    
+
                                         </div>
                                     </div>
 
@@ -175,7 +177,7 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                            :class="activePrice ? 'hide' : ''" 
+                            :class="activePrice ? 'hide' : ''"
                                  >
                                 <div class="mt-4 ">
                                     <div class="pr-[18px] pl-[7px]">
@@ -193,15 +195,17 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeDestination: false }">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                 x-on:click="activeDestination = !activeDestination">
                                 <h3 class="text-lg">Destination</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDestination ? 'hide' : ''">
-                                <div class="mt-4 space-y-6 " >
+                                class="overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                :class="activeDestination ? 'hide' : ''">
+                                <div class="mt-4 space-y-6 ">
 
                                     @if (count($destinations))
                                         @foreach ($destinations as $destination)
@@ -256,14 +260,16 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeActivities: false }">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeActivities = !activeActivities">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                 x-on:click="activeActivities = !activeActivities">
                                 <h3 class="text-lg">Activities</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeActivities ? 'hide' : ''">
+                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                :class="activeActivities ? 'hide' : ''">
                                 <div class="mt-4 space-y-6">
 
                                     @php
@@ -328,14 +334,16 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeDifficulty: false }">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                 x-on:click="activeDifficulty = !activeDifficulty">
                                 <h3 class="text-lg">Difficulty Level</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
                             <div
-                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDifficulty ? 'hide' : ''">
+                                class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                :class="activeDifficulty ? 'hide' : ''">
                                 <div class="mt-4 space-y-6">
                                     @foreach ($difficultyLevels as $difficultyLevel)
                                         <div class="flex items-center justify-between">
@@ -413,7 +421,7 @@
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration"
-                                                    >
+                                                >
                                                     <h3 class="text-lg">Duration</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
@@ -431,7 +439,7 @@
                                                             <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-                        
+
                                                             </div>
                                                         </div>
 
@@ -443,7 +451,8 @@
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activePrice: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activePrice = !activePrice">
                                                     <h3 class="text-lg">Price</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
@@ -469,14 +478,16 @@
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeDestination: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activeDestination = !activeDestination">
                                                     <h3 class="text-lg">Destination</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class="overflow-hidden transition-all duration-[350ms]   filter-content ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDestination ? 'hide' : ''">
+                                                    class="overflow-hidden transition-all duration-[350ms]   filter-content ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    :class="activeDestination ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6 ">
 
                                                         @if (count($destinations))
@@ -539,14 +550,16 @@
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeActivities: false }">
                                                 <div
-                                                    class="flex items-center justify-between cursor-pointer" x-on:click="activeActivities = !activeActivities">
+                                                    class="flex items-center justify-between cursor-pointer"
+                                                    x-on:click="activeActivities = !activeActivities">
                                                     <h3 class="text-lg">Activities</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all  filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeActivities ? 'hide' : ''">
+                                                    class=" overflow-hidden transition-all  filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    :class="activeActivities ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($activities as $activity)
                                                             <div class="flex items-center justify-between">
@@ -575,14 +588,16 @@
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeDifficulty: false }">
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
+                                                    class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    x-on:click="activeDifficulty = !activeDifficulty">
                                                     <h3 class="text-lg">Difficulty Level</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDifficulty ? 'hide' : ''">
+                                                    class=" overflow-hidden transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                                    :class="activeDifficulty ? 'hide' : ''">
                                                     <div class="mt-4 space-y-6">
                                                         @foreach ($difficultyLevels as $difficultyLevel)
                                                             <div class="flex items-center justify-between">
@@ -677,7 +692,8 @@
                                                                     {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
                                                                     data-te-carousel-item
                                                                     style="backface-visibility: hidden">
-                                                                    <figure class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
+                                                                    <figure
+                                                                        class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
                                                                         <img
                                                                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                             class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
@@ -770,6 +786,7 @@
                                                     <div class="space-y-2 mt-4">
                                                         @if ($trip->destinations->count() > 0)
                                                             <x-destinations-comma-separated
+                                                                :showLabel="true"
                                                                 :destinations="$trip->destinations"
                                                                 :$seoDestinationSlug :tripId="$trip->id"
                                                                 :showMore="false"
@@ -899,17 +916,17 @@
             },
             handleFilter: function() {
                 setTimeout(() => {
-                function isFilterTab(parent, child) {
-                    let node = child.parentNode;
-                    while (node != null) {
-                        if (node === parent) {
-                            return true;
+                    function isFilterTab(parent, child) {
+                        let node = child.parentNode;
+                        while (node != null) {
+                            if (node === parent) {
+                                return true;
+                            }
+                            node = node.parentNode;
                         }
-                        node = node.parentNode;
+                        return false;
                     }
-                    return false;
-                }
-            }, 1000);
+                }, 1000);
                 // filterToggles = document.querySelectorAll('.filter-toggle');
                 // filterToggles.forEach(filterToggle => {
                 //     const filterContentWrapper = filterToggle.nextElementSibling;
@@ -985,10 +1002,7 @@
             priceSlider.noUiSlider.on('set', setFilterPrices);
 
 
-
         });
-
-
 
 
         function setFilterPrices(values, handle, unencoded, tap, positions, noUiSlider) {
