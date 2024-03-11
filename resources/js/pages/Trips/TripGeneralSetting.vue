@@ -737,7 +737,7 @@ function updateAgeRange(count: string, index: number): void {
                                 :class="
                                     generalTrip.destinations.length <= 0
                                         ? 'px-3 py-[11px]'
-                                        : 'px-1 py-[5px]'
+                                        : 'px-1 py-[3px]'
                                 "
                                 class="w-full border border-base-30 destinationInput rounded text-left customFocus"
                                 type="button"
@@ -754,7 +754,7 @@ function updateAgeRange(count: string, index: number): void {
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[3px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg

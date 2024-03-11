@@ -8,6 +8,12 @@ import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import DragSvg from '@/svgs/DragSvg.vue';
 import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
 
+const emits = defineEmits(["closeModal"]);
+
+const close = () => {
+    return emits("closeModal");
+};
+
 </script>
 
 <template>
@@ -259,7 +265,7 @@ import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
                         <DeleteSvg class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100  group-hover:visible" /> <SettingSvg />
                     </span>
                 </li>
-                <li class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group">
+                <li class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group" @click="showBlockPanel">
                     <span class="flex items-center gap-2">
                         <AddInsideCircleSvg />
                         Bottom Footer
