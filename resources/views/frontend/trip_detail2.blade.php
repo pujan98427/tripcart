@@ -126,7 +126,7 @@
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($itineraries && count($itineraries))
-                            <livewire:trip-detail-itinerary tripItineraryTitle="Trip Itinerary" :itineraries="$itineraries" />
+                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Trip Itinerary'" :itineraries="$itineraries" />
                         @endif
                     </section>
 
@@ -151,6 +151,11 @@
                     <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($faqs && count($faqs))
                             <livewire:trip-faqs :faqs="$faqs" />
+                        @endif
+                    </section>
+                    <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-20">
+                        @if ($other_info)
+                            <x-overview :content="$other_info" title=""/>
                         @endif
                     </section>
                 </div>

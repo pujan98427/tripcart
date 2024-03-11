@@ -22,6 +22,7 @@ class TripResource extends JsonResource
         return [
             'title' => $title,
             'description' => $this->description,
+            'itinerary_title'=>$this->itinerary_title,
             'itineraries' => $this->itineraries->map(function ($item) {
                 return [
                     'id' => $item->id,
@@ -56,6 +57,7 @@ class TripResource extends JsonResource
                 'iframe' => $this->map->iframe,
                 'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
+            'other_info'=>$this->other_info,
             'galleries' => $galleries,
             'slide_galleries'=>$galleries->slice(0,5),
             'dates' => $pricing?TripDateService::setDuration($this->duration_value_day, $this->duration_type)
