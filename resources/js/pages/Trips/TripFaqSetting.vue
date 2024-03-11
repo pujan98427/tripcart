@@ -78,7 +78,11 @@ function save(canEmit = true): void {
     useTrip
         .saveFaq()
         .then((response) => {
-            toast.success(response.data.message);
+            if (canEmit) {
+                toast.success(response.data.message);
+            } else {
+                toast.success("Faqs arranged successfully");
+            }
             faqError.value = [];
             if (canEmit) {
                 emits("saved", "TripOthersSetting");
