@@ -10,6 +10,7 @@ import {onMounted, ref, watch} from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import Pagination from "@/components/Pagination.vue";
 import { useDebounceFn } from '@vueuse/core';
+import EmptyCase from "@/components/EmptyCase.vue";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -83,7 +84,9 @@ function paginationData(pagination_param, page_no) {
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                         v-else
                     >
-                        <table class="w-full rounded-lg">
+                        <EmptyCase v-if="bookings.data.length < 1" title="No booking data available">
+                        </EmptyCase>
+                        <table class="w-full rounded-lg" v-else>
                             <thead class="w-full">
                                 <tr
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
