@@ -10,6 +10,7 @@ use App\Enums\PageType;
 use App\Exceptions\ClassNotFoundException;
 use App\Models\PageComponent;
 use App\Repositories\PageComponentRepository;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
@@ -49,6 +50,11 @@ class PageComponentService
         }
 
         return $renderedHtml;
+    }
+
+    public function getPageComponents(PageType $pageType): Collection
+    {
+        return $this->pageComponentRepository->getPageComponents($pageType, auth()->id());
     }
 
     /**

@@ -170,6 +170,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 
+    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
     Route::post('/pages', [PageComponentController::class, 'store']);
     Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
 });
