@@ -10,13 +10,18 @@ import TripGallery from './component/TripGallery.vue';
 import EditorAside from './component/nav/EditorAside.vue';
 import SearchField from '@/components/SearchField.vue';
 import Accordion from '@/components/Accordion.vue';
+import { useBuilderStore } from '@/store/useBuilderStore.js';
+
+const builderStore = useBuilderStore();
 
 const selectedOption = ref('blocks');
 
+
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
-    console.log(selectedOption.value);
 }
+
+
 </script>
 
 <template>
@@ -25,7 +30,7 @@ function handleTabChange(event) {
         <main class="">
             <aside
                 class="w-[320px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out">
-                <div class="pt-[77px] h-screen overflow-y-auto small-scroll">
+                <div class="pt-[77px] h-screen overflow-y-auto small-scroll" >
                     <EditorAside />
                 </div>
             </aside>
@@ -42,10 +47,20 @@ function handleTabChange(event) {
                 </div>
 
             </section>
+            <transition enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95">
             <div
-                class=" fixed top-0 border-y border-base-30  bottom-0 left-0 right-0 z-[9997] transition-all duration-300 ease-in-out">
+                class=" fixed top-0 border-y border-base-30  bottom-0 left-0 right-0 z-[9997] transition-all duration-300 ease-in-out"
+                v-if="builderStore.togglePredefineBlock"
+                >
                 <div
-                    class="overlay  absolute -z-[1] top-0 left-0 right-0 bottom-0  transition-all duration-300 ease-in-out">
+                    class="overlay  absolute -z-[1] top-0 left-0 right-0 bottom-0  transition-all duration-300 ease-in-out"
+                    @click.prevent = "builderStore.closePredefineBlock"
+                    >
                 </div>
                 <div class="relative z-0 w-[320px] ml-[321px]">
                     <div
@@ -119,6 +134,7 @@ function handleTabChange(event) {
                     </div>
                 </div>
             </div>
+            </transition>
         </main>
     </Layout>
 </template>
