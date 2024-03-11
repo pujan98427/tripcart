@@ -112,6 +112,8 @@ export const useTripStore = defineStore("useTripStore", () => {
     /**
      * FAQ
      */
+    const faqTitle = ref("FAQS");
+
     const faqs = ref([
         {
             title: "",
@@ -120,12 +122,12 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
-    function saveFaq(title = "") {
+    function saveFaq() {
         return new Promise((resolve, reject) => {
             axios
                 .post(`/api/v1/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
-                    title
+                    title: faqTitle.value,
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -304,6 +306,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         includesExcludes,
         faqs,
         map,
+        faqTitle,
         saveFaq,
         oldSlug,
         setOldSlug,

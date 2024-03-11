@@ -39,8 +39,8 @@ interface FaqSubtitle {
     type: string;
 }
 
-const faqSectionTitle = ref<string>("FAQs");
-const { faqs }: Array<FAQ | FaqSubtitle> = storeToRefs(useTrip);
+const { faqs, faqTitle }: { faqs: Array<FAQ | FaqSubtitle>; faqTitle: string } =
+    storeToRefs(useTrip);
 
 interface FAQError {
     title?: Array<string>;
@@ -69,18 +69,20 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function save(): void {
+function save(canEmit = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the trip first");
         return;
     }
 
     useTrip
-        .saveFaq(faqSectionTitle.value)
+        .saveFaq()
         .then((response) => {
             toast.success(response.data.message);
             faqError.value = [];
-            emits("saved", "TripOthersSetting");
+            if (canEmit) {
+                emits("saved", "TripOthersSetting");
+            }
         })
         .catch((error) => {
             if (error.response.status === 422) {
@@ -93,7 +95,7 @@ function save(): void {
 }
 
 function arrange(): void {
-    save();
+    save(false);
 }
 
 const dragConfig = {
@@ -117,9 +119,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
 /**
  * Update subtitle
  */
-function updateSpecificSubtitle(index: number, text: string) {
-    faqs.value[index].title = text;
-}
 
 function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
@@ -130,7 +129,7 @@ function fetchSavedFaqs(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/faqs`)
         .then((response: AxiosResponse) => {
             let savedFaqs = response.data.faqs;
-            faqSectionTitle.value = response.data.title;
+            faqTitle.value = response.data.title;
             if (savedFaqs.length) {
                 faqs.value = savedFaqs;
             }
@@ -168,11 +167,7 @@ function deleteFaq(index: number | string): void {
                     >
                 </div>
                 <div class="flex-1">
-                    <Input
-                        type="text"
-                        v-model="faqSectionTitle"
-                        class="w-full"
-                    />
+                    <Input type="text" v-model="faqTitle" class="w-full" />
                 </div>
             </div>
             <!-- field -->
