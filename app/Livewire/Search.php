@@ -36,6 +36,7 @@ class Search extends Component
     public $minPrice = null;
     public $maxPrice = null;
     //seo variables
+    public $decodedDescription = null;
     public $seoData = null;
     public $seoFacebook = null;
     public $seoTwitter = null;
@@ -104,6 +105,10 @@ class Search extends Component
             $this->title = $destination->name;
             $this->description = $destination->description;
             //seo data populate
+            if($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !=='null')
+            {
+                $this->decodedDescription = json_decode($destination->description)->blocks[0]->data->text;
+            }
             $seo_data = $destination->seoSetting;
             $seoFbData = $destination->seoSocialSetting()->whereType('facebook')->first();
             $seoTwitterData = $destination->seoSocialSetting()->whereType('twitter')->first();
@@ -127,6 +132,10 @@ class Search extends Component
             $this->title = $activity->name;
             $this->description = $activity->description;
             //seo data populate
+            if($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !=='null')
+            {
+                $this->decodedDescription = json_decode($activity->description)->blocks[0]->data->text;
+            }
             $seo_data = $activity->seoSetting;
             $seoFbData = $activity->seoSocialSetting()->whereType('facebook')->first();
             $seoTwitterData = $activity->seoSocialSetting()->whereType('twitter')->first();

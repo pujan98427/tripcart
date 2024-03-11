@@ -10,18 +10,7 @@
     @else
         <meta name="robots" content="follow index">
         <meta name="title" content="{{ $title }}">
-        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
-            @php
-                if (gettype($description) === 'object') {
-                    $decodeddescription = $description;
-                } else {
-                    $decodeddescription = json_decode($description);
-                }
-            @endphp
-            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
-                <meta name="description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
     @endif
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">
@@ -31,18 +20,7 @@
         <meta property="og:image" content="{{$seoFacebook['image'] }}">
     @else
         <meta property="og:title" content="{{ $title }}">
-        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
-            @php
-                if (gettype($description) === 'object') {
-                    $decodeddescription = $description;
-                } else {
-                    $decodeddescription = json_decode($description);
-                }
-            @endphp
-            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
-                <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
         <meta property="og:site_name" content="{{ env('APP_NAME') }}">
     @endif
     @if ($seoTwitter)
@@ -56,18 +34,7 @@
         <meta property="twitter:card" content="summary_large_image">
         <meta property="twitter:url" content="{{ url('/') }}">
         <meta property="twitter:title" content="{{ $title }}">
-        @if ($description !== "" && $description !== '""' && $description !== null && $description !=='null')
-            @php
-                if (gettype($description) === 'object') {
-                    $decodeddescription = $description;
-                } else {
-                    $decodeddescription = json_decode($description);
-                }
-            @endphp
-            @if ($decodeddescription->blocks && count($decodeddescription->blocks)> 0)
-                <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodeddescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
     @endif
 @endsection
 @assets

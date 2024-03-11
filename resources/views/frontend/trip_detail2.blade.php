@@ -14,18 +14,7 @@
     @else
         <meta name="robots" content="follow index">
         <meta name="title" content="{{ $tripTitle }}">
-        @if ($tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !=='null')
-            @php
-                if (gettype($tripDescription) === 'object') {
-                    $decodedtripDescription = $tripDescription;
-                } else {
-                    $decodedtripDescription = json_decode($tripDescription);
-                }
-            @endphp
-            @if ($decodedtripDescription->blocks && count($decodedtripDescription->blocks)> 0)
-                <meta name="description" content="{{ strip_tags(html_entity_decode($decodedtripDescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
     @endif
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">
@@ -35,18 +24,7 @@
         <meta property="og:image" content="{{$seoFacebook['image'] }}">
     @else
         <meta property="og:title" content="{{ $tripTitle }}">
-        @if ($tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !=='null')
-            @php
-                if (gettype($tripDescription) === 'object') {
-                    $decodedtripDescription = $tripDescription;
-                } else {
-                    $decodedtripDescription = json_decode($tripDescription);
-                }
-            @endphp
-            @if ($decodedtripDescription->blocks && count($decodedtripDescription->blocks)> 0)
-                <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
         <meta property="og:site_name" content="{{ env('APP_NAME') }}">
         @if ($galleries->count()>0)
             <meta property="og:image" content="{{$galleries->first()['image'] }}">
@@ -63,18 +41,7 @@
         <meta property="twitter:card" content="summary_large_image">
         <meta property="twitter:url" content="{{ url('/') }}">
         <meta property="twitter:title" content="{{ $tripTitle }}">
-        @if ($tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !=='null')
-            @php
-                if (gettype($tripDescription) === 'object') {
-                    $decodedtripDescription = $tripDescription;
-                } else {
-                    $decodedtripDescription = json_decode($tripDescription);
-                }
-            @endphp
-            @if ($decodedtripDescription->blocks && count($decodedtripDescription->blocks)> 0)
-                <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription->blocks[0]->data->text))}}">
-            @endif
-        @endif
+        <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
         @if ($galleries->count()>0)
             <meta property="twitter:image" content="{{$galleries->first()['image'] }}">
         @endif

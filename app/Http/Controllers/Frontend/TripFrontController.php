@@ -34,26 +34,6 @@ class TripFrontController extends Controller
         $currency = $agency->currency;
         $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
-            // if (Cache::has($slug)) {
-            //     $trip = Cache::get($slug);
-            //     //'breadcrumbs_enabled'
-            //     // 'breadcrumbs'
-            //     $pricing = [
-            //         'starting_price' => $trip->starting_price,
-            //         'discount_price' => $trip->discount_price,
-            //     ];
-            //     return view('frontend.trip_detail2', [
-            //         'itineraries' => $trip->itineraries,
-            //         'breadcrumbs' => $breadcrumbs,
-            //         'tripTitle' => $trip->title,
-            //         'tripInfos' => $savedInfos,
-            //         'pricing' => $pricing,
-            //         'includeExcludes' => $trip->includeExcludes,
-            //         'map' => $trip->map,
-            //         'faqs' => $trip->map,
-            //         'navigations' => $navigations
-            //     ]);
-            // } elseif ($trip = Trip::whereSlug($slug)->first()) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
                 $seoData = $trip->seoSetting;
@@ -64,7 +44,11 @@ class TripFrontController extends Controller
                 $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage('', $agency);
-
+                $decodedDescription = null;
+                if($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !=='null')
+                {
+                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
+                }
                 $breadcrumbs = [
                     [
                         'url' => $home_page_url,
@@ -108,6 +92,7 @@ class TripFrontController extends Controller
                 // Cache::put($trip->slug, $trip);
                 return view('frontend.trip_detail2', [
                     'itineraries' => $trip['itineraries'],
+                    'decodedtripDescription'=>$decodedDescription,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'tripTitle' => $trip['title'],
