@@ -120,11 +120,12 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
-    function saveFaq() {
+    function saveFaq(title = "") {
         return new Promise((resolve, reject) => {
             axios
                 .post(`/api/v1/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
+                    title
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));

@@ -33,7 +33,10 @@ class FaqController extends Controller
             ]);
         });
 
-        return $faqs;
+        return response()->json([
+            'faqs' => $faqs,
+            'title' => $trip->faqs->count() ? $trip->faqs[0]->section_title : ""
+        ], 200);
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
@@ -64,6 +67,7 @@ class FaqController extends Controller
                 'trip_id' => $trip->id,
                 'faqable_type' => Faq::class,
                 'faqable_id' => $persistedFaq->id,
+                'section_title' => $request->title,
                 'order' => $index
             ]);
             $index++;

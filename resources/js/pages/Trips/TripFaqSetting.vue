@@ -1,29 +1,29 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import Accordion from '@/components/Accordion.vue';
-import DragSvg from '@/svgs/DragSvg.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { storeToRefs } from 'pinia';
-import draggable from 'vuedraggable';
-import { useTripStore } from '@/store/useTripStore.js';
-import { createToaster } from '@/toast';
-import axios, { AxiosResponse } from 'axios';
-import { ref, onMounted } from 'vue';
-import messages from '@/lang/tripFaq.json';
-import useLocalization from '@/composables/useLocalization';
-import Editor from '@/components/Editor.vue';
-import { useRoute } from 'vue-router';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Accordion from "@/components/Accordion.vue";
+import DragSvg from "@/svgs/DragSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { storeToRefs } from "pinia";
+import draggable from "vuedraggable";
+import { useTripStore } from "@/store/useTripStore.js";
+import { createToaster } from "@/toast";
+import axios, { AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import messages from "@/lang/tripFaq.json";
+import useLocalization from "@/composables/useLocalization";
+import Editor from "@/components/Editor.vue";
+import { useRoute } from "vue-router";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
-const { t } = useLocalization('en', messages);
+const { t } = useLocalization("en", messages);
 const location = useRoute();
 
 interface FAQ {
@@ -39,6 +39,7 @@ interface FaqSubtitle {
     type: string;
 }
 
+const faqSectionTitle = ref<string>("FAQs");
 const { faqs }: Array<FAQ | FaqSubtitle> = storeToRefs(useTrip);
 
 interface FAQError {
@@ -50,43 +51,43 @@ const faqError = ref<Array<FAQError>>([]);
 
 function addNewFaq(): void {
     faqs.value.push({
-        title: '',
-        description: '',
-        type: 'faq',
+        title: "",
+        description: "",
+        type: "faq",
     });
 }
 
 function addSubtitle(): void {
     faqs.value.push({
-        title: '',
-        type: 'subtitle',
-        description: '',
+        title: "",
+        type: "subtitle",
+        description: "",
     });
 }
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 function save(): void {
     if (!useTrip.isTripSaved) {
-        toast.warning('Please save the trip first');
+        toast.warning("Please save the trip first");
         return;
     }
 
     useTrip
-        .saveFaq()
+        .saveFaq(faqSectionTitle.value)
         .then((response) => {
             toast.success(response.data.message);
             faqError.value = [];
-            emits('saved', 'TripOthersSetting');
+            emits("saved", "TripOthersSetting");
         })
         .catch((error) => {
             if (error.response.status === 422) {
-                toast.error('Please, validate your data before saving');
+                toast.error("Please, validate your data before saving");
                 faqError.value = error.response.data.errors;
             } else {
-                toast.error('Unable to save FAQ.');
+                toast.error("Unable to save FAQ.");
             }
         });
 }
@@ -97,10 +98,10 @@ function arrange(): void {
 
 const dragConfig = {
     animation: 200,
-    group: 'description',
+    group: "description",
     disabled: false,
-    ghostClass: 'ghost',
-    handle: '.faq-drag',
+    ghostClass: "ghost",
+    handle: ".faq-drag",
 };
 
 /**
@@ -124,24 +125,25 @@ function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
 }
 
-function fetchSaveFaqs(): void {
+function fetchSavedFaqs(): void {
     axios
         .get(`/api/v1/trip/${useTrip.getOldSlug}/faqs`)
         .then((response: AxiosResponse) => {
-            let savedFaqs = response.data;
+            let savedFaqs = response.data.faqs;
+            faqSectionTitle.value = response.data.title;
             if (savedFaqs.length) {
                 faqs.value = savedFaqs;
             }
         })
         .catch((error) => {
-            toast.error('Unable to load the faqs');
+            toast.error("Unable to load the faqs");
         });
 }
 
 onMounted(() => {
-    if (location.name === 'trips-edit') {
-        if (faqs.value[0].title.trim() === '') {
-            fetchSaveFaqs();
+    if (location.name === "trips-edit") {
+        if (faqs.value[0].title.trim() === "") {
+            fetchSavedFaqs();
         }
     }
 });
@@ -152,7 +154,7 @@ function deleteFaq(index: number | string): void {
 </script>
 <template>
     <div>
-        <the-section-header>{{ t('title') }}</the-section-header>
+        <the-section-header>{{ t("title") }}</the-section-header>
         <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
@@ -162,11 +164,15 @@ function deleteFaq(index: number | string): void {
                         for="email_address"
                         class="text-sm font-semibold text-base-100"
                     >
-                        {{ t('section_title') }}</label
+                        {{ t("section_title") }}</label
                     >
                 </div>
                 <div class="flex-1">
-                    <Input type="text" value="FAQs" class="w-full" />
+                    <Input
+                        type="text"
+                        v-model="faqSectionTitle"
+                        class="w-full"
+                    />
                 </div>
             </div>
             <!-- field -->
@@ -207,7 +213,7 @@ function deleteFaq(index: number | string): void {
                                                         class="text-sm font-semibold text-base-100"
                                                     >
                                                         {{
-                                                            t('question')
+                                                            t("question")
                                                         }}</label
                                                     >
                                                 </div>
@@ -241,7 +247,7 @@ function deleteFaq(index: number | string): void {
                                                         for="email_address"
                                                         class="text-sm font-semibold text-base-100"
                                                     >
-                                                        {{ t('answer') }}
+                                                        {{ t("answer") }}
                                                     </label>
                                                 </div>
                                                 <div class="flex-1">
@@ -302,7 +308,7 @@ function deleteFaq(index: number | string): void {
             <span class="inline-flex">
                 <AddSvg />
             </span>
-            {{ t('add_faq') }}
+            {{ t("add_faq") }}
         </ButtonOutline>
         <ButtonOutline
             classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm"
@@ -311,7 +317,7 @@ function deleteFaq(index: number | string): void {
             <span class="inline-flex">
                 <AddSvg />
             </span>
-            {{ t('add_subtitle') }}
+            {{ t("add_subtitle") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
         <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
@@ -320,8 +326,8 @@ function deleteFaq(index: number | string): void {
     </div>
 </template>
 <style>
-.faqEmpty:empty:before{
+.faqEmpty:empty:before {
     content: "Ask your question here...";
-    color:#DCDFEA;
+    color: #dcdfea;
 }
 </style>
