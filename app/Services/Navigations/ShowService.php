@@ -93,7 +93,7 @@ class ShowService
 
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug . '/' . $trips[$id];
+                        $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug . '/' . $this->linkResolver($trips, $id);
                     } else {
                         $this->slugged[md5(Trip::class . '-' . $id)] = '/' . $seoTripSlug;
                     }
@@ -115,7 +115,7 @@ class ShowService
 
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug . '/' . $destinations[$id];
+                        $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug . '/' . $this->linkResolver($destinations, $id);
                     } else {
                         $this->slugged[md5(TripDestination::class . '-' . $id)] = '/' . $seoDestinationSlug;
                     }
@@ -238,7 +238,7 @@ class ShowService
         return $linkService->urlPath($homePath . $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug));
     }
 
-    private function linkResolver(Collection $collect, string|int $id): string
+    private function linkResolver(Collection|SupportCollection $collect, string|int $id): string
     {
         if ($collect->contains($id)) {
             return $collect[$id];
