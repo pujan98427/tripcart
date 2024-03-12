@@ -60,7 +60,7 @@
                 <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
             @endif
             <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
-                <div class="">
+                <div class="flex-1">
                     <h1 class="text-6xl">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
@@ -129,7 +129,6 @@
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
                         <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" />
-
                     </div>
                 </div>
             </div>
