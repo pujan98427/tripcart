@@ -11,6 +11,8 @@ import EditorAside from './component/nav/EditorAside.vue';
 import SearchField from '@/components/SearchField.vue';
 import Accordion from '@/components/Accordion.vue';
 import { useBuilderStore } from '@/store/useBuilderStore.js';
+import HeroSection from './component/HeroSection.vue';
+import FeatureSection from './component/FeatureSection.vue';
 
 const builderStore = useBuilderStore();
 
@@ -30,15 +32,14 @@ function handleTabChange(event) {
         <main class="">
             <aside
                 class="w-[320px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out">
-                <div class="pt-[77px] h-screen overflow-y-auto small-scroll" >
+                <div class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll" >
                     <EditorAside />
                 </div>
             </aside>
             <section class="pl-[353px]">
                 <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h2 class="text-3xl">
-                        this is index page
-                    </h2>
+                    <HeroSection />
+                    <FeatureSection />
                     <PopularPackage />
                     <Destination />
                     <TourPackages />
