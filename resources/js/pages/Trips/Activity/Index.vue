@@ -37,8 +37,12 @@ const fetchActivities = (): void => {
     axios
         .get('/api/v1/trip/activities', { params: filters.value })
         .then((response: AxiosResponse) => {
-            activities.value = response.data;
-            totalActivities.value = response.data.meta.total;
+            if(response.data.data.length < 1){
+                filters.value.page  = filters.value.page - 1;
+            } else{
+                activities.value = response.data;
+                totalActivities.value = response.data.meta.total;
+            }
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);

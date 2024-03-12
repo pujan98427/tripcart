@@ -42,8 +42,12 @@ const fetchDestinations = (): void => {
     axios
         .get('/api/v1/trip/destinations', { params: filters.value })
         .then((response: AxiosResponse) => {
-            destinations.value = response.data;
-            totalDestinations.value = response.data.meta.total;
+            if(response.data.data.length < 1){
+                filters.value.page = filters.value.page - 1;
+            } else{
+                destinations.value = response.data;
+                totalDestinations.value = response.data.meta.total;
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
