@@ -1,15 +1,16 @@
 import { defineStore } from "pinia";
-import {  ref} from 'vue';
+
 export const useBuilderStore = defineStore("useBuilderStore", {
     state: () => ({
-        togglePredefineBlock:false
+        togglePredefineBlock: false,
+        contentBlocks: [],
     }),
     actions: {
-        openPredefineBlock(){
+        openPredefineBlock() {
             this.togglePredefineBlock = true;
         },
-        closePredefineBlock(){
+        closePredefineBlock() {
             this.togglePredefineBlock = false;
-        }
+        },
     },
-})
+});
