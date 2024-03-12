@@ -46,13 +46,13 @@ const model = shallowRef([
             {
                 label: "Destinations",
                 icon: DestinationSvg,
-                to: "/trip-destinations",
+                to: "/destinations",
                 root: false,
             },
             {
                 label: "Activities",
                 icon: ActivitiesSvg,
-                to: "/trip-activities",
+                to: "/activities",
                 root: false,
             },
         ],
