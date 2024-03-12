@@ -18,11 +18,11 @@ class TripResource extends JsonResource
     {
         $title = $this->name . '-' . $this->duration_value_day . ' ' . $this->duration_type;
         $pricing = $this->prices()->where('is_default', 1)->first();
-        $galleries = $this->getGalleryImages($this,$this->user_id);
+        $galleries = $this->getGalleryImages($this, $this->user_id);
         return [
             'title' => $title,
             'description' => $this->description,
-            'itinerary_title'=>$this->itinerary_title,
+            'itinerary_title' => $this->itinerary_title,
             'itineraries' => $this->itineraries->map(function ($item) {
                 return [
                     'id' => $item->id,
@@ -37,7 +37,7 @@ class TripResource extends JsonResource
                             'image_caption' => $gallery->caption
                         ];
                     }) : null,
-                    'images_count'=>$item->galleries->count(),
+                    'images_count' => $item->galleries->count(),
                     'accommodation' => $item->accommodation,
                     'meals' => $item->meals ? $item->meals->pluck('name') : null
                 ];
@@ -50,6 +50,7 @@ class TripResource extends JsonResource
             'includeExcludes' => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
+            'faq_section_title' => $this->faq_section_title,
             'faqs' => $this->faqFormat($this->faqs),
             'map' => $this->map ? [
                 'title' => $this->map->title,
@@ -57,15 +58,15 @@ class TripResource extends JsonResource
                 'iframe' => $this->map->iframe,
                 'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
-            'other_info'=>$this->other_info,
+            'other_info' => $this->other_info,
             'galleries' => $galleries,
-            'slide_galleries'=>$galleries->slice(0,5),
-            'dates' => $pricing?TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            'slide_galleries' => $galleries->slice(0, 5),
+            'dates' => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
                 ->queryDomain($this->user_id)
                 ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
-                ->dates($this->id):''
+                ->dates($this->id) : ''
         ];
     }
 
@@ -116,9 +117,9 @@ class TripResource extends JsonResource
         }
         return $formatted_faqs;
     }
-    public function getGalleryImages($trip,$user_id)
+    public function getGalleryImages($trip, $user_id)
     {
-        $trip_gallery = $trip->galleries->map(function ($item) use($user_id){
+        $trip_gallery = $trip->galleries->map(function ($item) use ($user_id) {
             return [
                 'id' => $item->id,
                 'image' => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
@@ -126,10 +127,11 @@ class TripResource extends JsonResource
                 'image_caption' => $item->caption
             ];
         });
-        $itinerary_gallery =collect([]);
+        $itinerary_gallery = collect([]);
         foreach ($trip->itineraries as $itinerary) {
             foreach ($itinerary->galleries as $gallery) {
-                $itinerary_gallery->push(['id' => $gallery->id,
+                $itinerary_gallery->push([
+                    'id' => $gallery->id,
                     'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
                     'image_title' => $gallery->title,
                     'image_caption' => $gallery->caption

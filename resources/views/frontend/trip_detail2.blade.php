@@ -114,10 +114,9 @@
                             <livewire:trip-map :map="$map" />
                         @endif
                     </section>
-
                     <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($faqs && count($faqs))
-                            <livewire:trip-faqs :faqs="$faqs" />
+                            <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
                         @endif
                     </section>
                     <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-20">

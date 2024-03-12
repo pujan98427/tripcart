@@ -45,8 +45,7 @@ class TripFrontController extends Controller
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage('', $agency);
                 $decodedDescription = null;
-                if($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !=='null')
-                {
+                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null') {
                     $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
                 }
                 $breadcrumbs = [
@@ -92,7 +91,7 @@ class TripFrontController extends Controller
                 // Cache::put($trip->slug, $trip);
                 return view('frontend.trip_detail2', [
                     'itineraries' => $trip['itineraries'],
-                    'decodedtripDescription'=>$decodedDescription,
+                    'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'tripTitle' => $trip['title'],
@@ -104,8 +103,9 @@ class TripFrontController extends Controller
                     'slide_galleries' => $trip['slide_galleries'],
                     'includeExcludes' => $trip['includeExcludes'],
                     'map' => $trip['map'],
+                    'faq_section_title' => $trip['faq_section_title'],
                     'faqs' => $trip['faqs'],
-                    'other_info'=>$trip['other_info'],
+                    'other_info' => $trip['other_info'],
                     'dates' => $trip['dates'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
