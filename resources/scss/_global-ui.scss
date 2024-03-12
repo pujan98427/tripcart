@@ -893,3 +893,13 @@ option[disabled]:not([value="null"]) {
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(42, 133, 255, 1)),
         linear-gradient(rgba(42, 133, 255, 1), rgba(42, 133, 255, 1));
 }
+
+@keyframes customizer-pointer {
+    from {
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+    
+}

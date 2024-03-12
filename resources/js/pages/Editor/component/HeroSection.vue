@@ -1,8 +1,31 @@
 <script  setup>
+import AddSvg from '@/svgs/AddSvg.vue';
+import CopySvg from '@/svgs/CopySvg.vue';
+import DeleteSvg from '@/svgs/DeleteSvg.vue';
+import EditSvg from '@/svgs/EditSvg.vue';
+
 </script>
 <template>
     <section class="relative">
-        <div class="absolute top-0  left-0 right-0 bottom-0"></div>
+        <div class="absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-2 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] ">
+            <ul class="h-9 absolute px-4 py-2 top-0 left-2/4 -translate-x-2/4 -translate-y-full bg-primary-100 rounded-t-lg flex gap-3">
+                <li class="text-white">
+                    <EditSvg />
+                </li>
+                <li class="text-white">
+                    <AddSvg />
+                    
+                </li>
+                <li class="text-white">
+                    <CopySvg />
+                    
+                </li>
+                <li class="text-white">
+                    <DeleteSvg />
+                    
+                </li>
+            </ul>
+        </div>
         <div class="">
             <div class="bg-cover bg-center bg-no-repeat"
                 style="background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 69.03%), url('https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62')">
