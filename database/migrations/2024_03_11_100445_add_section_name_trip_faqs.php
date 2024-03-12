@@ -11,8 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('trip_faqs', function (Blueprint $table) {
-            $table->string('section_title')->nullable()->after('faqable_id');
+        Schema::table('trips', function (Blueprint $table) {
+            $table->string('faq_section_title')->nullable()->after('user_id');
         });
     }
 
@@ -21,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('trip_faqs', function (Blueprint $table) {
-            $table->dropColumn(['section_title']);
+        Schema::table('trips', function (Blueprint $table) {
+            $table->dropColumn(['faq_section_title']);
         });
     }
 };

@@ -9,6 +9,7 @@ use App\Models\Trip;
 use App\Models\TripFaq;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
 class FaqController extends Controller
@@ -17,9 +18,10 @@ class FaqController extends Controller
     {
         $trip = Trip::with('faqs')
             ->where('slug', $slug)
+            ->where('user_id', auth()->id())
             ->where('is_active', 1)
             ->where('initial_factory', 0)
-            ->first('id');
+            ->first(['id', 'faq_section_title']);
 
         $faqs = collect();
 
@@ -35,46 +37,59 @@ class FaqController extends Controller
 
         return response()->json([
             'faqs' => $faqs,
-            'title' => $trip->faqs->count() ? $trip->faqs[0]->section_title : ""
+            'title' => $trip->faq_section_title
         ], 200);
     }
 
     public function store(string $slug, FaqRequest $request): JsonResponse
     {
-        $trip = Trip::where('slug', $slug)->first();
+        $trip = Trip::where('slug', $slug)
+            ->where('user_id', auth()->id())
+            ->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
         }
 
-        $faqs = $trip->faqs()->get();
+        try {
+            DB::beginTransaction();
 
-        $faqs->each(function ($faq) {
-            $faq->faqable_type::where('id', $faq->id)->delete();
-            $faq->delete();
-        });
+            $faqs = $trip->faqs()->get();
 
-        $index = 1;
-        foreach ($request->faqs as $faq) {
-            $persistedFaq = Faq::create([
-                'title' => $faq['title'],
-                'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),
-                'type' => $faq['type'],
-                'user_id' => auth()->id()
-            ]);
+            $faqs->each(function ($faq) {
+                $faq->faqable_type::where('id', $faq->id)->delete();
+                $faq->delete();
+            });
 
-            TripFaq::create([
-                'trip_id' => $trip->id,
-                'faqable_type' => Faq::class,
-                'faqable_id' => $persistedFaq->id,
-                'section_title' => $request->title,
-                'order' => $index
-            ]);
-            $index++;
+            $index = 1;
+            foreach ($request->faqs as $faq) {
+                $persistedFaq = Faq::create([
+                    'title' => $faq['title'],
+                    'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),
+                    'type' => $faq['type'],
+                    'user_id' => auth()->id()
+                ]);
+
+                TripFaq::create([
+                    'trip_id' => $trip->id,
+                    'faqable_type' => Faq::class,
+                    'faqable_id' => $persistedFaq->id,
+                    'order' => $index
+                ]);
+                $index++;
+            }
+
+            $trip->faq_section_title = $request->title;
+            $trip->save();
+
+            DB::commit();
+
+            return ApiResponse::created('Created successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return ApiResponse::error(message: 'Unable to save/update trip faqs.', statusCode: 400);
         }
-
-
-        return ApiResponse::created('Created successfully');
     }
 
     public function update(FaqRequest $request, TripFaq $faq): JsonResponse

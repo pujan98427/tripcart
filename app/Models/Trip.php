@@ -35,6 +35,7 @@ class Trip extends Model
         'itinerary_title',
         'buffer_time',
         'user_id',
+        'faq_section_title',
         'difficulty_level_id',
         'other_info',
         'initial_factory'

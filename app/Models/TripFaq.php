@@ -14,7 +14,6 @@ class TripFaq extends Model
         'trip_id',
         'faqable_id',
         'faqable_type',
-        'section_title',
         'order'
     ];
 
