@@ -18,6 +18,7 @@ class AgencyNavigationMenu extends Model
         'parent_id',
         'name',
         'general_id',
+        'initial_slug',
         'has_children',
         'is_collection',
         'resource_type',

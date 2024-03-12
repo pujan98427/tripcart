@@ -137,7 +137,7 @@ class ShowService
 
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug . '/' . $activities[$id];
+                        $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug . '/' . $this->linkResolver($activities, $id);
                     } else {
                         $this->slugged[md5(TripActivity::class . '-' . $id)] = '/' . $seoActivitySlug;
                     }
@@ -167,17 +167,17 @@ class ShowService
             $navigations[] = [
                 'name' => $menu->name,
                 'gid' => $menu->general_id,
-                'link' => $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)],
+                'link' => $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug),
                 'links' => $menu->submenus->map(function ($secondMenu) {
                     return [
                         'name' => $secondMenu->name,
                         'gid' => $secondMenu->general_id,
-                        'link' => $this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)],
+                        'link' => $this->nullToSlugChanger($this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)], $secondMenu->initial_slug),
                         'links' => $secondMenu->submenus->map(function ($lastMenu) {
                             return [
                                 'name' => $lastMenu->name,
                                 'gid' => $lastMenu->general_id,
-                                'link' => $this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)],
+                                'link' => $this->nullToSlugChanger($this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)], $lastMenu->initial_slug),
                                 'links' => []
                             ];
                         })
@@ -235,6 +235,26 @@ class ShowService
             return $menu->resource_id;
         }
 
-        return $linkService->urlPath($homePath . $this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)]);
+        return $linkService->urlPath($homePath . $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug));
+    }
+
+    private function linkResolver(Collection $collect, string|int $id): string
+    {
+        if ($collect->contains($id)) {
+            return $collect[$id];
+        }
+
+        return 'null';
+    }
+
+    private function nullToSlugChanger(string $path, string $uriToFeed): string
+    {
+        if (str_contains($path, 'null')) {
+            $splittedURI = explode('/', $uriToFeed);
+
+            return str_replace('null', $splittedURI[count($splittedURI) - 1], $path);
+        }
+
+        return $path;
     }
 }

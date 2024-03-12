@@ -30,6 +30,7 @@ class StoreService
                         'parent_id' => null,
                         'name' => $item['name'],
                         'general_id' => $item['gid'],
+                        'initial_slug' => $item['link'],
                         'has_children' => $hasChildren > 0,
                         'is_collection' => $isCollection
                     ],
@@ -50,6 +51,7 @@ class StoreService
                                 'parent_id' => $menu->id,
                                 'name' => $secondMenu['name'],
                                 'general_id' => $secondMenu['gid'],
+                                'initial_slug' => $secondMenu['link'],
                                 'has_children' => $hasChildren > 0,
                                 'is_collection' => $isCollection
                             ],
@@ -70,6 +72,7 @@ class StoreService
                                         'parent_id' => $secondMenuLink->id,
                                         'name' => $lastMenu['name'],
                                         'general_id' => $lastMenu['gid'],
+                                        'initial_slug' => $lastMenu['link'],
                                         'has_children' => $hasChildren > 0,
                                         'is_collection' => $isCollection
                                     ],
