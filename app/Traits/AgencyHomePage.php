@@ -7,6 +7,15 @@ use Illuminate\Support\Facades\App;
 
 trait AgencyHomePage
 {
+    /**
+     * It gives the URI of an agency's main page. It also takes into
+     * account whether to utilize a subdomain in local setup
+     * and whether to start using the custom domain.
+     *
+     * @param string $domain
+     * @param Agency|null $agency
+     * @return string
+     */
     public function useAgencyHomePage(string $domain, ?Agency $agency = null): string
     {
         if (!$agency) {
@@ -44,6 +53,15 @@ trait AgencyHomePage
         ]);
     }
 
+    /**
+     * It gives the URI of an agency's main page. It also takes into
+     * account whether to utilize a subdomain in local setup
+     * and whether to start using the custom domain.
+     *
+     * @param string $domain
+     * @param Agency|null $agency
+     * @return string
+     */
     public static function useStaticAgencyHomePage(string $domain, ?Agency $agency = null): string
     {
         $s = new static();

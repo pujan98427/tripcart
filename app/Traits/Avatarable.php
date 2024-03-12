@@ -4,6 +4,12 @@ namespace App\Traits;
 
 trait Avatarable
 {
+    /**
+     * If the user has not configured an avatar, then it returns from ui-avatars.com.
+     *
+     * @param string|null $avatar
+     * @return string
+     */
     public function avatarable(?string $avatar): string
     {
         if (!$avatar) {
