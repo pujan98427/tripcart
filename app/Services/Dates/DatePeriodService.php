@@ -10,6 +10,10 @@ use Illuminate\Support\Collection;
 class DatePeriodService extends DateService
 {
     /**
+     * Generate date range between two dates.
+     *
+     * @param string $periodSeparator - Range separation
+     * @param string $periodFormat
      * @throws \Exception
      */
     public function periods(string $periodSeparator = '1 day', string $periodFormat = 'M Y'): Collection

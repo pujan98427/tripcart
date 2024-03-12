@@ -18,6 +18,13 @@ class AgencyNavigationLinksService
     ) {
     }
 
+    /**
+     * Generate navigation links for tours.
+     *
+     * @param string $trip
+     * @param integer $userId
+     * @return array
+     */
     public function trips(string $trip, int $userId): array
     {
         $links = [
@@ -45,6 +52,13 @@ class AgencyNavigationLinksService
         return $links;
     }
 
+    /**
+     * Generate navigation links for activities.
+     *
+     * @param string $activity
+     * @param integer $userId
+     * @return array
+     */
     public function activities(string $activity, int $userId): array
     {
         $links = [
@@ -70,6 +84,13 @@ class AgencyNavigationLinksService
         return $links;
     }
 
+    /**
+     * Generate navigation links for destinations.
+     *
+     * @param string $destination
+     * @param integer $userId
+     * @return array
+     */
     public function destinations(string $destination, int $userId): array
     {
         $links = [
@@ -95,6 +116,12 @@ class AgencyNavigationLinksService
         return $links;
     }
 
+    /**
+     * Return path from the URI.
+     *
+     * @param string $url
+     * @return string
+     */
     public function urlPath(string $url): string
     {
         $parsedUrl = parse_url($url);

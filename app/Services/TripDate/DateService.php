@@ -18,6 +18,9 @@ class DateService extends RepeatDateService
     public static ?string $bufferDurationType = '';
 
     /**
+     * Returns array containing departure dates and their selectors.
+     *
+     * @param string|int $id
      * @throws \Exception
      */
     public static function dates(string|int $id)
@@ -63,6 +66,12 @@ class DateService extends RepeatDateService
         return new static;
     }
 
+    /**
+     * Query agency domain
+     *
+     * @param integer $userId
+     * @return static
+     */
     public static function queryDomain(int $userId): static
     {
         $agency = Agency::where('user_id', $userId)
@@ -87,6 +96,12 @@ class DateService extends RepeatDateService
         return new static;
     }
 
+    /**
+     * Returns sorted dates from trip departure dates.
+     *
+     * @param TripDate|Collection|null $dates
+     * @return array
+     */
     private static function expandDates(TripDate|Collection|null $dates): array
     {
         $expandedDates = collect();

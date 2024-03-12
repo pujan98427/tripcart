@@ -45,6 +45,12 @@ class Recurrence
         $this->endTo = Carbon::parse($date);
     }
 
+    /**
+     * Generate recurring dates.
+     *
+     * @param boolean $onlyNowOrFuture Flag indicating whether to exclude past dates.
+     * @return array
+     */
     public function getOccurrences(bool $onlyNowOrFuture = true): array
     {
         if ($this->frequency === DateRepeatInEnum::DAILY->value) {
@@ -66,6 +72,13 @@ class Recurrence
         return $this->occurrences;
     }
 
+    /**
+     * Generate daily occurrence.
+     *
+     * @param Carbon $date The starting date for the iteration.
+     * @param boolean $noPastDate Flag indicating whether to exclude past dates.
+     * @return void
+     */
     private function dailyDateGenerator(Carbon $date, bool $noPastDate = true): void
     {
         if ($date->lte($this->endTo)) {
@@ -81,6 +94,13 @@ class Recurrence
         }
     }
 
+    /**
+     * Generate weekly occurrence.
+     *
+     * @param Carbon $date The starting date for the iteration.
+     * @param boolean $noPastDate Flag indicating whether to exclude past dates.
+     * @return void
+     */
     private function weeklyDateGenerator(Carbon $date, bool $noPastDate): void
     {
         if ($date->lte($this->endTo)) {
@@ -100,6 +120,13 @@ class Recurrence
         }
     }
 
+    /**
+     * Generate monthly occurrence.
+     *
+     * @param Carbon $date The starting date for the iteration.
+     * @param boolean $noPastDate Flag indicating whether to exclude past dates.
+     * @return void
+     */
     private function monthlyDateGenerator(Carbon $date, bool $noPastDate): void
     {
         if ($date->lte($this->endTo)) {
@@ -137,6 +164,13 @@ class Recurrence
         }
     }
 
+    /**
+     * Generate yearly occurrence.
+     *
+     * @param Carbon $date The starting date for the iteration.
+     * @param boolean $noPastDate Flag indicating whether to exclude past dates.
+     * @return void
+     */
     private function yearlyDateGenerator(Carbon $date, bool $noPastDate): void
     {
         if ($date->lte($this->endTo)) {
