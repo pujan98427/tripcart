@@ -202,7 +202,7 @@ const isAllChecked = computed(() => {
                     <template v-else>
                         <EmptyCase
                             v-if="activities.data.length < 1"
-                            title="You don't have any Activity  yet"
+                            title="You don't have any activity  yet"
                         >
                         </EmptyCase>
                         <div

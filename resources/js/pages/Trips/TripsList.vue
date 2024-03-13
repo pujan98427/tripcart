@@ -187,7 +187,7 @@ const isAllChecked = computed(() => {
                         </div>
                         <EmptyCase
                             v-if="trips.data.length < 1"
-                            title="You haven't created any trips yet."
+                            title="You haven't created any trip yet."
                         >
                         </EmptyCase>
                         <div

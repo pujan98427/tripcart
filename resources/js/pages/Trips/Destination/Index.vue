@@ -205,7 +205,7 @@ function paginationData(pagination_param, page_no) {
                     <template v-else>
                         <EmptyCase
                             v-if="destinations.data.length < 1"
-                            title="You don't have any Destination  yet"
+                            title="You don't have any destination  yet"
                         >
                         </EmptyCase>
                         <div
