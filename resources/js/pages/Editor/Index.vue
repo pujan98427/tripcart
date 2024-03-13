@@ -2,44 +2,22 @@
 import { ref, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
-import PopularPackage from "./component/PopularPackage.vue";
-import Destination from "./component/Destination.vue";
-import TourPackages from "./component/TourPackages.vue";
-import Activity from "./component/Activity.vue";
-import TripGallery from "./component/TripGallery.vue";
 import EditorAside from "./component/nav/EditorAside.vue";
 import SearchField from "@/components/SearchField.vue";
 import Accordion from "@/components/Accordion.vue";
+import type { ContentBlocks } from "./definitions/contentBlocks.type";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-import HeroSection from "./component/HeroSection.vue";
-import FeatureSection from "./component/FeatureSection.vue";
-import { ContentBlocks } from "./definitions/contentBlocks";
-import { storeToRefs } from "pinia";
+import {
+    populateContentBlocks,
+    populateAllBlocks,
+} from "./helpers/editorInitialBocksPopulate";
 
 const builderStore = useBuilderStore();
-const { contentBlocks }: ContentBlocks = storeToRefs(builderStore);
 
-function populateContentBlocks(): void {
-    contentBlocks.value = [
-        {
-            name: "Hero Section",
-            identifier: "hero_section",
-            component: HeroSection,
-        },
-        {
-            name: "Featured Section",
-            identifier: "featured_section",
-            component: FeatureSection,
-        },
-        {
-            name: "Featured Packages",
-            identifier: "featured_packages",
-            component: PopularPackage,
-        },
-    ];
-}
-
-onMounted(populateContentBlocks);
+onMounted(() => {
+    populateAllBlocks();
+    populateContentBlocks();
+});
 
 const selectedOption = ref("blocks");
 
@@ -63,15 +41,11 @@ function handleTabChange(event) {
             </aside>
             <section class="pl-[353px]">
                 <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
-                    <!-- <Destination />
-                    <TourPackages />
-                    <Activity />
-                    <TripGallery /> -->
                     <template
-                        v-for="(block, index) in contentBlocks"
+                        v-for="(block, index) in builderStore.contentBlocks"
                         :key="index"
                     >
-                        <component :is="block.component" />
+                        <component :is="block.component" :id="block.id" />
                     </template>
                 </div>
             </section>
@@ -150,13 +124,14 @@ function handleTabChange(event) {
                                     class=""
                                 >
                                     <Accordion
-                                        v-for="i in 18"
+                                        v-for="available in builderStore.allBlocks as ContentBlocks"
+                                        :key="available.identifier"
                                         class="border-t border-base-30 px-4 py-4"
                                     >
                                         <template #AccodionTitle>
                                             <strong
                                                 class="text-sm font-semibold"
-                                                >Hero Section</strong
+                                                >{{ available.name }}</strong
                                             >
                                         </template>
 
@@ -184,7 +159,6 @@ function handleTabChange(event) {
                                     class=""
                                 >
                                     <Accordion
-                                        v-for="i in 18"
                                         class="border-t border-base-30 px-4 py-4"
                                     >
                                         <template #AccodionTitle>
@@ -211,3 +185,4 @@ function handleTabChange(event) {
         </main>
     </Layout>
 </template>
+./definitions/contentBlocks.type

@@ -145,7 +145,9 @@ function updateAgeRange(count: string): void {
                                 <DragSvg />
                             </span>
                         </span>
-                        {{ block.name }}
+                        <a :href="`#${block.id}`">
+                            {{ block.name }}
+                        </a>
                     </span>
                     <span
                         class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
@@ -153,6 +155,20 @@ function updateAgeRange(count: string): void {
                         <DeleteSvg
                             class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100 group-hover:visible"
                         />
+                        <SettingSvg />
+                    </span>
+                </li>
+                <li
+                    class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group cursor-pointer"
+                    @click.prevent="handleToggle"
+                >
+                    <span class="flex items-center gap-2">
+                        <AddInsideCircleSvg />
+                        Add Pre-designed Block
+                    </span>
+                    <span
+                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
+                    >
                         <SettingSvg />
                     </span>
                 </li>
