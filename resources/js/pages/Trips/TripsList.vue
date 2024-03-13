@@ -36,7 +36,7 @@ const fetchTripList = (): void => {
         .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
             console.log(response.data);
-            if(response.data.data.length < 1){
+            if(response.data.data.length < 1 && filters.value.page > 1){
                 filters.value.page = filters.value.page -1;
             }else{
                 trips.value = response.data;

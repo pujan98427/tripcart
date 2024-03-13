@@ -42,7 +42,7 @@ const fetchDestinations = (): void => {
     axios
         .get('/api/v1/trip/destinations', { params: filters.value })
         .then((response: AxiosResponse) => {
-            if(response.data.data.length < 1){
+            if(response.data.data.length < 1 && filters.value.page > 1){
                 filters.value.page = filters.value.page - 1;
             } else{
                 destinations.value = response.data;
