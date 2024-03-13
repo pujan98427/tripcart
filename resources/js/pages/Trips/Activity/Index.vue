@@ -37,7 +37,7 @@ const fetchActivities = (): void => {
     axios
         .get('/api/v1/trip/activities', { params: filters.value })
         .then((response: AxiosResponse) => {
-            if(response.data.data.length < 1){
+            if(response.data.data.length < 1 && filters.value.page > 1){
                 filters.value.page  = filters.value.page - 1;
             } else{
                 activities.value = response.data;
@@ -202,7 +202,7 @@ const isAllChecked = computed(() => {
                     <template v-else>
                         <EmptyCase
                             v-if="activities.data.length < 1"
-                            title="You don't have any Activity  yet"
+                            title="You don't have any activity  yet"
                         >
                         </EmptyCase>
                         <div
