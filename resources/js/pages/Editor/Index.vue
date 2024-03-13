@@ -3,7 +3,7 @@ import { ref, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/nav/EditorAside.vue";
-import SearchField from "@/components/SearchField.vue";
+
 import Accordion from "@/components/Accordion.vue";
 import type { ContentBlocks } from "./definitions/contentBlocks.type";
 import { useBuilderStore } from "@/store/useBuilderStore.js";

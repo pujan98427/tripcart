@@ -3,6 +3,7 @@ import { ref } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import HeartSvg from "@/svgs/HeartSvg.vue";
+import SearchField from "@/components/SearchField.vue";
 import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 const selectedOption = ref("library-blocks");
@@ -25,10 +26,9 @@ function handleTabChange(event) {
                     <div class="bg-white relative h-full rounded-2xl  ">
                         <!-- header -->
                         <div class="flex items-center justify-between px-6 ">
-                            <div class="">
-                                <p class="text-xl inline-flex gap-2"><img :src="'/images/travelLogo.svg'" alt="">
+                            <div class="text-xl inline-flex gap-2">
+                               <img :src="'/images/travelLogo.svg'" alt="">
                                 <h3>Template Library</h3>
-                                </p>
                             </div>
                             <div class=" rounded-lg flex ">
                                 <span class="flex-1">
@@ -50,9 +50,9 @@ function handleTabChange(event) {
                                     </label>
                                 </span>
                             </div>
-                            <button class="text-alert-red hover:opacity-70 "
+                            <button class="text-base-90 hover:text-alert-red "
                                 @click.prevent="builderStore.closePredefineBlock()">
-                                <CrossSvg />
+                                <CrossSvg class="w-4 h-4"/>
                             </button>
                         </div>
 
@@ -98,8 +98,10 @@ function handleTabChange(event) {
                                     <div class="grid grid-cols-3 gap-4">
                                         <div class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group "
                                             v-for="i in 6">
-                                            <img class="rounded-lg"
-                                                src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856" />
+                                            <div class="p-4">
+                                                <img class="rounded-lg"
+                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856" />
+                                            </div>
                                             <div
                                                 class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0  bottom-0  z-10   w-full  rounded-2xl  drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                 <div
@@ -170,8 +172,10 @@ function handleTabChange(event) {
                                     <div class="grid grid-cols-3 gap-4">
                                         <div class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group "
                                             v-for="i in 6">
-                                            <img class="rounded-lg"
-                                                src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856" />
+                                            <div class="p-4">
+                                                <img class="rounded-lg"
+                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856" />
+                                            </div>
                                             <div
                                                 class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0  bottom-0  z-10   w-full  rounded-2xl  drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                 <div
