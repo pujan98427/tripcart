@@ -71,28 +71,36 @@ const saveCurrency = () => {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <h1>Currency Setting Page</h1>
 
+                    <div class="border-t border-base-20 my-6"></div>
+
                     <div class="mt-8" v-if="!showSelect">
                         <TableLoader />
                     </div>
 
                     <form @submit.prevent="saveCurrency" v-if="showSelect">
-                        <div class="flex flex-column align-content-center mt-6">
-                            <label for="currency" class="text-sm font-semibold text-base-100 my-4 w-1/4">
-                                Select Currency
-                            </label>
-                            <v-select
-                                class="w-3/4"
-                                v-model="savedCurrency"
-                                :options="currencies"
-                                clearable
-                                selectOnTab
-                                placeholder="select currency"
-                            >
-                                <template v-slot:no-options>
-                                <span></span>
-                                </template>
-                            </v-select>
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                                <label for="currency" class="text-sm font-semibold text-base-100">
+                                    Select Currency
+                                </label>
+                            </div>
+                            <div class="w-full">
+                                <v-select
+                                    class="w-full"
+                                    v-model="savedCurrency"
+                                    :options="currencies"
+                                    clearable
+                                    selectOnTab
+                                    placeholder="select currency"
+                                >
+                                    <template v-slot:no-options>
+                                    <span></span>
+                                    </template>
+                                </v-select>
+                            </div>
                         </div>
+
+                        <div class="border-t border-base-20 my-6"></div>
 
                         <Button type="submit" classes="py-[7px] px-6 block mt-6">
                             Save
