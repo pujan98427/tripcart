@@ -129,8 +129,9 @@ function updateAgeRange(count: string): void {
             </div>
             <ul class="space-y-2 px-4 py-6">
                 <li
-                    v-for="block in builderStore.contentBlocks"
+                    v-for="(block, index) in builderStore.contentBlocks"
                     class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
+                    :key="block.id"
                 >
                     <span class="flex items-center gap-2">
                         <span class="grid place-items-center w-4 relative">
@@ -150,10 +151,11 @@ function updateAgeRange(count: string): void {
                         </a>
                     </span>
                     <span
-                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
+                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer"
                     >
                         <DeleteSvg
                             class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100 group-hover:visible"
+                            @click="builderStore.removeContentBlock(index)"
                         />
                         <SettingSvg />
                     </span>

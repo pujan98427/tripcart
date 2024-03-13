@@ -13,5 +13,10 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         closePredefineBlock() {
             this.togglePredefineBlock = false;
         },
+        removeContentBlock(index) {
+            this.contentBlocks = this.contentBlocks.filter(
+                (block, __index) => index !== __index,
+            );
+        },
     },
 });

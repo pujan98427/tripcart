@@ -185,4 +185,3 @@ function handleTabChange(event) {
         </main>
     </Layout>
 </template>
-./definitions/contentBlocks.type
