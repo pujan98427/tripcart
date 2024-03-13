@@ -3,28 +3,43 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import CopySvg from '@/svgs/CopySvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
 
 </script>
 <template>
-    <section class="relative">
-        <div class="absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-2 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] ">
-            <ul class="h-9 absolute px-4 py-2 top-0 left-2/4 -translate-x-2/4 -translate-y-full bg-primary-100 rounded-t-lg flex gap-3">
-                <li class="text-white">
-                    <EditSvg />
-                </li>
-                <li class="text-white">
-                    <AddSvg />
-                    
-                </li>
-                <li class="text-white">
-                    <CopySvg />
-                    
-                </li>
-                <li class="text-white">
-                    <DeleteSvg />
-                    
-                </li>
-            </ul>
+    <section class="relative group">
+        <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] z-[9999]">
+            <span class="bg-extraPrimary-100 py-1.5 text-sm px-3 rounded-t-lg z-[1] text-white rounded-br-lg absolute -top-10">Hero section</span>
+            <span class="w-3 h-3 inline-block absolute -left-1.5 z-[1] bg-white -top-1.5 border-[3px] border-primary-100  "></span>
+            <span class="w-3 h-3 inline-block absolute -right-1.5 -top-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
+            <span class="w-3 h-3 inline-block absolute -left-1.5 -bottom-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
+            <span class="w-3 h-3 inline-block absolute -right-1.5 -bottom-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
+            
+            <div class="h-9 absolute top-0 left-2/4 -translate-x-2/4 -translate-y-full flex gap-1">
+                <div class="px-4 py-2 text-white bg-extraPrimary-100 rounded-t-lg flex items-center gap-3">
+                    <button class="inline-block hover:opacity-80"><ArrowLeftSvg /></button>
+                </div>
+                <ul class="  px-4 py-2 text-white bg-extraPrimary-100 rounded-t-lg flex gap-3">
+                    <li class="">
+                       <button class="hover:opacity-80"><EditSvg /></button> 
+                    </li>
+                    <li class="">
+                        <button class="hover:opacity-80"> <AddSvg /> </button> 
+                        
+                    </li>
+                    <li class="">
+                        <button class="hover:opacity-80"> <CopySvg /> </button> 
+                        
+                    </li>
+                    <li class="">
+                        <button class="text-[#FF7E75] hover:opacity-80"> <DeleteSvg /> </button> 
+                        
+                    </li>
+                </ul>
+                <div class="px-4 py-2  text-white bg-extraPrimary-100 rounded-b-lg flex gap-3 rotate-180">
+                    <button class="hover:opacity-80"><ArrowLeftSvg /></button>
+                </div>
+            </div>
         </div>
         <div class="">
             <div class="bg-cover bg-center bg-no-repeat"
