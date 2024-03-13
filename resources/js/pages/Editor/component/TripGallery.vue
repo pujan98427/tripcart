@@ -19,8 +19,8 @@ const tripGallery = () => {
 }
 </script>
 <template>
-    <section class="relative group">
-        <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] z-[9999]">
+    <section class="relative group  z-[9999]">
+        <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] ">
             <span class="bg-extraPrimary-100 py-1.5 text-sm px-3 rounded-t-lg z-[1] text-white rounded-br-lg absolute -top-10">Gallery</span>
             <span class="w-3 h-3 inline-block absolute -left-1.5 z-[1] bg-white -top-1.5 border-[3px] border-primary-100  "></span>
             <span class="w-3 h-3 inline-block absolute -right-1.5 -top-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
