@@ -39,6 +39,7 @@ export function populateContentBlocks(): void {
             name: "Featured Activities",
             identifier: "featured_activities",
             component: Activity,
+            id: randomBlockIdProvider(),
         },
     ];
 }
