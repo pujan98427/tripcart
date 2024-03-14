@@ -10,11 +10,13 @@
         @yield('title') |
         {{ config('app.name') }}
     </title>
-
+   
     @livewireStyles
     @vite('resources/scss/app.scss')
+    @vite('resources/scss/frontend.scss')
+  
     @stack('styles')
-
+  
 </head>
 
 <body class="antialiased ">

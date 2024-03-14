@@ -1,0 +1,23 @@
+:root{
+    --primary-color-10: rgb(242 247 252);
+    --primary-color-20: rgb(220 234 252) ;
+    --primary-color-30: rgb(198 222 253);
+    --primary-color-40: rgb(175 209 253);
+    --primary-color-50: rgb(153 196 253);
+    --primary-color-60: rgb(131 184 254);
+    --primary-color-70: rgb(109 171 254);
+    --primary-color-80: rgb(86 158 254);
+    --primary-color-90: rgb(64 146 255);
+    --primary-color-100: rgb(42 133 255);
+}
+.bg-gradient-custom {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0), var(--primary-color-100)),
+        linear-gradient(var(--primary-color-100), var(--primary-color-100));
+}
+
+.bg-gradient-custom:hover {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.2), var(--primary-color-100)),
+        linear-gradient(var(--primary-color-100), var(--primary-color-100));
+}

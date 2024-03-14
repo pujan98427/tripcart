@@ -73,13 +73,17 @@ const saveNote = (note) => {
             <section class="pl-[298px] flex-1 h-full  relative overflow-hidden">
                 <div class="max-w-[1139px] ml-auto 2xl:mx-auto">
                     <div class="text-left shadow-3 bg-white p-8 ">
-                        <h1 class="text-48">Dashboard</h1>
-                        <h1 class="text-6xl">Dashboard</h1>
-                        <h2 class="text-5xl">Dashboard</h2>
-                        <h3 class="text-4xl">Dashboard</h3>
-                        <h4 class="text-3xl">Dashboard</h4>
-                        <h5 class="text-2xl">Dashboard</h5>
-                        <h6 class="text-xl">Dashboard</h6>
+                        <h1 class="text-48 text-primary-10 ">Dashboard</h1>
+                        <h1 class="text-6xl text-primary-20">Dashboard</h1>
+                        <h2 class="text-5xl text-primary-30">Dashboard</h2>
+                        <h3 class="text-4xl text-primary-40">Dashboard</h3>
+                        <h4 class="text-3xl text-primary-50">Dashboard</h4>
+                        <h5 class="text-2xl text-primary-60">Dashboard</h5>
+                        <h5 class="text-2xl text-primary-70">Dashboard</h5>
+                        <h6 class="text-xl text-primary-80">Dashboard</h6>
+                        <h6 class="text-xl text-primary-90">Dashboard</h6>
+                        <h6 class="text-xl text-primary-100">Dashboard</h6>
+                        
                         <Editor :note="text" @save-note="saveNote" />
                     </div>
                 </div>
