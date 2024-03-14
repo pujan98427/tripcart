@@ -19,14 +19,11 @@ onMounted(() => {
     populateAllBlocks();
     populateContentBlocks();
 });
-<<<<<<< Updated upstream
-=======
+
 const toggleCustomizer = ref(true);
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
 }
-
->>>>>>> Stashed changes
 </script>
 
 <template>
@@ -34,21 +31,43 @@ function handleCustomizer() {
         <Header />
         <main class="">
             <aside
-                class=" fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out" :class="toggleCustomizer?'w-[320px]':''">
-                <transition enter-active-class="transition ease-out duration-100" enter-from-class="transform opacity-0 scale-95"
-                enter-to-class="transform opacity-100 scale-100" leave-active-class="transition ease-in duration-75"
-                leave-from-class="transform opacity-100 scale-100" leave-to-class="transform opacity-0 scale-95">
-                <div class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll" v-if="toggleCustomizer">
-                    <EditorAside />
-                </div>
+                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                :class="toggleCustomizer ? 'w-[320px]' : ''"
+            >
+                <transition
+                    enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                >
+                    <div
+                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
+                        v-if="toggleCustomizer"
+                    >
+                        <EditorAside />
+                    </div>
                 </transition>
-                <div class="absolute right-0 translate-x-full -translate-y-2/4 top-2/4">
-                    <button class="w-11 h-11 flex items-center justify-center text-white bg-primary-100  rounded-r-lg" @click="handleCustomizer" >
+                <div
+                    class="absolute right-0 translate-x-full -translate-y-2/4 top-2/4"
+                >
+                    <button
+                        class="w-11 h-11 flex items-center justify-center text-white bg-primary-100 rounded-r-lg"
+                        @click="handleCustomizer"
+                    >
                         <SettingSvg />
                     </button>
                 </div>
             </aside>
-            <section class="" :class="toggleCustomizer?'pl-[353px]':'pl-0 transition-all ease-in-out'">
+            <section
+                class=""
+                :class="
+                    toggleCustomizer
+                        ? 'pl-[353px]'
+                        : 'pl-0 transition-all ease-in-out'
+                "
+            >
                 <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
                     <template
                         v-for="(block, index) in builderStore.contentBlocks"
