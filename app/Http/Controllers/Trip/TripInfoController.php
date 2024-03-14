@@ -37,7 +37,7 @@ class TripInfoController extends Controller
         $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
 
         if (!$trip) {
-            ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+            ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
 
         $index = 1;
@@ -103,6 +103,6 @@ class TripInfoController extends Controller
                 'value' => null,
             ]);
         }
-        return ApiResponse::successObject(new TripInfoResource($info), 'Trip Info stored', Response::HTTP_OK);
+        return ApiResponse::successObject(new TripInfoResource($info), 'Tour Info stored', Response::HTTP_OK);
     }
 }

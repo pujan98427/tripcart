@@ -24,11 +24,11 @@ const model = shallowRef([
                 root: false,
             },
             {
-                label: "Trip",
+                label: "Tour",
                 icon: TripSvg,
                 items: [
                     {
-                        label: "All Trips",
+                        label: "All Tours",
                         icon: false,
                         to: "/trips",
                     },
@@ -61,7 +61,7 @@ const model = shallowRef([
         label: "",
         items: [
             {
-                label: "Trip Settings",
+                label: "Tour Settings",
                 icon: SettingSvg,
                 items: [
                     {
