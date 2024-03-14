@@ -25,8 +25,10 @@ import CheckBox from "@/components/CheckBox.vue";
 const builderStore = useBuilderStore();
 
 const handleToggle = () => {
+    document.body.style.overflow = "hidden";
     builderStore.openPredefineBlock();
 };
+
 const expandDropdown = ref();
 
 const selectedOption = ref("layout");
