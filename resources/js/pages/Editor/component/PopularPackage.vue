@@ -3,41 +3,47 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import CopySvg from '@/svgs/CopySvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
-import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
+import ChevronRightDoubleSvg from '@/svgs/ChevronRightDoubleSvg.vue';
 </script>
 <template>
   <section class="relative group z-[9999]">
-        <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]">
-            <span class="bg-extraPrimary-100 py-1.5 text-sm px-3 rounded-t-lg z-[1] text-white rounded-br-lg absolute -top-10">Popular Package</span>
-            <span class="w-3 h-3 inline-block absolute -left-1.5 z-[1] bg-white -top-1.5 border-[3px] border-primary-100  "></span>
-            <span class="w-3 h-3 inline-block absolute -right-1.5 -top-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
-            <span class="w-3 h-3 inline-block absolute -left-1.5 -bottom-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
-            <span class="w-3 h-3 inline-block absolute -right-1.5 -bottom-1.5 z-[1] bg-white border-[3px] border-primary-100  "></span>
-            
-            <div class="h-9 absolute top-0 left-2/4 -translate-x-2/4 -translate-y-full flex gap-1">
-                <div class="px-4 py-2 text-white bg-extraPrimary-100 rounded-t-lg flex items-center gap-3">
-                    <button class="inline-block hover:opacity-80"><ArrowLeftSvg /></button>
-                </div>
-                <ul class="  px-4 py-2 text-white bg-extraPrimary-100 rounded-t-lg flex gap-3">
-                    <li class="">
+    <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] ">
+            <span class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white rounded-br absolute -top-[33px]"> section Name</span>
+            <span class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"><button class="  bg-primary rounded-full  text-white hover:text-white/80 flex items-center justify-center w-5 h-5"> <AddSvg class="w-4 h-4" /> </button> </span>
+           
+           <span class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"><button class="  bg-primary rounded-full  text-white hover:text-white/80 flex items-center justify-center w-5 h-5"> <AddSvg class="w-4 h-4" /> </button> </span>
+          
+            <div class=" absolute top-0 left-2/4 -translate-x-2/4 z-[1] ">                                                                                                                                                                                                                                                                                                                                                                                          
+                <ul class=" h-9 px-4 py-1  text-white bg-alert-yellow rounded-b-lg flex items-center gap-3">
+                   
+                    <li class="inline-flex">
+                        <button class="hover:opacity-80 rotate-180"> <ChevronRightDoubleSvg /> </button> 
+                        
+                    </li>
+                    <li class="inline-flex">
                        <button class="hover:opacity-80"><EditSvg /></button> 
                     </li>
-                    <li class="">
-                        <button class="hover:opacity-80"> <AddSvg /> </button> 
+                    <li class="inline-flex">
+                        <button class="hover:opacity-80"> <ChevronRightDoubleSvg /> </button> 
                         
                     </li>
-                    <li class="">
-                        <button class="hover:opacity-80"> <CopySvg /> </button> 
+                    
+                </ul>
+             
+            </div>
+            <div class=" absolute top-0 right-0  z-[1] ">
+               
+                <ul class="  flex  ">
+                    <li class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center">
+                        <button class=" text-white  hover:opacity-80"> <DeleteSvg /> </button> 
                         
                     </li>
-                    <li class="">
-                        <button class="text-[#FF7E75] hover:opacity-80"> <DeleteSvg /> </button> 
+                    <li class="h-9 px-4 py-1 bg-base-30 flex items-center">
+                        <button class="  hover:opacity-80"> <CopySvg /> </button> 
                         
                     </li>
                 </ul>
-                <div class="px-4 py-2  text-white bg-extraPrimary-100 rounded-b-lg flex gap-3 rotate-180">
-                    <button class="hover:opacity-80"><ArrowLeftSvg /></button>
-                </div>
+                
             </div>
         </div>
 <div class="mt-10 md:mt-24 ">
