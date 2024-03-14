@@ -2,13 +2,14 @@
 
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\PageComponent\PageComponentController;
+use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
@@ -170,9 +171,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 
-    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
-    Route::post('/pages', [PageComponentController::class, 'store']);
-    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
+    Route::get('/pages', [PageController::class, 'index']);
+    Route::get('/blocks', [BlockController::class, 'index']);
+//    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
+//    Route::post('/pages', [PageComponentController::class, 'store']);
+//    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

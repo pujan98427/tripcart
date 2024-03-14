@@ -10,13 +10,11 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('page_components', function (Blueprint $table) {
+        Schema::create('block_layouts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('page_type');
-            $table->string('component_type');
-            $table->integer('order');
-            $table->longText('configs')->nullable();
+            $table->foreignId('block_id')->constrained('blocks')->cascadeOnDelete();
+            $table->string('name');
+            $table->string('code');
             $table->timestamps();
         });
     }
@@ -26,6 +24,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('page_components');
+        Schema::dropIfExists('block_layouts');
     }
 };
