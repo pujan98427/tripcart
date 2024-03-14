@@ -13,20 +13,49 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 
 <template>
-    <section class="relative group">
-        <EditorSelection :index="props.index">{{ props.name }}</EditorSelection>
-        <div class="relative">
-            <div
-                class="bg-cover bg-center bg-no-repeat"
-                style="
-                    background-image: linear-gradient(
-                            90deg,
-                            rgba(0, 0, 0, 0.8) 0%,
-                            rgba(0, 0, 0, 0) 69.03%
-                        ),
-                        url(&quot;https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot;);
-                "
-            >
+    <section class="relative group ">
+        <div class="hidden group-focus-visible:block group-hover:block group-focus-within:block  group-target:block absolute top-0  left-0 right-0 bottom-0 after:content-[''] after:absolute  after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline  after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s] ">
+            <span class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white rounded-br absolute -top-[33px]"> section Name</span>
+            <span class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"><button class="  bg-primary rounded-full  text-white hover:text-white/80 flex items-center justify-center w-5 h-5"> <AddSvg class="w-4 h-4" /> </button> </span>
+           
+           <span class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"><button class="  bg-primary rounded-full  text-white hover:text-white/80 flex items-center justify-center w-5 h-5"> <AddSvg class="w-4 h-4" /> </button> </span>
+          
+            <div class=" absolute top-0 left-2/4 -translate-x-2/4 z-[1] ">                                                                                                                                                                                                                                                                                                                                                                                          
+                <ul class=" h-9 px-4 py-1  text-white bg-alert-yellow rounded-b-lg flex items-center gap-3">
+                   
+                    <li class="inline-flex">
+                        <button class="hover:opacity-80 rotate-180"> <ChevronRightDoubleSvg /> </button> 
+                        
+                    </li>
+                    <li class="inline-flex">
+                       <button class="hover:opacity-80"><EditSvg /></button> 
+                    </li>
+                    <li class="inline-flex">
+                        <button class="hover:opacity-80"> <ChevronRightDoubleSvg /> </button> 
+                        
+                    </li>
+                    
+                </ul>
+             
+            </div>
+            <div class=" absolute top-0 right-0  z-[1] ">
+               
+                <ul class="  flex  ">
+                    <li class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center">
+                        <button class=" text-white  hover:opacity-80"> <DeleteSvg /> </button> 
+                        
+                    </li>
+                    <li class="h-9 px-4 py-1 bg-base-30 flex items-center">
+                        <button class="  hover:opacity-80"> <CopySvg /> </button> 
+                        
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+        <div class="relative ">
+            <div class="bg-cover bg-center bg-no-repeat"
+                style="background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 69.03%), url('https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62')">
                 <div class="container-1320 mx-auto">
                     <div
                         class="max-w-[634px] py-[100px] md:pt-[170px] md:pb-[276px]"

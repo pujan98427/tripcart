@@ -30,14 +30,21 @@ function emitToAddSection(position: "top" | "bottom"): void {
 </script>
 
 <template>
-    <div
+    <div class="">
+        <div
         class="hidden group-focus-visible:block group-hover:block group-focus-within:block group-target:block absolute top-0 left-0 right-0 bottom-0 after:content-[''] after:absolute after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]"
-    >
+        >
         <span
             class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white rounded-br absolute -top-[33px]"
         >
             <slot> Default Section </slot>
         </span>
+        </div>
+        <div
+        class="hidden  group-hover:block   absolute top-0 left-0 right-0 bottom-0   "
+    >
+        
+       
         <span class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
             ><button
                 class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
@@ -90,4 +97,6 @@ function emitToAddSection(position: "top" | "bottom"): void {
             </ul>
         </div>
     </div>
+    </div>
+    
 </template>

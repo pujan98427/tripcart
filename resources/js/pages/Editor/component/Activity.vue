@@ -25,7 +25,7 @@ const fetchActivities = () => {
 };
 </script>
 <template>
-    <section class="relative group z-[9999]">
+    <section class="relative group ">
         <editor-selection :index="props.index">{{
             props.name
         }}</editor-selection>
