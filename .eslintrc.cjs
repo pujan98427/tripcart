@@ -26,5 +26,6 @@ module.exports = {
         quotes: ["error", "double"],
         semi: ["error", "always"],
         "vue/require-default-prop": "off",
+        "vue/multi-word-component-names": "off",
     },
 };
