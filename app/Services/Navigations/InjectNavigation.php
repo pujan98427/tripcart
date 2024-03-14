@@ -7,6 +7,12 @@ use Illuminate\Support\Collection;
 
 class InjectNavigation
 {
+    /**
+     * Provides the navigation menu.
+     * @see 404.blade.php
+     *
+     * @return void
+     */
     public function menus(): array | Collection
     {
         $domain = request()->route('account');

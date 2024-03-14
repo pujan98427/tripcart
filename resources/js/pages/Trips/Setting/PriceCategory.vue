@@ -16,8 +16,10 @@ import StarSvg from "@/svgs/StarSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const toast = createToaster();
+const isLoading = ref(true);
 
 interface CategoryInterface {
     name: string;
@@ -65,6 +67,7 @@ function fetchPriceCategories(): void {
         .get("/api/v1/travel/price-categories")
         .then((response: AxiosResponse) => {
             sortCategories(response.data.data);
+            isLoading.value = false;
         })
         .catch((error: AxiosResponse) => {
             toast.warning("Unable to fetch price categories");
@@ -168,8 +171,14 @@ function orderCategories(): void {
                         tiers.
                     </subdued>
                     <div class="border-t border-base-20 my-6"></div>
+
+                    <div class="mt-8" v-if="isLoading">
+                        <TableLoader />
+                    </div>
+
                     <div
                         class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        v-if="!isLoading"
                     >
                         <table class="w-full rounded-lg">
                             <thead class="w-full">

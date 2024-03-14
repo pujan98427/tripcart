@@ -11,6 +11,13 @@ use Illuminate\Support\Str;
 
 class BookingService extends SetterService
 {
+    /**
+     * Verify the tour total price from the client matches the server-side resource amounts.
+     *
+     * @param string $total
+     * @param string|null $discount
+     * @return boolean
+     */
     public static function verifyDetails(string $total, ?string $discount): bool
     {
         $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
@@ -31,6 +38,15 @@ class BookingService extends SetterService
         return true;
     }
 
+    /**
+     * Stores the booking data to the database.
+     *
+     * @param int|float $total
+     * @param int|float|null $discount
+     * @param string $startDate
+     * @param string|int $tripId
+     * @return Booking
+     */
     public static function save($total, $discount, $startDate, $tripId): Booking
     {
         $booking = Booking::create([
@@ -51,6 +67,7 @@ class BookingService extends SetterService
 
         return $booking;
     }
+
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
     {
         $agency = Agency::where('user_id', $booking->user_id)->first();
@@ -62,19 +79,24 @@ class BookingService extends SetterService
         $currencyJson = json_decode($currencies, true);
 
         $requiredFormattedCurrencyCode = '';
-        foreach ($currencyJson as $currency){
-            if($currency['symbol'] == $currencySymbol){
+        foreach ($currencyJson as $currency) {
+            if ($currency['symbol'] == $currencySymbol) {
                 $requiredFormattedCurrencyCode = $currency['code'];
-                if($isCodeInUpperCase){
+                if ($isCodeInUpperCase) {
                     $requiredFormattedCurrencyCode = strtoupper($currency['code']);
                 }
                 break;
             }
         }
         return $requiredFormattedCurrencyCode;
-
     }
 
+    /**
+     * Store the bookkeeping information, which includes tour price categories and extra services.
+     *
+     * @param Booking $booking
+     * @return void
+     */
     private static function bookkeeping(Booking $booking): void
     {
         foreach (static::$bookingAccounting as $accounting) {
@@ -88,6 +110,12 @@ class BookingService extends SetterService
         }
     }
 
+    /**
+     * Store the traveler details.
+     *
+     * @param Booking $booking
+     * @return void
+     */
     private static function travellers(Booking $booking): void
     {
         foreach (static::$travellers as $traveller) {

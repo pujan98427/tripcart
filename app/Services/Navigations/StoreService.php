@@ -16,6 +16,11 @@ class StoreService
     ) {
     }
 
+    /**
+     * Store agency navigation menu
+     *
+     * @return void
+     */
     public function store()
     {
         foreach ($this->items as $item) {
@@ -86,16 +91,36 @@ class StoreService
         }
     }
 
+    /**
+     * Check whether the menu has submenu.
+     *
+     * @param array $item
+     * @return integer
+     */
     private function itemHasChildren(array $item): int
     {
         return count($item['links']);
     }
 
+    /**
+     * Explodes a given string by the forward slash character ("/").
+     *
+     * @param string $gid
+     * @return array
+     */
     private function explodeGid(string $gid): array
     {
         return explode('/', $gid);
     }
 
+    /**
+     * Provides the resource array containing resource type and id.
+     *
+     * @param string $type
+     * @param string|null $id
+     * @param string|null $awayLink
+     * @return array
+     */
     private function resourceProvider(string $type, ?string $id = null, ?string $awayLink = null): array
     {
         if ('home' === $type) {

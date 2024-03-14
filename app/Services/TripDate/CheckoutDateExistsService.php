@@ -47,6 +47,12 @@ class CheckoutDateExistsService
         return new static;
     }
 
+    /**
+     * Checks if a given date falls within a recurring schedule.
+     *
+     * @param string $date
+     * @return boolean
+     */
     public static function check(string $date): bool
     {
         $recurrence = new Recurrence();

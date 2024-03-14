@@ -15,6 +15,7 @@ import EmptyCase from "@/components/EmptyCase.vue";
 const toast = createToaster();
 const isLoading = ref(true);
 const debounceFn = useDebounceFn(() => {
+    isLoading.value = true;
     fetchBookings();
 }, 500);
 
@@ -36,11 +37,18 @@ watch(
 const bookings = ref<Array<any>>([]);
 
 function fetchBookings(): void {
+    isLoading.value = true;
     axios
         .get("/api/v1/bookings", {params: filters.value})
         .then((response: AxiosResponse) => {
             bookings.value = response.data;
-            isLoading.value = false;
+            if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_booking.length > 0){
+                isLoading.value = true;
+                filters.value.page = 1;
+            }else{
+                filters.value.page = response.data.meta.current_page;
+                isLoading.value = false;
+            }
         })
         .catch((error: AxiosError) => {
             toast.error("Booking not found");
@@ -80,11 +88,11 @@ function paginationData(pagination_param, page_no) {
                     <div class="mt-8" v-if="isLoading">
                         <TableLoader />
                     </div>
+                    <div v-else>
                     <div
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
-                        v-else
                     >
-                        <EmptyCase v-if="bookings.data.length < 1" title="No booking data available">
+                        <EmptyCase v-if="bookings.data.length < 1 && !isLoading" title="No booking data available">
                         </EmptyCase>
                         <table class="w-full rounded-lg" v-else>
                             <thead class="w-full">
@@ -226,6 +234,7 @@ function paginationData(pagination_param, page_no) {
                             :links="bookings.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
+                    </div>
                 </div>
             </section>
         </main>

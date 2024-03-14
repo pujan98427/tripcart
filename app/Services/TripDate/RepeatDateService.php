@@ -31,6 +31,14 @@ class RepeatDateService
 
     public static ?Agency $agency = null;
 
+    /**
+     * Provide array containing data used for trip booking.
+     *
+     * @param Carbon|string $startingDate
+     * @param string $dateSlug
+     * @param integer|null $availability
+     * @return array
+     */
     public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability): array
     {
         if (!$startingDate instanceof Carbon) {
@@ -55,6 +63,12 @@ class RepeatDateService
         ];
     }
 
+    /**
+     * Generate repeated date from the starting date.
+     *
+     * @param TripDate $date
+     * @return array
+     */
     public static function repeatedDate(TripDate $date): array
     {
         $decodedRepeat = json_decode($date->repeats);
@@ -96,6 +110,12 @@ class RepeatDateService
         return $producedDates;
     }
 
+    /**
+     * Generate end date from the start date, add tour duration.
+     *
+     * @param Carbon|string $startDate
+     * @return array
+     */
     public static function endDateGenerator(Carbon|string $startDate): array
     {
         if (!$startDate instanceof Carbon) {
@@ -119,6 +139,12 @@ class RepeatDateService
         ];
     }
 
+    /**
+     * Provide array containing price according to the dates.
+     *
+     * @param integer $id
+     * @return static
+     */
     public static function provisionDatePrice(int $id): static
     {
         $tripPrice = TripDatePrice::where('trip_date_id', $id)

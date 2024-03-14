@@ -17,8 +17,8 @@ const unique: string = Math.random().toString(36).slice(2);
             <input
                 class="hidden simple-checkbox"
                 type="checkbox"
-              
                 @change="$emit('update:modelValue', $event.target.checked)"
+                :value="unique"
                 :id="unique"
             />
             <label

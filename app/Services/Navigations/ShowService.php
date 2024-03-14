@@ -189,6 +189,13 @@ class ShowService
         return $navigations;
     }
 
+    /**
+     * Generate the menu used on agency sites.
+     *
+     * @param AgencyNavigationLinksService $linkService
+     * @param string $homePath
+     * @return void
+     */
     public function menuForFrontend(AgencyNavigationLinksService $linkService, string $homePath)
     {
         $navigations = [];
@@ -229,6 +236,14 @@ class ShowService
         return $this->grouped;
     }
 
+    /**
+     * It checks whether the link is an away link or an app-specific link.
+     *
+     * @param AgencyNavigationMenu $menu
+     * @param AgencyNavigationLinksService $linkService
+     * @param string $homePath
+     * @return string
+     */
     private function linkProvider(AgencyNavigationMenu $menu, AgencyNavigationLinksService $linkService, string $homePath): string
     {
         if ($menu->resource_type === 'App\Models\AwayLink') {
@@ -238,6 +253,13 @@ class ShowService
         return $linkService->urlPath($homePath . $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug));
     }
 
+    /**
+     * If the URI is not in a slugged array, then provide a null string.
+     *
+     * @param Collection|SupportCollection $collect
+     * @param string|integer $id
+     * @return string
+     */
     private function linkResolver(Collection|SupportCollection $collect, string|int $id): string
     {
         if ($collect->contains($id)) {
@@ -247,6 +269,13 @@ class ShowService
         return 'null';
     }
 
+    /**
+     * Change the null from the slugged array to the initial slug.
+     *
+     * @param string $path
+     * @param string $uriToFeed
+     * @return string
+     */
     private function nullToSlugChanger(string $path, string $uriToFeed): string
     {
         if (str_contains($path, 'null')) {

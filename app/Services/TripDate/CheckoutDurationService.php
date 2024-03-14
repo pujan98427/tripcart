@@ -8,11 +8,19 @@ use Carbon\Carbon;
 
 class CheckoutDurationService
 {
+    /**
+     * Generate a tour duration.
+     *
+     * @param string $date
+     * @param null|string|integer $duration
+     * @param string $durationType
+     * @return Collection
+     */
     public static function generate(string $date, null|string|int $duration, string $durationType = 'day'): Collection
     {
         $date = Carbon::parse($date);
         $startDate = $date->format('d M, Y');
-        
+
         if (strtolower($durationType) === 'day') {
             $endDate = $date->addDays($duration ?? 0);
         }
