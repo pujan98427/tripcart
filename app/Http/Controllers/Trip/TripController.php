@@ -166,7 +166,7 @@ class TripController extends Controller
     public function forceDelete(string $tripSlug): JsonResponse
     {
         if (!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()) {
-            return ApiResponse::error([], 'Trip not found');
+            return ApiResponse::error([], 'Tour not found');
         }
 
         $trip->forceDelete();
@@ -244,7 +244,7 @@ class TripController extends Controller
             $trip->update(['other_info' => $request->other_info]);
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
-            return ApiResponse::error([], 'Trip not found');
+            return ApiResponse::error([], 'Tour not found');
         }
     }
 
@@ -253,7 +253,7 @@ class TripController extends Controller
         $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
 
         if (!$trip) {
-            return ApiResponse::error(message: 'Trip not found');
+            return ApiResponse::error(message: 'Tour not found');
         }
 
         $trip->is_active = 1;
@@ -267,7 +267,7 @@ class TripController extends Controller
         $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
 
         if (!$trip) {
-            return ApiResponse::error(message: 'Trip not found');
+            return ApiResponse::error(message: 'Tour not found');
         }
 
         $trip->is_active = 0;

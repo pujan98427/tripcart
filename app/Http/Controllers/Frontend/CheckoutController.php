@@ -50,7 +50,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$trip) {
-            return abort(404, 'Trip not found');
+            return abort(404, 'Tour not found');
         }
         $extraServices = ExtraService::query()
             ->with('extra_service_items')
@@ -63,7 +63,7 @@ class CheckoutController extends Controller
             ->first();
 
         if (!$date || $date->prices->count() < 1) {
-            return abort(404, 'Trip date not found');
+            return abort(404, 'Tour date not found');
         }
 
         $priceCategories = TripPriceCategory::whereIn('id', $date->prices->pluck('trip_price_category_id'))
@@ -113,7 +113,7 @@ class CheckoutController extends Controller
 
         if (!$trip) {
             return view('frontend.payment.fail', [
-                'error' => 'Trip does not exist.',
+                'error' => 'Tour does not exist.',
                 'checkout' => $checkoutRoute,
                 'home' => $this->useAgencyHomePage('', $agency)
             ]);
@@ -126,7 +126,7 @@ class CheckoutController extends Controller
 
         if (!$date || $date->prices->count() < 1) {
             return view('frontend.payment.fail', [
-                'error' => 'Trip date and date price is not configured.',
+                'error' => 'Tour date and date price is not configured.',
                 'checkout' => $checkoutRoute,
                 'home' => $this->useAgencyHomePage('', $agency)
             ]);
@@ -139,7 +139,7 @@ class CheckoutController extends Controller
 
         if (!$isCheckoutDateAllowed) {
             return view('frontend.payment.fail', [
-                'error' => 'Trip departure is invalid.',
+                'error' => 'Tour departure is invalid.',
                 'checkout' => $checkoutRoute,
                 'home' => $this->useAgencyHomePage('', $agency)
             ]);
@@ -155,7 +155,7 @@ class CheckoutController extends Controller
 
         if (!BookingService::verifyDetails($request->amount, $request->discount)) {
             return view('frontend.payment.fail', [
-                'error' => 'Verification of the trip price failed or is altered while requesting.',
+                'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
                 'home' => $this->useAgencyHomePage('', $agency)
             ]);

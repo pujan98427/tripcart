@@ -24,7 +24,7 @@ class DateController extends Controller
         $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('initial_factory', 0)->first('id');
 
         if (!$trip) {
-            return ApiResponse::error(message: 'Trip not found');
+            return ApiResponse::error(message: 'Tour not found');
         }
 
         return DateResource::collection($trip->dates);
@@ -120,7 +120,7 @@ class DateController extends Controller
             ->first('id');
 
         if (!$trip) {
-            return ApiResponse::error(message: 'Trip not found');
+            return ApiResponse::error(message: 'Tour not found');
         }
 
         $date = TripDate::where('slug', $date)
@@ -128,7 +128,7 @@ class DateController extends Controller
             ->first('id');
 
         if (!$date) {
-            return ApiResponse::error(message: 'Trip date not found');
+            return ApiResponse::error(message: 'Tour date not found');
         }
 
         $date->prices()->each(function ($price) {

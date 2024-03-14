@@ -19,7 +19,7 @@ class PriceController extends Controller
         $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('initial_factory', 0)->first('id');
 
         if (!$trip) {
-            return ApiResponse::error(message: 'Trip not found');
+            return ApiResponse::error(message: 'Tour not found');
         }
 
         return PriceResurce::collection($trip->prices);
@@ -85,6 +85,6 @@ class PriceController extends Controller
         }
 
 
-        return ApiResponse::created('Trip price and discount created');
+        return ApiResponse::created('Tour price and discount created');
     }
 }

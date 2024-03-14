@@ -55,7 +55,7 @@ class TripFrontController extends Controller
                     ],
                     [
                         'url' => $home_page_url . '/' . $seo->trip ?? 'trip',
-                        'label' => 'Trips'
+                        'label' => 'Tours'
                     ],
                     [
                         'url' => null,

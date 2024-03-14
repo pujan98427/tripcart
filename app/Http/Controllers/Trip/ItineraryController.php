@@ -35,7 +35,7 @@ class ItineraryController extends Controller
             $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->first();
             $trip->itineraries()->delete();
             if (!$trip) {
-                ApiResponse::error([], 'Trip not found');
+                ApiResponse::error([], 'Tour not found');
             }
 
             if ($trip->itineraries()->count() > 0) {
@@ -108,7 +108,7 @@ class ItineraryController extends Controller
         $trip = Trip::whereSlug($tripSlug)->first();
 
         if (!$trip) {
-            ApiResponse::error([], 'Trip not found');
+            ApiResponse::error([], 'Tour not found');
         }
 
         $trip->update(['itinerary_title' => $request->itinerary_title]);

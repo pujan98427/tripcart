@@ -42,26 +42,26 @@ class AgencyNavigation extends Model
                 'link' => '/'
             ],
             [
-                'name' => 'Trips',
+                'name' => 'Tours',
                 'link' => null,
                 'links' => [
                     [
                         'name' => 'Everest Trip',
-                        'link' => '/trips/everest-trip',
+                        'link' => '/tours/everest-trip',
                         'links' => [
                             [
                                 'name' => 'Everest Trip - 3 days',
-                                'link' => '/trips/everest-trip-short'
+                                'link' => '/tours/everest-trip-short'
                             ],
                             [
                                 'name' => 'Everest Trip - 15 days',
-                                'link' => '/trips/everest-trip-long'
+                                'link' => '/tours/everest-trip-long'
                             ]
                         ]
                     ],
                     [
                         'name' => 'ABC Trek',
-                        'link' => '/trips/abc-treck'
+                        'link' => '/tours/abc-treck'
                     ]
                 ]
             ],

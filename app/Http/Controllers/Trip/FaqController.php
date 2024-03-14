@@ -48,7 +48,7 @@ class FaqController extends Controller
             ->first();
 
         if (!$trip) {
-            ApiResponse::error([], 'Trip not found', Response::HTTP_NOT_FOUND);
+            ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
         }
 
         try {

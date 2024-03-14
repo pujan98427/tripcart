@@ -37,10 +37,10 @@ class SeoRequest extends FormRequest
     public function messages(): array
     {
         return [
-          'trip.required' => 'Permalink of trip is required',
+          'trip.required' => 'Permalink of tour is required',
           'destination.required' => 'Permalink of destination is required',
           'activity.required' => 'Permalink of activity is required',
-          'trip.max' => 'Permalink of trip should not be more than 100',
+          'trip.max' => 'Permalink of tour should not be more than 100',
           'destination.max' => 'Permalink of destination should not be more than 100',
           'activity.max' => 'Permalink of activity should not be more than 100',
           'homepage_label.min' => 'Homepage Settings should is required',
