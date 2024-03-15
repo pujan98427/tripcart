@@ -114,7 +114,7 @@
     {{ $title }}
 @endsection
 <div>
-    <div class="border-b border-base-30">
+    <div class="border-b border-[rgb(var(--base-color-30))]">
         @livewire('header', ['navigations' => $navigations])
     </div>
     <div class="">
@@ -128,23 +128,23 @@
         <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
             <div class="mt-6  flex flex-col lg:flex-row gap-10 ">
                 <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
-                    <div class=" rounded-[32px] px-6 py-8 border border-base-20 shadow-6  sticky top-3">
+                    <div class=" rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6  sticky top-3">
                         <div class="flex justify-between items-center">
                             <h2 class="text-2xl">
                                 Sort & Filter
                             </h2>
                             <div>
                                 <button onclick="clearFilters()"
-                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                     Clear all
                                 </button>
                             </div>
                         </div>
-                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div  x-data="{ activeDuration: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDuration = !activeDuration">
                                 <h3 class="text-lg">Duration</h3>
-                                <span class="text-base-50 toggle-button">
+                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -156,7 +156,7 @@
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
-                                            <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
+                                            <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
     
                                         </div>
@@ -166,11 +166,11 @@
                             </div>
 
                         </div>
-                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div  x-data="{ activePrice: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
                                 <h3 class="text-lg">Price</h3>
-                                <span class="text-base-50 toggle-button">
+                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -182,7 +182,7 @@
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
                                     <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
-                                        <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                        <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
                                     </div>
@@ -191,11 +191,11 @@
 
 
                         </div>
-                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeDestination: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
                                 <h3 class="text-lg">Destination</h3>
-                                <span class="text-base-50 toggle-button">
+                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -213,14 +213,14 @@
                                                                class="hidden simple-checkbox" type="checkbox"
                                                                id="{{ $destination->slug }}" />
                                                         <label for="{{ $destination->slug }}"
-                                                               class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                               class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
-                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
-                                                <span class="text-base-50">
+                                                <span class="text-[rgb(var(--base-color-50))]">
                                                     {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}
                                                 </span>
                                             </div>
@@ -236,15 +236,15 @@
                                                                            type="checkbox"
                                                                            id="{{ $childDestination->slug }}" />
                                                                     <label for="{{ $childDestination->slug }}"
-                                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                           class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
-                                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                     {{ $childDestination->name }}
                                                                 </label>
                                                             </div>
                                                             <span
-                                                                class="text-base-50">{{ $childDestination->trips_count }}</span>
+                                                                class="text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -254,11 +254,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeActivities: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeActivities = !activeActivities">
                                 <h3 class="text-lg">Activities</h3>
-                                <span class="text-base-50 toggle-button">
+                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -285,14 +285,14 @@
                                                            value="{{ $activity->id }}"
                                                            id="{{ $activity->slug }}" />
                                                     <label for="{{ $activity->slug }}"
-                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                           class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
-                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
-                                            <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                            <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                         </div>
                                     @endforeach
 
@@ -305,14 +305,14 @@
                                                                wire:model.live="filterActivities"
                                                                value="{{ $activity->id }}" id="{{ $activity->slug }}" />
                                                         <label for="{{ $activity->slug }}"
-                                                               class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                               class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
-                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
-                                                <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                                <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                             </div>
                                         @endforeach
                                     @endif
@@ -326,11 +326,11 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div x-data="{ activeDifficulty: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
                                 <h3 class="text-lg">Difficulty Level</h3>
-                                <span class="text-base-50 toggle-button">
+                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -346,14 +346,14 @@
                                                            class="hidden simple-checkbox" type="checkbox"
                                                            id="{{ $difficultyLevel->slug }}" />
                                                     <label for="{{ $difficultyLevel->slug }}"
-                                                           class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                           class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
-                                                       class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
-                                            <span class="text-base-50">{{ $difficultyLevel->trips_count }}</span>
+                                            <span class="text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
                                         </div>
                                     @endforeach
                                 </div>
@@ -367,7 +367,7 @@
                             <h1 class="text-5xl">{{ $title }}</h1>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)"
-                                        class="sass-ui text-sm border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
+                                        class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         Latest
@@ -384,11 +384,11 @@
                         <div class="mt-2 line-clamp-2">
                             <x-single-editor-description :content="$description" />
                         </div>
-                        <div class="border-b border-base-20 mt-6"></div>
+                        <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                         <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle hover:border-primary-100 hover:bg-primary-100 hover:text-white rounded-lg border border-base-30 gap-2 inline-flex  px-6  text-sm">
+                                    class="py-[11px] mobile-filter-toggle hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex  px-6  text-sm">
                                     <span>
                                         <x-svgs.FilterSvg />
                                     </span>Filter
@@ -396,26 +396,26 @@
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
                                     <div class="max-w-md w-screen pointer-events-auto ">
-                                        <div class="bg-white pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
+                                        <div class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
                                             <div
-                                                class="flex items-center pt-9 justify-between bg-white sticky top-0 z-[999]">
-                                                <button class="text-base-50 remove-mobile-filter hover:text-base-100">
+                                                class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
+                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:text-[rgb(var(--base-color-100))]">
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
                                                 <button onclick="clearFilters()"
-                                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+                                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                                     Clear all
                                                 </button>
                                             </div>
-                                            <div class="border-b border-base-30 my-6"></div>
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeDuration: false }" >
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration"
                                                     >
                                                     <h3 class="text-lg">Duration</h3>
-                                                    <span class="text-base-50 toggle-button">
+                                                    <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -429,7 +429,7 @@
 
                                                             </div>
                                                             <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
-                                                                <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
+                                                                <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
                         
                                                             </div>
@@ -440,12 +440,12 @@
 
 
                                             </div>
-                                            <div class="border-b border-base-30 my-6"></div>
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activePrice: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
                                                     <h3 class="text-lg">Price</h3>
-                                                    <span class="text-base-50 toggle-button">
+                                                    <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -458,7 +458,7 @@
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
                                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
-                                                            <span class="py-1 px-2 border border-base-20 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                                            <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>
                                                     </div>
@@ -466,12 +466,12 @@
 
 
                                             </div>
-                                            <div class="border-b border-base-30 my-6"></div>
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeDestination: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDestination = !activeDestination">
                                                     <h3 class="text-lg">Destination</h3>
-                                                    <span class="text-base-50 toggle-button">
+                                                    <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -491,15 +491,15 @@
                                                                                    id="{{ $destination->slug }}-mobile" />
                                                                             <label
                                                                                 for="{{ $destination->slug }}-mobile"
-                                                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
-                                                                               class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                               class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                             {{ $destination->name }}
                                                                         </label>
                                                                     </div>
                                                                     <span
-                                                                        class="text-base-50">{{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}</span>
+                                                                        class="text-[rgb(var(--base-color-50))]">{{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}</span>
                                                                 </div>
                                                                 @if (isset($destination->childDestinations))
                                                                     @foreach ($destination->childDestinations as $childDestination)
@@ -517,16 +517,16 @@
                                                                                             id="{{ $childDestination->slug }}-mobile" />
                                                                                         <label
                                                                                             for="{{ $childDestination->slug }}-mobile"
-                                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
-                                                                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                                        class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
                                                                                 </div>
                                                                                 <span
-                                                                                    class="text-base-50">{{ $childDestination->trips_count }}</span>
+                                                                                    class="text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
                                                                             </div>
                                                                         </div>
                                                                     @endforeach
@@ -536,12 +536,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="border-b border-base-30 my-6"></div>
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeActivities: false }">
                                                 <div
                                                     class="flex items-center justify-between cursor-pointer" x-on:click="activeActivities = !activeActivities">
                                                     <h3 class="text-lg">Activities</h3>
-                                                    <span class="text-base-50 toggle-button">
+                                                    <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -558,26 +558,26 @@
                                                                                type="checkbox"
                                                                                id="{{ $activity->slug }}-mobile" />
                                                                         <label for="{{ $activity->slug }}-mobile"
-                                                                               class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                               class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
-                                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $activity->name }}
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-base-50">{{ $activity->trips_count }}</span>
+                                                                    class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="border-b border-base-30 my-6"></div>
+                                            <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                             <div x-data="{ activeDifficulty: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDifficulty = !activeDifficulty">
                                                     <h3 class="text-lg">Difficulty Level</h3>
-                                                    <span class="text-base-50 toggle-button">
+                                                    <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -595,15 +595,15 @@
                                                                                id="{{ $difficultyLevel->slug }}-mobile" />
                                                                         <label
                                                                             for="{{ $difficultyLevel->slug }}-mobile"
-                                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
-                                                                           class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-base-50">{{ $difficultyLevel->trips_count }}</span>
+                                                                    class="text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -618,7 +618,7 @@
 
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)"
-                                        class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden   max-w-[260px]">
+                                        class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden   max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
                                         Latest
@@ -637,9 +637,9 @@
                         <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }}
                             trip{{ $trips->total() > 1 ? 's' : '' }} found</p>
                         @if ($trips->total() > 0)
-                            <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
+                            <div class="mt-4 space-y-6 shadow-2  bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
                                 @foreach ($trips as $trip)
-                                    <div class="bg-white">
+                                    <div class="bg-[rgb(var(--white-color))]">
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full z-[1]">
@@ -691,7 +691,7 @@
                                                         @if ($trip->galleries->count() >1)
                                                             <!--Carousel controls - prev item-->
                                                             <button
-                                                                class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                 type="button"
                                                                 data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                 data-te-slide="prev">
@@ -716,7 +716,7 @@
                                                             </button>
                                                             <!--Carousel controls - next item-->
                                                             <button
-                                                                class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-white opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-white hover:no-underline hover:opacity-90 hover:outline-none focus:text-white focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                 type="button"
                                                                 data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                 data-te-slide="next">
@@ -743,7 +743,7 @@
                                                     </div>
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
+                                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-[rgb(var(--white-color))] text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
                                                             <span
                                                                 x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
@@ -755,7 +755,7 @@
                                                 <div class="md:max-w-[340px] flex-1">
                                                     <h3 class="text-3xl"><a
                                                             href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
-                                                            class="hover:text-primary-100">{{ $trip->name }}</a>
+                                                            class="hover:text-[rgb(var(--primary-color-100))]">{{ $trip->name }}</a>
                                                     </h3>
                                                     {{-- <div class="flex gap-2 items-center mt-2">
                                                         <strong class="text-lg font-semibold">4.9</strong>
@@ -846,14 +846,14 @@
                                                     @endif
                                                     <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
                                                        class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
-                                                text-white border-primary-100 font-medium transition-all
+                                                text-[rgb(var(--white-color))] border-[rgb(var(--primary-color-100))] font-medium transition-all
                                                 bg-gradient-custom">
                                                         View Details</a>
                                                 </div>
                                             </div>
                                         </div>
                                         @if (!$loop->last)
-                                            <div class="border-dashed border-b border-base-30 mt-6"></div>
+                                            <div class="border-dashed border-b border-[rgb(var(--base-color-30))] mt-6"></div>
                                         @endif
                                     </div>
                                 @endforeach

@@ -12,7 +12,7 @@
     @endphp
 
     <div class="bg-base-20 min-h-full ">
-        <div class="py-4  border-b border-base-20 bg-white">
+        <div class="py-4  border-b border-[rgb(var(--base-color-20))] bg-[rgb(var(--white-color))]">
             <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
                 <livewire:site-branding main location="/" />
                 <div class="text-sm md:text-lg  text-alert-green whitespace-nowrap inline-flex gap-2">
@@ -33,13 +33,13 @@
             <h2 class="text-5xl ">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
-                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
                         </h3>
-                        <div class="border-b border-base-30 my-4"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                                class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-base-30 [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
+                                class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                             @foreach ($priceCategories as $category)
                                 <livewire:traveller-count :prices="$date->prices" :category="$category"
                                                           :trip-prices="$trip->prices" />
@@ -48,39 +48,39 @@
                     </div>
 
                     @if (!$extraServices->isEmpty())
-                        <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                        class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Extra
+                                        class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>Extra
                                 Service
                             </h3>
 
-                            <div class="border-b border-base-30 my-4"></div>
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                             <livewire:extra-service :extra-services="$extraServices" :currency="$currency" />
                         </div>
                     @endif
-                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">3</span>Add
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">3</span>Add
                             Traveller Details
                         </h3>
-                        <div class="border-b border-base-30 my-4"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
                         <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" />
 
                     </div>
-                    <div class="block md:hidden bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+                    <div class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
                         <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
                                            :date="$date"
                                            :extra-services="$extraServices" type='mobile' :currency="$currency" />
                     </div>
 
 
-                    <div class="bg-white shadow-6 rounded-2xl p-6 border border-base-30">
+                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-primary-100 text-lg text-white  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
                             Payment Details
                         </h3>
-                        <div class="border-b border-base-30 my-4"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
                                 class="text-alert-green bg-alert-green/5 max-w-[656px]  flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
                             <span class=""><svg width="24" height="25" viewBox="0 0 24 25" fill="none"
@@ -104,7 +104,7 @@
 {{--                                                   class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" />--}}
 
 {{--                                            <label for="pay-full"--}}
-{{--                                                   class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">--}}
+{{--                                                   class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">--}}
 {{--                                                Pay in full--}}
 {{--                                                <span class="block font-normal mt-2">Pay the total ($6000).</span>--}}
 {{--                                            </label>--}}
@@ -114,13 +114,13 @@
                                                    class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
 
                                             <label for="pay-deposit"
-                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-base-20 peer-checked:text-base-100  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-base-100">
+                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">
                                                 Pay part now, part later
                                                 <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23,
                                                     2024. No
                                                     extra fees.</span>
                                                 <button
-                                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100 mt-2">
+                                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-[rgb(var(--primary-color-100))] mt-2">
                                                     More
                                                     info
                                                 </button>
@@ -136,7 +136,7 @@
                                     @foreach ($paymentGateways as $paymentGateway)
                                         <div class=" gap-4 space-y-4  mt-3">
                                             <span key="index"
-                                                  class="border flex items-center justify-between border-base-30 shadow-10 rounded-xl py-5 px-4">
+                                                  class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4">
                                                 {{-- radio component --}}
                                                 <span class="inline-flex gap-4 items-center">
                                                     <input type="radio" name="payment_type"
@@ -144,10 +144,10 @@
                                                            value="{{ $paymentGateway->type }}"
                                                            class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI openInput   " />
                                                     <label
-                                                            class="inline-block cursor-pointer text-sm font-medium text-base-100">
+                                                            class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]">
                                                         <slot></slot>
                                                     </label>
-                                                    <label class="text-sm font-semibold text-base-100 cursor-pointer"
+                                                    <label class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer"
                                                            for="{{ $paymentGateway['type'] }}">
                                                         {{ $paymentGateway->name }}</label>
                                                 </span>
@@ -167,9 +167,9 @@
                                         <span class="inline-flex items-center">
                                             <input class="hidden simple-checkbox" type="checkbox" id="1-0-0"
                                                    value="1"><label for="1-0-0"
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label></span><label
+                                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label></span><label
                                                 for="1-0-0"
-                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">I
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">I
                                             accept the terms of use and data policy and the tour's terms &
                                             conditions.</label>
                                     </div>

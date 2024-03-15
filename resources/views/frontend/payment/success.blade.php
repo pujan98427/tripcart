@@ -7,7 +7,7 @@
 @section('content')
     <div class="min-h-full relative pb-16">
         <div class=" ">
-            <div class="py-4  border-b border-base-20 bg-white header">
+            <div class="py-4  border-b border-[rgb(var(--base-color-20))] bg-[rgb(var(--white-color))] header">
                 <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
                     <livewire:site-branding main location="/" />
                     <div class="text-sm md:text-lg  text-alert-green whitespace-nowrap inline-flex gap-2">
@@ -67,12 +67,12 @@
                             <p class="font-semibold ">- {{$currency}}{{ $booking->discount }}</p>
                         </div>
                     </div>
-                    <div class="block border-t  border-base-30 mt-6 mb-8"></div>
+                    <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
                     <div class="flex items-center text-lg font-semibold justify-between">
                         <p>Total Price</p>
                         <p>{{$currency}}{{ $booking->amount }}</p>
                     </div>
-                    {{--                    <div class="block border-t  border-base-30 mt-6 mb-8"></div>--}}
+                    {{--                    <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>--}}
                     {{--                    <div class="flex items-center text-lg font-semibold justify-between">--}}
                     {{--                        <p class="  ">Deposit Today:</p>--}}
                     {{--                        <p class=" ">US$ 1,200</p>--}}
@@ -139,7 +139,7 @@
                             <strong class="mt-2 font-semibold block">{{ $booking->starts_at->format('j M, Y') }}</strong>
                         </div>
                         <div class="">
-                            <span class="inline-block text-primary-100">
+                            <span class="inline-block text-[rgb(var(--primary-color-100))]">
                                 <x-svgs.ArrowCircleRightSvg />
                             </span>
                         </div>
@@ -151,14 +151,14 @@
                 </div>
                 @foreach($booking->travellers as $traveller)
                     <div class="max-w-[603px] mx-auto ">
-                        <div class="border-b border-base-30 my-6 md:my-10"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6 md:my-10"></div>
                         <h2 class="text-3xl  mb-4">
                             Passenger {{ $loop->iteration }}:
                             @if($traveller->email || $loop->index === 0)
                                 The leader
                             @endif
                         </h2>
-                        <div class="border-b border-base-30"></div>
+                        <div class="border-b border-[rgb(var(--base-color-30))]"></div>
                         <div class="flex items-center justify-between mt-6">
                             <div class="space-y-6">
                                 <div>

@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-    <div class="py-4  border-b border-base-20 bg-white">
+    <div class="py-4  border-b border-[rgb(var(--base-color-20))] bg-[rgb(var(--white-color))]">
         <div class="flex items-center justify-between gap-4 container-1320 mx-auto ">
             <livewire:site-branding main location="/" />
             <div class="text-sm md:text-lg  text-alert-green whitespace-nowrap inline-flex gap-2">
@@ -35,12 +35,12 @@
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"
-                    class="block mt-8 py-2.5 w-full px-4 group rounded-lg text-white font-medium transition-all bg-gradient-custom">
+                    class="block mt-8 py-2.5 w-full px-4 group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom">
                     Book Again Now
                 </a>
             @endif
             <a href="{{ $home }}"
-                class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-primary-100 hover:before:border-primary-100 before:transition-all before:duration-300 before:ease-in-out mt-6">
+                class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6">
                 Go back to home
                 <span class="ml-1.5">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"

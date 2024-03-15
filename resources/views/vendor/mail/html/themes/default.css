@@ -430,7 +430,7 @@ img {
         margin-top: 0.75rem ;
     }
 
-    .bg-white {
+    .bg-[rgb(var(--white-color))] {
         background-color: #ffff;
     }
 
@@ -551,7 +551,7 @@ img {
         line-height: 1.5;
     }
 
-    .text-primary-100 {
+    .text-[rgb(var(--primary-color-100))] {
         color: #2A85FF;
     }
 
@@ -594,7 +594,7 @@ img {
         border-width: 0px;
     }
 
-    .text-white {
+    .text-[rgb(var(--white-color))] {
         color: #ffff;
     }
     .w-2\/4 {

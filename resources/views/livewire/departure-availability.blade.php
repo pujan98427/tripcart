@@ -5,13 +5,13 @@
             <div class="lg:flex items-center flex-wrap gap-4 hidden">
                 @foreach ($dates['selectors'] as $index => $item)
                     <button wire:click="toggleHandler({{ $index }})"
-                            class="{{ $item['current'] ? 'bg-primary-100 text-white' : 'border-base-30 hover:bg-primary-100 hover:text-white text-base-50' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
+                            class="{{ $item['current'] ? 'bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]' : 'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
                             aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
                     </button>
                 @endforeach
             </div>
         @endif
-        <select class="sass-ui lg:hidden border border-base-30 pl-4 py-2.5 pr-8 w-full rounded-lg" wire:model="selectedIndex" wire:change="selectHandler" >
+        <select class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-lg" wire:model="selectedIndex" wire:change="selectHandler" >
             @foreach ($dates['selectors'] as $index => $item)
             <option value="{{ $index }}" >{{ $item['label'] }}
             </option>
@@ -23,11 +23,11 @@
                 {{--@if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
                                         <span
-                                                class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">Get
+                                                class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-[rgb(var(--primary-color-100))] rounded-2xl capitalize bg-primary-10">Get
                                             Instant Confirmation</span>
                     @if($date['price']['discount'])
                         <span
-                                class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-white rounded-2xl capitalize bg-[#FF754C]">{{$currency}}{{ $date['price']['discount'] }}
+                                class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]">{{$currency}}{{ $date['price']['discount'] }}
                                                 off</span>
                     @endif
                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12 ">
@@ -38,7 +38,7 @@
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
                             </div>
-                              <span class="text-base-40 ">
+                              <span class="text-[rgb(var(--base-color-40))] ">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
                             <div class="  relative">
@@ -49,7 +49,7 @@
                             </div>
                         </div>
                         <div
-                                class="flex max-[1024px]:border-t max-[1024px]:border-base-30 max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
+                                class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12 ">
                             <div class="space-y-1 text-center">
                                 <strong class="text-3xl block">{{$currency}}{{ $date['price']['selling'] }}</strong>
                                 <span
@@ -67,7 +67,7 @@
 <div class="">
 {{--                            <x-button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>--}}
 <a
-class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all  bg-gradient-custom"
+class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all  bg-gradient-custom"
 href="{{ $date['booking'] }}"
 target="_blank"
 >

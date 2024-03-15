@@ -37,10 +37,10 @@
             style="background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 69.03%), url('https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62')">
             <div class="container-1320 mx-auto">
                 <div class="max-w-[634px] py-[100px] md:pt-[170px] md:pb-[276px]">
-                    <h2 class="text-6xl md:text-[4rem]  font-bold   text-white md:leading-[1.18]">Let’s Explore Next Great Adventure!</h2>
-                    <p class="mt-6 text-white">Explore and book a great experience.</p>
+                    <h2 class="text-6xl md:text-[4rem]  font-bold   text-[rgb(var(--white-color))] md:leading-[1.18]">Let’s Explore Next Great Adventure!</h2>
+                    <p class="mt-6 text-[rgb(var(--white-color))]">Explore and book a great experience.</p>
                     <a href=""
-                        class="inline-block px-10 py-3.5 bg-white  mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white">
+                        class="inline-block px-10 py-3.5 bg-[rgb(var(--white-color))]  mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                         Explore Now
                     </a>
                 </div>
@@ -48,9 +48,9 @@
 
         </div>
         <div class="-mt-[46px] px-4">
-            <div class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl">
+            <div class="shadow-15 bg-[rgb(var(--white-color))] max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl">
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-[rgb(var(--base-color-30))]">
                     <span class="">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -66,7 +66,7 @@
                     </select>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-[rgb(var(--base-color-30))]">
                     <span class="">
                         <svg width="13" height="19" viewBox="0 0 13 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -83,7 +83,7 @@
                     </select>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-[rgb(var(--base-color-30))]">
                     <span class="">
                         <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -148,7 +148,7 @@
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Most Popular Packages</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Find and book a great experience.</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
             <div class=" ">
@@ -156,12 +156,12 @@
                     <img src="https://img.freepik.com/free-photo/two-female-tourists-hold-map-find-places_1150-5742.jpg?w=1380&t=st=1709031740~exp=1709032340~hmac=ec686ea3c7b4a639e2f84dbf5fc195b29341899ee66c6341f3ab7d4ebec5c8d0"
                         class="rounded-t-2xl" alt="" srcset="">
                 </figure>
-                <div class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl">
+                <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class="text-base-80 inline-flex items-center">
-                        <a href="" class="hover:text-primary-100">Solukhumbu</a>,
-                        <a href="" class="hover:text-primary-100">Nepal</a>
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
-                    <h2 class="text-3xl mt-2 "><a href="" class="hover:text-primary-100">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <h2 class="text-3xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
                     <div class="mt-6">
                         <ul
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4">
@@ -214,14 +214,14 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="border-t border-base-30 my-6"></div>
+                    <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             <del class="text-alert-red">$499</del>
                             <strong class="text-5xl">$339</strong>
                         </span>
                         <a href=""
-                            class="group relative  overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5">View
+                            class="group relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5">View
                             Details</a>
                     </div>
                 </div>
@@ -231,7 +231,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-            class=" inline-block group rounded-lg w-full text-white    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">View
+            class=" inline-block group rounded-lg w-full text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">View
             All Packages</a>
     </div>
 </div>
@@ -255,7 +255,7 @@
                 </p>
             </div>
             <a href=""
-                class=" inline-block group rounded-lg  mt-10 text-white    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">More
+                class=" inline-block group rounded-lg  mt-10 text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">More
                 About Us</a>
 
         </div>
@@ -264,7 +264,7 @@
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Next Travel Destinations</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Popular Destinations</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Popular Destinations</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 3; $i++)
             
@@ -277,16 +277,16 @@
                 <div class="absolute bottom-0 text-center left-0 right-0  ">
                     <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                         <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                            <h3 class="text-2xl text-white"><a href="" class="hover:text-primary-100">Nepal</a> </h3>
+                            <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a> </h3>
                             
-                            <p class=" text-white mt-2 text-lg">
+                            <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                 1,238 tours
                             </p>
                           
                         </div>
                         <div
                             class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                            <a href="" class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">Explore All Tours</a>
+                            <a href="" class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all   bg-gradient-custom">Explore All Tours</a>
                         </div>
                     </div>
                 </div>
@@ -296,27 +296,27 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-            class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 px-6 ">View All Destinations</a>
+            class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Destinations</a>
     </div>
 </div>
 
 <div class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24">
     <h2 class=" text-center text-6xl ">Our Tour Packages</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Keep calm and travel</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Keep calm and travel</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
-            <div class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
+            <div class="bg-[rgb(var(--white-color))] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                 <figure>
                     <img src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
                         class="rounded-t-2xl" alt="" srcset="">
                 </figure>
                 <div class="px-6 pt-4 pb-8  ">
                     <div class="text-base-80 inline-flex items-center">
-                        <a href="" class="hover:text-primary-100">Solukhumbu</a>,
-                        <a href="" class="hover:text-primary-100">Nepal</a>
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
+                        <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
-                    <h2 class="text-xl mt-2 "><a href="" class="hover:text-primary-100">Everest Base Camp Trek Without Lukla Flight</a></h2>
-                    <div class="border-t border-base-20 my-4"></div>
+                    <h2 class="text-xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <div class="border-t border-[rgb(var(--base-color-20))] my-4"></div>
                     <div class="">
                         <ul
                             class="flex items-center gap-4 flex-wrap justify-between">
@@ -343,7 +343,7 @@
                                         </svg>
                                     </span>
                                     <span>
-                                        <span class="text-base-50 text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
                                             Duration
                                            
                                         </span>
@@ -360,7 +360,7 @@
                                             
                                     </span>
                                     <span>
-                                        <span class="text-base-50 text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
                                             Grade
                                            
                                         </span>
@@ -381,14 +381,14 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-        class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 px-6 ">View All Packages</a>
+        class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Packages</a>
     </div>
 </div>
 
 <div class="mt-10 md:mt-24 ">
     <div class="container-1320 mx-auto">
         <h2 class=" text-center text-6xl ">Most Popular Activities</h2>
-        <p class=" mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Find and book a great experience.</p>
+        <p class=" mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
     </div>
     <div class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
@@ -399,9 +399,9 @@
                 </figure>
                 <div class=" pt-6 ">
                     
-                    <h2 class="text-2xl  "><a href="" class="hover:text-primary-100">Adventure 
+                    <h2 class="text-2xl  "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Adventure 
                     </a></h2>
-                    <p class="text-base-40 text-lg mt-1">72 tours</p>
+                    <p class="text-[rgb(var(--base-color-40))] text-lg mt-1">72 tours</p>
                 </div>
             </div>
         @endfor
@@ -409,7 +409,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-        class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 px-6 ">View All Activities</a>
+        class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Activities</a>
     </div>
 </div>
 <div class=" mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
@@ -422,7 +422,7 @@
                 
             </div>
             <a href=""
-                class=" inline-block group rounded-lg  mt-8 text-white    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Plan Your Trip</a>
+                class=" inline-block group rounded-lg  mt-8 text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Plan Your Trip</a>
         </div>
         <figure class="md:basis-[561px]">
             <img class="max-h-[450px] w-full h-full object-cover rounded-3xl"
@@ -436,10 +436,10 @@
     <div class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto">
         <div class="">
             <h2 class="  text-6xl ">The Magnificence Gallery</h2>
-            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Photos by the amazing travellers</p>
+            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travellers</p>
         </div>
        
-            <a href="" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 md:px-20 ">View All Photos</a>
+            <a href="" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 md:px-20 ">View All Photos</a>
         
     </div>
     
@@ -466,12 +466,12 @@
 
     </div>
     <div class="block md:hidden text-center mt-6 max-w-[326px] w-full mx-auto">
-        <a href="" class="inline-block group text-center relative w-full  overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 px-6 ">View All Photos</a>
+        <a href="" class="inline-block group text-center relative w-full  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Photos</a>
     </div>
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Travelling With Our Thoughts</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">Recent Articles</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Recent Articles</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
             <div class=" ">
@@ -479,7 +479,7 @@
                     <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"
                         class="rounded-t-2xl" alt="" srcset="">
                 </figure>
-                <div class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl">
+                <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class=" inline-flex items-center gap-6">
                         <span class="inline-flex items-center gap-2">
                             <span>
@@ -491,15 +491,15 @@
                             </span> Travel_Engine
                         </span>
                         <span class="inline-flex items-center gap-2           ">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-primary-100 text-sm font-medium py-1.5 hover:bg-primary-100 hover:text-white">Lifestyle</a>
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-primary-100 text-sm font-medium py-1.5 hover:bg-primary-100 hover:text-white">Hiking</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                         </span>
                     </div>
-                    <h2 class="text-3xl mt-4 "><a href="" class="hover:text-primary-100">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
+                    <h2 class="text-3xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
                     <p class="mt-2 text-lg">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-primary-100 hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
                         Read more  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
@@ -513,11 +513,11 @@
 
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <a href="" class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-primary-100 border-primary-100  font-medium transition-all  hover:bg-primary-100 hover:text-white hover:border-primary-100  py-3.5 px-6 ">View All Articles</a>
+        <a href="" class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View All Articles</a>
     </div>
 </div>
 <div class="mt-10 md:mt-24 container-1320 mx-auto">
-    <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]"> <span class="bg-white inline-block px-6">Associated with:</span> </h2>
+    <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]"> <span class="bg-[rgb(var(--white-color))] inline-block px-6">Associated with:</span> </h2>
    
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
         @for ($i=0; $i < 6; $i++)
@@ -533,7 +533,7 @@
   
 </div>
 <div class="mt-10 md:mt-12 container-1320 mx-auto">
-    <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]"> <span class="bg-white inline-block px-6">Featured in:</span> </h2>
+    <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]"> <span class="bg-[rgb(var(--white-color))] inline-block px-6">Featured in:</span> </h2>
    
     <div class=" grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
         @for ($i=0; $i < 6; $i++)

@@ -81,10 +81,10 @@
                             class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h3 class="text-2xl text-white"><a href=""
-                                        class="hover:text-primary-100">{{ $activity['name'] }}</a> </h3>
+                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href=""
+                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
                                 @if ($activity['trips_count'] > 0)
-                                    <p class=" text-white mt-2 text-lg">
+                                    <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $activity['trips_count'] }} tours
                                     </p>
                                 @endif
@@ -92,7 +92,7 @@
                             <div
                                 class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
                                 <a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View
+                                    class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all   bg-gradient-custom">View
                                     All Tours</a>
                             </div>
                         </div>
@@ -116,10 +116,10 @@
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
-                        <h3 class="text-xl text-white"><a href=""
-                                class="hover:text-primary-100">{{ $activity['name'] }}</a> </h3>
+                        <h3 class="text-xl text-[rgb(var(--white-color))]"><a href=""
+                                class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
                         @if ($activity['trips_count'] > 0)
-                            <p class=" text-white mt-2 text-lg">
+                            <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                 {{ $activity['trips_count'] }} tours
                             </p>
                         @endif
@@ -129,15 +129,15 @@
                             class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                                <h3 class="text-xl  text-white"><a href=""
-                                        class="hover:text-primary-100">{{ $activity['name'] }}</a> </h3>
+                                <h3 class="text-xl  text-[rgb(var(--white-color))]"><a href=""
+                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
                                 @if ($activity['trips_count'] > 0)
-                                    <p class=" text-white mt-2 text-lg">
+                                    <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $activity['trips_count'] }} tours
                                     </p>
                                 @endif
                                 <a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group  text-white   font-medium transition-all   bg-gradient-custom mt-4">View
+                                    class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]   font-medium transition-all   bg-gradient-custom mt-4">View
                                     All Tours</a>
                             </div>
                         </div>
@@ -148,7 +148,7 @@
 
     </div>
     <div class="md:mt-16 mt-6 text-center">
-        <div class="loader w-20 text-primary-100 mx-auto"></div>
+        <div class="loader w-20 text-[rgb(var(--primary-color-100))] mx-auto"></div>
         <div class="loader-text mx-auto mt-5"></div>
 
 

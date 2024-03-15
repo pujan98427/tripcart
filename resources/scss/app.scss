@@ -3,54 +3,12 @@
   @tailwind components;
   @tailwind utilities;
 
-  @font-face {
-      font-family: 'Inter';
-      src: url('/public/fonts/Inter-Regular.woff2') format('woff2');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-  }
 
-  @font-face {
-      font-family: 'Inter';
-      src: url('/public/fonts/Inter-Medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-  }
 
-  @font-face {
-      font-family: 'Inter';
-      src: url('/public/fonts/Inter-SemiBold.woff2') format('woff2');
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-  }
 
-  @font-face {
-      font-family: 'Inter';
-      src: url('/public/fonts/Inter-Bold.woff2') format('woff2');
-      font-weight: bold;
-      font-style: normal;
-      font-display: swap;
-  }
-
-  @layer base {
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6 {
-          @apply font-semibold;
-          @apply text-base-100;
-      }
-
-  }
 
   //global
-//   @import "./abstract";
+   @import "./font";
   @import "./global-ui";
 
   

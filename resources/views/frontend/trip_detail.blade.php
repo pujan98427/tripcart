@@ -16,7 +16,7 @@
                              srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w" sizes="(max-width: 600px) 480px,
                     800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy"/>
                         <span
-                            class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1]">
+                            class="absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-[rgb(var(--white-color))] hoveringElement w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1]">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M21 21L16.65 16.65M11 8V14M8 11H14M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"
@@ -28,7 +28,7 @@
 
             </div>
             <button
-                class="absolute bottom-6 right-20  bg-white inline-flex text-base-100 items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-white hover:bg-primary-100 ">
+                class="absolute bottom-6 right-20  bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] ">
             <span>
                 <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -42,7 +42,7 @@
         </div>
 
         <div
-            class="block relative lg:hidden  before:content-[''] before:bg-white before:top-[calc(100%_-_24px)]  before:left-0 before:w-full before:absolute  before:rounded-tl-[32px] before:h-8 before:z-[10] before:rounded-tr-[32px]  ">
+            class="block relative lg:hidden  before:content-[''] before:bg-[rgb(var(--white-color))] before:top-[calc(100%_-_24px)]  before:left-0 before:w-full before:absolute  before:rounded-tl-[32px] before:h-8 before:z-[10] before:rounded-tr-[32px]  ">
             <swiper :pagination="{
                 type: 'fraction',
             }" :navigation="true" :modules="[Pagination]" class="mySwiper">
@@ -68,7 +68,7 @@
                     <h1 class="text-6xl">Everest Base Camp Trek: See the Majestic Mt. Everest - 7 Days</h1>
 
                     <div class="">
-                        <div class="bg-base-10 border border-base-30 pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl flex flex-wrap gap-10 mt-8">
+                        <div class="bg-base-10 border border-[rgb(var(--base-color-30))] pt-6 px-6 pb-24 lg:px-8 lg:py-10 rounded-3xl flex flex-wrap gap-10 mt-8">
                             <div class="flex gap-3 flex-[1_0_30%]" v-for="items in 12">
                                 <div>
                                     <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -78,8 +78,8 @@
                                     </svg>
                                 </div>
                                 <div class="">
-                                    <p class="text-base-50 text-sm">Transportation</p>
-                                    <p class="text-base-100 font-semibold mt-0.5">Bus, Airlines</p>
+                                    <p class="text-[rgb(var(--base-color-50))] text-sm">Transportation</p>
+                                    <p class="text-[rgb(var(--base-color-100))] font-semibold mt-0.5">Bus, Airlines</p>
                                 </div>
 
                             </div>
@@ -88,9 +88,9 @@
                     </div>
 
                     <div class="lg:hidden mt-6 ">
-                        <div class=" rounded-[32px] px-6 py-8 border border-base-20 shadow-6  sticky top-3">
+                        <div class=" rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6  sticky top-3">
                         <span class="text-xl font-semibold mb-1">Starting from <del
-                                class="text-base-40">US$3000</del></span>
+                                class="text-[rgb(var(--base-color-40))]">US$3000</del></span>
                             <strong class="text-5xl block">US$ 2,700</strong>
                             <ul class="list-none mt-6 space-y-2">
                                 @for($i = 0; $i < 4; $i++)
@@ -109,7 +109,7 @@
                         </div>
                     </div>
                 </div>
-                <section id="tripNav" class=" mt-10 sticky top-0 bg-white scroll-mt-14 z-[9999]">
+                <section id="tripNav" class=" mt-10 sticky top-0 bg-[rgb(var(--white-color))] scroll-mt-14 z-[9999]">
                     <livewire:trip-detail-nav/>
                 </section>
                 <section id="overview" class="mt-8 scroll-mt-20">
@@ -126,7 +126,7 @@
                             <ul class="list-none mt-8">
                                 @for ($i = 1; $i < 11; $i++)
                                     <li
-                                        class="border-base-20 border-t py-2.5 lg:py-4  flex items-start gap-3">
+                                        class="border-[rgb(var(--base-color-20))] border-t py-2.5 lg:py-4  flex items-start gap-3">
                                 <span class="text-[#58C27D]">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -150,7 +150,7 @@
                             <ul class="list-none mt-8">
                                 @for ($i = 1; $i < 11; $i++)
                                     <li
-                                        class="border-base-20 border-y py-2.5 lg:py-4   flex items-start gap-3">
+                                        class="border-[rgb(var(--base-color-20))] border-y py-2.5 lg:py-4   flex items-start gap-3">
                                 <span class="text-[#E84B4B]">
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -193,7 +193,7 @@
 
                     <div class="space-y-4">
                         @for ($i = 0; $i < 4; $i++)
-                            <div class="border-b border-base-20-16 hidden md:block ">
+                            <div class="border-b border-[rgb(var(--base-color-20))]-16 hidden md:block ">
                                 {{--                            <livewire:accordion :isActive="$i==0?true:false" :question="$questions" />--}}
                             </div>
                         @endfor
