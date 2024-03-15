@@ -200,7 +200,7 @@
                         </button>
                     </div>
                     <div class="mt-6 flow-root">
-                        <div class="-my-6 divide-y divide-gray-500/10">
+                        <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                             <div class="space-y-2 py-6">
                                 <ul class="mobile-menu">
                                     @foreach ($navigations as $navigation)

@@ -38,7 +38,6 @@ module.exports = {
                 },
 
                 "light-grey": "#F2F4F7",
-                "gray-50": "#F9FAFB",
                 "dark": "#D0D5DD",
                 "alert-green": "#12B76A",
                 "alert-red": "#E93D3D",
