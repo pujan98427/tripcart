@@ -16,7 +16,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     index: 0,
 });
 const navigations = ref({});
+const navigationLists = ref({});
 onMounted(()=>{
+    getNavigationLists();
     getNavigations();
 })
 
@@ -25,6 +27,17 @@ const getNavigations = (()=>{
         .get("/api/v1/navigations/lists")
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
+        })
+        .catch((error: AxiosError) => {
+            console.log("Unable to fetch items please save your seo first.");
+        });
+});
+
+const getNavigationLists = (()=>{
+    axios
+        .get("/api/v1/navigations")
+        .then((response: AxiosResponse) => {
+            navigationLists.value = response.data.data;
         })
         .catch((error: AxiosError) => {
             console.log("Unable to fetch items please save your seo first.");
