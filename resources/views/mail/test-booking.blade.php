@@ -142,7 +142,7 @@
         margin-top: 0.75rem ;
     }
 
-    .bg-white {
+    .bg-[rgb(var(--white-color))] {
         background-color: #ffff;
     }
 
@@ -263,7 +263,7 @@
         line-height: 1.5;
     }
 
-    .text-primary-100 {
+    .text-[rgb(var(--primary-color-100))] {
         color: #2A85FF;
     }
 
@@ -306,7 +306,7 @@
         border-width: 0px;
     }
 
-    .text-white {
+    .text-[rgb(var(--white-color))] {
         color: #ffff;
     }
     .w-2\/4 {
@@ -317,7 +317,7 @@
     <figure class="max-w-[211px] mx-auto my-0 ">
         <img class="w-full" src="/images/TravelSassLogoMain.svg" alt="">
     </figure>
-    <div class="bg-white py-8 px-6 rounded-2xl mt-6">
+    <div class="bg-[rgb(var(--white-color))] py-8 px-6 rounded-2xl mt-6">
         <strong class="text-center block">Dear Pujan Chapagain</strong>
         <p class="text-center mt-4">
             We're thrilled to share the excitement with you as your upcoming adventure is officially booked! 🎉 Get
@@ -417,7 +417,7 @@
                 
             </div>
             <div class="text-right">
-                <span class="inline-block text-primary-100">
+                <span class="inline-block text-[rgb(var(--primary-color-100))]">
                     <x-svgs.ArrowCircleRightSvg />
                 </span>
             </div>
@@ -464,9 +464,9 @@
                 <p class="text-center block mt-3">If you need any help whatsoever or just want to chat, our customer support team
                     is here to help.</p>
                 <button
-                    class="mt-4   text-center px-6 py-2.5 border-0  rounded-lg  text-white    font-medium transition-all  bg-gradient-custom">
+                    class="mt-4   text-center px-6 py-2.5 border-0  rounded-lg  text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom">
                     Send Email</button>
-                    <a href="" class="font-semibold mt-6 block text-primary-100 no-underline">Following us?</a>
+                    <a href="" class="font-semibold mt-6 block text-[rgb(var(--primary-color-100))] no-underline">Following us?</a>
                     <div class="mt-6 space-x-6">
                         <a href="" class="inline-block" ><img src="/images/facebook.svg" alt=""></a>
                         <a href="" class="inline-block"><img src="/images/twitter.svg" alt=""></a>

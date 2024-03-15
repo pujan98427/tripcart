@@ -3,7 +3,7 @@
 
     <span id="destinations-show-less-{{$tripId}}">
             @foreach ($destinations->slice(0,3) as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
+            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgb(var(--primary-color-100))]/90">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
@@ -12,7 +12,7 @@
                 $remainingCount = $destinations->count()-3;
             @endphp
             <button
-                class="text-primary-100 hover:text-primary-100/90 font-normal"
+                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
                 onclick="showMoreDestinations({{$tripId}})">
                     +{{ $remainingCount }} more
                 </button>
@@ -21,12 +21,12 @@
 
     <span id="destinations-show-more-{{$tripId}}" style="display: none;">
             @foreach ($destinations as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-primary-100/90">
+            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgb(var(--primary-color-100))]/90">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
 
         @endforeach
             <button
-                class="text-primary-100 hover:text-primary-100/90 font-normal"
+                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
                 onclick="showLessDestinations({{$tripId}})">
                 show less
             </button>

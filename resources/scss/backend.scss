@@ -1,3 +1,16 @@
+@layer base {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-semibold;
+        @apply text-base-100;
+    }
+
+}
 // login form
 .custom-shadow {
     position: relative;

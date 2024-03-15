@@ -4,7 +4,7 @@
 
 
 <footer class=" absolute bottom-0 left-0 right-0 ">
-    <div class="bg-[#101F37] text-white py-16">
+    <div class="bg-[#101F37] text-[rgb(var(--white-color))] py-16">
         <div class="container-1320 mx-auto">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div class="space-y-6">
@@ -57,49 +57,49 @@
                     </div>
                     <div class="flex items-center gap-2.5 text-lg">
                         <a href=""
-                            class="w-11 h-11 rounded-full border border-white/60 text-white/60 flex items-center justify-center hover:border-primary-100 hover:bg-primary-100 hover:text-white">
+                            class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                             <x-svgs.FacebookSvg />
                         </a>
                         <a href=""
-                            class="w-11 h-11 rounded-full border border-white/60 text-white/60 flex items-center justify-center hover:border-primary-100 hover:bg-primary-100">
+                            class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))]">
                             <x-svgs.TwitterSvg />
                         </a>
                         <a href=""
-                            class="w-11 h-11 rounded-full border border-white/60 text-white/60 flex items-center justify-center hover:border-primary-100 hover:bg-primary-100">
+                            class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))]">
                             <x-svgs.LinkedInSvg />
                         </a>
                         <a href=""
-                            class="w-11 h-11 rounded-full border border-white/60 text-white/60 flex items-center justify-center hover:border-primary-100 hover:bg-primary-100">
+                            class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))]">
                             <x-svgs.YoutubeSvg />
                         </a>
                         <a href=""
-                            class="w-11 h-11 rounded-full border border-white/60 text-white/60 flex items-center justify-center hover:border-primary-100 hover:bg-primary-100">
+                            class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))]">
                             <x-svgs.InstagramSvg />
                         </a>
 
                     </div>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-white">Top Destinations</h2>
+                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Top Destinations</h2>
                     <ul class="mt-6 space-y-5">
                         @for ($i = 0; $i < 5; $i++) 
                             <li>
-                                <a href="" class="hover:text-primary-100">Newly Opened Trails</a>
+                                <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Newly Opened Trails</a>
                             </li>
                         @endfor
                     </ul>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-white">Quick Links</h2>
+                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Quick Links</h2>
                     <ul class="mt-6 space-y-5">
                         @for ($i = 0; $i < 5; $i++) <li>
-                            <a href="" class="hover:text-primary-100">Terms & Condition Policy</a>
+                            <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Terms & Condition Policy</a>
                             </li>
                             @endfor
                     </ul>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-white">Newsletter</h2>
+                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Newsletter</h2>
                     <div>
                         <input type="email" name="" id="" placeholder="Enter your email"
                             class="w-full border border-white/60 px-4 py-3 rounded-full mt-6">
@@ -108,20 +108,20 @@
                                 <input  value="11"
                                     class="hidden simple-checkbox" type="checkbox" id="">
                                 <label for=""
-                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                             </span>
-                            <label for="" class="text-white ml-3 font-medium text-sm cursor-pointer">
+                            <label for="" class="text-[rgb(var(--white-color))] ml-3 font-medium text-sm cursor-pointer">
                                 I accept the terms & conditions
                             </label>
                         </div>
-                        <button class="mt-6  group rounded-lg   text-white    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Subscribe</button>
+                        <button class="mt-6  group rounded-lg   text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">Subscribe</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="bg-white  text-center md:text-left py-6 px-4  ">
+    <div class="bg-[rgb(var(--white-color))]  text-center md:text-left py-6 px-4  ">
         <div class="container-1320 mx-auto md:flex md:justify-between md:items-center md:gap-4 md:flex-wrap">
             <p>{{$text}}</p>
             <div class="hidden md:flex items-center gap-4 font-semibold">

@@ -12,7 +12,7 @@
 @endphp
 <div>
     @if (count($menus))
-    <div class="border-b border-base-30">
+    <div class="border-b border-[rgb(var(--base-color-30))]">
         @livewire('header', ['navigations' => $menus])
     </div>
     @endif
@@ -20,11 +20,11 @@
         <div class=" py-16 mx-auto text-center bg-cover bg-center" style="background-image:url(/images/background.png)" >
             <div class="max-w-[532px] mx-auto px-5">
                 <img src="/images/419.png" alt="">
-                <p class="text-primary-100 text-xl font-medium">Oops!</p>
+                <p class="text-[rgb(var(--primary-color-100))] text-xl font-medium">Oops!</p>
                 <h2 class="text-6xl mt-2 ">Page Not Found</h2>
                 <p class="text-lg text-base-80 mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
-                    <a href="" class="group rounded-lg  block text-white    font-medium transition-all  bg-gradient-custom px-4 py-3.5 w-full">BACK TO HOMEPAGE</a>
+                    <a href="" class="group rounded-lg  block text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom px-4 py-3.5 w-full">BACK TO HOMEPAGE</a>
                 </div>
     
             </div>
@@ -32,12 +32,12 @@
                 <form  class="relative w-full" >
                     <div class="">
                         <input
-                            class="h-[60px] text-sm shadow-1 rounded-lg py-3 border-2 border-base-30 w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
+                            class="h-[60px] text-sm shadow-1 rounded-lg py-3 border-2 border-[rgb(var(--base-color-30))] w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
                             type="search"
                             name="search"
                             placeholder="Search keywords"
                         />
-                       <span class="absolute top-5 left-4 text-base-50 hover:text-primary-100">
+                       <span class="absolute top-5 left-4 text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))]">
                            <x-svgs.SearchSvg />
                         </span> 
                     </div>
@@ -45,7 +45,7 @@
                     <div class="absolute top-2 right-2">
                         <button
                             type="button"
-                            class="  group rounded-lg   text-white    font-medium transition-all  bg-gradient-custom   py-2 px-6 "
+                            class="  group rounded-lg   text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-2 px-6 "
                         >
                             Search 
                         </button>

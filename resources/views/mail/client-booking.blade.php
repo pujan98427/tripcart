@@ -1,5 +1,5 @@
 <x-mail::message>
-    <div class="bg-white py-8 px-6 rounded-2xl ">
+    <div class="bg-[rgb(var(--white-color))] py-8 px-6 rounded-2xl ">
         <strong class="text-center block">Dear {{ $traveller_name }}</strong>
         <p class="text-center mt-4">
             We're thrilled to share the excitement with you as your upcoming adventure is officially booked! 🎉 Get ready for an incredible journey filled with unforgettable moments and breathtaking experiences.
@@ -97,7 +97,7 @@
                 <strong class="mt-2  block">{{ $booking->starts_at->format('j M, Y') }}</strong>
             </div>
             <div class="text-right">
-                <span class="inline-block text-primary-100">
+                <span class="inline-block text-[rgb(var(--primary-color-100))]">
                     <x-svgs.ArrowCircleRightSvg />
                 </span>
             </div>
@@ -151,9 +151,9 @@
                 <p class="text-center block mt-3">If you need any help whatsoever or just want to chat, our customer support team
                     is here to help.</p>
                 <button
-                    class="mt-4   text-center px-6 py-2.5 border-0  rounded-lg  text-white    font-medium transition-all  bg-gradient-custom">
+                    class="mt-4   text-center px-6 py-2.5 border-0  rounded-lg  text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom">
                     Send Email</button>
-                    <a href="" class="font-semibold mt-6 block text-primary-100 no-underline">Following us?</a>
+                    <a href="" class="font-semibold mt-6 block text-[rgb(var(--primary-color-100))] no-underline">Following us?</a>
                     <div class="mt-6 space-x-6">
                         <a href="" class="inline-block" ><img src="{{ asset('/images/facebook.svg') }}" alt=""></a>
                         <a href="" class="inline-block"><img src="{{ asset('/images/twitter.svg') }}" alt=""></a>

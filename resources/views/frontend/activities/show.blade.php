@@ -52,7 +52,7 @@
 {{ $activity->name }}
 @endsection
 @section('content')
-<div class="border-b border-base-30">
+<div class="border-b border-[rgb(var(--base-color-30))]">
     @livewire('header')
 </div>
 <div class="">
@@ -64,21 +64,21 @@
     <div class="lg:max-w-[1352px] lg:px-4 lg:mx-auto">
         <div class="mt-6  flex flex-col lg:flex-row gap-10 ">
             <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
-                <div class=" rounded-[32px] px-6 py-8 border border-base-20 shadow-6  sticky top-3">
+                <div class=" rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6  sticky top-3">
                     <div class="flex justify-between items-center">
                         <h2 class="text-2xl">
                             Sort & Filter
                         </h2>
                         <button
-                            class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Clear
+                            class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">Clear
                             all</button>
 
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Duration</h3>
-                            <span class="text-base-50 toggle-button">
+                            <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
@@ -95,11 +95,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Price</h3>
-                            <span class="text-base-50 toggle-button">
+                            <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
@@ -115,11 +115,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Destination</h3>
-                            <span class="text-base-50 toggle-button">
+                            <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
@@ -134,14 +134,14 @@
                                             <input class="hidden simple-checkbox" type="checkbox"
                                                 id="{{ $destination_filter->slug }}" />
                                             <label for="{{ $destination_filter->slug }}"
-                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                         </span>
                                         <label for="{{ $destination_filter->slug }}"
-                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                            class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                             {{ $destination_filter->name }}
                                         </label>
                                     </div>
-                                    <span class="text-base-50">{{ $destination_filter->trips_count }}</span>
+                                    <span class="text-[rgb(var(--base-color-50))]">{{ $destination_filter->trips_count }}</span>
                                 </div>
                                 @if (isset($destinations[$destination_filter->id]))
                                 @foreach ($destinations[$destination_filter->id] as $child_destination)
@@ -152,14 +152,14 @@
                                                 <input class="hidden simple-checkbox" type="checkbox"
                                                     id="{{ $child_destination->slug }}" />
                                                 <label for="{{ $child_destination->slug }}"
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                             </span>
                                             <label for="{{ $child_destination->slug }}"
-                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                 {{ $child_destination->name }}
                                             </label>
                                         </div>
-                                        <span class="text-base-50">{{ $child_destination->trips_count }}</span>
+                                        <span class="text-[rgb(var(--base-color-50))]">{{ $child_destination->trips_count }}</span>
                                     </div>
                                 </div>
                                 @endforeach
@@ -169,11 +169,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Activities</h3>
-                            <span class="text-base-50 toggle-button">
+                            <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
@@ -186,24 +186,24 @@
                                             <input class="hidden simple-checkbox" type="checkbox"
                                                 id="{{ $activity->slug }}" />
                                             <label for="{{ $activity->slug }}"
-                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                         </span>
                                         <label for="{{ $activity->slug }}"
-                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                            class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                             {{ $activity->name }}
                                         </label>
                                     </div>
-                                    <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                    <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                 </div>
                                 @endforeach
                             </div>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                     <div class="active">
                         <div class="flex items-center justify-between filter-toggle cursor-pointer">
                             <h3 class="text-lg">Difficulty Level</h3>
-                            <span class="text-base-50 toggle-button">
+                            <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                 <x-svgs.ChevronDownSvg />
                             </span>
                         </div>
@@ -216,14 +216,14 @@
                                             <input class="hidden simple-checkbox" type="checkbox"
                                                 id="{{ $difficulty_level->slug }}" />
                                             <label for="{{ $difficulty_level->slug }}"
-                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                         </span>
                                         <label for="{{ $difficulty_level->slug }}"
-                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                            class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                             {{ $difficulty_level->title }}
                                         </label>
                                     </div>
-                                    <span class="text-base-50">{{ $difficulty_level->trips_count }}</span>
+                                    <span class="text-[rgb(var(--base-color-50))]">{{ $difficulty_level->trips_count }}</span>
                                 </div>
                                 @endforeach
                             </div>
@@ -236,36 +236,36 @@
 
                     <div class="flex items-center justify-between">
                         <h1 class="text-5xl">{{ $activity->name }}</h1>
-                        <select class="sass-ui text-sm border-2 border-base-30 pl-4 py-2.5 pr-8  rounded-xl w-full hidden lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8  rounded-xl w-full hidden lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                         </select>
                     </div>
                     <x-editor-description :content="$activity->description" />
-                    <div class="border-b border-base-20 mt-6"></div>
+                    <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                     <div class="flex gap-4 lg:hidden items-center justify-between py-4">
                         <div class="">
-                            <button class="py-[11px] mobile-filter-toggle rounded-lg border border-base-30 gap-2 hover:bg-primary-100 hover:text-white hover:border-primary-100 inline-flex  px-6  text-sm">
+                            <button class="py-[11px] mobile-filter-toggle rounded-lg border border-[rgb(var(--base-color-30))] gap-2 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] inline-flex  px-6  text-sm">
                                 <span>
                                     <x-svgs.FilterSvg />
                                 </span>Filter
                             </button>
                             <div class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
                                 <div class="max-w-md w-screen pointer-events-auto ">
-                                    <div class="bg-white py-9 px-5 shadow-xl">
+                                    <div class="bg-[rgb(var(--white-color))] py-9 px-5 shadow-xl">
                                         <div class="flex items-center justify-between">
-                                            <button class="text-base-50 remove-mobile-filter hover:text-base-100">
+                                            <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:text-[rgb(var(--base-color-100))]">
                                                 <x-svgs.CrossSvg />
                                             </button>
                                             <h2 class="text-lg font-medium">Sort & Filter</h2>
                                             <button
-                                                class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Clear
+                                                class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">Clear
                                                 all</button>
                                         </div>
-                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                         <div class="active">
                                             <div class="flex items-center justify-between filter-toggle cursor-pointer">
                                                 <h3 class="text-lg">Duration</h3>
-                                                <span class="text-base-50 toggle-button">
+                                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </div>
@@ -285,11 +285,11 @@
         
         
                                         </div>
-                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                         <div class="active">
                                             <div class="flex items-center justify-between filter-toggle cursor-pointer">
                                                 <h3 class="text-lg">Price</h3>
-                                                <span class="text-base-50 toggle-button">
+                                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </div>
@@ -307,11 +307,11 @@
         
         
                                         </div>
-                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                         <div class="active">
                                             <div class="flex items-center justify-between filter-toggle cursor-pointer">
                                                 <h3 class="text-lg">Destination</h3>
-                                                <span class="text-base-50 toggle-button">
+                                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </div>
@@ -327,14 +327,14 @@
                                                                 <input class="hidden simple-checkbox" type="checkbox"
                                                                     id="{{ $destination_filter->slug }}" />
                                                                 <label for="{{ $destination_filter->slug }}"
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                             </span>
                                                             <label for="{{ $destination_filter->slug }}"
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                 {{ $destination_filter->name }}
                                                             </label>
                                                         </div>
-                                                        <span class="text-base-50">{{ $destination_filter->trips_count }}</span>
+                                                        <span class="text-[rgb(var(--base-color-50))]">{{ $destination_filter->trips_count }}</span>
                                                     </div>
                                                     @if (isset($destinations[$destination_filter->id]))
                                                     @foreach ($destinations[$destination_filter->id] as $child_destination)
@@ -345,14 +345,14 @@
                                                                     <input class="hidden simple-checkbox" type="checkbox"
                                                                         id="{{ $child_destination->slug }}" />
                                                                     <label for="{{ $child_destination->slug }}"
-                                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                        class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                 </span>
                                                                 <label for="{{ $child_destination->slug }}"
-                                                                    class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                    class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                     {{ $child_destination->name }}
                                                                 </label>
                                                             </div>
-                                                            <span class="text-base-50">{{ $child_destination->trips_count
+                                                            <span class="text-[rgb(var(--base-color-50))]">{{ $child_destination->trips_count
                                                                 }}</span>
                                                         </div>
                                                     </div>
@@ -363,11 +363,11 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                         <div class="active">
                                             <div class="flex items-center justify-between filter-toggle cursor-pointer">
                                                 <h3 class="text-lg">Activities</h3>
-                                                <span class="text-base-50 toggle-button">
+                                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </div>
@@ -381,24 +381,24 @@
                                                                 <input class="hidden simple-checkbox" type="checkbox"
                                                                     id="{{ $activity->slug }}" />
                                                                 <label for="{{ $activity->slug }}"
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                             </span>
                                                             <label for="{{ $activity->slug }}"
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                 {{ $activity->name }}
                                                             </label>
                                                         </div>
-                                                        <span class="text-base-50">{{ $activity->trips_count }}</span>
+                                                        <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                                     </div>
                                                     @endforeach
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="border-b border-base-30 my-6"></div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                                         <div class="active">
                                             <div class="flex items-center justify-between filter-toggle cursor-pointer">
                                                 <h3 class="text-lg">Difficulty Level</h3>
-                                                <span class="text-base-50 toggle-button">
+                                                <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </div>
@@ -412,14 +412,14 @@
                                                                 <input class="hidden simple-checkbox" type="checkbox"
                                                                     id="{{ $difficulty_level->slug }}" />
                                                                 <label for="{{ $difficulty_level->slug }}"
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                             </span>
                                                             <label for="{{ $difficulty_level->slug }}"
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer">
+                                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
                                                                 {{ $difficulty_level->title }}
                                                             </label>
                                                         </div>
-                                                        <span class="text-base-50">{{ $difficulty_level->trips_count }}</span>
+                                                        <span class="text-[rgb(var(--base-color-50))]">{{ $difficulty_level->trips_count }}</span>
                                                     </div>
                                                     @endforeach
                                                 </div>
@@ -431,7 +431,7 @@
                             </div>
 
                         </div>
-                        <select class="sass-ui text-sm border border-base-30 pl-4 py-2 pr-8 w-full rounded-xl w-full lg:block max-w-[260px]">
+                        <select class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl w-full lg:block max-w-[260px]">
                             <option value="A-Z">A-Z</option>
                             
                         </select>
@@ -439,20 +439,20 @@
                 </div>
                 <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                     <p class="text-center lg:text-left lg: mt-6 mt-4 ">480 trips found</p>
-                    <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
+                    <div class="mt-4 space-y-6 shadow-2  bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
                         @php
                         $numberOfItems = 3;
                         $items = range(1, $numberOfItems);
                         @endphp
                         @foreach ($items as $item)
-                        <div class="bg-white" v-for="items in 3">
+                        <div class="bg-[rgb(var(--white-color))]" v-for="items in 3">
                             <div class="px-6 ">
                                 <div class="flex md:flex-row flex-col gap-6">
                                     <figure class="relative z-10">
                                         <img class="rounded-2xl " src="https://placehold.co/321x250" alt="">
 
                                         <span
-                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-white text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">15%
+                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-[rgb(var(--white-color))] text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">15%
                                             OFF TODAY</span>
                                     </figure>
                                     <div class="md:max-w-[340px]">
@@ -475,7 +475,7 @@
                                             <div class="flex justify-between text-sm">
                                                 <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
                                                 <span>Trekking, Historic Sites <button
-                                                        class="text-primary-100 font-normal">+3
+                                                        class="text-[rgb(var(--primary-color-100))] font-normal">+3
                                                         more</button> </span>
                                             </div>
                                             <div class="flex justify-between text-sm">
@@ -518,7 +518,7 @@
                                 </div>
                             </div>
                             @if (!$loop->last)
-                            <div class="border-dashed border-b border-base-30 mt-6"></div>
+                            <div class="border-dashed border-b border-[rgb(var(--base-color-30))] mt-6"></div>
                             @endif
                         </div>
                         @endforeach

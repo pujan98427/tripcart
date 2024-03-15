@@ -8,7 +8,7 @@
     </div>
 
     <div
-        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-base-30 [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
+        class="space-y-4  itineraryAccordion [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-3 [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border-dashed [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-6">
         @foreach($itineraries as $index => $itinerary)
         <div class="pl-16 relative" wire:key="acc-{{$index}}">
             <livewire:itinerary-accordion :index="$index" :total_itineraries="count($itineraries)" :activeAccordion="$expandItinerary"
@@ -16,7 +16,7 @@
                 :images="$itinerary['images']" :images_count="$itinerary['images_count']" :meals="$itinerary['meals']"
                 :accommodation="$itinerary['accommodation']" />
                 @if (!$loop->last)
-                <div class="border-b border-base-20 pt-4"></div>
+                <div class="border-b border-[rgb(var(--base-color-20))] pt-4"></div>
                 @endif
         </div>
         @endforeach

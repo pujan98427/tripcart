@@ -8,7 +8,7 @@
             <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>
             <div class="flex gap-4 items-center mt-3">
                 <select
-                    class="rounded px-4 max-w-[120px] shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40">
+                    class="rounded px-4 max-w-[120px] shadow-1 h-11 border border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40">
                     <option value="">Title</option>
                     <option value="">Sub title</option>
                     <option value="">Title</option>

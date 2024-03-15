@@ -7,7 +7,7 @@
 
         </h3>
         <span
-            class="text-base-50 transition-all duration-300 ease-in-out {{$activeAccordion ? 'rotate-0' : 'rotate-180'}}">
+            class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out {{$activeAccordion ? 'rotate-0' : 'rotate-180'}}">
             <x-svgs.ChevronDownSvg />
         </span>
     </div>
@@ -27,7 +27,7 @@
                                         800px" src="{{ $image['image'] }}" alt="{{ $image['image_title'] }}"
                                         title="{{ $image['image_caption'] }}" />
                                     <span
-                                        class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-white  w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                        class="absolute top-2/4 left-2/4 group-hover:auto group-hover:scale-100 scale-[0.75] -translate-y-[calc(50%_-_10px)] group-hover:opacity-100 group-hover:visibility-100 -translate-x-2/4 group-hover:-translate-y-2/4 bg-[rgb(var(--white-color))]  w-16 h-16 rounded-full flex items-center justify-center opacity-0 visibility-0 cursor-pointer z-[1] transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
                                             xmlns="http://www.w3.org/2000/svg">
                                             <path
@@ -41,7 +41,7 @@
                         </div>
                         @if ($images_count>3)
                             <button
-                                class="absolute bottom-4 right-4 shadow-1 bg-white inline-flex text-base-100 items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-white hover:bg-primary-100 " wire:click="toggleGallery">
+                                class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] " wire:click="toggleGallery">
                                 <span>
                                     + {{ $images_count-3 }}
                                 </span>
@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 @if ($meals || $accommodation)
-                <div class="bg-[#F8F8F8] space-y-4 border border-base-30 px-4 py-5 md:px-8 md:py-6 rounded-3xl  mt-6">
+                <div class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl  mt-6">
                     @if ($accommodation)
                     <div class="flex items-center gap-4 md:gap-6">
                         <span class="">

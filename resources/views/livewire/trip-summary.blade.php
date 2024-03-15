@@ -1,5 +1,5 @@
 <div class="{{ $type == 'desktop' ? 'flex-[0_0_380px]  sticky top-8 hidden lg:block' : '' }}">
-    <div class="bg-white shadow-6 p-6 border border-base-30 rounded-2xl">
+    <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
         <div class="flex gap-4">
             <figure class="max-w-[120px]">
                 @if ($trip->defaultImage)
@@ -12,7 +12,7 @@
             </figure>
             <h3 class="">{{ $trip->name }}</h3>
         </div>
-        <div class="border-b border-base-30 my-6 "></div>
+        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4">
 
             <div class="flex items-center gap-4 lg:gap-12">
@@ -46,7 +46,7 @@
             </div>
 
         </div>
-        <div class="border-b border-base-30 my-6 "></div>
+        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4  ">
             <h4 class="text-xl">Price Details</h4>
             <div class="flex r justify-between gap-4 ">
@@ -105,7 +105,7 @@
                 <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
         </div>
-        <div class="border-b border-base-30 my-6 "></div>
+        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="flex r justify-between gap-4 ">
             <label class="font-semibold  text-lg" for="">
                 Total Price
@@ -115,7 +115,7 @@
             </span>
             <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
-        {{--        <div class="border-b border-base-30 my-6 "></div> --}}
+        {{--        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div> --}}
         {{--        <div class="flex r justify-between gap-4 "> --}}
         {{--            <label class="font-semibold  text-lg" for=""> --}}
         {{--                Deposit Today: --}}

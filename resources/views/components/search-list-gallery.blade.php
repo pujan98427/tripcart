@@ -108,7 +108,7 @@
         <div
             class="absolute inset-0  px-4 z-10 flex items-center justify-between">
             <buttonswe_trip_activities
-                class="slider-prev text-white hover:text-primary-100">
+                class="slider-prev text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
                 <svg width="8" height="14" viewBox="0 0 8 14"
                      fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M7 13L1 7L7 1" stroke="currentcolor"
@@ -117,7 +117,7 @@
                 </svg>
             </buttonswe_trip_activities>
             <button
-                class="slider-next text-white hover:text-primary-100">
+                class="slider-next text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
                 <svg width="8" height="14" viewBox="0 0 8 14"
                      fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1 13L7 7L1 1" stroke="currentcolor"

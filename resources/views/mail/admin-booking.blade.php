@@ -1,5 +1,5 @@
 <x-mail::message>
-    <div class="bg-white py-8 px-6 rounded-2xl mt-6">
+    <div class="bg-[rgb(var(--white-color))] py-8 px-6 rounded-2xl mt-6">
         <strong class="text-center block">Dear {{ $notifiable->first_name }} {{ $notifiable->last_name }}</strong>
         <p class="text-center mt-4">
             We hope this message finds you well. We're delighted to inform you that Dominic Reynolds has successfully booked an upcoming adventure through your esteemed agency . 🎉
@@ -97,7 +97,7 @@
                 <strong class="mt-2  block">{{ $booking->starts_at->format('j M, Y') }}</strong>
             </div>
             <div class="text-right">
-                <span class="inline-block text-primary-100">
+                <span class="inline-block text-[rgb(var(--primary-color-100))]">
                     <x-svgs.ArrowCircleRightSvg />
                 </span>
             </div>

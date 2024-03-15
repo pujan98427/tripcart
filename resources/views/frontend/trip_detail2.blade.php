@@ -73,7 +73,7 @@
                         </div>
                     </div>
 
-                    <div id="tripNav" class=" mb-8 sticky top-0 bg-white overflow-hidden scroll-mt-14 z-[9998]">
+                    <div id="tripNav" class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998]">
                         <livewire:trip-detail-nav :trip="[
                             'overview' => true,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -135,16 +135,16 @@
 
         </div>
         <div
-            class="border-base-30 lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-white">
+            class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]">
             <div class="flex py-4 px-5 items-center justify-between ">
                 <div class="">
                     <span class="text-sm font-semibold mb-1"> From <del
-                            class="text-base-40">{{ $pricing['starting_price'] }}</del></span>
+                            class="text-[rgb(var(--base-color-40))]">{{ $pricing['starting_price'] }}</del></span>
                     <strong class="text-xl block">{{ $pricing['discount_price'] }}</strong>
                 </div>
                 <div class="">
                     <a href="#availability"
-                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-white  bg-gradient-custom font-medium transition-all   z-[9999]">Choose
+                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all   z-[9999]">Choose
                         your date</a>
                 </div>
 
