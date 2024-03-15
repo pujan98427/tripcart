@@ -80,10 +80,10 @@
                             class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h3 class="text-2xl text-white"><a href=""
-                                        class="hover:text-primary-100">{{ $destination['name'] }}</a> </h3>
+                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href=""
+                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a> </h3>
                                 @if ($destination['trips_count'] > 0)
-                                    <p class=" text-white mt-2 text-lg">
+                                    <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $destination['trips_count'] }} tours
                                     </p>
                                 @endif
@@ -91,7 +91,7 @@
                             <div
                                 class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
                                 <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group  text-white    font-medium transition-all   bg-gradient-custom">View
+                                    class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all   bg-gradient-custom">View
                                     All Tours</a>
                             </div>
                         </div>

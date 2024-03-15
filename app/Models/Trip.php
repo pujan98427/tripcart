@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Routing\Pipeline;
 
 class Trip extends Model
 {
@@ -48,6 +49,24 @@ class Trip extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    public static function filteredTripList()
+    {
+        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description'])->latest();
+        return app(Pipeline::class)
+            ->send($trips)
+            ->through([
+                \App\QueryFilters\SearchTrip::class,
+            ])
+            ->thenReturn()->paginate(request()->input('perpage', 10));
+    }
+
+    public function getAllTrips()
+    {
+        return Trip::with([
+            'defaultImage.image'
+        ]);
     }
 
     public function user(): BelongsTo

@@ -20,6 +20,7 @@ import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import SearchField from "@/components/SearchField.vue";
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -32,13 +33,16 @@ onMounted(() => {
 });
 
 const fetchTripList = (): void => {
+    loading.value = true;
     axios
         .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
             console.log(response.data);
-            if(response.data.data.length < 1 && filters.value.page > 1){
-                filters.value.page = filters.value.page -1;
+            if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_trip.length > 0){
+                filters.value.page = 1;
+                loading.value = true;
             }else{
+                filters.value.page = response.data.meta.current_page;
                 trips.value = response.data;
                 loading.value = false;
             }
@@ -56,11 +60,13 @@ function addNewTrips() {
 }
 
 const debounceFn = useDebounceFn(() => {
+    loading.value = true;
     fetchTripList();
 }, 500);
 const filters = ref({
     perPage: 10,
     page: 1,
+    search_trip: '',
 });
 watch(
     filters,
@@ -167,34 +173,37 @@ const isAllChecked = computed(() => {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div class="mt-8" v-if="loading">
-                        <TableLoader />
-                    </div>
-                    <div v-else>
+                    <div>
                         <div class="flex items-center justify-between">
                             <h1 class="inline-flex items-center gap-2">
                                 All Trips
                             </h1>
-                            <ButtonOutline
-                                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                                @click="addNewTrips"
-                            >
-                                <span class="inline-flex">
-                                    <AddSvg />
-                                </span>
-                                Add New Trips
-                            </ButtonOutline>
+                            <div class="flex justify-center items-center gap-3">
+                                <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
+                                <ButtonOutline
+                                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                    @click="addNewTrips"
+                                >
+                                    <span class="inline-flex">
+                                        <AddSvg />
+                                    </span>
+                                    Add New Trips
+                                </ButtonOutline>
+                            </div>
                         </div>
-                        <EmptyCase
-                            v-if="trips.data.length < 1"
-                            title="You haven't created any trip yet."
-                        >
-                        </EmptyCase>
+                        <div class="mt-8" v-if="loading">
+                            <TableLoader />
+                        </div>
                         <div
                             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                             v-else
                         >
-                            <table class="w-full rounded-lg">
+                            <EmptyCase
+                                v-if="trips.data.length < 1 && !loading"
+                                title="You haven't created any trip yet."
+                            >
+                            </EmptyCase>
+                            <table class="w-full rounded-lg" v-else>
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
