@@ -27,15 +27,7 @@ class TripController extends Controller
 {
     public function index(Request $request)
     {
-        $trips = Trip::query()
-            ->with('defaultImage.image')
-            ->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description'])
-            ->whereUserId(auth()->id())
-            ->whereInitialFactory(false)
-            ->latest()
-            ->paginate($request->perPage);
-
-        return TripResource::collection($trips);
+        return TripResource::collection(Trip::filteredTripList());
     }
 
     public function default(): JsonResponse
