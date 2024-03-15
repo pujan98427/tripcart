@@ -10,6 +10,9 @@ import {
     populateAllBlocks,
 } from "./helpers/editorInitialBocksPopulate";
 
+import { populateHeaderBlocks,
+    populateAllHeaderBlocks,} from "./helpers/editorInitialHeaderPopulate";
+
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 
@@ -18,6 +21,8 @@ const builderStore = useBuilderStore();
 onMounted(() => {
     populateAllBlocks();
     populateContentBlocks();
+    populateAllHeaderBlocks();
+    populateHeaderBlocks();
 });
 
 const toggleCustomizer = ref(true);
@@ -68,6 +73,19 @@ function handleCustomizer() {
                         : 'pl-0 transition-all ease-in-out'
                 "
             >
+                <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
+                    <template
+                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"
+                        :key="headerindex"
+                    >
+                        <component
+                            :is="headerblock.component"
+                            :id="headerblock.id"
+                            :name="headerblock.name"
+                            :index="headerindex"
+                        />
+                    </template>
+                </div>
                 <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
                     <template
                         v-for="(block, index) in builderStore.contentBlocks"

@@ -5,6 +5,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         togglePredefineBlock: false,
         contentBlocks: [],
         allBlocks: [],
+        headerBlocks: [],
+        allHeaderBlocks: [],
     }),
     actions: {
         openPredefineBlock() {
