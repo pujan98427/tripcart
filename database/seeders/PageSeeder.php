@@ -15,9 +15,11 @@ class PageSeeder extends Seeder
         $pages = [
             [
                 'name' => 'Home page',
+                'code' => 'home',
             ],
             [
                 'name' => 'Blog page',
+                'code' => 'blog',
             ],
         ];
 

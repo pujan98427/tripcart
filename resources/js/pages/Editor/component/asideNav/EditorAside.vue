@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { ref } from "vue";
+<script lang="ts" setup>
+import { onMounted, ref } from 'vue';
 import {
     AddInsideCircleSvg,
     BodySvg,
@@ -40,7 +40,6 @@ const showRepeater = ref(false);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
 
-
 const defaultColors = [
     "#96c7fd",
     "#f3a8b3",
@@ -67,10 +66,14 @@ function colorPicker() {
 function openSucker(isOpen) {
     console.log(isOpen);
 }
-const handleToggle = () => {
+
+const handleToggle = (blockType) => {
     document.body.style.overflow = "hidden";
+    builderStore.blockType = blockType;
     builderStore.openPredefineBlock();
 };
+
+const expandDropdown = ref();
 
 const selectedOption = ref("layout");
 function handleTabChange(event) {
@@ -104,6 +107,11 @@ function updateAgeRange(count: string): void {
         spacing.value = newValue;
     }
 }
+
+onMounted(() => {
+    builderStore.fetchBlocks();
+});
+
 
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
@@ -282,10 +290,10 @@ onUnmounted(() => {
                         :style="`background-color: ${builderStore.color}`" @click="colorPicker">
                         </span>
                         <div class="color-picker--wrapper right-0" v-if="showColorPicker">
-                            <ColorPicker 
-                            theme="light"          
-                            :color="builderStore.color"           
-                            :sucker-hide="showColorPicker"  
+                            <ColorPicker
+                            theme="light"
+                            :color="builderStore.color"
+                            :sucker-hide="showColorPicker"
                             :sucker-canvas="null"
                             :sucker-area="[]"
                             :colors-default="defaultColors"
@@ -474,7 +482,7 @@ onUnmounted(() => {
                                 >
                                     <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
                                         <AddInsideCircleSvg />
-                                        Add 
+                                        Add
                                     </span>
                                 </button>
                             </div>
@@ -878,7 +886,7 @@ onUnmounted(() => {
                                         Color
                                     </label>
                                 </span>
-                               
+
                             </div>
                             <div class="mt-6">
                                 <span class="text-sm inline-block">
