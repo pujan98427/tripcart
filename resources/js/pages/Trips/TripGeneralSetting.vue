@@ -754,11 +754,11 @@ function updateAgeRange(count: string, index: number): void {
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-md passHoverColorWhite py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
-                                            class="scale-[0.8] text-base-50 inheritHoverColorWhite w-3 inline-block"
+                                            class="scale-[0.8] text-base-50 group-hover:text-white group-focus:text-white w-3 inline-block"
                                         />
                                     </span>
                                 </p>
