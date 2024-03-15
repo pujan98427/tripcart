@@ -13,6 +13,9 @@ import {
 import { populateHeaderBlocks,
     populateAllHeaderBlocks,} from "./helpers/editorInitialHeaderPopulate";
 
+import { populateFooterBlocks,
+    populateAllFooterBlocks,} from "./helpers/editorInitialFooterPopulate";
+
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 
@@ -23,6 +26,8 @@ onMounted(() => {
     populateContentBlocks();
     populateAllHeaderBlocks();
     populateHeaderBlocks();
+    populateAllFooterBlocks();
+    populateFooterBlocks();
 });
 
 const toggleCustomizer = ref(true);
@@ -96,6 +101,19 @@ function handleCustomizer() {
                             :id="block.id"
                             :name="block.name"
                             :index="index"
+                        />
+                    </template>
+                </div>
+                <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
+                    <template
+                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"
+                        :key="footerindex"
+                    >
+                        <component
+                            :is="footerblock.component"
+                            :id="footerblock.id"
+                            :name="footerblock.name"
+                            :index="footerindex"
                         />
                     </template>
                 </div>

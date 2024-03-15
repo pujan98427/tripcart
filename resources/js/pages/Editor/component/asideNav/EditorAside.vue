@@ -101,15 +101,6 @@ function updateAgeRange(count: string): void {
                             {{ headerblock.name }}
                         </a>
                     </span>
-                    <span
-                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer"
-                    >
-                        <DeleteSvg
-                            class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100 group-hover:visible"
-                            @click="builderStore.removeContentBlock(index)"
-                        />
-                        <SettingSvg />
-                    </span>
                 </li>
             </ul>
         </div>
@@ -180,35 +171,26 @@ function updateAgeRange(count: string): void {
             </div>
             <ul class="space-y-2 px-4 py-6">
                 <li
+                    v-for="(footerblock, index) in builderStore.footerBlocks"
                     class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
+                    :key="footerblock.id"
                 >
                     <span class="flex items-center gap-2">
-                        <FooterSvg />
-                        Top Header
-                    </span>
-                    <span
-                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
-                    >
-                        <DeleteSvg
-                            class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100 group-hover:visible"
-                        />
-                        <SettingSvg />
-                    </span>
-                </li>
-                <li
-                    class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
-                >
-                    <span class="flex items-center gap-2">
-                        <FooterSvg />
-                        Info Footer
-                    </span>
-                    <span
-                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
-                    >
-                        <DeleteSvg
-                            class="invisible opacity-0 group-hover:opacity-100 transition-all duration-100 group-hover:visible"
-                        />
-                        <SettingSvg />
+                        <span class="grid place-items-center w-4 relative">
+                            <span
+                                class="group-hover:opacity-0 w-full grid transition-all duration-100 opacity-100 absolute"
+                            >
+                                <BodySvg />
+                            </span>
+                            <span
+                                class="opacity-0 w-full transition-all grid absolute duration-100 group-hover:opacity-100 cursor-move"
+                            >
+                                <DragSvg />
+                            </span>
+                        </span>
+                        <a :href="`#${footerblock.id}`">
+                            {{ footerblock.name }}
+                        </a>
                     </span>
                 </li>
             </ul>
