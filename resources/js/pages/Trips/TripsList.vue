@@ -178,16 +178,18 @@ const isAllChecked = computed(() => {
                             <h1 class="inline-flex items-center gap-2">
                                 All Trips
                             </h1>
-                            <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
-                            <ButtonOutline
-                                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                                @click="addNewTrips"
-                            >
-                                <span class="inline-flex">
-                                    <AddSvg />
-                                </span>
-                                Add New Trips
-                            </ButtonOutline>
+                            <div class="flex justify-center items-center gap-3">
+                                <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
+                                <ButtonOutline
+                                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                    @click="addNewTrips"
+                                >
+                                    <span class="inline-flex">
+                                        <AddSvg />
+                                    </span>
+                                    Add New Trips
+                                </ButtonOutline>
+                            </div>
                         </div>
                         <div class="mt-8" v-if="loading">
                             <TableLoader />
