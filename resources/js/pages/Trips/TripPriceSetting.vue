@@ -491,8 +491,7 @@ function errorMessage(
                                 <div class="border-b border-base-20 my-4"></div>
                                 <p class="mt-4 text-sm text-base-70">
                                     Group discount for selling price -
-                                    {{ useAuth.user.currency
-                                    }}{{ price.sellingPrice ?? 0 }}
+                                    {{ price.sellingPrice ?? 0 }}
                                 </p>
                                 <div class="max-w-[527px] flex gap-5 mt-6">
                                     <div class="">
