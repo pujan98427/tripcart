@@ -20,4 +20,9 @@ class UserPageBlockRepository
             )
             ->get();
     }
+
+    public function destroy(array $ids): int
+    {
+        return UserPageBlock::destroy($ids);
+    }
 }

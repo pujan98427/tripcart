@@ -13,6 +13,7 @@ const selectedOption = ref('library-blocks');
 const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
 const blockLayouts = computed(() => {
+    console.log('builderStore.blocks', builderStore.blocks);
     let layouts = [];
     builderStore.blocks.forEach((block) => {
         if (block.type === builderStore.blockType) {

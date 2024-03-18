@@ -11,8 +11,9 @@ import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 const builderStore = useBuilderStore();
 
-const handleToggle = () => {
+const handleToggle = (blockType) => {
     document.body.style.overflow = "hidden";
+    builderStore.blockType = blockType;
     builderStore.openPredefineBlock();
 };
 const settingClick = (block)=>{
@@ -55,7 +56,7 @@ const settingClick = (block)=>{
             >
                 <DeleteSvg
                     class="invisible opacity-0 group-hover:opacity-100 transition-all hover:text-primary-100 duration-100 group-hover:visible"
-                    @click="builderStore.removeContentBlock(index)"
+                    @click="builderStore.removeContentBlock(index, blockLayout.id)"
                 />
                 <SettingSvg class="hover:text-primary-100" @click="settingClick(block)"/>
             </span>
@@ -64,7 +65,7 @@ const settingClick = (block)=>{
         </template>
         <li
             class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group cursor-pointer"
-            @click.prevent="handleToggle"
+            @click.prevent="handleToggle('content')"
         >
             <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
                 <AddInsideCircleSvg />

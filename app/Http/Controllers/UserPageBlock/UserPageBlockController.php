@@ -7,6 +7,7 @@ namespace App\Http\Controllers\UserPageBlock;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserPageBlock\UserPageBlockResource;
 use App\Models\Page;
+use App\Models\UserPageBlock;
 use App\Response\ApiResponse;
 use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\JsonResponse;
@@ -28,5 +29,12 @@ class UserPageBlockController extends Controller
         return ApiResponse::success(
             UserPageBlockResource::collection($this->userPageBlockService->getPageBlocks($page))->resolve()
         );
+    }
+
+    public function destroy(UserPageBlock $userPageBlock): JsonResponse
+    {
+        $this->userPageBlockService->destroy($userPageBlock);
+
+        return ApiResponse::noContent();
     }
 }

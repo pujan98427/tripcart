@@ -5,9 +5,12 @@ declare(strict_types = 1);
 namespace App\Services\UserPageBlock;
 
 use App\Models\Page;
+use App\Models\UserPageBlock;
 use App\Repositories\PageLayoutRepository;
 use App\Repositories\UserPageBlockRepository;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Gate;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class UserPageBlockService
 {
@@ -54,5 +57,14 @@ class UserPageBlockService
         }
 
         return $page->userPageBlocks;
+    }
+
+    public function destroy(UserPageBlock $userPageBlock): int
+    {
+        if (Gate::denies('destroy', $userPageBlock)) {
+            throw new AccessDeniedHttpException('You are not authorized to delete this block');
+        }
+        
+        return $this->userPageBlockRepository->destroy([$userPageBlock->id]);
     }
 }

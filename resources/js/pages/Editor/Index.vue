@@ -135,16 +135,17 @@ function handleCustomizer() {
                         />
                     </template>
                     <template
-                        v-for="(block, index) in builderStore.userBlockLayouts"
+                        v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         v-if="builderStore.userBlockLayouts"
                         :key="index"
 
                     >
                         <component
-                            :is="getBlockComponent(block.identifier)"
-                            :id="block.id"
+                            :is="getBlockComponent(userBlockLayout.identifier)"
+                            :id="userBlockLayout.id"
                             :index="index"
-                            :name="block.name"
+                            :name="userBlockLayout.name"
+                            :user-block-id="userBlockLayout.id"
                         />
                     </template>
                     <!--                    <template-->

@@ -4,17 +4,19 @@ import EditorSelection from '../../Selection/EditorSelection.vue';
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
-    index: 0
+    index: 0,
+    userBlockId: null
 });
 </script>
 
 <template>
     <section class="relative group">
-        <EditorSelection :index="props.index">{{ props.name }}</EditorSelection>
+        <editor-selection :index="props.index" :user-block-id="props.userBlockId">{{ props.name }}</editor-selection>
         <div class="relative">
             <div
                 class="bg-cover bg-center bg-no-repeat"
