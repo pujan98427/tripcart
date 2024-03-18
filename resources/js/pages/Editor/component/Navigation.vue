@@ -73,7 +73,7 @@ const getNavigationLists = (()=>{
             <div class="hidden lg:flex lg:items-center lg:gap-x-8">
                 <div class="lg:flex  lg:gap-x-8 ">
                     <ul class="lg:flex lg:gap-x-8 desktop-menu">
-                        <li :class="'relative group' + ((navigation.links && navigation.links.length>0) ? 'has-children' : '')"
+                        <li :class="'relative group' + ((navigation.links && navigation.links.length>0) ? ' has-children' : '')"
                             v-for="(navigation,index) in navigations" :key="index"
                         >
                                     <a :href="navigation.link " v-if="(navigation.links && navigation.links.length<1)"
@@ -88,7 +88,7 @@ const getNavigationLists = (()=>{
                                         class="sub-menu opacity-0 rounded-lg invisible absolute top-full left-0 z-10 bg-white  shadow-8 min-w-[230px]">
                                             <li
                                                 class="relative group"
-                                                :class="(secondLevel.links && secondLevel.links.length>0) ? 'has-children' : ''"
+                                                :class="(secondLevel.links && secondLevel.links.length>0) ? ' has-children' : ''"
                                                 v-for="(secondLevel, levelindex) in navigation.links" :key="levelindex"
                                                 >
                                                 <template v-if="(secondLevel.links && secondLevel.links.length>0)">
@@ -176,4 +176,5 @@ const getNavigationLists = (()=>{
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+   
 </style>

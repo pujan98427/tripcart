@@ -90,8 +90,6 @@ function handleCustomizer() {
                             :index="headerindex"
                         />
                     </template>
-                </div>
-                <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
                     <template
                         v-for="(block, index) in builderStore.contentBlocks"
                         :key="index"
@@ -103,8 +101,6 @@ function handleCustomizer() {
                             :index="index"
                         />
                     </template>
-                </div>
-                <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
                     <template
                         v-for="(footerblock, footerindex) in builderStore.footerBlocks"
                         :key="footerindex"
