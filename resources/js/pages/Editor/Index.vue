@@ -119,3 +119,7 @@ function handleCustomizer() {
         </main>
     </Layout>
 </template>
+<style lang="scss">
+    @import "../../../scss/frontend.scss";
+ 
+</style>
