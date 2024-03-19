@@ -3,6 +3,9 @@ import { defineStore } from "pinia";
 export const useBuilderStore = defineStore("useBuilderStore", {
     state: () => ({
         togglePredefineBlock: false,
+        openSettingTab: false,
+        activeTab : null,
+        settingTitle : null,
         contentBlocks: [],
         allBlocks: [],
         headerBlocks: [],
@@ -22,5 +25,11 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 (block, __index) => index !== __index,
             );
         },
+        changeSettingTab(tab) {
+            this.activeTab = tab;
+            console.log(tab);
+            this.settingTitle = tab.name;
+            this.openSettingTab = !this.openSettingTab;
+        }
     },
 });

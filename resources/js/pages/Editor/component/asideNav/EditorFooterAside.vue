@@ -6,6 +6,9 @@ import {
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 const builderStore = useBuilderStore();
+const settingClick = (block)=>{
+    builderStore.changeSettingTab(block);
+};
 </script>
 
 <template>
@@ -29,7 +32,7 @@ const builderStore = useBuilderStore();
                     </a>
                 </span>
                 <span class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer">
-                    <SettingSvg  class="hover:text-primary-100"/>
+                    <SettingSvg  class="hover:text-primary-100" @click="settingClick(footerblock)"/>
                 </span>
             </li>
         </ul>

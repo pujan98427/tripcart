@@ -46,35 +46,24 @@ function updateAgeRange(count: string): void {
         spacing.value = newValue;
     }
 }
+
+const collapseSetting = ()=>{
+    builderStore.openSettingTab = false;
+    builderStore.settingTitle = '';
+};
 </script>
 
 <template>
-    <div class="">
-        <h2 class="text-xl px-6 py-4">Homepage</h2>
-        <div class="border-b border-base-20"></div>
-        <div class="pt-6">
-           <EditorHeaderAside />
-        </div>
-        <div class="border-b border-base-30"></div>
-        <div class="pt-6">
-            <EditorContentAside />
-        </div>
-        <div class="border-b border-base-30"></div>
-        <div class="pt-6">
-            <EditorFooterAside />
-        </div>
-    </div>
-
     <!-- setting -->
 
-    <div class="">
+    <div class="" v-if="builderStore.openSettingTab">
         <h2 class="text-xl px-6 py-4 inline-flex items-center">
-            <button class="-rotate-90 inline-block">
+            <button class="-rotate-90 inline-block" @click="collapseSetting">
                 <ChevronDownSvg />
             </button>
             <span
                 class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
-                >Homepage</span
+                >{{ builderStore.settingTitle }}</span
             >
         </h2>
         <div class="border-b border-base-20"></div>
@@ -749,6 +738,21 @@ function updateAgeRange(count: string): void {
                     </Accordion>
                 </div>
             </div>
+        </div>
+    </div>
+    <div class="" v-else>
+        <h2 class="text-xl px-6 py-4">Homepage</h2>
+        <div class="border-b border-base-20"></div>
+        <div class="pt-6">
+           <EditorHeaderAside />
+        </div>
+        <div class="border-b border-base-30"></div>
+        <div class="pt-6">
+            <EditorContentAside />
+        </div>
+        <div class="border-b border-base-30"></div>
+        <div class="pt-6">
+            <EditorFooterAside />
         </div>
     </div>
 </template>

@@ -15,8 +15,9 @@ const handleToggle = () => {
     document.body.style.overflow = "hidden";
     builderStore.openPredefineBlock();
 };
-
-
+const settingClick = (block)=>{
+    builderStore.changeSettingTab(block);
+};
 </script>
 
 <template>
@@ -56,7 +57,7 @@ const handleToggle = () => {
                     class="invisible opacity-0 group-hover:opacity-100 transition-all hover:text-primary-100 duration-100 group-hover:visible"
                     @click="builderStore.removeContentBlock(index)"
                 />
-                <SettingSvg class="hover:text-primary-100" />
+                <SettingSvg class="hover:text-primary-100" @click="settingClick(block)"/>
             </span>
         </li>
         <li
