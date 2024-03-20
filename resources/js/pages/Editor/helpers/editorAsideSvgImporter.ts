@@ -4,6 +4,7 @@ import BodySvg from "@/svgs/BodySvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
@@ -21,6 +22,7 @@ export {
     CopySvg,
     DeleteSvg,
     DropdownCard,
+    EditSvg,
     DragSvg,
     EyeOffSvg,
     FooterSvg,
