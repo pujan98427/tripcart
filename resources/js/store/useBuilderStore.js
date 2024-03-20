@@ -5,6 +5,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         togglePredefineBlock: false,
         openSettingTab: false,
         activeTab : null,
+        settings : null,
         settingTitle : null,
         contentBlocks: [],
         allBlocks: [],
@@ -27,8 +28,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         changeSettingTab(tab) {
             this.activeTab = tab;
-            console.log(tab);
             this.settingTitle = tab.name;
+            this.settings = tab.settings;
             this.openSettingTab = !this.openSettingTab;
         }
     },

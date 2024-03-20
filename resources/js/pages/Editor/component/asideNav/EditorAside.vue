@@ -50,6 +50,7 @@ function updateAgeRange(count: string): void {
 const collapseSetting = ()=>{
     builderStore.openSettingTab = false;
     builderStore.settingTitle = '';
+    builderStore.settings = '';
 };
 </script>
 
@@ -104,6 +105,20 @@ const collapseSetting = ()=>{
             </span>
         </div>
         <div class="border-b border-base-20"></div>
+        <div class="">
+            <div class="mt-4 space-y-6 px-4 -mx-4">
+                <div class="" v-for="(setting, index) in builderStore.settings" :key="index">
+                    <label class="text-sm">{{ setting.title }}</label>
+                    <div class="mt-4">
+                        <Input
+                            placeholder="Paste your link here..."
+                            type="url"
+                            v-model="setting.value"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
         <div v-if="selectedOption === 'layout'">
             <div class="pt-6">
                 <div class="flex items-center justify-between text-sm px-6">
