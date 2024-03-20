@@ -24,6 +24,15 @@ export function populateHeaderBlocks(): void {
             identifier: "top_header",
             component: TopHeader,
             id: randomBlockIdProvider(),
+            settings:{
+                email_placeholder:{title:'Email Text',value:''},
+                contact_number:{title:'Contact Number',value:''},
+                facebook_link:{title:'Facebook Link',value:''},
+                twitter_link:{title:'Twitter Link',value:''},
+                instagram_link:{title:'Instagram Link',value:''},
+                button_text:{title:'Button Text',value:''},
+                button_url:{title:'Button Link',value:''},
+            }
         },
         {
             name: "Navigation",
@@ -41,6 +50,15 @@ export function populateAllHeaderBlocks(): void {
             identifier: "top_header",
             component: TopHeader,
             id: randomBlockIdProvider(),
+            settings:{
+                email_placeholder:{title:'Email Text',value:''},
+                contact_number:{title:'Contact Number',value:''},
+                facebook_link:{title:'Facebook Link',value:''},
+                twitter_link:{title:'Twitter Link',value:''},
+                instagram_link:{title:'Instagram Link',value:''},
+                button_text:{title:'Button Text',value:''},
+                button_url:{title:'Button Link',value:''},
+            }
         },
         {
             name: "Navigation",
