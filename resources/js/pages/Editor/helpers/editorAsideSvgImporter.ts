@@ -13,9 +13,13 @@ import HeaderSvg from "@/svgs/HeaderSvg.vue";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
 
 export {
     AddInsideCircleSvg,
+    ToolTip,
+    HelpToolSvg,
     BodySvg,
     Accordion,
     ChevronDownSvg,

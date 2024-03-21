@@ -78,7 +78,7 @@ function handleCustomizer() {
                         : 'pl-0 transition-all ease-in-out'
                 "
             >
-                <div class="container-1320 p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto" :style="{ '--colorpicker-test': builderStore.color }">
                     <template
                         v-for="(headerblock, headerindex) in builderStore.headerBlocks"
                         :key="headerindex"
@@ -93,6 +93,7 @@ function handleCustomizer() {
                     <template
                         v-for="(block, index) in builderStore.contentBlocks"
                         :key="index"
+                        
                     >
                         <component
                             :is="block.component"

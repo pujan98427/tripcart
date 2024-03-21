@@ -167,7 +167,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <td class="px-6 py-4 text-sm">
                                             <IconList v-model="info.icon" v-if="info.slug !==
                                                 'difficulty'
-                                                " class="rounded-lg w-full" />
+                                                " class="rounded-lg w-full twelve-cols"  />
                                             <ValidationError :errors="errorMessage(
                                                 index,
                                                 'icon',

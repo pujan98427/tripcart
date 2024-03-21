@@ -12,7 +12,9 @@ import {
     DragSvg,
     EyeOffSvg,
     FooterSvg,
+    HelpToolSvg,
     HeaderSvg,
+    ToolTip,
     HorizontalDotSvg,
     SettingSvg,
     UploadSvg,
@@ -28,11 +30,43 @@ import "vue-select/dist/vue-select.css";
 import EditorHeaderAside from "./EditorHeaderAside.vue";
 import EditorContentAside from "./EditorContentAside.vue";
 import EditorFooterAside from "./EditorFooterAside.vue";
-import Show from "@/pages/Booking/Show.vue";
+import { onMounted, onUnmounted } from "vue";
+import IconList from "@/components/IconList.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import { ColorPicker } from 'vue-color-kit'
+import 'vue-color-kit/dist/vue-color-kit.css'
 
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
+const showColorPicker = ref(false);
 
+
+const defaultColors = [
+    "#96c7fd",
+    "#f3a8b3",
+    "#e0a3ec",
+    "#8ee2e7",
+    "#8be0b4",
+    "#cfde82",
+    "#eee28e",
+    "#f6c780",
+    "#ffa381",
+    "#dbb898",
+    "#de8282",
+    "#a97af4",
+    "#a68656",
+    "#4cb469",
+    "#c98496",
+    "#c7c7c7",
+];
+// const color = ref('#2A85FF')
+
+function colorPicker() {
+    showColorPicker.value = true;
+}
+function openSucker(isOpen) {
+    console.log(isOpen);
+}
 const handleToggle = () => {
     document.body.style.overflow = "hidden";
     builderStore.openPredefineBlock();
@@ -76,6 +110,22 @@ const collapseSetting = () => {
     builderStore.settingTitle = '';
     builderStore.settings = '';
 };
+
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        showColorPicker.value = false;
+    }
+};
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+});
+
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 </script>
 
 <template>
@@ -115,11 +165,7 @@ const collapseSetting = () => {
                 <div class="" v-for="(setting, index) in builderStore.settings" :key="index">
                     <label class="text-sm">{{ setting.title }}</label>
                     <div class="mt-4">
-                        <Input
-                            placeholder="Paste your link here..."
-                            type="url"
-                            v-model="setting.value"
-                        />
+                        <Input placeholder="Paste your link here..." type="url" v-model="setting.value" />
                     </div>
                 </div>
             </div>
@@ -176,23 +222,14 @@ const collapseSetting = () => {
                     <div class="">
                         <div class="flex items-center mt-4">
                             <span class="flex items-center rounded-2xl">
-                                <span
-                                    class="inline-flex items-center"
-                                    v-for="(i, index) in 3"
-                                >
-                                    <input
-                                        class="hidden peer "
-                                        type="checkbox"
-                                        :id="index"
-                                       
-                                        
-                                    />
+                                <span class="inline-flex items-center" v-for="(i, index) in 3">
+                                    <input class="hidden peer " type="checkbox" :id="index" />
                                     <label
                                         class=" border bg-white hover:border-primary-100 peer-checked:border-primary-100  border-base-30 w-[90px] h-[90px] cursor-pointer"
-                                        :for="index"
-                                    >
-                                        <img src="https://macro.qa/wp-content/uploads/2021/12/default-placeholder-500x500.png" alt="">
-                                </label>
+                                        :for="index">
+                                        <img src="https://macro.qa/wp-content/uploads/2021/12/default-placeholder-500x500.png"
+                                            alt="">
+                                    </label>
                                 </span>
                             </span>
                         </div>
@@ -220,6 +257,63 @@ const collapseSetting = () => {
                                 Full
                             </label>
                         </span>
+                    </div>
+                </div>
+                <div class="px-6 mt-6 flex items-center justify-between">
+                    <div class="inline-flex items-center gap-1">
+                        <span class="text-sm inline-block"> Show Trip Search </span>
+                        <span class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer">
+                            <HelpToolSvg />
+                            <ToolTip class="max-w-[200px!important]">Enable clear navigation paths
+                                for users by setting up and
+                                customizing breadcrumb
+                                trails</ToolTip>
+                        </span>
+                    </div>
+                    <div class="">
+                        <SwitchToggle />
+
+                    </div>
+                </div>
+                <div class="px-6 mt-6 flex items-center justify-between ">
+                    <span class="text-sm inline-block"> Color Picker </span>
+                    <div class="relative">
+                        <span class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
+                        :style="`background-color: ${builderStore.color}`" @click="colorPicker">
+                        </span>
+                        <div class="color-picker--wrapper right-0" v-if="showColorPicker">
+                            <ColorPicker 
+                            theme="light"          
+                            :color="builderStore.color"           
+                            :sucker-hide="showColorPicker"  
+                            :sucker-canvas="null"
+                            :sucker-area="[]"
+                            :colors-default="defaultColors"
+                            @changeColor="builderStore.travelColorPicker"
+                            @openSucker="openSucker"
+                             />
+                                <button @click="() => (showColorPicker = false)">
+                                    Close
+                                </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-6 mt-6 ">
+                    <span class="text-sm inline-block"> No. of Trips </span>
+
+                    <div class="">
+                        <div class="flex-1 flex gap-4 items-center mt-2.5">
+                            <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
+
+                            <div contenteditable="true" @input="
+        updateAgeRange(
+            $event.target.textContent,
+        )
+        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+                                {{ spacing }}
+                            </div>
+                        </div>
+
                     </div>
                 </div>
                 <div class="px-6 mt-6">
@@ -329,9 +423,10 @@ const collapseSetting = () => {
                         </template>
 
                         <div class="mt-4 space-y-6 px-4 -mx-4">
-                            <div class="border border-base-20 rounded-md p-2 transition-all ease-in-out" :class="showRepeater ? 'p-3' : 'p-2'">
+                            <div class="border border-base-20 rounded-md p-2 transition-all ease-in-out"
+                                :class="showRepeater ? 'p-3' : 'p-2'">
                                 <div class="flex items-center flex-nowrap">
-                                    <span class="inline-block cursor-pointer text-base-60">
+                                    <span class="inline-block cursor-pointer text-base-60 hover:text-primary-100">
                                         <DragSvg />
                                     </span>
                                     <div class="relative ml-[8px] w-full">
@@ -339,7 +434,8 @@ const collapseSetting = () => {
                                     </div>
                                     <span class="ml-3.5 flex items-center gap-4">
                                         <button type="button"
-                                            class="inline-block text-base-70 hover:text-primary-100 cursor-pointer" @click="showRepeater = !showRepeater">
+                                            class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
+                                            @click="showRepeater = !showRepeater">
                                             <EditSvg />
                                         </button>
                                         <button type="button"
@@ -348,19 +444,24 @@ const collapseSetting = () => {
                                         </button>
                                     </span>
                                 </div>
-                                <form  class=" space-y-4 mt-4 " v-if="showRepeater">
+                                <form class=" space-y-4 mt-4 " v-if="showRepeater">
                                     <!--  -->
                                     <div class="">
                                         <label
+                                            class="text-sm inline-block font-semibold text-base-500 mb-1.5">Icon</label>
+                                        <IconList class="six-cols" style="--vs-border-radius: 8px" />
+                                    </div>
+                                    <div class="">
+                                        <label
                                             class="text-sm inline-block font-semibold text-base-500 mb-1.5">Title</label>
-                                        <Input inputType="text" placeholder="Enter your title"
-                                            />
+                                        <Input inputType="text" placeholder="Enter your title" />
                                     </div>
                                     <div class="">
                                         <label
                                             class="inline-block text-sm font-semibold text-base-500 mb-1.5">Description</label>
-                                        <Textarea  class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"></Textarea>
-                                      
+                                        <Textarea
+                                            class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"></Textarea>
+
                                     </div>
                                     <div class="mt-6">
                                         <Button class="px-6 py-2">Save</Button>

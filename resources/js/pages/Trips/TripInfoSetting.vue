@@ -255,7 +255,7 @@ const globalInfos = ref([
                             >
                         </div>
                         <div class="flex-1">
-                            <IconList
+                            <IconList class="twelve-cols"
                                 v-model="newInfo.icon"
                                 style="--vs-border-radius: 8px"
                             />

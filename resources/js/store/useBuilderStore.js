@@ -13,6 +13,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         allHeaderBlocks: [],
         footerBlocks: [],
         allFooterBlocks: [],
+        color: "#2A85FF",
     }),
     actions: {
         openPredefineBlock() {
@@ -20,6 +21,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         closePredefineBlock() {
             this.togglePredefineBlock = false;
+        },
+        travelColorPicker(newColor) {
+            this.color = newColor.hex;
         },
         removeContentBlock(index) {
             this.contentBlocks = this.contentBlocks.filter(

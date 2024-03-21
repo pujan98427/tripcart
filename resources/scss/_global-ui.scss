@@ -374,13 +374,29 @@ button[disabled] {
     }
 }
 
+.iconList{
+    ul{
+        @apply grid  gap-1;
+    }
+    &.twelve-cols{
+        ul {
+            @apply  grid-cols-12;
+            
+        }
+    }
+    &.six-cols{
+        ul {
+            @apply  grid-cols-6;
+            
+        }
+    }
+} 
 .iconList ul {
-    @apply grid grid-cols-12 gap-1;
     @extend .small-scroll;
-
     li {
         @apply text-base w-full text-center;
     }
+    
 }
 .container-1320 {
     width: min(calc(100% - 32px), 1320px);
@@ -510,71 +526,22 @@ option[disabled]:not([value="null"]) {
     @apply text-base-100;
 }
 
-// .dp__input_wrap {
-//     --dp-border-color: #d0d5dd;
-//     --dp-border-color-hover: #2A85FF;
-// }
-
-// .dp__input:hover {
-//     border-color: #d0d5dd;
-// }
-
-// .dp__input:focus {
-//     border-width: 2px;
-//     border-color: var(--dp-border-color-hover);
-// }
-
-// .dp__menu.dp__theme_light {
-//     --dp-primary-color: #2A85FF;
-//     --dp-hover-color: #f3fafa;
-// }
-
-// .dp__input_wrap .dp__input {
-//     @apply h-11 py-2.5 text-[inherit] rounded-lg;
-//     font-size: inherit !important;
-
-// }
-
-// .dp__action_button {
-//     padding: 5px 6px !important;
-//     font-weight: 500;
-//     font-size: 14px;
-// }
-
-
-
-// block editor css
-// .codex-editor{
-//     z-index: 9999;
-// }
-
-
-// .ce-block__content {
-//     max-width: calc(100% - 60px);
-// }
-
-
-// .ce-toolbar__actions.ce-toolbar__actions--opened {
-//     right: 97.8%;
-// }
-
-
-// .itineraryAccordion .location-icon {
-//     &:after {
-//         @apply content-[''] absolute top-0.5 w-6 h-6 bg-center text-primary-100 bg-no-repeat bg-white bg-contain z-[1] left-3;
-//         -webkit-mask-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-//         -webkit-mask-repeat: no-repeat;
-//     }
-
-//     background-image:url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 12.5C13.6569 12.5 15 11.1569 15 9.5C15 7.84315 13.6569 6.5 12 6.5C10.3431 6.5 9 7.84315 9 9.5C9 11.1569 10.3431 12.5 12 12.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12 22C14 18 20 15.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 15.4183 10 18 12 22Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
-
-// }
-
-// .itineraryAccordion .location-icon {
-//     @apply before:content-[''] before:absolute before:-top-2.5 before:w-12 before:h-12 before:bg-center before:bg-no-repeat before:rounded-full before:bg-primary-100 before:bg-contain before:z-[1] before:left-0;
-
-// }
-
+.color-picker--wrapper {
+    @apply p-2.5 rounded-lg bg-[#fff] shadow-2 z-10 absolute  border border-base-30;
+    .hu-color-picker {
+        @apply p-0 rounded-none shadow-none;
+        &.light {
+            @apply bg-[#fff];
+        }
+    }
+    .colors .item .color,
+    .colors .item .alpha {
+        @apply rounded-full;
+    }
+    > button {
+        @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-base-30 bg-white cursor-pointer text-base-100 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
+    }
+}
 
 
 
