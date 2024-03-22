@@ -468,6 +468,16 @@ onUnmounted(() => {
                                     </div>
                                 </form>
                             </div>
+                            <div class="">
+                                <button
+                                    class="flex items-center justify-between text-sm font-normal  rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
+                                >
+                                    <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
+                                        <AddInsideCircleSvg />
+                                        Add 
+                                    </span>
+                                </button>
+                            </div>
 
                         </div>
                     </Accordion>
@@ -837,6 +847,74 @@ onUnmounted(() => {
                             </div>
 
 
+                        </div>
+                    </Accordion>
+                </div>
+                <div class="border-b border-base-20 mt-4 mb-6"></div>
+                <div class="">
+                    <Accordion class="px-6">
+                        <template #AccodionTitle>
+                            <strong class="text-sm font-semibold">
+                                Background Overlay</strong>
+                        </template>
+
+                        <div class="mt-4 space-y-6 px-4 -mx-4">
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <span class="block flex-1">
+                                    <input id="min-height" class="hidden peer" name="containerHeight" type="radio"
+                                        value="min-height" />
+                                    <label
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
+                                        for="min-height">
+                                        Image
+                                    </label>
+                                </span>
+                                <span class="block flex-1">
+                                    <input id="full-screen" class="hidden peer" name="containerHeight" type="radio"
+                                        value="full-screen" />
+                                    <label
+                                        class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white whitespace-nowrap transition-all duration-300 ease-in-out px-2 w-full text-center"
+                                        for="full-screen">
+                                        Color
+                                    </label>
+                                </span>
+                               
+                            </div>
+                            <div class="mt-6">
+                                <span class="text-sm inline-block">
+                                    Select Image
+                                </span>
+                                <div class="mt-4">
+                                    <label for="gallery-upload">
+                                        <div
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm mt-2 max-w-[112px] mx-auto">
+                                                <span class="font-semibold text-primary-100">Click to upload</span>
+                                                or drag and drop
+                                            </p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="">
+                                <label class="text-sm">Overlay opacity</label>
+                                <div class="flex-1 flex gap-4 items-center mt-2.5">
+                                    <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
+
+                                    <div contenteditable="true" @input="
+        updateAgeRange(
+            (
+                $event.target as HTMLDivElement
+            ).textContent,
+        )
+        " class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+                                        {{ spacing }}&nbsp; %
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </Accordion>
                 </div>

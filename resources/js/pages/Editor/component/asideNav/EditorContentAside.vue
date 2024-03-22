@@ -64,7 +64,7 @@ const settingClick = (block)=>{
             class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group cursor-pointer"
             @click.prevent="handleToggle"
         >
-            <span class="flex items-center gap-2">
+            <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
                 <AddInsideCircleSvg />
                 Add Pre-designed Block
             </span>
