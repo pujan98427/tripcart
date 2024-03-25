@@ -5,13 +5,13 @@ declare(strict_types = 1);
 namespace App\Http\Controllers\UserPageBlock;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\UserPageBlock\UserPageBlockRequest;
 use App\Http\Resources\UserPageBlock\UserPageBlockResource;
 use App\Models\Page;
 use App\Models\UserPageBlock;
 use App\Response\ApiResponse;
 use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class UserPageBlockController extends Controller
 {
@@ -19,9 +19,13 @@ class UserPageBlockController extends Controller
     {
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(UserPageBlockRequest $request, Page $page): JsonResponse
     {
-        dd($request);
+        return ApiResponse::success(
+            UserPageBlockResource::collection(
+                $this->userPageBlockService->savePageBlockLayouts($page, $request->validated())
+            )->resolve()
+        );
     }
 
     public function index(Page $page): JsonResponse

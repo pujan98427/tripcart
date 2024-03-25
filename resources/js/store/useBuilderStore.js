@@ -21,11 +21,14 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         pages:  ref([]),
         blocks:  ref([]),
         selectedPageId: ref(null),
-        blockType: ref("header"),
-        color: "#2A85FF",
+        userBlockType: ref("content"),
+        color: "#FFFFFF",
+        userBlockLayoutPosition: ref("top"),
+        userBlockLayoutIndex: ref(null)
     }),
     getters: {
-        pageBlocks:  (state) => state.userBlockLayouts
+        pageBlocks:  (state) => state.userBlockLayouts,
+        getPages: (state) => state.pages
     },
     actions: {
         openPredefineBlock() {
@@ -39,11 +42,19 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         changeSettingTab(tab) {
             this.activeTab = tab;
-            this.settingTitle = tab.name;
+            this.settingTitle = tab.block_name;
             this.settings = tab.settings;
             this.openSettingTab = !this.openSettingTab;
         },
         removeContentBlock(index, userBlockId) {
+            if(userBlockId === null){
+                this.userBlockLayouts = this.userBlockLayouts.filter(
+                    (block, __index) => index !== __index,
+                );
+                toast.success("Block deleted successfully");
+                return;
+            }
+
             axios
                 .delete(`/api/v1/user-page-blocks/${userBlockId}`)
                 .then(() => {
@@ -59,6 +70,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         setSelectedPageId(selectedPageId) {
             this.selectedPageId = selectedPageId;
+        },
+        setBlockType(blockType) {
+            this.blockType = blockType;
         },
         fetchPages() {
             axios
@@ -95,21 +109,25 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                     toast.error(error.response.data.message);
                 });
         },
-        addUserPageBlockLayout(blockLayoutId) {
-            console.log("blockLayoutId", blockLayoutId);
-            // const data = {
-            //     "page_id":   this.selectedPageId,
-            //     "block_layout_id": blockLayoutId
-            // };
-            //
-            // axios
-            //     .post("/api/v1/user-page-blocks", data)
-            //     .then((response) => {
-            //         this.userBlockLayouts = response.data.data;
-            //     })
-            //     .catch((error) => {
-            //         toast.error(error.response.data.message);
-            //     });
+        saveUserBlockLayouts() {
+            this.userBlockLayouts.map((userBlockLayout, index) => {
+                userBlockLayout.order = index + 1;
+                return userBlockLayout;
+            });
+
+            const formData = {
+                "user_block_layouts": this.userBlockLayouts
+            };
+
+            axios
+                .post(`/api/v1/user-page-blocks/${this.selectedPageId}`, {...formData})
+                .then((response) => {
+                    this.userBlockLayouts = response.data.data;
+                    toast.success("Page saved successfully");
+                })
+                .catch((error) => {
+                    toast.error(error.response.data.message);
+                });
         }
     },
 });

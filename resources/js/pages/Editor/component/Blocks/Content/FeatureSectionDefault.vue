@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
     name: string;
@@ -13,10 +12,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
     <section class="relative group">
-        <editor-selection :index="props.index">{{
-                props.name
-            }}
-        </editor-selection>
         <div class="mt-10 md:mt-24">
             <div
                 class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20"

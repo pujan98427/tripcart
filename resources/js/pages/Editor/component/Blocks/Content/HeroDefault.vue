@@ -16,7 +16,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 <template>
     <section class="relative group">
-        <editor-selection :index="props.index" :user-block-id="props.userBlockId">{{ props.name }}</editor-selection>
         <div class="relative">
             <div
                 class="bg-cover bg-center bg-no-repeat"

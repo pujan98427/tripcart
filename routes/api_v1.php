@@ -174,9 +174,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/pages', [PageController::class, 'index']);
     Route::get('/blocks', [BlockController::class, 'index']);
+
+    Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
-    Route::post('/user-page-blocks', [UserPageBlockController::class, 'store']);
+
 //    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
 //    Route::post('/pages', [PageComponentController::class, 'store']);
 //    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);

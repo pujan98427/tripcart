@@ -19,16 +19,11 @@ import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import EyeSvg from '@/svgs/EyeSvg.vue';
-import FileSvg from '@/svgs/FileSvg.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import Button from '@/components/Button.vue';
+import EyeSvg from "@/svgs/EyeSvg.vue";
+import FileSvg from "@/svgs/FileSvg.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import Button from "@/components/Button.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-
-
-const compMap = new Map();
-compMap.set("HomeSvg", HomeSvg);
-compMap.set("BlogSvg", BlogSvg);
 
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
@@ -142,7 +137,7 @@ function outsideClicked() {
                 placeholder="Select page"
                 select-on-tab>
                 <template #option="option">
-                    <span><component :is="getSvgIcon(option.icon)" /> {{ option.name }}</span>
+                    <span><component :is="getSvgIcon(option.identifier)" /> {{ option.name }}</span>
                 </template>
             </v-select>
         </div>
@@ -162,7 +157,8 @@ function outsideClicked() {
                 </svg>
             </button>
             <Button
-                class="py-[7px] px-6 shadow-[0px_2px_0px_0px_#FFFFFF52_inset]  group rounded-lg  text-white  border border-[#165EBE]  font-medium transition-all  custom-bg">
+                class="py-[7px] px-6 shadow-[0px_2px_0px_0px_#FFFFFF52_inset]  group rounded-lg  text-white  border border-[#165EBE]  font-medium transition-all  custom-bg"
+                @click="builderStore.saveUserBlockLayouts">
                 Save
             </Button>
         </div>

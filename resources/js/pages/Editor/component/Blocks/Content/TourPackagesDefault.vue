@@ -13,10 +13,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
     <section class="relative group ">
-        <editor-selection :index="props.index">{{
-                props.name
-            }}
-        </editor-selection>
         <div
             class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
         >

@@ -1,15 +1,16 @@
 <script lang="ts">
-import TopHeaderDefaultComponent from './component/Blocks/Header/TopHeaderDefault.vue';
-import NavigationDefaultComponent from './component/Blocks/Header/NavigationDefault.vue';
-import FooterDefaultComponent from './component/Blocks/Footer/FooterDefault.vue';
-import ActivitiesDefaultComponent from './component/Blocks/Content/ActivitiesDefault.vue';
-import DestinationsDefaultComponent from './component/Blocks/Content/DestinationsDefault.vue';
-import FeatureSectionDefault from './component/Blocks/Content/FeatureSectionDefault.vue';
-import HeroDefaultComponent from './component/Blocks/Content/HeroDefault.vue';
-import PopularPackagesDefaultComponent from './component/Blocks/Content/PopularPackagesDefault.vue';
-import TourPackagesDefaultComponent from './component/Blocks/Content/TourPackagesDefault.vue';
-import TripGalleryDefaultComponent from './component/Blocks/Content/TripGalleryDefault.vue';
-import { pascalCase } from 'change-case';
+import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefault.vue";
+import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
+import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
+import ActivitiesDefaultComponent from "./component/Blocks/Content/ActivitiesDefault.vue";
+import DestinationsDefaultComponent from "./component/Blocks/Content/DestinationsDefault.vue";
+import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeatureSectionDefault.vue";
+import HeroDefaultComponent from "./component/Blocks/Content/HeroDefault.vue";
+import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackagesDefault.vue";
+import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackagesDefault.vue";
+import TripGalleryDefaultComponent from "./component/Blocks/Content/TripGalleryDefault.vue";
+import { pascalCase } from "change-case";
+
 
 export default {
     components: {
@@ -18,7 +19,7 @@ export default {
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
         DestinationsDefaultComponent,
-        FeatureSectionDefault,
+        FeatureSectionDefaultComponent,
         HeroDefaultComponent,
         PopularPackagesDefaultComponent,
         TourPackagesDefaultComponent,
@@ -27,36 +28,38 @@ export default {
     methods: {
         getBlockComponent(blockCode) {
             if (blockCode) {
-                return pascalCase(blockCode) + 'Component';
+                return pascalCase(blockCode) + "Component";
             }
         }
     }
 };
 </script>
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue';
-import Layout from '@/layouts/Layout.vue';
-import Header from './component/Header/Header.vue';
-import EditorAside from './component/asideNav/EditorAside.vue';
-import type { ContentBlocks } from './definitions/contentBlocks.type';
-import { useBuilderStore } from '@/store/useBuilderStore.js';
+import { ref, onMounted } from "vue";
+import Layout from "@/layouts/Layout.vue";
+import Header from "./component/Header/Header.vue";
+import EditorAside from "./component/asideNav/EditorAside.vue";
+import type { ContentBlocks } from "./definitions/contentBlocks.type";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
+
 import {
     populateContentBlocks,
     populateAllBlocks
-} from './helpers/editorInitialBocksPopulate';
+} from "./helpers/editorInitialBocksPopulate";
 
 import {
     populateHeaderBlocks,
     populateAllHeaderBlocks
-} from './helpers/editorInitialHeaderPopulate';
+} from "./helpers/editorInitialHeaderPopulate";
 
 import {
     populateFooterBlocks,
     populateAllFooterBlocks
-} from './helpers/editorInitialFooterPopulate';
+} from "./helpers/editorInitialFooterPopulate";
 
-import TemplateLibrary from './component/template-library/TemplateLibrary.vue';
-import SettingSvg from '@/svgs/SettingSvg.vue';
+import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
+import SettingSvg from "@/svgs/SettingSvg.vue";
+import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
 
 const builderStore = useBuilderStore();
 
@@ -67,8 +70,6 @@ onMounted(() => {
     // populateContentBlocks();
     // populateHeaderBlocks();
     // populateFooterBlocks();
-
-    console.log('builderStore.contentBlocks.length', builderStore.userBlockLayouts.length);
 });
 
 const toggleCustomizer = ref(true);
@@ -123,30 +124,37 @@ function handleCustomizer() {
             >
                 <div :style="{ '--colorpicker-test': builderStore.color }"
                      class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto">
-                    <template
-                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"
-                        :key="headerindex"
-                    >
-                        <component
-                            :is="headerblock.component"
-                            :id="headerblock.id"
-                            :index="headerindex"
-                            :name="headerblock.name"
-                        />
-                    </template>
+                    <!--                    <template-->
+                    <!--                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"-->
+                    <!--                        :key="headerindex"-->
+                    <!--                    >-->
+                    <!--                        <component-->
+                    <!--                            :is="headerblock.component"-->
+                    <!--                            :id="headerblock.id"-->
+                    <!--                            :index="headerindex"-->
+                    <!--                            :name="headerblock.name"-->
+                    <!--                        />-->
+                    <!--                    </template>-->
                     <template
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         v-if="builderStore.userBlockLayouts"
                         :key="index"
 
                     >
-                        <component
-                            :is="getBlockComponent(userBlockLayout.identifier)"
-                            :id="userBlockLayout.id"
-                            :index="index"
-                            :name="userBlockLayout.name"
-                            :user-block-id="userBlockLayout.id"
-                        />
+                        <section class="relative group ">
+                            <editor-selection v-if="userBlockLayout.block_type === 'content'"
+                                              :index="index" :user-block-type="userBlockLayout.block_type">{{
+                                    userBlockLayout.name
+                                }}
+                            </editor-selection>
+                            <component
+                                :is="getBlockComponent(userBlockLayout.identifier)"
+                                :id="'userBlockLayout-' + userBlockLayout.id"
+                                :index="index"
+                                :name="userBlockLayout.name"
+                                :user-block-id="userBlockLayout.id"
+                            />
+                        </section>
                     </template>
                     <!--                    <template-->
                     <!--                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"-->

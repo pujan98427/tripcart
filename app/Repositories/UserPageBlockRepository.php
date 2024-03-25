@@ -25,4 +25,14 @@ class UserPageBlockRepository
     {
         return UserPageBlock::destroy($ids);
     }
+
+    public function deleteAllByUserIdAndPageId(int $userId, int $pageId)
+    {
+        return UserPageBlock::query()
+            ->where([
+                'user_id' => $userId,
+                'page_id' => $pageId
+            ])
+            ->delete();
+    }
 }

@@ -64,7 +64,27 @@ class UserPageBlockService
         if (Gate::denies('destroy', $userPageBlock)) {
             throw new AccessDeniedHttpException('You are not authorized to delete this block');
         }
-        
+
         return $this->userPageBlockRepository->destroy([$userPageBlock->id]);
+    }
+
+    public function savePageBlockLayouts(Page $page, array $blockLayouts)
+    {
+        $userId = auth()->id();
+        $userBlockLayouts = [];
+        foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
+            $userBlockLayouts[] = [
+                'user_id' => $userId,
+                'page_id' => $page->id,
+                'block_layout_id' => $blockLayout['block_layout_id'],
+                'order' => $blockLayout['order'],
+                'settings' => $blockLayout['settings'],
+            ];
+        }
+
+        $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
+        $page->userPageBlocks()->createMany($userBlockLayouts);
+
+        return $page->userPageBlocks;
     }
 }

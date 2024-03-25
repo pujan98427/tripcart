@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import axios from 'axios';
-import EditorSelection from '../../Selection/EditorSelection.vue';
 import { onMounted, ref } from 'vue';
 
 const ActivitiesDefault = ref([]);
@@ -28,10 +27,6 @@ const fetchActivities = () => {
 </script>
 <template>
     <section class="relative group ">
-        <editor-selection :index="props.index">{{
-                props.name
-            }}
-        </editor-selection>
         <div class="mt-10 md:mt-24">
             <div class="container-1320 mx-auto">
                 <h2 class="text-center text-6xl">Most Popular Activities</h2>

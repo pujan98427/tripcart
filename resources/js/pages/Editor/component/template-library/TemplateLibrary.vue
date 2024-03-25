@@ -1,22 +1,21 @@
 <script lang="ts" setup>
-import { computed, onMounted, ref, watch } from 'vue';
-import CrossSvg from '@/svgs/CrossSvg.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import SearchField from '@/components/SearchField.vue';
-import HeartOutlineSvg from '@/svgs/HeartOutlineSvg.vue';
-import { useBuilderStore } from '@/store/useBuilderStore.js';
-import toaster from '@/toast/Toaster.vue';
-import { createToaster } from '@/toast/index.js';
+import { computed, onMounted, ref, watch } from "vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import SearchField from "@/components/SearchField.vue";
+import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
+import toaster from "@/toast/Toaster.vue";
+import { createToaster } from "@/toast/index.js";
 
 const toast = createToaster();
-const selectedOption = ref('library-blocks');
+const selectedOption = ref("library-blocks");
 const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
 const blockLayouts = computed(() => {
-    console.log('builderStore.blocks', builderStore.blocks);
     let layouts = [];
     builderStore.blocks.forEach((block) => {
-        if (block.type === builderStore.blockType) {
+        if (block.type === builderStore.userBlockType) {
             block.layouts.forEach((layout) => {
                 if (selectedBlockId.value === block.id) {
                     layouts.push(layout);
@@ -30,17 +29,13 @@ const blockLayouts = computed(() => {
     return layouts;
 });
 
-watch(selectedBlockId, () => {
-    console.log('selectedBlockId', selectedBlockId);
-});
-
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
 }
 
 function closeModal(): void {
     selectedBlockId.value = null;
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = "auto";
     builderStore.closePredefineBlock();
 }
 
@@ -59,11 +54,15 @@ function addUserPageBlockLayout(blockLayout) {
             return block;
         }
     });
-    // console.log('blockLayoutBlock', blockLayoutBlock);
-    // console.log('blockLayout', blockLayout);
-    // console.log('builderStore.userBlockLayouts.length', builderStore.userBlockLayouts.length);
 
-    const userBlockLayoutsSlot = builderStore.userBlockLayouts.length - 1;
+    let userBlockLayoutsSlot;
+    if (builderStore.userBlockLayoutIndex === null) {
+        userBlockLayoutsSlot = builderStore.userBlockLayouts.length - 1;
+    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "top") {
+        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex;
+    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "bottom") {
+        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex + 1;
+    }
 
     const userBlockLayout = {
         block_layout_id: blockLayout.id,
@@ -77,13 +76,8 @@ function addUserPageBlockLayout(blockLayout) {
         settings: null
     };
     builderStore.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
-    console.log('builderStore.userBlockLayouts', builderStore.userBlockLayouts);
-    toast.success(blockLayoutBlock.name + ' block added successfully');
+    toast.success(blockLayoutBlock.name + " block added successfully");
 }
-
-// onMounted(() => {
-// });
-
 
 </script>
 <template>
@@ -188,7 +182,7 @@ function addUserPageBlockLayout(blockLayout) {
                                             </li>
                                             <li v-for="(block, index) in builderStore.blocks" :key="index">
                                                 <button
-                                                    v-if="block.type === builderStore.blockType"
+                                                    v-if="block.type === builderStore.userBlockType"
                                                     :class="selectedBlockId === block.id ? 'bg-primary-100 text-white' : ''"
                                                     class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white  rounded-lg"
                                                     @click="setSelectedBlockId(block.id)">

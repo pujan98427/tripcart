@@ -1,37 +1,37 @@
 <script lang="ts" setup>
-import AddSvg from '@/svgs/AddSvg.vue';
-import CopySvg from '@/svgs/CopySvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
-import ChevronRightDoubleSvg from '@/svgs/ChevronRightDoubleSvg.vue';
-import { useBuilderStore } from '@/store/useBuilderStore.js';
+import AddSvg from "@/svgs/AddSvg.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import ChevronRightDoubleSvg from "@/svgs/ChevronRightDoubleSvg.vue";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 interface PropsInterface {
     index: number | string | null;
     userBlockId: number;
+    userBlockType: string;
 }
 
 const builderStore = useBuilderStore();
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     index: null,
-    userBlockId: null
+    userBlockId: null,
+    userBlockType: null
 });
 
 const emit = defineEmits<{
-    (e: 'addSection', position: 'top' | 'bottom', value: number | string): void;
+    (e: "addSection", position: "top" | "bottom", value: number | string): void;
 }>();
 
-function emitToAddSection(position: 'top' | 'bottom'): void {
-    if (props.index) {
-        emit('addSection', position, props.index);
-        return;
-    }
+const handleToggle = (position: "top" | "bottom") => {
+    document.body.style.overflow = "hidden";
+    builderStore.userBlockType = props.userBlockType;
+    builderStore.userBlockLayoutPosition = position;
+    builderStore.userBlockLayoutIndex = props.index;
+    builderStore.openPredefineBlock();
+};
 
-    console.log(
-        'Editor selection component: a props is required to emit the event.'
-    );
-}
 </script>
 
 <template>
@@ -53,7 +53,7 @@ function emitToAddSection(position: 'top' | 'bottom'): void {
         <span class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
         ><button
             class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
-            @click="emitToAddSection('top')"
+            @click="handleToggle('top')"
         >
                 <AddSvg class="w-4 h-4" />
             </button>
@@ -62,7 +62,7 @@ function emitToAddSection(position: 'top' | 'bottom'): void {
             <span class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
             ><button
                 class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
-                @click="emitToAddSection('bottom')"
+                @click="handleToggle('bottom')"
             >
                 <AddSvg class="w-4 h-4" />
             </button>
