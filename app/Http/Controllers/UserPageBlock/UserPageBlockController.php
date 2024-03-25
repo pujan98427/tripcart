@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Http\Controllers\UserPageBlock;
+
+use App\Http\Controllers\Controller;
+use App\Http\Resources\UserPageBlock\UserPageBlockResource;
+use App\Models\Page;
+use App\Response\ApiResponse;
+use App\Services\UserPageBlock\UserPageBlockService;
+use Illuminate\Http\JsonResponse;
+
+class UserPageBlockController extends Controller
+{
+    public function __construct(private readonly UserPageBlockService $userPageBlockService)
+    {
+    }
+
+    public function index(Page $page): JsonResponse
+    {
+        return ApiResponse::success(
+            UserPageBlockResource::collection($this->userPageBlockService->getPageBlocks($page))->resolve()
+        );
+    }
+}

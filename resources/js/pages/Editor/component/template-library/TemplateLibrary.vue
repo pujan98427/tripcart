@@ -1,12 +1,12 @@
-<script setup  lang="ts">
-import { computed, onMounted, ref } from "vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import AddSvg from "@/svgs/AddSvg.vue";
-import SearchField from "@/components/SearchField.vue";
-import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
-import { useBuilderStore } from "@/store/useBuilderStore.js";
+<script lang="ts" setup>
+import { computed, onMounted, ref, watch } from 'vue';
+import CrossSvg from '@/svgs/CrossSvg.vue';
+import AddSvg from '@/svgs/AddSvg.vue';
+import SearchField from '@/components/SearchField.vue';
+import HeartOutlineSvg from '@/svgs/HeartOutlineSvg.vue';
+import { useBuilderStore } from '@/store/useBuilderStore.js';
 
-const selectedOption = ref("library-blocks");
+const selectedOption = ref('library-blocks');
 const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
 const blockLayouts = computed(() => {
@@ -31,7 +31,8 @@ function handleTabChange(event) {
 }
 
 function closeModal(): void {
-    document.body.style.overflow = "auto";
+    selectedBlockId.value = null;
+    document.body.style.overflow = 'auto';
     builderStore.closePredefineBlock();
 }
 
@@ -43,6 +44,10 @@ function closePredefineBlock() {
     selectedBlockId.value = null;
     builderStore.closePredefineBlock();
 }
+
+watch(selectedBlockId, () => {
+    console.log('selectedBlockId', selectedBlockId);
+});
 
 // onMounted(() => {
 // });

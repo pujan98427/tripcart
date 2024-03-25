@@ -1,23 +1,50 @@
-<script setup lang="ts">
-import { ref, onMounted } from "vue";
-import Layout from "@/layouts/Layout.vue";
-import Header from "./component/Header/Header.vue";
-import EditorAside from "./component/asideNav/EditorAside.vue";
-import type { ContentBlocks } from "./definitions/contentBlocks.type";
-import { useBuilderStore } from "@/store/useBuilderStore.js";
+<script lang="ts">
+import ActivityComponent from './component/Activity.vue';
+import DestinationComponent from './component/Destination.vue';
+import FeatureSection from './component/FeatureSection.vue';
+import HeroDefaultComponent from './component/HeroSection.vue';
+import PopularPackage from './component/PopularPackage.vue';
+import TourPackagesDefaultComponent from './component/TourPackages.vue';
+import TripGalleryComponent from './component/TripGallery.vue';
+import { pascalCase } from 'change-case';
+
+export default {
+    components: { ActivityComponent, DestinationComponent, HeroDefaultComponent, TourPackagesDefaultComponent },
+    methods: {
+        getBlockComponent(blockCode) {
+            console.log('blockCode', blockCode);
+            if (blockCode) {
+                console.log('pascalCase(blockCode)', pascalCase(blockCode) + 'Component');
+                return pascalCase(blockCode) + 'Component';
+            }
+        }
+    }
+};
+</script>
+<script lang="ts" setup>
+import { ref, onMounted } from 'vue';
+import Layout from '@/layouts/Layout.vue';
+import Header from './component/Header/Header.vue';
+import EditorAside from './component/asideNav/EditorAside.vue';
+import type { ContentBlocks } from './definitions/contentBlocks.type';
+import { useBuilderStore } from '@/store/useBuilderStore.js';
 import {
     populateContentBlocks,
-    populateAllBlocks,
-} from "./helpers/editorInitialBocksPopulate";
+    populateAllBlocks
+} from './helpers/editorInitialBocksPopulate';
 
-import { populateHeaderBlocks,
-    populateAllHeaderBlocks,} from "./helpers/editorInitialHeaderPopulate";
+import {
+    populateHeaderBlocks,
+    populateAllHeaderBlocks
+} from './helpers/editorInitialHeaderPopulate';
 
-import { populateFooterBlocks,
-    populateAllFooterBlocks,} from "./helpers/editorInitialFooterPopulate";
+import {
+    populateFooterBlocks,
+    populateAllFooterBlocks
+} from './helpers/editorInitialFooterPopulate';
 
-import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
-import SettingSvg from "@/svgs/SettingSvg.vue";
+import TemplateLibrary from './component/template-library/TemplateLibrary.vue';
+import SettingSvg from '@/svgs/SettingSvg.vue';
 
 const builderStore = useBuilderStore();
 
@@ -28,12 +55,16 @@ onMounted(() => {
     populateHeaderBlocks();
     populateAllFooterBlocks();
     populateFooterBlocks();
+    // populateAllBlocks();
+    console.log('builderStore.contentBlocks.length', builderStore.contentBlocks.length);
 });
 
 const toggleCustomizer = ref(true);
+
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
 }
+
 </script>
 
 <template>
@@ -41,8 +72,8 @@ function handleCustomizer() {
         <Header />
         <main class="">
             <aside
-                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
                 :class="toggleCustomizer ? 'w-[320px]' : ''"
+                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <transition
                     enter-active-class="transition ease-out duration-100"
@@ -53,8 +84,8 @@ function handleCustomizer() {
                     leave-to-class="transform opacity-0 scale-95"
                 >
                     <div
-                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                         v-if="toggleCustomizer"
+                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                     >
                         <EditorAside />
                     </div>
@@ -71,12 +102,12 @@ function handleCustomizer() {
                 </div>
             </aside>
             <section
-                class=""
                 :class="
                     toggleCustomizer
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
+                class=""
             >
                 <div class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto" :style="{ '--colorpicker-test': builderStore.color }">
                     <template
@@ -86,20 +117,21 @@ function handleCustomizer() {
                         <component
                             :is="headerblock.component"
                             :id="headerblock.id"
-                            :name="headerblock.name"
                             :index="headerindex"
+                            :name="headerblock.name"
                         />
                     </template>
                     <template
                         v-for="(block, index) in builderStore.contentBlocks"
+                        v-if="builderStore.contentBlocks"
                         :key="index"
                         
                     >
                         <component
-                            :is="block.component"
+                            :is="getBlockComponent(block.code)"
                             :id="block.id"
-                            :name="block.name"
                             :index="index"
+                            :name="block.name"
                         />
                     </template>
                     <template
@@ -109,8 +141,8 @@ function handleCustomizer() {
                         <component
                             :is="footerblock.component"
                             :id="footerblock.id"
-                            :name="footerblock.name"
                             :index="footerindex"
+                            :name="footerblock.name"
                         />
                     </template>
                 </div>
@@ -121,6 +153,6 @@ function handleCustomizer() {
     </Layout>
 </template>
 <style lang="scss">
-    @import "../../../scss/frontend.scss";
- 
+@import "../../../scss/frontend.scss";
+
 </style>

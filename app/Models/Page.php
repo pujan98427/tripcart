@@ -14,4 +14,9 @@ class Page extends Model
     {
         return $this->hasMany(PageLayout::class);
     }
+
+    public function userPageBlocks(): HasMany
+    {
+        return $this->hasMany(UserPageBlock::class);
+    }
 }

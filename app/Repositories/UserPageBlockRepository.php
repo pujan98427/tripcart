@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Repositories;
+
+use App\Models\UserPageBlock;
+use Illuminate\Database\Eloquent\Collection;
+
+class UserPageBlockRepository
+{
+    public function getPageBlocks(int $userId, int $pageId): Collection
+    {
+        return UserPageBlock::query()
+            ->where(
+                [
+                    'user_id' => $userId,
+                    'page_id' => $pageId
+                ]
+            )
+            ->get();
+    }
+}

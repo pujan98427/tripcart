@@ -1,8 +1,20 @@
+<script lang="ts">
+import HomeSvg from "@/svgs/HomeSvg.vue";
+import BlogSvg from "@/svgs/BlogSvg.vue";
+import { pascalCase } from "change-case";
+
+export default {
+    components: { HomeSvg, BlogSvg },
+    methods: {
+        getSvgIcon(icon) {
+            return pascalCase(icon) + "Svg";
+        }
+    }
+};
+</script>
 <script lang="ts" setup>
 import { onMounted, ref, watch } from "vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import HomeSvg from "@/svgs/HomeSvg.vue";
-import BlogSvg from "@/svgs/BlogSvg.vue";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
@@ -13,10 +25,14 @@ import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
 import Button from '@/components/Button.vue';
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
+
+const compMap = new Map();
+compMap.set("HomeSvg", HomeSvg);
+compMap.set("BlogSvg", BlogSvg);
+
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
 const builderStore = useBuilderStore();
-const selectedPageId = ref(1);
 
 onMounted(() => {
     builderStore.fetchPages();
@@ -41,33 +57,6 @@ function outsideClicked() {
         }
     }
 }
-
-function getSvg(icon) {
-    if (icon === "home") {
-        return HomeSvg;
-    }
-
-    if (icon === "blog") {
-        return BlogSvg;
-    }
-}
-
-watch(selectedPageId, () => {
-    builderStore.setSelectedPageId(selectedPageId);
-});
-
-const pageSelector = [
-    {
-        label: "home page",
-        icon: HomeSvg
-
-    },
-    {
-        label: "Blog page",
-        icon: HomeSvg
-    }
-];
-
 
 </script>
 
@@ -144,7 +133,7 @@ const pageSelector = [
         </div>
         <div class="">
             <v-select
-                v-model="selectedPageId"
+                v-model="builderStore.selectedPageId"
                 :options="builderStore.pages"
                 :reduce="option=> option.id"
                 class="w-full no-border min-w-[136px]"
@@ -153,7 +142,7 @@ const pageSelector = [
                 placeholder="Select page"
                 select-on-tab>
                 <template #option="option">
-                    <span><component :is="getSvg(option.icon)" /> {{ option.name }}</span>
+                    <span><component :is="getSvgIcon(option.icon)" /> {{ option.name }}</span>
                 </template>
             </v-select>
         </div>

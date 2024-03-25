@@ -36,11 +36,11 @@ class BlockSeeder extends Seeder
                 'type' => 'content',
             ],
             [
-                'name' => 'Trip Collection 1',
+                'name' => 'Trip Collection',
                 'type' => 'content',
             ],
             [
-                'name' => 'Trip Collection 2',
+                'name' => 'Tour Packages',
                 'type' => 'content',
             ],
             [
