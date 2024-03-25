@@ -100,6 +100,8 @@ function handleCustomizer() {
                             :id="block.id"
                             :name="block.name"
                             :index="index"
+                            :layout_settings="block.layout_settings"
+                            :style_settings="block.style_settings"
                         />
                     </template>
                     <template
