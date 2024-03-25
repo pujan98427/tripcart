@@ -172,6 +172,58 @@ onUnmounted(() => {
         </div>
         <div v-if="selectedOption === 'layout'">
             <div class="pt-6">
+                <template v-if="builderStore.layout_settings">
+                    <template v-for="(block,index) in builderStore.layout_settings.selection_option" :key="index">
+                        <div class="px-6">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <span class="block flex-1" v-for="(option,index) in block.options" :key="index">
+                                    <input :id="index" class="hidden peer" :name="block.name" type="radio" :value="index" v-model="block.value"/>
+                                    <label
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        :for="index">
+                                        {{ option.text }}
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                    <template v-for="(block,index) in builderStore.layout_settings.text" :key="index">
+                        <div class="px-6">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <Input placeholder="Enter text here" type="text" v-model="block.value" />
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                    <template v-for="(block,index) in builderStore.layout_settings.description" :key="index">
+                        <div class="px-6">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <textarea placeholder="Enter text here" v-model="block.value" cols="50"></textarea>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                    <template v-for="(block,index) in builderStore.layout_settings.toggle_switch" :key="index">
+                        <div class="px-6 mt-6 flex items-center justify-between">
+                            <div class="inline-flex items-center gap-1">
+                                <span class="text-sm inline-block">{{ block.text }} </span>
+                                <span class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer">
+                                    <HelpToolSvg />
+                                    <ToolTip class="max-w-[200px!important]">{{block.description}}</ToolTip>
+                                </span>
+                            </div>
+                            <div class="">
+                                <SwitchToggle v-model="block.value"/>
+
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                </template>
                 <div class="flex items-center justify-between text-sm px-6">
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">
@@ -486,6 +538,45 @@ onUnmounted(() => {
         </div>
         <div v-if="selectedOption === 'style'">
             <div class="pt-6">
+                <template v-if="builderStore.layout_settings">
+                    <template v-for="(block,index) in builderStore.style_settings.selection_option" :key="index">
+                        <div class="px-6">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                                <span class="block flex-1" v-for="(option,index) in block.options" :key="index">
+                                    <input :id="index" class="hidden peer" :name="block.name" type="radio" :value="index" v-model="block.value"/>
+                                    <label
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                        :for="index">
+                                        {{ option.text }}
+                                    </label>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                    <template v-for="(block,index) in builderStore.style_settings.slider" :key="index">
+                        <div class="px-6 mt-6 ">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+
+                            <div class="" v-for="(option,index) in block.options" :key="index">
+                                <span class="text-sm inline-block"> {{ option.text }} </span>
+                                <div class="flex-1 flex gap-4 items-center mt-2.5">
+                                    <Slider :id="index" v-model="option.value" :tooltips="false"></Slider>
+                                    <div contenteditable="true" @input="
+                                        updateAgeRange(
+                                            $event.target.textContent,
+                                        )
+                                        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+                                        {{ option.value }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="border-b border-base-20 my-4"></div>
+                    </template>
+                </template>
                 <div class="flex items-center justify-between text-sm px-6">
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">

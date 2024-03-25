@@ -6,6 +6,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         openSettingTab: false,
         activeTab : null,
         settings : null,
+        layout_settings : null,
+        style_settings : null,
         settingTitle : null,
         contentBlocks: [],
         allBlocks: [],
@@ -34,6 +36,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             this.activeTab = tab;
             this.settingTitle = tab.name;
             this.settings = tab.settings;
+            this.layout_settings = tab.layout_settings;
+            this.style_settings = tab.style_settings;
             this.openSettingTab = !this.openSettingTab;
         }
     },
