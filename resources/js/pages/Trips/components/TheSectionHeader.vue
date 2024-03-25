@@ -44,6 +44,7 @@ function savedAsPublished(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
             toast.success('Trip published successfully');
+            useTrip.generalTrip.is_active = 1;
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
@@ -55,6 +56,7 @@ function savedAsDraft(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
             toast.success('Trip saved as draft');
+            useTrip.generalTrip.is_active = 0;
             route.push({
                 name: 'trips-list'
             });
@@ -108,7 +110,8 @@ const removeSeoSelectedImage = (socialType = null) => {
                 Draft
             </ButtonOutlinePrimary>
 
-            <Button :disabled="!useTrip.isTripSaved" classes="py-[6px] px-6" @button-clicked="savedAsPublished">Publish
+            <Button :disabled="!useTrip.isTripSaved" classes="py-[6px] px-6" @button-clicked="savedAsPublished">
+                {{ useTrip.generalTrip.is_active == 1 ? 'Save' : 'Publish' }}
             </Button>
             <span class="text-base-50 border-l border-base-30 pl-4">
                 <HorizontalDotSvg />
