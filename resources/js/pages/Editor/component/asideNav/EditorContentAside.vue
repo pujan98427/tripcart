@@ -1,21 +1,23 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {
     AddInsideCircleSvg,
     BodySvg,
     DeleteSvg,
     DragSvg,
-    SettingSvg,
-  
+    SettingSvg
+
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
+import draggable from "vuedraggable";
 
 const builderStore = useBuilderStore();
 
-const handleToggle = () => {
+const handleToggle = (blockType) => {
     document.body.style.overflow = "hidden";
+    builderStore.userBlockType = blockType;
     builderStore.openPredefineBlock();
 };
-const settingClick = (block)=>{
+const settingClick = (block) => {
     builderStore.changeSettingTab(block);
 };
 </script>
@@ -28,11 +30,18 @@ const settingClick = (block)=>{
         </span>
     </div>
     <ul class="space-y-2 px-4 py-6">
-        <li
-            v-for="(block, index) in builderStore.contentBlocks"
-            class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
-            :key="block.id"
-        >
+        <draggable
+            v-model="builderStore.userBlockLayouts"
+            group="userBlockLayouts"
+            item-key="id"
+            @end="drag=false"
+            @start="drag=true">
+            <!--            <template v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id">-->
+            <template #item="{element:blockLayout, index}">
+                <li
+                    v-if="blockLayout.block_type === 'content'"
+                    class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
+                >
             <span class="flex items-center gap-2">
                 <span class="grid place-items-center w-4 relative">
                     <span
@@ -46,23 +55,25 @@ const settingClick = (block)=>{
                         <DragSvg class="hover:text-primary-100" />
                     </span>
                 </span>
-                <a :href="`#${block.id}`">
-                    {{ block.name }}
+                <a :href="`#userBlockLayout-${blockLayout.id}`">
+                    {{ blockLayout.block_name }}
                 </a>
             </span>
-            <span
-                class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer"
-            >
+                    <span
+                        class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer"
+                    >
                 <DeleteSvg
                     class="invisible opacity-0 group-hover:opacity-100 transition-all hover:text-primary-100 duration-100 group-hover:visible"
-                    @click="builderStore.removeContentBlock(index)"
+                    @click="builderStore.removeContentBlock(index, blockLayout.id)"
                 />
-                <SettingSvg class="hover:text-primary-100" @click="settingClick(block)"/>
+                <SettingSvg class="hover:text-primary-100" @click="settingClick(blockLayout)" />
             </span>
-        </li>
+                </li>
+            </template>
+        </draggable>
         <li
             class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group cursor-pointer"
-            @click.prevent="handleToggle"
+            @click.prevent="handleToggle('content')"
         >
             <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
                 <AddInsideCircleSvg />
@@ -75,5 +86,5 @@ const settingClick = (block)=>{
             </span>
         </li>
     </ul>
-        
+
 </template>

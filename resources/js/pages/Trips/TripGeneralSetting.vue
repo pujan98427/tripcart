@@ -302,7 +302,12 @@ const updateTrip = (): void => {
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
             tripStore.markTripAsSaved();
-
+            router.push({
+                name: 'trips-edit',
+                params: {
+                    slug: generalTrip.value.slug,
+                }
+            })
             resetValidationErrors();
             toast.success(message);
             emits("saved", "ItinerarySetting");

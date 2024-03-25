@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import { ref } from "vue";
+<script lang="ts" setup>
+import { onMounted, onUnmounted, ref } from 'vue';
 import {
     AddInsideCircleSvg,
     BodySvg,
@@ -17,62 +17,67 @@ import {
     ToolTip,
     HorizontalDotSvg,
     SettingSvg,
-    UploadSvg,
-} from "../../helpers/editorAsideSvgImporter";
-import { useBuilderStore } from "@/store/useBuilderStore.js";
-import Slider from "@vueform/slider";
-import "@vueform/slider/themes/default.css";
-import Input from "@/components/Input.vue";
-import Button from "@/components/Button.vue";
-import CheckBox from "@/components/CheckBox.vue";
-import VSelect from "vue-select";
-import "vue-select/dist/vue-select.css";
-import EditorHeaderAside from "./EditorHeaderAside.vue";
-import EditorContentAside from "./EditorContentAside.vue";
-import EditorFooterAside from "./EditorFooterAside.vue";
-import { onMounted, onUnmounted } from "vue";
-import IconList from "@/components/IconList.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import { ColorPicker } from 'vue-color-kit'
-import 'vue-color-kit/dist/vue-color-kit.css'
+    UploadSvg
+} from '../../helpers/editorAsideSvgImporter';
+import { useBuilderStore } from '@/store/useBuilderStore.js';
+import Slider from '@vueform/slider';
+import '@vueform/slider/themes/default.css';
+import Input from '@/components/Input.vue';
+import Button from '@/components/Button.vue';
+import CheckBox from '@/components/CheckBox.vue';
+import VSelect from 'vue-select';
+import 'vue-select/dist/vue-select.css';
+import EditorHeaderAside from './EditorHeaderAside.vue';
+import EditorContentAside from './EditorContentAside.vue';
+import EditorFooterAside from './EditorFooterAside.vue';
+import IconList from '@/components/IconList.vue';
+import SwitchToggle from '@/components/SwitchToggle.vue';
+import { ColorPicker } from 'vue-color-kit';
+import 'vue-color-kit/dist/vue-color-kit.css';
 
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
 
-
 const defaultColors = [
-    "#96c7fd",
-    "#f3a8b3",
-    "#e0a3ec",
-    "#8ee2e7",
-    "#8be0b4",
-    "#cfde82",
-    "#eee28e",
-    "#f6c780",
-    "#ffa381",
-    "#dbb898",
-    "#de8282",
-    "#a97af4",
-    "#a68656",
-    "#4cb469",
-    "#c98496",
-    "#c7c7c7",
+    '#96c7fd',
+    '#f3a8b3',
+    '#e0a3ec',
+    '#8ee2e7',
+    '#8be0b4',
+    '#cfde82',
+    '#eee28e',
+    '#f6c780',
+    '#ffa381',
+    '#dbb898',
+    '#de8282',
+    '#a97af4',
+    '#a68656',
+    '#4cb469',
+    '#c98496',
+    '#c7c7c7'
 ];
+
 // const color = ref('#2A85FF')
 
 function colorPicker() {
     showColorPicker.value = true;
 }
+
 function openSucker(isOpen) {
     console.log(isOpen);
 }
-const handleToggle = () => {
-    document.body.style.overflow = "hidden";
+
+const handleToggle = (blockType) => {
+    document.body.style.overflow = 'hidden';
+    builderStore.blockType = blockType;
     builderStore.openPredefineBlock();
 };
 
-const selectedOption = ref("layout");
+const expandDropdown = ref();
+
+const selectedOption = ref('layout');
+
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
 }
@@ -85,25 +90,31 @@ const googleFonts = [
     { value: 'Lato', text: 'Lato' },
     { value: 'Montserrat', text: 'Montserrat' },
     { value: 'Poppins', text: 'Poppins' },
-    { value: 'Nunito', text: 'Nunito' },
+    { value: 'Nunito', text: 'Nunito' }
 ];
 const fontWeights = [
     { value: 'normal', text: 'Normal' },
     { value: 'bold', text: 'Bold' },
     { value: 'lighter', text: 'Lighter' },
-    { value: 'bolder', text: 'Bolder' },
+    { value: 'bolder', text: 'Bolder' }
 ];
 const fontStyles = [
     { value: 'normal', text: 'Normal' },
     { value: 'italic', text: 'Italic' },
-    { value: 'oblique', text: 'Oblique' },
+    { value: 'oblique', text: 'Oblique' }
 ];
+
 function updateAgeRange(count: string): void {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         spacing.value = newValue;
     }
 }
+
+onMounted(() => {
+    builderStore.fetchBlocks();
+});
+
 
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
@@ -113,37 +124,37 @@ const collapseSetting = () => {
 
 const emitAfterClickOutside = (event) => {
     if (
-        !event.target.closest(".selected-color") &&
-        !event.target.closest(".color-picker--wrapper")
+        !event.target.closest('.selected-color') &&
+        !event.target.closest('.color-picker--wrapper')
     ) {
         showColorPicker.value = false;
     }
 };
 onMounted(() => {
-    window.addEventListener("click", emitAfterClickOutside, false);
+    window.addEventListener('click', emitAfterClickOutside, false);
 });
 
 onUnmounted(() => {
-    window.removeEventListener("click", emitAfterClickOutside, false);
+    window.removeEventListener('click', emitAfterClickOutside, false);
 });
 </script>
 
 <template>
     <!-- setting -->
 
-    <div class="" v-if="builderStore.openSettingTab">
+    <div v-if="builderStore.openSettingTab" class="">
         <h2 class="text-xl px-6 py-4 inline-flex items-center">
             <button class="-rotate-90 inline-block" @click="collapseSetting">
                 <ChevronDownSvg />
             </button>
             <span class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]">{{
-        builderStore.settingTitle }}</span>
+                    builderStore.settingTitle }}</span>
         </h2>
         <div class="border-b border-base-20"></div>
         <div class="flex bg-white">
             <span class="flex-1">
                 <input id="travel-layout" v-model="selectedOption" class="hidden peer" name="" type="radio"
-                    value="layout" @change="handleTabChange" />
+                       value="layout" @change="handleTabChange" />
                 <label
                     class="block gap-2 py-3.5 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
                     for="travel-layout">
@@ -152,7 +163,7 @@ onUnmounted(() => {
             </span>
             <span class="flex-1">
                 <input id="travel-style" v-model="selectedOption" class="hidden peer" name="" type="radio" value="style"
-                    @change="handleTabChange" />
+                       @change="handleTabChange" />
                 <label
                     class="block gap-2 py-3.5 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
                     for="travel-style">
@@ -162,10 +173,10 @@ onUnmounted(() => {
         <div class="border-b border-base-20"></div>
         <div class="">
             <div class="mt-4 space-y-6 px-4 -mx-4">
-                <div class="" v-for="(setting, index) in builderStore.settings" :key="index">
+                <div v-for="(setting, index) in builderStore.settings" :key="index" class="">
                     <label class="text-sm">{{ setting.title }}</label>
                     <div class="mt-4">
-                        <Input placeholder="Paste your link here..." type="url" v-model="setting.value" />
+                        <Input v-model="setting.value" placeholder="Paste your link here..." type="url" />
                     </div>
                 </div>
             </div>
@@ -227,37 +238,37 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between text-sm px-6">
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">
-                        <span class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1"
-                            :class="expandDropdown ? 'bg-[#EFF1F5]' : ''" @click="showDropdown">
+                        <span :class="expandDropdown ? 'bg-[#EFF1F5]' : ''"
+                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1" @click="showDropdown">
                             <HorizontalDotSvg />
                         </span>
                         <transition enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95">
-                            <DropdownCard v-if="expandDropdown" class="min-w-[180px] right-0" :left="true"
-                                :pointedArrow="false" @outside="outsideClicked">
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95">
+                            <DropdownCard v-if="expandDropdown" :left="true" :pointedArrow="false"
+                                          class="min-w-[180px] right-0" @outside="outsideClicked">
                                 <div class="mx-1.5 my-1">
-                                    <router-link to="#"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="#">
                                         <span class="inline-block mr-3.5">
                                             <CopySvg />
                                         </span><span>Clone</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 my-1">
-                                    <router-link to="change-password"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <EyeOffSvg />
                                         </span><span>Hide</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 mt-1">
-                                    <router-link to="change-password"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <DeleteSvg />
                                         </span><span>Remove</span>
@@ -274,13 +285,14 @@ onUnmounted(() => {
                     <div class="">
                         <div class="flex items-center mt-4">
                             <span class="flex items-center rounded-2xl">
-                                <span class="inline-flex items-center" v-for="(i, index) in 3">
-                                    <input class="hidden peer " type="checkbox" :id="index" />
+                                <span v-for="(i, index) in 3" class="inline-flex items-center">
+                                    <input :id="index" class="hidden peer " type="checkbox" />
                                     <label
-                                        class=" border bg-white hover:border-primary-100 peer-checked:border-primary-100  border-base-30 w-[90px] h-[90px] cursor-pointer"
-                                        :for="index">
-                                        <img src="https://macro.qa/wp-content/uploads/2021/12/default-placeholder-500x500.png"
-                                            alt="">
+                                        :for="index"
+                                        class=" border bg-white hover:border-primary-100 peer-checked:border-primary-100  border-base-30 w-[90px] h-[90px] cursor-pointer">
+                                        <img
+                                            alt=""
+                                            src="https://macro.qa/wp-content/uploads/2021/12/default-placeholder-500x500.png">
                                     </label>
                                 </span>
                             </span>
@@ -292,8 +304,8 @@ onUnmounted(() => {
                     <span class="text-sm inline-block"> Container width </span>
                     <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                         <span class="block flex-1">
-                            <input id="container-width" class="hidden peer" name="containerWidth" type="radio"
-                                value="Container" checked />
+                            <input id="container-width" checked class="hidden peer" name="containerWidth"
+                                   type="radio" value="Container" />
                             <label
                                 class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                 for="container-width">
@@ -302,7 +314,7 @@ onUnmounted(() => {
                         </span>
                         <span class="block flex-1">
                             <input id="container-full" class="hidden peer" name="containerWidth" type="radio"
-                                value="full" />
+                                   value="full" />
                             <label
                                 class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-4 w-full text-center"
                                 for="container-full">
@@ -330,23 +342,24 @@ onUnmounted(() => {
                 <div class="px-6 mt-6 flex items-center justify-between ">
                     <span class="text-sm inline-block"> Color Picker </span>
                     <div class="relative">
-                        <span class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
-                        :style="`background-color: ${builderStore.color}`" @click="colorPicker">
+                        <span
+                            :style="`background-color: ${builderStore.color}`"
+                            class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30" @click="colorPicker">
                         </span>
-                        <div class="color-picker--wrapper right-0" v-if="showColorPicker">
-                            <ColorPicker 
-                            theme="light"          
-                            :color="builderStore.color"           
-                            :sucker-hide="showColorPicker"  
-                            :sucker-canvas="null"
-                            :sucker-area="[]"
-                            :colors-default="defaultColors"
-                            @changeColor="builderStore.travelColorPicker"
-                            @openSucker="openSucker"
-                             />
-                                <button @click="() => (showColorPicker = false)">
-                                    Close
-                                </button>
+                        <div v-if="showColorPicker" class="color-picker--wrapper right-0">
+                            <ColorPicker
+                                :color="builderStore.color"
+                                :colors-default="defaultColors"
+                                :sucker-area="[]"
+                                :sucker-canvas="null"
+                                :sucker-hide="showColorPicker"
+                                theme="light"
+                                @changeColor="builderStore.travelColorPicker"
+                                @openSucker="openSucker"
+                            />
+                            <button @click="() => (showColorPicker = false)">
+                                Close
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -357,11 +370,12 @@ onUnmounted(() => {
                         <div class="flex-1 flex gap-4 items-center mt-2.5">
                             <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                            <div contenteditable="true" @input="
+                            <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                 @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                 {{ spacing }}
                             </div>
                         </div>
@@ -373,7 +387,7 @@ onUnmounted(() => {
                     <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                         <span class="block flex-1">
                             <input id="min-height" class="hidden peer" name="containerHeight" type="radio"
-                                value="min-height" />
+                                   value="min-height" />
                             <label
                                 class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                 for="min-height">
@@ -382,7 +396,7 @@ onUnmounted(() => {
                         </span>
                         <span class="block flex-1">
                             <input id="full-screen" class="hidden peer" name="containerHeight" type="radio"
-                                value="full-screen" />
+                                   value="full-screen" />
                             <label
                                 class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white whitespace-nowrap transition-all duration-300 ease-in-out px-2 w-full text-center"
                                 for="full-screen">
@@ -390,8 +404,8 @@ onUnmounted(() => {
                             </label>
                         </span>
                         <span class="block flex-1">
-                            <input id="height-auto" class="hidden peer" name="containerHeight" type="radio"
-                                value="height-auto" checked />
+                            <input id="height-auto" checked class="hidden peer" name="containerHeight"
+                                   type="radio" value="height-auto" />
                             <label
                                 class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-2 w-full text-center"
                                 for="height-auto">
@@ -413,11 +427,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -427,11 +442,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -441,11 +457,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -455,11 +472,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -475,8 +493,8 @@ onUnmounted(() => {
                         </template>
 
                         <div class="mt-4 space-y-6 px-4 -mx-4">
-                            <div class="border border-base-20 rounded-md p-2 transition-all ease-in-out"
-                                :class="showRepeater ? 'p-3' : 'p-2'">
+                            <div :class="showRepeater ? 'p-3' : 'p-2'"
+                                 class="border border-base-20 rounded-md p-2 transition-all ease-in-out">
                                 <div class="flex items-center flex-nowrap">
                                     <span class="inline-block cursor-pointer text-base-60 hover:text-primary-100">
                                         <DragSvg />
@@ -485,18 +503,18 @@ onUnmounted(() => {
                                         <label class="text-sm font-medium">Title</label>
                                     </div>
                                     <span class="ml-3.5 flex items-center gap-4">
-                                        <button type="button"
-                                            class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
-                                            @click="showRepeater = !showRepeater">
+                                        <button class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
+                                                type="button"
+                                                @click="showRepeater = !showRepeater">
                                             <EditSvg />
                                         </button>
-                                        <button type="button"
-                                            class="inline-block text-base-70 hover:text-alert-red cursor-pointer">
+                                        <button class="inline-block text-base-70 hover:text-alert-red cursor-pointer"
+                                                type="button">
                                             <DeleteSvg />
                                         </button>
                                     </span>
                                 </div>
-                                <form class=" space-y-4 mt-4 " v-if="showRepeater">
+                                <form v-if="showRepeater" class=" space-y-4 mt-4 ">
                                     <!--  -->
                                     <div class="">
                                         <label
@@ -524,9 +542,10 @@ onUnmounted(() => {
                                 <button
                                     class="flex items-center justify-between text-sm font-normal  rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
                                 >
-                                    <span class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
+                                    <span
+                                        class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
                                         <AddInsideCircleSvg />
-                                        Add 
+                                        Add
                                     </span>
                                 </button>
                             </div>
@@ -580,37 +599,37 @@ onUnmounted(() => {
                 <div class="flex items-center justify-between text-sm px-6">
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">
-                        <span class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1"
-                            :class="expandDropdown ? 'bg-[#EFF1F5]' : ''" @click="showDropdown">
+                        <span :class="expandDropdown ? 'bg-[#EFF1F5]' : ''"
+                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1" @click="showDropdown">
                             <HorizontalDotSvg />
                         </span>
                         <transition enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95">
-                            <DropdownCard v-if="expandDropdown" class="min-w-[180px] right-0" :left="true"
-                                :pointedArrow="false" @outside="outsideClicked">
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95">
+                            <DropdownCard v-if="expandDropdown" :left="true" :pointedArrow="false"
+                                          class="min-w-[180px] right-0" @outside="outsideClicked">
                                 <div class="mx-1.5 my-1">
-                                    <router-link to="#"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="#">
                                         <span class="inline-block mr-3.5">
                                             <CopySvg />
                                         </span><span>Clone</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 my-1">
-                                    <router-link to="change-password"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <EyeOffSvg />
                                         </span><span>Hide</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 mt-1">
-                                    <router-link to="change-password"
-                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]">
+                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                                 to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <DeleteSvg />
                                         </span><span>Remove</span>
@@ -630,7 +649,7 @@ onUnmounted(() => {
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span class="block flex-1">
                                     <input id="min-height" class="hidden peer" name="containerHeight" type="radio"
-                                        value="min-height" />
+                                           value="min-height" />
                                     <label
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                         for="min-height">
@@ -639,7 +658,7 @@ onUnmounted(() => {
                                 </span>
                                 <span class="block flex-1">
                                     <input id="full-screen" class="hidden peer" name="containerHeight" type="radio"
-                                        value="full-screen" />
+                                           value="full-screen" />
                                     <label
                                         class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white whitespace-nowrap transition-all duration-300 ease-in-out px-2 w-full text-center"
                                         for="full-screen">
@@ -647,8 +666,8 @@ onUnmounted(() => {
                                     </label>
                                 </span>
                                 <span class="block flex-1">
-                                    <input id="height-auto" class="hidden peer" name="containerHeight" type="radio"
-                                        value="height-auto" checked />
+                                    <input id="height-auto" checked class="hidden peer" name="containerHeight"
+                                           type="radio" value="height-auto" />
                                     <label
                                         class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-2 w-full text-center"
                                         for="height-auto">
@@ -680,13 +699,14 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             (
                 $event.target as HTMLDivElement
             ).textContent,
         )
-        " class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; %
                                     </div>
                                 </div>
@@ -708,17 +728,17 @@ onUnmounted(() => {
                                     Heading
                                 </label>
                                 <div class="mt-4">
-                                    <textarea placeholder="Heading here"
-                                        class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                        v-autoResize></textarea>
+                                    <textarea v-autoResize
+                                              class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                              placeholder="Heading here"></textarea>
                                 </div>
                             </div>
                             <div class="">
                                 <label class="text-sm">Heading type</label>
                                 <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                     <span class="block flex-1">
-                                        <input id="typo-heading-h1" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h1" checked />
+                                        <input id="typo-heading-h1" checked class="hidden peer" name="headingTypo"
+                                               type="radio" value="typo-heading-h1" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h1">
@@ -727,7 +747,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="typo-heading-h2" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h2" />
+                                               value="typo-heading-h2" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h2">
@@ -736,7 +756,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="typo-heading-h3" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h3" />
+                                               value="typo-heading-h3" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h3">
@@ -745,7 +765,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="typo-heading-h4" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h4" />
+                                               value="typo-heading-h4" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h4">
@@ -754,7 +774,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="typo-heading-h5" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h5" />
+                                               value="typo-heading-h5" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h5">
@@ -763,7 +783,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="typo-heading-h6" class="hidden peer" name="headingTypo" type="radio"
-                                            value="typo-heading-h6" />
+                                               value="typo-heading-h6" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="typo-heading-h6">
@@ -776,8 +796,8 @@ onUnmounted(() => {
                                 <label class="text-sm">Heading alignment</label>
                                 <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                     <span class="block flex-1">
-                                        <input id="heading-alignment-left" class="hidden peer" name="headingAlignment"
-                                            type="radio" value="heading-alignment-left" checked />
+                                        <input id="heading-alignment-left" checked class="hidden peer"
+                                               name="headingAlignment" type="radio" value="heading-alignment-left" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="heading-alignment-left">
@@ -786,7 +806,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="heading-alignment-center" class="hidden peer" name="headingAlignment"
-                                            type="radio" value="heading-alignment-center" />
+                                               type="radio" value="heading-alignment-center" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="heading-alignment-center">
@@ -795,7 +815,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="heading-alignment-right" class="hidden peer" name="headingAlignment"
-                                            type="radio" value="heading-alignment-right" />
+                                               type="radio" value="heading-alignment-right" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="heading-alignment-right">
@@ -832,8 +852,8 @@ onUnmounted(() => {
                             <div class="mt-6 flex items-center justify-between">
                                 <label class="text-sm">Family</label>
                                 <div class="flex-1 flex gap-4 items-center mt-2.5 max-w-[178px]">
-                                    <v-select class="w-full" label="text" :options="googleFonts"
-                                        placeholder="Font Family"></v-select>
+                                    <v-select :options="googleFonts" class="w-full" label="text"
+                                              placeholder="Font Family"></v-select>
 
                                 </div>
                             </div>
@@ -844,11 +864,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -859,11 +880,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -874,11 +896,12 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             $event.target.textContent,
         )
-        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -888,8 +911,8 @@ onUnmounted(() => {
                             <div class="mt-6 flex items-center justify-between">
                                 <label class="text-sm">Font Weight</label>
                                 <div class="flex-1 flex gap-4 items-center mt-2.5 max-w-[150px]">
-                                    <v-select class="w-full" label="text" :options="fontWeights"
-                                        placeholder="Font Weight"></v-select>
+                                    <v-select :options="fontWeights" class="w-full" label="text"
+                                              placeholder="Font Weight"></v-select>
 
                                 </div>
                             </div>
@@ -897,8 +920,8 @@ onUnmounted(() => {
                             <div class="mt-6 flex items-center justify-between">
                                 <label class="text-sm">Style</label>
                                 <div class="flex-1 flex gap-4 items-center mt-2.5 max-w-[150px]">
-                                    <v-select class="w-full" label="text" :options="fontStyles"
-                                        placeholder="Font Style"></v-select>
+                                    <v-select :options="fontStyles" class="w-full" label="text"
+                                              placeholder="Font Style"></v-select>
 
                                 </div>
                             </div>
@@ -908,8 +931,8 @@ onUnmounted(() => {
                                 <div
                                     class=" p-1 rounded-lg flex items-center bg-base-10 space-x-1 w-full max-w-[178px]">
                                     <span class="block flex-1">
-                                        <input id="decoration-none" class="hidden peer" name="textDecoration"
-                                            type="radio" value="decoration-none" checked />
+                                        <input id="decoration-none" checked class="hidden peer"
+                                               name="textDecoration" type="radio" value="decoration-none" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="decoration-none">
@@ -918,7 +941,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="decoration-underline" class="hidden peer" name="textDecoration"
-                                            type="radio" value="decoration-underline" />
+                                               type="radio" value="decoration-underline" />
                                         <label
                                             class="gap-2 py-2 underline inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                             for="decoration-underline ">
@@ -927,7 +950,7 @@ onUnmounted(() => {
                                     </span>
                                     <span class="block flex-1">
                                         <input id="decoration-lineThrough" class="hidden peer" name="textDecoration"
-                                            type="radio" value="decoration-decoration-lineThrough" />
+                                               type="radio" value="decoration-decoration-lineThrough" />
                                         <label
                                             class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2 line-through "
                                             for="decoration-decoration-lineThrough ">
@@ -953,7 +976,7 @@ onUnmounted(() => {
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span class="block flex-1">
                                     <input id="min-height" class="hidden peer" name="containerHeight" type="radio"
-                                        value="min-height" />
+                                           value="min-height" />
                                     <label
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all whitespace-nowrap duration-300 w-full text-center ease-in-out px-2"
                                         for="min-height">
@@ -962,14 +985,14 @@ onUnmounted(() => {
                                 </span>
                                 <span class="block flex-1">
                                     <input id="full-screen" class="hidden peer" name="containerHeight" type="radio"
-                                        value="full-screen" />
+                                           value="full-screen" />
                                     <label
                                         class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white whitespace-nowrap transition-all duration-300 ease-in-out px-2 w-full text-center"
                                         for="full-screen">
                                         Color
                                     </label>
                                 </span>
-                               
+
                             </div>
                             <div class="mt-6">
                                 <span class="text-sm inline-block">
@@ -995,13 +1018,14 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div contenteditable="true" @input="
+                                    <div class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
         updateAgeRange(
             (
                 $event.target as HTMLDivElement
             ).textContent,
         )
-        " class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+        ">
                                         {{ spacing }}&nbsp; %
                                     </div>
                                 </div>
@@ -1012,7 +1036,7 @@ onUnmounted(() => {
             </div>
         </div>
     </div>
-    <div class="" v-else>
+    <div v-else class="">
         <h2 class="text-xl px-6 py-4">Homepage</h2>
         <div class="border-b border-base-20"></div>
         <div class="pt-6">
