@@ -14,37 +14,37 @@
         /> -->
         <div
             v-show="isActive"
-            role="alert"
             :class="customClasses"
             class="pl-3.5 py-[11px] pr-[18px] border rounded-xl shadow-5 flex items-center justify-between gap-5"
-            @mouseover="toggleTimer(true)"
+            role="alert"
             @mouseleave="toggleTimer(false)"
+            @mouseover="toggleTimer(true)"
         >
             <span>
                 <span class="inline-block mr-4 align-middle">
                     <component :is="iconProvider"></component>
                 </span>
                 <span class="align-middle font-medium text-base-100">{{
-                    message
-                }}</span>
+                        message
+                    }}</span>
             </span>
             <span
                 class="inline-block align-middle cursor-pointer transition-all duration-300 ease-in-out scale-100 hover:scale-110"
                 @click="click"
             >
                 <svg
-                    width="14"
+                    fill="none"
                     height="14"
                     viewBox="0 0 14 14"
-                    fill="none"
+                    width="14"
                     xmlns="http://www.w3.org/2000/svg"
                 >
                     <path
                         d="M13 1L1 13M1 1L13 13"
                         stroke="#D92D20"
-                        stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
+                        stroke-width="2"
                     />
                 </svg>
             </span>
@@ -63,69 +63,115 @@ import Positions, { definePosition } from "./defaults/positions";
 import eventBus from "./helpers/event-bus";
 
 export default {
-    name: "toast",
+    name: "Toast",
     components: {
         SuccessSvg,
         InfoSvg,
         WarnSvg,
-        ErrorSvg,
+        ErrorSvg
     },
     props: {
         message: {
             type: String,
-            required: true,
+            required: true
         },
         type: {
             type: String,
-            default: "default",
+            default: "default"
         },
         position: {
             type: String,
             default: Positions.BOTTOM_RIGHT,
             validator(value) {
                 return Object.values(Positions).includes(value);
-            },
+            }
         },
         maxToasts: {
             type: [Number, Boolean],
-            default: false,
+            default: false
         },
         duration: {
             type: [Number, Boolean],
-            default: 4000,
+            default: 4000
         },
         dismissible: {
             type: Boolean,
-            default: true,
+            default: true
         },
         queue: {
             type: Boolean,
-            default: false,
+            default: false
         },
         pauseOnHover: {
             type: Boolean,
-            default: true,
+            default: true
         },
         useDefaultCss: {
             type: Boolean,
-            default: true,
+            default: true
         },
         onClose: {
             type: Function,
-            default: () => {},
+            default: () => {
+            }
         },
         onClick: {
             type: Function,
-            default: () => {},
-        },
+            default: () => {
+            }
+        }
     },
     data() {
         return {
             isActive: false,
             parentBottom: null,
             isHovered: false,
-            timer: null,
+            timer: null
         };
+    },
+    computed: {
+        correctParent() {
+            return definePosition(
+                this.position,
+                this.parentTop,
+                this.parentBottom
+            );
+        },
+        transition() {
+            return definePosition(
+                this.position,
+                {
+                    enter: "fadeInDown",
+                    leave: "fadeOut"
+                },
+                {
+                    enter: "fadeInUp",
+                    leave: "fadeOut"
+                }
+            );
+        },
+        customClasses() {
+            return {
+                "bg-[#F6FEF9] border-[#12B76A]": this.type === "success",
+                "bg-[#E5EFFA] border-[#006ADF]": this.type === "info",
+                "bg-[#FEF7EA] border-[#EF9400]": this.type === "warning",
+                "bg-[#F1E4E5] border-alert-red": this.type === "error"
+            };
+        },
+        iconProvider() {
+            if (this.type === "success") {
+                return SuccessSvg;
+            }
+            if (this.type === "info") {
+                return InfoSvg;
+            }
+            if (this.type === "warning") {
+                return WarnSvg;
+            }
+            if (this.type === "error") {
+                return ErrorSvg;
+            }
+        }
     },
     beforeMount() {
         this.createParents();
@@ -135,6 +181,9 @@ export default {
     mounted() {
         this.showNotice();
         eventBus.$on("toast-clear", this.close);
+    },
+    beforeUnmount() {
+        eventBus.$off("toast-clear", this.close);
     },
     methods: {
         createParents() {
@@ -146,6 +195,7 @@ export default {
                 this.parentBottom = document.createElement("div");
                 this.parentBottom.className =
                     "min-w-[410px] fixed bottom-28 right-8  cpr-toast--bottom space-y-6";
+                this.parentBottom.style.zIndex = "999999";
             }
         },
         setDefaultCss() {
@@ -165,7 +215,7 @@ export default {
                 return (
                     this.maxToasts <=
                     this.parentTop.childElementCount +
-                        this.parentBottom.childElementCount
+                    this.parentBottom.childElementCount
                 );
             }
 
@@ -211,54 +261,7 @@ export default {
                 this.onClose.apply(null, arguments);
                 removeElement(this.$el);
             }, 150);
-        },
-    },
-    computed: {
-        correctParent() {
-            return definePosition(
-                this.position,
-                this.parentTop,
-                this.parentBottom
-            );
-        },
-        transition() {
-            return definePosition(
-                this.position,
-                {
-                    enter: "fadeInDown",
-                    leave: "fadeOut",
-                },
-                {
-                    enter: "fadeInUp",
-                    leave: "fadeOut",
-                }
-            );
-        },
-        customClasses() {
-            return {
-                "bg-[#F6FEF9] border-[#12B76A]": this.type === "success",
-                "bg-[#E5EFFA] border-[#006ADF]": this.type === "info",
-                "bg-[#FEF7EA] border-[#EF9400]": this.type === "warning",
-                "bg-[#F1E4E5] border-alert-red": this.type === "error",
-            };
-        },
-        iconProvider() {
-            if (this.type === "success") {
-                return SuccessSvg;
-            }
-            if (this.type === "info") {
-                return InfoSvg;
-            }
-            if (this.type === "warning") {
-                return WarnSvg;
-            }
-            if (this.type === "error") {
-                return ErrorSvg;
-            }
-        },
-    },
-    beforeUnmount() {
-        eventBus.$off("toast-clear", this.close);
-    },
+        }
+    }
 };
 </script>
