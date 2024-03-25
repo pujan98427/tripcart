@@ -44,9 +44,6 @@ function savedAsPublished(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
             toast.success('Trip published successfully');
-            route.push({
-                name: 'trips-list'
-            });
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
