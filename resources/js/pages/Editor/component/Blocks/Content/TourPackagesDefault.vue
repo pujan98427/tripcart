@@ -1,5 +1,5 @@
-<script setup lang="ts">
-import EditorSelection from "./Selection/EditorSelection.vue";
+<script lang="ts" setup>
+import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
     name: string;
@@ -7,15 +7,16 @@ interface PropsInterface {
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: "Default Section",
-    index: 0,
+    name: 'Default Section',
+    index: 0
 });
 </script>
 <template>
     <section class="relative group ">
         <editor-selection :index="props.index">{{
-            props.name
-        }}</editor-selection>
+                props.name
+            }}
+        </editor-selection>
         <div
             class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
@@ -29,27 +30,27 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
             >
                 <div
-                    class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                     v-for="item in 6"
+                    class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                 >
                     <figure>
                         <img
-                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
-                            class="rounded-t-2xl"
                             alt=""
+                            class="rounded-t-2xl"
+                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
                             srcset=""
                         />
                     </figure>
                     <div class="px-6 pt-4 pb-8">
                         <div class="text-base-80 inline-flex items-center">
-                            <a href="" class="hover:text-primary-100"
-                                >Solukhumbu</a
+                            <a class="hover:text-primary-100" href=""
+                            >Solukhumbu</a
                             >,
-                            <a href="" class="hover:text-primary-100">Nepal</a>
+                            <a class="hover:text-primary-100" href="">Nepal</a>
                         </div>
                         <h2 class="text-xl mt-2">
-                            <a href="" class="hover:text-primary-100"
-                                >Everest Base Camp Trek Without Lukla Flight</a
+                            <a class="hover:text-primary-100" href=""
+                            >Everest Base Camp Trek Without Lukla Flight</a
                             >
                         </h2>
                         <div class="border-t border-base-20 my-4"></div>
@@ -65,10 +66,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                     >
                                         <span>
                                             <svg
-                                                width="36"
+                                                fill="none"
                                                 height="36"
                                                 viewBox="0 0 36 36"
-                                                fill="none"
+                                                width="36"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
                                                 <path
@@ -81,10 +82,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                         </span>
                                         <span>
                                             <del class="text-alert-red block"
-                                                >$499</del
+                                            >$499</del
                                             >
                                             <strong class="text-2xl block"
-                                                >$339</strong
+                                            >$339</strong
                                             >
                                         </span>
                                     </span>
@@ -97,10 +98,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                     >
                                         <span>
                                             <svg
-                                                width="31"
+                                                fill="none"
                                                 height="35"
                                                 viewBox="0 0 31 35"
-                                                fill="none"
+                                                width="31"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
                                                 <path
@@ -129,10 +130,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                     >
                                         <span>
                                             <svg
-                                                width="36"
+                                                fill="none"
                                                 height="35"
                                                 viewBox="0 0 36 35"
-                                                fill="none"
+                                                width="36"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
                                                 <path
@@ -160,9 +161,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             </div>
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
-                    href=""
                     class="inline-block group relative w-full overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 py-3.5 px-6"
-                    >View All Packages</a
+                    href=""
+                >View All Packages</a
                 >
             </div>
         </div>

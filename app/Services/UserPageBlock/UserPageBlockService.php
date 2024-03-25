@@ -22,7 +22,7 @@ class UserPageBlockService
         $userId = auth()->id();
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
         if ($userPageBlocks->isEmpty()) {
-            $this->createInitialPageBlocks($userId, $page);
+            return $this->createInitialPageBlocks($userId, $page);
         }
 
         return $userPageBlocks;

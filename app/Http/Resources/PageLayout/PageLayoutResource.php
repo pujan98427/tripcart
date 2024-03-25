@@ -18,7 +18,7 @@ class PageLayoutResource extends JsonResource
             'id' => $this->id,
             'page_id' => $this->page_id,
             'name' => $this->name,
-            'code' => $this->code,
+            'identifier' => $this->identifier,
         ];
     }
 }

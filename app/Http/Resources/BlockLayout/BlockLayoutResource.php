@@ -18,7 +18,7 @@ class BlockLayoutResource extends JsonResource
             'id' => $this->id,
             'block_id' => $this->block_id,
             'name' => $this->name,
-            'code' => $this->code,
+            'identifier' => $this->identifier,
         ];
     }
 }

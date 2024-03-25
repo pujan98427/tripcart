@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('block_id')->constrained('blocks')->cascadeOnDelete();
             $table->string('name');
-            $table->string('code');
+            $table->string('identifier');
             $table->timestamps();
         });
     }

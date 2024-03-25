@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('page_id')->constrained('pages')->cascadeOnDelete();
             $table->string('name');
-            $table->string('code');
+            $table->string('identifier');
             $table->timestamps();
         });
     }

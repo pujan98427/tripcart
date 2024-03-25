@@ -14,7 +14,6 @@ return new class extends Migration {
             $table->id();
             $table->string('type');
             $table->string('name');
-            $table->boolean('is_sub_type')->default(false);
             $table->timestamps();
         });
     }

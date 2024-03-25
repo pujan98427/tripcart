@@ -19,8 +19,10 @@ class UserPageBlockResource extends JsonResource
             'page_id' => $this->page_id,
             'block_layout_id' => $this->block_layout_id,
             'order' => $this->order,
+            'block_name' => $this->blockLayout->block->name,
+            'block_type' => $this->blockLayout->block->type,
             'name' => $this->blockLayout->name,
-            'code' => $this->blockLayout->code,
+            'identifier' => $this->blockLayout->identifier,
             'settings' => $this->settings
         ];
     }

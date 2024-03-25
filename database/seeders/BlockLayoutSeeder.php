@@ -14,79 +14,74 @@ class BlockLayoutSeeder extends Seeder
     {
         $blockLayouts = [
             [
-                'name' => 'Default',
+                'name' => 'Top Header Default',
                 'block_id' => 1,
-                'code' => 'top_header_default'
+                'identifier' => 'top_header_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Navigation Default',
                 'block_id' => 2,
-                'code' => 'navigation_default'
+                'identifier' => 'navigation_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Footer Default',
                 'block_id' => 3,
-                'code' => 'top_footer_default'
+                'identifier' => 'footer_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Hero Default',
                 'block_id' => 4,
-                'code' => 'info_footer_default'
+                'identifier' => 'hero_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Popular Packages Default',
                 'block_id' => 5,
-                'code' => 'hero_default'
+                'identifier' => 'popular_packages_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Tour Packages Default',
                 'block_id' => 6,
-                'code' => 'trip_collection_1_default'
+                'identifier' => 'tour_packages_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Feature Section Default',
                 'block_id' => 7,
-                'code' => 'trip_collection_2_default'
+                'identifier' => 'feature_section_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Destinations Default',
                 'block_id' => 8,
-                'code' => 'featured_services_default'
+                'identifier' => 'destinations_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Trip Gallery Default',
                 'block_id' => 9,
-                'code' => 'about_default'
+                'identifier' => 'trip_gallery_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Activities Default',
                 'block_id' => 10,
-                'code' => 'destinations_default'
+                'identifier' => 'activities_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Call to action Default',
                 'block_id' => 11,
-                'code' => 'gallery_default'
+                'identifier' => 'call_to_action_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Blog Default',
                 'block_id' => 12,
-                'code' => 'activities_default'
+                'identifier' => 'blog_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'About Default',
                 'block_id' => 13,
-                'code' => 'call_to_action_default'
+                'identifier' => 'about_default'
             ],
             [
-                'name' => 'Default',
+                'name' => 'Clients & Partners Default',
                 'block_id' => 14,
-                'code' => 'blog_default'
-            ],
-            [
-                'name' => 'Default',
-                'block_id' => 15,
-                'code' => 'clients_and_partners_default'
+                'identifier' => 'clients_and_partners_default'
             ],
         ];
 

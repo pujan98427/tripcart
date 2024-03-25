@@ -14,9 +14,9 @@ class PageLayoutSeeder extends Seeder
     {
         $pageLayouts = [
             [
-                'name' => 'Default',
+                'name' => 'Home Default',
                 'page_id' => 1,
-                'code' => 'default_layout'
+                'identifier' => 'home_default_layout'
             ],
         ];
 

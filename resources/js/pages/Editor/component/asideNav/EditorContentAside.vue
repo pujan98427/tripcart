@@ -1,11 +1,11 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import {
     AddInsideCircleSvg,
     BodySvg,
     DeleteSvg,
     DragSvg,
-    SettingSvg,
-  
+    SettingSvg
+
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
@@ -28,11 +28,11 @@ const settingClick = (block)=>{
         </span>
     </div>
     <ul class="space-y-2 px-4 py-6">
-        <li
-            v-for="(block, index) in builderStore.contentBlocks"
-            class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
-            :key="block.id"
-        >
+        <template v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id">
+            <li
+                v-if="blockLayout.block_type === 'content'"
+                class="flex items-center justify-between text-sm p-2 rounded-lg hover:bg-[#F1F1F1] group"
+            >
             <span class="flex items-center gap-2">
                 <span class="grid place-items-center w-4 relative">
                     <span
@@ -46,8 +46,8 @@ const settingClick = (block)=>{
                         <DragSvg class="hover:text-primary-100" />
                     </span>
                 </span>
-                <a :href="`#${block.id}`">
-                    {{ block.name }}
+                <a :href="`#${blockLayout.id}`">
+                    {{ blockLayout.block_name }}
                 </a>
             </span>
             <span
@@ -59,7 +59,9 @@ const settingClick = (block)=>{
                 />
                 <SettingSvg class="hover:text-primary-100" @click="settingClick(block)"/>
             </span>
-        </li>
+            </li>
+
+        </template>
         <li
             class="flex items-center justify-between text-sm p-2 rounded-lg text-primary-100 hover:bg-[#F1F1F1] group cursor-pointer"
             @click.prevent="handleToggle"
@@ -75,5 +77,5 @@ const settingClick = (block)=>{
             </span>
         </li>
     </ul>
-        
+
 </template>

@@ -18,7 +18,7 @@ class PageLayout extends Model
 
     public function blockLayouts(): BelongsToMany
     {
-        return $this->belongsToMany(BlockLayout::class);
+        return $this->belongsToMany(BlockLayout::class)->orderByPivot('id');
     }
 
     public function userPageLayouts(): HasMany

@@ -1,11 +1,14 @@
 <script lang="ts">
-import ActivityComponent from './component/Activity.vue';
-import DestinationComponent from './component/Destination.vue';
-import FeatureSection from './component/FeatureSection.vue';
-import HeroDefaultComponent from './component/HeroSection.vue';
-import PopularPackage from './component/PopularPackage.vue';
-import TourPackagesDefaultComponent from './component/TourPackages.vue';
-import TripGalleryComponent from './component/TripGallery.vue';
+import TopHeaderDefaultComponent from './component/Blocks/Header/TopHeaderDefault.vue';
+import NavigationDefaultComponent from './component/Blocks/Header/NavigationDefault.vue';
+import FooterDefaultComponent from './component/Blocks/Footer/FooterDefault.vue';
+import ActivitiesDefaultComponent from './component/Blocks/Content/ActivitiesDefault.vue';
+import DestinationsDefaultComponent from './component/Blocks/Content/DestinationsDefault.vue';
+import FeatureSectionDefault from './component/Blocks/Content/FeatureSectionDefault.vue';
+import HeroDefaultComponent from './component/Blocks/Content/HeroDefault.vue';
+import PopularPackagesDefaultComponent from './component/Blocks/Content/PopularPackagesDefault.vue';
+import TourPackagesDefaultComponent from './component/Blocks/Content/TourPackagesDefault.vue';
+import TripGalleryDefaultComponent from './component/Blocks/Content/TripGalleryDefault.vue';
 import { pascalCase } from 'change-case';
 
 export default {
@@ -138,23 +141,23 @@ function handleCustomizer() {
 
                     >
                         <component
-                            :is="getBlockComponent(block.code)"
+                            :is="getBlockComponent(block.identifier)"
                             :id="block.id"
                             :index="index"
                             :name="block.name"
                         />
                     </template>
-                    <template
-                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"
-                        :key="footerindex"
-                    >
-                        <component
-                            :is="footerblock.component"
-                            :id="footerblock.id"
-                            :index="footerindex"
-                            :name="footerblock.name"
-                        />
-                    </template>
+                    <!--                    <template-->
+                    <!--                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"-->
+                    <!--                        :key="footerindex"-->
+                    <!--                    >-->
+                    <!--                        <component-->
+                    <!--                            :is="footerblock.component"-->
+                    <!--                            :id="footerblock.id"-->
+                    <!--                            :index="footerindex"-->
+                    <!--                            :name="footerblock.name"-->
+                    <!--                        />-->
+                    <!--                    </template>-->
                 </div>
             </section>
 

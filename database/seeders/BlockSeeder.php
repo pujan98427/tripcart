@@ -20,23 +20,17 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Navigation',
                 'type' => 'header',
-                'is_sub_type' => true,
             ],
             [
-                'name' => 'Top Footer',
+                'name' => 'Footer',
                 'type' => 'footer'
-            ],
-            [
-                'name' => 'Info Footer',
-                'type' => 'footer',
-                'is_sub_type' => true,
             ],
             [
                 'name' => 'Hero',
                 'type' => 'content',
             ],
             [
-                'name' => 'Trip Collection',
+                'name' => 'Popular Packages',
                 'type' => 'content',
             ],
             [
@@ -44,11 +38,7 @@ class BlockSeeder extends Seeder
                 'type' => 'content',
             ],
             [
-                'name' => 'Featured Services',
-                'type' => 'content',
-            ],
-            [
-                'name' => 'About',
+                'name' => 'Feature Section',
                 'type' => 'content',
             ],
             [
@@ -56,7 +46,7 @@ class BlockSeeder extends Seeder
                 'type' => 'content',
             ],
             [
-                'name' => 'Gallery',
+                'name' => 'Trip Gallery',
                 'type' => 'content',
             ],
             [
@@ -69,6 +59,10 @@ class BlockSeeder extends Seeder
             ],
             [
                 'name' => 'Blog',
+                'type' => 'content',
+            ],
+            [
+                'name' => 'About',
                 'type' => 'content',
             ],
             [

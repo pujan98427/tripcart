@@ -18,7 +18,7 @@ class PageResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'icon' => $this->code,
+            'identifier' => $this->identifier,
             'layouts' => PageLayoutResource::collection($this->layouts)
         ];
     }
