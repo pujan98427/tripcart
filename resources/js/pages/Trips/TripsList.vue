@@ -33,7 +33,7 @@ onMounted(() => {
 });
 
 const emptyMessage = ref({
-    title: "You haven't created any trip yet.",
+    title: "You haven't created any tour yet.",
 });
 
 const fetchTripList = (): void => {
@@ -186,7 +186,7 @@ const isAllChecked = computed(() => {
                     <div>
                         <div class="flex items-center justify-between">
                             <h1 class="inline-flex items-center gap-2">
-                                All Trips
+                                All Tours
                             </h1>
                             <div class="flex justify-center items-center gap-3">
                                 <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
@@ -197,7 +197,7 @@ const isAllChecked = computed(() => {
                                     <span class="inline-flex">
                                         <AddSvg />
                                     </span>
-                                    Add New Trips
+                                    Add New Tours
                                 </ButtonOutline>
                             </div>
                         </div>
@@ -238,7 +238,7 @@ const isAllChecked = computed(() => {
 
                                             <span
                                                 class="inline-flex items-center gap-1"
-                                                >Trips
+                                                >Tours
                                                 <!--                                                <span-->
                                                 <!--                                                    class="inline-block transition-all"-->
                                                 <!--                                                >-->

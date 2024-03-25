@@ -169,7 +169,7 @@ const finalUrl = computed<string>(() => {
                                             for="trip"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            Trip</label
+                                            Tour</label
                                         >
                                         <span
                                             class="inline-block text-base-50 group relative cursor-pointer"
@@ -476,7 +476,7 @@ const finalUrl = computed<string>(() => {
                                         for="enable_breadcrumb"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        Enable Trip Schema</label
+                                        Enable Tour Schema</label
                                     >
                                     <span
                                         class="inline-block text-base-50 group relative cursor-pointer"

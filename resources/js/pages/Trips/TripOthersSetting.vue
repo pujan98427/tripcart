@@ -26,7 +26,7 @@ const saveNote = (note) => {
 };
 const updateOtherInfo = () => {
     if (!tripStore.isTripSaved) {
-        toast.warning('Please save the trip first');
+        toast.warning('Please save the tour first');
         return;
     }
     const form = new FormData();
@@ -53,13 +53,13 @@ const updateOtherInfo = () => {
     <div>
         <the-section-header>Others</the-section-header>
         <div class="border-b border-base-30 mt-4 mb-6"></div>
-        
+
             <Editor
                 :note="generalTrip.other_info"
                 class=""
                 @save-note="saveNote"
             />
-        
+
 
         <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
             Save & Continue

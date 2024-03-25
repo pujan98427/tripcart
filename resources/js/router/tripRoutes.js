@@ -18,11 +18,11 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: "/trip/settings/info",
+        path: "/tour/settings/info",
         name: "tripinfo",
         component: importFromTripsDir("TripInfo", "Index"),
         meta: {
-            title: "Trip Info",
+            title: "Tour Info",
         },
     },
     {
@@ -82,27 +82,27 @@ export default [
         },
     },
     {
-        path: "/trips",
+        path: "/tours",
         name: "trips-list",
         component: importFromTrips("TripsList"),
         meta: {
-            title: "All Trips",
+            title: "All Tours",
         },
     },
     {
-        path: "/trips/create",
+        path: "/tours/create",
         name: "trips-create",
         component: importFromTrips("Create"),
         meta: {
-            title: "Create Trips",
+            title: "Create Tours",
         },
     },
     {
-        path: "/trips/edit/:slug",
+        path: "/tours/edit/:slug",
         name: "trips-edit",
         component: importFromTrips("Edit"),
         meta: {
-            title: "Edit Trips",
+            title: "Edit Tours",
         },
     },
     {
@@ -146,7 +146,7 @@ export default [
         },
     },
     {
-        path: "/trip/list",
+        path: "/tour/list",
         name: "trip-list",
         component: importFromTrips("TripListing"),
         meta: {
@@ -162,7 +162,7 @@ export default [
         },
     },
     {
-        path: "/trip/currency",
+        path: "/tour/currency",
         name: "currency-setting",
         component: importFromTrips("CurrencySetting"),
         meta: {

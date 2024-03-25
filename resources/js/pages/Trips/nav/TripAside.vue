@@ -66,7 +66,7 @@ const asideMenus = [
         event: 'ExtraService',
     },
     {
-        name: 'Trip Info',
+        name: 'Tour Info',
         icon: TripSvg,
         event: 'TripInfoSetting',
     },

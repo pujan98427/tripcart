@@ -73,7 +73,7 @@ onBeforeRouteLeave((to, from, next) => {
             next();
         } else {
             const commandDelete = window.confirm(
-                "The trip has not been saved. Are you sure you want to discard it?",
+                "The tour has not been saved. Are you sure you want to discard it?",
             );
             if (commandDelete) {
                 axios.delete(`/api/v1/trips/${useTrip.getOldSlug}`);

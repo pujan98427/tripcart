@@ -30,12 +30,12 @@ const model = shallowRef([
                     {
                         label: "All Tours",
                         icon: false,
-                        to: "/trips",
+                        to: "/tours",
                     },
                     {
                         label: "Add New",
                         icon: false,
-                        to: "/trips/create",
+                        to: "/tours/create",
                     },
                 ],
             },
@@ -70,9 +70,9 @@ const model = shallowRef([
                         to: "/trip/settings/seo",
                     },
                     {
-                        label: "Trip Info",
+                        label: "Tour Info",
                         icon: false,
-                        to: "/trip/settings/info",
+                        to: "/tour/settings/info",
                     },
                     {
                         label: "Difficulty Level",
@@ -105,7 +105,7 @@ const model = shallowRef([
             {
                 label: "Currency",
                 icon: DashboardSvg,
-                to: "/trip/currency",
+                to: "/tour/currency",
             },
         ],
     },

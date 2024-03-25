@@ -62,7 +62,7 @@ const emits = defineEmits<{
 
 function save(): void {
     if (!useTrip.isTripSaved) {
-        toast.warning("Please save the trip first");
+        toast.warning("Please save the tour first");
         return;
     }
     infoError.value = [];
@@ -77,7 +77,7 @@ function save(): void {
                 toast.error("Please, validate your data before saving");
                 infoError.value = error.response.data.errors;
             } else {
-                toast.error("Unable to save Trip Info.");
+                toast.error("Unable to save Tour Info.");
             }
         });
 }
@@ -139,7 +139,7 @@ const globalInfos = ref([
     <div class="">
         <div class=" ">
             <div class=" ">
-                <the-section-header>Trip Info</the-section-header>
+                <the-section-header>Tour Info</the-section-header>
                 <div class="border-b border-base-20 my-4"></div>
             </div>
             <div
@@ -194,7 +194,7 @@ const globalInfos = ref([
                 <span class="inline-flex">
                     <AddSvg />
                 </span>
-                Add TripInfo
+                Add Tour Info
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
             <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">
