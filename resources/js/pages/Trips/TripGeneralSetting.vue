@@ -596,7 +596,7 @@ function updateAgeRange(count: string, index: number): void {
                         <Input
                             :value="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
-                            }`"
+                            }/`"
                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                             readonly
                             type="url"
