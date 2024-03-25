@@ -10,11 +10,17 @@ use App\Models\Page;
 use App\Response\ApiResponse;
 use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class UserPageBlockController extends Controller
 {
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        dd($request);
     }
 
     public function index(Page $page): JsonResponse

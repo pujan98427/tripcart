@@ -9,12 +9,21 @@ import TripGalleryComponent from './component/TripGallery.vue';
 import { pascalCase } from 'change-case';
 
 export default {
-    components: { ActivityComponent, DestinationComponent, HeroDefaultComponent, TourPackagesDefaultComponent },
+    components: {
+        TopHeaderDefaultComponent,
+        NavigationDefaultComponent,
+        FooterDefaultComponent,
+        ActivitiesDefaultComponent,
+        DestinationsDefaultComponent,
+        FeatureSectionDefault,
+        HeroDefaultComponent,
+        PopularPackagesDefaultComponent,
+        TourPackagesDefaultComponent,
+        TripGalleryDefaultComponent
+    },
     methods: {
         getBlockComponent(blockCode) {
-            console.log('blockCode', blockCode);
             if (blockCode) {
-                console.log('pascalCase(blockCode)', pascalCase(blockCode) + 'Component');
                 return pascalCase(blockCode) + 'Component';
             }
         }
@@ -49,14 +58,14 @@ import SettingSvg from '@/svgs/SettingSvg.vue';
 const builderStore = useBuilderStore();
 
 onMounted(() => {
-    populateAllBlocks();
-    populateContentBlocks();
-    populateAllHeaderBlocks();
-    populateHeaderBlocks();
-    populateAllFooterBlocks();
-    populateFooterBlocks();
     // populateAllBlocks();
-    console.log('builderStore.contentBlocks.length', builderStore.contentBlocks.length);
+    // populateAllHeaderBlocks();
+    // populateAllFooterBlocks();
+    // populateContentBlocks();
+    // populateHeaderBlocks();
+    // populateFooterBlocks();
+
+    console.log('builderStore.contentBlocks.length', builderStore.userBlockLayouts.length);
 });
 
 const toggleCustomizer = ref(true);
@@ -109,7 +118,8 @@ function handleCustomizer() {
                 "
                 class=""
             >
-                <div class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto" :style="{ '--colorpicker-test': builderStore.color }">
+                <div :style="{ '--colorpicker-test': builderStore.color }"
+                     class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto">
                     <template
                         v-for="(headerblock, headerindex) in builderStore.headerBlocks"
                         :key="headerindex"
@@ -122,10 +132,10 @@ function handleCustomizer() {
                         />
                     </template>
                     <template
-                        v-for="(block, index) in builderStore.contentBlocks"
-                        v-if="builderStore.contentBlocks"
+                        v-for="(block, index) in builderStore.userBlockLayouts"
+                        v-if="builderStore.userBlockLayouts"
                         :key="index"
-                        
+
                     >
                         <component
                             :is="getBlockComponent(block.code)"

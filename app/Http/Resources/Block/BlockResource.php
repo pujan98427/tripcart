@@ -19,7 +19,6 @@ class BlockResource extends JsonResource
             'id' => $this->id,
             'type' => $this->type,
             'name' => $this->name,
-            'is_sub_type' => $this->is_sub_type,
             'layouts' => BlockLayoutResource::collection($this->layouts)
         ];
     }

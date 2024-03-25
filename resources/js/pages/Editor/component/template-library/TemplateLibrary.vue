@@ -5,7 +5,10 @@ import AddSvg from '@/svgs/AddSvg.vue';
 import SearchField from '@/components/SearchField.vue';
 import HeartOutlineSvg from '@/svgs/HeartOutlineSvg.vue';
 import { useBuilderStore } from '@/store/useBuilderStore.js';
+import toaster from '@/toast/Toaster.vue';
+import { createToaster } from '@/toast/index.js';
 
+const toast = createToaster();
 const selectedOption = ref('library-blocks');
 const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
@@ -24,6 +27,10 @@ const blockLayouts = computed(() => {
     });
 
     return layouts;
+});
+
+watch(selectedBlockId, () => {
+    console.log('selectedBlockId', selectedBlockId);
 });
 
 function handleTabChange(event) {
@@ -45,9 +52,33 @@ function closePredefineBlock() {
     builderStore.closePredefineBlock();
 }
 
-watch(selectedBlockId, () => {
-    console.log('selectedBlockId', selectedBlockId);
-});
+function addUserPageBlockLayout(blockLayout) {
+    const blockLayoutBlock = builderStore.blocks.find((block) => {
+        if (block.id === blockLayout.block_id) {
+            return block;
+        }
+    });
+    // console.log('blockLayoutBlock', blockLayoutBlock);
+    // console.log('blockLayout', blockLayout);
+    // console.log('builderStore.userBlockLayouts.length', builderStore.userBlockLayouts.length);
+
+    const userBlockLayoutsSlot = builderStore.userBlockLayouts.length - 1;
+
+    const userBlockLayout = {
+        block_layout_id: blockLayout.id,
+        block_name: blockLayoutBlock.name,
+        block_type: blockLayoutBlock.type,
+        id: null,
+        identifier: blockLayout.identifier,
+        name: blockLayout.name,
+        order: null,
+        page_id: builderStore.selectedPageId,
+        settings: null
+    };
+    builderStore.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
+    console.log('builderStore.userBlockLayouts', builderStore.userBlockLayouts);
+    toast.success(blockLayoutBlock.name + ' block added successfully');
+}
 
 // onMounted(() => {
 // });
@@ -183,7 +214,8 @@ watch(selectedBlockId, () => {
                                                     class="flex items-center justify-between rounded-b-lg py-2 px-4 bg-white/80"
                                                 >
                                                     <button
-                                                        class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2">
+                                                        class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2"
+                                                        @click="addUserPageBlockLayout(blockLayout)">
                                                             <span>
                                                                 <AddSvg />
                                                             </span>
