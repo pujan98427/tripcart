@@ -32,6 +32,10 @@ onMounted(() => {
     fetchTripList();
 });
 
+const emptyMessage = ref({
+    title: "You haven't created any trip yet.",
+});
+
 const fetchTripList = (): void => {
     loading.value = true;
     axios
@@ -50,6 +54,12 @@ const fetchTripList = (): void => {
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error(error.response.data.message);
+        })
+        .finally(() => {
+            loading.value = false;
+            if(trips.value.data.length < 1 && filters.value.search_trip.length > 0){
+                emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
+            }
         });
 };
 
@@ -200,7 +210,7 @@ const isAllChecked = computed(() => {
                         >
                             <EmptyCase
                                 v-if="trips.data.length < 1 && !loading"
-                                title="You haven't created any trip yet."
+                                :title="emptyMessage.title"
                             >
                             </EmptyCase>
                             <table class="w-full rounded-lg" v-else>
