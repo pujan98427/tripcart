@@ -1,22 +1,84 @@
-<script setup lang="ts">
-import { ref } from "vue";
+<script lang="ts" setup>
+import { computed, onMounted, ref, watch } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
+import toaster from "@/toast/Toaster.vue";
+import { createToaster } from "@/toast/index.js";
 
+const toast = createToaster();
 const selectedOption = ref("library-blocks");
+const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
+const blockLayouts = computed(() => {
+    let layouts = [];
+    builderStore.blocks.forEach((block) => {
+        if (block.type === builderStore.userBlockType) {
+            block.layouts.forEach((layout) => {
+                if (selectedBlockId.value === block.id) {
+                    layouts.push(layout);
+                } else if (selectedBlockId.value === null) {
+                    layouts.push(layout);
+                }
+            });
+        }
+    });
+
+    return layouts;
+});
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
 }
 
 function closeModal(): void {
+    selectedBlockId.value = null;
     document.body.style.overflow = "auto";
     builderStore.closePredefineBlock();
 }
+
+function setSelectedBlockId(blockId) {
+    selectedBlockId.value = blockId;
+}
+
+function closePredefineBlock() {
+    selectedBlockId.value = null;
+    builderStore.closePredefineBlock();
+}
+
+function addUserPageBlockLayout(blockLayout) {
+    const blockLayoutBlock = builderStore.blocks.find((block) => {
+        if (block.id === blockLayout.block_id) {
+            return block;
+        }
+    });
+
+    let userBlockLayoutsSlot;
+    if (builderStore.userBlockLayoutIndex === null) {
+        userBlockLayoutsSlot = builderStore.userBlockLayouts.length - 1;
+    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "top") {
+        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex;
+    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "bottom") {
+        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex + 1;
+    }
+
+    const userBlockLayout = {
+        block_layout_id: blockLayout.id,
+        block_name: blockLayoutBlock.name,
+        block_type: blockLayoutBlock.type,
+        id: null,
+        identifier: blockLayout.identifier,
+        name: blockLayout.name,
+        order: null,
+        page_id: builderStore.selectedPageId,
+        settings: null
+    };
+    builderStore.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
+    toast.success(blockLayoutBlock.name + " block added successfully");
+}
+
 </script>
 <template>
     <transition
@@ -112,44 +174,19 @@ function closeModal(): void {
                                         <ul class="space-y-1">
                                             <li>
                                                 <button
-                                                    class="text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white bg-primary-100 text-white rounded-lg"
-                                                >
+                                                    :class="selectedBlockId === null ? 'bg-primary-100 text-white' : ''"
+                                                    class="text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white rounded-lg"
+                                                    @click="setSelectedBlockId(null)">
                                                     All
                                                 </button>
                                             </li>
-                                            <li>
+                                            <li v-for="(block, index) in builderStore.blocks" :key="index">
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
-                                                >
-                                                    Header
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
-                                                >
-                                                    Hero
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
-                                                >
-                                                    Featured Services
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
-                                                >
-                                                    Trip Collection
-                                                </button>
-                                            </li>
-                                            <li>
-                                                <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
-                                                >
-                                                    About
+                                                    v-if="block.type === builderStore.userBlockType"
+                                                    :class="selectedBlockId === block.id ? 'bg-primary-100 text-white' : ''"
+                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white  rounded-lg"
+                                                    @click="setSelectedBlockId(block.id)">
+                                                    {{ block.name }}
                                                 </button>
                                             </li>
                                         </ul>
@@ -158,14 +195,12 @@ function closeModal(): void {
                                 <div class="p-8">
                                     <div class="grid grid-cols-3 gap-4">
                                         <div
-                                            v-for="i in 6"
-                                            class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group"
-                                        >
+                                            v-for="(blockLayout, index) in blockLayouts"
+                                            class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group ">
                                             <div class="p-4">
                                                 <img
                                                     class="rounded-lg"
-                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856"
-                                                />
+                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856" />
                                             </div>
                                             <div
                                                 class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -175,22 +210,23 @@ function closeModal(): void {
                                                 >
                                                     <button
                                                         class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2"
-                                                    >
-                                                        <span>
-                                                            <AddSvg />
-                                                        </span>
+                                                        @click="addUserPageBlockLayout(blockLayout)">
+                                                            <span>
+                                                                <AddSvg />
+                                                            </span>
                                                         Insert
                                                     </button>
+                                                    <div class="text-center"> {{ blockLayout.name }}</div>
                                                     <button
-                                                        class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center child-group"
-                                                    >
-                                                        <span class="">
-                                                            <HeartOutlineSvg />
-                                                        </span>
+                                                        class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center  child-group ">
+                                                            <span class="">
+                                                                <HeartOutlineSvg />
+                                                            </span>
                                                         <!-- <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span> -->
                                                     </button>
                                                 </div>
                                             </div>
+
                                         </div>
                                     </div>
                                 </div>

@@ -1,39 +1,83 @@
-<script setup lang="ts">
+<script lang="ts">
+import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefault.vue";
+import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
+import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
+import ActivitiesDefaultComponent from "./component/Blocks/Content/ActivitiesDefault.vue";
+import DestinationsDefaultComponent from "./component/Blocks/Content/DestinationsDefault.vue";
+import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeatureSectionDefault.vue";
+import HeroDefaultComponent from "./component/Blocks/Content/HeroDefault.vue";
+import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackagesDefault.vue";
+import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackagesDefault.vue";
+import TripGalleryDefaultComponent from "./component/Blocks/Content/TripGalleryDefault.vue";
+import { pascalCase } from "change-case";
+
+
+export default {
+    components: {
+        TopHeaderDefaultComponent,
+        NavigationDefaultComponent,
+        FooterDefaultComponent,
+        ActivitiesDefaultComponent,
+        DestinationsDefaultComponent,
+        FeatureSectionDefaultComponent,
+        HeroDefaultComponent,
+        PopularPackagesDefaultComponent,
+        TourPackagesDefaultComponent,
+        TripGalleryDefaultComponent
+    },
+    methods: {
+        getBlockComponent(blockCode) {
+            if (blockCode) {
+                return pascalCase(blockCode) + "Component";
+            }
+        }
+    }
+};
+</script>
+<script lang="ts" setup>
 import { ref, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
 import type { ContentBlocks } from "./definitions/contentBlocks.type";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
+
 import {
     populateContentBlocks,
-    populateAllBlocks,
+    populateAllBlocks
 } from "./helpers/editorInitialBocksPopulate";
 
-import { populateHeaderBlocks,
-    populateAllHeaderBlocks,} from "./helpers/editorInitialHeaderPopulate";
+import {
+    populateHeaderBlocks,
+    populateAllHeaderBlocks
+} from "./helpers/editorInitialHeaderPopulate";
 
-import { populateFooterBlocks,
-    populateAllFooterBlocks,} from "./helpers/editorInitialFooterPopulate";
+import {
+    populateFooterBlocks,
+    populateAllFooterBlocks
+} from "./helpers/editorInitialFooterPopulate";
 
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
+import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
 
 const builderStore = useBuilderStore();
 
 onMounted(() => {
-    populateAllBlocks();
-    populateContentBlocks();
-    populateAllHeaderBlocks();
-    populateHeaderBlocks();
-    populateAllFooterBlocks();
-    populateFooterBlocks();
+    // populateAllBlocks();
+    // populateAllHeaderBlocks();
+    // populateAllFooterBlocks();
+    // populateContentBlocks();
+    // populateHeaderBlocks();
+    // populateFooterBlocks();
 });
 
 const toggleCustomizer = ref(true);
+
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
 }
+
 </script>
 
 <template>
@@ -41,8 +85,8 @@ function handleCustomizer() {
         <Header />
         <main class="">
             <aside
-                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
                 :class="toggleCustomizer ? 'w-[320px]' : ''"
+                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <transition
                     enter-active-class="transition ease-out duration-100"
@@ -53,8 +97,8 @@ function handleCustomizer() {
                     leave-to-class="transform opacity-0 scale-95"
                 >
                     <div
-                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                         v-if="toggleCustomizer"
+                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                     >
                         <EditorAside />
                     </div>
@@ -71,48 +115,58 @@ function handleCustomizer() {
                 </div>
             </aside>
             <section
-                class=""
                 :class="
                     toggleCustomizer
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
+                class=""
             >
-                <div class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto" :style="{ '--colorpicker-test': builderStore.color }">
+                <div :style="{ '--colorpicker-test': builderStore.color }"
+                     class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto">
+                    <!--                    <template-->
+                    <!--                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"-->
+                    <!--                        :key="headerindex"-->
+                    <!--                    >-->
+                    <!--                        <component-->
+                    <!--                            :is="headerblock.component"-->
+                    <!--                            :id="headerblock.id"-->
+                    <!--                            :index="headerindex"-->
+                    <!--                            :name="headerblock.name"-->
+                    <!--                        />-->
+                    <!--                    </template>-->
                     <template
-                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"
-                        :key="headerindex"
-                    >
-                        <component
-                            :is="headerblock.component"
-                            :id="headerblock.id"
-                            :name="headerblock.name"
-                            :index="headerindex"
-                        />
-                    </template>
-                    <template
-                        v-for="(block, index) in builderStore.contentBlocks"
+                        v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
+                        v-if="builderStore.userBlockLayouts"
                         :key="index"
-                        
+
                     >
-                        <component
-                            :is="block.component"
-                            :id="block.id"
-                            :name="block.name"
-                            :index="index"
-                        />
+                        <section class="relative group ">
+                            <editor-selection v-if="userBlockLayout.block_type === 'content'"
+                                              :index="index" :user-block-type="userBlockLayout.block_type">{{
+                                    userBlockLayout.name
+                                }}
+                            </editor-selection>
+                            <component
+                                :is="getBlockComponent(userBlockLayout.identifier)"
+                                :id="'userBlockLayout-' + userBlockLayout.id"
+                                :index="index"
+                                :name="userBlockLayout.name"
+                                :user-block-id="userBlockLayout.id"
+                            />
+                        </section>
                     </template>
-                    <template
-                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"
-                        :key="footerindex"
-                    >
-                        <component
-                            :is="footerblock.component"
-                            :id="footerblock.id"
-                            :name="footerblock.name"
-                            :index="footerindex"
-                        />
-                    </template>
+                    <!--                    <template-->
+                    <!--                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"-->
+                    <!--                        :key="footerindex"-->
+                    <!--                    >-->
+                    <!--                        <component-->
+                    <!--                            :is="footerblock.component"-->
+                    <!--                            :id="footerblock.id"-->
+                    <!--                            :index="footerindex"-->
+                    <!--                            :name="footerblock.name"-->
+                    <!--                        />-->
+                    <!--                    </template>-->
                 </div>
             </section>
 
@@ -121,6 +175,6 @@ function handleCustomizer() {
     </Layout>
 </template>
 <style lang="scss">
-    @import "../../../scss/frontend.scss";
- 
+@import "../../../scss/frontend.scss";
+
 </style>

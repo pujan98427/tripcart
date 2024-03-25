@@ -1,4 +1,4 @@
-import Footer from "../component/Footer.vue";
+import Footer from "../component/Blocks/Footer/FooterDefault.vue";
 
 import { storeToRefs } from "pinia";
 import { useBuilderStore } from "@/store/useBuilderStore";

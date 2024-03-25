@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
@@ -15,8 +17,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-    ActivityController,
+use App\Http\Controllers\Trip\{ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -26,8 +27,8 @@ use App\Http\Controllers\Trip\{
     MapController,
     PriceController,
     TripController,
-    TripInfoController
-};
+    TripInfoController};
+use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
@@ -170,6 +171,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
+
+    Route::get('/pages', [PageController::class, 'index']);
+    Route::get('/blocks', [BlockController::class, 'index']);
+
+    Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
+    Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
+    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+
+//    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
+//    Route::post('/pages', [PageComponentController::class, 'store']);
+//    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

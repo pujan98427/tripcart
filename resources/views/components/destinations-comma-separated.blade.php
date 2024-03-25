@@ -1,6 +1,7 @@
 <div class="flex max-[767px]:justify-between text-sm">
-    <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
-
+    @if ($showLabel)
+        <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
+    @endif
     <span id="destinations-show-less-{{$tripId}}">
             @foreach ($destinations->slice(0,3) as $destination)
             <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgb(var(--primary-color-100))]/90">

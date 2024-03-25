@@ -5,10 +5,11 @@
 @section('meta')
     <link rel="canonical" href="{{ url()->current() }}" />
     @if ($seoData)
-        <meta name="robots" content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
+        <meta name="robots"
+              content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
         <meta name="title" content="{{ $seoData['title'] }}" />
         <meta name="description"
-            content="{{ $seoData['description'] }}">
+              content="{{ $seoData['description'] }}">
         <meta property="og:locale" content="en_US">
         <meta property="og:type" content="website">
     @else
@@ -19,7 +20,7 @@
     @if ($seoFacebook)
         <meta property="og:title" content="{{ $seoFacebook['title'] }}">
         <meta property="og:description"
-            content="{{ $seoFacebook['description'] }}">
+              content="{{ $seoFacebook['description'] }}">
         <meta property="og:site_name" content="{{ env('APP_NAME') }}">
         <meta property="og:image" content="{{$seoFacebook['image'] }}">
     @else
@@ -35,7 +36,7 @@
         <meta property="twitter:url" content="{{ url('/') }}">
         <meta property="twitter:title" content="{{ $seoTwitter['title'] }}">
         <meta property="twitter:description"
-            content="{{ $seoTwitter['description'] }}">
+              content="{{ $seoTwitter['description'] }}">
         <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
     @else
         <meta property="twitter:card" content="summary_large_image">
