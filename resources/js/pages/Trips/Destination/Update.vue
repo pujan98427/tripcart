@@ -287,6 +287,11 @@ function closeSeoModal() {
     destinationSeo.value = false;
     seoSocialType = null;
 }
+
+const updateSlug = (slug) => {
+    formData.value.slug = generateSlug(slug);
+}
+
 </script>
 
 <template>
@@ -350,7 +355,8 @@ function closeSeoModal() {
                                         />
 
                                         <Input
-                                            v-model="formData.slug"
+                                            :value="`${formData.slug}/`"
+                                            @change="updateSlug($event.target.value)"
                                             class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                             type="text"
                                         />

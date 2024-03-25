@@ -194,6 +194,11 @@ function closeModal2() {
 function selectThisImage(image) {
     selectedImage.value = image;
 }
+
+const updateSlug = (slug) => {
+    formData.value.slug = generateSlug(slug);
+}
+
 </script>
 
 <template>
@@ -243,7 +248,8 @@ function selectThisImage(image) {
                                         <Input
                                             type="text"
                                             class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                            v-model="formData.slug"
+                                            :value="`${formData.slug}/`"
+                                            @change="updateSlug($event.target.value)"
                                         />
                                         <a
                                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
