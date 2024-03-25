@@ -58,16 +58,16 @@
 
     .noUi-horizontal .noUi-handle {
         top: -9px;
-      
+
     }
 
     .noUi-horizontal,
     .noUi-connects {
         height: var(--range-height);
     }
-   
-   
-   
+
+
+
     .noUi-connect {
         background: var(--primary-color, #2A85FF);
         border-radius: var(--range-radius);
@@ -158,7 +158,7 @@
                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-    
+
                                         </div>
                                     </div>
 
@@ -175,7 +175,7 @@
                                 </span>
                             </div>
                             <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
-                            :class="activePrice ? 'hide' : ''" 
+                            :class="activePrice ? 'hide' : ''"
                                  >
                                 <div class="mt-4 ">
                                     <div class="pr-[18px] pl-[7px]">
@@ -431,7 +431,7 @@
                                                             <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-                        
+
                                                             </div>
                                                         </div>
 
@@ -635,7 +635,7 @@
                     </div>
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                         <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }}
-                            trip{{ $trips->total() > 1 ? 's' : '' }} found</p>
+                            tour{{ $trips->total() > 1 ? 's' : '' }} found</p>
                         @if ($trips->total() > 0)
                             <div class="mt-4 space-y-6 shadow-2  bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
                                 @foreach ($trips as $trip)
