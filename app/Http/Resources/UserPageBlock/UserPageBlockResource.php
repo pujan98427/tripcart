@@ -25,7 +25,7 @@ class UserPageBlockResource extends JsonResource
             'identifier' => $this->blockLayout->identifier,
             'settings' => $this->settings,
             'layout_settings'=>[
-                "selction_option" => [
+                "selection_option" => [
                     [
                         "text" => "Banner Type",
                         "options" => [
