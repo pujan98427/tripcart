@@ -143,9 +143,10 @@ function handleCustomizer() {
                     >
                         <section class="relative group ">
                             <editor-selection v-if="userBlockLayout.block_type === 'content'"
-                                              :index="index" :user-block-type="userBlockLayout.block_type">{{
-                                    userBlockLayout.name
-                                }}
+                                              :index="index" :user-block-type="userBlockLayout.block_type"
+                                              @handleCustomizer="handleCustomizer"
+                            >
+                                {{ userBlockLayout.name }}
                             </editor-selection>
                             <component
                                 :is="getBlockComponent(userBlockLayout.identifier)"

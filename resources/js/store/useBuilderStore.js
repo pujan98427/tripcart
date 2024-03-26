@@ -128,6 +128,51 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 .catch((error) => {
                     toast.error(error.response.data.message);
                 });
+        },
+        addUserPageBlockLayout(blockLayout) {
+            const blockLayoutBlock = this.blocks.find((block) => {
+                if (block.id === blockLayout.block_id) {
+                    return block;
+                }
+            });
+
+            let userBlockLayoutsSlot;
+            if (this.userBlockLayoutIndex === null) {
+                userBlockLayoutsSlot = this.userBlockLayouts.length - 1;
+            } else if (this.userBlockLayoutIndex && this.userBlockLayoutPosition === "top") {
+                userBlockLayoutsSlot = this.userBlockLayoutIndex;
+            } else if (this.userBlockLayoutIndex && this.userBlockLayoutPosition === "bottom") {
+                userBlockLayoutsSlot = this.userBlockLayoutIndex + 1;
+            }
+
+            const userBlockLayout = {
+                block_layout_id: blockLayout.id,
+                block_name: blockLayoutBlock.name,
+                block_type: blockLayoutBlock.type,
+                id: null,
+                identifier: blockLayout.identifier,
+                name: blockLayout.name,
+                order: null,
+                page_id: this.selectedPageId,
+                settings: null
+            };
+
+            this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
+            this.userBlockLayoutIndex = null;
+            this.userBlockLayoutPosition = "top";
+            toast.success(blockLayoutBlock.name + " block added successfully");
+        },
+        copyUserBlockLayout(index) {
+            const duplicateUserBlockLayout = this.userBlockLayouts[index];
+            if (!duplicateUserBlockLayout) {
+                return;
+            }
+
+            const userBlockLayoutsSlot = index +1;
+
+            this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, duplicateUserBlockLayout);
+
+            toast.success(duplicateUserBlockLayout.block_name + " block copied successfully");
         }
     },
 });

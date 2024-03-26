@@ -20,10 +20,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     userBlockType: null
 });
 
-const emit = defineEmits<{
-    (e: "addSection", position: "top" | "bottom", value: number | string): void;
-}>();
-
 const handleToggle = (position: "top" | "bottom") => {
     document.body.style.overflow = "hidden";
     builderStore.userBlockType = props.userBlockType;
@@ -32,6 +28,14 @@ const handleToggle = (position: "top" | "bottom") => {
     builderStore.openPredefineBlock();
 };
 
+
+const emits = defineEmits(["handleCustomizer"]);
+const settingClick = () => {
+    builderStore.openSettingTab = false;
+    const blockLayout = builderStore.userBlockLayouts[props.index];
+    builderStore.changeSettingTab(blockLayout);
+    emits("handleCustomizer");
+};
 </script>
 
 <template>
@@ -78,7 +82,7 @@ const handleToggle = (position: "top" | "bottom") => {
                         </button>
                     </li>
                     <li class="inline-flex">
-                        <button class="hover:opacity-80">
+                        <button class="hover:opacity-80" @click="settingClick()">
                             <EditSvg />
                         </button>
                     </li>
@@ -101,7 +105,7 @@ const handleToggle = (position: "top" | "bottom") => {
                     </li>
                     <li class="h-9 px-4 py-1 bg-base-30 flex items-center">
                         <button class="hover:opacity-80">
-                            <CopySvg />
+                            <CopySvg @click="builderStore.copyUserBlockLayout(index)" />
                         </button>
                     </li>
                 </ul>

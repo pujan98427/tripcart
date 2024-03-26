@@ -5,10 +5,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-import toaster from "@/toast/Toaster.vue";
-import { createToaster } from "@/toast/index.js";
 
-const toast = createToaster();
 const selectedOption = ref("library-blocks");
 const selectedBlockId = ref(null);
 const builderStore = useBuilderStore();
@@ -33,7 +30,7 @@ function handleTabChange(event) {
     selectedOption.value = event.target.value;
 }
 
-function closeModal(): void {
+function closeModal() {
     selectedBlockId.value = null;
     document.body.style.overflow = "auto";
     builderStore.closePredefineBlock();
@@ -41,42 +38,6 @@ function closeModal(): void {
 
 function setSelectedBlockId(blockId) {
     selectedBlockId.value = blockId;
-}
-
-function closePredefineBlock() {
-    selectedBlockId.value = null;
-    builderStore.closePredefineBlock();
-}
-
-function addUserPageBlockLayout(blockLayout) {
-    const blockLayoutBlock = builderStore.blocks.find((block) => {
-        if (block.id === blockLayout.block_id) {
-            return block;
-        }
-    });
-
-    let userBlockLayoutsSlot;
-    if (builderStore.userBlockLayoutIndex === null) {
-        userBlockLayoutsSlot = builderStore.userBlockLayouts.length - 1;
-    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "top") {
-        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex;
-    } else if (builderStore.userBlockLayoutIndex && builderStore.userBlockLayoutPosition === "bottom") {
-        userBlockLayoutsSlot = builderStore.userBlockLayoutIndex + 1;
-    }
-
-    const userBlockLayout = {
-        block_layout_id: blockLayout.id,
-        block_name: blockLayoutBlock.name,
-        block_type: blockLayoutBlock.type,
-        id: null,
-        identifier: blockLayout.identifier,
-        name: blockLayout.name,
-        order: null,
-        page_id: builderStore.selectedPageId,
-        settings: null
-    };
-    builderStore.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
-    toast.success(blockLayoutBlock.name + " block added successfully");
 }
 
 </script>
@@ -210,7 +171,7 @@ function addUserPageBlockLayout(blockLayout) {
                                                 >
                                                     <button
                                                         class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2"
-                                                        @click="addUserPageBlockLayout(blockLayout)">
+                                                        @click="builderStore.addUserPageBlockLayout(blockLayout)">
                                                             <span>
                                                                 <AddSvg />
                                                             </span>
