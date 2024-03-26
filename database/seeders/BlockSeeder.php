@@ -15,59 +15,73 @@ class BlockSeeder extends Seeder
         $blocks = [
             [
                 'name' => 'Top Header',
-                'type' => 'header'
+                'type' => 'header',
+                'identifier' => 'top_header'
             ],
             [
                 'name' => 'Navigation',
                 'type' => 'header',
+                'identifier' => 'navigation'
             ],
             [
                 'name' => 'Footer',
-                'type' => 'footer'
+                'type' => 'footer',
+                'identifier' => 'footer'
             ],
             [
                 'name' => 'Hero',
                 'type' => 'content',
+                'identifier' => 'hero'
             ],
             [
                 'name' => 'Popular Packages',
                 'type' => 'content',
+                'identifier' => 'popular_packages'
             ],
             [
                 'name' => 'Tour Packages',
                 'type' => 'content',
+                'identifier' => 'tour_packages'
             ],
             [
                 'name' => 'Feature Section',
                 'type' => 'content',
+                'identifier' => 'feature_section'
             ],
             [
                 'name' => 'Destinations',
                 'type' => 'content',
+                'identifier' => 'destinations'
             ],
             [
                 'name' => 'Trip Gallery',
                 'type' => 'content',
+                'identifier' => 'trip_gallery'
             ],
             [
                 'name' => 'Activities',
                 'type' => 'content',
+                'identifier' => 'activities'
             ],
             [
                 'name' => 'Call to action',
                 'type' => 'content',
+                'identifier' => 'call_to_action'
             ],
             [
                 'name' => 'Blog',
                 'type' => 'content',
+                'identifier' => 'blog'
             ],
             [
                 'name' => 'About',
                 'type' => 'content',
+                'identifier' => 'about'
             ],
             [
                 'name' => 'Clients & Partners',
                 'type' => 'content',
+                'identifier' => 'clients_and_partners'
             ],
         ];
 

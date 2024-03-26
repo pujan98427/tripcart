@@ -12,12 +12,14 @@ class UserPageBlockRepository
     public function getPageBlocks(int $userId, int $pageId): Collection
     {
         return UserPageBlock::query()
+            ->with(['blockLayout', 'blockLayout.block', 'user'])
             ->where(
                 [
                     'user_id' => $userId,
                     'page_id' => $pageId
                 ]
             )
+            ->orderBy('order')
             ->get();
     }
 

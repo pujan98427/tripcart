@@ -5,13 +5,13 @@ namespace App\Http\Controllers\Organization;
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
-use App\Services\PageComponent\PageComponentService;
+use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
 class HomeController extends Controller
 {
-    public function __construct(private readonly PageComponentService $pageComponentService)
+    public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
 
@@ -34,7 +34,7 @@ class HomeController extends Controller
 //        return view('organization.home', compact('domain', 'navigations'));
 
 
-        $renderedHtmlComponents = $this->pageComponentService->renderPage(PageType::HOME, $subdomain->user_id);
+        $renderedHtmlComponents = $this->userPageBlockService->renderPage(PageType::HOME, $subdomain->user_id);
 
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents'));
     }

@@ -4,7 +4,7 @@ declare(strict_types = 1);
 
 namespace App\ComponentBuilder;
 
-use App\Exceptions\ClassNotFoundException;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class ComponentBuilderFactory
@@ -14,7 +14,9 @@ class ComponentBuilderFactory
         $componentBuilder = "App\ComponentBuilder\\" . Str::ucfirst(Str::camel($componentType));
 
         if (!class_exists($componentBuilder)) {
-            throw new ClassNotFoundException(sprintf('Class not found for component builder %s', $componentBuilder));
+//            throw new ClassNotFoundException(sprintf('Class not found for component builder %s', $componentBuilder));
+            Log::error(sprintf('Class not found for component builder %s', $componentBuilder));
+            return null;
         }
 
         return app($componentBuilder, ['userId' => $userId]);

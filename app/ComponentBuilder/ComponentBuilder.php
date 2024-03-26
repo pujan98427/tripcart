@@ -4,9 +4,9 @@ declare(strict_types = 1);
 
 namespace App\ComponentBuilder;
 
-use App\Models\PageComponent;
+use App\Models\UserPageBlock;
 
 abstract class ComponentBuilder
 {
-    abstract public function renderPage(PageComponent $pageComponent);
+    abstract public function renderPage(UserPageBlock $pageComponent);
 }

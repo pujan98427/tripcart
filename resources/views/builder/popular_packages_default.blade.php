@@ -1,6 +1,6 @@
 <div class=" ">
-    <h2 class=" text-center text-6xl ">{{ $configs['texts']['title'] }}</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">{{ $configs['texts']['description'] }}</p>
+    <h2 class=" text-center text-6xl ">{{ !empty($settings['texts']['title']) ? $settings['texts']['title'] : 'Most Popular Packages' }}</h2>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">{{ !empty($settings['texts']['description']) ? $settings['texts']['description'] : 'Find and book a great experience.' }}</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @foreach($trips as $trip)
             <div class=" ">
@@ -111,7 +111,7 @@
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href="{{ ' /' . $seoTripSlug }}"
            class=" inline-block group rounded-lg w-full text-white    font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
-            {{ $configs['texts']['button'] }}
+            {{ !empty($settings['texts']['button']) ? $settings['texts']['button'] : 'View All Packages' }}
         </a>
     </div>
 </div>
