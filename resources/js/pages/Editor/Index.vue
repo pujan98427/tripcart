@@ -73,9 +73,26 @@ onMounted(() => {
 });
 
 const toggleCustomizer = ref(true);
+const previousBlockLayoutIndexForSettings = ref(null);
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
+}
+
+function handleCustomizerForBlockLayout(blockLayout, index) {
+    if (builderStore.openSettingTab === true && index === previousBlockLayoutIndexForSettings.value) {
+        toggleCustomizer.value = false;
+        builderStore.openSettingTab = false;
+        return;
+    }
+
+    if (toggleCustomizer.value === false) {
+        toggleCustomizer.value = true;
+    }
+
+    builderStore.openSettingTab = false;
+    builderStore.changeSettingTab(blockLayout);
+    previousBlockLayoutIndexForSettings.value = index;
 }
 
 </script>
@@ -144,7 +161,7 @@ function handleCustomizer() {
                         <section class="relative group ">
                             <editor-selection v-if="userBlockLayout.block_type === 'content'"
                                               :index="index" :user-block-type="userBlockLayout.block_type"
-                                              @handleCustomizer="handleCustomizer"
+                                              @handleCustomizerForBlockLayout="handleCustomizerForBlockLayout"
                             >
                                 {{ userBlockLayout.name }}
                             </editor-selection>
@@ -152,10 +169,10 @@ function handleCustomizer() {
                                 :is="getBlockComponent(userBlockLayout.identifier)"
                                 :id="'userBlockLayout-' + userBlockLayout.id"
                                 :index="index"
-                                :name="userBlockLayout.name"
-                                :user-block-id="userBlockLayout.id"
                                 :layout_settings="userBlockLayout.layout_settings"
+                                :name="userBlockLayout.name"
                                 :style_settings="userBlockLayout.style_settings"
+                                :user-block-id="userBlockLayout.id"
                             />
                         </section>
                     </template>

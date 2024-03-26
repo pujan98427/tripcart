@@ -29,12 +29,10 @@ const handleToggle = (position: "top" | "bottom") => {
 };
 
 
-const emits = defineEmits(["handleCustomizer"]);
+const emits = defineEmits(["handleCustomizerForBlockLayout"]);
 const settingClick = () => {
-    builderStore.openSettingTab = false;
     const blockLayout = builderStore.userBlockLayouts[props.index];
-    builderStore.changeSettingTab(blockLayout);
-    emits("handleCustomizer");
+    emits("handleCustomizerForBlockLayout", blockLayout, props.index);
 };
 </script>
 
