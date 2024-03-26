@@ -50,7 +50,7 @@
                         @endif
                     </div>
                 </div>
-                @if ($meals || $accommodation)
+                @if ($meals->count() > 0 || $accommodation)
                 <div class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl  mt-6">
                     @if ($accommodation)
                     <div class="flex items-center gap-4 md:gap-6">
@@ -68,7 +68,7 @@
                         </span>
                     </div>
                     @endif
-                    @if ($meals)
+                    @if ($meals->count() > 0)
                     <div class="flex items-center gap-4 md:gap-6">
                         <span class="">
                             <svg width="33" height="32" viewBox="0 0 33 32" fill="none"
