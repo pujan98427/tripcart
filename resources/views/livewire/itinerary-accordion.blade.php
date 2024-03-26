@@ -16,7 +16,9 @@
     <div class="transition-all duration-300 ease-in-out">
         <div class="mt-6 md:pr-8">
             <div class="space-y-6">
-                <x-editor-description :content="$description" />
+                <div class="editor-content">
+                    <x-editor-description :content="$description" />
+                </div>
                 <div>
                     <div class="relative">
                         <div class="sm:grid  sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden ">
