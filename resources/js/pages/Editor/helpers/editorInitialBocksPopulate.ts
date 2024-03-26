@@ -114,7 +114,7 @@ export function populateAllBlocks(): void {
             identifier: "hero_section",
             component: HeroSection,
             layout_settings:{
-                selction_option:[
+                selection_option:[
                     {
                         text:"Banner Type",
                         options:{
@@ -152,7 +152,7 @@ export function populateAllBlocks(): void {
                 ]
             },
             style_settings:{
-                selction_option:[
+                selection_option:[
                     {
                         text:"Alignment",
                         options:{

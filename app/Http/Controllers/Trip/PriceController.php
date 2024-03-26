@@ -22,7 +22,7 @@ class PriceController extends Controller
             return ApiResponse::error(message: 'Tour not found');
         }
 
-        return PriceResurce::collection($trip->prices);
+        return PriceResurce::collection($trip->prices->where('status', 1));
     }
 
     public function store(string $slug, PriceStoreRequest $request): JsonResponse

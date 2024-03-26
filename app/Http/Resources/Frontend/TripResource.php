@@ -16,7 +16,7 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $title = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type;
+        $title = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
         $pricing = $this->prices()->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $this->user_id);
         return [
