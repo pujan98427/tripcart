@@ -178,10 +178,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
-
-//    Route::get('/pages/{pageType}', [PageComponentController::class, 'index']);
-//    Route::post('/pages', [PageComponentController::class, 'store']);
-//    Route::delete('/pages/{pageComponent}', [PageComponentController::class, 'destroy']);
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
