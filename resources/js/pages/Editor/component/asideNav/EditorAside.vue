@@ -529,8 +529,8 @@ onUnmounted(() => {
                                     <div class="">
                                         <label
                                             class="inline-block text-sm font-semibold text-base-500 mb-1.5">Description</label>
-                                        <Textarea
-                                            class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"></Textarea>
+                                        <textarea
+                                            class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"></textarea>
 
                                     </div>
                                     <div class="mt-6">
