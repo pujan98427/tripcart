@@ -28,7 +28,7 @@ class ItineraryAccordion extends Component
         $this->images_count = $images_count;
         $this->meals = $meals;
         $this->accommodation = $accommodation;
-        $this->activeAccordion = $activeAccordion;
+        $this->activeAccordion = true;
     }
     protected $listeners = ['toggleSwitchUpdatedItinerary' => 'updateExpandItinerary'];
     public function updateExpandItinerary($data): void

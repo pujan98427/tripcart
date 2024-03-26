@@ -10,6 +10,7 @@ class SwitchToggle extends Component
     public $component = '';
     public function mount($component): void
     {
+        $this->switchEnabled = true;
         $this->component = $component;
     }
     public function toggleSwitch(): void

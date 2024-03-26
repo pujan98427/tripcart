@@ -60,9 +60,9 @@ function outsideClicked() {
         class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between   z-[9999]"
     >
         <div class="flex items-center gap-4">
-            <button class="bg-[#F1F1F1] p-3 rounded-xl">
+            <router-link  :to="{ name: 'dashboard' }"  class="bg-[#F1F1F1] hover:bg-primary-100 hover:text-white p-3 rounded-xl">
                 <ArrowLeftSvg />
-            </button>
+            </router-link>
             <h1 class="text-sm font-medium ">Travelsaas</h1>
             <span
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative  rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green  before:rounded-full">
@@ -157,7 +157,7 @@ function outsideClicked() {
                 </svg>
             </button>
             <Button
-                class="py-[7px] px-6 shadow-[0px_2px_0px_0px_#FFFFFF52_inset]  group rounded-lg  text-white  border border-[#165EBE]  font-medium transition-all  custom-bg"
+                class="py-[7px] px-6 group rounded-lg  text-white  border  font-medium transition-all "
                 @click="builderStore.saveUserBlockLayouts">
                 Save
             </Button>
@@ -166,13 +166,13 @@ function outsideClicked() {
     </header>
 </template>
 <style>
-.custom-bg {
+/* .custom-bg {
     background: linear-gradient(180deg, #165EBE 0%, #2A85FF 100%);
 }
 
 .custom-bg:hover {
     background: linear-gradient(180deg, #1456af 0%, #4d95f4 100%);
-}
+} */
 
 .no-border ul li {
     display: flex !important;

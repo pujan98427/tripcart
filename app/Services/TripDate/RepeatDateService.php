@@ -123,7 +123,7 @@ class RepeatDateService
         }
 
         if ('hour' === static::$durationType) {
-            $endDate = $startDate->addHours(static::$duration);
+            $endDate = $startDate->addHours(static::$duration - 1);
 
             return [
                 'day' => static::$daysInWeek[$endDate->format('w')],
@@ -131,7 +131,7 @@ class RepeatDateService
             ];
         }
 
-        $endDate = $startDate->addDays(static::$duration);
+        $endDate = $startDate->addDays(static::$duration - 1);
 
         return [
             'day' => static::$daysInWeek[$endDate->format('w')],

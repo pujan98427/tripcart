@@ -3,7 +3,7 @@
         <h3
             class="relative {{ $index === 0 || ($index === $total_itineraries - 1) ? 'location-icon' : ' before:h-3 before:w-3 before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-1.5' }}">
 
-            Day {{ $day }}: {{ $title }}
+            {{ $day }}: {{ $title }}
 
         </h3>
         <span
@@ -16,7 +16,9 @@
     <div class="transition-all duration-300 ease-in-out">
         <div class="mt-6 md:pr-8">
             <div class="space-y-6">
-                <x-editor-description :content="$description" />
+                <div class="editor-content">
+                    <x-editor-description :content="$description" />
+                </div>
                 <div>
                     <div class="relative">
                         <div class="sm:grid  sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden ">
@@ -50,7 +52,7 @@
                         @endif
                     </div>
                 </div>
-                @if ($meals || $accommodation)
+                @if ($meals->count() > 0 || $accommodation)
                 <div class="bg-[#F8F8F8] space-y-4 border border-[rgb(var(--base-color-30))] px-4 py-5 md:px-8 md:py-6 rounded-3xl  mt-6">
                     @if ($accommodation)
                     <div class="flex items-center gap-4 md:gap-6">
@@ -68,7 +70,7 @@
                         </span>
                     </div>
                     @endif
-                    @if ($meals)
+                    @if ($meals->count() > 0)
                     <div class="flex items-center gap-4 md:gap-6">
                         <span class="">
                             <svg width="33" height="32" viewBox="0 0 33 32" fill="none"
