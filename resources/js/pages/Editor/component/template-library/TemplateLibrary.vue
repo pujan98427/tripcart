@@ -52,6 +52,8 @@ function closePredefineBlock() {
 function addUserPageBlockLayout(blockLayout) {
     const blockLayoutBlock = builderStore.blocks.find((block) => {
         if (block.id === blockLayout.block_id) {
+            document.body.style.overflow = "auto";
+            builderStore.closePredefineBlock();
             return block;
         }
     });
