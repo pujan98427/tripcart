@@ -83,6 +83,8 @@ function addUserPageBlockLayout(blockLayout) {
         order: null,
         page_id: builderStore.selectedPageId,
         settings: null,
+        layout_settings:blockLayoutBlock.layout_settings,
+        style_settings:blockLayoutBlock.style_settings,
     };
     builderStore.userBlockLayouts.splice(
         userBlockLayoutsSlot,
