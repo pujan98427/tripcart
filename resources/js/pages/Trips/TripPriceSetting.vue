@@ -24,6 +24,7 @@ const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const useAuth = useAuthStore();
+const currency = ref([]);
 
 /**
  * Pricing
@@ -70,6 +71,24 @@ const {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
 
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            let currencies = response.data;
+
+            if(useAuth.user.currency != null){
+                currencies.map((data) => {
+                    if(data.symbol === useAuth.user.currency){
+                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    }
+                });
+            }
+        })
+        .catch((error: AxiosError) => {
+        })
+}
+
 function populatePriceAndDiscount(): void {
     useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
@@ -90,12 +109,6 @@ function fetchPriceCategory(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
-            pricing.value.map((price) => {
-                price.crossedPrice =
-                    (useAuth.user.currency ?? "") + price.crossedPrice;
-                price.sellingPrice =
-                    (useAuth.user.currency ?? "") + price.sellingPrice;
-            });
             if (pricing.value.length < 1) {
                 populatePriceAndDiscount();
             }
@@ -118,7 +131,10 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     }
 }
 
-onMounted(fetchPriceCategoryAndCheckIfItIsEditPage);
+onMounted(() => {
+    fetchPriceCategoryAndCheckIfItIsEditPage();
+    getCurrencies();
+});
 
 const emits = defineEmits<{
     (event: "saved", menu: string);
@@ -140,12 +156,6 @@ function savePricing(): void {
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;
-            pricing.value.map((price) => {
-                price.crossedPrice =
-                    (useAuth.user.currency ?? "") + price.crossedPrice;
-                price.sellingPrice =
-                    (useAuth.user.currency ?? "") + price.sellingPrice;
-            });
             toast.error("Error while saving price");
         });
 }
@@ -233,42 +243,6 @@ function populateDiscountField(pricingIndex: number | string): void {
     });
 }
 
-const changeSellingPriceInput = (showUnit = true, index) => {
-    if (showUnit) {
-        if (
-            !pricing.value[index].sellingPrice.includes(useAuth.user.currency)
-        ) {
-            pricing.value[index].sellingPrice = `${
-                useAuth.user.currency ?? ""
-            }${pricing.value[index].sellingPrice}`;
-        }
-    } else {
-        if (pricing.value[index].sellingPrice.includes(useAuth.user.currency)) {
-            pricing.value[index].sellingPrice = pricing.value[
-                index
-            ].sellingPrice.replace(useAuth.user.currency, "");
-        }
-    }
-};
-
-const changeCrossedPriceInput = (showUnit = true, index) => {
-    if (showUnit) {
-        if (
-            !pricing.value[index].crossedPrice.includes(useAuth.user.currency)
-        ) {
-            pricing.value[index].crossedPrice = `${
-                useAuth.user.currency ?? ""
-            }${pricing.value[index].crossedPrice}`;
-        }
-    } else {
-        if (pricing.value[index].crossedPrice.includes(useAuth.user.currency)) {
-            pricing.value[index].crossedPrice = pricing.value[
-                index
-            ].crossedPrice.replace(useAuth.user.currency, "");
-        }
-    }
-};
-
 /*
  * Error Message
  */
@@ -314,7 +288,7 @@ function errorMessage(
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t("selling_price") }}</label
+                                            {{ t("selling_price") }} ({{currency}})</label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -322,18 +296,6 @@ function errorMessage(
                                             <div class="w-full">
                                                 <Input
                                                     type="text"
-                                                    @focusout="
-                                                        changeSellingPriceInput(
-                                                            true,
-                                                            index,
-                                                        )
-                                                    "
-                                                    @focusin="
-                                                        changeSellingPriceInput(
-                                                            false,
-                                                            index,
-                                                        )
-                                                    "
                                                     placeholder="250"
                                                     class="w-full"
                                                     min="1"
@@ -371,21 +333,12 @@ function errorMessage(
                                         for="email_address"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        {{ t("crossed_price") }}
+                                        {{ t("crossed_price") }} ({{currency}})
                                     </label>
                                 </div>
                                 <div class="flex-1">
                                     <Input
                                         type="text"
-                                        @focusout="
-                                            changeCrossedPriceInput(true, index)
-                                        "
-                                        @focusin="
-                                            changeCrossedPriceInput(
-                                                false,
-                                                index,
-                                            )
-                                        "
                                         placeholder="320"
                                         class="w-full"
                                         min="1"
