@@ -76,7 +76,9 @@ function addUserPageBlockLayout(blockLayout) {
         name: blockLayout.name,
         order: null,
         page_id: builderStore.selectedPageId,
-        settings: null
+        settings: null,
+        layout_settings:blockLayoutBlock.layout_settings,
+        style_settings:blockLayoutBlock.style_settings,
     };
     builderStore.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
     toast.success(blockLayoutBlock.name + " block added successfully");
