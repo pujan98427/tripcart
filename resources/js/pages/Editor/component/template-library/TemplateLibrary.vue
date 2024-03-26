@@ -102,60 +102,61 @@ function addUserPageBlockLayout(blockLayout) {
                     @click.prevent="closeModal"
                 ></div>
                 <div
-                    class="w-full rounded-2xl relative bg-white small-scroll overflow-y-auto h-full max-h-[calc(100vh_-_80px)]  max-w-full"
+                    class="w-full rounded-2xl relative bg-white small-scroll overflow-y-auto  h-full max-h-[calc(100vh_-_80px)]  max-w-full"
                 >
-                    <div class="    ">
+                    <div class="  ">
                         <!-- header -->
-                        <div class="flex items-center justify-between px-6">
-                            <div class="text-xl inline-flex gap-2">
-                                <img :src="'/images/travelLogo.svg'" alt="" />
-                                <h3>Template Library</h3>
+                        <div class="bg-white sticky z-[9999] top-0">
+                            <div class="flex items-center justify-between px-6 ">
+                                <div class="text-xl inline-flex gap-2">
+                                    <img :src="'/images/travelLogo.svg'" alt="" />
+                                    <h3>Template Library</h3>
+                                </div>
+                                <div class="rounded-lg flex">
+                                    <span class="flex-1">
+                                        <input
+                                            id="library-block"
+                                            v-model="selectedOption"
+                                            class="hidden peer"
+                                            name=""
+                                            type="radio"
+                                            value="library-blocks"
+                                            @change="handleTabChange"
+                                        />
+                                        <label
+                                            class="block gap-2 py-6 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
+                                            for="library-block"
+                                        >
+                                            Blocks
+                                        </label>
+                                    </span>
+                                    <span class="flex-1">
+                                        <input
+                                            id="library-pages"
+                                            v-model="selectedOption"
+                                            class="hidden peer"
+                                            name=""
+                                            type="radio"
+                                            value="library-page"
+                                            @change="handleTabChange"
+                                        />
+                                        <label
+                                            class="block gap-2 py-6 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
+                                            for="library-pages"
+                                        >
+                                            Pages
+                                        </label>
+                                    </span>
+                                </div>
+                                <button
+                                    class="text-base-90 hover:text-alert-red"
+                                    @click.prevent="closeModal"
+                                >
+                                    <CrossSvg class="w-4 h-4" />
+                                </button>
                             </div>
-                            <div class="rounded-lg flex">
-                                <span class="flex-1">
-                                    <input
-                                        id="library-block"
-                                        v-model="selectedOption"
-                                        class="hidden peer"
-                                        name=""
-                                        type="radio"
-                                        value="library-blocks"
-                                        @change="handleTabChange"
-                                    />
-                                    <label
-                                        class="block gap-2 py-6 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
-                                        for="library-block"
-                                    >
-                                        Blocks
-                                    </label>
-                                </span>
-                                <span class="flex-1">
-                                    <input
-                                        id="library-pages"
-                                        v-model="selectedOption"
-                                        class="hidden peer"
-                                        name=""
-                                        type="radio"
-                                        value="library-page"
-                                        @change="handleTabChange"
-                                    />
-                                    <label
-                                        class="block gap-2 py-6 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
-                                        for="library-pages"
-                                    >
-                                        Pages
-                                    </label>
-                                </span>
-                            </div>
-                            <button
-                                class="text-base-90 hover:text-alert-red"
-                                @click.prevent="closeModal"
-                            >
-                                <CrossSvg class="w-4 h-4" />
-                            </button>
+                            <div class="border-b border-base-30"></div>
                         </div>
-
-                        <div class="border-b border-base-30"></div>
                         <transition
                             enter-active-class="transition ease-out duration-100"
                             enter-from-class="transform opacity-0 scale-95"
@@ -170,9 +171,9 @@ function addUserPageBlockLayout(blockLayout) {
                             >
                                 <!-- asidenav -->
                                 <div
-                                    class="max-w-[328px] w-full border-r border-base-30"
+                                    class="max-w-[250px] xl:max-w-[328px] w-full "
                                 >
-                                    <div class="p-6 space-y-6">
+                                    <div class="p-6 space-y-6 sticky top-20">
                                         <SearchField class="!w-full" />
                                         <ul class="space-y-1">
                                             <li>
@@ -195,7 +196,7 @@ function addUserPageBlockLayout(blockLayout) {
                                         </ul>
                                     </div>
                                 </div>
-                                <div class="p-8">
+                                <div class="p-8 border-l border-base-30 min-h-screen flex-1">
                                     <div class="grid grid-cols-3 gap-4">
                                         <div
                                             v-for="(blockLayout, index) in blockLayouts"
@@ -249,9 +250,9 @@ function addUserPageBlockLayout(blockLayout) {
                             >
                                 <!-- asidenav -->
                                 <div
-                                    class="max-w-[328px] w-full border-r border-base-30"
+                                    class="max-w-[250px] xl:max-w-[328px] w-full "
                                 >
-                                    <div class="p-6 space-y-6">
+                                    <div class="p-6 space-y-6 sticky top-20">
                                         <SearchField class="!w-full" />
                                         <ul class="space-y-1">
                                             <li>
@@ -299,7 +300,7 @@ function addUserPageBlockLayout(blockLayout) {
                                         </ul>
                                     </div>
                                 </div>
-                                <div class="p-8">
+                                <div class="p-8 border-l border-base-30 min-h-screen flex-1">
                                     <div class="grid grid-cols-3 gap-4">
                                         <div
                                             v-for="i in 6"
