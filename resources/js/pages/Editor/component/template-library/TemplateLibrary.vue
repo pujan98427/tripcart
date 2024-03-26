@@ -7,6 +7,7 @@ import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import toaster from "@/toast/Toaster.vue";
 import { createToaster } from "@/toast/index.js";
+import Button from "@/components/Button.vue";
 
 const toast = createToaster();
 const selectedOption = ref("library-blocks");
@@ -51,6 +52,8 @@ function closePredefineBlock() {
 function addUserPageBlockLayout(blockLayout) {
     const blockLayoutBlock = builderStore.blocks.find((block) => {
         if (block.id === blockLayout.block_id) {
+            document.body.style.overflow = "auto";
+            builderStore.closePredefineBlock();
             return block;
         }
     });
@@ -99,9 +102,9 @@ function addUserPageBlockLayout(blockLayout) {
                     @click.prevent="closeModal"
                 ></div>
                 <div
-                    class="w-full small-scroll h-full max-h-[calc(100vh_-_80px)] overflow-y-auto max-w-full"
+                    class="w-full rounded-2xl relative bg-white small-scroll overflow-y-auto h-full max-h-[calc(100vh_-_80px)]  max-w-full"
                 >
-                    <div class="bg-white relative h-full rounded-2xl">
+                    <div class="    ">
                         <!-- header -->
                         <div class="flex items-center justify-between px-6">
                             <div class="text-xl inline-flex gap-2">
@@ -208,22 +211,22 @@ function addUserPageBlockLayout(blockLayout) {
                                                 <div
                                                     class="flex items-center justify-between rounded-b-lg py-2 px-4 bg-white/80"
                                                 >
-                                                    <button
-                                                        class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2"
+                                                    <Button
+                                                        class="py-1.5 px-4  group    text-sm  flex item-center gap-2"
                                                         @click="addUserPageBlockLayout(blockLayout)">
                                                             <span>
                                                                 <AddSvg />
                                                             </span>
                                                         Insert
-                                                    </button>
-                                                    <div class="text-center"> {{ blockLayout.name }}</div>
-                                                    <button
+                                                    </Button>
+                                                    <!-- <div class="text-center"> {{ blockLayout.name }}</div> -->
+                                                    <!-- <button
                                                         class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center  child-group ">
                                                             <span class="">
                                                                 <HeartOutlineSvg />
                                                             </span>
-                                                        <!-- <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span> -->
-                                                    </button>
+                                                         <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span> 
+                                                    </button> -->
                                                 </div>
                                             </div>
 
@@ -314,22 +317,22 @@ function addUserPageBlockLayout(blockLayout) {
                                                 <div
                                                     class="flex items-center justify-between rounded-b-lg py-2 px-4 bg-white/80"
                                                 >
-                                                    <button
-                                                        class="py-1.5 px-4 shadow-[0px_2px_0px_0px_#FFFFFF52_inset] group rounded-lg text-white border border-[#165EBE] font-medium transition-all text-sm custom-bg flex item-center gap-2"
+                                                    <Button
+                                                        class="py-1.5 px-4  group    text-sm  flex item-center gap-2"
                                                     >
                                                         <span>
                                                             <AddSvg />
                                                         </span>
                                                         Insert
-                                                    </button>
-                                                    <button
+                                                    </Button>
+                                                   <!-- <button
                                                         class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center child-group"
                                                     >
                                                         <span class="">
                                                             <HeartOutlineSvg />
                                                         </span>
-                                                        <!-- <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span> -->
-                                                    </button>
+                                                         <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span> 
+                                                    </button>-->
                                                 </div>
                                             </div>
                                         </div>
