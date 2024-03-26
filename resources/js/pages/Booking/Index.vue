@@ -36,6 +36,11 @@ watch(
 
 const bookings = ref<Array<any>>([]);
 
+
+const emptyMessage = ref({
+    title: "No booking data available",
+});
+
 function fetchBookings(): void {
     isLoading.value = true;
     axios
@@ -52,6 +57,12 @@ function fetchBookings(): void {
         })
         .catch((error: AxiosError) => {
             toast.error("Booking not found");
+        })
+        .finally(() => {
+            isLoading.value = false;
+            if(bookings.value.data.length < 1 && filters.value.search_booking.length > 0){
+                emptyMessage.value.title = `${filters.value.search_booking} doesn't exist`;
+            }
         });
 }
 
@@ -92,7 +103,7 @@ function paginationData(pagination_param, page_no) {
                     <div
                         class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                     >
-                        <EmptyCase v-if="bookings.data.length < 1 && !isLoading" title="No booking data available">
+                        <EmptyCase v-if="bookings.data.length < 1 && !isLoading" :title="emptyMessage.title">
                         </EmptyCase>
                         <table class="w-full rounded-lg" v-else>
                             <thead class="w-full">

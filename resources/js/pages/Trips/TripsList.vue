@@ -32,6 +32,10 @@ onMounted(() => {
     fetchTripList();
 });
 
+const emptyMessage = ref({
+    title: "You haven't created any tour yet.",
+});
+
 const fetchTripList = (): void => {
     loading.value = true;
     axios
@@ -50,6 +54,12 @@ const fetchTripList = (): void => {
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error(error.response.data.message);
+        })
+        .finally(() => {
+            loading.value = false;
+            if(trips.value.data.length < 1 && filters.value.search_trip.length > 0){
+                emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
+            }
         });
 };
 
@@ -176,7 +186,7 @@ const isAllChecked = computed(() => {
                     <div>
                         <div class="flex items-center justify-between">
                             <h1 class="inline-flex items-center gap-2">
-                                All Trips
+                                All Tours
                             </h1>
                             <div class="flex justify-center items-center gap-3">
                                 <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
@@ -187,7 +197,7 @@ const isAllChecked = computed(() => {
                                     <span class="inline-flex">
                                         <AddSvg />
                                     </span>
-                                    Add New Trips
+                                    Add New Tours
                                 </ButtonOutline>
                             </div>
                         </div>
@@ -200,7 +210,7 @@ const isAllChecked = computed(() => {
                         >
                             <EmptyCase
                                 v-if="trips.data.length < 1 && !loading"
-                                title="You haven't created any trip yet."
+                                :title="emptyMessage.title"
                             >
                             </EmptyCase>
                             <table class="w-full rounded-lg" v-else>
@@ -228,7 +238,7 @@ const isAllChecked = computed(() => {
 
                                             <span
                                                 class="inline-flex items-center gap-1"
-                                                >Trips
+                                                >Tours
                                                 <!--                                                <span-->
                                                 <!--                                                    class="inline-block transition-all"-->
                                                 <!--                                                >-->

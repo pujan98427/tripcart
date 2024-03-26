@@ -71,7 +71,7 @@ const emits = defineEmits<{
 
 function save(canEmit = true): void {
     if (!useTrip.isTripSaved) {
-        toast.warning("Please save the trip first");
+        toast.warning("Please save the tour first");
         return;
     }
 

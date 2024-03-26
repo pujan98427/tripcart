@@ -32,7 +32,7 @@ const settingClick = (block) => {
                         <BodySvg />
                     </span>
                 </span>
-                <a :href="`#${blockLayout.id}`">
+                <a :href="`#userBlockLayout-${blockLayout.id}`">
                     {{ blockLayout.block_name }}
                 </a>
             </span>

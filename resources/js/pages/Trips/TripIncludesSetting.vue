@@ -40,7 +40,7 @@ const emits = defineEmits<{
 
 const createIncludeExcludes = (): void => {
     /*if (!tripStore.isTripSaved) {
-      toast.warning('Please save the trip first');
+      toast.warning('Please save the tour first');
       return;
   }*/
 

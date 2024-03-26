@@ -650,7 +650,7 @@
                     </div>
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                         <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }}
-                            trip{{ $trips->total() > 1 ? 's' : '' }} found</p>
+                            tour{{ $trips->total() > 1 ? 's' : '' }} found</p>
                         @if ($trips->total() > 0)
                             <div class="mt-4 space-y-6 shadow-2  bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
                                 @foreach ($trips as $trip)

@@ -28,6 +28,69 @@ export function populateContentBlocks(): void {
             identifier: "hero_section",
             component: HeroSection,
             id: randomBlockIdProvider(),
+            layout_settings:{
+                selection_option:[
+                    {
+                        text:"Banner Type",
+                        name:"banner_type",
+                        value:null,
+                        options:{
+                            image:{text:"Image",value:null},
+                            video:{text:"Video",value:null},
+                        }
+                    }
+                ],
+                text:[
+                    {
+                        text:"Title",
+                        value:null,
+                    },
+                    {
+                        text:"Button Label",
+                        value:null,
+                    },
+                    {
+                        text:"Button URL",
+                        value:null,
+                    }
+                ],
+                description:[
+                    {
+                        text:"Description",
+                        value:null,
+                    }
+                ],
+                toggle_switch:[
+                    {
+                        text:"Show Trip Search",
+                        value:null,
+                        description:'Enable this option to show the trip search'
+                    }
+                ]
+            },
+            style_settings:{
+                selection_option:[
+                    {
+                        text:"Alignment",
+                        name:"alignment",
+                        value:null,
+                        options:{
+                            left:{text:"Left",value:null},
+                            center:{text:"Center",value:null},
+                            right:{text:"Right",value:null},
+                        }
+                    }
+                ],
+                slider:[
+                    {
+                        text:"Font Size",
+                        options:{
+                            title:{text:'Title',value:null},
+                            description:{text:'Description',value:null}
+                        }
+                    }
+                ],
+            }
         },
         {
             name: "Featured Section",
@@ -50,6 +113,65 @@ export function populateAllBlocks(): void {
             name: "Hero Section",
             identifier: "hero_section",
             component: HeroSection,
+            layout_settings:{
+                selction_option:[
+                    {
+                        text:"Banner Type",
+                        options:{
+                            image:{text:"Image",value:null},
+                            video:{text:"Video",value:null},
+                        }
+                    }
+                ],
+                text:[
+                    {
+                        text:"Title",
+                        value:null,
+                    },
+                    {
+                        text:"Button Label",
+                        value:null,
+                    },
+                    {
+                        text:"Button URL",
+                        value:null,
+                    }
+                ],
+                description:[
+                    {
+                        text:"Description",
+                        value:null,
+                    }
+                ],
+                toggle_switch:[
+                    {
+                        text:"Show Trip Search",
+                        value:null,
+                        description:'Enable this option to show the trip search'
+                    }
+                ]
+            },
+            style_settings:{
+                selction_option:[
+                    {
+                        text:"Alignment",
+                        options:{
+                            left:{text:"Left",value:null},
+                            center:{text:"Center",value:null},
+                            right:{text:"Right",value:null},
+                        }
+                    }
+                ],
+                slider:[
+                    {
+                        text:"Font Size",
+                        options:{
+                            title:{text:'Title',value:null},
+                            description:{text:'Description',value:null}
+                        }
+                    }
+                ],
+            }
         },
         {
             name: "Featured Section",

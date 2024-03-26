@@ -299,6 +299,11 @@ function closeSeoModal() {
 const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
+
+const updateSlug = (slug) => {
+    formData.value.slug = generateSlug(slug);
+}
+
 </script>
 
 <template>
@@ -355,7 +360,8 @@ const removeSeoSelectedImage = (socialType) => {
                                         type="url"
                                     />
                                     <Input
-                                        v-model="formData.slug"
+                                        :value="`${formData.slug}/`"
+                                        @change="updateSlug($event.target.value)"
                                         class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         type="text"
                                     />

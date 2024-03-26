@@ -28,7 +28,7 @@ const settingClick = (block) => {
                 >
                 <span class="flex items-center gap-2">
                     <FooterSvg />
-                    <a :href="`#${blockLayout.id}`">
+                    <a :href="`#userBlockLayout-${blockLayout.id}`">
                         {{ blockLayout.block_name }}
                     </a>
                 </span>

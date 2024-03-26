@@ -154,6 +154,8 @@ function handleCustomizer() {
                                 :index="index"
                                 :name="userBlockLayout.name"
                                 :user-block-id="userBlockLayout.id"
+                                :layout_settings="userBlockLayout.layout_settings"
+                                :style_settings="userBlockLayout.style_settings"
                             />
                         </section>
                     </template>

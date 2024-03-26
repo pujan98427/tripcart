@@ -120,7 +120,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px]    p-8  bg-white    ml-auto 2xl:mx-auto">
-                    <h2 class="text-3xl">Trip Info</h2>
+                    <h2 class="text-3xl">Tour Info</h2>
                     <div class="border-t border-base-20 mt-6 mb-8"></div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
@@ -219,7 +219,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         <span class="inline-flex">
                             <AddSvg />
                         </span>
-                        Add Trip Fact
+                        Add Tour Fact
                     </ButtonOutline>
 
                     <div class="border-t border-base-20 mt-6 mb-8"></div>

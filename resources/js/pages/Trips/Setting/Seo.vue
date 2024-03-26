@@ -108,6 +108,16 @@ const generateSlug = (name) => {
         .replace(/[^a-z0-9-]/g, "");
 };
 
+const updateSeoTrip = (type, slug) => {
+    if(type == 'trip'){
+        seoData.value.trip = generateSlug(slug);
+    }else if(type == 'destination'){
+        seoData.value.destination = generateSlug(slug);
+    }else {
+        seoData.value.activity = generateSlug(slug);
+    }
+}
+
 watch(
     () => seoData.value.trip,
     debounce((newName) => {
@@ -169,7 +179,7 @@ const finalUrl = computed<string>(() => {
                                             for="trip"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            Trip</label
+                                            Tour</label
                                         >
                                         <span
                                             class="inline-block text-base-50 group relative cursor-pointer"
@@ -196,7 +206,8 @@ const finalUrl = computed<string>(() => {
                                             <Input
                                                 type="text"
                                                 placeholder="permalink of trip"
-                                                v-model="seoData.trip"
+                                                :value="`${seoData.trip}/`"
+                                                @change="updateSeoTrip('trip', $event.target.value)"
                                                 class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                             />
                                         </div>
@@ -255,7 +266,8 @@ const finalUrl = computed<string>(() => {
                                             <Input
                                                 type="text"
                                                 placeholder="permalink of trip"
-                                                v-model="seoData.destination"
+                                                :value="`${seoData.destination}/`"
+                                                @change="updateSeoTrip('destination', $event.target.value)"
                                                 class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                             />
                                         </div>
@@ -306,7 +318,8 @@ const finalUrl = computed<string>(() => {
                                             <Input
                                                 type="text"
                                                 placeholder="permalink of trip"
-                                                v-model="seoData.activity"
+                                                :value="`${seoData.activity}/`"
+                                                @change="updateSeoTrip('activity', $event.target.value)"
                                                 class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                             />
                                         </div>
@@ -476,7 +489,7 @@ const finalUrl = computed<string>(() => {
                                         for="enable_breadcrumb"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        Enable Trip Schema</label
+                                        Enable Tour Schema</label
                                     >
                                     <span
                                         class="inline-block text-base-50 group relative cursor-pointer"
