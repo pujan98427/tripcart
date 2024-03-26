@@ -196,5 +196,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 </template>
 <style lang="scss">
 @import "../../../scss/frontend.scss";
-
+[draggable="true"]{
+    @apply shadow-9 bg-white hover:bg-white;
+}
 </style>

@@ -26,6 +26,7 @@ import { useRoute } from 'vue-router';
 import { useAuthStore } from "@/store/useAuthStore.js";
 
 const useAuth = useAuthStore();
+const currency = ref([]);
 
 const bufferTime = ref([
     {
@@ -155,19 +156,6 @@ function saveDate(): void {
         return;
     }
 
-    dates.value.map((data) => {
-        data.pricing.map((price) => {
-            if(price.crossedPrice.includes(useAuth.user.currency)){
-                price.crossedPrice = price.crossedPrice.replace(useAuth.user.currency, '');
-            }
-
-            if(price.sellingPrice.includes(useAuth.user.currency)){
-                price.sellingPrice = price.sellingPrice.replace(useAuth.user.currency, '');
-            }
-
-        })
-    })
-
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/dates`, {
             bufferTime: generalTrip.value.bufferTime.time,
@@ -184,18 +172,6 @@ function saveDate(): void {
                 // @ts-expect-error
                 datesError.value = error.response.data.errors;
             }
-            dates.value.map((data) => {
-                data.pricing.map((price) => {
-                    if(!price.crossedPrice.includes(useAuth.user.currency)){
-                        price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
-                    }
-
-                    if(!price.sellingPrice.includes(useAuth.user.currency)){
-                        price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
-                    }
-
-                })
-            })
             toast.error('Unable to save trip date');
         });
 }
@@ -208,6 +184,24 @@ function formatSelectedDate(
     dates.value[index][field] = `${selectedDate.getFullYear()}-${String(
         selectedDate.getMonth() + 1,
     ).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+}
+
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            let currencies = response.data;
+
+            if(useAuth.user.currency != null){
+                currencies.map((data) => {
+                    if(data.symbol === useAuth.user.currency){
+                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    }
+                });
+            }
+        })
+        .catch((error: AxiosError) => {
+        })
 }
 
 /**
@@ -275,12 +269,6 @@ function fetchDates(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/dates`)
         .then((response: AxiosResponse) => {
             dates.value = response.data.data;
-            dates.value.map((data) => {
-                data.pricing.map((price) => {
-                    price.sellingPrice = (useAuth.user.currency ?? '') + price.sellingPrice;
-                    price.crossedPrice = (useAuth.user.currency ?? '') + price.crossedPrice;
-                })
-            })
         })
         .catch(() => {
             toast.error('Unable to fetch the trip dates');
@@ -291,6 +279,7 @@ let categoryToObject = {};
 
 onMounted(() => {
     useTrip.fetchCategories();
+    getCurrencies();
     if (location.name === 'trips-edit') {
         fetchDates();
     }
@@ -489,34 +478,6 @@ function priceChange(
     return;
 }
 
-const changeSellingPriceInput = (showUnit = true, parentIndex, childIndex) => {
-    if(typeof (dates.value[parentIndex].pricing[childIndex].sellingPrice) != 'string' && typeof (dates.value[parentIndex].pricing[childIndex].sellingPrice) == 'number'){
-        dates.value[parentIndex].pricing[childIndex].sellingPrice = dates.value[parentIndex].pricing[childIndex].sellingPrice.toString();
-    }
-
-    if(showUnit){
-        if(!dates.value[parentIndex].pricing[childIndex].sellingPrice.includes(useAuth.user.currency)){
-            dates.value[parentIndex].pricing[childIndex].sellingPrice =  `${useAuth.user.currency ?? ''}${dates.value[parentIndex].pricing[childIndex].sellingPrice}`
-        }
-    } else{
-        if(dates.value[parentIndex].pricing[childIndex].sellingPrice.includes(useAuth.user.currency)) {
-            dates.value[parentIndex].pricing[childIndex].sellingPrice = dates.value[parentIndex].pricing[childIndex].sellingPrice.replace(useAuth.user.currency, '');
-        }
-    }
-}
-
-const changeCrossedPriceInput = (showUnit = true, parentIndex, childIndex) => {
-    if(showUnit){
-        if(!dates.value[parentIndex].pricing[childIndex].crossedPrice.includes(useAuth.user.currency)){
-            dates.value[parentIndex].pricing[childIndex].crossedPrice =  `${useAuth.user.currency ?? ''}${dates.value[parentIndex].pricing[childIndex].crossedPrice}`
-        }
-    } else{
-        if(dates.value[parentIndex].pricing[childIndex].crossedPrice.includes(useAuth.user.currency)) {
-            dates.value[parentIndex].pricing[childIndex].crossedPrice = dates.value[parentIndex].pricing[childIndex].crossedPrice.replace(useAuth.user.currency, '');
-        }
-    }
-}
-
 </script>
 
 <template>
@@ -710,7 +671,7 @@ const changeCrossedPriceInput = (showUnit = true, parentIndex, childIndex) => {
                                                                 categoryToObject[
                                                                     price.for
                                                                 ]
-                                                            }})
+                                                            }})  ({{currency}})
                                                         </label>
                                                     </div>
                                                     <div
@@ -718,8 +679,6 @@ const changeCrossedPriceInput = (showUnit = true, parentIndex, childIndex) => {
                                                     >
                                                         <Input
                                                             type="text"
-                                                            @focusout="changeSellingPriceInput(true, index, __index)"
-                                                            @focusin="changeSellingPriceInput(false, index, __index)"
                                                             placeholder="250"
                                                             class="w-full"
                                                             v-model.number="
@@ -792,7 +751,7 @@ const changeCrossedPriceInput = (showUnit = true, parentIndex, childIndex) => {
                                                                         price
                                                                             .for
                                                                     ]
-                                                                }})
+                                                                }})  ({{currency}})
                                                             </label>
                                                         </div>
                                                         <div
@@ -800,8 +759,6 @@ const changeCrossedPriceInput = (showUnit = true, parentIndex, childIndex) => {
                                                         >
                                                             <Input
                                                                 type="text"
-                                                                @focusout="changeCrossedPriceInput(true, index, __index)"
-                                                                @focusin="changeCrossedPriceInput(false, index, __index)"
                                                                 placeholder="250"
                                                                 class="w-full"
                                                                 v-model="
