@@ -6,11 +6,13 @@ import Layout from "@/layouts/Layout.vue";
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import VSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { createToaster } from '@/toast';
 import TableLoader from '@/components/TableLoader.vue';
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const currencies = ref([]);
 const savedCurrency = ref([]);
@@ -51,6 +53,7 @@ const saveCurrency = () => {
     axios
         .post('/api/v1/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
         .then((response: AxiosResponse) => {
+            authStore.user.currency = savedCurrency.value.symbol;
             toast.success(response.data.message);
         })
         .catch((error: AxiosError) => {

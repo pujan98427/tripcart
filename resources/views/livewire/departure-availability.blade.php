@@ -1,5 +1,6 @@
 <div class="">
-    <h2 class="text-5xl ">Departures & Availability</h2>
+    <h2 class="text-5xl ">Booking</h2>
+    <p>Select a Departure Month</p>
     <div class="mt-8">
         @if(count($dates['selectors']) > 1)
             <div class="lg:flex items-center flex-wrap gap-4 hidden">

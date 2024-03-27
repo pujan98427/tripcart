@@ -176,6 +176,19 @@ let routes = [
             auth: true,
         },
     },
+    {
+        path: "/:pathMatch(.*)*",
+        redirect: "/404",
+    },
+    {
+        name: "404",
+        path: "/404",
+        component: importPage("404"),
+        meta: {
+            title: "404 - Not Found",
+            auth: false,
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];

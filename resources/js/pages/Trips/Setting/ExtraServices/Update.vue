@@ -9,7 +9,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosResponse } from "axios";
+import axios, {AxiosError, AxiosResponse} from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
@@ -20,6 +20,7 @@ const route = useRoute();
 const useAuth = useAuthStore();
 const routeSlug = ref(null);
 const extraService = ref([]);
+const currency = ref("");
 
 interface extraServiceItemValidationError {
     title: Array<string>;
@@ -30,6 +31,7 @@ interface extraServiceItemValidationError {
 onMounted(() => {
     routeSlug.value = route.params.slug;
     fetchSingleExtraService();
+    getCurrencies();
 });
 
 const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
@@ -46,15 +48,29 @@ const addExtraService = (): void => {
     });
 };
 
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            let currencies = response.data;
+
+            if(useAuth.user.currency != null){
+                currencies.map((data) => {
+                    if(data.symbol === useAuth.user.currency){
+                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    }
+                });
+            }
+        })
+        .catch((error: AxiosError) => {
+        })
+}
+
 const fetchSingleExtraService = () => {
     axios
         .get(`/api/v1/single-extra-service/${routeSlug.value}`)
         .then((response) => {
             extraService.value = response.data;
-            extraService.value.extra_service_items.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price
-                return item;
-            });
         })
         .catch((error) => {});
 };
@@ -62,30 +78,17 @@ const fetchSingleExtraService = () => {
 const updateExtraServiceItem = () => {
     extraServiceItemValidationErrors.value = [];
 
-    const temp = extraService.value.extra_service_items.map((item) => {
-        if(item.price.includes(useAuth.user.currency)){
-            item.price = item.price.replace(useAuth.user.currency, '');
-        }
-        return item;
-    });
-
     axios
         .put(`/api/v1/extra-services/${extraService.value.slug}`, {
             title: extraService.value.title,
-            serviceItems: temp,
+            serviceItems: extraService.value.extra_service_items,
         })
         .then((response: AxiosResponse) => {
-            extraService.value.extra_service_items.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price;
-            })
             extraServiceItemValidationErrors.value = [];
             toast.success('Updated Successfully');
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            extraService.value.extra_service_items.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price;
-            })
             toast.error('Error while creating extra service');
         });
 };
@@ -118,19 +121,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
         ];
     }
     return [];
-}
-const changeInput = (showUnit = true, price, index) => {
-    if(showUnit){
-        if(!extraService.value.extra_service_items[index].price.includes(useAuth.user.currency)){
-            extraService.value.extra_service_items[index].price =  `${useAuth.user.currency ?? ''}${price}`
-        }
-    } else{
-        if(extraService.value.extra_service_items[index].price.includes(useAuth.user.currency)) {
-            extraService.value.extra_service_items[index].price = price.replace(useAuth.user.currency, '');
-        }else{
-            extraService.value.extra_service_items[index].price = price;
-        }
-    }
 }
 </script>
 
@@ -179,7 +169,7 @@ const changeInput = (showUnit = true, price, index) => {
                                         <th
                                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                         >
-                                            Price
+                                            Price <span v-if="currency.length > 0">({{currency}})</span>
                                         </th>
 
                                         <th
@@ -227,8 +217,6 @@ const changeInput = (showUnit = true, price, index) => {
                                             <td class="px-6 py-4 text-sm">
                                                 <input
                                                     type="text"
-                                                    @focusout="changeInput(true, service.price, index)"
-                                                    @focusin="changeInput(false, service.price, index)"
                                                     class="openInput text-sm font-medium"
                                                     placeholder="250"
                                                     v-model="service.price"
