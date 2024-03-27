@@ -3,10 +3,10 @@
     <p>Select a Departure Month</p>
     <div class="mt-8">
         @if(count($dates['selectors']) > 1)
-            <div class="lg:flex items-center flex-wrap gap-4 hidden">
+            <div class="lg:grid grid-cols-6 gap-4 hidden">
                 @foreach ($dates['selectors'] as $index => $item)
                     <button wire:click="toggleHandler({{ $index }})"
-                            class="{{ $item['current'] ? 'bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]' : 'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
+                            class="{{ $item['current'] ? 'bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]' : 'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]' }} 'inline-flex items-center border rounded-lg p-3 text-sm font-medium'"
                             aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
                     </button>
                 @endforeach
