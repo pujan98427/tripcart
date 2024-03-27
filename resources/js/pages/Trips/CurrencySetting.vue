@@ -17,9 +17,6 @@ const savedCurrency = ref([]);
 const showSelect = ref(false);
 
 onMounted(() => {
-    if(showSelect){
-        getSavedCurrency();
-    }
         getCurrencies();
 })
 
@@ -28,14 +25,6 @@ const getSavedCurrency = () => {
         .get('/api/v1/saved-currency')
         .then((response: AxiosResponse) => {
             savedCurrency.value = response.data.data.currency;
-        })
-}
-
-const getCurrencies = () => {
-    axios
-        .get('/api/v1/currencies')
-        .then((response: AxiosResponse) => {
-            currencies.value = response.data;
             if(savedCurrency.value != null){
                 currencies.value.map((data) => {
                     if(data.symbol == savedCurrency.value){
@@ -44,6 +33,15 @@ const getCurrencies = () => {
                 })
             }
             showSelect.value = true;
+        })
+}
+
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            currencies.value = response.data;
+            getSavedCurrency();
         })
         .catch((error: AxiosError) => {
         })
