@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <section class="relative group">
+   
         <div class="mt-10 md:mt-24">
             <div
                 class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20"
@@ -45,5 +45,5 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 </div>
             </div>
         </div>
-    </section>
+
 </template>

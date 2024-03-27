@@ -6,20 +6,19 @@ import Layout from "@/layouts/Layout.vue";
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import VSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { createToaster } from '@/toast';
 import TableLoader from '@/components/TableLoader.vue';
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const currencies = ref([]);
 const savedCurrency = ref([]);
 const showSelect = ref(false);
 
 onMounted(() => {
-    if(showSelect){
-        getSavedCurrency();
-    }
         getCurrencies();
 })
 
@@ -28,14 +27,6 @@ const getSavedCurrency = () => {
         .get('/api/v1/saved-currency')
         .then((response: AxiosResponse) => {
             savedCurrency.value = response.data.data.currency;
-        })
-}
-
-const getCurrencies = () => {
-    axios
-        .get('/api/v1/currencies')
-        .then((response: AxiosResponse) => {
-            currencies.value = response.data;
             if(savedCurrency.value != null){
                 currencies.value.map((data) => {
                     if(data.symbol == savedCurrency.value){
@@ -45,6 +36,15 @@ const getCurrencies = () => {
             }
             showSelect.value = true;
         })
+}
+
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            currencies.value = response.data;
+            getSavedCurrency();
+        })
         .catch((error: AxiosError) => {
         })
 }
@@ -53,6 +53,7 @@ const saveCurrency = () => {
     axios
         .post('/api/v1/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
         .then((response: AxiosResponse) => {
+            authStore.user.currency = savedCurrency.value.symbol;
             toast.success(response.data.message);
         })
         .catch((error: AxiosError) => {

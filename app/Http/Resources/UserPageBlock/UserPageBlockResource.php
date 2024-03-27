@@ -18,13 +18,15 @@ class UserPageBlockResource extends JsonResource
             'id' => $this->id,
             'page_id' => $this->page_id,
             'block_layout_id' => $this->block_layout_id,
+            'block_layout_count' => $this->blockLayout->block->layouts->count(),
             'order' => $this->order,
+            'block_id' => $this->blockLayout->block->id,
             'block_name' => $this->blockLayout->block->name,
             'block_type' => $this->blockLayout->block->type,
             'name' => $this->blockLayout->name,
             'identifier' => $this->blockLayout->identifier,
             'settings' => $this->settings,
-            'layout_settings'=>[
+            'layout_settings' => [
                 "selection_option" => [
                     [
                         "text" => "Banner Type",
@@ -50,7 +52,7 @@ class UserPageBlockResource extends JsonResource
                     ]
                 ]
             ],
-            "style_settings"=>[
+            "style_settings" => [
                 "selection_option" => [
                     [
                         "text" => "Alignment",
