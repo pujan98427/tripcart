@@ -1,0 +1,44 @@
+<script lang="ts" setup></script>
+<template>
+    <div class="mt-10 md:mt-24">
+        <div
+            class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
+        >
+            <figure class="md:basis-[572px]">
+                <img
+                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
+                    src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
+                    alt=""
+                />
+            </figure>
+            <div class="flex-1">
+                <h2 class="text-6xl">
+                    Unleashing the Power of Your Wanderlust
+                </h2>
+                <div class="space-y-6 mt-6 text-base-80 text-lg">
+                    <p class="">
+                        Welcome to Travel Engine, where every journey is an
+                        exploration of passion, discovery, and the boundless
+                        beauty our world has to offer. Established with the
+                        vision of simplifying travel, we are not just a travel
+                        agency; we are your ultimate partner in crafting
+                        unforgettable experiences.
+                    </p>
+                    <p class="">
+                        Welcome to Travel Engine, where every journey is an
+                        exploration of passion, discovery, and the boundless
+                        beauty our world has to offer. Established with the
+                        vision of simplifying travel, we are not just a travel
+                        agency; we are your ultimate partner in crafting
+                        unforgettable experiences.
+                    </p>
+                </div>
+                <a
+                    href=""
+                    class="inline-block group rounded-lg mt-10 text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6"
+                    >More About Us</a
+                >
+            </div>
+        </div>
+    </div>
+</template>
