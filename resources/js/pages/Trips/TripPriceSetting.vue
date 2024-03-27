@@ -288,7 +288,7 @@ function errorMessage(
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t("selling_price") }} ({{currency}})</label
+                                            {{ t("selling_price") }} <span v-if="currency.length > 0">({{currency}})</span></label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -333,7 +333,7 @@ function errorMessage(
                                         for="email_address"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        {{ t("crossed_price") }} ({{currency}})
+                                        {{ t("crossed_price") }} <span v-if="currency.length > 0">({{currency}})</span>
                                     </label>
                                 </div>
                                 <div class="flex-1">
