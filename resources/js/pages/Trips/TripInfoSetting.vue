@@ -128,6 +128,7 @@ const createTripInfo = (): void => {
         });
 };
 const globalInfos = ref([
+    "duration",
     "age-range",
     "destination",
     "group-size",

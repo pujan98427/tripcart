@@ -15,21 +15,26 @@ class TripInfoSeeder extends Seeder
     {
         $globalInfos = [
             [
+                'name' => 'Duration',
+                'slug' => 'duration',
+                'order' => 1,
+                'icon' => 'clock'
+            ],[
                 'name' => 'Age Range',
                 'slug' => 'age-range',
-                'order' => 1,
+                'order' => 2,
                 'icon' => 'child'
             ],
             [
                 'name' => 'Destination',
                 'slug' => 'destination',
-                'order' => 2,
+                'order' => 3,
                 'icon' => 'map-location'
             ],
             [
                 'name' => 'Activities',
                 'slug' => 'activities',
-                'order' => 3,
+                'order' => 4,
                 'icon' => 'person-hiking'
             ],
             [
