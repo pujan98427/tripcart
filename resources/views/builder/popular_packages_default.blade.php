@@ -5,9 +5,11 @@
         @foreach($trips as $trip)
             <div class=" ">
                 <figure>
-                    <img
+                    @if ($trip->defaultImage)
+                        <img
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         class="rounded-t-2xl" alt="" srcset="">
+                    @endif
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl">
                     <div class="text-base-80 inline-flex items-center">
