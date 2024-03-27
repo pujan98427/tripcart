@@ -671,7 +671,7 @@ function priceChange(
                                                                 categoryToObject[
                                                                     price.for
                                                                 ]
-                                                            }})  ({{currency}})
+                                                            }})  <span v-if="currency.length > 0">({{currency}})</span>
                                                         </label>
                                                     </div>
                                                     <div
@@ -751,7 +751,7 @@ function priceChange(
                                                                         price
                                                                             .for
                                                                     ]
-                                                                }})  ({{currency}})
+                                                                }})  <span v-if="currency.length > 0">({{currency}})</span>
                                                             </label>
                                                         </div>
                                                         <div
