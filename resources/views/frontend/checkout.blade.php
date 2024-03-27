@@ -50,8 +50,8 @@
                     @if (!$extraServices->isEmpty())
                         <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                        class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>Extra
-                                Service
+                                        class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>
+                                Add-ons
                             </h3>
 
                             <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>

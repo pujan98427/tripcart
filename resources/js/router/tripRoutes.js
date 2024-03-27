@@ -191,7 +191,7 @@ export default [
         name: "trip-extra-services",
         component: importFromTripsSettingDir("ExtraServices", "Index"),
         meta: {
-            title: "Extra Services",
+            title: "Add-ons",
             auth: true,
         },
     },
@@ -200,7 +200,7 @@ export default [
         name: "trip-extra-services-create",
         component: importFromTripsSettingDir("ExtraServices", "Create"),
         meta: {
-            title: "Extra Services",
+            title: "Create- Add-ons",
             auth: true,
         },
     },
@@ -209,7 +209,7 @@ export default [
         name: "trip-extra-services-edit",
         component: importFromTripsSettingDir("ExtraServices", "Update"),
         meta: {
-            title: "Update - Extra Services",
+            title: "Update - Add-ons",
             auth: true,
         },
     },

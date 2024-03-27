@@ -385,7 +385,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 </script>
 <template>
     <div>
-        <the-section-header>Extra Services</the-section-header>
+        <the-section-header>Add-ons</the-section-header>
         <div class="border-b border-base-20 my-4"></div>
 
         <form @submit.prevent="createTripExtraService">
@@ -410,7 +410,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                             @click="createExtraServiceModal"
                         >
-                            Add New Services
+                            Add New add-ons
                         </button>
                     </div>
                 </template>
@@ -522,13 +522,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
             leave-to-class="transform opacity-0 scale-95">
         <Modal
             v-if="showCreateExtraServiceModal"
-            title="Add New Extra Services"
+            title="Add New Add-ons"
             max-width="max-w-[1139px]"
             @close-modal="closeModal"
         >
             <form @submit.prevent="createExtraService">
                 <p class="text-base-70 mt-1 text-sm">
-                    Add one or more of this extra service. Traveller will be
+                    Add one or more of this add-on. Traveller will be
                     able to select one of the option.
                 </p>
                 <div class="border-t border-base-20 my-6"></div>
@@ -674,7 +674,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             leave-to-class="transform opacity-0 scale-95">
                             <Modal
                                 v-if="showEditModal"
-                                title="Edit Extra Services"
+                                title="Edit Add-on"
                                 max-width="max-w-[1139px]"
                                 @close-modal="closeModal"
                             >
