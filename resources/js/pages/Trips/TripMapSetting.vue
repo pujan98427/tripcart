@@ -222,6 +222,36 @@ function closeModal2() {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
+                        :class="map.map_type == 'image' ? 'opacity-40 ' : ''"
+                    >
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <RadioToggle
+                                name="map_type"
+                                v-model="map.map_type"
+                                value="iframe"
+                                class="gap-3 font-semibold text-sm"
+                                label="Map Iframe"
+                            ></RadioToggle>
+                        </div>
+                        <div class="flex-1">
+                            <textarea
+                                v-model="map.iframe"
+                                :class="
+                                    map.map_type == 'image'
+                                        ? ' pointer-events-none'
+                                        : ''
+                                "
+                                class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                                placeholder="Map Iframe goes here..."
+                            />
+                        </div>
+                    </div>
+                    <ValidationError :errors="validationError.iframe" />
+                    <!-- v-else -->
+                    <div
+                        class="flex flex-col items-start tablet-md:flex-row gap-4"
                         :class="map.map_type == 'iframe' ? 'opacity-40 ' : ''"
                     >
                         <div
@@ -299,36 +329,6 @@ function closeModal2() {
                             </div>
                         </div>
                     </div>
-                    <!-- v-else -->
-                    <div
-                        class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type == 'image' ? 'opacity-40 ' : ''"
-                    >
-                        <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
-                        >
-                            <RadioToggle
-                                name="map_type"
-                                v-model="map.map_type"
-                                value="iframe"
-                                class="gap-3 font-semibold text-sm"
-                                label="Map Iframe"
-                            ></RadioToggle>
-                        </div>
-                        <div class="flex-1">
-                            <textarea
-                                v-model="map.iframe"
-                                :class="
-                                    map.map_type == 'image'
-                                        ? ' pointer-events-none'
-                                        : ''
-                                "
-                                class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
-                                placeholder="Map Iframe goes here..."
-                            />
-                        </div>
-                    </div>
-                    <ValidationError :errors="validationError.iframe" />
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
                 <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
