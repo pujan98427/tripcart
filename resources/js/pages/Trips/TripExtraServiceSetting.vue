@@ -37,6 +37,8 @@ const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
 const editExtraServiceValidationErrors = ref([]);
+const currency = ref("");
+
 watch(
     () => selectExtraServices.value,
     debounce(() => {
@@ -88,6 +90,7 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 onMounted(() => {
     fetchExtraService();
+    getCurrencies();
     routeSlug.value = route.params.slug;
     if (typeof routeSlug.value != 'undefined') {
         fetchTripExtraService();
@@ -102,6 +105,28 @@ onMounted(() => {
 const emits = defineEmits<{
     (event: 'saved', menu: string): void;
 }>();
+
+/*
+For getting the list of all currencies
+ */
+
+const getCurrencies = () => {
+    axios
+        .get('/api/v1/currencies')
+        .then((response: AxiosResponse) => {
+            let currencies = response.data;
+
+            if(useAuth.user.currency != null){
+                currencies.map((data) => {
+                    if(data.symbol === useAuth.user.currency){
+                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    }
+                });
+            }
+        })
+        .catch((error: AxiosError) => {
+        })
+}
 
 /*
  *    For edit trip page, to fetch trip with it's extra services
@@ -189,17 +214,10 @@ const createExtraService = () => {
     extraServiceValidationErrors.value = [];
     extraServiceItemValidationErrors.value = [];
 
-    const tempCreate = formData.value.map((item) => {
-        if(item.price.includes(useAuth.user.currency)){
-            item.price = item.price.replace(useAuth.user.currency, '');
-        }
-        return item;
-    });
-
     axios
         .post('/api/v1/extra-services', {
             title: formExtraServiceTitle.value.title,
-            serviceItems: tempCreate,
+            serviceItems: formData.value,
         })
         .then((response: AxiosResponse) => {
             // Added the created value in list of vue-select
@@ -230,9 +248,6 @@ const createExtraService = () => {
         .catch((error: AxiosError) => {
             extraServiceValidationErrors.value = [];
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            formData.value.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price;
-            })
             toast.error('Error while creating extra service');
         });
 };
@@ -249,20 +264,6 @@ const deleteServiceItem = (index) => {
     formData.value.splice(index, 1);
 };
 
-const changeInput = (showUnit = true, price, index) => {
-    if(showUnit){
-        if(!formData.value[index].price.includes(useAuth.user.currency)){
-            formData.value[index].price =  `${useAuth.user.currency ?? ''}${price}`
-        }
-    } else{
-        if(formData.value[index].price.includes(useAuth.user.currency)) {
-            formData.value[index].price = price.replace(useAuth.user.currency, '');
-        }else{
-            formData.value[index].price = price;
-        }
-    }
-}
-
 
 /*
  * Edit Modal Functions
@@ -273,10 +274,6 @@ const fetchSingleExtraService = (slug) => {
         .get(`/api/v1/single-extra-service/${slug}`)
         .then((response: AxiosResponse) => {
             singleExtraService.value = response.data;
-            singleExtraService.value.extra_service_items.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price
-                return item;
-            });
         })
         .catch((error: AxiosError) => {
         });
@@ -305,17 +302,10 @@ const addEditExtraService = (): void => {
 const updateExtraService = () => {
     editExtraServiceValidationErrors.value =[];
 
-    const tempEdit = singleExtraService.value.extra_service_items.map((item) => {
-        if(item.price.includes(useAuth.user.currency)) {
-            item.price = item.price.replace(useAuth.user.currency, '');
-        }
-        return item;
-    });
-
     axios
         .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
             title: singleExtraService.value.title,
-            serviceItems: tempEdit,
+            serviceItems: singleExtraService.value.extra_service_items,
         })
         .then((response: AxiosResponse) => {
             showEditModal.value = false;
@@ -327,26 +317,9 @@ const updateExtraService = () => {
         })
         .catch((error: AxiosError) => {
             editExtraServiceValidationErrors.value = error.response.data.errors;
-            singleExtraService.value.extra_service_items.map((item) => {
-                item.price = (useAuth.user.currency ?? '') + item.price;
-            })
             toast.error('Error while creating extra service');
         });
 };
-
-const changeEditInput = (showUnit = true, price, index) => {
-    if(showUnit){
-        if(!singleExtraService.value.extra_service_items[index].price.includes(useAuth.user.currency)){
-            singleExtraService.value.extra_service_items[index].price =  `${useAuth.user.currency ?? ''}${price}`
-        }
-    }else{
-        if(singleExtraService.value.extra_service_items[index].price.includes(useAuth.user.currency)) {
-            singleExtraService.value.extra_service_items[index].price =  price.replace(useAuth.user.currency, '');
-        }else{
-            singleExtraService.value.extra_service_items[index].price =  price;
-        }
-    }
-}
 
 /*
  *  Add Extra Service in Trip
@@ -586,7 +559,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 <th
                                     class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                 >
-                                    Price
+                                    Price <span v-if="currency.length > 0">({{currency}})</span>
                                 </th>
 
                                 <th
@@ -628,8 +601,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
                                     <td class="px-6 py-4 text-sm">
                                         <input
-                                            @focusout="changeInput(true, service.price, index)"
-                                            @focusin="changeInput(false, service.price, index)"
                                             type="text"
                                             class="openInput text-sm font-medium"
                                             placeholder="250"
@@ -734,15 +705,15 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     <th
                                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                                     >
-                                                        Price
+                                                        Price <span v-if="currency.length > 0">({{currency}})</span>
                                                     </th>
-                    
+
                                                     <th
                                                         class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
                                                     >
                                                         Description
                                                     </th>
-                    
+
                                                     <th
                                                         class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
                                                     >
@@ -776,12 +747,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                                 "
                                                             />
                                                         </td>
-                    
+
                                                         <td class="px-6 py-4 text-sm">
                                                             <input
                                                                 type="text"
-                                                                @focusout="changeEditInput(true, service.price, index)"
-                                                                @focusin="changeEditInput(false, service.price, index)"
                                                                 class="openInput text-sm font-medium"
                                                                 placeholder="250"
                                                                 v-model="service.price"
@@ -792,7 +761,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                                 "
                                                             />
                                                         </td>
-                    
+
                                                         <td class="px-6 py-4 text-sm">
                                                             <textarea
                                                                 v-model="service.description"
@@ -834,9 +803,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     >
                                         Add More Options
                                     </ButtonOutline>
-                    
+
                                     <div class="border-t border-base-20 mb-6 mt-6"></div>
-                    
+
                                     <div class="flex gap-4 mt-6">
                                         <Button type="submit" class="py-[7px] px-6"> Save</Button>
                                     </div>
