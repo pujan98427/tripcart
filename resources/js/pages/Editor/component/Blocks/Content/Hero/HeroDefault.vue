@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 
 <template>
-    <section class="relative group">
+ 
         <div class="relative">
             <div
                 class="bg-cover bg-center bg-no-repeat"
@@ -207,5 +207,5 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 </div>
             </div>
         </div>
-    </section>
+   
 </template>

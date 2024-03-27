@@ -4,12 +4,14 @@ import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefa
 import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
 import ActivitiesDefaultComponent from "./component/Blocks/Content/Activities/ActivitiesDefault.vue";
 import DestinationsDefaultComponent from "./component/Blocks/Content/Destinations/DestinationsDefault.vue";
+import DestinationsOneComponent from "./component/Blocks/Content/Destinations/DestinationsOne.vue";
 import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeaturesSection/FeatureSectionDefault.vue";
 import HeroDefaultComponent from "./component/Blocks/Content/Hero/HeroDefault.vue";
 import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackages/PopularPackagesDefault.vue";
 import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
 import TripGalleryDefaultComponent from "./component/Blocks/Content/Gallery/TripGalleryDefault.vue";
 import AboutDefaultComponent from "./component/Blocks/Content/About/AboutDefault.vue";
+import AboutOneComponent from "./component/Blocks/Content/About/AboutOne.vue";
 import BlogDefaultComponent from "./component/Blocks/Content/Blog/BlogDefault.vue";
 import ClientsAndPartnersDefaultComponent from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 import HeroSecondComponent from "./component/Blocks/Content/Hero/HeroSecond.vue";
@@ -26,12 +28,14 @@ export default {
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
         DestinationsDefaultComponent,
+        DestinationsOneComponent,
         FeatureSectionDefaultComponent,
         HeroDefaultComponent,
         PopularPackagesDefaultComponent,
         TourPackagesDefaultComponent,
         TripGalleryDefaultComponent,
         AboutDefaultComponent,
+        AboutOneComponent,
         BlogDefaultComponent,
         ClientsAndPartnersDefaultComponent,
         HeroSecondComponent,
@@ -140,7 +144,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >
-                        <section class="relative group ">
+                    <section class="relative outline-option-wrapper ">
                             <editor-selection
                                 v-if="userBlockLayout.block_type === 'content'"
                                 :block-layout-count="userBlockLayout.block_layout_count"
@@ -183,5 +187,12 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
+}
+.outline-option-wrapper{
+    &:hover,&:focus-visible,&:target{
+        .outline-option{
+            @apply block;
+        }
+    }
 }
 </style>

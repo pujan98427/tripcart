@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 // }
 </script>
 <template>
-    <section class="relative group ">
+   
         <div class="mt-10 md:mt-24">
             <div
                 class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto"
@@ -82,7 +82,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 >
             </div>
         </div>
-    </section>
+
 </template>
 <style scoped>
 @keyframes scroll {
