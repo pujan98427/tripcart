@@ -38,6 +38,7 @@ function closeModal() {
 }
 
 function setSelectedBlockId(blockId) {
+  
     selectedBlockId.value = blockId;
 }
 

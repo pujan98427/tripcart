@@ -136,6 +136,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         addUserPageBlockLayout(blockLayout) {
             const blockLayoutBlock = this.blocks.find((block) => {
                 if (block.id === blockLayout.block_id) {
+                    document.body.style.overflow = "auto";
+                    this.closePredefineBlock();
                     return block;
                 }
             });
