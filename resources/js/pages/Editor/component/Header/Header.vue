@@ -68,63 +68,7 @@ function outsideClicked() {
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative  rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green  before:rounded-full">
             Customer
         </span>
-            <span class="text-base-100 pl-2  relative">
-            <span
-                :class="expandDropdown ? 'bg-[#EFF1F5]':''"
-                class=" cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1 " @click="showDropdown">
-                <HorizontalDotSvg />
-            </span>
-            <transition
-                enter-active-class="transition ease-out duration-100"
-                enter-from-class="transform opacity-0 scale-95"
-                enter-to-class="transform opacity-100 scale-100"
-                leave-active-class="transition ease-in duration-75"
-                leave-from-class="transform opacity-100 scale-100"
-                leave-to-class="transform opacity-0 scale-95">
-                <DropdownCard
-                    v-if="expandDropdown"
-                    :left="true"
-                    class="min-w-[250px] right-0"
-                    @outside="outsideClicked"
-                >
-                    <div class="px-3 -mt-1 mb-2.5">
-                        <strong class="text-sm block font-medium">Travelsaas 2.0.3</strong>
-                    </div>
-                    <div class="border-b border-base-20"></div>
-                    <div class="mx-1.5 my-1">
-                        <router-link
-                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
-                            to="#"
-                        >
-                            <span class="inline-block mr-3.5">
-                                <EyeSvg /></span
-                            ><span>View</span>
-                        </router-link>
-                    </div>
-                    <div class="mx-1.5 my-1">
-                        <router-link
-                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
-                            to="change-password"
-                        >
-                            <span class="inline-block mr-3.5">
-                                <FileSvg /></span
-                            ><span>View Documentation</span>
-                        </router-link>
-                    </div>
-                    <div class="mx-1.5 mt-1">
-                        <router-link
-                            class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm  hover:bg-[#F1F1F1] "
-                            to="change-password"
-                        >
-                            <span class="inline-block mr-3.5">
-                                <HelpToolSvg /></span
-                            ><span>Get Support</span>
-                        </router-link>
-                    </div>
-
-                </DropdownCard>
-            </Transition>
-        </span>
+           
         </div>
         <div class="">
             <v-select
@@ -142,20 +86,23 @@ function outsideClicked() {
             </v-select>
         </div>
         <div class="flex items-center gap-6">
-            <button class="hover:text-primary-100">
-                <svg fill="none" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M1.33331 4.83333H9.66665C12.4281 4.83333 14.6666 7.07191 14.6666 9.83333C14.6666 12.5948 12.4281 14.8333 9.66665 14.8333H1.33331M1.33331 4.83333L4.66665 1.5M1.33331 4.83333L4.66665 8.16667"
-                        stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.673" />
-                </svg>
-            </button>
-            <button class="hover:text-primary-100 disabled:text-base-100/30 !opacity-100" disabled>
-                <svg fill="none" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M14.6667 4.83333H6.33335C3.57193 4.83333 1.33335 7.07191 1.33335 9.83333C1.33335 12.5948 3.57193 14.8333 6.33335 14.8333H14.6667M14.6667 4.83333L11.3334 1.5M14.6667 4.83333L11.3334 8.16667"
-                        stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.673" />
-                </svg>
-            </button>
+         
+            <router-link
+                class=" cursor-pointer relative group    "
+                to="#"
+            >
+                <span class="inline-block mr-3.5 group-hover:text-primary-100">
+                    <EyeSvg />
+                </span>
+                <span
+                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                >
+                    <span
+                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                    ></span>
+                    Preview
+                </span>
+            </router-link>
             <Button
                 class="py-[7px] px-6 group rounded-lg  text-white  border  font-medium transition-all "
                 @click="builderStore.saveUserBlockLayouts">
