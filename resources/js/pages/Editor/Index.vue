@@ -2,13 +2,16 @@
 import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefault.vue";
 import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
 import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
-import ActivitiesDefaultComponent from "./component/Blocks/Content/ActivitiesDefault.vue";
-import DestinationsDefaultComponent from "./component/Blocks/Content/DestinationsDefault.vue";
-import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeatureSectionDefault.vue";
-import HeroDefaultComponent from "./component/Blocks/Content/HeroDefault.vue";
-import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackagesDefault.vue";
-import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackagesDefault.vue";
-import TripGalleryDefaultComponent from "./component/Blocks/Content/TripGalleryDefault.vue";
+import ActivitiesDefaultComponent from "./component/Blocks/Content/Activities/ActivitiesDefault.vue";
+import DestinationsDefaultComponent from "./component/Blocks/Content/Destinations/DestinationsDefault.vue";
+import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeaturesSection/FeatureSectionDefault.vue";
+import HeroDefaultComponent from "./component/Blocks/Content/Hero/HeroDefault.vue";
+import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackages/PopularPackagesDefault.vue";
+import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
+import TripGalleryDefaultComponent from "./component/Blocks/Content/Gallery/TripGalleryDefault.vue";
+import AboutDefaultComponent from "./component/Blocks/Content/About/AboutDefault.vue";
+import BlogDefaultComponent from "./component/Blocks/Content/Blog/BlogDefault.vue";
+import ClientsAndPartnersDefaultComponent from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 import { pascalCase } from "change-case";
 
 
@@ -23,7 +26,10 @@ export default {
         HeroDefaultComponent,
         PopularPackagesDefaultComponent,
         TourPackagesDefaultComponent,
-        TripGalleryDefaultComponent
+        TripGalleryDefaultComponent,
+        AboutDefaultComponent,
+        BlogDefaultComponent,
+        ClientsAndPartnersDefaultComponent
     },
     methods: {
         getBlockComponent(blockCode) {
