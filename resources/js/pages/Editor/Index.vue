@@ -13,7 +13,8 @@ import TripGalleryDefaultComponent from "./component/Blocks/Content/Gallery/Trip
 import AboutDefaultComponent from "./component/Blocks/Content/About/AboutDefault.vue";
 import AboutOneComponent from "./component/Blocks/Content/About/AboutOne.vue";
 import BlogDefaultComponent from "./component/Blocks/Content/Blog/BlogDefault.vue";
-import ClientsAndPartnersDefaultComponent from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+import ClientsAndPartnersDefaultComponent
+    from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 import HeroSecondComponent from "./component/Blocks/Content/Hero/HeroSecond.vue";
 import HeroThirdComponent from "./component/Blocks/Content/Hero/HeroThird.vue";
 import TourPackagesProComponent from "./component/Blocks/Content/TourPackages/TourPackagesPro.vue";
@@ -144,7 +145,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >
-                    <section class="relative outline-option-wrapper ">
+                        <section class="relative outline-option-wrapper ">
                             <editor-selection
                                 v-if="userBlockLayout.block_type === 'content'"
                                 :block-layout-count="userBlockLayout.block_layout_count"
@@ -165,7 +166,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 
                                 <component
                                     :is="getBlockComponent(userBlockLayout.identifier)"
-                                    :id="'userBlockLayout-' + userBlockLayout.id"
+                                    :id="'userBlockLayout-' + index"
                                     :index="index"
                                     :layout_settings="userBlockLayout.layout_settings"
                                     :name="userBlockLayout.name"
@@ -188,9 +189,10 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
 }
-.outline-option-wrapper{
-    &:hover,&:focus-visible,&:target{
-        .outline-option{
+
+.outline-option-wrapper {
+    &:hover, &:focus-visible, &:target {
+        .outline-option {
             @apply block;
         }
     }

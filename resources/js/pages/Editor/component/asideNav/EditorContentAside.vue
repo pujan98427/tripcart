@@ -55,7 +55,7 @@ const settingClick = (block) => {
                         <DragSvg class="hover:text-primary-100" />
                     </span>
                 </span>
-                <a :href="`#userBlockLayout-${blockLayout.id}`">
+                <a :href="`#userBlockLayout-${index}`">
                     {{ blockLayout.block_name }}
                 </a>
             </span>

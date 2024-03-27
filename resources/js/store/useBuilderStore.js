@@ -169,6 +169,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             this.userBlockLayoutIndex = null;
             this.userBlockLayoutPosition = "top";
             toast.success(blockLayoutBlock.name + " block added successfully");
+
+            document.getElementById("userBlockLayout-" + userBlockLayoutsSlot).scrollIntoView({ behavior: "smooth" });
         },
         copyUserBlockLayout(index) {
             const duplicateUserBlockLayout = this.userBlockLayouts[index];
