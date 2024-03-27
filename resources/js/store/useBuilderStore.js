@@ -151,6 +151,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
 
             const userBlockLayout = {
                 block_layout_id: blockLayout.id,
+                block_layout_count: blockLayoutBlock.layouts.length,
+                block_id: blockLayoutBlock.id,
                 block_name: blockLayoutBlock.name,
                 block_type: blockLayoutBlock.type,
                 id: null,

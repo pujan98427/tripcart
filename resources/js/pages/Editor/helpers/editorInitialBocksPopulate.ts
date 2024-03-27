@@ -1,9 +1,9 @@
 import Activity from "../component/Activity.vue";
 import Destination from "../component/Blocks/Content/DestinationsDefault.vue";
 import FeatureSection from "../component/Blocks/Content/FeatureSectionDefault.vue";
-import HeroSection from "../component/Blocks/Content/HeroDefault.vue";
+import HeroSection from "../component/Blocks/Content/Hero/HeroDefault.vue";
 import PopularPackage from "../component/Blocks/Content/PopularPackagesDefault.vue";
-import TourPackages from "../component/Blocks/Content/TourPackagesDefault.vue";
+import TourPackages from "../component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
 import TripGallery from "../component/Blocks/Content/TripGalleryDefault.vue";
 import { storeToRefs } from "pinia";
 import { useBuilderStore } from "@/store/useBuilderStore";

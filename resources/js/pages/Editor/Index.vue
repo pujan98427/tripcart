@@ -5,10 +5,13 @@ import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue"
 import ActivitiesDefaultComponent from "./component/Blocks/Content/ActivitiesDefault.vue";
 import DestinationsDefaultComponent from "./component/Blocks/Content/DestinationsDefault.vue";
 import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeatureSectionDefault.vue";
-import HeroDefaultComponent from "./component/Blocks/Content/HeroDefault.vue";
+import HeroDefaultComponent from "./component/Blocks/Content/Hero/HeroDefault.vue";
 import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackagesDefault.vue";
-import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackagesDefault.vue";
+import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
 import TripGalleryDefaultComponent from "./component/Blocks/Content/TripGalleryDefault.vue";
+import HeroSecondComponent from "./component/Blocks/Content/Hero/HeroSecond.vue";
+import HeroThirdComponent from "./component/Blocks/Content/Hero/HeroThird.vue";
+import TourPackagesProComponent from "./component/Blocks/Content/TourPackages/TourPackagesPro.vue";
 import { pascalCase } from "change-case";
 
 
@@ -23,7 +26,10 @@ export default {
         HeroDefaultComponent,
         PopularPackagesDefaultComponent,
         TourPackagesDefaultComponent,
-        TripGalleryDefaultComponent
+        TripGalleryDefaultComponent,
+        HeroSecondComponent,
+        HeroThirdComponent,
+        TourPackagesProComponent
     },
     methods: {
         getBlockComponent(blockCode) {
@@ -39,23 +45,8 @@ import { ref, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
-import type { ContentBlocks } from "./definitions/contentBlocks.type";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
-import {
-    populateContentBlocks,
-    populateAllBlocks
-} from "./helpers/editorInitialBocksPopulate";
-
-import {
-    populateHeaderBlocks,
-    populateAllHeaderBlocks
-} from "./helpers/editorInitialHeaderPopulate";
-
-import {
-    populateFooterBlocks,
-    populateAllFooterBlocks
-} from "./helpers/editorInitialFooterPopulate";
 
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
@@ -64,12 +55,6 @@ import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.
 const builderStore = useBuilderStore();
 
 onMounted(() => {
-    // populateAllBlocks();
-    // populateAllHeaderBlocks();
-    // populateAllFooterBlocks();
-    // populateContentBlocks();
-    // populateHeaderBlocks();
-    // populateFooterBlocks();
 });
 
 const toggleCustomizer = ref(true);
@@ -139,54 +124,46 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                 "
                 class=""
             >
-                <div :style="{ '--colorpicker-test': builderStore.color }"
-                     class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto">
-                    <!--                    <template-->
-                    <!--                        v-for="(headerblock, headerindex) in builderStore.headerBlocks"-->
-                    <!--                        :key="headerindex"-->
-                    <!--                    >-->
-                    <!--                        <component-->
-                    <!--                            :is="headerblock.component"-->
-                    <!--                            :id="headerblock.id"-->
-                    <!--                            :index="headerindex"-->
-                    <!--                            :name="headerblock.name"-->
-                    <!--                        />-->
-                    <!--                    </template>-->
+                <div
+                    v-if="builderStore.userBlockLayouts"
+                    :style="{ '--colorpicker-test': builderStore.color }"
+                    class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto"
+                >
                     <template
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
-                        v-if="builderStore.userBlockLayouts"
                         :key="index"
-
                     >
                         <section class="relative group ">
-                            <editor-selection v-if="userBlockLayout.block_type === 'content'"
-                                              :index="index" :user-block-type="userBlockLayout.block_type"
-                                              @handleCustomizerForBlockLayout="handleCustomizerForBlockLayout"
+                            <editor-selection
+                                v-if="userBlockLayout.block_type === 'content'"
+                                :block-layout-count="userBlockLayout.block_layout_count"
+                                :index="index"
+                                :user-block-id="userBlockLayout.id"
+                                :user-block-type="userBlockLayout.block_type"
+                                @handle-customizer-for-block-layout="handleCustomizerForBlockLayout"
                             >
                                 {{ userBlockLayout.name }}
                             </editor-selection>
-                            <component
-                                :is="getBlockComponent(userBlockLayout.identifier)"
-                                :id="'userBlockLayout-' + userBlockLayout.id"
-                                :index="index"
-                                :layout_settings="userBlockLayout.layout_settings"
-                                :name="userBlockLayout.name"
-                                :style_settings="userBlockLayout.style_settings"
-                                :user-block-id="userBlockLayout.id"
-                            />
+                            <transition
+                                enter-active-class="transition ease-out duration-100"
+                                enter-from-class="transform opacity-0 scale-95"
+                                enter-to-class="transform opacity-100 scale-100"
+                                leave-active-class="transition ease-in duration-75"
+                                leave-from-class="transform opacity-100 scale-100"
+                                leave-to-class="transform opacity-0 scale-95">
+
+                                <component
+                                    :is="getBlockComponent(userBlockLayout.identifier)"
+                                    :id="'userBlockLayout-' + userBlockLayout.id"
+                                    :index="index"
+                                    :layout_settings="userBlockLayout.layout_settings"
+                                    :name="userBlockLayout.name"
+                                    :style_settings="userBlockLayout.style_settings"
+                                    :user-block-id="userBlockLayout.id"
+                                />
+                            </transition>
                         </section>
                     </template>
-                    <!--                    <template-->
-                    <!--                        v-for="(footerblock, footerindex) in builderStore.footerBlocks"-->
-                    <!--                        :key="footerindex"-->
-                    <!--                    >-->
-                    <!--                        <component-->
-                    <!--                            :is="footerblock.component"-->
-                    <!--                            :id="footerblock.id"-->
-                    <!--                            :index="footerindex"-->
-                    <!--                            :name="footerblock.name"-->
-                    <!--                        />-->
-                    <!--                    </template>-->
                 </div>
             </section>
 
@@ -196,7 +173,8 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 </template>
 <style lang="scss">
 @import "../../../scss/frontend.scss";
-[draggable="true"]{
+
+[draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
 }
 </style>

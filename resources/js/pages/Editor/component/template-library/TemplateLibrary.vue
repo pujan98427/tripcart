@@ -213,6 +213,7 @@ function setSelectedBlockId(blockId) {
                                                             </span>
                                                         Insert
                                                     </Button>
+                                                    <div class="text-center"> {{ blockLayout.name }}</div>
                                                     <!-- <div class="text-center"> {{ blockLayout.name }}</div> -->
                                                     <!-- <button
                                                         class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center  child-group ">

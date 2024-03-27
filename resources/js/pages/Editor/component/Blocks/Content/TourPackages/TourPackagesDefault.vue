@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
     name: string;
@@ -7,7 +6,7 @@ interface PropsInterface {
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: 'Default Section',
+    name: "Default Section",
     index: 0
 });
 </script>

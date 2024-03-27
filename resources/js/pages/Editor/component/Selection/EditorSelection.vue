@@ -10,6 +10,7 @@ interface PropsInterface {
     index: number | string | null;
     userBlockId: number;
     userBlockType: string;
+    blockLayoutCount: number;
 }
 
 const builderStore = useBuilderStore();
@@ -17,7 +18,8 @@ const builderStore = useBuilderStore();
 const props = withDefaults(defineProps<PropsInterface>(), {
     index: null,
     userBlockId: null,
-    userBlockType: null
+    userBlockType: null,
+    blockLayoutCount: null
 });
 
 const handleToggle = (position: "top" | "bottom") => {
@@ -33,6 +35,41 @@ const emits = defineEmits(["handleCustomizerForBlockLayout"]);
 const settingClick = () => {
     const blockLayout = builderStore.userBlockLayouts[props.index];
     emits("handleCustomizerForBlockLayout", blockLayout, props.index);
+};
+
+const changeBlockLayout = (position: "next" | "previous") => {
+    const userBlockLayoutIndex = props.index;
+    const userBlockLayout = builderStore.userBlockLayouts[userBlockLayoutIndex];
+
+    const blockLayoutBlock = builderStore.blocks.find((block) => {
+        if (block.id === userBlockLayout.block_id) {
+            return block;
+        }
+    });
+
+    if (blockLayoutBlock.layouts.length < 2) {
+        return;
+    }
+
+    const blockLayouts = blockLayoutBlock.layouts;
+    const blockLayoutIndex = blockLayouts.findIndex(blockLayout => blockLayout.id === userBlockLayout.block_layout_id);
+    const blockLayoutMaxIndex = blockLayoutBlock.layouts.length - 1;
+
+    let blockLayoutNextIndex = 0;
+    if (blockLayoutIndex === 0 && position === "previous") {
+        blockLayoutNextIndex = blockLayoutMaxIndex;
+    } else if (position === "next" && blockLayoutIndex < blockLayoutMaxIndex) {
+        blockLayoutNextIndex = blockLayoutIndex + 1;
+    } else if (position === "previous") {
+        blockLayoutNextIndex = blockLayoutIndex - 1;
+    }
+
+    const blockLayoutNext = blockLayouts[blockLayoutNextIndex];
+    userBlockLayout["block_layout_id"] = blockLayoutNext.id;
+    userBlockLayout["identifier"] = blockLayoutNext.identifier;
+    userBlockLayout["name"] = blockLayoutNext.name;
+
+    builderStore.userBlockLayouts[userBlockLayoutIndex] = userBlockLayout;
 };
 </script>
 
@@ -75,8 +112,8 @@ const settingClick = () => {
                     class="h-9 px-4 py-1 text-white bg-alert-yellow rounded-b-lg flex items-center gap-3"
                 >
                     <li class="inline-flex">
-                        <button class="hover:opacity-80 rotate-180">
-                            <ChevronRightDoubleSvg />
+                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80 rotate-180">
+                            <ChevronRightDoubleSvg @click="changeBlockLayout('previous')" />
                         </button>
                     </li>
                     <li class="inline-flex">
@@ -85,8 +122,8 @@ const settingClick = () => {
                         </button>
                     </li>
                     <li class="inline-flex">
-                        <button class="hover:opacity-80">
-                            <ChevronRightDoubleSvg />
+                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80">
+                            <ChevronRightDoubleSvg @click="changeBlockLayout('next')" />
                         </button>
                     </li>
                 </ul>
