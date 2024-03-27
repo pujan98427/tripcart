@@ -1,8 +1,9 @@
 import { useAuthStore } from "@/store/useAuthStore.js";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 export default function useAuthHelper() {
     const router = useRouter();
+    const location = useRoute();
 
     const authStore = useAuthStore();
 
@@ -24,9 +25,13 @@ export default function useAuthHelper() {
             authStore.isAgencyConfigured &&
             authStore.isAuthenticated
         ) {
-            return router.push({
-                name: "dashboard",
-            });
+            if (location.query.redirect) {
+                return router.push({path:location.query.redirect});
+            }else{
+                return router.push({
+                    name: "dashboard",
+                });
+            }
         }
     };
 
