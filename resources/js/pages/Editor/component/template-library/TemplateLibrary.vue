@@ -201,11 +201,13 @@ function setSelectedBlockId(blockId) {
                                                 />
                                             </div>
                                             <div
-                                                class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
+                                            <div class="z-0 absolute top-0 left-0 right-0 bottom-0 backdrop-blur bg-white/80"></div>
                                                 <div
-                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 bg-white/80"
+                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 relative"
                                                 >
+                                                <div class="text-center text-sm font-semibold"> {{ blockLayout.name }}</div>
                                                     <Button
                                                         class="py-1.5 px-4 group text-sm flex item-center gap-2"
                                                         @click="builderStore.addUserPageBlockLayout(blockLayout)">
@@ -214,7 +216,7 @@ function setSelectedBlockId(blockId) {
                                                             </span>
                                                         Insert
                                                     </Button>
-                                                    <div class="text-center"> {{ blockLayout.name }}</div>
+                                                    
                                                     <!-- <div class="text-center"> {{ blockLayout.name }}</div> -->
                                                     <!-- <button
                                                         class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center  child-group ">

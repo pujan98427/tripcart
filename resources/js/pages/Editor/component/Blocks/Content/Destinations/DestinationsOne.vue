@@ -38,14 +38,15 @@ const fetchDestinations = () => {
                 v-for="(destination, index) in Destinations.data"
                 class="relative group "
             >
-                <figure class="group-hover:h-[calc(100%_-_50px)] h-full duration-300 transition-all ease-in-out">
+            <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
+                <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
                     <img
                         :src="destination.image"
                         alt=""
                         class="rounded-lg w-full object-cover h-full"
                     />
                 </figure>
-                <div class="">
+                <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                     <div
                         class="pt-8  text-center "
                     >

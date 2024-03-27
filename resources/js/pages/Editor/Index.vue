@@ -3,8 +3,10 @@ import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefaul
 import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
 import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
 import ActivitiesDefaultComponent from "./component/Blocks/Content/Activities/ActivitiesDefault.vue";
+import ActivitiesOneComponent from "./component/Blocks/Content/Activities/ActivitiesOne.vue";
 import DestinationsDefaultComponent from "./component/Blocks/Content/Destinations/DestinationsDefault.vue";
 import DestinationsOneComponent from "./component/Blocks/Content/Destinations/DestinationsOne.vue";
+import DestinationsTwoComponent from "./component/Blocks/Content/Destinations/DestinationsTwo.vue";
 import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeaturesSection/FeatureSectionDefault.vue";
 import HeroDefaultComponent from "./component/Blocks/Content/Hero/HeroDefault.vue";
 import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackages/PopularPackagesDefault.vue";
@@ -13,12 +15,18 @@ import TripGalleryDefaultComponent from "./component/Blocks/Content/Gallery/Trip
 import AboutDefaultComponent from "./component/Blocks/Content/About/AboutDefault.vue";
 import AboutOneComponent from "./component/Blocks/Content/About/AboutOne.vue";
 import BlogDefaultComponent from "./component/Blocks/Content/Blog/BlogDefault.vue";
+<<<<<<< Updated upstream
 import ClientsAndPartnersDefaultComponent
     from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+=======
+import ClientsAndPartnersDefaultComponent from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+
+//dummy import
+>>>>>>> Stashed changes
 import HeroSecondComponent from "./component/Blocks/Content/Hero/HeroSecond.vue";
 import HeroThirdComponent from "./component/Blocks/Content/Hero/HeroThird.vue";
 import TourPackagesProComponent from "./component/Blocks/Content/TourPackages/TourPackagesPro.vue";
-
+//dummy import end
 import { pascalCase } from "change-case";
 
 
@@ -28,8 +36,10 @@ export default {
         NavigationDefaultComponent,
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
+        ActivitiesOneComponent,
         DestinationsDefaultComponent,
         DestinationsOneComponent,
+        DestinationsTwoComponent,
         FeatureSectionDefaultComponent,
         HeroDefaultComponent,
         PopularPackagesDefaultComponent,
@@ -145,7 +155,11 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >
+<<<<<<< Updated upstream
                         <section class="relative outline-option-wrapper ">
+=======
+                    <section class="relative outline-option-wrapper scroll-mt-12">
+>>>>>>> Stashed changes
                             <editor-selection
                                 v-if="userBlockLayout.block_type === 'content'"
                                 :block-layout-count="userBlockLayout.block_layout_count"
