@@ -26,6 +26,8 @@ import {
     HeroSecondComponent,
     HeroThirdComponent,
     TourPackagesProComponent,
+    TourPackagesOneComponent,
+    TourPackagesTwoComponent,
     pascalCase,
 } from '../Editor/helpers/builderBlockImporter';
 export default {
@@ -54,6 +56,8 @@ export default {
         HeroThirdComponent,
         TourPackagesProComponent,
         BlogOneComponent,
+        TourPackagesOneComponent,
+        TourPackagesTwoComponent,
     },
     methods: {
         getBlockComponent(blockCode) {
