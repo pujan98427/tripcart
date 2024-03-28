@@ -19,35 +19,38 @@ import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.v
 import ClientsAndPartnersDefaultComponent
     from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 
-        //dummy import 
+//dummy import
 import HeroSecondComponent from "../component/Blocks/Content/Hero/HeroSecond.vue";
 import HeroThirdComponent from "../component/Blocks/Content/Hero/HeroThird.vue";
 import TourPackagesProComponent from "../component/Blocks/Content/TourPackages/TourPackagesPro.vue";
-    //dummy import end
+import TopHeaderBlueComponent from "../component/Blocks/Header/TopHeaderBlue.vue";
+//dummy import end
+
 import { pascalCase } from "change-case";
 
-    export  {
-        TopHeaderDefaultComponent,
-        NavigationDefaultComponent,
-        FooterDefaultComponent,
-        ActivitiesDefaultComponent,
-        ActivitiesOneComponent,
-        DestinationsDefaultComponent,
-        DestinationsOneComponent,
-        DestinationsTwoComponent,
-        FeatureSectionDefaultComponent,
-        HeroDefaultComponent,
-        CallToActionDefaultComponent,
-        CallToActionOneComponent,
-        PopularPackagesDefaultComponent,
-        TourPackagesDefaultComponent,
-        TripGalleryDefaultComponent,
-        AboutDefaultComponent,
-        AboutOneComponent,
-        BlogDefaultComponent,
-        ClientsAndPartnersDefaultComponent,
-        HeroSecondComponent,
-        HeroThirdComponent,
-        TourPackagesProComponent,
-        pascalCase,
-    };
+export  {
+    TopHeaderDefaultComponent,
+    TopHeaderBlueComponent,
+    NavigationDefaultComponent,
+    FooterDefaultComponent,
+    ActivitiesDefaultComponent,
+    ActivitiesOneComponent,
+    DestinationsDefaultComponent,
+    DestinationsOneComponent,
+    DestinationsTwoComponent,
+    FeatureSectionDefaultComponent,
+    HeroDefaultComponent,
+    CallToActionDefaultComponent,
+    CallToActionOneComponent,
+    PopularPackagesDefaultComponent,
+    TourPackagesDefaultComponent,
+    TripGalleryDefaultComponent,
+    AboutDefaultComponent,
+    AboutOneComponent,
+    BlogDefaultComponent,
+    ClientsAndPartnersDefaultComponent,
+    HeroSecondComponent,
+    HeroThirdComponent,
+    TourPackagesProComponent,
+    pascalCase,
+};

@@ -59,6 +59,7 @@ function outsideClicked() {
 watch(selectedPageId, () => {
     if (builderStore.selectedPageId) {
         builderStore.fetchUserPageBlocks(builderStore.selectedPageId);
+        builderStore.setSelectedPageName();
     }
 });
 

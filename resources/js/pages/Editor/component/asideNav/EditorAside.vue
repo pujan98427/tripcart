@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from "vue";
 import {
     AddInsideCircleSvg,
     BodySvg,
@@ -18,44 +18,44 @@ import {
     HorizontalDotSvg,
     SettingSvg,
     UploadSvg
-} from '../../helpers/editorAsideSvgImporter';
-import { useBuilderStore } from '@/store/useBuilderStore.js';
-import Slider from '@vueform/slider';
-import '@vueform/slider/themes/default.css';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import CheckBox from '@/components/CheckBox.vue';
-import VSelect from 'vue-select';
-import 'vue-select/dist/vue-select.css';
-import EditorHeaderAside from './EditorHeaderAside.vue';
-import EditorContentAside from './EditorContentAside.vue';
-import EditorFooterAside from './EditorFooterAside.vue';
-import IconList from '@/components/IconList.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import { ColorPicker } from 'vue-color-kit';
-import 'vue-color-kit/dist/vue-color-kit.css';
+} from "../../helpers/editorAsideSvgImporter";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
+import Slider from "@vueform/slider";
+import "@vueform/slider/themes/default.css";
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import CheckBox from "@/components/CheckBox.vue";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import EditorHeaderAside from "./EditorHeaderAside.vue";
+import EditorContentAside from "./EditorContentAside.vue";
+import EditorFooterAside from "./EditorFooterAside.vue";
+import IconList from "@/components/IconList.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import { ColorPicker } from "vue-color-kit";
+import "vue-color-kit/dist/vue-color-kit.css";
 
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
 
 const defaultColors = [
-    '#96c7fd',
-    '#f3a8b3',
-    '#e0a3ec',
-    '#8ee2e7',
-    '#8be0b4',
-    '#cfde82',
-    '#eee28e',
-    '#f6c780',
-    '#ffa381',
-    '#dbb898',
-    '#de8282',
-    '#a97af4',
-    '#a68656',
-    '#4cb469',
-    '#c98496',
-    '#c7c7c7'
+    "#96c7fd",
+    "#f3a8b3",
+    "#e0a3ec",
+    "#8ee2e7",
+    "#8be0b4",
+    "#cfde82",
+    "#eee28e",
+    "#f6c780",
+    "#ffa381",
+    "#dbb898",
+    "#de8282",
+    "#a97af4",
+    "#a68656",
+    "#4cb469",
+    "#c98496",
+    "#c7c7c7"
 ];
 
 // const color = ref('#2A85FF')
@@ -69,14 +69,14 @@ function openSucker(isOpen) {
 }
 
 const handleToggle = (blockType) => {
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
     builderStore.blockType = blockType;
     builderStore.openPredefineBlock();
 };
 
 const expandDropdown = ref();
 
-const selectedOption = ref('layout');
+const selectedOption = ref("layout");
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
@@ -85,23 +85,23 @@ function handleTabChange(event) {
 
 let spacing = ref(20);
 const googleFonts = [
-    { value: 'Roboto', text: 'Roboto' },
-    { value: 'Open Sans', text: 'Open Sans' },
-    { value: 'Lato', text: 'Lato' },
-    { value: 'Montserrat', text: 'Montserrat' },
-    { value: 'Poppins', text: 'Poppins' },
-    { value: 'Nunito', text: 'Nunito' }
+    { value: "Roboto", text: "Roboto" },
+    { value: "Open Sans", text: "Open Sans" },
+    { value: "Lato", text: "Lato" },
+    { value: "Montserrat", text: "Montserrat" },
+    { value: "Poppins", text: "Poppins" },
+    { value: "Nunito", text: "Nunito" }
 ];
 const fontWeights = [
-    { value: 'normal', text: 'Normal' },
-    { value: 'bold', text: 'Bold' },
-    { value: 'lighter', text: 'Lighter' },
-    { value: 'bolder', text: 'Bolder' }
+    { value: "normal", text: "Normal" },
+    { value: "bold", text: "Bold" },
+    { value: "lighter", text: "Lighter" },
+    { value: "bolder", text: "Bolder" }
 ];
 const fontStyles = [
-    { value: 'normal', text: 'Normal' },
-    { value: 'italic', text: 'Italic' },
-    { value: 'oblique', text: 'Oblique' }
+    { value: "normal", text: "Normal" },
+    { value: "italic", text: "Italic" },
+    { value: "oblique", text: "Oblique" }
 ];
 
 function updateAgeRange(count: string): void {
@@ -118,24 +118,24 @@ onMounted(() => {
 
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
-    builderStore.settingTitle = '';
-    builderStore.settings = '';
+    builderStore.settingTitle = "";
+    builderStore.settings = "";
 };
 
 const emitAfterClickOutside = (event) => {
     if (
-        !event.target.closest('.selected-color') &&
-        !event.target.closest('.color-picker--wrapper')
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
     ) {
         showColorPicker.value = false;
     }
 };
 onMounted(() => {
-    window.addEventListener('click', emitAfterClickOutside, false);
+    window.addEventListener("click", emitAfterClickOutside, false);
 });
 
 onUnmounted(() => {
-    window.removeEventListener('click', emitAfterClickOutside, false);
+    window.removeEventListener("click", emitAfterClickOutside, false);
 });
 </script>
 
@@ -188,11 +188,12 @@ onUnmounted(() => {
                         <div class="px-6">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <span class="block flex-1" v-for="(option,index) in block.options" :key="index">
-                                    <input :id="index" class="hidden peer" :name="block.name" type="radio" :value="index" v-model="block.value"/>
+                                <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
+                                    <input :id="index" v-model="block.value" :name="block.name" :value="index"
+                                           class="hidden peer" type="radio" />
                                     <label
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        :for="index">
+                                        :for="index"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">
                                         {{ option.text }}
                                     </label>
                                 </span>
@@ -204,7 +205,7 @@ onUnmounted(() => {
                         <div class="px-6">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <Input placeholder="Enter text here" type="text" v-model="block.value" />
+                                <Input v-model="block.value" placeholder="Enter text here" type="text" />
                             </div>
                         </div>
                         <div class="border-b border-base-20 my-4"></div>
@@ -213,7 +214,7 @@ onUnmounted(() => {
                         <div class="px-6">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <textarea placeholder="Enter text here" v-model="block.value" cols="50"></textarea>
+                                <textarea v-model="block.value" cols="50" placeholder="Enter text here"></textarea>
                             </div>
                         </div>
                         <div class="border-b border-base-20 my-4"></div>
@@ -222,13 +223,14 @@ onUnmounted(() => {
                         <div class="px-6 mt-6 flex items-center justify-between">
                             <div class="inline-flex items-center gap-1">
                                 <span class="text-sm inline-block">{{ block.text }} </span>
-                                <span class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer">
+                                <span
+                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer">
                                     <HelpToolSvg />
-                                    <ToolTip class="max-w-[200px!important]">{{block.description}}</ToolTip>
+                                    <ToolTip class="max-w-[200px!important]">{{ block.description }}</ToolTip>
                                 </span>
                             </div>
                             <div class="">
-                                <SwitchToggle v-model="block.value"/>
+                                <SwitchToggle v-model="block.value" />
 
                             </div>
                         </div>
@@ -239,7 +241,8 @@ onUnmounted(() => {
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">
                         <span :class="expandDropdown ? 'bg-[#EFF1F5]' : ''"
-                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1" @click="showDropdown">
+                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1"
+                              @click="showDropdown">
                             <HorizontalDotSvg />
                         </span>
                         <transition enter-active-class="transition ease-out duration-100"
@@ -251,24 +254,27 @@ onUnmounted(() => {
                             <DropdownCard v-if="expandDropdown" :left="true" :pointedArrow="false"
                                           class="min-w-[180px] right-0" @outside="outsideClicked">
                                 <div class="mx-1.5 my-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="#">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="#">
                                         <span class="inline-block mr-3.5">
                                             <CopySvg />
                                         </span><span>Clone</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 my-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="change-password">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <EyeOffSvg />
                                         </span><span>Hide</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 mt-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="change-password">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <DeleteSvg />
                                         </span><span>Remove</span>
@@ -344,7 +350,8 @@ onUnmounted(() => {
                     <div class="relative">
                         <span
                             :style="`background-color: ${builderStore.color}`"
-                            class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30" @click="colorPicker">
+                            class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
+                            @click="colorPicker">
                         </span>
                         <div v-if="showColorPicker" class="color-picker--wrapper right-0">
                             <ColorPicker
@@ -370,8 +377,10 @@ onUnmounted(() => {
                         <div class="flex-1 flex gap-4 items-center mt-2.5">
                             <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                            <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                 @input="
+                            <div
+                                class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                contenteditable="true"
+                                @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -427,8 +436,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -442,8 +453,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -457,8 +470,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -472,8 +487,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -562,11 +579,12 @@ onUnmounted(() => {
                         <div class="px-6">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <span class="block flex-1" v-for="(option,index) in block.options" :key="index">
-                                    <input :id="index" class="hidden peer" :name="block.name" type="radio" :value="index" v-model="block.value"/>
+                                <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
+                                    <input :id="index" v-model="block.value" :name="block.name" :value="index"
+                                           class="hidden peer" type="radio" />
                                     <label
-                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                                        :for="index">
+                                        :for="index"
+                                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">
                                         {{ option.text }}
                                     </label>
                                 </span>
@@ -578,15 +596,16 @@ onUnmounted(() => {
                         <div class="px-6 mt-6 ">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
 
-                            <div class="" v-for="(option,index) in block.options" :key="index">
+                            <div v-for="(option,index) in block.options" :key="index" class="">
                                 <span class="text-sm inline-block"> {{ option.text }} </span>
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider :id="index" v-model="option.value" :tooltips="false"></Slider>
-                                    <div contenteditable="true" @input="
+                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                         @input="
                                         updateAgeRange(
                                             $event.target.textContent,
                                         )
-                                        " class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap">
+                                        ">
                                         {{ option.value }}
                                     </div>
                                 </div>
@@ -600,7 +619,8 @@ onUnmounted(() => {
                     <span class="font-semibold"> Hero Section </span>
                     <span class="text-base-100 pl-2 relative">
                         <span :class="expandDropdown ? 'bg-[#EFF1F5]' : ''"
-                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1" @click="showDropdown">
+                              class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1"
+                              @click="showDropdown">
                             <HorizontalDotSvg />
                         </span>
                         <transition enter-active-class="transition ease-out duration-100"
@@ -612,24 +632,27 @@ onUnmounted(() => {
                             <DropdownCard v-if="expandDropdown" :left="true" :pointedArrow="false"
                                           class="min-w-[180px] right-0" @outside="outsideClicked">
                                 <div class="mx-1.5 my-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="#">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="#">
                                         <span class="inline-block mr-3.5">
                                             <CopySvg />
                                         </span><span>Clone</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 my-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="change-password">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <EyeOffSvg />
                                         </span><span>Hide</span>
                                     </router-link>
                                 </div>
                                 <div class="mx-1.5 mt-1">
-                                    <router-link class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                                 to="change-password">
+                                    <router-link
+                                        class="px-2 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        to="change-password">
                                         <span class="inline-block mr-3.5">
                                             <DeleteSvg />
                                         </span><span>Remove</span>
@@ -699,8 +722,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             (
                 $event.target as HTMLDivElement
@@ -864,8 +889,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -880,8 +907,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -896,8 +925,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             $event.target.textContent,
         )
@@ -1018,8 +1049,10 @@ onUnmounted(() => {
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
                                     <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
 
-                                    <div class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                         @input="
+                                    <div
+                                        class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                        contenteditable="true"
+                                        @input="
         updateAgeRange(
             (
                 $event.target as HTMLDivElement
@@ -1037,7 +1070,7 @@ onUnmounted(() => {
         </div>
     </div>
     <div v-else class="">
-        <h2 class="text-xl px-6 py-4">Homepage</h2>
+        <h2 class="text-xl px-6 py-4"> {{ builderStore.selectedPageName }}</h2>
         <div class="border-b border-base-20"></div>
         <div class="pt-6">
             <EditorHeaderAside />
