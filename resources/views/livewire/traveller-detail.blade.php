@@ -13,6 +13,7 @@
                                 name="person[{{ $loop->index }}][honorific]" form="checkout-form" />
                         <option value=''>Title</option>
                         <option>Mr.</option>
+                        <option>Mrs.</option>
                         <option>Ms.</option>
                         </select>
                         <input placeholder="Full Name" type="text"
