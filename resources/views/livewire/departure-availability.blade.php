@@ -69,7 +69,6 @@
 <a
 class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all  bg-gradient-custom"
 href="{{ $date['booking'] }}"
-target="_blank"
 >
 Book Now
 </a>
