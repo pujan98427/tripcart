@@ -8,7 +8,7 @@
                     @endforeach
                 </select>
             @else
-                <option value="{{$this->item->title}}" class="text-base font-semibold mb-2 leading-[1.5]">{{$this->item->title}}</option>
+                <option value="{{$this->item}}" class="text-base font-semibold mb-2 leading-[1.5]">{{$this->item->title}}</option>
             @endif
             <p class="mt-2 text-base-90">{{ $this->item->description }}</p>
         </div>
