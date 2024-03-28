@@ -1,8 +1,12 @@
 
     {{--    Adult Type--}}
     <div class="flex items-center justify-between gap-x-6 gap-y-2 max-[575px]:flex-wrap ">
-            <span class="max-[575px]:order-1 ">No. of Travellers<span
-                        class="text-[rgb(var(--base-color-50))]"> ({{ $category->localization ?: $category->label }})</span></span>
+            <span class="max-[575px]:order-1 ">No. of Travellers
+                @if($showCategory)
+                <span
+                        class="text-[rgb(var(--base-color-50))]"> ({{ $category->localization ?: $category->label }})</span>
+                @endif
+            </span>
 
         <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">

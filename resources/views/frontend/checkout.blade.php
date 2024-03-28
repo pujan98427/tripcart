@@ -42,7 +42,7 @@
                                 class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
                             @foreach ($priceCategories as $category)
                                 <livewire:traveller-count :prices="$date->prices" :category="$category"
-                                                          :trip-prices="$trip->prices" :currency="$currency"/>
+                                                          :trip-prices="$trip->prices" :currency="$currency" :show-category="count($priceCategories) > 1"/>
                             @endforeach
                         </div>
                     </div>
