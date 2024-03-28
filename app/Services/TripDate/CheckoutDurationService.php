@@ -19,7 +19,7 @@ class CheckoutDurationService
     public static function generate(string $date, null|string|int $duration, string $durationType = 'day'): Collection
     {
         $date = Carbon::parse($date);
-        $startDate = $date->format('d M, Y');
+        $startDate = $date->format('d M, Y (D)');
 
         if (strtolower($durationType) === 'day') {
             $endDate = $date->addDays($duration ?? 0);
@@ -31,7 +31,7 @@ class CheckoutDurationService
 
         return collect([
             'start' => $startDate,
-            'end' => $endDate->format('d M, Y')
+            'end' => $endDate->format('d M, Y (D)')
         ]);
     }
 }
