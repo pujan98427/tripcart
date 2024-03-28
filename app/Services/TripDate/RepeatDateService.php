@@ -157,7 +157,8 @@ class RepeatDateService
         static::$datePrice = [
             'selling' => $sellingPrice,
             'crossed' => $crossedPrice,
-            'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null
+            'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
+            'discount_percentage' => ceil((($crossedPrice - $sellingPrice) / $crossedPrice) * 100),
         ];
 
         return new static;
