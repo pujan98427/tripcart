@@ -23,6 +23,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         pages:  ref([]),
         blocks:  ref([]),
         selectedPageId: ref(null),
+        selectedPageName: ref(null),
         userBlockType: ref("content"),
         color: "#FFFFFF",
         userBlockLayoutPosition: ref("top"),
@@ -87,6 +88,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                     if( this.pages.length > 0){
                         this.setSelectedPageId(this.pages[0].id);
                         this.fetchUserPageBlocks(this.pages[0].id);
+                        this.selectedPageName = this.pages[0].name;
                     }
                 })
                 .catch((error) => {
@@ -183,6 +185,15 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, duplicateUserBlockLayout);
 
             toast.success(duplicateUserBlockLayout.block_name + " block copied successfully");
+        },
+        setSelectedPageName() {
+            const selectedPage = this.pages.find(page => {
+                if(page.id === this.selectedPageId){
+                    return page;
+                }
+            });
+
+            this.selectedPageName =  selectedPage.name;
         }
     },
 });

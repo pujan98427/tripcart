@@ -1,8 +1,9 @@
-<!-- This script tag is used withour 'setup' attribute to import Svg components. -->
+<!-- This script tag is used without 'setup' attribute to import components. -->
 <!--This code block will not work in script with 'setup' attribute below this code.-->
 <script lang="ts">
 import {
     TopHeaderDefaultComponent,
+    TopHeaderBlueComponent,
     NavigationDefaultComponent,
     FooterDefaultComponent,
     ActivitiesDefaultComponent,
@@ -24,13 +25,14 @@ import {
     HeroSecondComponent,
     HeroThirdComponent,
     TourPackagesProComponent,
-    pascalCase,
-} from '../Editor/helpers/builderBlockImporter';
+    pascalCase
+} from "../Editor/helpers/builderBlockImporter";
 
 
 export default {
     components: {
         TopHeaderDefaultComponent,
+        TopHeaderBlueComponent,
         NavigationDefaultComponent,
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
@@ -156,9 +158,9 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >
-                    <section class="relative outline-option-wrapper scroll-mt-12">
+                        <section class="relative outline-option-wrapper scroll-mt-12">
                             <editor-selection
-                                v-if="userBlockLayout.block_type === 'content'"
+                                v-if="userBlockLayout.block_type !== 'footer'"
                                 :block-layout-count="userBlockLayout.block_layout_count"
                                 :index="index"
                                 :user-block-id="userBlockLayout.id"

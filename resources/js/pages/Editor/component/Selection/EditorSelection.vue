@@ -89,7 +89,8 @@ const changeBlockLayout = (position: "next" | "previous") => {
         >
 
 
-        <span class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
+        <span v-if="props.userBlockType === 'content'"
+              class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
         ><button
             class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
             @click="handleToggle('top')"
@@ -98,7 +99,8 @@ const changeBlockLayout = (position: "next" | "previous") => {
             </button>
         </span>
 
-            <span class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
+            <span v-if="props.userBlockType === 'content'"
+                  class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
             ><button
                 class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
                 @click="handleToggle('bottom')"
@@ -113,7 +115,7 @@ const changeBlockLayout = (position: "next" | "previous") => {
                 >
                     <li class="inline-flex">
                         <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80 rotate-180"
-                            
+
                         >
                             <ChevronRightDoubleSvg @click="changeBlockLayout('previous')" />
                         </button>
@@ -130,7 +132,9 @@ const changeBlockLayout = (position: "next" | "previous") => {
                     </li>
                 </ul>
             </div>
-            <div class="absolute top-0 right-0 z-[1]">
+            <div v-if="props.userBlockType === 'content'"
+                 class="absolute top-0 right-0 z-[1]"
+            >
                 <ul class="flex">
                     <li
                         class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center"
