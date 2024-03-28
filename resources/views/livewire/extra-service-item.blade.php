@@ -1,11 +1,15 @@
 <div>
     <div class="flex items-center gap-y-4 gap-x-8 md:gap-x-16 justify-between md:flex-nowrap flex-wrap">
         <div class="space-y-2 flex-[0_1_300px]">
-            <select class="sass-ui text-sm border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl" wire:change="selectedItems($event.target.value)">
-                @foreach($extra_service_items as $item)
-                <option value="{{$item}}">{{$item->title}}</option>
-                @endforeach
-            </select>
+            @if(count($extra_service_items) > 1)
+                <select class="sass-ui text-sm border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl" wire:change="selectedItems($event.target.value)">
+                    @foreach($extra_service_items as $item)
+                    <option value="{{$item}}">{{$item->title}}</option>
+                    @endforeach
+                </select>
+            @else
+                <option value="{{$this->item->title}}" class="text-base font-semibold mb-2 leading-[1.5]">{{$this->item->title}}</option>
+            @endif
             <p class="mt-2 text-base-90">{{ $this->item->description }}</p>
         </div>
         <div class="space-y-2 flex-[0_1_100px]">
