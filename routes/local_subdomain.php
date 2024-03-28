@@ -2,9 +2,9 @@
 
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
+use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\TripFrontController;
-use App\Http\Controllers\Organization\HomeController;
 use App\Http\Middleware\SubdomainValidation;
 use App\Livewire\Search;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +16,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::prefix('local/{account}')->group(function () {
-    Route::get('/', [HomeController::class, 'index'])->name('agency.home');
+    Route::get('/', [PageController::class, 'index'])->name('agency.home');
+    Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+
     Route::get('search', Search::class);
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');

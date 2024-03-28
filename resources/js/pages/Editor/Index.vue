@@ -1,3 +1,5 @@
+<!-- This script tag is used withour 'setup' attribute to import Svg components. -->
+<!--This code block will not work in script with 'setup' attribute below this code.-->
 <script lang="ts">
 import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefault.vue";
 import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
@@ -52,6 +54,7 @@ export default {
     }
 };
 </script>
+
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";

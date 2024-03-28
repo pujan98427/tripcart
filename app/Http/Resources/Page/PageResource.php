@@ -15,11 +15,13 @@ class PageResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user = auth()->user();
         return [
             'id' => $this->id,
             'name' => $this->name,
             'identifier' => $this->identifier,
-            'layouts' => PageLayoutResource::collection($this->layouts)
+            'layouts' => PageLayoutResource::collection($this->layouts),
+            'preview_url' => route('agency.' . $this->identifier->value, ['account' => $user->agency->domain])
         ];
     }
 }

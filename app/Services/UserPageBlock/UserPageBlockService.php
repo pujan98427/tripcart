@@ -7,7 +7,6 @@ namespace App\Services\UserPageBlock;
 use App\ComponentBuilder\ComponentBuilder;
 use App\ComponentBuilder\ComponentBuilderFactory;
 use App\Enums\PageType;
-use App\Exceptions\ClassNotFoundException;
 use App\Models\Page;
 use App\Models\UserPageBlock;
 use App\Repositories\PageLayoutRepository;
@@ -55,9 +54,6 @@ class UserPageBlockService
         return $page->userPageBlocks;
     }
 
-    /**
-     * @throws ClassNotFoundException
-     */
     public function renderPage(PageType $pageType, $userId)
     {
         $page = $this->pageRepository->findPageByIdentifier($pageType);
@@ -89,6 +85,7 @@ class UserPageBlockService
     private function createInitialPageBlocks(int $userId, Page $page): Collection
     {
         $pageLayout = $this->pageLayoutRepository->getFirstLayout($page->id);
+
         $pageLayout->userPageLayouts()->updateOrCreate(
             [
                 'user_id' => $userId,
@@ -114,9 +111,6 @@ class UserPageBlockService
         return $page->userPageBlocks;
     }
 
-    /**
-     * @throws ClassNotFoundException
-     */
     private function getComponentBuilder(string $componentType, int $userId): ComponentBuilder|null
     {
         return ComponentBuilderFactory::build($componentType, $userId);

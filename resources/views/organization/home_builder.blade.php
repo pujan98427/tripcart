@@ -36,5 +36,5 @@
 @section('content')
     @livewire('header', ['navigations' => $navigations])
     {!! $renderedHtmlComponents !!}
-    <h3>This will be your subdomain : <b>{{ $domain }}</b></h3>
+    {{--    <h3>This will be your subdomain : <b>{{ $domain }}</b></h3>--}}
 @endsection

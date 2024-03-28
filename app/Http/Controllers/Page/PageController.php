@@ -18,6 +18,8 @@ class PageController extends Controller
 
     public function index(): JsonResponse
     {
-        return ApiResponse::success(PageResource::collection($this->pageService->getPagesWithLayouts())->resolve());
+        return ApiResponse::success(
+            PageResource::collection($this->pageService->getPagesWithLayouts())->resolve()
+        );
     }
 }

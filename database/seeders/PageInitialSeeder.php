@@ -31,6 +31,7 @@ class PageInitialSeeder extends Seeder
             BlockSeeder::class,
             BlockLayoutSeeder::class,
             BlockLayoutPageLayoutSeeder::class,
+            BlogDefaultPageLayoutSeeder::class
         ]);
     }
 }
