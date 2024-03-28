@@ -45,7 +45,7 @@
                                 Base Price
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travelers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}</span>
+                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}</span>
                                     @endif
                                 @endforeach
                             </p>
