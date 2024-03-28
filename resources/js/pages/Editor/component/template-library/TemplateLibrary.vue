@@ -203,9 +203,8 @@ function setSelectedBlockId(blockId) {
                                             <div
                                                 class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
-                                            <div class="z-0 absolute top-0 left-0 right-0 bottom-0 backdrop-blur bg-white/80"></div>
                                                 <div
-                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 relative"
+                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
                                                 >
                                                 <div class="text-center text-sm font-semibold"> {{ blockLayout.name }}</div>
                                                     <Button
