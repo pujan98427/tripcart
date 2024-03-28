@@ -510,7 +510,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </table>
             </div>
             <div class="border-t border-base-20 my-6"></div>
-            <Button classes="py-[7px] px-6" type="submit">Save</Button>
+            <Button classes="py-[7px] px-6" type="submit">Save & Continue</Button>
         </form>
 
         <!--        Create Extra Service Modal   -->
