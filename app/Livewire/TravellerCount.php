@@ -17,12 +17,14 @@ class TravellerCount extends Component
     public $tripPrices = [];
 
     public $groupDiscounts = [];
+    public $currency = '';
 
-    public function mount($category, $prices, $tripPrices): void
+    public function mount($category, $prices, $tripPrices, $currency): void
     {
         $this->category = $category;
         $this->prices = $prices;
         $this->tripPrices = $tripPrices;
+        $this->currency = $currency;
         $this->obtainGroupDiscounts();
     }
 

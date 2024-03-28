@@ -9,8 +9,6 @@
                 <button class="font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-sm">
                     @if(count($groupDiscounts) > 0)
                         Group Discount
-                    @else
-                        Group Discount Not Available
                     @endif
                 </button>
                 @if(count($groupDiscounts) > 0)
@@ -31,7 +29,7 @@
                                         <span class="text-base-90 inline-block ">{{ $discount->min_person }} - {{ $discount->max_person ?: 'Unlimited' }} Pax</span>
                                         <span
                                                 class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                        <span class="text-base-90">US${{ $discount->price }}</span>
+                                        <span class="text-base-90">{{$currency}}{{ $discount->price }}</span>
                                     </div>
                                 @endforeach
                             </div>
