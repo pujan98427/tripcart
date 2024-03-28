@@ -79,7 +79,7 @@ const changeBlockLayout = (position: "next" | "previous") => {
             class="outline-option hidden group-focus-visible:block group-hover:block group-focus-within:block group-target:block absolute top-0 left-0 right-0 bottom-0 after:content-[''] after:absolute after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]"
         >
         <span
-            class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white rounded-br absolute -top-[33px]"
+            class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white  absolute -top-[33px]"
         >
             <slot> Default Section </slot>
         </span>

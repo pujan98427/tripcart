@@ -16,6 +16,7 @@ import TripGalleryDefaultComponent from "../component/Blocks/Content/Gallery/Tri
 import AboutDefaultComponent from "../component/Blocks/Content/About/AboutDefault.vue";
 import AboutOneComponent from "../component/Blocks/Content/About/AboutOne.vue";
 import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.vue";
+import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
 import ClientsAndPartnersDefaultComponent
     from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 
@@ -48,6 +49,7 @@ export  {
     AboutDefaultComponent,
     AboutOneComponent,
     BlogDefaultComponent,
+    BlogOneComponent,
     ClientsAndPartnersDefaultComponent,
     HeroSecondComponent,
     HeroThirdComponent,

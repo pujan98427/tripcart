@@ -27,13 +27,20 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 v-for="item in 6"
                 class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
             >
-                <figure>
+                <figure class="relative">
                     <img
                         alt=""
                         class="rounded-t-2xl"
                         src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
                         srcset=""
                     />
+                    <div class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2
+                        before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent   before:absolute before:-z-[0] before:content-['']  before:border-[5px] before:border-[#B1492A]
+                            after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
+                        ">
+                            <span class="bg-[#FF754C] text-center absolute text-xs font-bold  -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-2.5 py-1.5
+                            ">20% OFF</span>
+                        </div>
                 </figure>
                 <div class="px-6 pt-4 pb-8">
                     <div class="text-base-80 inline-flex items-center">

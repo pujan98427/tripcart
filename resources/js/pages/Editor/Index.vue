@@ -21,14 +21,13 @@ import {
     AboutDefaultComponent,
     AboutOneComponent,
     BlogDefaultComponent,
+    BlogOneComponent,
     ClientsAndPartnersDefaultComponent,
     HeroSecondComponent,
     HeroThirdComponent,
     TourPackagesProComponent,
-    pascalCase
-} from "../Editor/helpers/builderBlockImporter";
-
-
+    pascalCase,
+} from '../Editor/helpers/builderBlockImporter';
 export default {
     components: {
         TopHeaderDefaultComponent,
@@ -53,7 +52,8 @@ export default {
         ClientsAndPartnersDefaultComponent,
         HeroSecondComponent,
         HeroThirdComponent,
-        TourPackagesProComponent
+        TourPackagesProComponent,
+        BlogOneComponent,
     },
     methods: {
         getBlockComponent(blockCode) {
