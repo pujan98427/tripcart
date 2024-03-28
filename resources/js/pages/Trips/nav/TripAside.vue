@@ -61,7 +61,7 @@ const asideMenus = [
         event: 'DateSetting',
     },
     {
-        name: 'Extra Services',
+        name: 'Add-ons',
         icon: ShieldPlusSvg,
         event: 'ExtraService',
     },

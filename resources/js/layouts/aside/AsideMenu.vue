@@ -85,7 +85,7 @@ const model = shallowRef([
                         to: "/trip/settings/price-categories",
                     },
                     {
-                        label: "Extra Services",
+                        label: "Add-ons",
                         icon: false,
                         to: "/trip/settings/extra-services/index",
                     },

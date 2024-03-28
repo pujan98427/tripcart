@@ -137,11 +137,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="createExtraService">
                         <h2 class="text-xl text-base-90">
-                            Add New Extra Services
+                            Add New Add-ons
                         </h2>
                         <subdued>
-                            Add one or more of this extra service. Traveller
-                            will be able to selecct one of the option.
+                            Add one or more of this add-on. Traveller
+                            will be able to select one of the option.
                         </subdued>
                         <div class="border-t border-base-20 mt-4 mb-10"></div>
                         <input

@@ -128,6 +128,7 @@ const createTripInfo = (): void => {
         });
 };
 const globalInfos = ref([
+    "duration",
     "age-range",
     "destination",
     "group-size",
@@ -150,6 +151,7 @@ const globalInfos = ref([
                     class="flex flex-col md:flex-row gap-4 w-full"
                     v-for="(info, index) in infos"
                     :key="index"
+                    :class="globalInfos.indexOf(info.slug) !== -1 ? 'hidden' : ''"
                 >
                     <div
                         class="basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5"
@@ -172,13 +174,6 @@ const globalInfos = ref([
                             type="text"
                             placeholder="Write you text..."
                             class="w-full"
-                        />
-                        <input
-                            v-else
-                            type="text"
-                            disabled
-                            placeholder="Write you text..."
-                            class="rounded shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40 py-2.5 px-4"
                         />
                         <ValidationError
                             :errors="errorMessage(index, 'value')"

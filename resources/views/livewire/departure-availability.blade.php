@@ -1,12 +1,12 @@
 <div class="">
     <h2 class="text-5xl ">Booking</h2>
-    <p>Select a Departure Month</p>
+    <p class="mt-3">Select a Departure Month</p>
     <div class="mt-8">
         @if(count($dates['selectors']) > 1)
-            <div class="lg:flex items-center flex-wrap gap-4 hidden">
+            <div class="lg:grid grid-cols-6 gap-4 hidden">
                 @foreach ($dates['selectors'] as $index => $item)
                     <button wire:click="toggleHandler({{ $index }})"
-                            class="{{ $item['current'] ? 'bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]' : 'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]' }} 'inline-flex items-center border rounded-lg px-5 py-3 text-sm font-medium'"
+                            class="{{ $item['current'] ? 'bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]' : 'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]' }} 'inline-flex items-center border rounded-lg p-3 text-sm font-medium'"
                             aria-current="{{ $item['current'] ? 'page' : '' }}">{{ $item['label'] }}
                     </button>
                 @endforeach
@@ -24,8 +24,7 @@
                 {{--@if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
                                         <span
-                                                class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-[rgb(var(--primary-color-100))] rounded-2xl capitalize bg-primary-10">Get
-                                            Instant Confirmation</span>
+                                                class="absolute  -top-2.5 inline-block text-xs font-medium px-3 py-0.5 text-[rgb(var(--primary-color-100))] rounded-2xl capitalize bg-primary-10">Group Discount Available</span>
                     @if($date['price']['discount'])
                         <span
                                 class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]">{{$currency}}{{ $date['price']['discount'] }}

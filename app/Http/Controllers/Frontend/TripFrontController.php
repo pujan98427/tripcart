@@ -54,8 +54,8 @@ class TripFrontController extends Controller
                         'label' => $seo->homepage_label ?: 'Home'
                     ],
                     [
-                        'url' => $home_page_url . '/' . $seo->trip ?? 'trip',
-                        'label' => 'Tours'
+                        'url' => $home_page_url . '/' . $seo->trip . '/' ?? 'trip',
+                        'label' => 'Tour'
                     ],
                     [
                         'url' => null,
@@ -154,6 +154,9 @@ class TripFrontController extends Controller
     private function getTripInfo($type, $trip)
     {
         switch ($type) {
+            case 'Duration':
+                return $trip->duration_value_day . ' ' . $trip->duration_type . ($trip->duration_value_day > 1 ? 's' : '');
+                break;
             case 'Age Range':
                 return $trip->age_range;
                 break;

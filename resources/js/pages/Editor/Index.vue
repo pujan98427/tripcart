@@ -1,27 +1,31 @@
 <!-- This script tag is used withour 'setup' attribute to import Svg components. -->
 <!--This code block will not work in script with 'setup' attribute below this code.-->
 <script lang="ts">
-import TopHeaderDefaultComponent from "./component/Blocks/Header/TopHeaderDefault.vue";
-import NavigationDefaultComponent from "./component/Blocks/Header/NavigationDefault.vue";
-import FooterDefaultComponent from "./component/Blocks/Footer/FooterDefault.vue";
-import ActivitiesDefaultComponent from "./component/Blocks/Content/Activities/ActivitiesDefault.vue";
-import DestinationsDefaultComponent from "./component/Blocks/Content/Destinations/DestinationsDefault.vue";
-import DestinationsOneComponent from "./component/Blocks/Content/Destinations/DestinationsOne.vue";
-import FeatureSectionDefaultComponent from "./component/Blocks/Content/FeaturesSection/FeatureSectionDefault.vue";
-import HeroDefaultComponent from "./component/Blocks/Content/Hero/HeroDefault.vue";
-import PopularPackagesDefaultComponent from "./component/Blocks/Content/PopularPackages/PopularPackagesDefault.vue";
-import TourPackagesDefaultComponent from "./component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
-import TripGalleryDefaultComponent from "./component/Blocks/Content/Gallery/TripGalleryDefault.vue";
-import AboutDefaultComponent from "./component/Blocks/Content/About/AboutDefault.vue";
-import AboutOneComponent from "./component/Blocks/Content/About/AboutOne.vue";
-import BlogDefaultComponent from "./component/Blocks/Content/Blog/BlogDefault.vue";
-import ClientsAndPartnersDefaultComponent
-    from "./component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
-import HeroSecondComponent from "./component/Blocks/Content/Hero/HeroSecond.vue";
-import HeroThirdComponent from "./component/Blocks/Content/Hero/HeroThird.vue";
-import TourPackagesProComponent from "./component/Blocks/Content/TourPackages/TourPackagesPro.vue";
-
-import { pascalCase } from "change-case";
+import {
+    TopHeaderDefaultComponent,
+    NavigationDefaultComponent,
+    FooterDefaultComponent,
+    ActivitiesDefaultComponent,
+    ActivitiesOneComponent,
+    DestinationsDefaultComponent,
+    DestinationsOneComponent,
+    DestinationsTwoComponent,
+    FeatureSectionDefaultComponent,
+    HeroDefaultComponent,
+    CallToActionDefaultComponent,
+    CallToActionOneComponent,
+    PopularPackagesDefaultComponent,
+    TourPackagesDefaultComponent,
+    TripGalleryDefaultComponent,
+    AboutDefaultComponent,
+    AboutOneComponent,
+    BlogDefaultComponent,
+    ClientsAndPartnersDefaultComponent,
+    HeroSecondComponent,
+    HeroThirdComponent,
+    TourPackagesProComponent,
+    pascalCase,
+} from '../Editor/helpers/builderBlockImporter';
 
 
 export default {
@@ -30,10 +34,14 @@ export default {
         NavigationDefaultComponent,
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
+        ActivitiesOneComponent,
         DestinationsDefaultComponent,
         DestinationsOneComponent,
+        DestinationsTwoComponent,
         FeatureSectionDefaultComponent,
         HeroDefaultComponent,
+        CallToActionDefaultComponent,
+        CallToActionOneComponent,
         PopularPackagesDefaultComponent,
         TourPackagesDefaultComponent,
         TripGalleryDefaultComponent,
@@ -148,7 +156,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >
-                        <section class="relative outline-option-wrapper ">
+                    <section class="relative outline-option-wrapper scroll-mt-12">
                             <editor-selection
                                 v-if="userBlockLayout.block_type === 'content'"
                                 :block-layout-count="userBlockLayout.block_layout_count"

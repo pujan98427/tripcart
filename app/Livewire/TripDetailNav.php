@@ -27,12 +27,12 @@ class TripDetailNav extends Component
             'id' => 'availability',
         ],
         [
-            'name' => 'FAQs',
-            'id' => 'faq',
-        ],
-        [
             'name' => 'Map',
             'id' => 'map',
+        ],
+        [
+            'name' => 'FAQs',
+            'id' => 'faq',
         ],
         [
             'name' => 'Reviews',

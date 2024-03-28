@@ -112,7 +112,9 @@ const changeBlockLayout = (position: "next" | "previous") => {
                     class="h-9 px-4 py-1 text-white bg-alert-yellow rounded-b-lg flex items-center gap-3"
                 >
                     <li class="inline-flex">
-                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80 rotate-180">
+                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80 rotate-180"
+                            
+                        >
                             <ChevronRightDoubleSvg @click="changeBlockLayout('previous')" />
                         </button>
                     </li>

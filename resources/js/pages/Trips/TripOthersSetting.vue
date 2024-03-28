@@ -62,7 +62,7 @@ const updateOtherInfo = () => {
 
 
         <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
-            Save & Continue
+            Save
         </Button>
     </div>
 </template>
