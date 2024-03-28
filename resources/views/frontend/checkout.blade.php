@@ -90,8 +90,7 @@
                                           fill="currentcolor" />
                                 </svg>
                             </span>
-                            <span>This is a secure and SSL encrypted payment via Stripe. Your credit card details are
-                                safe!</span>
+                            <span>This is a secure and SSL-encrypted payment. Your credit card details are safe.</span>
                         </div>
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
@@ -169,9 +168,7 @@
                                                    value="1"><label for="1-0-0"
                                                                     class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label></span><label
                                                 for="1-0-0"
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">I
-                                            accept the terms of use and data policy and the tour's terms &
-                                            conditions.</label>
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">I accept Terms & Conditions and Privacy Policy.</label>
                                     </div>
 
                                 </div>
