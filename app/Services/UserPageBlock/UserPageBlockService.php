@@ -7,6 +7,8 @@ namespace App\Services\UserPageBlock;
 use App\ComponentBuilder\ComponentBuilder;
 use App\ComponentBuilder\ComponentBuilderFactory;
 use App\Enums\PageType;
+use App\Models\Block;
+use App\Models\BlockLayout;
 use App\Models\Page;
 use App\Models\UserPageBlock;
 use App\Repositories\PageLayoutRepository;
@@ -39,7 +41,6 @@ class UserPageBlockService
         $userId = auth()->id();
         $userBlockLayouts = [];
         foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
-            \Log::info($blockLayout);
             $userBlockLayouts[] = [
                 'user_id' => $userId,
                 'page_id' => $page->id,
@@ -98,11 +99,16 @@ class UserPageBlockService
             $blockLayoutIds = $pageLayout->blockLayouts->pluck('id');
             $userPageBlocksData = [];
             foreach ($blockLayoutIds as $index => $blockLayoutId) {
+                $block_layout = BlockLayout::whereId($blockLayoutId)->first();
+                $block = $block_layout?$block_layout->block:null;
+                $layout_settings = $block->layout_settings? json_decode($block->layout_settings): null;
+                $style_settings = $block->style_settings?json_decode($block->style_settings):null;
                 $userPageBlocksData[] = [
                     'user_id' => $userId,
                     'page_id' => $page->id,
                     'block_layout_id' => $blockLayoutId,
-                    'order' => $index + 1
+                    'order' => $index + 1,
+                    'settings' => $block?json_encode([['layout_settings'=>$layout_settings],['style_settings'=>$style_settings]]):null,
                 ];
             }
 
