@@ -99,7 +99,81 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Popular Packages',
                 'type' => 'content',
-                'identifier' => 'popular_packages'
+                'identifier' => 'popular_packages',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null
+                        ],
+                        [
+                            "type"=>"slider",
+                            "name"=>"trips_filter",
+                            "text" => "Trips Filter",
+                            "value"=>null,
+                            "default"=>6,
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"no_of_trips",
+                            "text" => "No of Trips",
+                            "value"=>null,
+                            "options"=>[
+                                "based_on_discount",
+                                "custom"
+                            ],
+                            "trips_id"=>null,
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_url",
+                            "text" => "Button URL", 
+                            "value" => null
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Button Type",
+                            "name" => "button_type",
+                            "value" => null,
+                            "options" => [
+                                "filled" => ["text" => "Filled", "value" => null],
+                                "ghost" => ["text" => "Ghost", "value" => null],
+                            ]
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Background Color",
+                            "name"=>"background_color",
+                            "value"=>null,
+                            "default"=>"#ffffff",
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Discount Batch",
+                            "name"=>"discount_batch",
+                            "value"=>null,
+                            "default"=>"#ffffff",
+                        ]
+                    ]
+                )
             ],
             [
                 'name' => 'Tour Packages',
