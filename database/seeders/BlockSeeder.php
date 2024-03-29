@@ -14,15 +14,11 @@ class BlockSeeder extends Seeder
     {
         $blocks = [
             [
-                'name' => 'Top Header',
+                'name' => 'Header',
                 'type' => 'header',
-                'identifier' => 'top_header'
+                'identifier' => 'header'
             ],
-            [
-                'name' => 'Navigation',
-                'type' => 'header',
-                'identifier' => 'navigation'
-            ],
+            
             [
                 'name' => 'Footer',
                 'type' => 'footer',

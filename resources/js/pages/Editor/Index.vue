@@ -4,7 +4,8 @@
 import {
     TopHeaderDefaultComponent,
     TopHeaderBlueComponent,
-    NavigationDefaultComponent,
+    HeaderDefaultComponent,
+    HeaderOneComponent,
     FooterDefaultComponent,
     ActivitiesDefaultComponent,
     ActivitiesOneComponent,
@@ -32,9 +33,8 @@ import {
 } from '../Editor/helpers/builderBlockImporter';
 export default {
     components: {
-        TopHeaderDefaultComponent,
-        TopHeaderBlueComponent,
-        NavigationDefaultComponent,
+        HeaderOneComponent,
+        HeaderDefaultComponent,
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
         ActivitiesOneComponent,
