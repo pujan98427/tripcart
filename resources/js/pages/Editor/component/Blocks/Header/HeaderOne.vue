@@ -149,7 +149,7 @@ const getNavigationLists = () => {
                             </a>
                         </div>
                         <a
-                            class="inline-block group w-full text-white font-medium transition-all bg-gradient-custom py-3.5 px-6"
+                            class="inline-block group w-full text-white font-medium transition-all bg-gradient-custom py-3.5 px-6 rounded-lg"
                             href=""
                         >
                             Departure Calendar
@@ -166,144 +166,125 @@ const getNavigationLists = () => {
                 </div>
             </div>
         </div>
-        <div class="container-1320 mx-auto">
-            <nav
-                aria-label="Global"
-                class="flex items-center justify-between py-4"
-            >
-                <div class="flex lg:flex-1">
-                    <div class="">
-                        <h1 class="text-5xl">
-                            <a class="inline-block" href="#">
-                                <img
-                                    alt="Travel SaaS Logo"
-                                    class="mx-auto w-full"
-                                    height="56"
-                                    src="/images/TravelSassLogoMain.svg"
-                                    width="246"
-                                />
-                            </a>
-                        </h1>
+        <div class="border-t border-[rgb(var(--base-color-30))] py-6">
+            <div class="container-1320 mx-auto">
+                <nav
+                    aria-label="Global"
+                    class="flex items-center justify-center "
+                >
+                 
+                    <div class="flex lg:hidden">
+                        <button
+                            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
+                            type="button"
+                        >
+                            <span class="sr-only">Open main menu</span>
+                            <Bars3IconSvgVue />
+                        </button>
                     </div>
-                </div>
-                <div class="flex lg:hidden">
-                    <button
-                        class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
-                        type="button"
-                    >
-                        <span class="sr-only">Open main menu</span>
-                        <Bars3IconSvgVue />
-                    </button>
-                </div>
-                <div class="hidden lg:flex lg:items-center lg:gap-x-8">
-                    <div class="lg:flex lg:gap-x-8">
-                        <ul class="lg:flex lg:gap-x-8 desktop-menu">
-                            <li
-                                v-for="(navigation, index) in navigations"
-                                :key="index"
-                                :class="
-                                    'relative group' +
-                                    (navigation.links &&
-                                    navigation.links.length > 0
-                                        ? ' has-children'
-                                        : '')
-                                "
-                            >
-                                <a
-                                    v-if="
-                                        navigation.links &&
-                                        navigation.links.length < 1
+                    <div class="hidden lg:flex lg:items-center  lg:gap-x-8">
+                        <div class="lg:flex lg:gap-x-8">
+                            <ul class="lg:flex lg:gap-x-14 desktop-menu">
+                                <li
+                                    v-for="(navigation, index) in navigations"
+                                    :key="index"
+                                    :class="
+                                        'relative group' +
+                                        (navigation.links &&
+                                        navigation.links.length > 0
+                                            ? ' has-children'
+                                            : '')
                                     "
-                                    :href="navigation.link"
-                                    class="group-hover:text-primary-100 hover:text-primary-100"
-                                    >{{ navigation.label }}</a
                                 >
-                                <span
-                                    v-else
-                                    class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
-                                >
-                                    {{ navigation.label }}
-                                    <span
-                                        class="inline-block rotate-180 text-base-90 group-hover:text-primary-100"
-                                    >
-                                        <ChevronDownSvgVue />
-                                    </span>
-                                </span>
-                                <ul
-                                    class="sub-menu opacity-0 rounded-lg invisible absolute top-full left-0 z-10 bg-white shadow-8 min-w-[230px]"
-                                >
-                                    <li
-                                        v-for="(
-                                            secondLevel, levelindex
-                                        ) in navigation.links"
-                                        :key="levelindex"
-                                        :class="
-                                            secondLevel.links &&
-                                            secondLevel.links.length > 0
-                                                ? ' has-children'
-                                                : ''
+                                    <a
+                                        v-if="
+                                            navigation.links &&
+                                            navigation.links.length < 1
                                         "
-                                        class="relative group"
+                                        :href="navigation.link"
+                                        class="group-hover:text-primary-100 hover:text-primary-100"
+                                        >{{ navigation.label }}</a
                                     >
-                                        <template
-                                            v-if="
+                                    <span
+                                        v-else
+                                        class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
+                                    >
+                                        {{ navigation.label }}
+                                        <span
+                                            class="inline-block rotate-180 text-base-90 group-hover:text-primary-100"
+                                        >
+                                            <ChevronDownSvgVue />
+                                        </span>
+                                    </span>
+                                    <ul
+                                        class="sub-menu opacity-0 rounded-lg invisible absolute top-full left-0 z-10 bg-white shadow-8 min-w-[230px]"
+                                    >
+                                        <li
+                                            v-for="(
+                                                secondLevel, levelindex
+                                            ) in navigation.links"
+                                            :key="levelindex"
+                                            :class="
                                                 secondLevel.links &&
                                                 secondLevel.links.length > 0
+                                                    ? ' has-children'
+                                                    : ''
                                             "
+                                            class="relative group"
                                         >
-                                            <a
-                                                :href="secondLevel.link"
-                                                class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
+                                            <template
+                                                v-if="
+                                                    secondLevel.links &&
+                                                    secondLevel.links.length > 0
+                                                "
                                             >
-                                                {{ secondLevel.label }}
-                                                <span
-                                                    class="inline-block rotate-90 text-base-90"
+                                                <a
+                                                    :href="secondLevel.link"
+                                                    class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
                                                 >
-                                                    <ChevronDownSvgVue />
-                                                </span>
-                                            </a>
-                                            <ul
-                                                class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
-                                            >
-                                                <li
-                                                    v-for="(
-                                                        thirdLevel, thirdindex
-                                                    ) in secondLevel['links']"
-                                                    :key="thirdindex"
-                                                    class="relative group"
-                                                >
-                                                    <a
-                                                        :href="thirdLevel.link"
-                                                        class="px-3.5 py-2 block hover:text-primary-100"
-                                                        >{{
-                                                            thirdLevel.label
-                                                        }}</a
+                                                    {{ secondLevel.label }}
+                                                    <span
+                                                        class="inline-block rotate-90 text-base-90"
                                                     >
-                                                </li>
-                                            </ul>
-                                        </template>
-                                        <a
-                                            v-else
-                                            :href="secondLevel.link"
-                                            class="px-3.5 py-2 block hover:text-primary-100"
-                                            >{{ secondLevel.label }}</a
-                                        >
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
+                                                        <ChevronDownSvgVue />
+                                                    </span>
+                                                </a>
+                                                <ul
+                                                    class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
+                                                >
+                                                    <li
+                                                        v-for="(
+                                                            thirdLevel, thirdindex
+                                                        ) in secondLevel['links']"
+                                                        :key="thirdindex"
+                                                        class="relative group"
+                                                    >
+                                                        <a
+                                                            :href="thirdLevel.link"
+                                                            class="px-3.5 py-2 block hover:text-primary-100"
+                                                            >{{
+                                                                thirdLevel.label
+                                                            }}</a
+                                                        >
+                                                    </li>
+                                                </ul>
+                                            </template>
+                                            <a
+                                                v-else
+                                                :href="secondLevel.link"
+                                                class="px-3.5 py-2 block hover:text-primary-100"
+                                                >{{ secondLevel.label }}</a
+                                            >
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                       
                     </div>
-                    <div class=" ">
-                        <a
-                            class="group inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom font-medium transition-all px-5 py-3"
-                            href="#"
-                        >
-                            Customized Tours
-                            <ChevronRightSvgVue />
-                        </a>
-                    </div>
-                </div>
-            </nav>
+                </nav>
+            </div>
+
         </div>
     </header>
 </template>

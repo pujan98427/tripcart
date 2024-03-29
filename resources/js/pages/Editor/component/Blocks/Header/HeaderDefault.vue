@@ -48,7 +48,7 @@ const getNavigationLists = () => {
 </script>
 <template>
     <header>
-        <div class="bg-base-90">
+        <div class="bg-base-90 hidden md:block">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <div

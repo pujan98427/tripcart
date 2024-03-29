@@ -2,10 +2,11 @@
 <!--This code block will not work in script with 'setup' attribute below this code.-->
 <script lang="ts">
 import {
-    TopHeaderDefaultComponent,
-    TopHeaderBlueComponent,
     HeaderDefaultComponent,
     HeaderOneComponent,
+    HeaderTwoComponent,
+    HeaderThreeComponent,
+    HeaderFourComponent,
     FooterDefaultComponent,
     ActivitiesDefaultComponent,
     ActivitiesOneComponent,
@@ -33,8 +34,11 @@ import {
 } from '../Editor/helpers/builderBlockImporter';
 export default {
     components: {
-        HeaderOneComponent,
         HeaderDefaultComponent,
+        HeaderOneComponent,
+        HeaderTwoComponent,
+        HeaderThreeComponent,
+        HeaderFourComponent,
         FooterDefaultComponent,
         ActivitiesDefaultComponent,
         ActivitiesOneComponent,

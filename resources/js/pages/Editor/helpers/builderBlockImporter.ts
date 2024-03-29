@@ -1,6 +1,9 @@
 import TopHeaderDefaultComponent from "../component/Blocks/Header/TopHeaderDefault.vue";
 import HeaderDefaultComponent from "../component/Blocks/Header/HeaderDefault.vue";
 import HeaderOneComponent from "../component/Blocks/Header/HeaderOne.vue";
+import HeaderTwoComponent from "../component/Blocks/Header/HeaderTwo.vue";
+import HeaderThreeComponent from "../component/Blocks/Header/HeaderThree.vue";
+import HeaderFourComponent from "../component/Blocks/Header/HeaderFour.vue";
 import FooterDefaultComponent from "../component/Blocks/Footer/FooterDefault.vue";
 import ActivitiesDefaultComponent from "../component/Blocks/Content/Activities/ActivitiesDefault.vue";
 import ActivitiesOneComponent from "../component/Blocks/Content/Activities/ActivitiesOne.vue";
@@ -35,6 +38,9 @@ import { pascalCase } from "change-case";
 export  {
     HeaderDefaultComponent,
     HeaderOneComponent,
+    HeaderTwoComponent,
+    HeaderThreeComponent,
+    HeaderFourComponent,
     FooterDefaultComponent,
     ActivitiesDefaultComponent,
     ActivitiesOneComponent,
