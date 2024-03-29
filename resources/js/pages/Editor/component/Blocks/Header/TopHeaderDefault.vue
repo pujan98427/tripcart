@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import TwitterSvgVue from '@/svgs/TwitterSvg.vue';
 import FacebookSvgVue from '@/svgs/FacebookSvg.vue';
-import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
     name: string;

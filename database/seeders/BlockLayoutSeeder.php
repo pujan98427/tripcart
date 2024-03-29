@@ -14,73 +14,68 @@ class BlockLayoutSeeder extends Seeder
     {
         $blockLayouts = [
             [
-                'name' => 'Top Header Default',
+                'name' => 'Header Default',
                 'block_id' => 1,
-                'identifier' => 'top_header_default'
-            ],
-            [
-                'name' => 'Navigation Default',
-                'block_id' => 2,
-                'identifier' => 'navigation_default'
+                'identifier' => 'header_default'
             ],
             [
                 'name' => 'Footer Default',
-                'block_id' => 3,
+                'block_id' => 2,
                 'identifier' => 'footer_default'
             ],
             [
                 'name' => 'Hero Default',
-                'block_id' => 4,
+                'block_id' => 3,
                 'identifier' => 'hero_default'
             ],
             [
                 'name' => 'Popular Packages Default',
-                'block_id' => 5,
+                'block_id' => 4,
                 'identifier' => 'popular_packages_default'
             ],
             [
                 'name' => 'Tour Packages Default',
-                'block_id' => 6,
+                'block_id' => 5,
                 'identifier' => 'tour_packages_default'
             ],
             [
                 'name' => 'Feature Section Default',
-                'block_id' => 7,
+                'block_id' => 6,
                 'identifier' => 'feature_section_default'
             ],
             [
                 'name' => 'Destinations Default',
-                'block_id' => 8,
+                'block_id' => 7,
                 'identifier' => 'destinations_default'
             ],
             [
                 'name' => 'Trip Gallery Default',
-                'block_id' => 9,
+                'block_id' => 8,
                 'identifier' => 'trip_gallery_default'
             ],
             [
                 'name' => 'Activities Default',
-                'block_id' => 10,
+                'block_id' => 9,
                 'identifier' => 'activities_default'
             ],
             [
                 'name' => 'Call to action Default',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'call_to_action_default'
             ],
             [
                 'name' => 'Blog Default',
-                'block_id' => 12,
+                'block_id' => 11,
                 'identifier' => 'blog_default'
             ],
             [
                 'name' => 'About Default',
-                'block_id' => 13,
+                'block_id' => 12,
                 'identifier' => 'about_default'
             ],
             [
                 'name' => 'Clients & Partners Default',
-                'block_id' => 14,
+                'block_id' => 13,
                 'identifier' => 'clients_and_partners_default'
             ],
         ];
