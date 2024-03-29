@@ -55,7 +55,10 @@
                     <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach ($initialPriceForReference as $price)
                         <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
-                            <div class="text-base-70 pt-1"> Travellers ({{ $price['label'] }})
+                            <div class="text-base-70 pt-1"> Travellers
+                                @if(count($initialPriceForReference) > 1)
+                                    ({{ $price['label'] }})
+                                @endif
                                 x {{ $currency }}{{ $price['crossed_price'] }}</div>
                             @if ($travellerDetail[$price['category']])
                                 <input type="hidden" name="category[{{ $loop->index }}][category]"

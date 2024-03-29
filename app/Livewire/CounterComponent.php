@@ -15,7 +15,6 @@ class CounterComponent extends Component
     {
         $this->categoryId = $categoryId;
         $this->title = $title;
-        $this->addNum();
     }
 
     public function render()
