@@ -31,7 +31,68 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Hero',
                 'type' => 'content',
-                'identifier' => 'hero'
+                'identifier' => 'hero',
+                'layout_settings'=>json_encode(
+                [
+                    [
+                        "type"=>"selection_option",
+                        "text" => "Banner Type",
+                        "name"=>"banner_type",
+                        "options" => [
+                            "image" => ["text" => "Image", "value" => null],
+                            "video" => ["text" => "Video", "value" => null]
+                        ],
+                        "value"=>null       //url or image based on condition above
+                    ],
+                    [
+                        "type"=>"text",
+                        "text" => "Title",
+                        "value" => null
+                    ],
+                    [
+                        "type"=>"description",
+                        "text" => "Description",
+                        "value" => null
+                    ],
+                    [
+                        "type"=>"text",
+                        "text" => "Button Label",
+                        "value" => null
+                    ],
+                    [
+                        "type"=>"text",
+                        "text" => "Button URL",
+                        "value" => null
+                    ],
+                    [
+                        "type"=>"toggle_switch",
+                        "text" => "Show Trip Search",
+                        "value" => null,
+                        "description" => "Enable this option to show the trip search"
+                    ]
+                ]),
+                'style_settings'=>json_encode(
+                [
+                    [
+                        "type"=>"selection_option",
+                        "text" => "Alignment",
+                        "name" => "alignment",
+                        "value" => null,
+                        "options" => [
+                            "left" => ["text" => "Left", "value" => null],
+                            "center" => ["text" => "Center", "value" => null],
+                            "right" => ["text" => "Right", "value" => null]
+                        ]
+                    ],
+                    [
+                        "text"=>"slider",
+                        "text" => "Font Size",
+                        "options" => [
+                            "title" => ["text" => "Title", "value" => null, "default"=>20],
+                            "description" => ["text" => "Description", "value" => null, "default"=>14]
+                        ]
+                    ]
+                ]),
             ],
             [
                 'name' => 'Popular Packages',

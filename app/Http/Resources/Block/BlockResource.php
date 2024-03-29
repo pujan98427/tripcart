@@ -20,55 +20,8 @@ class BlockResource extends JsonResource
             'type' => $this->type,
             'name' => $this->name,
             'layouts' => BlockLayoutResource::collection($this->layouts),
-            'layout_settings'=>[
-                "selection_option" => [
-                    [
-                        "text" => "Banner Type",
-                        "options" => [
-                            "image" => ["text" => "Image", "value" => null],
-                            "video" => ["text" => "Video", "value" => null]
-                        ]
-                    ]
-                ],
-                "text" => [
-                    ["text" => "Title", "value" => null],
-                    ["text" => "Button Label", "value" => null],
-                    ["text" => "Button URL", "value" => null]
-                ],
-                "description" => [
-                    ["text" => "Description", "value" => null]
-                ],
-                "toggle_switch" => [
-                    [
-                        "text" => "Show Trip Search",
-                        "value" => null,
-                        "description" => "Enable this option to show the trip search"
-                    ]
-                ]
-            ],
-            "style_settings"=>[
-                "selection_option" => [
-                    [
-                        "text" => "Alignment",
-                        "name" => "alignment",
-                        "value" => null,
-                        "options" => [
-                            "left" => ["text" => "Left", "value" => null],
-                            "center" => ["text" => "Center", "value" => null],
-                            "right" => ["text" => "Right", "value" => null]
-                        ]
-                    ]
-                ],
-                "slider" => [
-                    [
-                        "text" => "Font Size",
-                        "options" => [
-                            "title" => ["text" => "Title", "value" => null],
-                            "description" => ["text" => "Description", "value" => null]
-                        ]
-                    ]
-                ]
-            ]
+            'layout_settings'=>$this->layout_settings?json_decode($this->layout_settings):null,
+            'style_settings'=>$this->style_settings?json_decode($this->style_settings):null,
         ];
     }
 }
