@@ -1,24 +1,25 @@
 <script lang="ts" setup>
+import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
-    layout_settings: Object;
-    style_settings: Object;
+    layout_settings:Object;
+    style_settings:Object;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: "Default Section",
+    name: 'Default Section',
     index: 0,
     userBlockId: null,
-    layout_settings: null,
-    style_settings: null
+    layout_settings:null,
+    style_settings:null
 });
 </script>
 
 <template>
- 
+    <section class="relative group">
         <div class="relative">
             <div
                 class="bg-cover bg-center bg-no-repeat"
@@ -38,27 +39,22 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                         <h2
                             class="text-6xl md:text-[4rem] font-bold text-white md:leading-[1.18]"
                         >
-                            {{ props.layout_settings && props.layout_settings.text && props.layout_settings.text[0].value ? props.layout_settings.text[0].value : "Let’s Explore Next Great Adventure!"
-                            }}
-
+                            {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
+                            
                         </h2>
                         <p class="mt-6 text-white">
-                            {{ props.layout_settings && props.layout_settings.description && props.layout_settings.description[0].value ? props.layout_settings.description[0].value : "Explore and book a great experience."
-                            }}
+                            {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
                         </p>
                         <a
-                            :href="props.layout_settings&& props.layout_settings.text && props.layout_settings.text[2].value?props.layout_settings.text[2].value:'#'"
                             class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
+                            :href="props.layout_settings&& props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'#'"
                         >
-                            {{ props.layout_settings && props.layout_settings.text && props.layout_settings.text[1].value ? props.layout_settings.text[1].value : "Explore Now"
-                            }}
+                            {{ props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:"Explore Now" }}
                         </a>
                     </div>
                 </div>
             </div>
-            <div
-                v-if="props.layout_settings&& props.layout_settings.toggle_switch && props.layout_settings.toggle_switch[0].value"
-                class="-mt-[46px] px-4">
+            <div class="-mt-[46px] px-4" v-if="props.layout_settings&& props.layout_settings[5] && props.layout_settings[5].value">
                 <div
                     class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
                 >
@@ -207,5 +203,5 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 </div>
             </div>
         </div>
-   
+    </section>
 </template>

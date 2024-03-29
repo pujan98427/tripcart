@@ -171,21 +171,11 @@ onUnmounted(() => {
             </span>
         </div>
         <div class="border-b border-base-20"></div>
-        <div class="">
-            <div class="mt-4 space-y-6 px-4 -mx-4">
-                <div v-for="(setting, index) in builderStore.settings" :key="index" class="">
-                    <label class="text-sm">{{ setting.title }}</label>
-                    <div class="mt-4">
-                        <Input v-model="setting.value" placeholder="Paste your link here..." type="url" />
-                    </div>
-                </div>
-            </div>
-        </div>
         <div v-if="selectedOption === 'layout'">
             <div class="pt-6">
                 <template v-if="builderStore.layout_settings">
-                    <template v-for="(block,index) in builderStore.layout_settings.selection_option" :key="index">
-                        <div class="px-6">
+                    <template v-for="(block,index) in builderStore.layout_settings" :key="index">
+                        <div class="px-6" v-if="block.type=='selection_option'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
@@ -199,28 +189,19 @@ onUnmounted(() => {
                                 </span>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
-                    </template>
-                    <template v-for="(block,index) in builderStore.layout_settings.text" :key="index">
-                        <div class="px-6">
+                        <div class="px-6" v-if="block.type=='text'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <Input v-model="block.value" placeholder="Enter text here" type="text" />
+                                <Input v-model="block.value" placeholder="Enter text here" type="text" :name="block.name"/>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
-                    </template>
-                    <template v-for="(block,index) in builderStore.layout_settings.description" :key="index">
-                        <div class="px-6">
+                        <div class="px-6" v-if="block.type=='description'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <textarea v-model="block.value" cols="50" placeholder="Enter text here"></textarea>
+                                <textarea v-model="block.value" cols="50" placeholder="Enter text here" :name="block.name"></textarea>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
-                    </template>
-                    <template v-for="(block,index) in builderStore.layout_settings.toggle_switch" :key="index">
-                        <div class="px-6 mt-6 flex items-center justify-between">
+                        <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='switch_toggle'">
                             <div class="inline-flex items-center gap-1">
                                 <span class="text-sm inline-block">{{ block.text }} </span>
                                 <span
@@ -230,7 +211,7 @@ onUnmounted(() => {
                                 </span>
                             </div>
                             <div class="">
-                                <SwitchToggle v-model="block.value" />
+                                <SwitchToggle v-model="block.value" :name="block.name"/>
 
                             </div>
                         </div>
@@ -575,8 +556,8 @@ onUnmounted(() => {
         <div v-if="selectedOption === 'style'">
             <div class="pt-6">
                 <template v-if="builderStore.layout_settings">
-                    <template v-for="(block,index) in builderStore.style_settings.selection_option" :key="index">
-                        <div class="px-6">
+                    <template v-for="(block,index) in builderStore.style_settings" :key="index">
+                        <div class="px-6" v-if="block.type=='selection_option'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
@@ -590,16 +571,13 @@ onUnmounted(() => {
                                 </span>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
-                    </template>
-                    <template v-for="(block,index) in builderStore.style_settings.slider" :key="index">
-                        <div class="px-6 mt-6 ">
+                        <div class="px-6 mt-6 " v-if="block.type=='slider'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
 
                             <div v-for="(option,index) in block.options" :key="index" class="">
                                 <span class="text-sm inline-block"> {{ option.text }} </span>
                                 <div class="flex-1 flex gap-4 items-center mt-2.5">
-                                    <Slider :id="index" v-model="option.value" :tooltips="false"></Slider>
+                                    <Slider :id="index" v-model="option.value" :tooltips="false" :name="block.name"></Slider>
                                     <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
                                          @input="
                                         updateAgeRange(

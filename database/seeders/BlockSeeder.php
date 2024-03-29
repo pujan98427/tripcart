@@ -46,26 +46,31 @@ class BlockSeeder extends Seeder
                     ],
                     [
                         "type"=>"text",
+                        "name"=>"heading",
                         "text" => "Title",
                         "value" => null
                     ],
                     [
+                        "name"=>"description",
                         "type"=>"description",
                         "text" => "Description",
                         "value" => null
                     ],
                     [
                         "type"=>"text",
+                        "name"=>"button_label",
                         "text" => "Button Label",
                         "value" => null
                     ],
                     [
                         "type"=>"text",
+                        "name"=>"button_url",
                         "text" => "Button URL",
                         "value" => null
                     ],
                     [
-                        "type"=>"toggle_switch",
+                        "type"=>"switch_toggle",
+                        "name"=>"show_trip_search",
                         "text" => "Show Trip Search",
                         "value" => null,
                         "description" => "Enable this option to show the trip search"
@@ -85,11 +90,12 @@ class BlockSeeder extends Seeder
                         ]
                     ],
                     [
-                        "text"=>"slider",
+                        "type"=>"slider",
                         "text" => "Font Size",
+                        "name"=>"font_size",
                         "options" => [
-                            "title" => ["text" => "Title", "value" => null, "default"=>20],
-                            "description" => ["text" => "Description", "value" => null, "default"=>14]
+                            "title" => ["text" => "Title", "value" => null, "default"=>20,"name"=>"heading"],
+                            "description" => ["text" => "Description", "value" => null, "default"=>14,"name"=>"description"]
                         ]
                     ]
                 ]),

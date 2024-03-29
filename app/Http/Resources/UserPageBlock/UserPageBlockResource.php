@@ -14,6 +14,9 @@ class UserPageBlockResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $settings = $this->settings?json_decode($this->settings):null;
+        $layout_settings = $settings?$settings[0]->layout_settings:null;
+        $style_settings = $settings?$settings[1]->style_settings:null;
         return [
             'id' => $this->id,
             'page_id' => $this->page_id,
@@ -26,55 +29,8 @@ class UserPageBlockResource extends JsonResource
             'name' => $this->blockLayout->name,
             'identifier' => $this->blockLayout->identifier,
             'settings' => $this->settings,
-            'layout_settings' => [
-                "selection_option" => [
-                    [
-                        "text" => "Banner Type",
-                        "options" => [
-                            "image" => ["text" => "Image", "value" => null],
-                            "video" => ["text" => "Video", "value" => null]
-                        ]
-                    ]
-                ],
-                "text" => [
-                    ["text" => "Title", "value" => null],
-                    ["text" => "Button Label", "value" => null],
-                    ["text" => "Button URL", "value" => null]
-                ],
-                "description" => [
-                    ["text" => "Description", "value" => null]
-                ],
-                "toggle_switch" => [
-                    [
-                        "text" => "Show Trip Search",
-                        "value" => null,
-                        "description" => "Enable this option to show the trip search"
-                    ]
-                ]
-            ],
-            "style_settings" => [
-                "selection_option" => [
-                    [
-                        "text" => "Alignment",
-                        "name" => "alignment",
-                        "value" => null,
-                        "options" => [
-                            "left" => ["text" => "Left", "value" => null],
-                            "center" => ["text" => "Center", "value" => null],
-                            "right" => ["text" => "Right", "value" => null]
-                        ]
-                    ]
-                ],
-                "slider" => [
-                    [
-                        "text" => "Font Size",
-                        "options" => [
-                            "title" => ["text" => "Title", "value" => null],
-                            "description" => ["text" => "Description", "value" => null]
-                        ]
-                    ]
-                ]
-            ]
+            'layout_settings' => $layout_settings,
+            "style_settings" => $style_settings,
         ];
     }
 }

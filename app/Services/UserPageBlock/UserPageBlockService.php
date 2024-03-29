@@ -39,12 +39,13 @@ class UserPageBlockService
         $userId = auth()->id();
         $userBlockLayouts = [];
         foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
+            \Log::info($blockLayout);
             $userBlockLayouts[] = [
                 'user_id' => $userId,
                 'page_id' => $page->id,
                 'block_layout_id' => $blockLayout['block_layout_id'],
                 'order' => $blockLayout['order'],
-                'settings' => $blockLayout['settings'],
+                'settings' => $blockLayout['layout_settings']?json_encode([['layout_settings'=>$blockLayout['layout_settings']],['style_settings'=>$blockLayout['style_settings']]]):null,
             ];
         }
 

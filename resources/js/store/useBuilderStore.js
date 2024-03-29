@@ -164,7 +164,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 name: blockLayout.name,
                 order: null,
                 page_id: this.selectedPageId,
-                settings: null
+                settings: null,
+                layout_settings:blockLayoutBlock.layout_settings,
+                style_settings:blockLayoutBlock.style_settings
             };
 
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
