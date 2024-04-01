@@ -9,7 +9,12 @@ interface PropsInterface {
     layout_settings:Object;
     style_settings:Object;
 }
-
+interface Styles{
+    textAlignment: string;
+    headingFontSize: string;
+    descriptionFontSize: string;
+    selector: string;
+}
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
     index: 0,
@@ -18,7 +23,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings:null
 });
 
-const styles = reactive({
+const styles = reactive<Styles>({
     textAlignment: 'left',
     headingFontSize: '16px',
     descriptionFontSize: '16px',
@@ -237,14 +242,14 @@ const styles = reactive({
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
               <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
-                <div class="relative   max-w-[634px]   mr-auto hero-alignment text-white" style="">
+                <div class="relative   max-w-[634px]   mr-auto hero-alignment " style="">
                     <h2
-                            class="text-[28px] md:text-[var(--headingFontSize)] font-bold  md:leading-[1.18]"
+                            class="text-6xl text-white hero-heading font-bold  md:leading-[1.18]"
                         >
                             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
                             
                         </h2>
-                        <p class="font-[var(--headingFontSize)] mt-6 ">
+                        <p class="hero-description mt-6 ">
                             {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
                         </p>
                         <a
@@ -408,14 +413,25 @@ const styles = reactive({
     </section>
 </template>
 <style lang="scss" scoped>
-.hero-section[alignment="left"] .hero-alignment {
-    @apply text-left;
+.hero-section{
+    &[alignment="left"] .hero-alignment {
+        @apply text-left;
+    }
+    &[alignment="center"] .hero-alignment{
+        @apply mx-auto text-center;
+    }
+    &[alignment="right"] .hero-alignment{
+        @apply ml-auto text-center;
+    }
+    @media (min-width:767px){
+        .hero-heading{
+            font-size: var(--headingFontSize);
+        }
+        .hero-description{
+            font-size: var(--descriptionFontSize);
+        }
+    }
 }
-.hero-section[alignment="center"] .hero-alignment{
-    @apply mx-auto text-center;
-}
-.hero-section[alignment="right"] .hero-alignment{
-    @apply ml-auto text-center;
-}
+
 </style>
 
