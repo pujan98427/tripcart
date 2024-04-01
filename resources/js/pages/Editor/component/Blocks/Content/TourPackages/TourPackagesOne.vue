@@ -6,46 +6,40 @@ interface PropsInterface {
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: "Default Section",
+    name: 'Default Section',
     index: 0
 });
 </script>
 <template>
-    <div
-        class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
-    >
-        <h2 class="text-center text-6xl">Our Tour Packages</h2>
+    <div class="mt-10 md:mt-24">
+        <h2 class="text-center text-6xl">Most Popular Packages</h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
         >
-            Keep calm and travel
+            Find and book a great experience.
         </p>
         <div
-            class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
+            class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
-            <div
-                v-for="item in 6"
-                class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out"
-            >
-                <figure class="relative px-4 rounded-2xl -mt-6">
+            <div v-for="items in 6" :key="item">
+                <figure>
                     <img
                         alt=""
-                        class="rounded-2xl shadow-[0px_24px_16px_-16px_#00000052] "
-                        src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
+                        class="rounded-t-2xl"
+                        src="https://img.freepik.com/free-photo/two-female-tourists-hold-map-find-places_1150-5742.jpg?w=1380&t=st=1709031740~exp=1709032340~hmac=ec686ea3c7b4a639e2f84dbf5fc195b29341899ee66c6341f3ab7d4ebec5c8d0"
                         srcset=""
                     />
-                    <div class="absolute -top-4 right-10">
-                        <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16  bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] text-[rgb(var(--white-color))] py-2">20% OFF</p>    
-                    </div>
                 </figure>
-                <div class="px-6 pt-4 pb-8">
+                <div
+                    class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
+                >
                     <div class="text-base-80 inline-flex items-center">
                         <a class="hover:text-primary-100" href=""
                         >Solukhumbu</a
                         >,
                         <a class="hover:text-primary-100" href="">Nepal</a>
                     </div>
-                    <h2 class="text-xl mt-2">
+                    <h2 class="text-3xl mt-2">
                         <a class="hover:text-primary-100" href=""
                         >Everest Base Camp Trek Without Lukla Flight</a
                         >
@@ -148,18 +142,24 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                             </li>
                         </ul>
                     </div>
-                    <div class="border-t border-base-20 my-6"></div>
-                    <div class="">
-                        <a href="#" class="inline-block group rounded-lg  block w-full text-center text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6">
-                            View Details
-                        </a>
+                    <div class="border-t border-base-30 my-6"></div>
+                    <div class="flex items-center justify-between gap-4">
+                        <span class="inline-flex items-start gap-2">
+                            <del class="text-alert-red">$499</del>
+                            <strong class="text-5xl">$339</strong>
+                        </span>
+                        <a
+                            class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
+                            href=""
+                        >View Details</a
+                        >
                     </div>
                 </div>
             </div>
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                class="inline-block group relative w-full overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 py-3.5 px-6"
+                class="inline-block group rounded-lg w-full text-white font-medium transition-all bg-gradient-custom py-3.5 px-6"
                 href=""
             >View All Packages</a
             >

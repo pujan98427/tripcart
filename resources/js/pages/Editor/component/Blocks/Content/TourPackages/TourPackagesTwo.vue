@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+
 interface PropsInterface {
     name: string;
     index: string | number;
@@ -6,7 +7,7 @@ interface PropsInterface {
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
-    index: 0,
+    index: 0
 });
 </script>
 <template>
@@ -14,7 +15,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
         <h2 class="text-center text-6xl">Our Tour Packages</h2>
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">
+        <p
+            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+        >
             Keep calm and travel
         </p>
         <div
@@ -22,55 +25,52 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         >
             <div
                 v-for="item in 6"
-                class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
+                class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out"
             >
-                <figure class="relative rounded-3xl z-[2]">
-                    <div class="relative overflow-hidden">
-                        <img
-                            alt=""
-                            class="rounded-t-3xl rounded-br-[40px]"
-                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
-                            srcset=""
-                        />
-                        <div
-                            class="absolute rotate-45 right-[-3px] bottom-[7px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
-                        ></div>
+                <figure class="relative px-4 rounded-2xl -mt-6">
+                    <img
+                        alt=""
+                        class="rounded-2xl shadow-[0px_24px_16px_-16px_#00000052] "
+                        src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
+                        srcset=""
+                    />
+                    <div class="absolute -top-4 right-10">
+                        <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16  bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] text-[rgb(var(--white-color))] py-2">20% OFF</p>    
                     </div>
-
-                    <span
-                        class="bg-[#FF754C] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-[7px] before:right-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content"
-                    >
-                        <span>20 </span>% OFF
-                    </span>
                 </figure>
-                <div
-                    class="px-6 relative -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
-                >
+                <div class="px-6 pt-4 pb-8">
                     <div class="text-base-80 inline-flex items-center">
-                        <a class="hover:text-primary-100" href="">Solukhumbu</a
+                        <a class="hover:text-primary-100" href=""
+                        >Solukhumbu</a
                         >,
                         <a class="hover:text-primary-100" href="">Nepal</a>
                     </div>
                     <h2 class="text-xl mt-2">
                         <a class="hover:text-primary-100" href=""
-                            >Everest Base Camp Trek Without Lukla Flight</a
+                        >Everest Base Camp Trek Without Lukla Flight</a
                         >
                     </h2>
                     <div class="mt-6">
                         <ul
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                         >
-                            <li class="inline-flex items-center flex-nowrap">
-                                <span class="inline-flex items-center gap-2">
+                            <li
+                                class="inline-flex items-center flex-nowrap"
+                            >
+                                <span
+                                    class="inline-flex items-center gap-2"
+                                >
                                     <span
-                                        ><svg
-                                            fill="none"
-                                            height="20"
-                                            viewBox="0 0 20 20"
-                                            width="20"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <g clip-path="url(#clip0_2255_765)">
+                                    ><svg
+                                        fill="none"
+                                        height="20"
+                                        viewBox="0 0 20 20"
+                                        width="20"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                            <g
+                                                clip-path="url(#clip0_2255_765)"
+                                            >
                                                 <path
                                                     d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
                                                     stroke="#7D89AF"
@@ -80,7 +80,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                                 />
                                             </g>
                                             <defs>
-                                                <clipPath id="clip0_2255_765">
+                                                <clipPath
+                                                    id="clip0_2255_765"
+                                                >
                                                     <rect
                                                         fill="white"
                                                         height="20"
@@ -93,8 +95,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                     5 Days
                                 </span>
                             </li>
-                            <li class="inline-flex items-center flex-nowrap">
-                                <span class="inline-flex items-center gap-2">
+                            <li
+                                class="inline-flex items-center flex-nowrap"
+                            >
+                                <span
+                                    class="inline-flex items-center gap-2"
+                                >
                                     <span>
                                         <svg
                                             fill="none"
@@ -115,8 +121,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                     5 Peoples</span
                                 >
                             </li>
-                            <li class="inline-flex items-center flex-nowrap">
-                                <span class="inline-flex items-center gap-2">
+                            <li
+                                class="inline-flex items-center flex-nowrap"
+                            >
+                                <span
+                                    class="inline-flex items-center gap-2"
+                                >
                                     <span>
                                         <svg
                                             fill="none"
@@ -138,17 +148,11 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                             </li>
                         </ul>
                     </div>
-                    <div class="border-t border-base-30 my-6"></div>
-                    <div class="flex items-center justify-between gap-4">
-                        <span class="inline-flex items-start gap-2">
-                            <del class="text-alert-red">$499</del>
-                            <strong class="text-5xl">$339</strong>
-                        </span>
-                        <a
-                            class="inline-block group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom px-6 py-3.5"
-                            href=""
-                            >View Details</a
-                        >
+                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="">
+                        <a href="#" class="inline-block group rounded-lg  block w-full text-center text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6">
+                            View Details
+                        </a>
                     </div>
                 </div>
             </div>
@@ -157,7 +161,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             <a
                 class="inline-block group relative w-full overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 py-3.5 px-6"
                 href=""
-                >View All Packages</a
+            >View All Packages</a
             >
         </div>
     </div>

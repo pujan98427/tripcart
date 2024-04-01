@@ -97,9 +97,9 @@ class BlockSeeder extends Seeder
                 ]),
             ],
             [
-                'name' => 'Popular Packages',
+                'name' => 'Tour Packages',
                 'type' => 'content',
-                'identifier' => 'popular_packages',
+                'identifier' => 'tour_packages',
                 'layout_settings'=>json_encode(
                     [
                         [
@@ -174,11 +174,6 @@ class BlockSeeder extends Seeder
                         ]
                     ]
                 )
-            ],
-            [
-                'name' => 'Tour Packages',
-                'type' => 'content',
-                'identifier' => 'tour_packages'
             ],
             [
                 'name' => 'Feature Section',

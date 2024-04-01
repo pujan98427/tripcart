@@ -1,6 +1,6 @@
 <script lang="ts" setup></script>
 <template>
-    <div class="mt-10 md:mt-24">
+    <div class="mt-10 md:mt-24 relative">
         <div
             class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
         >

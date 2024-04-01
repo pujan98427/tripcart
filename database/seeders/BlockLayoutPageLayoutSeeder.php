@@ -12,7 +12,7 @@ class BlockLayoutPageLayoutSeeder extends Seeder
      */
     public function run(): void
     {
-        $pageBlockLayouts = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 2];
+        $pageBlockLayouts = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 2];
 
         /** @var PageLayout $defaultPageLayout */
         $defaultPageLayout = PageLayout::find(1)->first();

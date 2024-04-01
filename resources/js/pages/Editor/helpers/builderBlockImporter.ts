@@ -14,7 +14,7 @@ import FeatureSectionDefaultComponent from "../component/Blocks/Content/Features
 import HeroDefaultComponent from "../component/Blocks/Content/Hero/HeroDefault.vue";
 import CallToActionDefaultComponent from "../component/Blocks/Content/CallToAction/CallToActionDefault.vue";
 import CallToActionOneComponent from "../component/Blocks/Content/CallToAction/CallToActionOne.vue";
-import PopularPackagesDefaultComponent from "../component/Blocks/Content/PopularPackages/PopularPackagesDefault.vue";
+import TourPackagesThreeComponent from "../component/Blocks/Content/TourPackages/TourPackagesThree.vue";
 import TourPackagesDefaultComponent from "../component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
 import TourPackagesOneComponent from "../component/Blocks/Content/TourPackages/TourPackagesOne.vue";
 import TourPackagesTwoComponent from "../component/Blocks/Content/TourPackages/TourPackagesTwo.vue";
@@ -29,8 +29,6 @@ import ClientsAndPartnersDefaultComponent
 //dummy import
 import HeroSecondComponent from "../component/Blocks/Content/Hero/HeroSecond.vue";
 import HeroThirdComponent from "../component/Blocks/Content/Hero/HeroThird.vue";
-import TourPackagesProComponent from "../component/Blocks/Content/TourPackages/TourPackagesPro.vue";
-import TopHeaderBlueComponent from "../component/Blocks/Header/TopHeaderBlue.vue";
 //dummy import end
 
 import { pascalCase } from "change-case";
@@ -51,7 +49,7 @@ export  {
     HeroDefaultComponent,
     CallToActionDefaultComponent,
     CallToActionOneComponent,
-    PopularPackagesDefaultComponent,
+    TourPackagesThreeComponent,
     TourPackagesDefaultComponent,
     TourPackagesOneComponent,
     TripGalleryDefaultComponent,

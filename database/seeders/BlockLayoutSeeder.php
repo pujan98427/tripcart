@@ -28,54 +28,50 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 3,
                 'identifier' => 'hero_default'
             ],
-            [
-                'name' => 'Popular Packages Default',
-                'block_id' => 4,
-                'identifier' => 'popular_packages_default'
-            ],
+           
             [
                 'name' => 'Tour Packages Default',
-                'block_id' => 5,
+                'block_id' => 4,
                 'identifier' => 'tour_packages_default'
             ],
             [
                 'name' => 'Feature Section Default',
-                'block_id' => 6,
+                'block_id' => 5,
                 'identifier' => 'feature_section_default'
             ],
             [
                 'name' => 'Destinations Default',
-                'block_id' => 7,
+                'block_id' => 6,
                 'identifier' => 'destinations_default'
             ],
             [
                 'name' => 'Trip Gallery Default',
-                'block_id' => 8,
+                'block_id' => 7,
                 'identifier' => 'trip_gallery_default'
             ],
             [
                 'name' => 'Activities Default',
-                'block_id' => 9,
+                'block_id' => 8,
                 'identifier' => 'activities_default'
             ],
             [
                 'name' => 'Call to action Default',
-                'block_id' => 10,
+                'block_id' => 9,
                 'identifier' => 'call_to_action_default'
             ],
             [
                 'name' => 'Blog Default',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'blog_default'
             ],
             [
                 'name' => 'About Default',
-                'block_id' => 12,
+                'block_id' => 11,
                 'identifier' => 'about_default'
             ],
             [
                 'name' => 'Clients & Partners Default',
-                'block_id' => 13,
+                'block_id' => 12,
                 'identifier' => 'clients_and_partners_default'
             ],
         ];
