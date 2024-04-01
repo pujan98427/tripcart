@@ -47,7 +47,7 @@ const getNavigationLists = () => {
 };
 </script>
 <template>
-    <header>
+    <header class="relative">
         <div class="">
             <div class="container-1320 mx-auto">
                 <div
