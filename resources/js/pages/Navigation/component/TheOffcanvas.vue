@@ -81,18 +81,8 @@ const disableSave = computed<boolean>(() => {
 
 <template>
     <Offcanvas title="Add menu item" @close="emits('close')">
-        <div class="px-4 mt-4">
-            <label class="font-medium text-sm" for="">Name</label>
-            <Input
-                class="mt-1.5"
-                type="text"
-                placeholder="Enter Name"
-                :value="props.name"
-                @input="emits('update:name', $event.target.value)"
-            />
-        </div>
         <div class="px-4 mt-6">
-            <label class="font-medium text-sm" for="">Link</label>
+            <label class="font-medium text-sm" for="">Page</label>
             <v-select
                 class="w-full"
                 :options="processedMenus"
@@ -108,6 +98,16 @@ const disableSave = computed<boolean>(() => {
                     <span>{{ option.label }}</span>
                 </template>
             </v-select>
+        </div>
+        <div class="px-4 mt-4">
+            <label class="font-medium text-sm" for="">Name</label>
+            <Input
+                class="mt-1.5"
+                type="text"
+                placeholder="Enter Name"
+                :value="props.name"
+                @input="emits('update:name', $event.target.value)"
+            />
         </div>
         <div class="fixed bottom-0 w-full">
             <div class="border-b border-base-30 mb-4"></div>

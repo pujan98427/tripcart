@@ -129,6 +129,10 @@
                                 <strong class=" block mt-2">{{ $traveller->phone }}</strong>
                             </div>
                         @endif
+                        <div class="mt-6">
+                            <span class="text-base-70 mt-6">Date of Birth:</span>
+                            <strong class=" block mt-2">{{ $traveller->dob->format('j M, Y') }}</strong>
+                        </div>
                     </div>
                     <div class="w-2/4 ">
                         @if ($traveller->email)

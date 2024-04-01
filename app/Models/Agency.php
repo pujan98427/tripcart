@@ -85,7 +85,7 @@ class Agency extends Model
                     'link' => '/',
                     'links' => []
                 ], [
-                    'name' => 'Trips',
+                    'name' => 'Tours',
                     'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->trip),
                     'links' => []
                 ], [
