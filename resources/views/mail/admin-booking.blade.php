@@ -94,7 +94,7 @@
         <div class="flex  mt-6">
             <div class="w-2/4 ">
                 <span class="text-base-70 ">Starts on:</span>
-                <strong class="mt-2  block">{{ $booking->starts_at->format('j M, Y') }}</strong>
+                <strong class="mt-2  block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
             </div>
             <div class="text-right">
                 <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -103,7 +103,7 @@
             </div>
             <div class="w-2/4 text-right">
                 <span>Ends on:</span>
-                <strong class=" mt-2 block">{{ $endsOn->format('j M, Y') }}</strong>
+                <strong class=" mt-2 block">{{ $endsOn->format('j M, Y (D)') }}</strong>
             </div>
         </div>
         <div class=" ">
