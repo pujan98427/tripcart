@@ -3,7 +3,16 @@
         @foreach ($travellers as $traveller)
             <div class="space-y-4 md:space-y-6">
                 <h4 class="text-2xl inline-flex items-center gap-4">
-                    Traveller {{ $loop->iteration }} ({{ $loop->index === 0 ? __('Lead Traveller') : $traveller }})
+                    Traveller {{ $loop->iteration }}
+                        <span>
+                    @if($loop->index === 0)
+                            (Lead Traveller)
+                    @elseif($show_category)
+                                ({{ $traveller}})
+                    @else
+
+                    @endif
+                        </span>
                 </h4>
                 <div class="">
                     <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>

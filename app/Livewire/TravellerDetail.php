@@ -9,14 +9,16 @@ class TravellerDetail extends Component
 {
     public $_nationalities;
     public $primary_category;
+    public $show_category = false;
     public $group_travellers = [];
 
     public array $travellers = [];
 
-    public function mount($primary_category, $_nationalities)
+    public function mount($primary_category, $_nationalities, $show_category)
     {
         $this->_nationalities = $_nationalities;
         $this->primary_category = $primary_category;
+        $this->show_category = $show_category;
     }
 
     public function render()
