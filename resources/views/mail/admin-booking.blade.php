@@ -138,7 +138,7 @@
                             </div>
                         @endif
                         <div class="mt-6">
-                            <span class="text-base-70 ">Nationality</span>
+                            <span class="text-base-70 ">Nationality:</span>
                             <strong class=" block mt-2">{{ $traveller->nationality }}</strong>
                         </div>
                     </div>

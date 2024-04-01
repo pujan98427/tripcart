@@ -181,7 +181,7 @@
                                     </div>
                                 @endif
                                 <div>
-                                    <span class="text-base-70 ">Nationality</span>
+                                    <span class="text-base-70 ">Nationality:</span>
                                     <strong class="font-semibold block">{{ $traveller->nationality }}</h3>
                                 </div>
                             </div>
