@@ -153,7 +153,7 @@
                     <div class="max-w-[603px] mx-auto ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6 md:my-10"></div>
                         <h2 class="text-3xl  mb-4">
-                            Passenger {{ $loop->iteration }}:
+                            Traveller {{ $loop->iteration }}:
                             @if($traveller->email || $loop->index === 0)
                                 The leader
                             @endif
