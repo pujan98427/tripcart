@@ -110,7 +110,7 @@
             <hr class=" my-8 "></hr>
             @foreach($booking->travellers as $traveller)
                 <p><strong class="text-2xl">
-                        Passenger {{ $loop->iteration }}:
+                        Traveller {{ $loop->iteration }}:
                     </strong>
                     @if($traveller->email || $loop->index === 0)
                         <span class="text-2xl">The leader</span>
