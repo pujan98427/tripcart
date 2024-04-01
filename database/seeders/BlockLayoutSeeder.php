@@ -82,9 +82,10 @@ class BlockLayoutSeeder extends Seeder
             ],
             [
                 'name' => 'Blog One',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'blog_one'
             ],
+         
             [
                 'name' => 'Call to action One',
                 'block_id' => 9,

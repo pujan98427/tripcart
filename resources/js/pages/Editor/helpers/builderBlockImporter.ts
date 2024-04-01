@@ -1,4 +1,4 @@
-import TopHeaderDefaultComponent from "../component/Blocks/Header/TopHeaderDefault.vue";
+
 import HeaderDefaultComponent from "../component/Blocks/Header/HeaderDefault.vue";
 import HeaderOneComponent from "../component/Blocks/Header/HeaderOne.vue";
 import HeaderTwoComponent from "../component/Blocks/Header/HeaderTwo.vue";

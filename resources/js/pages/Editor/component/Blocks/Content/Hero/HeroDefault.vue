@@ -248,7 +248,7 @@ const styles = reactive<Styles>({
                             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
                             
                         </h2>
-                        <p class="hero-description mt-6 ">
+                        <p class="hero-description mt-6 text-white">
                             {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
                         </p>
                         <a
