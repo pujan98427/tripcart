@@ -261,7 +261,7 @@ const styles = reactive<Styles>({
               </div>
           </div>
         </div>
-        <div class="-mt-[46px] px-4" v-if="props.layout_settings&& props.layout_settings[5] && props.layout_settings[5].value">
+        <div class="-mt-[46px] px-4 relative" v-if="props.layout_settings&& props.layout_settings[5] && props.layout_settings[5].value">
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
