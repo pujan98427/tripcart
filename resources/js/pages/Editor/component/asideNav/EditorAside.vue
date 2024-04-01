@@ -60,8 +60,8 @@ const defaultColors = [
 
 // const color = ref('#2A85FF')
 
-function colorPicker() {
-    showColorPicker.value = true;
+function colorPicker(block_name) {
+    showColorPicker.value = block_name;
 }
 
 function openSucker(isOpen) {
@@ -137,6 +137,14 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
+
+const travelColorPicker = (newColor)=>{
+    builderStore.activeTab.style_settings.forEach(block => {
+        if (block.name==showColorPicker.value) {
+            block.value = newColor.hex;
+        }
+    });
+};
 </script>
 
 <template>
@@ -180,7 +188,7 @@ onUnmounted(() => {
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
-                                           class="hidden peer" type="radio" />
+                                           class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
                                     <label
                                         :for="index"
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">
@@ -213,6 +221,20 @@ onUnmounted(() => {
                             <div class="">
                                 <SwitchToggle v-model="block.value" :name="block.name"/>
 
+                            </div>
+                        </div>
+                        <div class="px-6 mt-6 " v-if="block.type=='slider'">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="flex-1 flex gap-4 items-center mt-2.5">
+                                <Slider :id="index" v-model="block.value" :tooltips="false" :name="block.name" :min="3" :max="12" :step="3"></Slider>
+                                <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                                        @input="
+                                    updateAgeRange(
+                                        $event.target.textContent,
+                                    )
+                                    ">
+                                    {{ block.value }}
+                                </div>
                             </div>
                         </div>
                         <div class="border-b border-base-20 my-4"></div>
@@ -562,7 +584,7 @@ onUnmounted(() => {
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
-                                           class="hidden peer" type="radio" />
+                                           class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
                                     <label
                                         :for="index"
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">
@@ -588,6 +610,31 @@ onUnmounted(() => {
                                     </div>
                                 </div>
 
+                            </div>
+                        </div>
+                        <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='color_picker'">
+                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <div class="relative">
+                                <span
+                                    :style="`background-color: ${block.value}`"
+                                    class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
+                                    @click="colorPicker(block.name)">
+                                </span>
+                                <div v-if="showColorPicker==block.name" class="color-picker--wrapper right-0">
+                                    <ColorPicker
+                                        :color="block.value"
+                                        :colors-default="defaultColors"
+                                        :sucker-area="[]"
+                                        :sucker-canvas="null"
+                                        :sucker-hide="showColorPicker"
+                                        theme="light"
+                                        @changeColor="travelColorPicker"
+                                        @openSucker="openSucker"
+                                    />
+                                    <button @click="() => (showColorPicker = false)">
+                                        Close
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         <div class="border-b border-base-20 my-4"></div>
