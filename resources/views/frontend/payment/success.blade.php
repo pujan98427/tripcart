@@ -171,6 +171,10 @@
                                         <strong class="font-semibold block">{{ $traveller->phone }}</h3>
                                     </div>
                                 @endif
+                                <div>
+                                    <span class="text-base-70 mt-6">Date of Birth:</span>
+                                    <strong class="font-semibold block">{{ $traveller->dob->format('j M, Y') }}</strong>
+                                </div>
                             </div>
 
                             <div class="space-y-6">
