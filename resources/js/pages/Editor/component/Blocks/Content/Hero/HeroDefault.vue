@@ -231,7 +231,6 @@ const styles = reactive<Styles>({
             --headingFontSize: {{styles.headingFontSize}};
             --descriptionFontSize: {{styles.descriptionFontSize}}; 
         } 
-        
     </component>
     
     <section aria-labelledby="hero-section" class="mx-auto relative  hero-section " :alignment="styles.textAlignment">

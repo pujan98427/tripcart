@@ -26,11 +26,6 @@ import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
 import ClientsAndPartnersDefaultComponent
     from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
 
-//dummy import
-import HeroSecondComponent from "../component/Blocks/Content/Hero/HeroSecond.vue";
-import HeroThirdComponent from "../component/Blocks/Content/Hero/HeroThird.vue";
-//dummy import end
-
 import { pascalCase } from "change-case";
 
 export  {
@@ -58,9 +53,6 @@ export  {
     BlogDefaultComponent,
     BlogOneComponent,
     ClientsAndPartnersDefaultComponent,
-    HeroSecondComponent,
-    HeroThirdComponent,
-    TourPackagesProComponent,
     TourPackagesTwoComponent,
     pascalCase,
 };
