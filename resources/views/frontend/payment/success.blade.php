@@ -136,7 +136,7 @@
                     <div class="flex items-center justify-between mt-6">
                         <div class="max-w-[143px]">
                             <span class="text-base-70 ">Starts on:</span>
-                            <strong class="mt-2 font-semibold block">{{ $booking->starts_at->format('j M, Y') }}</strong>
+                            <strong class="mt-2 font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
                         </div>
                         <div class="">
                             <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -145,7 +145,7 @@
                         </div>
                         <div class="max-w-[143px]">
                             <span>Ends on:</span>
-                            <strong class="font-semibold mt-2 block">{{ $endsOn->format('j M, Y') }}</strong>
+                            <strong class="font-semibold mt-2 block">{{ $endsOn->format('j M, Y (D)') }}</strong>
                         </div>
                     </div>
                 </div>

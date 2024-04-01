@@ -22,11 +22,11 @@ class CheckoutDurationService
         $startDate = $date->format('d M, Y (D)');
 
         if (strtolower($durationType) === 'day') {
-            $endDate = $date->addDays($duration ?? 0);
+            $endDate = $date->addDays($duration - 1 ?? 0);
         }
 
         if (strtolower($durationType) === 'hour') {
-            $endDate = $date->addHours($duration ?? 0);
+            $endDate = $date->addHours($duration - 1 ?? 0);
         }
 
         return collect([
