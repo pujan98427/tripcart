@@ -204,6 +204,14 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 </template>
 <style lang="scss">
 @import "../../../scss/frontend.scss";
+:root{
+    --section-spacing:40px 0 0 0;
+}
+@media screen and (min-width: 767px) {
+    :root{
+        --section-spacing:96px 0 0 0;
+    }
+}
 
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;

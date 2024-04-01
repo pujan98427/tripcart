@@ -26,7 +26,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
    
-        <div class="mt-10 md:mt-24">
+        <div class="mt-10 md:mt-24 relative">
             <div
                 class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto"
             >

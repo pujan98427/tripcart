@@ -1,6 +1,6 @@
 <script lang="ts" setup></script>
 <template>
-    <div class="mt-10 md:mt-24 relative">
+    <div class="m-[var(--section-spacing)] relative">
     <h2 class=" text-center text-6xl ">Travelling With Our Thoughts</h2>
     <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Recent Articles</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2  gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">

@@ -26,7 +26,7 @@ const fetchActivities = () => {
 };
 </script>
 <template>
-    <div class="mt-10 md:mt-24 relative">
+    <div class="m-[var(--section-spacing)] relative">
         <div class="container-1320 mx-auto">
             <h2 class="text-center text-6xl">Most Popular Activities</h2>
             <p

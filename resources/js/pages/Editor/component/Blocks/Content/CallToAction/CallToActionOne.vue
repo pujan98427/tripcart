@@ -1,6 +1,6 @@
 <script lang="ts" setup></script>
 <template>
-<div class=" mt-10 md:mt-24   rounded-[32px] ">
+<div class=" m-[var(--section-spacing)] relative  rounded-[32px] ">
     <div class="container-1320 mx-auto ">
         <div class="rounded-[32px] py-32 text-center" style="
         background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 69.03%), url('https://img.freepik.com/free-photo/paraglider-tandem-flying-sea-shore-with-blue-water-sky-horison-view-paraglider-blue-lagoon-turkey_158595-6947.jpg?t=st=1709106446~exp=1709110046~hmac=e3c7d343317aeaf99c1e2235513db52e652e138143333312454c8c8fddbd8b02&w=1380');

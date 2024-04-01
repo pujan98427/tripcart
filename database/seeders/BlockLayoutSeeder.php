@@ -74,6 +74,68 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 12,
                 'identifier' => 'clients_and_partners_default'
             ],
+            //dummy: for testing purposes
+            [
+                'name' => 'About One',
+                'block_id' => 11,
+                'identifier' => 'about_one'
+            ],
+            [
+                'name' => 'Blog One',
+                'block_id' => 11,
+                'identifier' => 'blog_one'
+            ],
+            [
+                'name' => 'Call to action One',
+                'block_id' => 9,
+                'identifier' => 'call_to_action_one'
+            ],
+            [
+                'name' => 'Activities One',
+                'block_id' => 8,
+                'identifier' => 'activities_one'
+            ],
+            [
+                'name' => 'Destinations One',
+                'block_id' => 6,
+                'identifier' => 'destinations_one'
+            ],
+            [
+                'name' => 'Destinations Two',
+                'block_id' => 6,
+                'identifier' => 'destinations_two'
+            ],
+            [
+                'name' => 'Tour Packages One',
+                'block_id' => 4,
+                'identifier' => 'tour_packages_one'
+            ],
+            [
+                'name' => 'Tour Packages Two',
+                'block_id' => 4,
+                'identifier' => 'tour_packages_two'
+            ],
+            [
+                'name' => 'Tour Packages Three',
+                'block_id' => 4,
+                'identifier' => 'tour_packages_three'
+            ],
+            [
+                'name' => 'Header One',
+                'block_id' => 1,
+                'identifier' => 'header_one'
+            ],
+            [
+                'name' => 'Header Two',
+                'block_id' => 1,
+                'identifier' => 'header_two'
+            ],
+            [
+                'name' => 'Header Three',
+                'block_id' => 1,
+                'identifier' => 'header_three'
+            ],
+           
         ];
 
         array_walk($blockLayouts, fn($blockLayout) => BlockLayout::create($blockLayout));
