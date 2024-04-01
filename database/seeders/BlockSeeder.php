@@ -116,15 +116,15 @@ class BlockSeeder extends Seeder
                         ],
                         [
                             "type"=>"slider",
-                            "name"=>"trips_filter",
-                            "text" => "Trips Filter",
+                            "name"=>"no_of_trips",
+                            "text" => "No of Trips",
                             "value"=>null,
                             "default"=>6,
                         ],
                         [
                             "type"=>"select",
-                            "name"=>"no_of_trips",
-                            "text" => "No of Trips",
+                            "name"=>"trips_filter",
+                            "text" => "Trips Filter",
                             "value"=>null,
                             "options"=>[
                                 "based_on_discount",
