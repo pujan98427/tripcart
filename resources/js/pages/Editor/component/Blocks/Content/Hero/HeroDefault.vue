@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { reactive, computed } from 'vue';
+import { reactive, computed, watch } from 'vue';
 import EditorSelection from '../../Selection/EditorSelection.vue';
 
 interface PropsInterface {
@@ -24,9 +24,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const styles = reactive<Styles>({
-    textAlignment: 'left',
-    headingFontSize: '16px',
-    descriptionFontSize: '16px',
+    textAlignment: props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'left',
+    headingFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px',
+    descriptionFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px',
     selector: '.hero-section',
 })
 // const computedStyles = computed(() => ({
@@ -39,7 +39,11 @@ const styles = reactive<Styles>({
 // const computedDataAttribute = computed(() => ({
 //     'has-border': styles.hasBorder,
 // }));
-
+watch( props, () => {
+        styles.textAlignment = props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'left';
+        styles.headingFontSize = props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px';
+        styles.descriptionFontSize= props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px';
+    });
 </script>
 
 <template>
@@ -246,7 +250,6 @@ const styles = reactive<Styles>({
                             class="text-6xl text-white hero-heading font-bold  md:leading-[1.18]"
                         >
                             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
-                            
                         </h2>
                         <p class="hero-description mt-6 text-white">
                             {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
