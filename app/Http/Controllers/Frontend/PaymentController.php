@@ -93,9 +93,9 @@ class PaymentController extends Controller
         $endsOn = Carbon::parse($booking->starts_at);
 
         if (strtolower($trip->duration_type) === 'day') {
-            $endsOn->addDays($trip->duration_value_day);
+            $endsOn->addDays($trip->duration_value_day - 1);
         } else {
-            $endsOn->addHours($trip->duration_value_day);
+            $endsOn->addHours($trip->duration_value_day - 1);
         }
 
         if (!$booking) {
