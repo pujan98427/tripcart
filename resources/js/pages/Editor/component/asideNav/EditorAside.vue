@@ -188,7 +188,7 @@ const travelColorPicker = (newColor)=>{
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
-                                           class="hidden peer" type="radio" />
+                                           class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
                                     <label
                                         :for="index"
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">
@@ -584,7 +584,7 @@ const travelColorPicker = (newColor)=>{
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
-                                           class="hidden peer" type="radio" />
+                                           class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
                                     <label
                                         :for="index"
                                         class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4">

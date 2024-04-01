@@ -3,28 +3,36 @@
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
+    layout_settings:Object;
+    style_settings:Object;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
-    index: 0
+    index: 0,
+    userBlockId: null,
+    layout_settings:null,
+    style_settings:null
 });
 </script>
 <template>
     <div
         class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
-        <h2 class="text-center text-6xl">Our Tour Packages</h2>
+        <h2 class="text-center text-6xl">
+            {{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}
+        </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
         >
-            Keep calm and travel
+            {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Keep calm and travel" }}
         </p>
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
             <div
-                v-for="item in 6"
+                v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
                 class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
             >
                 <figure class="relative">
@@ -163,8 +171,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 class="inline-block group relative w-full overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 py-3.5 px-6"
-                href=""
-            >View All Packages</a
+                :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
+            >
+                {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:"View All Packages" }}
+            </a
             >
         </div>
     </div>
