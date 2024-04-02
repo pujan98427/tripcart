@@ -78,11 +78,11 @@ class PaymentController extends Controller
         $extraServiceSumAmount = 0;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
             if ($b->accountable_type === TripPriceCategory::class) {
-                $travellerSumAmount += $b->base_price;
+                $travellerSumAmount += $b->quantity * $b->base_price;
             }
 
             if ($b->accountable_type === ExtraServiceItem::class) {
-                $extraServiceSumAmount += $b->base_price;
+                $extraServiceSumAmount +=  $b->quantity * $b->base_price;
             }
         });
 
