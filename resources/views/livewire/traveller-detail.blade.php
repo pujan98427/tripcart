@@ -25,8 +25,12 @@
                         <option>Mrs.</option>
                         <option>Ms.</option>
                         </select>
-                        <input placeholder="Full Name" type="text"
-                               name="person[{{ $loop->index }}][name]"
+                        <input placeholder="First Name" type="text"
+                               name="person[{{ $loop->index }}][firstName]"
+                               form="checkout-form"
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />
+                        <input placeholder="Last Name" type="text"
+                               name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />
                     </div>

@@ -19,6 +19,8 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
 
 class CheckoutController extends Controller
 {
@@ -87,6 +89,11 @@ class CheckoutController extends Controller
 
     public function store(string $domain, StoreBookingRequest $request)
     {
+        $request->person = array_map(function ($item) {
+            $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
+            return $item;
+        }, $request->person);
+
         $agency = Agency::where('domain', $domain)->first();
 
         if (!$agency) {
