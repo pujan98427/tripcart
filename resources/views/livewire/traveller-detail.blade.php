@@ -43,7 +43,7 @@
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold ">Phone Number <span class="text-alert-red">*</span></label>
-                            <input placeholder="Contact Number" type="text"
+                            <input placeholder="+1 1234567890" type="text"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />
