@@ -34,10 +34,16 @@ import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
-
+import DeleteModal from "@/components/DeleteModal.vue";
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
+const showDeleteModal = ref(false);
+const deleteBlock = ():void =>{
+    console.log('pujan');
+    showDeleteModal.value = true;
+    // builderStore.removeContentBlock(index,blockLayout.id,)
+};
 
 const defaultColors = [
     "#96c7fd",
@@ -59,6 +65,7 @@ const defaultColors = [
 ];
 
 // const color = ref('#2A85FF')
+const emits = defineEmits(['deleteBlock']);
 
 function colorPicker(block_name) {
     showColorPicker.value = block_name;
@@ -1109,4 +1116,8 @@ const travelColorPicker = (newColor)=>{
             <EditorFooterAside />
         </div>
     </div>
+    <DeleteModal v-if="showDeleteModal" 
+            @deleteBlock="deleteBlock"
+            @cancelDelete="showDeleteModal = false"
+        />
 </template>

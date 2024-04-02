@@ -1,19 +1,33 @@
 <script lang="ts" setup>
-
+import { reactive } from 'vue';
 interface PropsInterface {
     name: string;
     index: string | number;
+}
+interface Style{
+    "sectionBackgroundColor": string;
+    "batchBackgroundColor": string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0
 });
+const styles = reactive<Style>({
+    "sectionBackgroundColor": "#f2f7fc",
+    "batchBackgroundColor": "#F59F18",
+})
 </script>
 <template>
-    <div class="m-[var(--section-spacing)] relative">
+     <component :is="'style'">
+        .tour-package-section{
+            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
+            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
+        }
+    </component>
+    <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class=" bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <h2 class="text-center text-6xl">Our Tour Packages</h2>
             <p
@@ -35,8 +49,11 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                             src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
                             srcset=""
                         />
+                        <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                         <div class="absolute -top-4 right-10">
-                            <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16  bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] text-[rgb(var(--white-color))] py-2">20% OFF</p>    
+                            <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
+                            bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
+                            ">20% OFF</p>    
                         </div>
                     </figure>
                     <div class="px-6 pt-4 pb-8">

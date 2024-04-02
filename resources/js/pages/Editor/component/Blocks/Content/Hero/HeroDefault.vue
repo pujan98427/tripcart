@@ -25,7 +25,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 const styles = reactive<Styles>({
     textAlignment: 'left',
-    headingFontSize: '16px',
+    headingFontSize: '60px',
     descriptionFontSize: '16px',
     selector: '.hero-section',
 })
@@ -243,12 +243,12 @@ const styles = reactive<Styles>({
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative   max-w-[634px]   mr-auto hero-alignment " style="">
                     <h2
-                            class="text-6xl text-white hero-heading font-bold  md:leading-[1.18]"
+                            class="text-6xl text-white text-[clamp(32px,40px_+_1.0416666666666665vw,_var(--headingFontSize))]  font-bold  md:leading-[1.18]"
                         >
                             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
                             
                         </h2>
-                        <p class="hero-description mt-6 text-white">
+                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white">
                             {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
                         </p>
                         <a
@@ -422,14 +422,7 @@ const styles = reactive<Styles>({
     &[alignment="right"] .hero-alignment{
         @apply ml-auto text-center;
     }
-    @media (min-width:767px){
-        .hero-heading{
-            font-size: var(--headingFontSize);
-        }
-        .hero-description{
-            font-size: var(--descriptionFontSize);
-        }
-    }
+  
 }
 
 </style>

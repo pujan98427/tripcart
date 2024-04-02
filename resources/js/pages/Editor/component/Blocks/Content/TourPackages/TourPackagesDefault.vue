@@ -1,10 +1,16 @@
 <script lang="ts" setup>
+import { reactive } from 'vue';
+
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
     layout_settings:Object;
     style_settings:Object;
+}
+interface Style{
+    "sectionBackgroundColor": string;
+    "batchBackgroundColor": string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -14,11 +20,22 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     layout_settings:null,
     style_settings:null
 });
+
+const styles = reactive<Style>({
+    "sectionBackgroundColor": "#f2f7fc",
+    "batchBackgroundColor": "#FF754C",
+})
 </script>
 <template>
-     <div class="m-[var(--section-spacing)] relative">
+    <component :is="'style'">
+        .tour-package-section{
+            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
+            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
+    }
+    </component>
+     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class="mt-10 md:mt-24 bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <div
                 class=" bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
@@ -46,10 +63,13 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                 srcset=""
                             />
                             <div
-                                class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] before:border-[#B1492A] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[#B1492A]"
+                                class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] 
+                                after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
+                                before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
+                                "
                             >
                                 <span
-                                    class="bg-[#FF754C] text-center absolute text-xs font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-2.5 py-1.5"
+                                    class="bg-[var(--batchBackgroundColor)] text-center absolute text-xs font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-2.5 py-1.5"
                                     >20% OFF</span
                                 >
                             </div>

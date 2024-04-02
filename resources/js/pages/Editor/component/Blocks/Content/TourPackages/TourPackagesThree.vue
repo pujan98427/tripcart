@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { reactive } from 'vue';
 interface PropsInterface {
     name: string;
     index: string | number;
@@ -8,11 +9,25 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
 });
+interface Style{
+    "sectionBackgroundColor": string;
+    "batchBackgroundColor": string;
+}
+const styles = reactive<Style>({
+    "sectionBackgroundColor": "#f2f7fc",
+    "batchBackgroundColor": "#FF754C",
+})
 </script>
 <template>
-    <div class="m-[var(--section-spacing)] relative">
+    <component :is="'style'">
+        .tour-package-section{
+            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
+            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
+        }
+    </component>
+    <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class=" bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <h2 class="text-center text-6xl">Our Tour Packages</h2>
             <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">
@@ -34,18 +49,18 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                                 srcset=""
                             />
                             <div
-                                class="absolute rotate-45 right-[-3px] bottom-[7px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
+                                class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
                             ></div>
                         </div>
     
                         <span
-                            class="bg-[#FF754C] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-[7px] before:right-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content"
+                            class="bg-[var(--batchBackgroundColor)] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-1 before:right-0 before:absolute before:-z-[1] before:block before:w-2 before:h-2 before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] "
                         >
                             <span>20 </span>% OFF
                         </span>
                     </figure>
                     <div
-                        class="px-6 relative -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
+                        class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                     >
                         <div class="text-base-80 inline-flex items-center">
                             <a class="hover:text-primary-100" href="">Solukhumbu</a

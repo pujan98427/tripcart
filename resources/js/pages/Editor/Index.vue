@@ -75,6 +75,7 @@ import EditorAside from "./component/asideNav/EditorAside.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 
+
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
@@ -83,6 +84,7 @@ const builderStore = useBuilderStore();
 
 onMounted(() => {
 });
+
 
 const toggleCustomizer = ref(true);
 const previousBlockLayoutIndexForSettings = ref(null);
@@ -106,6 +108,12 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
     builderStore.changeSettingTab(blockLayout);
     previousBlockLayoutIndexForSettings.value = index;
 }
+const deleteBlock = ():void =>{
+    console.log('pujan');
+    
+    showDeleteModal.value = true;
+    // builderStore.removeContentBlock(index,blockLayout.id,)
+};
 
 </script>
 
@@ -196,6 +204,7 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
 
             <TemplateLibrary />
         </main>
+    
     </Layout>
 </template>
 <style lang="scss">

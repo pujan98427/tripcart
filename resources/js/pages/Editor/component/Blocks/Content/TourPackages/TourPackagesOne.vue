@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-
 interface PropsInterface {
     name: string;
     index: string | number;
@@ -9,9 +8,11 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
     index: 0
 });
+
 </script>
 <template>
-    <div class="m-[var(--section-spacing)] relative">
+   
+    <div class="m-[var(--section-spacing)] relative tour-package-section" >
         <h2 class="text-center text-6xl">Most Popular Packages</h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
