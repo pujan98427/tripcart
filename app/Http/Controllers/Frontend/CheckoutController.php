@@ -19,8 +19,6 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Log;
 
 class CheckoutController extends Controller
 {
