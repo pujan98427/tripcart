@@ -47,7 +47,7 @@
                         </div>
                     </div>
 
-                    @if (!$extraServices->isEmpty())
+                    @if (count($extraServices) > 0)
                         <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-2xl inline-flex items-center gap-4"><span
                                         class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>
@@ -60,12 +60,12 @@
                     @endif
                     <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">3</span>Add
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">{{count($extraServices) > 0 ? '3' : '2'}}</span>Add
                             Traveller Details
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
 
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" />
+                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :show_category="count($priceCategories) > 1" />
 
                     </div>
                     <div class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
@@ -77,7 +77,7 @@
 
                     <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>Add
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">{{count($extraServices) > 0 ? '4' : '3'}}</span>Add
                             Payment Details
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>

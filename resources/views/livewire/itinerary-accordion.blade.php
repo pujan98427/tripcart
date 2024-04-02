@@ -83,7 +83,7 @@
 
                         </span>
                         <span>
-                            Included standard meals (
+                            Includes standard meals (
                             @foreach ($meals as $meal)
                             {{ $meal }} @if (!$loop->last)
                             ,

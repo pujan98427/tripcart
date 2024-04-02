@@ -3,7 +3,16 @@
         @foreach ($travellers as $traveller)
             <div class="space-y-4 md:space-y-6">
                 <h4 class="text-2xl inline-flex items-center gap-4">
-                    Traveller {{ $loop->iteration }} ({{ $loop->index === 0 ? __('Lead Traveller') : $traveller }})
+                    Traveller {{ $loop->iteration }}
+                        <span>
+                    @if($loop->index === 0)
+                            (Lead Traveller)
+                    @elseif($show_category)
+                                ({{ $traveller}})
+                    @else
+
+                    @endif
+                        </span>
                 </h4>
                 <div class="">
                     <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>
@@ -16,8 +25,12 @@
                         <option>Mrs.</option>
                         <option>Ms.</option>
                         </select>
-                        <input placeholder="Full Name" type="text"
-                               name="person[{{ $loop->index }}][name]"
+                        <input placeholder="First Name" type="text"
+                               name="person[{{ $loop->index }}][firstName]"
+                               form="checkout-form"
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />
+                        <input placeholder="Last Name" type="text"
+                               name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />
                     </div>
@@ -34,7 +47,7 @@
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold ">Phone Number <span class="text-alert-red">*</span></label>
-                            <input placeholder="Contact Number" type="text"
+                            <input placeholder="+1 1234567890" type="text"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 pl-4" />

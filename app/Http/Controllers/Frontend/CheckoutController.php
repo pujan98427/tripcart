@@ -87,6 +87,11 @@ class CheckoutController extends Controller
 
     public function store(string $domain, StoreBookingRequest $request)
     {
+        $request->person = array_map(function ($item) {
+            $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
+            return $item;
+        }, $request->person);
+
         $agency = Agency::where('domain', $domain)->first();
 
         if (!$agency) {
