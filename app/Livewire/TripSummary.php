@@ -48,6 +48,7 @@ class TripSummary extends Component
         $this->type = $type;
         $this->currency = $currency;
         $this->generateInitialPrice();
+        $this->updateTravelerCount($categories[0]['id']);
     }
 
     #[On('update-traveller-count')]

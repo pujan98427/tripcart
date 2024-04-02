@@ -15,6 +15,10 @@ class CounterComponent extends Component
     {
         $this->categoryId = $categoryId;
         $this->title = $title;
+        if($this->categoryId === 1){
+            $this->travellerCount++;
+            $this->dispatch('update-traveller-count-component', $this->title);
+        }
     }
 
     public function render()
