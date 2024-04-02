@@ -14,7 +14,7 @@ class Accordion extends Component
     {
         $this->title = $title;
         $this->description = $description;
-        $this->activeAccordion = $activeAccordion;
+        $this->activeAccordion = true;
     }
     protected $listeners = ['toggleSwitchUpdated' => 'updateExpandItinerary'];
     public function updateExpandItinerary($data): void
