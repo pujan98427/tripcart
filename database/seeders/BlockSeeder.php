@@ -38,7 +38,7 @@ class BlockSeeder extends Seeder
                             "image" => ["text" => "Image", "value" => null],
                             "video" => ["text" => "Video", "value" => null]
                         ],
-                        "value"=>null       //url or image based on condition above
+                        "value"=>'image'       //url or image based on condition above
                     ],
                     [
                         "type"=>"text",
@@ -68,7 +68,7 @@ class BlockSeeder extends Seeder
                         "type"=>"switch_toggle",
                         "name"=>"show_trip_search",
                         "text" => "Show Trip Search",
-                        "value" => null,
+                        "value" => true,
                         "description" => "Enable this option to show the trip search"
                     ]
                 ]),
@@ -78,7 +78,7 @@ class BlockSeeder extends Seeder
                         "type"=>"selection_option",
                         "text" => "Alignment",
                         "name" => "alignment",
-                        "value" => null,
+                        "value" => "left",
                         "options" => [
                             "left" => ["text" => "Left", "value" => null],
                             "center" => ["text" => "Center", "value" => null],
@@ -90,8 +90,8 @@ class BlockSeeder extends Seeder
                         "text" => "Font Size",
                         "name"=>"font_size",
                         "options" => [
-                            "title" => ["text" => "Title", "value" => null, "default"=>20,"name"=>"heading"],
-                            "description" => ["text" => "Description", "value" => null, "default"=>14,"name"=>"description"]
+                            "title" => ["text" => "Title", "value" => 20, "default"=>20,"name"=>"heading"],
+                            "description" => ["text" => "Description", "value" => 14, "default"=>14,"name"=>"description"]
                         ]
                     ]
                 ]),
@@ -118,7 +118,7 @@ class BlockSeeder extends Seeder
                             "type"=>"slider",
                             "name"=>"no_of_trips",
                             "text" => "No of Trips",
-                            "value"=>null,
+                            "value"=>6,
                             "default"=>6,
                         ],
                         [
@@ -152,7 +152,7 @@ class BlockSeeder extends Seeder
                             "type"=>"selection_option",
                             "text" => "Button Type",
                             "name" => "button_type",
-                            "value" => null,
+                            "value" => "ghost",
                             "options" => [
                                 "filled" => ["text" => "Filled", "value" => null],
                                 "ghost" => ["text" => "Ghost", "value" => null],
