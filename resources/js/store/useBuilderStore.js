@@ -29,7 +29,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         userBlockType: ref("content"),
         color: "#FFFFFF",
         userBlockLayoutPosition: ref("top"),
-        userBlockLayoutIndex: ref(null)
+        userBlockLayoutIndex: ref(null),
+        loader:false
     }),
     getters: {
         pageBlocks:  (state) => state.userBlockLayouts,
@@ -101,10 +102,14 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             axios
                 .get("/api/v1/blocks")
                 .then((response) => {
+                    this.loader= true;
                     this.blocks = response.data.data;
                 })
                 .catch((error) => {
                     toast.error(error.response.data.message);
+                })
+                .finally(() => {
+                    this.loader= false;
                 });
         },
         fetchUserPageBlocks(pageId) {

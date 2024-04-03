@@ -8,6 +8,8 @@ import {
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import draggable from "vuedraggable";
+import { onMounted, onUnmounted } from "vue";
+import ListLoader from "@/components/ListLoader.vue";
 
 const builderStore = useBuilderStore();
 
@@ -36,6 +38,7 @@ const deleteHandler = (index, id) => {
         </span>
     </div>
     <ul class="space-y-2 px-4 py-6">
+        <ListLoader />
         <draggable
             v-model="builderStore.userBlockLayouts"
             group="userBlockLayouts"

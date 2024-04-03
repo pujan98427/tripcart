@@ -43,10 +43,10 @@ watch( props, () => {
     </component>
      <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class="mt-10 md:mt-24 bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <div
-                class=" bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24 relative"
+                class=" "
             >
                 <h2 class="text-center text-6xl">
                     {{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}
