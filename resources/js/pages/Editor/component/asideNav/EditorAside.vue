@@ -239,7 +239,7 @@ const travelColorPicker = (newColor)=>{
                                 </div>
                             </div>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
+                        <div class="border-base-20" :class="block.classes?block.classes:''"></div>
                     </template>
                 </template>
                 <div class="flex items-center justify-between text-sm px-6">
