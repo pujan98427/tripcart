@@ -71,6 +71,11 @@ const changeBlockLayout = (position: "next" | "previous") => {
 
     builderStore.userBlockLayouts[userBlockLayoutIndex] = userBlockLayout;
 };
+
+const deleteHandler = (index, id) => {
+    builderStore.deleteBlock = true;
+    builderStore.deleteBlockReference.push([index, id] );
+};
 </script>
 
 <template>
@@ -140,7 +145,8 @@ const changeBlockLayout = (position: "next" | "previous") => {
                         class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center"
                     >
                         <button class="text-white hover:opacity-80">
-                            <DeleteSvg @click="builderStore.removeContentBlock(index, userBlockId)"
+                            
+                            <DeleteSvg @click.prevent="deleteHandler(index, userBlockId)"
                             />
                         </button>
                     </li>

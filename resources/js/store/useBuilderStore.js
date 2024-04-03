@@ -22,6 +22,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         footerBlocks: [],
         pages:  ref([]),
         blocks:  ref([]),
+        deleteBlockReference: [],
+        deleteBlock:ref(false),
         selectedPageId: ref(null),
         selectedPageName: ref(null),
         userBlockType: ref("content"),
@@ -31,7 +33,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
     }),
     getters: {
         pageBlocks:  (state) => state.userBlockLayouts,
-        getPages: (state) => state.pages
+        getPages: (state) => state.pages,
     },
     actions: {
         openPredefineBlock() {
@@ -196,6 +198,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             });
 
             this.selectedPageName =  selectedPage.name;
+        },
+        resetDeleteBlock(){
+            this.deleteBlockReference = [];
         }
-    },
+    }
 });

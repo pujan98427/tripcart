@@ -19,11 +19,12 @@ const handleToggle = (blockType) => {
 const settingClick = (block) => {
     builderStore.changeSettingTab(block);
 };
-const emits = defineEmits(["deleteBlock"]);
-const DeleteHandler = () => {
-    return emits("deleteBlock");
-    
-}
+
+const deleteHandler = (index, id) => {
+    builderStore.deleteBlock = true;
+    builderStore.deleteBlockReference.push([index, id] );
+};
+
 </script>
 
 <template>
@@ -80,7 +81,7 @@ const DeleteHandler = () => {
                         /> -->
                         <DeleteSvg
                             class="invisible opacity-0 group-hover:opacity-100 transition-all hover:text-alert-red duration-100 group-hover:visible"
-                            @click="DeleteHandler"
+                            @click.prevent="deleteHandler(index, blockLayout.id)"
                         />
                         <SettingSvg
                             class="hover:text-primary-100"

@@ -73,7 +73,7 @@ import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-
+import DeleteModal from "@/components/DeleteModal.vue";
 
 
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
@@ -85,7 +85,7 @@ const builderStore = useBuilderStore();
 onMounted(() => {
 });
 
-
+const showDeleteModal = ref(false);
 const toggleCustomizer = ref(true);
 const previousBlockLayoutIndexForSettings = ref(null);
 
@@ -108,11 +108,18 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
     builderStore.changeSettingTab(blockLayout);
     previousBlockLayoutIndexForSettings.value = index;
 }
-const deleteBlock = ():void =>{
-    console.log('pujan');
+console.log(builderStore.deleteBlockReference);
+
+const confirmDelete = ():void =>{
+    const index = builderStore.deleteBlockReference[0][0];
+    const id = builderStore.deleteBlockReference[0][1];
+    builderStore.removeContentBlock(index, id)
+    builderStore.resetDeleteBlock();
+    builderStore.deleteBlock = false;
     
-    showDeleteModal.value = true;
-    // builderStore.removeContentBlock(index,blockLayout.id,)
+    // index = builderStore.deleteBlockReference[0];
+    // id = builderStore.deleteBlockReference[1];
+    // 
 };
 
 </script>
@@ -204,7 +211,8 @@ const deleteBlock = ():void =>{
 
             <TemplateLibrary />
         </main>
-    
+        <!-- @cancelDelete="showDeleteModal = false" -->
+        <DeleteModal v-if="builderStore.deleteBlock" @confirmDelete="confirmDelete" @cancelDelete="builderStore.deleteBlock = false"/>
     </Layout>
 </template>
 <style lang="scss">
