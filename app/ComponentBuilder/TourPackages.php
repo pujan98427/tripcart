@@ -8,7 +8,7 @@ use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
 use Illuminate\Support\Facades\Blade;
 
-class PopularPackages extends ComponentBuilder
+class TourPackages extends ComponentBuilder
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
