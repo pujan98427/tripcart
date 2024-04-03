@@ -582,8 +582,8 @@ const travelColorPicker = (newColor)=>{
                 <template v-if="builderStore.layout_settings">
                     <template v-for="(block,index) in builderStore.style_settings" :key="index">
                         <div class="px-6" v-if="block.type=='selection_option'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
-                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
+                            <fieldset class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
                                            class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
@@ -593,26 +593,25 @@ const travelColorPicker = (newColor)=>{
                                         {{ option.text }}
                                     </label>
                                 </span>
-                            </div>
+                            </fieldset>
                         </div>
                         <div class="px-6 mt-6 " v-if="block.type=='slider'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
 
-                            <div v-for="(option,index) in block.options" :key="index" class="">
-                                <span class="text-sm inline-block"> {{ option.text }} </span>
-                                <div class="flex-1 flex gap-4 items-center mt-2.5">
-                                    <Slider :id="index" v-model="option.value" :tooltips="false" :name="block.name"></Slider>
-                                    <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
+                            <fieldset v-for="(option,index) in block.options" :key="index" class="mt-4">
+                                <legend class="text-sm inline-block"> {{ option.text }} </legend>
+                                <div class=" flex gap-4 items-center mt-2.5">
+                                    <Slider :id="index" v-model="option.value" :tooltips="false" :name="block.name" class="flex-1" ></Slider>
+                                    <div class="text-primary-100 openInput inline-flex items-center text-xs py-1.5 px-1.5 min-w-[40px] rounded shadow-1 border border-primary-100  whitespace-nowrap" contenteditable="true"
                                          @input="
                                         updateAgeRange(
                                             $event.target.textContent,
                                         )
                                         ">
-                                        {{ option.value }}
+                                        {{ option.value }} px
                                     </div>
                                 </div>
-
-                            </div>
+                            </fieldset>
                         </div>
                         <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='color_picker'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>

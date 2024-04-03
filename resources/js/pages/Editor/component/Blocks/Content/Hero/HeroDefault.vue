@@ -66,7 +66,7 @@ watch( props, () => {
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
               <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
-                <div class="relative   max-w-[634px]   mr-auto hero-alignment " style="">
+                <div class="relative   max-w-[634px]    hero-alignment " style="">
                     <h2
                             class="text-6xl text-white text-[clamp(32px,calc((32px_+_var(--headingFontSize))_/_2_+_1.0416666666666665vw),_var(--headingFontSize))]  font-bold  md:leading-[1.18]"
                         >
@@ -212,7 +212,7 @@ watch( props, () => {
                 </div>
                 <div class="flex items-center basis-[57px]">
                     <button
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto"
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto rounded-lg bg-gradient-custom "
                     >
                         <svg
                             fill="none"
@@ -244,7 +244,7 @@ watch( props, () => {
         @apply mx-auto text-center;
     }
     &[alignment="right"] .hero-alignment{
-        @apply ml-auto text-center;
+        @apply ml-auto text-right;
     }
   
 }
