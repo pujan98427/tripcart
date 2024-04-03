@@ -38,19 +38,21 @@ class BlockSeeder extends Seeder
                             "image" => ["text" => "Image", "value" => null],
                             "video" => ["text" => "Video", "value" => null]
                         ],
-                        "value"=>'image'       //url or image based on condition above
+                        "value"=>'image',       //url or image based on condition above
+                        "classes"=>'border-b my-4',
                     ],
                     [
                         "type"=>"text",
                         "name"=>"heading",
                         "text" => "Title",
-                        "value" => null
+                        "value" => null,
                     ],
                     [
                         "name"=>"description",
                         "type"=>"description",
                         "text" => "Description",
-                        "value" => null
+                        "value" => null,
+                        "classes"=>'border-b my-4',
                     ],
                     [
                         "type"=>"text",
@@ -62,14 +64,16 @@ class BlockSeeder extends Seeder
                         "type"=>"text",
                         "name"=>"button_url",
                         "text" => "Button URL",
-                        "value" => null
+                        "value" => null,
+                        "classes"=>'border-b my-4',
                     ],
                     [
                         "type"=>"switch_toggle",
                         "name"=>"show_trip_search",
                         "text" => "Show Trip Search",
                         "value" => true,
-                        "description" => "Enable this option to show the trip search"
+                        "description" => "Enable this option to show the trip search",
+                        "classes"=>'border-b my-4',
                     ]
                 ]),
                 'style_settings'=>json_encode(
@@ -83,7 +87,8 @@ class BlockSeeder extends Seeder
                             "left" => ["text" => "Left", "value" => null],
                             "center" => ["text" => "Center", "value" => null],
                             "right" => ["text" => "Right", "value" => null]
-                        ]
+                        ],
+                        "classes"=>'border-b my-4',
                     ],
                     [
                         "type"=>"slider",
@@ -92,7 +97,8 @@ class BlockSeeder extends Seeder
                         "options" => [
                             "title" => ["text" => "Title", "value" => 20, "default"=>20,"name"=>"heading"],
                             "description" => ["text" => "Description", "value" => 14, "default"=>14,"name"=>"description"]
-                        ]
+                        ],
+                        "classes"=>'border-b my-4',
                     ]
                 ]),
             ],
@@ -112,7 +118,8 @@ class BlockSeeder extends Seeder
                             "type"=>"description",
                             "name"=>"description",
                             "text" => "Description",
-                            "value" => null
+                            "value" => null,
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"slider",
@@ -120,6 +127,7 @@ class BlockSeeder extends Seeder
                             "text" => "No of Trips",
                             "value"=>6,
                             "default"=>6,
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"select",
@@ -131,6 +139,7 @@ class BlockSeeder extends Seeder
                                 "custom"
                             ],
                             "trips_id"=>null,
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"text",
@@ -142,7 +151,8 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_url",
                             "text" => "Button URL", 
-                            "value" => null
+                            "value" => null,
+                            "classes"=>'border-b my-4',
                         ],
                     ]
                 ),
@@ -156,7 +166,8 @@ class BlockSeeder extends Seeder
                             "options" => [
                                 "filled" => ["text" => "Filled", "value" => null],
                                 "ghost" => ["text" => "Ghost", "value" => null],
-                            ]
+                            ],
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"color_picker",
@@ -171,6 +182,7 @@ class BlockSeeder extends Seeder
                             "name"=>"discount_batch",
                             "value"=>null,
                             "default"=>"#ffffff",
+                            "classes"=>'border-b my-4',
                         ]
                     ]
                 )
