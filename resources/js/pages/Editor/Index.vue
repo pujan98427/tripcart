@@ -116,6 +116,7 @@ const confirmDelete = ():void =>{
     builderStore.removeContentBlock(index, id)
     builderStore.resetDeleteBlock();
     builderStore.deleteBlock = false;
+    document.body.style.overflow="auto";
     
     // index = builderStore.deleteBlockReference[0];
     // id = builderStore.deleteBlockReference[1];

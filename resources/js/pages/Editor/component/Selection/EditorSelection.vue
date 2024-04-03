@@ -73,6 +73,7 @@ const changeBlockLayout = (position: "next" | "previous") => {
 };
 
 const deleteHandler = (index, id) => {
+    document.body.style.overflow="hidden";
     builderStore.deleteBlock = true;
     builderStore.deleteBlockReference.push([index, id] );
 };
