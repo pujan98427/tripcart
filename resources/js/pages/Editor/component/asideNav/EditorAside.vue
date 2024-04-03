@@ -186,7 +186,7 @@ const travelColorPicker = (newColor)=>{
                 <template v-if="builderStore.layout_settings">
                     <template v-for="(block,index) in builderStore.layout_settings" :key="index">
                         <div class="px-6" v-if="block.type=='selection_option'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
                             <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
@@ -200,16 +200,16 @@ const travelColorPicker = (newColor)=>{
                             </div>
                         </div>
                         <div class="px-6" v-if="block.type=='text'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
-                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
+                            <fieldset class="mt-1.5 ">
                                 <Input v-model="block.value" placeholder="Enter text here" type="text" :name="block.name"/>
-                            </div>
+                            </fieldset>
                         </div>
                         <div class="px-6" v-if="block.type=='description'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
-                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
-                                <textarea v-model="block.value" cols="50" placeholder="Enter text here" :name="block.name"></textarea>
-                            </div>
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
+                            <fieldset class="mt-1.5 ">
+                                <textarea class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="block.value" cols="50"  placeholder="Enter text here" :name="block.name" v-autoResize></textarea>
+                            </fieldset>
                         </div>
                         <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='switch_toggle'">
                             <div class="inline-flex items-center gap-1">
@@ -217,7 +217,7 @@ const travelColorPicker = (newColor)=>{
                                 <span
                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer">
                                     <HelpToolSvg />
-                                    <ToolTip class="max-w-[200px!important]">{{ block.description }}</ToolTip>
+                                    <ToolTip class="max-w-[200px!important]" :centerMode="true" >{{ block.description }}</ToolTip>
                                 </span>
                             </div>
                             <div class="">
