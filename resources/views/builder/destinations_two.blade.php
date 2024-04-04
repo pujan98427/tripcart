@@ -1,3 +1,16 @@
+<style>
+    .destination-two {
+  display: flex;
+  flex-wrap: wrap;
+}
+.destination-two .grid-item {
+  width: 30%;
+}
+.destination-two .grid-item:is(&:nth-child(1),&:nth-child(4),&:nth-child(5),&:nth-child(8))   {
+  width: 67%;
+}
+
+</style>
 <div class="m-[var(--section-spacing)] relative">
     <h2 class="text-center text-6xl">
         {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Next Travel Destinations" }}
