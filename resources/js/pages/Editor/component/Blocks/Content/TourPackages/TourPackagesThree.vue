@@ -1,43 +1,59 @@
 <script lang="ts" setup>
-import { reactive } from 'vue';
+import { reactive, watch } from 'vue';
+
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
+    layout_settings:Object;
+    style_settings:Object;
+}
+interface Style{
+    "sectionBackgroundColor": string;
+    "batchBackgroundColor": string;
+    "buttonType": string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
+    userBlockId: null,
+    layout_settings:null,
+    style_settings:null
 });
-interface Style{
-    "sectionBackgroundColor": string;
-    "batchBackgroundColor": string;
-}
+
 const styles = reactive<Style>({
-    "sectionBackgroundColor": "#f2f7fc",
-    "batchBackgroundColor": "#FF754C",
+    "sectionBackgroundColor": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'#f2f7fc',
+    "batchBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].value:'#FF754C',
+    "buttonType": props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].value:'filled',
 })
+
+watch( props, () => {
+        styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
+        styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
+        styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    });
 </script>
 <template>
     <component :is="'style'">
         .tour-package-section{
             --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
             --batchBackgroundColor:{{ styles.batchBackgroundColor }};
-        }
+    }
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
             class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
-            <h2 class="text-center text-6xl">Our Tour Packages</h2>
+            <h2 class="text-center text-6xl">{{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}</h2>
             <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">
-                Keep calm and travel
+                {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Keep calm and travel" }}
             </p>
             <div
                 class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
             >
                 <div
-                    v-for="item in 6"
+                    v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
                     class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
                 >
                     <figure class="relative rounded-3xl z-[2]">
@@ -171,10 +187,13 @@ const styles = reactive<Style>({
             </div>
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
-                    class="inline-block group relative w-full overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 py-3.5 px-6"
-                    href=""
-                    >View All Packages</a
-                >
+                    class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+                    :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'"
+                    :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
+            >
+                {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:"View All Packages" }}
+            </a
+            >
             </div>
         </div>
 

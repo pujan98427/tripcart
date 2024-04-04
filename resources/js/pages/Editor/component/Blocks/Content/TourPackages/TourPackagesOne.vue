@@ -1,28 +1,58 @@
 <script lang="ts" setup>
+import { reactive, watch } from 'vue';
+
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
+    layout_settings:Object;
+    style_settings:Object;
+}
+interface Style{
+    "sectionBackgroundColor": string;
+    "batchBackgroundColor": string;
+    "buttonType": string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: 'Default Section',
-    index: 0
+    name: "Default Section",
+    index: 0,
+    userBlockId: null,
+    layout_settings:null,
+    style_settings:null
 });
+
+const styles = reactive<Style>({
+    "sectionBackgroundColor": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'#f2f7fc',
+    "batchBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].value:'#FF754C',
+    "buttonType": props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].value:'filled',
+})
+
+watch( props, () => {
+        styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
+        styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
+        styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    });
 
 </script>
 <template>
-   
+   <component :is="'style'">
+        .tour-package-section{
+            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
+            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
+    }
+    </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section" >
-        <h2 class="text-center text-6xl">Most Popular Packages</h2>
+        <h2 class="text-center text-6xl">{{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}</h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
         >
-            Find and book a great experience.
+        {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Find and book a great experience" }}
         </p>
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
-            <div v-for="items in 6" :key="item">
+            <div v-for="items in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)" :key="item">
                 <figure>
                     <img
                         alt=""
