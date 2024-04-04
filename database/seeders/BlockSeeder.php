@@ -46,6 +46,7 @@ class BlockSeeder extends Seeder
                         "name"=>"heading",
                         "text" => "Title",
                         "value" => null,
+                        "classes"=>'my-2',
                     ],
                     [
                         "name"=>"description",
@@ -58,7 +59,8 @@ class BlockSeeder extends Seeder
                         "type"=>"text",
                         "name"=>"button_label",
                         "text" => "Button Label",
-                        "value" => null
+                        "value" => null,
+                        "classes"=>'my-2',
                     ],
                     [
                         "type"=>"text",
