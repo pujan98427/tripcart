@@ -57,7 +57,7 @@
                                     :key="'destinations-' . $trip->destinations" />
                             </div>
                             <h2 class="text-xl mt-2">
-                                <a class="hover:text-primary-100" href="{{ ' /' . $seoTripSlug }}">{{ $trip->name }}</a>
+                                <a class="hover:text-primary-100" href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
                             </h2>
                             <div class="border-t border-base-20 my-4"></div>
                             <div class="">
