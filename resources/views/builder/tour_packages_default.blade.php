@@ -62,7 +62,7 @@
                             <div class="border-t border-base-20 my-4"></div>
                             <div class="">
                                 <ul
-                                    class="flex items-center gap-4 flex-wrap justify-between"
+                                    class="flex items-center gap-8 flex-wrap "
                                 >
                                     @if ($trip->defaultPrice)
                                         <li class="inline-flex items-center flex-nowrap">

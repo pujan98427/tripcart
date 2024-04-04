@@ -114,7 +114,8 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"title",
                             "text" => "Title",
-                            "value" => null
+                            "value" => null,
+                            "classes"=>'my-2',
                         ],
                         [
                             "type"=>"description",
@@ -129,7 +130,7 @@ class BlockSeeder extends Seeder
                             "text" => "No of Trips",
                             "value"=>6,
                             "default"=>6,
-                            "classes"=>'border-b my-4',
+                            "classes"=>' my-4',
                         ],
                         [
                             "type"=>"select",
@@ -147,7 +148,8 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_label",
                             "text" => "Button Label",
-                            "value" => null
+                            "value" => null,
+                            "classes"=>' my-2',
                         ],
                         [
                             "type"=>"text",
@@ -177,6 +179,7 @@ class BlockSeeder extends Seeder
                             "name"=>"background_color",
                             "value"=>null,
                             "default"=>"#ffffff",
+                            "classes"=>' py-2 ',
                         ],
                         [
                             "type"=>"color_picker",

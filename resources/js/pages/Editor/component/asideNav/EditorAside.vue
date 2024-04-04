@@ -211,7 +211,7 @@ const travelColorPicker = (newColor)=>{
                                 <textarea class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="block.value" cols="50"  placeholder="Enter text here" :name="block.name" v-autoResize></textarea>
                             </fieldset>
                         </div>
-                        <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='switch_toggle'">
+                        <div class="px-6  flex items-center justify-between" v-if="block.type=='switch_toggle'">
                             <div class="inline-flex items-center gap-1">
                                 <span class="text-sm inline-block">{{ block.text }} </span>
                                 <span
@@ -613,15 +613,15 @@ const travelColorPicker = (newColor)=>{
                                 </div>
                             </fieldset>
                         </div>
-                        <div class="px-6 mt-6 flex items-center justify-between" v-if="block.type=='color_picker'">
-                            <span class="text-sm inline-block"> {{ block.text }} </span>
-                            <div class="relative">
+                        <div class="px-6  flex items-center justify-between" v-if="block.type=='color_picker'">
+                            <label class="text-sm inline-block" > {{ block.text }} </label>
+                            <fieldset class="relative inline-flex" :class="showColorPicker==block.name ? '' : ' '">
                                 <span
                                     :style="`background-color: ${block.value}`"
-                                    class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
+                                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                                     @click="colorPicker(block.name)">
                                 </span>
-                                <div v-if="showColorPicker==block.name" class="color-picker--wrapper right-0">
+                                <div v-if="showColorPicker==block.name" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]">
                                     <ColorPicker
                                         :color="block.value"
                                         :colors-default="defaultColors"
@@ -636,9 +636,9 @@ const travelColorPicker = (newColor)=>{
                                         Close
                                     </button>
                                 </div>
-                            </div>
+                            </fieldset>
                         </div>
-                        <div class="border-b border-base-20 my-4"></div>
+                        <div class="border-base-20" :class="block.classes?block.classes:''"></div>
                     </template>
                 </template>
                 <div class="flex items-center justify-between text-sm px-6">
