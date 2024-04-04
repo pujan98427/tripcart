@@ -32,7 +32,7 @@ const styles = reactive<Styles>({
             --iconColor:{{ styles.iconColor }};
         }
     </component>
-    <div class="mt-10 md:mt-24 relative feature-section">
+    <div :id="`userBlockLayout-${index}`" class="mt-10 md:mt-24 relative feature-section">
         <div
             class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20"
         >

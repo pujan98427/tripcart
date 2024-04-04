@@ -1,6 +1,8 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+const index = 10;
+</script>
 <template>
-    <div class="m-[var(--section-spacing)] relative">
+    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative">
         <div
             class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
         >
