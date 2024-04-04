@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import ListLoader from "@/components/ListLoader.vue";
 import {
     HeaderSvg,
     SettingSvg
@@ -19,7 +20,8 @@ const settingClick = (block) => {
         </span>
     </div>
     <ul class="space-y-2 px-4 py-6">
-        <template v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id">
+        <ListLoader  v-if="builderStore.loader" :single="true" />
+        <template v-else v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id"  >
             <li
                 v-if="blockLayout.block_type === 'header'"
                 class="flex items-center justify-between text-sm px-2 rounded-lg hover:bg-[#F1F1F1] group relative"

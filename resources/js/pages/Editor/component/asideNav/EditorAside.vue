@@ -595,7 +595,7 @@ const travelColorPicker = (newColor)=>{
                                 </span>
                             </fieldset>
                         </div>
-                        <div class="px-6 mt-6 " v-if="block.type=='slider'">
+                        <div class="px-6  " v-if="block.type=='slider'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
 
                             <fieldset v-for="(option,index) in block.options" :key="index" class="mt-4">
