@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref,reactive } from 'vue';
 
 interface PropsInterface {
     name: string;
@@ -16,7 +16,12 @@ const Destinations = ref([]);
 onMounted(() => {
     fetchDestinations();
 });
-
+interface Style{
+    "buttonType": string;
+}
+const styles = reactive<Style>({
+    "buttonType": 'filled',
+})
 const fetchDestinations = () => {
     axios.get('/api/v1/trip/destinations').then((response) => {
         Destinations.value = response.data;

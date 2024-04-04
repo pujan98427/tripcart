@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref,reactive } from 'vue';
 
 interface PropsInterface {
     name: string;
@@ -16,6 +16,12 @@ const Destinations = ref([]);
 onMounted(() => {
     fetchDestinations();
 });
+interface Style{
+    "buttonType": string;
+}
+const styles = reactive<Style>({
+    "buttonType": 'filled',
+})
 
 const fetchDestinations = () => {
     axios.get('/api/v1/trip/destinations').then((response) => {
@@ -24,7 +30,8 @@ const fetchDestinations = () => {
 };
 </script>
 <template>
-    <div class="m-[var(--section-spacing)] relative">
+
+    <div class="m-[var(--section-spacing)] relative destination-section">
         <h2 class="text-center text-6xl">Next Travel Destinations</h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"

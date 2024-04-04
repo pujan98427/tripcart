@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import axios from 'axios';
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, reactive } from 'vue';
 
 const ActivitiesDefault = ref([]);
 
@@ -8,7 +8,9 @@ interface PropsInterface {
     name: string;
     index: string | number;
 }
-
+interface Style{
+    "buttonType": string;
+}
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
     index: 0
@@ -24,6 +26,10 @@ const fetchActivities = () => {
         ActivitiesDefault.value = response.data;
     });
 };
+
+const styles = reactive<Style>({
+    "buttonType": 'filled',
+})
 </script>
 <template>
     <div class="m-[var(--section-spacing)] relative">
