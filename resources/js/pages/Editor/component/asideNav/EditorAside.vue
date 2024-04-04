@@ -60,7 +60,6 @@ const defaultColors = [
 ];
 
 
-
 function colorPicker(block_name) {
     showColorPicker.value = block_name;
 }

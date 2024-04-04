@@ -42,7 +42,7 @@ watch( props, () => {
             --batchBackgroundColor:{{ styles.batchBackgroundColor }};
     }
     </component>
-    <div class="m-[var(--section-spacing)] relative tour-package-section" >
+    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative tour-package-section" >
         <h2 class="text-center text-6xl">{{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}</h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"

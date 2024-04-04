@@ -44,7 +44,7 @@ const getNavigationLists = (() => {
 });
 </script>
 <template>
-    <footer class="bottom-0 left-0 right-0 ">
+    <footer class="p-[var(--section-spacing)] bottom-0 left-0 right-0 ">
         <div class="bg-[#101F37] text-[rgb(var(--white-color))] py-16">
             <div class="container-1320 mx-auto">
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -176,7 +176,7 @@ const getNavigationLists = (() => {
             </div>
         </div>
 
-        <div class="bg-[rgb(var(--white-color))]  text-center md:text-left py-6 px-4  ">
+        <div class="bg-[rgb(var(--white-color))]   text-center md:text-left py-6 px-4  ">
             <div class="container-1320 mx-auto md:flex md:justify-between md:items-center md:gap-4 md:flex-wrap">
                 <p>Copyright © Travel Engine. All Rights Reserved.</p>
                 <div class="hidden md:flex items-center gap-4 font-semibold">
