@@ -3,7 +3,7 @@
 ])
 
 
-<footer class=" absolute bottom-0 left-0 right-0 ">
+<footer class=" absolute bottom-0 left-0 right-0 p-[var(--section-spacing)] ">
     <div class="bg-[#101F37] text-[rgb(var(--white-color))] py-16">
         <div class="container-1320 mx-auto">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
