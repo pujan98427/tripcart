@@ -38,13 +38,15 @@ const deleteHandler = (index, id) => {
         </span>
     </div>
     <ul class="space-y-2 px-4 py-6">
-        <ListLoader />
+        <ListLoader  v-if="builderStore.loader"/>
         <draggable
+            v-else
             v-model="builderStore.userBlockLayouts"
             group="userBlockLayouts"
             item-key="id"
             @end="drag = false"
             @start="drag = true"
+            
         >
             <!--            <template v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id">-->
             <template #item="{ element: blockLayout, index }">

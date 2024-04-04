@@ -29,6 +29,7 @@ import {
     TourPackagesTwoComponent,
     pascalCase,
 } from '../Editor/helpers/builderBlockImporter';
+import { FacebookLoader } from "vue-content-loader";
 export default {
     components: {
         HeaderDefaultComponent,
@@ -167,12 +168,17 @@ const confirmDelete = ():void =>{
                 "
                 class=""
             >
+               
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
                     class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto"
                 >
+                    <div class="max-w-[860px] mx-auto" v-if="builderStore.loader" >
+                        <FacebookLoader />
+                    </div>
                     <template
+                       v-else
                         v-for="(userBlockLayout, index) in builderStore.userBlockLayouts"
                         :key="index"
                     >

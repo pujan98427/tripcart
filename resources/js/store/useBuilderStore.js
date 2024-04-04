@@ -30,7 +30,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         color: "#FFFFFF",
         userBlockLayoutPosition: ref("top"),
         userBlockLayoutIndex: ref(null),
-        loader:false
+        loader:ref(true)
     }),
     getters: {
         pageBlocks:  (state) => state.userBlockLayouts,
@@ -116,10 +116,13 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             axios
                 .get(`/api/v1/user-page-blocks/${pageId}`)
                 .then((response) => {
+                    this.loader= true;
                     this.userBlockLayouts = response.data.data;
                 })
                 .catch((error) => {
                     toast.error(error.response.data.message);
+                }).finally(() => {
+                    this.loader= false;
                 });
         },
         saveUserBlockLayouts() {
