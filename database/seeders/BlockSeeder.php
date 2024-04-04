@@ -200,7 +200,83 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Destinations',
                 'type' => 'content',
-                'identifier' => 'destinations'
+                'identifier' => 'destinations',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"layout_selection",
+                            "text" => "Layout",
+                            "name"=>"layout_selector",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null],
+                                "video" => ["text" => "Video", "value" => null]
+                            ],
+                            "value"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"destination_filter",
+                            "text" => "Choose Destinations",
+                            "value"=>null,
+                            "options"=>[
+                                "custom"
+                            ],
+                            "destinations_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"destionation_button_label",
+                            "text" => "Destination Button Label",
+                            "value" => null,
+                            "classes"=>' my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null,
+                            "classes"=>' my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_url",
+                            "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Button Type",
+                            "name" => "button_type",
+                            "value" => "ghost",
+                            "options" => [
+                                "filled" => ["text" => "Filled", "value" => null],
+                                "ghost" => ["text" => "Ghost", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                )
             ],
             [
                 'name' => 'Trip Gallery',
