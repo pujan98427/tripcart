@@ -15,6 +15,7 @@ const blockLayouts = computed(() => {
     builderStore.blocks.forEach((block) => {
         if (block.type === builderStore.userBlockType) {
             block.layouts.forEach((layout) => {
+                layout.isLoaded= false;
                 if (selectedBlockId.value === block.id) {
                     layouts.push(layout);
                 } else if (selectedBlockId.value === null) {
@@ -42,6 +43,9 @@ function setSelectedBlockId(blockId) {
     selectedBlockId.value = blockId;
 }
 
+function onImgLoad (index) {
+    blockLayouts[index].isLoaded = true;
+}
 </script>
 <template>
     <transition
@@ -188,17 +192,22 @@ function setSelectedBlockId(blockId) {
                                     class="p-8 border-l border-base-30 min-h-screen flex-1"
                                 >
                                     <div class="grid grid-cols-3 gap-4">
-                                        <div
-                                            v-for="(
-                                                blockLayout, index
-                                            ) in blockLayouts"
-                                            class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group"
-                                        >
+                                        <div v-for="(blockLayout, index) in blockLayouts" :key="index" class="shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group">
                                             <div class="p-4">
+                                                 {{ blockLayout.identifier }}
                                                 <img
+                                                    v-if="blockLayout.isLoaded"
+                                                    class="rounded-lg w-full h-full"
+                                                    :src="`/images/blocks/${blockLayout.identifier}.jpg`"
+                                                    @load="onImgLoad(index)"
+                                                />
+                                                
+                                                    <img
+                                                    v-else
                                                     class="rounded-lg"
                                                     src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856"
-                                                />
+                                                    />
+                                            <h2>{{ blockLayout.isLoaded }}</h2>
                                             </div>
                                             <div
                                                 class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -215,15 +224,6 @@ function setSelectedBlockId(blockId) {
                                                             </span>
                                                         Insert
                                                     </Button>
-                                                    
-                                                    <!-- <div class="text-center"> {{ blockLayout.name }}</div> -->
-                                                    <!-- <button
-                                                        class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center  child-group ">
-                                                            <span class="">
-                                                                <HeartOutlineSvg />
-                                                            </span>
-                                                         <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span>
-                                                    </button> -->
                                                 </div>
                                             </div>
                                         </div>
