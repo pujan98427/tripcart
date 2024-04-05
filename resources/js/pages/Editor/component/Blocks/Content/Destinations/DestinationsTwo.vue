@@ -37,11 +37,11 @@ watch( props, () => {
         {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Popular Destinations" }}
         </p>
         <div
-            class="container-1320 mx-auto  destination-two  gap-5 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
         >
             <div
                 v-for="item in 3"
-                class="relative group overflow-hidden grid-item"
+                class="relative group overflow-hidden grid-item max-h-[450px] rounded-3xl"
             >
                 <figure class="w-full h-full ">
                     <img
@@ -90,15 +90,4 @@ watch( props, () => {
     </div>
     <!--    </section>-->
 </template>
-<style lang="scss">
-.destination-two{
-    @apply flex  flex-wrap;
-    .grid-item {
-        @apply w-[30%];
-        &:nth-child(1),&:nth-child(4),&:nth-child(5),&:nth-child(8){
-            @apply w-[67%];
-        }
-  }
-}
-  
-</style>
+

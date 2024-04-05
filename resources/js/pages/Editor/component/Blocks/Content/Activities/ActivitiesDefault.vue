@@ -48,11 +48,11 @@ watch( props, () => {
                 :key="index"
                 class="text-center"
             >
-                <figure>
+                <figure class="pt-[139%] relative">
                     <img
                         src="https://picsum.photos/250/250"
                         alt=""
-                        class="rounded-full max-w-[202px] max-h-[280px] mx-auto w-full h-full"
+                        class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
                         srcset=""
                     />
                 </figure>

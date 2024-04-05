@@ -1,14 +1,9 @@
 <style>
-    .destination-two {
+.destination-two {
   display: flex;
   flex-wrap: wrap;
 }
-.destination-two .grid-item {
-  width: 30%;
-}
-.destination-two .grid-item:is(&:nth-child(1),&:nth-child(4),&:nth-child(5),&:nth-child(8))   {
-  width: 67%;
-}
+
 
 </style>
 <div class="m-[var(--section-spacing)] relative">
@@ -21,17 +16,17 @@
         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Popular Destinations" }}
     </p>
     <div
-        class="container-1320 mx-auto  destination-two  gap-5 md:gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
     >
         @foreach ($destinations as $destination)
             <div
-                class="relative group overflow-hidden grid-item">
-                <figure class="w-full h-full ">
+                class="relative group overflow-hidden  max-h-[450px] rounded-3xl">
+                <figure class="">
                     @if ($destination->defaultImage)
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-3xl w-full h-full object-cover"
+                            class="rounded-3xl  object-cover"
                         />
                     @else
                         <img

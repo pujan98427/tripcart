@@ -15,19 +15,19 @@
         @foreach ($activities as $activity)
             <div
                 class="text-center">
-                <figure>
+                <figure class="pt-[139%] relative">
                     @if ($activity->defaultImage)
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-full max-w-[202px] max-h-[280px] mx-auto w-full h-full"
+                            class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
                             srcset=""
                         />
                     @else
                         <img
                             src="https://picsum.photos/250/250"
                             alt=""
-                            class="rounded-full max-w-[202px] max-h-[280px] mx-auto w-full h-full"
+                            class="absolute top-0 left-0 rounded-[150px] object-cover  mx-auto w-full h-full"
                             srcset=""
                         />
                     @endif
