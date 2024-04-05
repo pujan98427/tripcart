@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const styles = reactive<Style>({
-    "buttonType": props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].value:'filled',
+    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].value:'filled',
 })
 
 watch( props, () => {

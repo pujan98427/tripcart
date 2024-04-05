@@ -45,4 +45,9 @@ class TripActivity extends Model
     {
         return $this->morphMany(PageSocialSeoSetting::class, 'seoable');
     }
+
+    public function defaultImage(): MorphOne
+    {
+        return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
+    }
 }

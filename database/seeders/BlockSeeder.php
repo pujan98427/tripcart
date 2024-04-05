@@ -286,7 +286,76 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Activities',
                 'type' => 'content',
-                'identifier' => 'activities'
+                'identifier' => 'activities',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"layout_selection",
+                            "text" => "Layout",
+                            "name"=>"layout_selector",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null],
+                                "video" => ["text" => "Video", "value" => null]
+                            ],
+                            "value"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"activity_filter",
+                            "text" => "Choose Activity",
+                            "value"=>null,
+                            "options"=>[
+                                "custom"
+                            ],
+                            "activities_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null,
+                            "classes"=>' my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_url",
+                            "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Button Type",
+                            "name" => "button_type",
+                            "value" => "ghost",
+                            "options" => [
+                                "filled" => ["text" => "Filled", "value" => null],
+                                "ghost" => ["text" => "Ghost", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                )
             ],
             [
                 'name' => 'Call to action',
