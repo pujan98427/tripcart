@@ -58,7 +58,7 @@ watch( props, () => {
         } 
     </component>
     
-    <section :id="`userBlockLayout-${index}`" aria-labelledby="hero-section" class="mx-auto relative  hero-section "  :alignment="styles.textAlignment">
+    <div :id="`userBlockLayout-${index}`" aria-labelledby="hero-section" class="mx-auto relative  hero-section "  :alignment="styles.textAlignment">
         <div class="relative overflow-hidden ">
           <div class="absolute inset-0">
             <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" />
@@ -233,7 +233,7 @@ watch( props, () => {
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 </template>
 <style lang="scss" scoped>
 .hero-section{
