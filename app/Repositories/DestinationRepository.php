@@ -11,9 +11,10 @@ class DestinationRepository
 {
     /**
      * @param int $userId
+     * @param int $count
      * @return Collection<Trip>
      */
-    public function getDestinations(int $userId): Collection
+    public function getDestinations(int $userId, int $count): Collection
     {
         return TripDestination::query()
             ->with(['defaultImage'])
@@ -21,7 +22,7 @@ class DestinationRepository
                 'user_id' => $userId,
                 'is_active' => true
             ])
-            ->limit(3)
+            ->limit($count)
             ->orderBy('created_at', 'desc')
             ->get();
     }

@@ -40,7 +40,7 @@ watch( props, () => {
             class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
         >
             <div
-                v-for="item in 3"
+                v-for="item in 4"
                 class="relative group overflow-hidden grid-item max-h-[450px] rounded-3xl"
             >
                 <figure class="w-full h-full ">

@@ -18,7 +18,8 @@ class Destinations extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $destinations = $this->destinationRepository->getDestinations($this->userId);
+        $count = str_contains($userPageBlock->blockLayout->identifier,'two')?4:3;
+        $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
         $settings = $userPageBlock->settings;
 
         $seoDestinationSlug = $userPageBlock->user->seo->destination;
