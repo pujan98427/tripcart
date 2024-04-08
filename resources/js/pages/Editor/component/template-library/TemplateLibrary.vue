@@ -311,31 +311,24 @@ function onImgLoad (index) {
                                             <div class="p-4">
                                                 <img
                                                     class="rounded-lg"
-                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg?w=1380&t=st=1709791276~exp=1709791876~hmac=6a1dfc9dfab85778262c7731e3934ec2da9e9e458d2706a14d036d6307c3c856"
+                                                    src="https://img.freepik.com/free-vector/flat-cms-landing-page-template_23-2148807390.jpg"
                                                 />
                                             </div>
                                             <div
-                                                class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
                                                 <div
-                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 bg-white/80"
+                                                    class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
                                                 >
+                                                <div class="text-center text-sm font-semibold"> {Page Name} </div>
                                                     <Button
                                                         class="py-1.5 px-4 group text-sm flex item-center gap-2"
-                                                    >
-                                                        <span>
-                                                            <AddSvg />
-                                                        </span>
+                                                        >
+                                                            <span>
+                                                                <AddSvg />
+                                                            </span>
                                                         Insert
                                                     </Button>
-                                                    <!-- <button
-                                                        class="w-10 h-10 border border-base-40 rounded-full flex items-center justify-center child-group"
-                                                    >
-                                                        <span class="">
-                                                            <HeartOutlineSvg />
-                                                        </span>
-                                                         <span class="absolute opacity-0 child-group-hover:opacity-100 z-1"><HeartSvg  /></span>
-                                                    </button>-->
                                                 </div>
                                             </div>
                                         </div>
