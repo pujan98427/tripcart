@@ -267,4 +267,11 @@ class TripController extends Controller
 
         return ApiResponse::noContent();
     }
+
+    public function allTrips()
+    {
+        return ApiResponse::success([
+            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory',0)->get()
+        ]);
+    }
 }

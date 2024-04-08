@@ -132,4 +132,11 @@ class ActivityController extends Controller
         }
         ApiResponse::noContent();
     }
+
+    public function allActivities()
+    {
+        return ApiResponse::success([
+            'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->get()
+        ]);
+    }
 }

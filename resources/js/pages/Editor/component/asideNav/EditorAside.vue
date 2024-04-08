@@ -34,6 +34,7 @@ import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
+import axios, { AxiosError, AxiosResponse } from "axios";
 
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
@@ -77,6 +78,9 @@ const handleToggle = (blockType) => {
 const expandDropdown = ref();
 
 const selectedOption = ref("layout");
+const tripsData = ref({});
+const destinationsData = ref({});
+const activitiesData = ref({});
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
@@ -113,9 +117,44 @@ function updateAgeRange(count: string): void {
 
 onMounted(() => {
     builderStore.fetchBlocks();
+    getTrips();
+    getDestinations();
+    getActivities();
 });
 
-
+const getTrips = ():void =>{
+    axios
+        .get("/api/v1/trips/all-trips")
+        .then((response: AxiosResponse) => {
+            tripsData.value = response.data.data.trips
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            console.log(error);
+        });
+};
+const getDestinations = ():void =>{
+    axios
+        .get("/api/v1/trip/destinations/all-destinations")
+        .then((response: AxiosResponse) => {
+            destinationsData.value = response.data.data.destinations
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            console.log(error);
+        });
+};
+const getActivities = ():void =>{
+    axios
+        .get("/api/v1/trip/activities/all-activities")
+        .then((response: AxiosResponse) => {
+            activitiesData.value = response.data.data.activities
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            console.log(error);
+        });
+};
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
     builderStore.settingTitle = "";
@@ -146,6 +185,8 @@ const travelColorPicker = (newColor)=>{
     });
 };
 
+const snakeToTitle = (option) =>
+  option.replace(/^_*(.)|_+(.)/g, (s, c, d) => c ? c.toUpperCase() : ' ' + d.toUpperCase())
 </script>
 
 <template>
@@ -208,6 +249,62 @@ const travelColorPicker = (newColor)=>{
                             <label class="text-sm inline-block"> {{ block.text }} </label>
                             <fieldset class="mt-1.5 ">
                                 <textarea class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="block.value" cols="50"  placeholder="Enter text here" :name="block.name" v-autoResize></textarea>
+                            </fieldset>
+                        </div>
+                        <div class="px-6" v-if="block.type=='select'">
+                            <label class="text-sm inline-block"> {{ block.text }} </label>
+                            <fieldset class="mt-1.5 " v-if="block.options.length > 1">
+                                <select v-model="block.value" :id="block.name" :name="block.name">
+                                    <option :value="option" v-for="(option,index) in block.options" :key="index" >{{ snakeToTitle(option) }}</option>
+                                </select>
+                            </fieldset>
+                            <fieldset class="mt-1.5" v-if="block.hasOwnProperty('trips_id')">
+                                <v-select
+                                        v-model="block.trips_id"
+                                        :options="tripsData"
+                                        class="w-full"
+                                        clearable
+                                        multiple
+                                        v-if="block.value=='custom'"
+                                        placeholder="Select tours"
+                                        selectOnTab
+                                    >
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                            </fieldset>
+                            <fieldset class="mt-1.5" v-if="block.hasOwnProperty('destinations_id')">
+                                <v-select
+                                        v-model="block.destinations_id"
+                                        :options="destinationsData"
+                                        class="w-full"
+                                        clearable
+                                        multiple
+                                        v-if="block.value=='custom'"
+                                        placeholder="Select Destinations"
+                                        selectOnTab
+                                    >
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                            </fieldset>
+                            <fieldset class="mt-1.5" v-if="block.hasOwnProperty('activities_id')">
+                                <v-select
+                                        v-model="block.activities_id"
+                                        :options="activitiesData"
+                                        class="w-full"
+                                        clearable
+                                        multiple
+                                        v-if="block.value=='custom'"
+                                        placeholder="Select Activities"
+                                        selectOnTab
+                                    >
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
                             </fieldset>
                         </div>
                         <div class="px-6  flex items-center justify-between" v-if="block.type=='switch_toggle'">

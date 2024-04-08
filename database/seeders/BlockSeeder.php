@@ -136,7 +136,7 @@ class BlockSeeder extends Seeder
                             "type"=>"select",
                             "name"=>"trips_filter",
                             "text" => "Trips Filter",
-                            "value"=>null,
+                            "value"=>"based_on_discount",
                             "options"=>[
                                 "based_on_discount",
                                 "custom"
@@ -232,7 +232,7 @@ class BlockSeeder extends Seeder
                             "type"=>"select",
                             "name"=>"destination_filter",
                             "text" => "Choose Destinations",
-                            "value"=>null,
+                            "value"=>"custom",
                             "options"=>[
                                 "custom"
                             ],
@@ -318,7 +318,7 @@ class BlockSeeder extends Seeder
                             "type"=>"select",
                             "name"=>"activity_filter",
                             "text" => "Choose Activity",
-                            "value"=>null,
+                            "value"=>"custom",
                             "options"=>[
                                 "custom"
                             ],
