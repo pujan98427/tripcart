@@ -171,6 +171,7 @@ class TripController extends Controller
         return ApiResponse::success([
             'durations' => collect(DurationType::cases())->map(function ($duration) {
                 return [
+//                   added suffix 's' in the duration dropdown of TripGeneralSettings
                     'title' => $duration->name . 's',
                     'slug' => $duration->value,
                 ];
