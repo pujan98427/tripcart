@@ -87,6 +87,7 @@ class TripSummary extends Component
                 $service_reference['quantity'] = $quantity;
                 $service_reference['service_id'] = $service_item['extra_service_id'];
                 $service_reference['service_item_slug'] = $service_item['slug'];
+                $service_reference['initialServicesForReference'] = intval($service_reference['price']) * intval($service_reference['quantity']);
                 $this->initialServicesForReference[$index] = $service_reference;
                 $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             } else {

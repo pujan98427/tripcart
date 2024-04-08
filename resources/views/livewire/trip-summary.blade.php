@@ -91,7 +91,7 @@
                                         form="checkout-form" value="{{ $service['quantity'] }}" />
                                 </div>
                             </div>
-                            <span class="font-semibold">{{ $currency }}{{ $extraServiceSubtotal }}</span>
+                            <span class="font-semibold">{{ $currency }}{{ $service['initialServicesForReference'] }}</span>
                         </div>
                     @endif
                 @endforeach
