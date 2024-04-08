@@ -141,7 +141,7 @@ const getDestinations = ():void =>{
 };
 const getActivities = ():void =>{
     axios
-        .get("/api/v1/trip/activities/all-activities")
+        .get("/api/v1/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities
         })
@@ -260,11 +260,28 @@ const snakeToTitle = (option) =>
                         <div class="px-6" v-if="block.type=='select'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
                             <fieldset class="mt-1.5 " v-if="block.options.length > 1">
-                                <select v-model="block.value" :id="block.name" :name="block.name">
-                                    <option :value="option" v-for="(option,index) in block.options" :key="index" >{{ snakeToTitle(option) }}</option>
-                                </select>
+                                <v-select
+                                        v-model="block.value"
+                                        :options="block.options"
+                                        :label="option"
+                                        class="w-full"
+                                        clearable
+                                        placeholder="Select option"
+                                        selectOnTab
+                                    >
+                                    <template #selected-option="option">
+                                        <span>{{ snakeToTitle(option.label) }}</span>
+                                    </template>
+                                    <template #option="option ">
+                                        <span>{{ snakeToTitle(option.label) }}</span>
+                                    </template>
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
                             </fieldset>
                             <fieldset class="mt-1.5" v-if="block.hasOwnProperty('trips_id')">
+                                <label class="text-sm inline-block py-6" v-if="block.value=='custom'" > Choose Tours </label>
                                 <v-select
                                         v-model="block.trips_id"
                                         :options="tripsData"

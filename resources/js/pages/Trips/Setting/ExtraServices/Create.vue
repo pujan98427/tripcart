@@ -223,7 +223,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
                                             <td class="px-6 py-4 text-sm">
                                                 <input type="text" class="openInput text-sm font-medium" placeholder="250"
-                                                    v-model="service.price" />
+                                                    v-model="service.price" v-numericOnly />
                                                 <ValidationError :errors="errorMessage(
                                                 index,
                                                 'price',

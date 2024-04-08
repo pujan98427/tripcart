@@ -37,7 +37,7 @@ class TripSummary extends Component
     public int $extraServiceSubtotal = 0;
     public $currency = '';
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, Collection $extraServices, string $type, $currency): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -87,6 +87,7 @@ class TripSummary extends Component
                 $service_reference['quantity'] = $quantity;
                 $service_reference['service_id'] = $service_item['extra_service_id'];
                 $service_reference['service_item_slug'] = $service_item['slug'];
+                $service_reference['initialServicesForReference'] = intval($service_reference['price']) * intval($service_reference['quantity']);
                 $this->initialServicesForReference[$index] = $service_reference;
                 $this->extraServiceSubtotal += intval($service_reference['price']) * intval($service_reference['quantity']);
             } else {
