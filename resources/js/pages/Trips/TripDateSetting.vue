@@ -502,6 +502,7 @@ function priceChange(
                             placeholder="2"
                             class="w-full"
                             v-model="generalTrip.bufferTime.time"
+                            v-numericOnly
                         />
                         <SelectField
                             :lists="bufferTime"
@@ -634,6 +635,7 @@ function priceChange(
                                                         min="0"
                                                         placeholder="Unlimited"
                                                         v-optimistic
+                                                        v-numericOnly
                                                     />
                                                 </div>
                                             </div>
@@ -691,6 +693,7 @@ function priceChange(
                                                                 )
                                                             "
                                                             v-optimistic
+                                                            v-numericOnly
                                                         />
                                                         <SelectField
                                                             :lists="duration"
@@ -765,6 +768,7 @@ function priceChange(
                                                                     price.crossedPrice
                                                                 "
                                                                 v-optimistic
+                                                                v-numericOnly
                                                             />
                                                         </div>
                                                     </div>

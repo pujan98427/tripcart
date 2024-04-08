@@ -9,6 +9,7 @@ use App\Models\Booking;
 use App\Models\ExtraService;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
@@ -52,11 +53,21 @@ class CheckoutController extends Controller
         if (!$trip) {
             return abort(404, 'Tour not found');
         }
-        $extraServices = ExtraService::query()
-            ->with('extra_service_items')
-            ->has('extra_service_items', '>', '0')
-            ->where('user_id', $trip->user_id)
-            ->get();
+//        Check if trip has extra services
+        $tripExtraServiceIds = TripExtraService::where('trip_id', $trip->id)
+            ->pluck('extra_service_id')
+            ->toArray();
+
+        $extraServices = [];
+
+        if(count($tripExtraServiceIds) > 0){
+            $extraServices = ExtraService::query()
+                ->with('extra_service_items')
+                ->has('extra_service_items', '>', '0')
+                ->where('user_id', $trip->user_id)
+                ->whereIn('id', $tripExtraServiceIds)
+                ->get();
+        }
         $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))
