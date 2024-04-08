@@ -2,6 +2,7 @@ import "./bootstrap";
 
 import App from "./App.vue";
 import autoResize from "./directives/auto-resize.js";
+import numericOnly from "./directives/numeric-only.js";
 import { createApp } from "vue";
 import { createI18n } from "vue-i18n";
 import { createPinia } from "pinia";
@@ -19,5 +20,6 @@ const app = createApp(App);
 
 app.directive("optimistic", optimistic);
 app.directive("autoResize", autoResize);
+app.directive("numericOnly", numericOnly);
 
 app.use(pinia).use(router).use(i18n).mount("#app");

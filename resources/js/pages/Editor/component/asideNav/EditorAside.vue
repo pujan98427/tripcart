@@ -108,12 +108,7 @@ const fontStyles = [
     { value: "oblique", text: "Oblique" }
 ];
 
-function updateAgeRange(count: string): void {
-    const newValue = parseInt(count);
-    if (!isNaN(newValue)) {
-        spacing.value = newValue;
-    }
-}
+
 
 onMounted(() => {
     builderStore.fetchBlocks();
@@ -184,6 +179,17 @@ const travelColorPicker = (newColor)=>{
         }
     });
 };
+function updateAgeRange(count: number): void {
+    const newValue = parseInt(count);
+    if (!isNaN(newValue) ) {
+        builderStore.activeTab.layout_settings.forEach(block => {
+        if (block.type=='slider'){
+            block.value = newValue;
+           
+        }
+    });
+    }
+}
 
 const snakeToTitle = (option) =>
   option.replace(/^_*(.)|_+(.)/g, (s, c, d) => c ? c.toUpperCase() : ' ' + d.toUpperCase())
@@ -318,21 +324,18 @@ const snakeToTitle = (option) =>
                             </div>
                             <div class="">
                                 <SwitchToggle v-model="block.value" :name="block.name"/>
-
                             </div>
                         </div>
                         <div class="px-6 mt-6 " v-if="block.type=='slider'">
                             <span class="text-sm inline-block"> {{ block.text }} </span>
                             <div class="flex-1 flex gap-4 items-center mt-2.5">
                                 <Slider :id="index" v-model="block.value" :tooltips="false" :name="block.name" :min="3" :max="12" :step="3"></Slider>
-                                <div class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap" contenteditable="true"
-                                        @input="
-                                    updateAgeRange(
-                                        $event.target.textContent,
-                                    )
-                                    ">
+                                <div class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px]  text-xs px-1 py-1.5 rounded shadow-1 border border-primary-100  whitespace-nowrap focus:font-medium" contenteditable="true"
+                                    v-numericOnly
+                                    @input="updateAgeRange( $event.target.textContent  > 12 ? 12 : $event.target.textContent)">
                                     {{ block.value }}
                                 </div>
+                               
                             </div>
                         </div>
                         <div class="border-base-20" :class="block.classes?block.classes:''"></div>
@@ -711,7 +714,7 @@ const snakeToTitle = (option) =>
                         </div>
                         <div class="px-6  flex items-center justify-between" v-if="block.type=='color_picker'">
                             <label class="text-sm inline-block" > {{ block.text }} </label>
-                            <fieldset class="relative inline-flex" :class="showColorPicker==block.name ? '' : ' '">
+                            <fieldset class="relative inline-flex">
                                 <span
                                     :style="`background-color: ${block.value}`"
                                     class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
