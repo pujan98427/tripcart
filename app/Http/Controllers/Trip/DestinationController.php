@@ -164,4 +164,11 @@ class DestinationController extends Controller
         }
         ApiResponse::noContent();
     }
+
+    public function allDestinations()
+    {
+        return ApiResponse::success([
+            'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->get()
+        ]);
+    }
 }

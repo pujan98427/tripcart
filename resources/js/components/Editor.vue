@@ -45,8 +45,27 @@ const emit = defineEmits<{
     (event: "saveNote", value: object): object;
 }>();
 
+const getTrimmedText = (text) => {
+    text = text.replace(/&nbsp;/g, '');
+    return text.trim();
+}
+
 function autoSave(): void {
     editor.save().then((savedData) => {
+        savedData.blocks.forEach((block) => {
+            if(typeof block.data === 'string'){
+                block.data = JSON.parse(block.data);
+            }
+                if(block.type === "list"){
+                    block.data.items.forEach((item, index) => {
+                        block.data.items[index] =  getTrimmedText(item);
+                    })
+                } else{
+                   block.data.text = getTrimmedText(block.data.text);
+                }
+
+        })
+
         notes.value = savedData;
         emit("saveNote", notes.value);
     });

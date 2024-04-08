@@ -58,6 +58,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
     Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
     Route::apiResource('navigations', AgencyNavigationController::class);
+    Route::get('trips/all-trips', [TripController::class, 'allTrips']);
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
@@ -105,10 +106,12 @@ Route::middleware('auth:sanctum')->group(function () {
         );
         Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
         Route::post('delete-selected-destinations', [DestinationController::class, 'deleteSelectedDestinations']);
+        Route::get('destinations/all-destinations', [DestinationController::class, 'allDestinations']);
         Route::apiResource('destinations', DestinationController::class);
 
         Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
         Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
+        Route::get('activities/all-activities', [ActivityController::class, 'allActivities']);
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
