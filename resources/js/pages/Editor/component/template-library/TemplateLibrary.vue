@@ -58,7 +58,7 @@ function onImgLoad(index) {
             v-if="builderStore.togglePredefineBlock"
             class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
         >
-            <div class="relative z-1 h-full w-full p-10">
+            <div class="relative z-1 h-full w-full p-16">
                 <div
                     class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-80 transition-all duration-300 ease-in-out"
                     @click.prevent="closeModal"
@@ -134,7 +134,9 @@ function onImgLoad(index) {
                                 v-if="selectedOption === 'library-blocks'"
                                 class="h-full flex"
                             >
+
                                 <!-- asidenav -->
+
                                 <div
                                     class="max-w-[250px] xl:max-w-[328px] w-full"
                                 >
@@ -187,12 +189,13 @@ function onImgLoad(index) {
                                     </div>
                                 </div>
                                 <div
-                                    class="p-8 border-l border-base-30 min-h-screen flex-1"
+                                    class="p-8 border-l border-base-30 min-h-screen w-full"
                                 >
                                     <!-- grid grid-cols-3 gap-4 auto-rows-min -->
                                     <div
-                                        class="[column-count:3] laptop-md:[column-count:4] [column-gap:16px] [&>*:not(:nth-child(1))]:mt-4"
+                                        class="[column-count:3] laptop-md:[column-count:3] [column-gap:16px] [&>*:not(:nth-child(1))]:mt-4"
                                     >
+                                    
                                         <div
                                             v-for="(
                                                 blockLayout, index
@@ -207,13 +210,13 @@ function onImgLoad(index) {
                                                     v-show="
                                                         blockLayout.isLoaded
                                                     "
-                                                    class="rounded-lg"
+                                                    class="rounded-lg w-full h-full object-cover"
                                                     :src="`/images/blocks/${blockLayout.identifier}.jpg`"
                                                     @load="onImgLoad(index)"
                                                 />
                                                 
                                                 <div class="relative" v-if="!blockLayout.isLoaded">
-                                                    <PlaceHolderBlockSvg />
+                                                    <PlaceHolderBlockSvg class="w-full h-full object-cover"/>
 
                                                     <span class="absolute text-sm font-semibold text-primary-100 top-3 w-full left-0">{{ blockLayout.name }} </span>
                                                 </div>
