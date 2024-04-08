@@ -146,7 +146,7 @@ const getDestinations = ():void =>{
 };
 const getActivities = ():void =>{
     axios
-        .get("/api/v1/trip/activities/all-activities")
+        .get("/api/v1/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities
         })

@@ -111,7 +111,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
         Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
-        Route::get('activities/all-activities', [ActivityController::class, 'allActivities']);
         Route::apiResource('activities', ActivityController::class);
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
