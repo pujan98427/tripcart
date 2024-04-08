@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import SearchField from "@/components/SearchField.vue";
-import HeartOutlineSvg from "@/svgs/HeartOutlineSvg.vue";
+import PlaceHolderBlockSvg from "@/svgs/PlaceHolderBlockSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import Button from "@/components/Button.vue";
 const selectedOption = ref("library-blocks");
@@ -14,8 +14,8 @@ const blockLayouts = computed(() => {
     builderStore.blocks.forEach((block) => {
         if (block.type === builderStore.userBlockType) {
             block.layouts.forEach((layout) => {
-                layout.isLoaded= false;
-              
+                layout.isLoaded = false;
+
                 if (selectedBlockId.value === block.id) {
                     layouts.push(layout);
                 } else if (selectedBlockId.value === null) {
@@ -31,8 +31,6 @@ const blockLayouts = computed(() => {
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
 }
-
-
 function closeModal() {
     selectedBlockId.value = null;
     document.body.style.overflow = "auto";
@@ -40,17 +38,12 @@ function closeModal() {
 }
 
 function setSelectedBlockId(blockId) {
-  
     selectedBlockId.value = blockId;
 }
 
-
-function onImgLoad (index) {
+function onImgLoad(index) {
     blockLayouts.value[index].isLoaded = true;
-           
 }
-
-
 </script>
 <template>
     <transition
@@ -196,37 +189,57 @@ function onImgLoad (index) {
                                 <div
                                     class="p-8 border-l border-base-30 min-h-screen flex-1"
                                 >
-                                <!-- grid grid-cols-3 gap-4 auto-rows-min -->
-                                    <div class="[column-count:3] laptop-md:[column-count:4]  [column-gap:16px] [&>*:not(:nth-child(1))]:mt-4">
-                                        <div v-for="(blockLayout, index) in blockLayouts" :key="index" class=" break-inside-avoid [page-break-inside:avoid] page-break-avoid [counter-increment:brick-counter] shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group h-fit">
-                                            <div class="p-4 text-center mx-auto" >
+                                    <!-- grid grid-cols-3 gap-4 auto-rows-min -->
+                                    <div
+                                        class="[column-count:3] laptop-md:[column-count:4] [column-gap:16px] [&>*:not(:nth-child(1))]:mt-4"
+                                    >
+                                        <div
+                                            v-for="(
+                                                blockLayout, index
+                                            ) in blockLayouts"
+                                            :key="index"
+                                            class="break-inside-avoid [page-break-inside:avoid] page-break-avoid [counter-increment:brick-counter] shadow-[0px_4px_24px_0px_#1B354B29] rounded-lg overflow-hidden relative group h-fit"
+                                        >
+                                            <div
+                                                class="p-4 text-center mx-auto"
+                                            >
                                                 <img
-                                                v-show="blockLayout.isLoaded"
-                                                    class="rounded-lg "
+                                                    v-show="
+                                                        blockLayout.isLoaded
+                                                    "
+                                                    class="rounded-lg"
                                                     :src="`/images/blocks/${blockLayout.identifier}.jpg`"
                                                     @load="onImgLoad(index)"
                                                 />
-                                                <img
-                                                v-if="!blockLayout.isLoaded"
-                                                class="rounded-lg"
-                                                :src="'./images/blocks/blockPlaceholder.jpg'"
-                                                />
                                                 
-                                            
+                                                <div class="relative" v-if="!blockLayout.isLoaded">
+                                                    <PlaceHolderBlockSvg />
+
+                                                    <span class="absolute text-sm font-semibold text-primary-100 top-3 w-full left-0">{{ blockLayout.name }} </span>
+                                                </div>
                                             </div>
                                             <div
-                                                class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
                                                 <div
                                                     class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
                                                 >
-                                                <div class="text-center text-sm font-semibold"> {{ blockLayout.name }}</div>
+                                                    <div
+                                                        class="text-center text-sm font-semibold"
+                                                    >
+                                                        {{ blockLayout.name }}
+                                                    </div>
                                                     <Button
                                                         class="py-1.5 px-4 group text-sm flex item-center gap-2"
-                                                        @click="builderStore.addUserPageBlockLayout(blockLayout)">
-                                                            <span>
-                                                                <AddSvg />
-                                                            </span>
+                                                        @click="
+                                                            builderStore.addUserPageBlockLayout(
+                                                                blockLayout,
+                                                            )
+                                                        "
+                                                    >
+                                                        <span>
+                                                            <AddSvg />
+                                                        </span>
                                                         Insert
                                                     </Button>
                                                 </div>
@@ -315,18 +328,22 @@ function onImgLoad (index) {
                                                 />
                                             </div>
                                             <div
-                                                class="absolute invisible opacity-0 origin-[50%_0]  group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.97] translate-y-16 property left-0 bottom-0 z-10 w-full rounded-2xl drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
                                                 <div
                                                     class="flex items-center justify-between rounded-b-lg py-2 px-4 relative backdrop-blur bg-white/80"
                                                 >
-                                                <div class="text-center text-sm font-semibold"> {Page Name} </div>
+                                                    <div
+                                                        class="text-center text-sm font-semibold"
+                                                    >
+                                                        {Page Name}
+                                                    </div>
                                                     <Button
                                                         class="py-1.5 px-4 group text-sm flex item-center gap-2"
-                                                        >
-                                                            <span>
-                                                                <AddSvg />
-                                                            </span>
+                                                    >
+                                                        <span>
+                                                            <AddSvg />
+                                                        </span>
                                                         Insert
                                                     </Button>
                                                 </div>
