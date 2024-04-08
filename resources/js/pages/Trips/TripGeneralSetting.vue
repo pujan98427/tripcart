@@ -708,6 +708,7 @@ function updateAgeRange(count: string, index: number): void {
                                 @input="
                                     updateAgeRange($event.target.textContent, 1)
                                 "
+                                v-numericOnly
                                 class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[1] }}
