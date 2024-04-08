@@ -646,6 +646,7 @@ function updateAgeRange(count: string, index: number): void {
                                         v-model="generalTrip.duration_value_day"
                                         class="max-w-[100px]"
                                         type="text"
+                                        v-numericOnly
                                     />
                                 </div>
 

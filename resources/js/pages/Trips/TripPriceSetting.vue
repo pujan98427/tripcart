@@ -301,6 +301,7 @@ function errorMessage(
                                                     min="1"
                                                     v-model="price.sellingPrice"
                                                     v-optimistic
+                                                    v-numericOnly
                                                 />
                                             </div>
                                             <div>
@@ -344,6 +345,7 @@ function errorMessage(
                                         min="1"
                                         v-model="price.crossedPrice"
                                         v-optimistic
+                                        v-numericOnly
                                     />
                                     <ValidationError
                                         :errors="
@@ -378,6 +380,7 @@ function errorMessage(
                                             min="1"
                                             v-model.number="price.minPax"
                                             v-optimistic
+                                            v-numericOnly
                                         />
                                     </div>
                                     <div
@@ -400,6 +403,7 @@ function errorMessage(
                                                 class="w-full"
                                                 min="1"
                                                 v-model="price.maxPax"
+                                                v-numericOnly
                                             />
                                         </div>
                                     </div>
@@ -470,6 +474,7 @@ function errorMessage(
                                                     min="0"
                                                     readonly
                                                     tabindex="-1"
+                                                    v-numericOnly
                                                 />
                                                 <span
                                                     class="text-black inline-block mx-3"
@@ -487,6 +492,7 @@ function errorMessage(
                                                             discountIndex,
                                                         )
                                                     "
+                                                    v-numericOnly
                                                 />
                                             </div>
                                         </div>
@@ -510,6 +516,7 @@ function errorMessage(
                                                     v-model="discount.amount"
                                                     type="number"
                                                     min="0"
+                                                    v-numericOnly
                                                 />
                                             </div>
                                         </div>

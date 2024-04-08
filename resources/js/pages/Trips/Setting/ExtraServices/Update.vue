@@ -220,6 +220,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     class="openInput text-sm font-medium"
                                                     placeholder="250"
                                                     v-model="service.price"
+                                                    v-numericOnly
                                                 />
                                                 <ValidationError
                                                     :errors="
