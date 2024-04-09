@@ -12,10 +12,12 @@ class ActivityRepository
     /**
      * @param int $userId
      * @param int $count //number of activity to forward
+     * @param array $activityIds
      * @return Collection<Trip>
      */
-    public function getActivities(int $userId, int $count): Collection
+    public function getActivities(int $userId, int $count, array $activityIds=[]): Collection
     {
+        //return trip activity with default image and is_active having activityIds if present
         return TripActivity::query()
             ->with(['defaultImage'])
             ->withCount('trips')
@@ -23,6 +25,7 @@ class ActivityRepository
                 'user_id' => $userId,
                 'is_active' => true
             ])
+            ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
             ->limit($count)
             ->orderBy('created_at', 'desc')
             ->get();

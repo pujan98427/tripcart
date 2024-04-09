@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\ComponentBuilder;
 
+use Illuminate\Support\Arr;
 use App\Models\UserPageBlock;
 use App\Repositories\DestinationRepository;
 use Illuminate\Support\Facades\Blade;
@@ -19,13 +20,19 @@ class Destinations extends ComponentBuilder
     public function renderPage(UserPageBlock $userPageBlock): string
     {
         $count = str_contains($userPageBlock->blockLayout->identifier,'two')?4:3;
-        $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
         $settings = $userPageBlock->settings;
 
         $seoDestinationSlug = $userPageBlock->user->seo->destination;
         $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
+        if ($layout_settings && $layout_settings[3]->destinations_id) {
+            $destination_ids = Arr::pluck($layout_settings[3]->destinations_id, 'id');
+            $destinations = $this->destinationRepository->getDestinations($this->userId,$count,$destination_ids);
+        }
+        else {
+            $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
+        }
         $pageToRender = $userPageBlock->blockLayout->identifier;
 
         return Blade::render(

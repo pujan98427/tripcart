@@ -6,6 +6,7 @@ namespace App\ComponentBuilder;
 
 use App\Models\UserPageBlock;
 use App\Repositories\TripRepository;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Blade;
 
 class TourPackages extends ComponentBuilder
@@ -18,7 +19,7 @@ class TourPackages extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $trips = $this->tripRepository->getTripsWithMostViews($this->userId);
+        $count = 3;
         $settings = $userPageBlock->settings;
 
         $currency = $userPageBlock->user->agency->currency;
@@ -27,6 +28,20 @@ class TourPackages extends ComponentBuilder
         $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
+        if ($layout_settings && $layout_settings[2]) {
+            $count = $layout_settings[2]->value;
+        }
+        if ($layout_settings && $layout_settings[3]) {
+            if ($layout_settings[3]->value=='based_on_discount') {
+                $trips = $this->tripRepository->getTrips($this->userId,$count);
+            } else {
+                $trip_ids = Arr::pluck($layout_settings[3]->trips_id, 'id');
+                $trips = $this->tripRepository->getTrips($this->userId,$count,'custom',$trip_ids);
+            }
+        }
+        else {
+            $trips = $this->tripRepository->getTrips($this->userId,$count);
+        }
         $pageToRender = $userPageBlock->blockLayout->identifier;
 
         return Blade::render(
