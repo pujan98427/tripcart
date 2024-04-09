@@ -172,9 +172,11 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
-function openCustomizerGallery(){
-    builderStore.openCustomizerGallery();
-}
+const emits = defineEmits(["toggleCustomizerGallery"]);
+
+const toggleGallery = () => {
+    return emits("toggleCustomizerGallery");
+};
 
 const travelColorPicker = (newColor)=>{
     builderStore.activeTab.style_settings.forEach(block => {
@@ -258,7 +260,7 @@ const snakeToTitle = (option) =>
                                         <label for="gallery-upload">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
-                                                @click="openCustomizerGallery">
+                                                @click.prevent="toggleGallery">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>

@@ -22,6 +22,8 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 
+import AddSvg from "@/svgs/AddSvg.vue";
+
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const {
@@ -203,7 +205,9 @@ function closeModal2() {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-2xl text-base-90">Media Library</h2>
+                        <h2 class="text-2xl text-base-90">Files</h2>
+                        <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6 " @click="uploadInGalleryIndex"><span><AddSvg /></span> Upload</Button>
+                     
                     </div>
                     <form @submit.prevent="uploadInGalleryIndex">
                         <div class="">

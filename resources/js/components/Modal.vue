@@ -1,5 +1,4 @@
 <script setup >
-import { computed } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 const props = defineProps({
     title: {
@@ -27,7 +26,6 @@ const emits = defineEmits(["closeModal"]);
 const close = () => {
     return emits("closeModal");
 };
-
 </script>
 
 <template>
