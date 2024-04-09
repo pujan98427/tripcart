@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import SearchField from "@/components/SearchField.vue";
-import PlaceHolderBlockSvg from "@/svgs/PlaceHolderBlockSvg.vue";
+import PlaceHolderBlockSvg from "@/svgs/PlaceholderBlockSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import Button from "@/components/Button.vue";
 const selectedOption = ref("library-blocks");
