@@ -26,9 +26,12 @@ class DateService extends RepeatDateService
     public static function dates(string|int $id)
     {
         $dates = TripDate::query()
+            ->with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $id)
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
+
+//        dd($dates);
 
         $expandedDate = static::expandDates($dates);
         $expandIndex = -1;
@@ -111,11 +114,17 @@ class DateService extends RepeatDateService
         }
 
         $dates->each(function ($date) use (&$expandedDates) {
+        $hasGroupDiscount = false;
+            $date->prices->each(function ($_date) use (&$hasGroupDiscount){
+                if(count($_date->groupDiscounts) > 0){
+                    $hasGroupDiscount = true;
+                }
+            });
             if (!$date->repeat_enabled && $date->starting_at->gte(now())) {
-                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax));
+                $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax, $hasGroupDiscount));
             }
             if ($date->repeat_enabled) {
-                $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date));
+                $expandedDates->push(...static::provisionDatePrice($date->id)->repeatedDate($date, $hasGroupDiscount));
             }
         });
 

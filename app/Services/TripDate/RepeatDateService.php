@@ -39,7 +39,7 @@ class RepeatDateService
      * @param integer|null $availability
      * @return array
      */
-    public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability): array
+    public static function straightDate(Carbon|string $startingDate, string $dateSlug, ?int $availability, ?bool $hasGroupDiscount): array
     {
         if (!$startingDate instanceof Carbon) {
             $startingDate = Carbon::parse($startingDate);
@@ -59,7 +59,8 @@ class RepeatDateService
                 static::$tripSlug,
                 $dateSlug,
                 $startingDate->format('Y-m-d')
-            )
+            ),
+            'hasGroupDiscount' => $hasGroupDiscount,
         ];
     }
 
@@ -69,7 +70,7 @@ class RepeatDateService
      * @param TripDate $date
      * @return array
      */
-    public static function repeatedDate(TripDate $date): array
+    public static function repeatedDate(TripDate $date, bool $hasGroupDiscount = false): array
     {
         $decodedRepeat = json_decode($date->repeats);
 
@@ -104,7 +105,7 @@ class RepeatDateService
         $producedDates = [];
 
         foreach ($repeatingDates as $da) {
-            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax);
+            $producedDates[] = static::straightDate($da, $date->slug, $date->total_pax, $hasGroupDiscount);
         }
 
         return $producedDates;

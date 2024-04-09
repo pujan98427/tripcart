@@ -23,8 +23,10 @@
             @foreach ($dates['dates'][$selectedIndex] as $date)
                 {{--@if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
+                    @if($date['hasGroupDiscount'])
                                         <span
                                                 class="absolute  -top-2.5 inline-block text-xs font-semibold px-3 py-1.5 text-[rgb(var(--primary-color-100))] rounded-2xl capitalize bg-primary-10">Group Discount Available</span>
+                    @endif
                     @if($date['price']['discount'])
                         <span
                                 class="absolute  -top-2.5 right-6 inline-block text-sm font-bold  px-3 py-0.5 text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]">{{ $date['price']['discount_percentage'] }}%
