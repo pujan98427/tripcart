@@ -115,7 +115,7 @@ class AgencyNavigationController extends Controller
                 'gid' => ':id/home'
             ],
             [
-                'label' => 'Trip',
+                'label' => 'Tour',
                 'links' => $linkService->trips($seo->trip, auth()->id())
             ], [
                 'label' => 'Activity',

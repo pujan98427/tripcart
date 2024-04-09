@@ -29,7 +29,7 @@ class AgencyNavigationLinksService
     {
         $links = [
             [
-                'label' => 'All trips',
+                'label' => 'Tours',
                 'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip),
                 'gid' => ':id/trip'
             ]
@@ -63,7 +63,7 @@ class AgencyNavigationLinksService
     {
         $links = [
             [
-                'label' => 'All activities',
+                'label' => 'Activities',
                 'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity),
                 'gid' => ':id/activity'
             ]
@@ -95,7 +95,7 @@ class AgencyNavigationLinksService
     {
         $links = [
             [
-                'label' => 'All destinations',
+                'label' => 'Destinations',
                 'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination),
                 'gid' => ':id/destination'
             ]
