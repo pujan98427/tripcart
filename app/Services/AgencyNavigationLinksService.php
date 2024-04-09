@@ -103,13 +103,14 @@ class AgencyNavigationLinksService
 
         $destinations = TripDestination::where('user_id', $userId)
             ->where('is_active', 1)
-            ->get(['name', 'slug', 'id']);
+            ->get(['name', 'slug', 'id', 'parent_id']);
 
         $destinations->each(function ($d) use (&$links, $destination) {
             $links[] = [
                 'label' => $d->name,
                 'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug),
-                'gid' => ':id/destination/' . $d->id
+                'gid' => ':id/destination/' . $d->id,
+                'hasParent' => (bool)$d->parent_id,
             ];
         });
 

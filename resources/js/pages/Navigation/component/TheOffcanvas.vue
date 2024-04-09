@@ -58,7 +58,7 @@ const processedMenus = computed(() => {
         if (i.hasOwnProperty("links")) {
             i.links.forEach((l) => {
                 items.push({
-                    label: l.label,
+                    label: l.hasOwnProperty('hasParent') ? l.hasParent ? '-  ' + l.label : l.label : l.label,
                     link: l.link,
                     selectable: true,
                     gid: l.gid,
