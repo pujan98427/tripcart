@@ -105,7 +105,7 @@ function getPreviewUrl() {
                 placeholder="Select page"
                 select-on-tab>
                 <template #option="option">
-                    <span><component :is="getSvgIcon(option.identifier)" /> {{ option.name }}</span>
+                    <span class=" flex items-center gap-3" ><component :is="getSvgIcon(option.identifier)" /> {{ option.name }}</span>
                 </template>
             </v-select>
         </div>

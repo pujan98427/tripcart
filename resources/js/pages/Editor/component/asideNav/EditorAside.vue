@@ -172,6 +172,10 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
+function openCustomizerGallery(){
+    builderStore.openCustomizerGallery();
+}
+
 const travelColorPicker = (newColor)=>{
     builderStore.activeTab.style_settings.forEach(block => {
         if (block.name==showColorPicker.value) {
@@ -244,6 +248,56 @@ const snakeToTitle = (option) =>
                                     </label>
                                 </span>
                             </div>
+                          
+                            <div class="space-y-6 mt-6" v-if="block.value=='image'">
+                                <div class="" >
+                                    <span class="text-sm inline-block">
+                                        Select Image
+                                    </span>
+                                    <div class="mt-4">
+                                        <label for="gallery-upload">
+                                            <div
+                                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                @click="openCustomizerGallery">
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm mt-2 max-w-[112px] mx-auto">
+                                                    <span class="font-semibold text-primary-100">Click to upload</span>
+                                                    or drag and drop
+                                                </p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="">
+                                    <label class="text-sm">Overlay opacity</label>
+                                    <div class="flex-1 flex gap-4 items-center mt-2.5">
+                                        <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
+    
+                                        <div
+                                            class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                            contenteditable="true" v-numeric-only
+                                            @input="
+                                                updateAgeRange(
+                                                    (
+                                                        $event.target as HTMLDivElement
+                                                    ).textContent,
+                                                )
+                                                ">
+                                            {{ spacing }}&nbsp; %
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6" v-if="block.value=='video'" >
+                                    <span class="text-sm inline-block">
+                                       URL
+                                    </span>
+                                    <div class="mt-4">
+                                        <Input type="url" placeholder="Enter url"/>
+                                    </div>
+                                </div>
                         </div>
                         <div class="px-6" v-if="block.type=='text'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
@@ -595,10 +649,10 @@ const snakeToTitle = (option) =>
                                         class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                         contenteditable="true"
                                         @input="
-        updateAgeRange(
-            $event.target.textContent,
-        )
-        ">
+                                            updateAgeRange(
+                                                $event.target.textContent,
+                                            )
+                                            ">
                                         {{ spacing }}&nbsp; px
                                     </div>
                                 </div>
@@ -847,7 +901,8 @@ const snakeToTitle = (option) =>
                                 <div class="mt-4">
                                     <label for="gallery-upload">
                                         <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full">
+                                            class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                            @click="openCustomizerGallery">
                                             <span class="inline-block text-center text-primary-100">
                                                 <UploadSvg />
                                             </span>
