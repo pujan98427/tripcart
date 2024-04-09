@@ -31,8 +31,6 @@ class DateService extends RepeatDateService
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
 
-//        dd($dates);
-
         $expandedDate = static::expandDates($dates);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
