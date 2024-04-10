@@ -195,7 +195,138 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Feature Section',
                 'type' => 'content',
-                'identifier' => 'feature_section'
+                'identifier' => 'feature_section',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"text",
+                            "name"=>"heading",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "name"=>"description",
+                            "type"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"repeater",
+                            "name"=>"repeator",
+                            "text" => "Features",
+                            "classes"=>'border-b my-4',
+                            "features"=>[
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"feature_icon",
+                                        "text" => "Icon",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"color_picker",
+                                        "text" => "Icon Color",
+                                        "name"=>"icon_color",
+                                        "value"=>'#000000',
+                                        "default"=>"#000000",
+                                        "classes"=>' py-2 ',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"feature_title",
+                                        "text" => "Feature Title",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"description",
+                                        "name"=>"feature_description",
+                                        "text" => "Feature Description",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"feature_icon",
+                                        "text" => "Icon",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"color_picker",
+                                        "text" => "Icon Color",
+                                        "name"=>"icon_color",
+                                        "value"=>'#000000',
+                                        "default"=>"#000000",
+                                        "classes"=>' py-2 ',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"feature_title",
+                                        "text" => "Feature Title",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"description",
+                                        "name"=>"feature_description",
+                                        "text" => "Feature Description",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"feature_icon",
+                                        "text" => "Icon",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"color_picker",
+                                        "text" => "Icon Color",
+                                        "name"=>"icon_color",
+                                        "value"=>'#000000',
+                                        "default"=>"#000000",
+                                        "classes"=>' py-2 ',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"feature_title",
+                                        "text" => "Feature Title",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"description",
+                                        "name"=>"feature_description",
+                                        "text" => "Feature Description",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ]
+                            ]
+                        ],
+                    ]),
+                    'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "title" => ["text" => "Feature Title", "value" => 20, "default"=>20,"name"=>"feature_title"],
+                                "description" => ["text" => "Feature Description", "value" => 14, "default"=>14,"name"=>"feature_description"]
+                            ],
+                            "classes"=>'border-b my-4',
+                        ]
+                    ]),
             ],
             [
                 'name' => 'Destinations',

@@ -184,6 +184,17 @@ const travelColorPicker = (newColor)=>{
             block.value = newColor.hex;
         }
     });
+    builderStore.activeTab.layout_settings.forEach(block => {
+        if (block.name=='repeator') {
+            block.features.forEach((feature,featureindex) => {
+                feature.forEach((field) => {
+                    if ((field.name+'_'+featureindex)==showColorPicker.value) {
+                        field.value = newColor.hex;
+                    }
+                });
+            });
+        }
+    });
 };
 function updateAgeRange(count: number): void {
     const newValue = parseInt(count);
@@ -191,7 +202,6 @@ function updateAgeRange(count: number): void {
         builderStore.activeTab.layout_settings.forEach(block => {
         if (block.type=='slider'){
             block.value = newValue;
-           
         }
     });
     }
@@ -199,6 +209,35 @@ function updateAgeRange(count: number): void {
 
 const snakeToTitle = (option) =>
   option.replace(/^_*(.)|_+(.)/g, (s, c, d) => c ? c.toUpperCase() : ' ' + d.toUpperCase())
+
+  const showHideRepeater = (feature_block)=>{
+    if (showRepeater.value == feature_block) {
+        showRepeater.value = false;
+    }else{
+        showRepeater.value = feature_block;
+    }
+  }
+
+  const addField = ()=>{
+    builderStore.activeTab.layout_settings.forEach(block => {
+        if (block.name=='repeator') {
+            block.features.push([
+                {type:'icon_selector',text:'Icon',value:''},
+                {type:'text',text:'Title',value:''},
+                {type:'description',text:'Description',value:''},
+                {type:'color_picker',text:'Color',value:'#000000'}
+            ]);
+        }
+    });
+  }
+
+  const deleteFeature = (index)=>{
+    builderStore.activeTab.layout_settings.forEach(block => {
+        if (block.name=='repeator') {
+            block.features.splice(index,1);
+        }
+    });
+  }
 </script>
 
 <template>
@@ -411,6 +450,93 @@ const snakeToTitle = (option) =>
                                
                             </div>
                         </div>
+                        <div class="mt-6" v-if="block.type=='repeater'">
+                            <Accordion class="px-6">
+                                <template #AccodionTitle>
+                                    <strong class="text-sm font-semibold">{{ block.text }}</strong>
+                                </template>
+
+                                <div class="mt-4 space-y-6 px-4 -mx-4">
+                                    <div :class="showRepeater=='feature_'+featureindex ? 'p-3' : 'p-2'" v-for="(feature,featureindex) in block.features"
+                                         :key="featureindex"
+                                        class="border border-base-20 rounded-md p-2 transition-all ease-in-out">
+                                        <div class="flex items-center flex-nowrap">
+                                            <div class="relative ml-[8px] w-full">
+                                                <label class="text-sm font-medium">{{ feature[2].value?feature[2].value:'Feature' }}</label>
+                                            </div>
+                                            <span class="ml-3.5 flex items-center gap-4">
+                                                <button class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
+                                                        type="button"
+                                                        @click="showHideRepeater('feature_'+featureindex)">
+                                                    <EditSvg />
+                                                </button>
+                                                <button class="inline-block text-base-70 hover:text-alert-red cursor-pointer"
+                                                    @click="deleteFeature(featureindex)"
+                                                        type="button">
+                                                    <DeleteSvg />
+                                                </button>
+                                            </span>
+                                        </div>
+                                        <form v-if="showRepeater=='feature_'+featureindex " class=" space-y-4 mt-4 ">
+                                            <!--  -->
+                                            <div class="" v-for="(field,index) in feature" :key="index">
+                                                <template v-if="field.type=='icon_selector'">
+                                                    <label
+                                                        class="text-sm inline-block font-semibold text-base-500 mb-1.5">{{ field.text }}</label>
+                                                    <IconList class="six-cols" style="--vs-border-radius: 8px" v-model="field.value"/>
+                                                </template>
+                                                <template v-if="field.type=='color_picker'">
+                                                    <label class="text-sm inline-block" > {{ field.text }} </label>
+                                                    <span
+                                                        :style="`background-color: ${field.value}`"
+                                                        class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                                                        @click="colorPicker(field.name+'_'+featureindex)">
+                                                    </span>
+                                                    <div v-if="showColorPicker==(field.name+'_'+featureindex)" class="color-picker--wrapper right-0 top-0]">
+                                                        <ColorPicker
+                                                            :color="field.value"
+                                                            :colors-default="defaultColors"
+                                                            :sucker-area="[]"
+                                                            :sucker-canvas="null"
+                                                            theme="light"
+                                                            @changeColor="travelColorPicker"
+                                                            @openSucker="openSucker"
+                                                        />
+                                                        <button @click="() => (showColorPicker = false)">
+                                                            Close
+                                                        </button>
+                                                    </div>
+                                                </template>
+                                                <template v-if="field.type=='text'">
+                                                    <label
+                                                        class="text-sm inline-block font-semibold text-base-500 mb-1.5">{{ field.text }}</label>
+                                                    <Input inputType="text" placeholder="Enter your title" v-model="field.value"/>
+                                                </template>
+                                                <template v-if="field.type=='description'">
+                                                    <label
+                                                        class="inline-block text-sm font-semibold text-base-500 mb-1.5">{{ field.text }}</label>
+                                                    <textarea
+                                                        class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4" v-model="field.value" cols="50"  placeholder="Enter text here" :name="field.name" v-autoResize></textarea>
+                                                </template>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="">
+                                        <button
+                                            class="flex items-center justify-between text-sm font-normal  rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
+                                            @click="addField"
+                                        >
+                                            <span
+                                                class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out">
+                                                <AddInsideCircleSvg />
+                                                Add
+                                            </span>
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </Accordion>
+                        </div>
                         <div class="border-base-20" :class="block.classes?block.classes:''"></div>
                     </template>
                 </template>
@@ -530,7 +656,7 @@ const snakeToTitle = (option) =>
                             class="w-5 h-5 rounded-full inline-block selected-color cursor-pointer border border-base-30"
                             @click="colorPicker">
                         </span>
-                        <div v-if="showColorPicker" class="color-picker--wrapper right-0">
+                        <!-- <div v-if="showColorPicker" class="color-picker--wrapper right-0">
                             <ColorPicker
                                 :color="builderStore.color"
                                 :colors-default="defaultColors"
@@ -544,7 +670,7 @@ const snakeToTitle = (option) =>
                             <button @click="() => (showColorPicker = false)">
                                 Close
                             </button>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="px-6 mt-6 ">
