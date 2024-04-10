@@ -59,7 +59,7 @@
                                 @if(count($initialPriceForReference) > 1)
                                     ({{ $price['label'] }})
                                 @endif
-                                x {{ $currency }}{{ $price['crossed_price'] }}</div>
+                               x {{ $currency }}{{ $price['crossed_price'] }} <span class="text-alert-green" v-if="{{$price['discount_percentage']}}">({{$price['discount_percentage']}}%)</span></div>
                             @if ($travellerDetail[$price['category']])
                                 <input type="hidden" name="category[{{ $loop->index }}][category]"
                                     form="checkout-form" value="{{ $price['category'] }}" />
@@ -98,15 +98,15 @@
 
 
             </div>
-            <div class="flex r justify-between gap-4 ">
-                <label class="max-w-[160px] text-alert-green w-full" for="">
-                    Discount
-                </label>
-                <span class="text-alert-green font-semibold">
-                    {{ $currency }}{{ $travellerDiscount }}
-                </span>
-                <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
-            </div>
+{{--            <div class="flex r justify-between gap-4 ">--}}
+{{--                <label class="max-w-[160px] text-alert-green w-full" for="">--}}
+{{--                    Discount--}}
+{{--                </label>--}}
+{{--                <span class="text-alert-green font-semibold">--}}
+{{--                    {{ $currency }}{{ $travellerDiscount }}--}}
+{{--                </span>--}}
+{{--                <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />--}}
+{{--            </div>--}}
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="flex r justify-between gap-4 ">

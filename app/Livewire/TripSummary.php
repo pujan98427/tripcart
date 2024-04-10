@@ -136,7 +136,8 @@ class TripSummary extends Component
                             'label' => $category->localized ?? $category->label,
                             'category' => $category->id,
                             'selling_price' => $temp['selling_price'],
-                            'crossed_price' => $temp['crossed_price']
+                            'crossed_price' => $temp['crossed_price'],
+                            'discount_percentage' => $temp['selling_price'] && $temp['crossed_price'] !== 0 ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null
                         ];
                     }
                 }
