@@ -159,7 +159,7 @@ class RepeatDateService
             'selling' => $sellingPrice,
             'crossed' => $crossedPrice,
             'discount' => $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : null,
-            'discount_percentage' => ceil((($crossedPrice - $sellingPrice) / $crossedPrice) * 100),
+            'discount_percentage' => $crossedPrice !== 0 ? ceil((($crossedPrice - $sellingPrice) / $crossedPrice) * 100) : null,
         ];
 
         return new static;

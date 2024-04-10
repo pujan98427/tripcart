@@ -16,7 +16,13 @@
                     Base Price
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}</span>
+                            <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}
+                                @if($booking->discount > 0)
+                                    <span class="text-alert-green block">
+                                                ({{ ceil(($booking->discount / $keeping->base_price) * 100)}}% off)
+                                            </span>
+                                @endif
+                            </span>
                         @endif
                     @endforeach
                 </p>
@@ -32,10 +38,6 @@
                     @endforeach
                 </p>
                 <strong class=" text-base-90 w-2/4 text-right">{{$currency}}{{ $extraServiceSum }}</strong>
-            </div>
-            <div class="flex  text-alert-green ">
-                <p class=" w-2/4  ">Discount</p>
-                <strong class=" w-2/4 text-right">- {{$currency}}{{ $booking->discount }}</strong>
             </div>
             <div class="flex text-lg bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
