@@ -27,7 +27,10 @@ class ActivityRepository
             ])
             ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
             ->limit($count)
-            ->orderBy('created_at', 'desc')
+            ->when($activityIds, function ($query) use ($activityIds) {
+                $order = implode(',', array_map('intval', $activityIds));
+                return $query->orderByRaw("FIELD(id, $order)");
+            })
             ->get();
     }
 }

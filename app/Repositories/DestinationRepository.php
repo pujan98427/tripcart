@@ -26,7 +26,10 @@ class DestinationRepository
             ])
             ->when($destinationIds, fn($query) => $query->whereIn('id', $destinationIds))
             ->limit($count)
-            ->orderBy('created_at', 'desc')
+            ->when($destinationIds, function ($query) use ($destinationIds) {
+                $order = implode(',', array_map('intval', $destinationIds));
+                return $query->orderByRaw("FIELD(id, $order)");
+            })
             ->get();
     }
 }

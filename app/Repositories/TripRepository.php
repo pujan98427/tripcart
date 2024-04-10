@@ -41,7 +41,10 @@ class TripRepository
                 ])
                 ->when($tripIds, fn($query) => $query->whereIn('id', $tripIds))
                 ->limit($no_of_trips)
-                ->orderBy('created_at', 'desc')
+                ->when($tripIds, function ($query) use ($tripIds) {
+                    $order = implode(',', array_map('intval', $tripIds));
+                    return $query->orderByRaw("FIELD(id, $order)");
+                })
                 ->get();
         }
     }
