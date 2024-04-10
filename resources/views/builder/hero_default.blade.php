@@ -1,5 +1,22 @@
 
-<section aria-labelledby="hero-section" class="mx-auto relative  hero-section " >
+<style>
+    .hero-section{  
+        --headingFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'64px'}};
+        --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}}; 
+    } 
+    .hero-section[alignment="left"] .hero-alignment{
+        text-align: left;
+    }
+    .hero-section[alignment="center"] .hero-alignment{
+        text-align: center;
+        margin: 0 auto;
+    }
+    .hero-section[alignment="right"] .hero-alignment{
+        text-align: right;
+        margin-left: auto;
+    }
+</style>
+<section aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
     <div class="relative overflow-hidden ">
       <div class="absolute inset-0">
         <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" />
