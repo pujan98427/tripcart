@@ -18,8 +18,8 @@
                         @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
                             <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price }}
                                 @if($booking->discount > 0)
-                                    <span class="text-alert-green">
-                                                ({{ ceil(($booking->discount / $keeping->base_price) * 100)}}%)
+                                    <span class="text-alert-green block">
+                                                ({{ ceil(($booking->discount / $keeping->base_price) * 100)}}% off)
                                             </span>
                                 @endif
                             </span>
