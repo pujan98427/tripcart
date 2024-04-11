@@ -67,6 +67,15 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
+            if ($request->filled('slug')) {
+                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->pluck('slug')->toArray();
+                if (in_array($request->slug, $userTripSlugs, true)) {
+                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
+                } else{
+                    $validatedData['slug'] = $request->slug;
+                }
+            }
+
             if ($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);
 
