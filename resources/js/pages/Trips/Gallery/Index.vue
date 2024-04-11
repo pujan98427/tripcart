@@ -7,6 +7,7 @@ import useImageModal from "@/composables/useImageModal.js";
 import { onMounted, ref, reactive } from "vue";
 import CheckBox from "@/components/CheckBox.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
+import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Button from "@/components/Button.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import { createToaster } from "@/toast";
@@ -61,11 +62,13 @@ interface formDataInterface {
     id: number | null;
     title: string;
     caption: string;
+    path: string;
 }
 
 interface ValidationErrorsInterface {
     title: Array<string>;
     caption: Array<string>;
+    path: Array<string>;
 }
 
 const ImageValidationErrors = ref({});
@@ -73,16 +76,17 @@ const ImageValidationErrors = ref({});
 const ValidationErrors = ref<ValidationErrorsInterface>({
     title: [],
     caption: [],
+    path: [],
 });
 
 const formData = ref<formDataInterface>({
     id: null,
     title: "",
     caption: "",
+    path: "",
 });
 
 // on click on checkallgallery checkbox select all images input of v model checkedImages
-
 
 function checkAllGallery() {
     isAllSelected.value = !isAllSelected.value;
@@ -116,8 +120,6 @@ const removeUploadedImageIndex = (index): void => {
     removeUploadedImage(index);
     ImageValidationErrors.value = {};
 };
-
-
 
 const deleteImageFromGallery = (imageId): void => {
     axios
@@ -153,7 +155,9 @@ const updateImageInfo = (): void => {
 const toggleModalGallery = (image): void => {
     formData.value.title = image.title;
     formData.value.caption = image.caption;
+    formData.value.path = image.path;
     imageId.value = image.id;
+
     toggleImageModal();
     ValidationErrors.value = {
         title: [],
@@ -217,11 +221,10 @@ const confirmDelete = (): void => {
         checkedImages.value = [];
     }
 };
-function deleteThisImageFromGallery(imageId){
+function deleteThisImageFromGallery(imageId) {
     //show_delete_modal.value = true;
     checkedImages.value = [imageId];
     //imageModal.value = false;
-    
 }
 function closeModal2() {
     document.body.classList.remove("overflow-hidden");
@@ -244,6 +247,19 @@ function handleMediaBulk() {
     cancelDeleteSelected();
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
 }
+
+
+/**
+ * Copies the URL to the clipboard.
+ */
+function copyUrl() {
+    const copyText = document.getElementById("galleryUrl") as HTMLInputElement;
+    copyText.select();
+    document.execCommand("copy");
+    toast.success("URL Copied");
+}
+
+
 </script>
 
 <template>
@@ -493,7 +509,6 @@ function handleMediaBulk() {
                                                     <router-link
                                                         :to="image.path"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        
                                                     >
                                                         <LinkSvg />
                                                         <span
@@ -508,7 +523,11 @@ function handleMediaBulk() {
 
                                                     <span
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                        @click="deleteThisImageFromGallery(image.id)"
+                                                        @click="
+                                                            deleteThisImageFromGallery(
+                                                                image.id,
+                                                            )
+                                                        "
                                                     >
                                                         <DeleteSvg />
                                                         <span
@@ -651,7 +670,7 @@ function handleMediaBulk() {
                 />
 
                 <MultiDelete
-                    v-if="checkedImages.length > 0 "
+                    v-if="checkedImages.length > 0"
                     class="z-[9999]"
                     :imageIds="checkedImages"
                     @deleteClicked="toggleDeleteModal"
@@ -667,82 +686,164 @@ function handleMediaBulk() {
                 >
                     <Modal
                         v-if="imageModal"
-                        title="Edit Image Detail"
-                        :maxHeight="'max-h-auto'"
+                        title="Edit File"
+                        :maxHeight="''"
+                        :maxWidth="'max-w-[1063px]'"
                         @closeModal="closeModal"
                     >
-                        <form @submit.prevent="updateImageInfo">
-                            <div class="mt-4 border-t border-base-20"></div>
-                            <div class="mt-8">
-                                <div class="space-y-6">
-                                    <div
-                                        class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[165px] items-center gap-1.5"
+                        <div class="my-4 border-t border-base-20"></div>
+                        <div class="flex gap-5">
+                            <div class="flex-1 h-full" >
+                             
+                                <figure class="">
+                                    <img
+                                        :src="formData.path"
+                                        alt=""
+                                        class="rounded-lg max-h-[769px] mx-auto"
+                                    />
+                                </figure>
+                                <fieldset class="mt-6 flex items-center gap-4" >
+                                    <label class="basis-[59px] font-medium text-sm whitespace-nowrap">File URL:</label>
+                                    <Input type="url" id="galleryUrl" readonly v-model="formData.path" class="text-sm text-base-50 bg-base-20 flex-1" />
+                                    <ButtonOutlinePrimary class="py-[7px] px-6 whitespace-nowrap" @click="copyUrl"> Copy URL </ButtonOutlinePrimary>
+                                    
+                                </fieldset>
+                                <div class="my-6 border-base-30 border-b"></div>
+                                <div class="text-center">
+                                    <button
+                                            @click=""
+                                            class="underline-offset-4 text-sm  hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
                                         >
-                                            <label
-                                                for="title"
-                                                class="text-sm font-semibold text-base-100"
-                                                >Alt Text</label
-                                            >
-                                        </div>
-                                        <div class="flex-1">
-                                            <Input
-                                                type="text"
-                                                placeholder="Enter Image Alt Text"
-                                                class="w-full"
-                                                v-model="formData.title"
-                                            />
-                                            <ValidationError
-                                                :errors="ValidationErrors.title"
-                                            />
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="flex flex-col items-center tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[165px] items-center gap-1.5"
+                                        Download file
+                                        </button>
+                                    <button
+                                            @click="
+                                                deleteImageFromGallery(
+                                                    imageId,
+                                                )
+                                            "
+                                            class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-alert-red hover:text-alert-red-100/90 ml-4 pl-4 border-l border-base-30"
                                         >
-                                            <label
-                                                for="caption"
-                                                class="text-sm font-semibold text-base-100"
-                                                >Caption</label
-                                            >
-                                        </div>
-                                        <div class="flex-1">
-                                            <Input
-                                                type="text"
-                                                placeholder="Enter Image Caption"
-                                                class="w-full"
-                                                v-model="formData.caption"
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    ValidationErrors.caption
-                                                "
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center gap-4 mt-8">
-                                    <Button
-                                        classes="py-[7px] px-6 inline-flex"
-                                        type="submit"
-                                        >Save</Button
-                                    >
-
-                                    <ButtonOutline
-                                        @click="deleteImageFromGallery(imageId)"
-                                        class="py-[7px] px-6"
-                                    >
-                                        Delete
-                                    </ButtonOutline>
+                                        Delete permanently
+                                        </button>
                                 </div>
                             </div>
-                        </form>
+                            <div
+                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
+                            >
+                                <h4 class="text-lg text-base-90">Details</h4>
+                                <div class="my-4 border-base-30 border-b"></div>
+                                <div class="space-y-3">
+                                    <div class="flex text-sm justify-between gap-3">
+                                        <label class="basis-[102px]"
+                                            >File name:</label
+                                        >
+                                        <strong class="flex-1 text-right">
+                                            {{ formData.title }}</strong
+                                        >
+                                    </div>
+                                    <!--
+                                <div class="flex justify-between">
+                                    <label class="basis-[90px]">File type:</label>
+                                    <strong class="flex-1"> {{formData.title }}</strong>
+                                </div> -->
+                                    <div class="flex text-sm justify-between gap-3">
+                                        <label class="basis-[102px]"
+                                            >File size:</label
+                                        >
+                                        <strong class="flex-1 text-right">
+                                            {{ formData.title }}</strong
+                                        >
+                                    </div>
+                                    <div class="flex text-sm justify-between gap-3">
+                                        <label class="basis-[102px]"
+                                            >Uploaded on:</label
+                                        >
+                                        <strong class="flex-1 text-right ">
+                                            {{ formData.title }}</strong
+                                        >
+                                    </div>
+                                    <div class="flex text-sm justify-between gap-3">
+                                        <label class="basis-[102px]"
+                                            >Dimensions:</label
+                                        >
+                                        <strong class="flex-1 text-right">
+                                            {{ formData.title }}</strong
+                                        >
+                                    </div>
+                                </div>
+                                <div class="my-6 border-base-30 border-b"></div>
+                                <form @submit.prevent="updateImageInfo">
+                                    <div class="">
+                                        <div class="space-y-4">
+                                            <div class="">
+                                                <label
+                                                    for="title"
+                                                    class="text-sm font-medium text-base-100"
+                                                    >File Name</label
+                                                >
+                                                <Input
+                                                    type="text"
+                                                    placeholder="Enter Image Alt Text"
+                                                    class="w-full mt-1.5"
+                                                    v-model="formData.title"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        ValidationErrors.title
+                                                    "
+                                                />
+                                            </div>
+                                            <div class="">
+                                                <label
+                                                    for="title"
+                                                    class="text-sm font-medium text-base-100"
+                                                    >Alternative Text</label
+                                                >
+                                                <Input
+                                                    type="text"
+                                                    placeholder="Enter Image Alt Text"
+                                                    class="w-full mt-1.5"
+                                                    v-model="formData.title"
+                                                />
+                                                <ValidationError
+                                                    :errors="
+                                                        ValidationErrors.title
+                                                    "
+                                                />
+                                            </div>
+                                            <div class="">
+                                                <label
+                                                    for="title"
+                                                    class="text-sm font-medium text-base-100"
+                                                    >Caption</label
+                                                >
+                                               
+                                                    <textarea class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="formData.caption" cols="50"  placeholder="Enter Image Caption" v-autoResize></textarea>
+                                                    <ValidationError
+                                                        :errors="
+                                                            ValidationErrors.caption
+                                                        "
+                                                    />
+                                            </div>
+                                            <div
+                                            class="text-right"
+                                        >
+                                            <Button
+                                                classes="py-[7px] px-6 inline-flex"
+                                                type="submit"
+                                                >Update</Button
+                                            >
+
+                                        </div>
+                                        </div>
+
+                                        
+                                       
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </Modal>
                 </transition>
                 <transition
