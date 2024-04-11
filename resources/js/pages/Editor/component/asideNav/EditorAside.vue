@@ -461,8 +461,8 @@ const snakeToTitle = (option) =>
                                          :key="featureindex"
                                         class="border border-base-20 rounded-md  transition-all ease-in-out">
                                         <div class=" relative ">
-                                            <div class=" w-full" @click="showHideRepeater('feature_'+featureindex)">
-                                                <label class="text-sm font-medium">{{ feature[2].value?feature[2].value:'Feature' }}</label>
+                                            <div class=" w-full cursor-pointer" @click="showHideRepeater('feature_'+featureindex)">
+                                                <label class="text-sm font-medium cursor-pointer">{{ feature[2].value?feature[2].value:'Feature' }}</label>
                                             </div>
                                             <span class="absolute top-1 right-0 flex items-center gap-4">
                                                 <button class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
