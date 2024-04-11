@@ -28,9 +28,7 @@ class TravellerCount extends Component
         $this->currency = $currency;
         $this->showCategory = $showCategory;
         $this->obtainGroupDiscounts();
-        if($this->category['id'] === 1){
             $this->updateTravelerCountComponent($category['label']);
-        }
     }
 
     public function obtainGroupDiscounts(): void
