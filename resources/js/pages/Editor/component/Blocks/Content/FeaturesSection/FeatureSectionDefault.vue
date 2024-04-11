@@ -22,14 +22,14 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const styles = reactive<Styles>({
-    titleFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px',
-    descriptionFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px',
+    titleFontSize: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px',
+    descriptionFontSize: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['description'].value+'px':'16px',
     selector: '.hero-section',
 })
 
 watch( props, () => {
-        styles.titleFontSize = props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px';
-        styles.descriptionFontSize= props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px';
+        styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
+        styles.descriptionFontSize= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['description'].value+'px':'16px';
     });
 </script>
 <template>
