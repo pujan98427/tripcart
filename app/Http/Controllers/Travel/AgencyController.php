@@ -51,9 +51,7 @@ class AgencyController extends Controller
 
     public function getCurrencyList()
     {
-        $path = public_path('js/currencies.json');
-        $currencies = \File::get($path);
-        return json_decode($currencies, true);
+        return $this->getCurrenciesOrCheckSymbol('list');
     }
 
     public function saveCurrency(Request $request)
@@ -62,7 +60,9 @@ class AgencyController extends Controller
             'currency' => 'string|min:1|max:7|nullable',
         ]);
 
-        if (!$validated) {
+        $isSymbolFromTheCurrencyList = $this->getCurrenciesOrCheckSymbol('booleanValue', $request->symbol);
+
+        if (!$validated || $isSymbolFromTheCurrencyList) {
             return ApiResponse::error([], "Currency Not Detected");
         }
 
@@ -138,6 +138,26 @@ class AgencyController extends Controller
             return ApiResponse::noContent('204');
         } else {
             return ApiResponse::noContent('418');
+        }
+    }
+
+    public function getCurrenciesOrCheckSymbol($type, $symbol = '')
+    {
+        $path = public_path('js/currencies.json');
+        $currencies = \File::get($path);
+        $jsonDecodedCurrencies = json_decode($currencies, true);
+
+        if($type === 'list' && $symbol === ''){
+//            To fetch list of currencies
+            return $jsonDecodedCurrencies;
+        } else{
+//            To verify the symbol is from the list of the currencies array
+            $_currencies = array_values($jsonDecodedCurrencies);
+            $symbols = [];
+            foreach($_currencies as $curr){
+                array_push($symbols,$curr['symbol']);
+            }
+            return in_array($symbol, $symbols);
         }
     }
 }

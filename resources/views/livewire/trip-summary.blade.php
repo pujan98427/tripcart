@@ -50,25 +50,31 @@
         <div class="space-y-4  ">
             <h4 class="text-xl">Price Details</h4>
             <div class="flex r justify-between gap-4 ">
-                <label class="max-w-[210px] w-full" for="">
+                <label class="max-w-[210px] w-full leading-[1.5]" for="">
                     Base Price
                     <span class="text-base-70">{{ $this->totalTraveller }}</span>
                     @foreach ($initialPriceForReference as $price)
-                        <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
-                            <div class="text-base-70 pt-1"> Travellers
-                                @if(count($initialPriceForReference) > 1)
-                                    ({{ $price['label'] }})
+                        @if($travellerDetail[$price['category']] > 0)
+                            <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
+                                <div class="text-base-70 pt-1">
+                                    <span>
+                                        {{ $travellerDetail[$price['category']]}}
+                                    </span>
+                                    Traveller{{  $travellerDetail[$price['category']] > 1 ? 's' : '' }}
+                                    @if(count($initialPriceForReference) > 1)
+                                        ({{ $price['label'] }})
+                                    @endif
+                                   x {{ $currency }}{{ $price['crossed_price'] }} <span class="text-alert-green" v-if="{{$price['discount_percentage']}}">({{$price['discount_percentage']}}%)</span></div>
+                                @if ($travellerDetail[$price['category']])
+                                    <input type="hidden" name="category[{{ $loop->index }}][category]"
+                                        form="checkout-form" value="{{ $price['category'] }}" />
+                                    <input type="hidden" name="category[{{ $loop->index }}][price]" form="checkout-form"
+                                        value="{{ $price['crossed_price'] }}" />
+                                    <input type="hidden" name="category[{{ $loop->index }}][quantity]"
+                                        form="checkout-form" value="{{ $travellerDetail[$price['category']] }}" />
                                 @endif
-                               x {{ $currency }}{{ $price['crossed_price'] }} <span class="text-alert-green" v-if="{{$price['discount_percentage']}}">({{$price['discount_percentage']}}%)</span></div>
-                            @if ($travellerDetail[$price['category']])
-                                <input type="hidden" name="category[{{ $loop->index }}][category]"
-                                    form="checkout-form" value="{{ $price['category'] }}" />
-                                <input type="hidden" name="category[{{ $loop->index }}][price]" form="checkout-form"
-                                    value="{{ $price['crossed_price'] }}" />
-                                <input type="hidden" name="category[{{ $loop->index }}][quantity]"
-                                    form="checkout-form" value="{{ $travellerDetail[$price['category']] }}" />
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                     @endforeach
                 </label>
                 <span class=" font-semibold">{{ $currency }}{{ $travellerSubtotal }}</span>
@@ -78,7 +84,7 @@
                     @if ($service['quantity'] > 0)
                         <div class="flex justify-between gap-4 last:mt-4">
                             <div class="">
-                                <label class="max-w-[210px] w-full" for="">{{ $service['title'] }}</label>
+                                <label class="max-w-[210px] w-full leading-[1.5]" for="">{{ $service['title'] }}</label>
                                 <div class="text-base-70 text-sm">
                                     {{ $service['service_title'] }}
                                     <span class="text-base-70 pt-1">{{ $service['quantity'] }} x
