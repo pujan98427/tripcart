@@ -1,10 +1,18 @@
+@vite('resources/scss/font-awesome.scss')
 <div class="mt-10 md:mt-24 relative feature-section">
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->features)
         <div class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20">
             @foreach ($layout_settings[2]->features as $feature)
                 <div class="text-center">
+                    @php
+                        //change hex to rgb
+                        $hex = $feature[1] && $feature[1]->value ?$feature[1]->value:'#000000';
+                        list($r, $g, $b) = sscanf($hex, "#%02x%02x%02x");
+                        $rgb = "$r, $g, $b";
+                    @endphp
                     <span
-                        class="inline-flex items-center feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgb(var(--iconColor),0.1)]"
+                        class="inline-flex items-center feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
+                        style="--iconColor:{{ $rgb }}"
                     >
                         <i class="fas fa-{{$feature[0] && $feature[0]->value ?$feature[0]->value:'plane-up'}}"></i>
                     </span>
