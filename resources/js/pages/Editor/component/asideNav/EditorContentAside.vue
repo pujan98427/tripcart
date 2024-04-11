@@ -89,10 +89,11 @@ const deleteHandler = (index, id) => {
                             class="invisible opacity-0 group-hover:opacity-100 transition-all hover:text-alert-red duration-100 group-hover:visible"
                             @click.prevent="deleteHandler(index, blockLayout.id)"
                         />
-                        <SettingSvg
-                            class="hover:text-primary-100"
-                            @click="settingClick(blockLayout)"
-                        />
+                        <a :href="`#userBlockLayout-${index}`" @click="settingClick(blockLayout)">
+                            <SettingSvg
+                                class="hover:text-primary-100"
+                            />
+                        </a>
                     </span>
                 </li>
             </template>
