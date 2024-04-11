@@ -49,6 +49,17 @@ class TripController extends Controller
         ], 200);
     }
 
+    public function checkIfTripExists(string $slug)
+    {
+       $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+
+       if(!$trip){
+           return ApiResponse::error([], "Trip Not Found");
+       }else{
+           return ApiResponse::success([], "Trip Found");
+       }
+    }
+
     public function update(TripRequest $request, string $slug): JsonResponse
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();

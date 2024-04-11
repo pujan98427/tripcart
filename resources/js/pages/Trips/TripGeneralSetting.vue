@@ -84,6 +84,9 @@ onMounted(() => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
     } else {
+        if(generalTrip.value.slug.length > 0){
+            checkIfTripExists(generalTrip.value.slug);
+        }
         createInitialTrip();
     }
     getDurations();
@@ -238,6 +241,23 @@ function createInitialTrip(): void {
         });
 }
 
+const checkIfTripExists = (slug) => {
+    axios
+        .get(`/api/v1/trip/check-if-trip-exists/${slug ?? ''}`)
+        .then((response: AxiosResponse) => {
+            if(response.status === 200){
+                router.push({
+                    name: 'trips-edit',
+                    params: {
+                        slug: generalTrip.value.slug,
+                    }
+                })
+            }
+        })
+        .catch((error: AxiosError) => {
+        })
+}
+
 /**
  * Emit after save
  */
@@ -302,12 +322,6 @@ const updateTrip = (): void => {
             tripStore.setOldSlug(generalTrip.value.slug);
             tripStore.setInitialTripSaved();
             tripStore.markTripAsSaved();
-            router.push({
-                name: 'trips-edit',
-                params: {
-                    slug: generalTrip.value.slug,
-                }
-            })
             resetValidationErrors();
             toast.success(message);
             emits("saved", "ItinerarySetting");

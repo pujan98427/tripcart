@@ -99,6 +99,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('trip')->group(function () {
         Route::get('default', [TripController::class, 'default']);
+        Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
         Route::get(
             'get-parent-and-child-destinations',
