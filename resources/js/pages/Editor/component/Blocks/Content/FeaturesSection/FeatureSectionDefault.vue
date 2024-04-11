@@ -65,7 +65,7 @@ watch( props, () => {
             >
                 <span
                     class="inline-flex items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
-                    :class="`--iconColor:${feature[1] && feature[1].value ?hexToRgb(feature[1].value):'rgb(0,0,0)'}`"
+                    :style="`--iconColor:${feature[1] && feature[1].value ?hexToRgb(feature[1].value):'rgb(0,0,0)'}`"
                 >
                 <i
                     :class="`fas fa-${feature[0] && feature[0].value ?feature[0].value:'plane-up'}`"
