@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\ComponentBuilder;
+
+use App\Models\UserPageBlock;
+use Illuminate\Support\Facades\Blade;
+
+class FeatureSection extends ComponentBuilder
+{
+
+    public function renderPage(UserPageBlock $userPageBlock): string
+    {
+        $settings = $userPageBlock->settings;
+        $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
+        $layout_settings = $settings?$settings[0]->layout_settings:null;
+        $style_settings = $settings?$settings[1]->style_settings:null;
+        $pageToRender = $userPageBlock->blockLayout->identifier;
+
+        return Blade::render(
+            'builder.' . $pageToRender,
+            compact('layout_settings','style_settings')
+        );
+    }
+}

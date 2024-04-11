@@ -31,6 +31,22 @@ watch( props, () => {
         styles.titleFontSize = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['title'].value+'px':'16px';
         styles.descriptionFontSize= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['description'].value+'px':'16px';
     });
+
+    //function to convert hex color code to rgb
+    const hexToRgb = (hex: string) => {
+        if (!hex) {
+            return null;
+        }
+        const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+        hex = hex.replace(
+            shorthandRegex,
+            (m, r, g, b) => r + r + g + g + b + b
+        );
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result
+            ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+            : null;
+    };
 </script>
 <template>
     <component :is="'style'">
@@ -38,9 +54,6 @@ watch( props, () => {
         .feature-section{
             --titleFontSize:{{ styles.titleFontSize }};
             --descriptionFontSize:{{styles.descriptionFontSize}}; 
-        }
-        .feature-icon{
-            --iconColor:#000000;
         }
     </component>
     <div :id="`userBlockLayout-${index}`" class="mt-10 md:mt-24 relative feature-section">
@@ -51,8 +64,8 @@ watch( props, () => {
             
             >
                 <span
-                    class="inline-flex items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgb(var(--iconColor),0.1)]"
-                    :class="`--iconColor:${feature[1] && feature[1].value ?feature[1].value:'#000000'}`"
+                    class="inline-flex items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
+                    :class="`--iconColor:${feature[1] && feature[1].value ?hexToRgb(feature[1].value):'rgb(0,0,0)'}`"
                 >
                 <i
                     :class="`fas fa-${feature[0] && feature[0].value ?feature[0].value:'plane-up'}`"
