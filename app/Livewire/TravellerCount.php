@@ -9,6 +9,7 @@ use Livewire\Attributes\On;
 class TravellerCount extends Component
 {
     public $travellerCount = 0;
+    public $isFirstCategory = false;
 
     public $category = [];
 
@@ -20,7 +21,7 @@ class TravellerCount extends Component
     public $currency = '';
     public $showCategory = false;
 
-    public function mount($category, $prices, $tripPrices, $currency, $showCategory): void
+    public function mount($category, $prices, $tripPrices, $currency, $showCategory, $isFirstCategory): void
     {
         $this->category = $category;
         $this->prices = $prices;
@@ -28,6 +29,7 @@ class TravellerCount extends Component
         $this->currency = $currency;
         $this->showCategory = $showCategory;
         $this->obtainGroupDiscounts();
+        $this->isFirstCategory = $isFirstCategory;
             $this->updateTravelerCountComponent($category['label']);
     }
 

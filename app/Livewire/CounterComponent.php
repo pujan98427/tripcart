@@ -11,11 +11,13 @@ class CounterComponent extends Component
 
     public ?int $categoryId = null;
 
-    public function mount(int $categoryId, string $title): void
+    public bool $isInitialCategory = false;
+
+    public function mount(int $categoryId, string $title, bool $isInitialCategory): void
     {
         $this->categoryId = $categoryId;
         $this->title = $title;
-        if($this->categoryId === 1){
+        if($isInitialCategory){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
         }
