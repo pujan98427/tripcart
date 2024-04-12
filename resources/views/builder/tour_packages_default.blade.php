@@ -17,7 +17,7 @@
                 {{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+                class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgba(var(--base-color-60),1)] "
             >
                 {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Keep calm and travel" }}
             </p>
@@ -25,12 +25,19 @@
                     class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
                 >
                 @foreach($trips as $trip)
-                    <div class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
+                    <div class="bg-[rgba(var(--white-color),1)] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                         <figure class="relative">
                             @if ($trip->defaultImage)
                                 <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                                 class="rounded-t-2xl" alt="" srcset="">
+                            
+                            @else
+                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-60">
+                                
+                            </div>
+                            
+                                
                             @endif
                             @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                                 <div
