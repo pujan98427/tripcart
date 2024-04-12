@@ -11,7 +11,7 @@
     >
         <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgba(var(--base-color-60),1)]"
         >
             {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Keep calm and travel" }}
         </p>
@@ -26,7 +26,13 @@
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                             class="rounded-t-2xl" alt="" srcset="">
-                        @endif
+                            @else
+                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] h-60">
+                                
+                            </div>
+                            
+                                
+                            @endif
                         <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <div class="absolute -top-4 right-10">
