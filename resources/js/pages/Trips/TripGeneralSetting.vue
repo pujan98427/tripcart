@@ -175,6 +175,7 @@ const fetchTripData = () => {
         .then((response: AxiosResponse) => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
+            tripStore.setOldSlug(generalTrip.value.slug);
         })
         .catch((error: AxiosError) => {
             toast.error("Unable to fetch trip data");
