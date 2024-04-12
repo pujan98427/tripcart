@@ -283,6 +283,18 @@ function selectThisImage(image, socialType = null) {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
         selectedImage.value = image;
+        imageModal.value = false;
+        galleryFormData.value = {
+            id: null,
+            title: "",
+            caption: "",
+            alt_text: "",
+            height: "",
+            width: "",
+            size: "",
+            path: "",
+            created_at: "",
+        };
     }
 }
 
@@ -329,7 +341,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
 });
 
 const toggleAttachmentDetail = (image): void => {
-    console.log(image);
     galleryFormData.value.title = image.title;
     galleryFormData.value.caption = image.caption;
     galleryFormData.value.path = image.path;
@@ -340,8 +351,6 @@ const toggleAttachmentDetail = (image): void => {
     galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
     // imageId.value = image.id;
-   
-    
 };
 const galleryDirective = reactive({
     attachmentDetail: false,
@@ -697,9 +706,6 @@ function handleTabChange(event) {
                                                         <input
                                                             v-else
                                                             :id="image.id"
-                                                            v-model="
-                                                                selectedImage
-                                                            "
                                                             :value="image"
                                                             class="peer hidden"
                                                             type="radio"
@@ -711,12 +717,6 @@ function handleTabChange(event) {
                                                     </div>
                                                     <div
                                                         class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                                        @click="
-                                                            selectThisImage(
-                                                                image,
-                                                                seoSocialType,
-                                                            )
-                                                        "
                                                     >
                                                         <div
                                                             class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
@@ -893,8 +893,13 @@ function handleTabChange(event) {
                                             </div>
                                         </form>
                                     </div>
-                                    
                                 </div>
+                                <Button classes="py-[7px] px-6 inline-flex" @click="
+                                        selectThisImage(
+                                            galleryFormData,
+                                            seoSocialType,
+                                        )
+                                    ">Insert</Button>
                             </template>
                         </div>
                         <div
