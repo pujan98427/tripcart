@@ -8,7 +8,7 @@
 <div class="m-[var(--section-spacing)] relative tour-package-section" >
     <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
     <p
-        class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+        class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgba(var(--base-color-60),1)]"
     >
     {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Keep calm and travel" }}
     </p>
@@ -22,12 +22,18 @@
                         <img
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         class="rounded-t-2xl" alt="" srcset="">
-                    @endif
+                        @else
+                        <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-60">
+                            
+                        </div>
+                        
+                            
+                        @endif
                 </figure>
                 <div
-                    class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
+                    class="px-6 pt-4 pb-8 border border-[rgba(var(--base-color-30),1)] rounded-b-2xl"
                 >
-                    <div class="text-base-80 inline-flex items-center">
+                    <div class="text-[rgba(var(--base-color-80),1)] inline-flex items-center">
                         <x-destinations-comma-separated
                             :showLabel="false"
                             :destinations="$trip->destinations"
@@ -37,7 +43,7 @@
                             :key="'destinations-' . $trip->destinations" />
                     </div>
                     <h2 class="text-3xl mt-2">
-                        <a class="hover:text-primary-100" href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
+                        <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
                         >{{ $trip->name }}</a
                         >
                     </h2>
@@ -140,7 +146,7 @@
                             @endif
                         </ul>
                     </div>
-                    <div class="border-t border-base-30 my-6"></div>
+                    <div class="border-t border-[rgba(var(--base-color-30),1)] my-6"></div>
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             @if ($trip->defaultPrice !== null)
@@ -151,7 +157,7 @@
                             @endif
                         </span>
                         <a
-                            class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
+                            class="group relative overflow-hidden rounded-lg border-2 text-[rgba(var(--primary-color-100),1)] border-[rgba(var(--primary-color-100),1)] font-medium transition-all hover:bg-[rgba(var(--primary-color-100),1)] hover:text-white hover:border-[rgba(var(--primary-color-100),1)] px-6 py-3.5"
                             href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
                         >View Details</a
                         >
@@ -163,7 +169,7 @@
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a
             class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 
-            {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100' }}"
+            {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'text-[rgba(var(--white-color),1)] bg-gradient-custom':'border-2 text-[rgba(var(--primary-color-100),1)] border-[rgba(var(--primary-color-100),1)] hover:bg-[rgba(var(--primary-color-100),1)] hover:text-white hover:border-[rgba(var(--primary-color-100),1)]' }}"
             href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
         >
             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Packages" }}

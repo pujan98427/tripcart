@@ -24,7 +24,13 @@
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                             class="rounded-t-2xl" alt="" srcset="">
-                        @endif
+                            @else
+                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-60">
+                                
+                            </div>
+                            
+                                
+                            @endif
                         <div
                             class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
                         ></div>
