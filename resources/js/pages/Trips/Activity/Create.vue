@@ -37,6 +37,7 @@ const {
     removeSelectedImage,
     uploadInGallery,
 } = useGalleryFunctions();
+const clickedImage = ref(null);
 const ErrorModal = ref(false);
 const toast = createToaster();
 const route = useRoute();
@@ -247,9 +248,10 @@ const removeSelectedImageActivity = (id): void => {
 };
 
 const uploadInGalleryActivity = (): void => {
-    uploadInGallery()
+        uploadInGallery()
         .then((response) => {
             getGalleryImages();
+            galleryDirective.selectedOption = 'library';
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
         })
@@ -341,6 +343,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
 });
 
 const toggleAttachmentDetail = (image): void => {
+    galleryFormData.value.id = image.id;
     galleryFormData.value.title = image.title;
     galleryFormData.value.caption = image.caption;
     galleryFormData.value.path = image.path;
@@ -568,6 +571,8 @@ function handleTabChange(event) {
                         v-if="imageModal"
                         title="Featured Image"
                         :max-width="'max-w-screen'"
+                        :max-height="'h-full'"
+                        :fullHeight="true"
                         @closeModal="closeModal"
                     >
                         <div class="flex mt-6">
@@ -612,9 +617,9 @@ function handleTabChange(event) {
                             v-if="galleryDirective.selectedOption === 'library'"
                         >
                             <template v-if="images.length > 0">
-                                <div class="flex ">
+                                <div class="flex gap-6">
                                     <div class="flex-1">
-                                        <ul class="flex flex-wrap gap-4 ">
+                                        <ul class="flex flex-wrap gap-4">
                                             <!-- <li
                                         v-for="(image, index) in images"
                                         :key="image"
@@ -681,12 +686,15 @@ function handleTabChange(event) {
                                             <li
                                                 v-for="(image, key) in images"
                                                 :key="key"
-                                                class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-
+                                                class="flex-[0_0_162px] h-full w-full cursor-pointer rounded-xl"
                                             >
                                                 <div
-                                                    class="relative bg-base-20 rounded-lg"
-                                                    @click="toggleAttachmentDetail(image)"
+                                                    class="relative  rounded-lg"
+                                                    @click="
+                                                        toggleAttachmentDetail(
+                                                            image,
+                                                        )
+                                                    "
                                                 >
                                                     <div
                                                         class="absolute top-0 right-0 left-0 bottom-0 z-10"
@@ -694,6 +702,7 @@ function handleTabChange(event) {
                                                         <input
                                                             v-if="seoSocialType"
                                                             :id="image.id"
+                                                            name="activityImage"
                                                             v-model="
                                                                 seoSelectedImage[
                                                                     seoSocialType
@@ -706,13 +715,16 @@ function handleTabChange(event) {
                                                         <input
                                                             v-else
                                                             :id="image.id"
+                                                            name="activityImage"
                                                             :value="image"
+                                                            v-model="clickedImage"
                                                             class="peer hidden"
                                                             type="radio"
                                                         />
                                                         <label
                                                             :for="image.id"
                                                             class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
+                                                            :class="clickedImage == image.id ?'border-primary-100 border-[5px] ':''"
                                                         ></label>
                                                     </div>
                                                     <div
@@ -738,10 +750,10 @@ function handleTabChange(event) {
                                             </li>
                                         </ul>
                                     </div>
-                                 
+
                                     <div
                                         class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                                        v-if="galleryDirective.attachmentDetail"
+                                        v-if="galleryDirective.attachmentDetail && imageModal"
                                     >
                                         <h4 class="text-lg text-base-90">
                                             Details
@@ -760,7 +772,7 @@ function handleTabChange(event) {
                                                     class="flex-1 text-right"
                                                 >
                                                     {{
-                                                            galleryFormData.title
+                                                        galleryFormData.title
                                                     }}</strong
                                                 >
                                             </div>
@@ -773,11 +785,8 @@ function handleTabChange(event) {
                                                 <strong
                                                     class="flex-1 text-right"
                                                 >
-                                                    {{
-                                                            galleryFormData.size
-                                                    }}
-                                                    </strong
-                                                >
+                                                    {{ galleryFormData.size }}
+                                                </strong>
                                             </div>
                                             <div
                                                 class="flex text-sm justify-between gap-3"
@@ -789,7 +798,7 @@ function handleTabChange(event) {
                                                     class="flex-1 text-right"
                                                 >
                                                     {{
-                                                            galleryFormData.created_at
+                                                        galleryFormData.created_at
                                                     }}</strong
                                                 >
                                             </div>
@@ -801,36 +810,34 @@ function handleTabChange(event) {
                                                 >
                                                 <strong
                                                     class="flex-1 text-right"
-                                                    v-if="galleryFormData.width && galleryFormData.height"
+                                                    v-if="
+                                                        galleryFormData.width &&
+                                                        galleryFormData.height
+                                                    "
                                                 >
-                                                    {{
-                                                            galleryFormData.width
-                                                    }}* {{ galleryFormData.height }}
-                                                </strong
-                                                >
+                                                    {{ galleryFormData.width }}*
+                                                    {{ galleryFormData.height }}
+                                                </strong>
                                             </div>
                                         </div>
                                         <div
                                             class="my-6 border-base-30 border-b"
                                         ></div>
-                                        <form
-                                            
-                                        >
+                                        <form>
                                             <div class="">
                                                 <div class="space-y-4">
                                                     <div class="">
                                                         <label
                                                             for="title"
                                                             class="text-sm font-medium text-base-100"
-                                                            >File
-                                                            Name</label
+                                                            >File Name</label
                                                         >
                                                         <Input
                                                             type="text"
                                                             placeholder="Enter Image Alt Text"
                                                             class="w-full mt-1.5"
                                                             v-model="
-                                                                    galleryFormData.title
+                                                                galleryFormData.title
                                                             "
                                                         />
                                                         <!-- <ValidationError
@@ -851,7 +858,7 @@ function handleTabChange(event) {
                                                             placeholder="Enter Image Alt Text"
                                                             class="w-full mt-1.5"
                                                             v-model="
-                                                                    galleryFormData.alt_text
+                                                                galleryFormData.alt_text
                                                             "
                                                         />
                                                         <!-- <ValidationError
@@ -870,7 +877,7 @@ function handleTabChange(event) {
                                                         <textarea
                                                             class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                             v-model="
-                                                                    galleryFormData.caption
+                                                                galleryFormData.caption
                                                             "
                                                             cols="50"
                                                             placeholder="Enter Image Caption"
@@ -894,19 +901,14 @@ function handleTabChange(event) {
                                         </form>
                                     </div>
                                 </div>
-                                <Button classes="py-[7px] px-6 inline-flex" @click="
-                                        selectThisImage(
-                                            galleryFormData,
-                                            seoSocialType,
-                                        )
-                                    ">Insert</Button>
+                               
                             </template>
                         </div>
                         <div
                             class=""
                             v-if="galleryDirective.selectedOption === 'upload'"
                         >
-                            <form @submit.prevent="uploadInGalleryActivity">
+                            <form >
                                 <div class="">
                                     <div class="">
                                         <div class="mt-4">
@@ -954,10 +956,10 @@ function handleTabChange(event) {
                                                         url, index
                                                     ) in imageUrls"
                                                     :key="url"
-                                                    class=" flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
+                                                    class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
                                                 >
                                                     <div
-                                                        class="relative  rounded-lg"
+                                                        class="relative rounded-lg"
                                                     >
                                                         <button
                                                             class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
@@ -995,19 +997,31 @@ function handleTabChange(event) {
                                         </template>
                                     </div>
                                 </div>
-
-                                <Button
-                                    v-if="imageUrls.length > 0"
-                                    classes="py-[7px] px-6 mt-6"
-                                    type="submit"
-                                >
-                                    Upload Image
-                                </Button>
-                                <div
-                                    v-if="imageUrls.length > 0"
-                                    class="border-t border-base-30 my-10"
-                                ></div>
+                                
                             </form>
+                        </div>
+                        <div class="absolute right-0 text-right bottom-0 left-0 py-6 border-t border-base-30 pr-16" v-if="galleryDirective.selectedOption === 'library'">
+                            <Button
+                                    classes="py-[7px] px-6 inline-flex"
+                                    @click="
+                                        selectThisImage(
+                                            galleryFormData,
+                                            seoSocialType,
+                                        )
+                                    "
+                                    >Insert
+                            </Button>
+                        </div>
+                        <div class="absolute right-0 text-right bottom-0 left-0 py-6 border-t border-base-30 pr-16" v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
+                            
+                            <Button
+                                  
+                                    classes="py-[7px] px-6 "
+                                    type="submit"
+                                    @click="uploadInGalleryActivity"
+                                >
+                                    Insert
+                                </Button>
                         </div>
                     </Modal>
                 </transition>
