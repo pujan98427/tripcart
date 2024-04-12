@@ -47,6 +47,8 @@ class GalleryService
             $image->storeAs(self::getImageStoragePath(), $filename);
             if (in_array($extension, ["jpeg", "jpg", "png"])) {
                 $webp = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename);
+                $size = getimagesize($image->getRealPath());
+                $file_size = round(filesize($image->getRealPath())/(1024*1024),3);
                 $im = imagecreatefromstring(file_get_contents($webp));
                 imagepalettetotruecolor($im);
                 $new_webp = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $webp);
@@ -59,6 +61,10 @@ class GalleryService
                 'image' => $image_name,
                 'user_id' => auth()->id(),
                 'title' => $originalName,
+                'alt_text' => $originalName,
+                'width' => $size[0],
+                'height' => $size[1],
+                'size' => $file_size . 'MB',
             ]);
         }
     }

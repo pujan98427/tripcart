@@ -72,9 +72,9 @@ class BlockSeeder extends Seeder
                     [
                         "type"=>"switch_toggle",
                         "name"=>"show_trip_search",
-                        "text" => "Show Trip Search",
+                        "text" => "Show Tour Search",
                         "value" => true,
-                        "description" => "Enable this option to show the trip search",
+                        "description" => "Enable this option to show the tour search",
                         "classes"=>'border-b my-4',
                     ]
                 ]),
@@ -127,7 +127,7 @@ class BlockSeeder extends Seeder
                         [
                             "type"=>"slider",
                             "name"=>"no_of_trips",
-                            "text" => "No of Trips",
+                            "text" => "No of Tours",
                             "value"=>6,
                             "default"=>6,
                             "classes"=>' my-4',
@@ -135,7 +135,7 @@ class BlockSeeder extends Seeder
                         [
                             "type"=>"select",
                             "name"=>"trips_filter",
-                            "text" => "Trips Filter",
+                            "text" => "Tours Filter",
                             "value"=>"based_on_discount",
                             "options"=>[
                                 "based_on_discount",

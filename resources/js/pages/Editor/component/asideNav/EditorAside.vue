@@ -222,10 +222,35 @@ const snakeToTitle = (option) =>
     builderStore.activeTab.layout_settings.forEach(block => {
         if (block.name=='repeator') {
             block.features.push([
-                {type:'icon_selector',text:'Icon',value:''},
-                {type:'text',text:'Title',value:''},
-                {type:'description',text:'Description',value:''},
-                {type:'color_picker',text:'Color',value:'#000000'}
+                {
+                    "type":"icon_selector",
+                    "name":"feature_icon",
+                    "text" : "Icon",
+                    "value" : null,
+                    "classes":'my-2',
+                },
+                {
+                    "type":"color_picker",
+                    "text" : "Icon Color",
+                    "name":"icon_color",
+                    "value":'#000000',
+                    "default":"#000000",
+                    "classes":' py-2 ',
+                },
+                {
+                    "type":"text",
+                    "name":"feature_title",
+                    "text" : "Feature Title",
+                    "value" : null,
+                    "classes":'my-2',
+                },
+                {
+                    "type":"description",
+                    "name":"feature_description",
+                    "text" : "Feature Description",
+                    "value" : null,
+                    "classes":'my-2',
+                },
             ]);
         }
     });
