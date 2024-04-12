@@ -309,20 +309,35 @@ interface galleryFormDataInterface {
     id: number | null;
     title: string;
     caption: string;
+    alt_text: string;
+    size: string;
+    height: string;
+    width: string;
     path: string;
+    created_at: string;
 }
 const galleryFormData = ref<galleryFormDataInterface>({
     id: null,
     title: "",
     caption: "",
+    alt_text: "",
+    height: "",
+    width: "",
+    size: "",
     path: "",
+    created_at: "",
 });
 
 const toggleAttachmentDetail = (image): void => {
-    console.log([image]);
+    console.log(image);
     galleryFormData.value.title = image.title;
     galleryFormData.value.caption = image.caption;
     galleryFormData.value.path = image.path;
+    galleryFormData.value.alt_text = image.alt_text;
+    galleryFormData.value.width = image.width;
+    galleryFormData.value.height = image.height;
+    galleryFormData.value.size = image.size;
+    galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
     // imageId.value = image.id;
    
@@ -759,7 +774,7 @@ function handleTabChange(event) {
                                                     class="flex-1 text-right"
                                                 >
                                                     {{
-                                                            galleryFormData.title
+                                                            galleryFormData.size
                                                     }}
                                                     </strong
                                                 >
@@ -774,7 +789,7 @@ function handleTabChange(event) {
                                                     class="flex-1 text-right"
                                                 >
                                                     {{
-                                                            galleryFormData.title
+                                                            galleryFormData.created_at
                                                     }}</strong
                                                 >
                                             </div>
@@ -786,10 +801,11 @@ function handleTabChange(event) {
                                                 >
                                                 <strong
                                                     class="flex-1 text-right"
+                                                    v-if="galleryFormData.width && galleryFormData.height"
                                                 >
                                                     {{
-                                                            galleryFormData.title
-                                                    }}
+                                                            galleryFormData.width
+                                                    }}* {{ galleryFormData.height }}
                                                 </strong
                                                 >
                                             </div>
@@ -835,7 +851,7 @@ function handleTabChange(event) {
                                                             placeholder="Enter Image Alt Text"
                                                             class="w-full mt-1.5"
                                                             v-model="
-                                                                    galleryFormData.title
+                                                                    galleryFormData.alt_text
                                                             "
                                                         />
                                                         <!-- <ValidationError

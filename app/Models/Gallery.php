@@ -15,6 +15,10 @@ class Gallery extends Model
         'title',
         'caption',
         'user_id',
+        'alt_text',
+        'width',
+        'height',
+        'size',
     ];
 
     public function user(): BelongsTo

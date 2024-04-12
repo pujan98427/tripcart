@@ -3,7 +3,9 @@
 namespace App\Http\Resources;
 
 use App\Services\GalleryService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class GalleryImageResource extends JsonResource
@@ -16,9 +18,15 @@ class GalleryImageResource extends JsonResource
     public function toArray(Request $request): array
     {
         $image = $this->image;
-
         return [
             'id' => $this->id,
+            'caption'=>$this->caption,
+            'title'=>$this->title,
+            'alt_text'=>$this->alt_text,
+            'width'=>$this->width,
+            'height'=>$this->height,
+            'size'=>$this->size,
+            'created_at'=>Carbon::parse($this->created_at)->format('j F, Y'),
             'path' => GalleryService::getFullImagePath($image),
         ];
     }
