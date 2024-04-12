@@ -8,6 +8,7 @@ use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
 use App\Payments\Payment;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PaymentService
@@ -38,7 +39,15 @@ class PaymentService
     public function success(array $request, PaymentModel $payment): PaymentModel|null
     {
         $this->setPayment($payment->paymentGateway->type->value);
+        Log::info('Payment Gateway' . $payment->paymentGateway);
+        Log::info('Payment Gateway Type Value' . $payment->paymentGateway->type->value);
+
+        Log::info('Set payment value' . $this->setPayment($payment->paymentGateway->type->value));
+
+        Log::info('Booking' . $payment->booking);
         $this->payment->setBooking($payment->booking);
+
+        Log::info('Value of payment success function' . $this->payment->success($request, $payment));
 
         return $this->payment->success($request, $payment);
     }
