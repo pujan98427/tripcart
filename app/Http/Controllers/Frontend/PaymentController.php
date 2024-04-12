@@ -65,6 +65,8 @@ class PaymentController extends Controller
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
+        Log::info('Payment Detail Value' . $this->paymentService->success($request->toArray(), $payment));
+
         if (!$paymentDetail) {
             Log::info("PaymentDetail failed" . $paymentDetail);
             return redirect()->to(route('payments.fail', ['account' => $domain]));
