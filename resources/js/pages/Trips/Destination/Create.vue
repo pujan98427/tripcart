@@ -595,7 +595,7 @@ function closeFeaturedImageModal(){
                                                             image, key
                                                         ) in images"
                                                         :key="key"
-                                                        class="flex-[0_0_161px] h-full w-full cursor-pointer rounded-xl"
+                                                        class="flex-[0_0_160px] h-full w-full cursor-pointer rounded-xl"
                                                     >
                                                         <div
                                                             class="relative rounded-lg"
