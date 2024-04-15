@@ -58,7 +58,7 @@ class DateController extends Controller
         })
             ->all();
 
-        foreach ($request->dates as $date) {
+        foreach ($request->dates as $keyDate => $date) {
             $tripDate = TripDate::updateOrCreate([
                 'trip_id' => $trip->id,
                 'slug' => array_key_exists('slug', $date) ? $date['slug'] : ''
@@ -77,9 +77,13 @@ class DateController extends Controller
                 'repeat_ends_at' => $date['repeatUntil']
             ]);
 
-            foreach ($date['pricing'] as $price) {
+            foreach ($date['pricing'] as $keyPrice => $price) {
                 if (!array_key_exists($price['for'], $categoryArray)) {
                     continue;
+                }
+
+                if($price['crossedPrice'] < $price['sellingPrice']){
+                    return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than selling price"]]], 422);
                 }
 
                 $tripDatePrice = TripDatePrice::create([
