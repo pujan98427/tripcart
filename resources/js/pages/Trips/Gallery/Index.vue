@@ -245,8 +245,9 @@ function deleteThisImageFromGallery(imageId) {
     imageModal.value = false;
     show_delete_modal.value = true;
 }
-function closeModal2() {
+function closeModal2(index) {
     document.body.classList.remove("overflow-hidden");
+    removeUploadedImageIndex(index);
     ErrorModal.value = false;
 }
 
@@ -457,7 +458,7 @@ function copyUrl() {
                                                     />
 
                                                     <!-- <PlaceholderSvg
-                                                       
+
                                                         class="w-10 h-10 rounded-lg"
                                                     /> -->
                                                 </span>
@@ -651,8 +652,9 @@ function copyUrl() {
                     >
                         <Modal
                             v-if="ErrorModal"
+                            class="!z-[999999]"
                             title=""
-                            @closeModal="closeModal2"
+                            @closeModal="closeModal2(index)"
                             :maxHeight="'max-h-auto'"
                             :max-width="'max-w-[444px]'"
                         >
@@ -711,7 +713,7 @@ function copyUrl() {
                         <div class="my-4 border-t border-base-20"></div>
                         <div class="flex gap-5">
                             <div class="flex-1 h-full" >
-                             
+
                                 <figure class="">
                                     <img
                                         :src="formData.path"
@@ -723,7 +725,7 @@ function copyUrl() {
                                     <label class="basis-[59px] font-medium text-sm whitespace-nowrap">File URL:</label>
                                     <Input type="url" id="galleryUrl" readonly v-model="formData.path" class="text-sm text-base-50 bg-base-20 flex-1" />
                                     <ButtonOutlinePrimary class="py-[7px] px-6 whitespace-nowrap" @click="copyUrl"> Copy URL </ButtonOutlinePrimary>
-                                    
+
                                 </fieldset>
                                 <div class="my-6 border-base-30 border-b"></div>
                                 <div class="text-center">
@@ -831,7 +833,7 @@ function copyUrl() {
                                                     class="text-sm font-medium text-base-100"
                                                     >Caption</label
                                                 >
-                                               
+
                                                     <textarea class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="formData.caption" cols="50"  placeholder="Enter Image Caption" v-autoResize></textarea>
                                                     <ValidationError
                                                         :errors="
