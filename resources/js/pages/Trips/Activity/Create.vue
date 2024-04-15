@@ -364,11 +364,12 @@ const updateImageInfo = (): void => {
         )
         .then((response: AxiosResponse) => {
             getGalleryImages();
+            validationErrors.value = [];
             toast.success("Image Info updated successfully");
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            ValidationErrors.value = error.response.data.errors;
+            validationErrors.value = error.response.data.errors;
         });
 };
 const galleryDirective = reactive({
@@ -378,6 +379,13 @@ const galleryDirective = reactive({
 
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
+}
+
+function closeFeaturedImageModal(){
+    validationErrors.value = [];
+    clickedImage.value = null;
+    galleryDirective.attachmentDetail = false;
+    closeModal();
 }
 </script>
 
@@ -589,7 +597,7 @@ function handleTabChange(event) {
                         :max-width="'max-w-screen relative bg-white rounded-2xl'"
                         :max-height="'!static pb-24'"
                         :fullHeight="true"
-                        @closeModal="closeModal"
+                        @closeModal="closeFeaturedImageModal"
                     >
                         <div class="flex mt-6">
                             <span class="">
@@ -636,7 +644,7 @@ function handleTabChange(event) {
                                 <div class="flex gap-6">
                                     <div class="flex-1">
                                         <ul class="flex flex-wrap gap-4">
-                                   
+
                                             <li
                                                 v-for="(image, key) in images"
                                                 :key="key"
@@ -794,11 +802,11 @@ function handleTabChange(event) {
                                                                 galleryFormData.title
                                                             "
                                                         />
-                                                        <!-- <ValidationError
+                                                       <ValidationError
                                                             :errors="
-                                                                ValidationErrors.title
+                                                                validationErrors.title
                                                             "
-                                                        /> -->
+                                                        />
                                                     </div>
                                                     <div class="">
                                                         <label
@@ -855,7 +863,7 @@ function handleTabChange(event) {
                                         </form>
                                     </div>
                                 </div>
-                               
+
                             </template>
                         </div>
                         <div
@@ -951,7 +959,7 @@ function handleTabChange(event) {
                                         </template>
                                     </div>
                                 </div>
-                                
+
                             </form>
                         </div>
                         <div
@@ -971,9 +979,9 @@ function handleTabChange(event) {
                         <div
                                         class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
                         v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-                            
+
                             <Button
-                                  
+
                                     classes="py-[7px] px-6 "
                                     type="submit"
                                     @click="uploadInGalleryActivity"
