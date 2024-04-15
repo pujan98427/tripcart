@@ -341,7 +341,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     path: "",
     created_at: "",
 });
-
+ const imageId = ref(null);
 const toggleAttachmentDetail = (image): void => {
     galleryFormData.value.id = image.id;
     galleryFormData.value.title = image.title;
@@ -353,7 +353,23 @@ const toggleAttachmentDetail = (image): void => {
     galleryFormData.value.size = image.size;
     galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
-    // imageId.value = image.id;
+    imageId.value = image.id;
+};
+
+const updateImageInfo = (): void => {
+    axios
+        .put(
+            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            galleryFormData.value,
+        )
+        .then((response: AxiosResponse) => {
+            getGalleryImages();
+            toast.success("Image Info updated successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            ValidationErrors.value = error.response.data.errors;
+        });
 };
 const galleryDirective = reactive({
     attachmentDetail: false,
@@ -761,7 +777,7 @@ function handleTabChange(event) {
                                         <div
                                             class="my-6 border-base-30 border-b"
                                         ></div>
-                                        <form>
+                                        <form @submit.prevent="updateImageInfo">
                                             <div class="">
                                                 <div class="space-y-4">
                                                     <div class="">

@@ -24,6 +24,7 @@ import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import { useAuthStore } from "@/store/useAuthStore.js";
 const ErrorModal = ref(false);
+const imageId = ref(null);
 const clickedImage = ref(null);
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -192,6 +193,7 @@ function closeModal2() {
     document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
+
 interface galleryFormDataInterface {
     id: number | null;
     title: string;
@@ -214,6 +216,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     path: "",
     created_at: "",
 });
+
 
 function selectThisImage(image) {
     selectedImage.value = image;
@@ -250,7 +253,23 @@ const toggleAttachmentDetail = (image): void => {
     galleryFormData.value.size = image.size;
     galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
-    // imageId.value = image.id;
+    imageId.value = image.id;
+};
+const updateImageInfo = (): void => {
+    axios
+        .put(
+            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            galleryFormData.value,
+        )
+        .then((response: AxiosResponse) => {
+            getGalleryImages();
+            toggleImageModal();
+            toast.success("Image Info updated successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            ValidationErrors.value = error.response.data.errors;
+        });
 };
 
 function handleTabChange(event) {
@@ -723,7 +742,7 @@ function handleTabChange(event) {
                                                 <div
                                                     class="my-6 border-base-30 border-b"
                                                 ></div>
-                                                <form>
+                                                <form @submit.prevent="updateImageInfo">
                                                     <div class="">
                                                         <div class="space-y-4">
                                                             <div class="">
