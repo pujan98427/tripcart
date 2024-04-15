@@ -31,7 +31,7 @@ class GalleryInfoRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'title' => 'alt text',
+            'title' => 'file name',
         ];
     }
 }
