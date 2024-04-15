@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Services\GalleryService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,7 +21,12 @@ class GalleryResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
-            'caption' => $this->caption,
+            'caption'=>$this->caption,
+            'alt_text'=>$this->alt_text,
+            'width'=>$this->width,
+            'height'=>$this->height,
+            'size'=>$this->size,
+            'created_at'=>Carbon::parse($this->created_at)->format('j F, Y'),
             'path' => GalleryService::getFullImagePath($image),
         ];
     }

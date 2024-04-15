@@ -457,14 +457,14 @@ function copyUrl() {
 
                                             <td class="px-6 py-4 text-sm">
                                                 <span class="whitespace-nowrap">
-                                                    27 Mar 2024
+                                                    {{ image.created_at }}
                                                 </span>
                                             </td>
 
                                             <td
                                                 class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                             >
-                                                0.98 MB
+                                                {{ image.size }}
                                             </td>
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
@@ -490,25 +490,23 @@ function copyUrl() {
                                                     </span>
                                                     <span
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        @click="
-                                                            toggleModalGallery(
-                                                                image,
-                                                            )
-                                                        "
                                                     >
-                                                        <DownloadSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
+                                                        <a :href="image.path" download="image.jpg">
+                                                            <DownloadSvg />
                                                             <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Download
-                                                        </span>
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Download
+                                                            </span>
+                                                        </a>
                                                     </span>
-                                                    <router-link
-                                                        :to="image.path"
+                                                    <a
+                                                        :href="image.path"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                        target="_blank"
                                                     >
                                                         <LinkSvg />
                                                         <span
@@ -519,7 +517,7 @@ function copyUrl() {
                                                             ></span>
                                                             Preview
                                                         </span>
-                                                    </router-link>
+                                                    </a>
 
                                                     <span
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
@@ -710,12 +708,13 @@ function copyUrl() {
                                 </fieldset>
                                 <div class="my-6 border-base-30 border-b"></div>
                                 <div class="text-center">
-                                    <button
-                                            @click=""
-                                            class="underline-offset-4 text-sm  hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
-                                        >
+                                    <a
+                                        :href="formData.path"
+                                        download="image.jpg"
+                                        class="underline-offset-4 text-sm  hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
+                                    >
                                         Download file
-                                        </button>
+                                    </a>
                                     <button
                                             @click="
                                                 deleteImageFromGallery(
@@ -742,17 +741,12 @@ function copyUrl() {
                                             {{ formData.title }}</strong
                                         >
                                     </div>
-                                    <!--
-                                <div class="flex justify-between">
-                                    <label class="basis-[90px]">File type:</label>
-                                    <strong class="flex-1"> {{formData.title }}</strong>
-                                </div> -->
                                     <div class="flex text-sm justify-between gap-3">
                                         <label class="basis-[102px]"
                                             >File size:</label
                                         >
                                         <strong class="flex-1 text-right">
-                                            {{ formData.title }}</strong
+                                            {{ formData.size }}</strong
                                         >
                                     </div>
                                     <div class="flex text-sm justify-between gap-3">
@@ -760,15 +754,15 @@ function copyUrl() {
                                             >Uploaded on:</label
                                         >
                                         <strong class="flex-1 text-right ">
-                                            {{ formData.title }}</strong
+                                            {{ formData.created_at }}</strong
                                         >
                                     </div>
                                     <div class="flex text-sm justify-between gap-3">
                                         <label class="basis-[102px]"
                                             >Dimensions:</label
                                         >
-                                        <strong class="flex-1 text-right">
-                                            {{ formData.title }}</strong
+                                        <strong class="flex-1 text-right" v-if="formData.width && formData.height">
+                                            {{ formData.width }} * {{ formData.height }}</strong
                                         >
                                     </div>
                                 </div>
@@ -804,11 +798,11 @@ function copyUrl() {
                                                     type="text"
                                                     placeholder="Enter Image Alt Text"
                                                     class="w-full mt-1.5"
-                                                    v-model="formData.title"
+                                                    v-model="formData.alt_text"
                                                 />
                                                 <ValidationError
                                                     :errors="
-                                                        ValidationErrors.title
+                                                        ValidationErrors.alt_text
                                                     "
                                                 />
                                             </div>
@@ -826,20 +820,14 @@ function copyUrl() {
                                                         "
                                                     />
                                             </div>
-                                            <div
-                                            class="text-right"
-                                        >
+                                            <div class="text-right">
                                             <Button
                                                 classes="py-[7px] px-6 inline-flex"
                                                 type="submit"
                                                 >Update</Button
                                             >
-
+                                            </div>
                                         </div>
-                                        </div>
-
-                                        
-                                       
                                     </div>
                                 </form>
                             </div>
