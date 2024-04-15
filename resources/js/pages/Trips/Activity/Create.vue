@@ -567,11 +567,11 @@ function handleTabChange(event) {
                     leave-from-class="transform opacity-100 scale-100"
                     leave-to-class="transform opacity-0 scale-95"
                 >
-                    <Modal
+                <Modal
                         v-if="imageModal"
                         title="Featured Image"
-                        :max-width="'max-w-screen'"
-                        :max-height="'h-full'"
+                        :max-width="'max-w-screen relative bg-white rounded-2xl'"
+                        :max-height="'!static pb-24'"
                         :fullHeight="true"
                         @closeModal="closeModal"
                     >
@@ -620,73 +620,11 @@ function handleTabChange(event) {
                                 <div class="flex gap-6">
                                     <div class="flex-1">
                                         <ul class="flex flex-wrap gap-4">
-                                            <!-- <li
-                                        v-for="(image, index) in images"
-                                        :key="image"
-                                        class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
-                                        @click="
-                                            selectThisImage(image, seoSocialType)
-                                        "
-                                    >
-                                        <div class="relative bg-base-20 rounded-lg">
-                                            <div
-                                                class="absolute -top-[18px] -right-[18px] z-10"
-                                            >
-                                                <span class="flex items-center">
-                                                    <span
-                                                        class="inline-flex items-center"
-                                                    >
-                                                        <input
-                                                            v-if="seoSocialType"
-                                                            :id="image.id"
-                                                            v-model="
-                                                                seoSelectedImage[
-                                                                    seoSocialType
-                                                                ]
-                                                            "
-                                                            :value="image"
-                                                            class="openInput hidden simple-checkbox1"
-                                                            type="radio"
-                                                        />
-                                                        <input
-                                                            v-else
-                                                            :id="image.id"
-                                                            v-model="selectedImage"
-                                                            :value="image"
-                                                            class="openInput hidden simple-checkbox1"
-                                                            type="radio"
-                                                        />
-    
-                                                        <label
-                                                            :for="image.id"
-                                                            class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
-                                                        ></label>
-                                                    </span>
-                                                </span>
-                                            </div>
-                                            <div
-                                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                            >
-                                                <div
-                                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
-                                                >
-                                                    <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
-                                                    >
-                                                        <img
-                                                            :alt="'image' + index"
-                                                            :src="image.path"
-                                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li> -->
+                                   
                                             <li
                                                 v-for="(image, key) in images"
                                                 :key="key"
-                                                class="flex-[0_0_162px] h-full w-full cursor-pointer rounded-xl"
+                                                class="flex-[0_0_162px]  h-full w-full cursor-pointer rounded-xl"
                                             >
                                                 <div
                                                     class="relative  rounded-lg"
@@ -1000,7 +938,9 @@ function handleTabChange(event) {
                                 
                             </form>
                         </div>
-                        <div class="absolute right-0 text-right bottom-0 left-0 py-6 border-t border-base-30 pr-16" v-if="galleryDirective.selectedOption === 'library'">
+                        <div
+                                        class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                        v-if="galleryDirective.selectedOption === 'library'">
                             <Button
                                     classes="py-[7px] px-6 inline-flex"
                                     @click="
@@ -1012,7 +952,9 @@ function handleTabChange(event) {
                                     >Insert
                             </Button>
                         </div>
-                        <div class="absolute right-0 text-right bottom-0 left-0 py-6 border-t border-base-30 pr-16" v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
+                        <div
+                                        class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                        v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
                             
                             <Button
                                   
