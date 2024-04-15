@@ -268,12 +268,19 @@ const updateImageInfo = (): void => {
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
-            ValidationErrors.value = error.response.data.errors;
+            validationErrors.value = error.response.data.errors;
         });
 };
 
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
+}
+
+function closeFeaturedImageModal(){
+    validationErrors.value = [];
+    clickedImage.value = null;
+    galleryDirective.attachmentDetail = false;
+    closeModal();
 }
 </script>
 
@@ -527,7 +534,7 @@ function handleTabChange(event) {
                                 :max-width="'max-w-screen relative bg-white rounded-2xl'"
                                 :max-height="'!static pb-24'"
                                 :fullHeight="true"
-                                @closeModal="closeModal"
+                                @closeModal="closeFeaturedImageModal"
                             >
                                 <div class="flex mt-6">
                                     <span class="">
@@ -760,11 +767,11 @@ function handleTabChange(event) {
                                                                         galleryFormData.title
                                                                     "
                                                                 />
-                                                                <!-- <ValidationError
+                                                                <ValidationError
                                                             :errors="
-                                                                ValidationErrors.title
+                                                                validationErrors.title
                                                             "
-                                                        /> -->
+                                                        />
                                                             </div>
                                                             <div class="">
                                                                 <label
