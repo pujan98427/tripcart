@@ -233,6 +233,7 @@ const removeUploadedImageDestination = (index): void => {
 const uploadInGalleryDestination = (): void => {
     uploadInGallery()
         .then((response) => {
+            galleryDirective.selectedOption = "library";
             getGalleryImages();
             toast.success("Image uploaded successfully");
         })

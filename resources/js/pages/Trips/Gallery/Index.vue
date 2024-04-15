@@ -113,6 +113,7 @@ function checkAllGallery() {
 const uploadInGalleryIndex = (): void => {
     uploadInGallery()
         .then((response) => {
+            toggleMedia.value = false;
             getGalleryImages();
             ImageValidationErrors.value = {};
             toast.success("Image uploaded successfully");
@@ -206,6 +207,7 @@ const checkedImages = ref([]);
 const cancelDeleteSelected = () => {
     checkedImages.value = [];
     isAllSelected.value = false;
+    mediaLayout.bulkSelect = false;
 };
 
 const toggleDeleteModal = (slug: string): void => {
@@ -309,10 +311,10 @@ function copyUrl() {
                         </div>
                         <div class="flex items-center gap-3">
                             <ButtonOutline
-                                class="w-11 h-11 flex items-center justify-center"
+                                class="w-11 h-11 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="
                                     mediaLayout.list
-                                        ? 'bg-primary-100 border-primary-100 text-white'
+                                    ? 'text-primary-100 border-primary-100 '
                                         : ''
                                 "
                                 @click="
@@ -323,10 +325,10 @@ function copyUrl() {
                                 <ListSvg />
                             </ButtonOutline>
                             <ButtonOutline
-                                class="w-11 h-11 flex items-center justify-center"
+                                class="w-11 h-11 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="
                                     mediaLayout.grid
-                                        ? 'bg-primary-100 border-primary-100 text-white'
+                                        ? 'text-primary-100 border-primary-100 '
                                         : ''
                                 "
                                 @click="
@@ -466,12 +468,16 @@ function copyUrl() {
                                                 <span
                                                     class="align-middle inline-block overflow-hidden"
                                                 >
-                                                    <a
-                                                        href="#"
-                                                        class="line-clamp-1 hover:text-primary-100"
+                                                    <span
+                                                        @click="
+                                                            toggleModalGallery(
+                                                                image,
+                                                            )
+                                                        "
+                                                        class="line-clamp-1 hover:text-primary-100 cursor-pointer"
                                                     >
                                                         {{ image.title }}
-                                                    </a>
+                                                    </span>
                                                 </span>
                                             </td>
 

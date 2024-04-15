@@ -161,6 +161,7 @@ const fetchSeo = (): void => {
 const uploadInGalleryDestination = (): void => {
     uploadInGallery()
         .then((response) => {
+            galleryDirective.selectedOption = "library";
             getGalleryImages();
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
