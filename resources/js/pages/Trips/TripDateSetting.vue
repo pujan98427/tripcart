@@ -676,8 +676,9 @@ function priceChange(
                                                             }})  <span v-if="currency.length > 0">({{currency}})</span>
                                                         </label>
                                                     </div>
+                                                    <div class="flex-1">
                                                     <div
-                                                        class="flex items-center gap-1.5 flex-1"
+                                                        class="flex items-center gap-1.5"
                                                     >
                                                         <Input
                                                             type="text"
@@ -711,16 +712,19 @@ function priceChange(
                                                             "
                                                         />
                                                     </div>
-                                                </div>
-                                                <ValidationError
-                                                    :errors="
+
+                                                    <ValidationError
+                                                        :errors="
                                                         errorPriceMessage(
                                                             index,
                                                             __index,
                                                             'sellingPrice',
                                                         )
                                                     "
-                                                />
+                                                    />
+                                                </div>
+                                                    </div>
+
                                                 <ValidationError
                                                     :errors="
                                                         errorPriceMessage(

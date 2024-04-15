@@ -64,7 +64,11 @@
                                     @if(count($initialPriceForReference) > 1)
                                         ({{ $price['label'] }})
                                     @endif
-                                   x {{ $currency }}{{ $price['crossed_price'] }} <span class="text-alert-green" v-if="{{$price['discount_percentage']}}">({{$price['discount_percentage']}}% off)</span></div>
+                                   x {{ $currency }}{{ $price['crossed_price'] }}
+                                    @if($price['discount_percentage'])
+                                        <span class="text-alert-green block" >({{$price['discount_percentage']}}% off)</span>
+                                    @endif
+                                </div>
                                 @if ($travellerDetail[$price['category']])
                                     <input type="hidden" name="category[{{ $loop->index }}][category]"
                                         form="checkout-form" value="{{ $price['category'] }}" />
