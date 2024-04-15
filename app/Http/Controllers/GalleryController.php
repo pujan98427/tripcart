@@ -47,7 +47,8 @@ class GalleryController extends Controller
     {
         Gallery::query()->where('user_id', auth()->id())->where('id', $id)->update([
             'title' => $request->title,
-            'caption' => $request->caption
+            'caption' => $request->caption,
+            'alt_text'=>$request->alt_text,
         ]);
 
         return ApiResponse::created();

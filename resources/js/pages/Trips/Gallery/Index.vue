@@ -63,12 +63,18 @@ interface formDataInterface {
     title: string;
     caption: string;
     path: string;
+    alt_text: string;
+    height: string;
+    width: string;
+    size: string;
+    created_at: string;
 }
 
 interface ValidationErrorsInterface {
     title: Array<string>;
     caption: Array<string>;
     path: Array<string>;
+    alt_text: Array<string>;
 }
 
 const ImageValidationErrors = ref({});
@@ -77,6 +83,7 @@ const ValidationErrors = ref<ValidationErrorsInterface>({
     title: [],
     caption: [],
     path: [],
+    alt_text: [],
 });
 
 const formData = ref<formDataInterface>({
@@ -84,6 +91,11 @@ const formData = ref<formDataInterface>({
     title: "",
     caption: "",
     path: "",
+    size: "",
+    alt_text: "",
+    created_at: "",
+    height: "",
+    width: "",
 });
 
 // on click on checkallgallery checkbox select all images input of v model checkedImages
@@ -156,12 +168,18 @@ const toggleModalGallery = (image): void => {
     formData.value.title = image.title;
     formData.value.caption = image.caption;
     formData.value.path = image.path;
+    formData.value.height = image.height;
+    formData.value.width = image.width;
+    formData.value.alt_text = image.alt_text;
+    formData.value.size = image.size;
+    formData.value.created_at = image.created_at;
     imageId.value = image.id;
 
     toggleImageModal();
     ValidationErrors.value = {
         title: [],
         caption: [],
+        alt_text: [],
     };
 };
 
