@@ -228,6 +228,7 @@ const deleteSelected = () => {
 };
 
 const cancelDelete = (): void => {
+    checkedImages.value = [];
     show_delete_modal.value = false;
 };
 
@@ -240,9 +241,9 @@ const confirmDelete = (): void => {
     }
 };
 function deleteThisImageFromGallery(imageId) {
-    //show_delete_modal.value = true;
     checkedImages.value = [imageId];
-    //imageModal.value = false;
+    imageModal.value = false;
+    show_delete_modal.value = true;
 }
 function closeModal2() {
     document.body.classList.remove("overflow-hidden");
@@ -686,7 +687,7 @@ function copyUrl() {
                 />
 
                 <MultiDelete
-                    v-if="checkedImages.length > 0"
+                    v-if="checkedImages.length > 1"
                     class="z-[9999]"
                     :imageIds="checkedImages"
                     @deleteClicked="toggleDeleteModal"
@@ -735,7 +736,7 @@ function copyUrl() {
                                     </a>
                                     <button
                                             @click="
-                                                deleteImageFromGallery(
+                                                deleteThisImageFromGallery(
                                                     imageId,
                                                 )
                                             "
@@ -924,7 +925,7 @@ function copyUrl() {
                                                         class="rounded-full w-full h-full object-cover text-sm"
                                                     />
                                                 </figure>
-                                                <h3>{ name of image }</h3>
+                                                <h3>{{ filesArray[index].name }}</h3>
                                             </div>
                                         </li>
                                     </ul>
