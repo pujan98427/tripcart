@@ -530,13 +530,14 @@ const toggleImageModalGeneral = (socialType = null): void => {
     toggleImageModal();
 };
 
-function closeModal(insert = null) {
+function closeModal(closeGallery = null) {
     document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
     imageModal.value = false;
-    if (insert==null) {
+
+    if (closeGallery !== null) {
         generalTrip.value.selectedImages = [...tempSelectedImages.value];
     }
 }
@@ -1312,7 +1313,7 @@ function handleTabChange(event) {
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
             :fullHeight="true"
-            @closeModal="closeModal"
+            @closeModal="closeModal('close-gallery')"
         >
             <div class="flex mt-6">
                 <span class="">
@@ -1642,7 +1643,7 @@ function handleTabChange(event) {
             >
                 <Button
                     classes="py-[7px] px-6 inline-flex"
-                    @click="closeModal('insert')"
+                    @click="closeModal(null)"
                     >Insert
                 </Button>
             </div>
