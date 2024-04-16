@@ -12,20 +12,18 @@
     >
         @foreach ($destinations as $destination)
             <div
-                class="relative group overflow-hidden">
-                <figure class="w-full h-full min-h-[426px]">
+                class="relative group overflow-hidden rounded-lg">
+                <figure class="rounded-lg ">
                     @if ($destination->defaultImage)
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg w-full object-cover h-full"
+                            class="rounded-lg aspect-[auto_4/3] object-cover"
                         />
                     @else
-                        <img
-                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg"
-                            alt=""
-                            class="rounded-lg w-full object-cover h-full"
-                        />
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full aspect-[auto_4/3]">
+                            
+                    </div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0 text-center left-0 right-0">

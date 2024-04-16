@@ -31,14 +31,12 @@
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-3xl  object-cover"
+                            class="rounded-3xl aspect-[auto_4/3] object-cover"
                         />
                     @else
-                        <img
-                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg"
-                            alt=""
-                            class="rounded-3xl w-full h-full object-cover"
-                        />
+                    <div class="rounded-lg w-full  h-full  aspect-[auto_4/3]">
+                            <x-svgs.placeholder  />
+                    </div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">

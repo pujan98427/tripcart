@@ -28,12 +28,15 @@
                     <div class="bg-[rgba(var(--white-color),1)] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                         <figure class="relative">
                             @if ($trip->defaultImage)
+                            <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}" class="block ">
                                 <img
+                                
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                                class="rounded-t-2xl" alt="" srcset="">
+                                class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
+                            </a>
                             
                             @else
-                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-60">
+                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video">
                                 
                             </div>
                             

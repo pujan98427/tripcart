@@ -8,30 +8,28 @@
         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Popular Destinations" }}
     </p>
     <div
-        class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3  gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($destinations as $destination)
             <div
                 v-for="item in 3"
                 class="relative group ">
-                <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
+                <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out">
                     @if ($destination->defaultImage)
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg w-full object-cover h-full"
+                            class="rounded-lg aspect-video md:aspect-square object-cover "
                         />
                     @else
-                        <img
-                            src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg"
-                            alt=""
-                            class="rounded-lg w-full object-cover h-full"
-                        />
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square">
+                            
+                    </div>
                     @endif
                 </figure>
-                <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
+                <div class="translate-y-0 md:group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                     <div
-                        class="pt-8  text-center "
+                        class="pt-4 md:pt-8  text-center "
                     >
                         <div
                             class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
@@ -49,7 +47,7 @@
                             </p>
                         </div>
                         <div
-                            class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                            class="relative mt-4 md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             <a
                                 class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
