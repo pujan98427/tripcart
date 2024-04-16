@@ -130,7 +130,7 @@ class BlockSeeder extends Seeder
                             "text" => "No of Tours",
                             "value"=>6,
                             "default"=>6,
-                            "classes"=>' my-4',
+                            "classes"=>'my-4',
                         ],
                         [
                             "type"=>"select",
@@ -149,7 +149,7 @@ class BlockSeeder extends Seeder
                             "name"=>"button_label",
                             "text" => "Button Label",
                             "value" => null,
-                            "classes"=>' my-2',
+                            "classes"=>'my-2',
                         ],
                         [
                             "type"=>"text",
@@ -179,7 +179,7 @@ class BlockSeeder extends Seeder
                             "name"=>"background_color",
                             "value"=>null,
                             "default"=>"#ffffff",
-                            "classes"=>' py-2 ',
+                            "classes"=>'py-2',
                         ],
                         [
                             "type"=>"color_picker",
@@ -232,7 +232,7 @@ class BlockSeeder extends Seeder
                                         "name"=>"icon_color",
                                         "value"=>'#000000',
                                         "default"=>"#000000",
-                                        "classes"=>' py-2 ',
+                                        "classes"=>'py-2',
                                     ],
                                     [
                                         "type"=>"text",
@@ -263,7 +263,7 @@ class BlockSeeder extends Seeder
                                         "name"=>"icon_color",
                                         "value"=>'#000000',
                                         "default"=>"#000000",
-                                        "classes"=>' py-2 ',
+                                        "classes"=>'py-2',
                                     ],
                                     [
                                         "type"=>"text",
@@ -294,7 +294,7 @@ class BlockSeeder extends Seeder
                                         "name"=>"icon_color",
                                         "value"=>'#000000',
                                         "default"=>"#000000",
-                                        "classes"=>' py-2 ',
+                                        "classes"=>'py-2',
                                     ],
                                     [
                                         "type"=>"text",
@@ -375,14 +375,14 @@ class BlockSeeder extends Seeder
                             "name"=>"destionation_button_label",
                             "text" => "Destination Button Label",
                             "value" => null,
-                            "classes"=>' my-2',
+                            "classes"=>'my-2',
                         ],
                         [
                             "type"=>"text",
                             "name"=>"button_label",
                             "text" => "Button Label",
                             "value" => null,
-                            "classes"=>' my-2',
+                            "classes"=>'my-2',
                         ],
                         [
                             "type"=>"text",
@@ -461,7 +461,7 @@ class BlockSeeder extends Seeder
                             "name"=>"button_label",
                             "text" => "Button Label",
                             "value" => null,
-                            "classes"=>' my-2',
+                            "classes"=>'my-2',
                         ],
                         [
                             "type"=>"text",

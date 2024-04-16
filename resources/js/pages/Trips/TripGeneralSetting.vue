@@ -169,6 +169,8 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
     name: [],
 });
 
+const tempSelectedImages = ref([]);
+
 const fetchTripData = () => {
     axios
         .get(`/api/v1/trips/${generalTrip.value.slug}`)
@@ -522,15 +524,21 @@ const toggleImageModalGeneral = (socialType = null): void => {
     seoSocialType = socialType;
     imageUrls.value = [];
     validationErrors.value.images = [];
+    if (socialType==null) {
+        tempSelectedImages.value = [...generalTrip.value.selectedImages];
+    }
     toggleImageModal();
 };
 
-function closeModal() {
+function closeModal(insert = null) {
     document.body.classList.remove("overflow-hidden");
     newDestinationModal.value = false;
     newActivityModal.value = false;
     newDifficultyModal.value = false;
     imageModal.value = false;
+    if (insert==null) {
+        generalTrip.value.selectedImages = [...tempSelectedImages.value];
+    }
 }
 
 const emitAfterClickOutside = (event) => {
@@ -1634,7 +1642,7 @@ function handleTabChange(event) {
             >
                 <Button
                     classes="py-[7px] px-6 inline-flex"
-                    @click="uploadInGalleryGeneralTrip"
+                    @click="closeModal('insert')"
                     >Insert
                 </Button>
             </div>
