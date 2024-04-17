@@ -34,7 +34,6 @@ class PaymentController extends Controller
 
     public function fail(string $domain): View
     {
-        Log::info("Directly fail page");
         return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
     }
 
@@ -65,10 +64,7 @@ class PaymentController extends Controller
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
-        Log::info('Payment Detail Value' . $this->paymentService->success($request->toArray(), $payment));
-
         if (!$paymentDetail) {
-            Log::info("PaymentDetail failed" . $paymentDetail);
             return redirect()->to(route('payments.fail', ['account' => $domain]));
         }
 
@@ -104,7 +100,6 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            Log::info("Booking Failed" . $booking);
             return redirect()->to(route('payments.fail', ['account' => $domain]));
         }
 
@@ -152,7 +147,6 @@ class PaymentController extends Controller
             ]);
         }
 
-        Log::info("Payment Detail Failed" . $paymentDetail);
         return redirect()->to(route('payments.fail', ['account' => $domain]));
     }
 }
