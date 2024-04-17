@@ -23,7 +23,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import CheckBox from "@/components/CheckBox.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 
-const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
 const {
     selectedImage,
@@ -73,6 +73,7 @@ const showdescription = ref(false);
 const mealList = ref([]);
 const itineraryTitle = ref();
 const ItineraryGallery = ref(false);
+const tempSelectedImages = ref([]);
 
 /**
  * Mounted hooks
@@ -273,6 +274,7 @@ const updateSelectedImages = (image, itiIndex): void => {
 const toggleImageModalItinerary = (index): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
+    tempSelectedImages.value = [...itinerariesList.value[index].selectedImages];
     toggleImageModal();
     selectedItineraryIndex.value = index;
 };
@@ -345,6 +347,14 @@ const galleryDirective = reactive({
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
+
+const closeModal = (closeGallery=null)=>{
+    document.body.classList.remove("overflow-hidden");
+    imageModal.value = false;
+    if(closeGallery === 'close-gallery'){
+        itinerariesList.value[selectedItineraryIndex.value].selectedImages = [...tempSelectedImages.value];
+    }
+};
 </script>
 
 <template>
@@ -713,7 +723,7 @@ function handleTabChange(event) {
                 :max-width="'max-w-screen relative bg-white rounded-2xl'"
                 :max-height="'!static pb-24'"
                 :fullHeight="true"
-                @closeModal="closeModal"
+                @closeModal="closeModal('close-gallery')"
             >
             <div class="flex mt-6">
                 <span class="">
@@ -1042,7 +1052,7 @@ function handleTabChange(event) {
             >
                 <Button
                     classes="py-[7px] px-6 inline-flex"
-                    @click="uploadInGalleryGeneralTrip"
+                    @click="closeModal(null)"
                     >Insert
                 </Button>
             </div>
