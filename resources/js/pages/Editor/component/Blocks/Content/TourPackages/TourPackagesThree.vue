@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { reactive, watch } from 'vue';
+import {onMounted, reactive, ref, watch} from 'vue';
+import axios from "axios";
 
 interface PropsInterface {
     name: string;
@@ -22,6 +23,97 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings:null
 });
 
+const tripsData = ref([]);
+const showDummyData = ref(true);
+const currency = ref(null);
+const defaultLayoutSettings =ref(
+    [
+        {
+            "type": "text",
+            "name": "title",
+            "text": "Title",
+            "value": null,
+            "classes": "my-2"
+        },
+        {
+            "type": "description",
+            "name": "description",
+            "text": "Description",
+            "value": null,
+            "classes": "border-b my-4"
+        },
+        {
+            "type": "slider",
+            "name": "no_of_trips",
+            "text": "No of Tours",
+            "value": 6,
+            "default": 6,
+            "classes": "my-4"
+        },
+        {
+            "type": "select",
+            "name": "trips_filter",
+            "text": "Tours Filter",
+            "value": "based_on_discount",
+            "options": [
+                "based_on_discount",
+                "custom"
+            ],
+            "trips_id": null,
+            "classes": "border-b my-4"
+        },
+        {
+            "type": "text",
+            "name": "button_label",
+            "text": "Button Label",
+            "value": null,
+            "classes": "my-2"
+        },
+        {
+            "type": "text",
+            "name": "button_url",
+            "text": "Button URL",
+            "value": null,
+            "classes": "border-b my-4"
+        }
+    ]);
+const defaultStyleSettings = ref(
+    [
+        {
+            "type": "selection_option",
+            "text": "Button Type",
+            "name": "button_type",
+            "value": "ghost",
+            "options": {
+                "filled": {
+                    "text": "Filled",
+                    "value": null
+                },
+                "ghost": {
+                    "text": "Ghost",
+                    "value": null
+                }
+            },
+            "classes": "border-b my-4"
+        },
+        {
+            "type": "color_picker",
+            "text": "Background Color",
+            "name": "background_color",
+            "value": null,
+            "default": "#ffffff",
+            "classes": "py-2"
+        },
+        {
+            "type": "color_picker",
+            "text": "Discount Batch",
+            "name": "discount_batch",
+            "value": null,
+            "default": "#ffffff",
+            "classes": "border-b my-4"
+        }
+    ]);
+
 const styles = reactive<Style>({
     "sectionBackgroundColor": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'#f2f7fc',
     "batchBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].value:'#FF754C',
@@ -33,6 +125,36 @@ watch( props, () => {
         styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
         styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
     });
+
+watch( props, () => {
+    showDummyData.value = false;
+    styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
+    styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
+    styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    getTripsData();
+});
+
+onMounted(() => {
+    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+        showDummyData.value = false;
+    }
+    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+        showDummyData.value = false;
+    }
+    getTripsData();
+});
+
+const getTripsData = () => {
+    axios.post('/api/v1/trips/trips-page-builder',{layout_settings:props.layout_settings})
+        .then((response) => {
+            tripsData.value = response.data.trips;
+            currency.value = response.data.currency;
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+}
+
 </script>
 <template>
     <component :is="'style'">
@@ -52,49 +174,184 @@ watch( props, () => {
             <div
                 class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
             >
-                <div
-                    v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
-                    class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
-                >
-                    <figure class="relative rounded-3xl z-[2]">
-                        <div class="relative overflow-hidden">
-                            <img
-                                alt=""
-                                class="rounded-t-3xl rounded-br-[40px]"
-                                src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
-                                srcset=""
-                            />
-                            <div
-                                class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
-                            ></div>
-                        </div>
-    
-                        <span
-                            class="bg-[var(--batchBackgroundColor)] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-1 before:right-0 before:absolute before:-z-[1] before:block before:w-2 before:h-2 before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] "
-                        >
-                            <span>20 </span>% OFF
-                        </span>
-                    </figure>
+                <template v-if="showDummyData">
                     <div
-                        class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
+                        v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
+                        class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
                     >
-                        <div class="text-base-80 inline-flex items-center">
-                            <a class="hover:text-primary-100" href="">Solukhumbu</a
-                            >,
-                            <a class="hover:text-primary-100" href="">Nepal</a>
+                        <figure class="relative rounded-3xl z-[2]">
+                            <div class="relative overflow-hidden">
+                                <img
+                                    alt=""
+                                    class="rounded-t-3xl rounded-br-[40px]"
+                                    src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
+                                    srcset=""
+                                />
+                                <div
+                                    class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
+                                ></div>
+                            </div>
+
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-1 before:right-0 before:absolute before:-z-[1] before:block before:w-2 before:h-2 before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] "
+                            >
+                                <span>20 </span>% OFF
+                            </span>
+                        </figure>
+                        <div
+                            class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
+                        >
+                            <div class="text-base-80 inline-flex items-center">
+                                <a class="hover:text-primary-100" href="">Solukhumbu</a
+                                >,
+                                <a class="hover:text-primary-100" href="">Nepal</a>
+                            </div>
+                            <h2 class="text-xl mt-2">
+                                <a class="hover:text-primary-100" href=""
+                                    >Everest Base Camp Trek Without Lukla Flight</a
+                                >
+                            </h2>
+                            <div class="mt-6">
+                                <ul
+                                    class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                                >
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span
+                                                ><svg
+                                                    fill="none"
+                                                    height="20"
+                                                    viewBox="0 0 20 20"
+                                                    width="20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <g clip-path="url(#clip0_2255_765)">
+                                                        <path
+                                                            d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
+                                                            stroke="#7D89AF"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round"
+                                                            stroke-width="1.67"
+                                                        />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_2255_765">
+                                                            <rect
+                                                                fill="white"
+                                                                height="20"
+                                                                width="20"
+                                                            />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                            </span>
+                                            5 Days
+                                        </span>
+                                    </li>
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span>
+                                                <svg
+                                                    fill="none"
+                                                    height="20"
+                                                    viewBox="0 0 20 20"
+                                                    width="20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
+                                                        stroke="#7D89AF"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="1.67"
+                                                    />
+                                                </svg>
+                                            </span>
+                                            5 Peoples</span
+                                        >
+                                    </li>
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span>
+                                                <svg
+                                                    fill="none"
+                                                    height="20"
+                                                    viewBox="0 0 20 20"
+                                                    width="20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
+                                                        stroke="#7D89AF"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="1.67"
+                                                    />
+                                                </svg> </span
+                                            >Medium
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="border-t border-base-30 my-6"></div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="inline-flex items-start gap-2">
+                                    <del class="text-alert-red">$499</del>
+                                    <strong class="text-5xl">$339</strong>
+                                </span>
+                                <a
+                                    class="inline-block group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom px-6 py-3.5"
+                                    href=""
+                                    >View Details</a
+                                >
+                            </div>
                         </div>
-                        <h2 class="text-xl mt-2">
-                            <a class="hover:text-primary-100" href=""
+                    </div>
+                </template>
+                <template v-else>
+                    <div
+                        v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
+                        class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
+                    >
+                        <figure class="relative rounded-3xl z-[2]">
+                            <div class="relative overflow-hidden">
+                                <img
+                                    alt=""
+                                    class="rounded-t-3xl rounded-br-[40px]"
+                                    src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
+                                    srcset=""
+                                />
+                                <div
+                                    class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
+                                ></div>
+                            </div>
+
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] absolute text-xs top-8 font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-2 py-1 rounded-l-lg rounded-br-lg before:content-[''] before:-top-1 before:right-0 before:absolute before:-z-[1] before:block before:w-2 before:h-2 before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] "
+                            >
+                                <span>20 </span>% OFF
+                            </span>
+                        </figure>
+                        <div
+                            class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
+                        >
+                            <div class="text-base-80 inline-flex items-center">
+                                <a class="hover:text-primary-100" href="">Solukhumbu</a
+                                >,
+                                <a class="hover:text-primary-100" href="">Nepal</a>
+                            </div>
+                            <h2 class="text-xl mt-2">
+                                <a class="hover:text-primary-100" href=""
                                 >Everest Base Camp Trek Without Lukla Flight</a
-                            >
-                        </h2>
-                        <div class="mt-6">
-                            <ul
-                                class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
-                            >
-                                <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span
+                                >
+                            </h2>
+                            <div class="mt-6">
+                                <ul
+                                    class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                                >
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span
                                             ><svg
                                                 fill="none"
                                                 height="20"
@@ -102,88 +359,89 @@ watch( props, () => {
                                                 width="20"
                                                 xmlns="http://www.w3.org/2000/svg"
                                             >
-                                                <g clip-path="url(#clip0_2255_765)">
+                                                    <g clip-path="url(#clip0_2255_765)">
+                                                        <path
+                                                            d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
+                                                            stroke="#7D89AF"
+                                                            stroke-linecap="round"
+                                                            stroke-linejoin="round"
+                                                            stroke-width="1.67"
+                                                        />
+                                                    </g>
+                                                    <defs>
+                                                        <clipPath id="clip0_2255_765">
+                                                            <rect
+                                                                fill="white"
+                                                                height="20"
+                                                                width="20"
+                                                            />
+                                                        </clipPath>
+                                                    </defs>
+                                                </svg>
+                                            </span>
+                                            5 Days
+                                        </span>
+                                    </li>
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span>
+                                                <svg
+                                                    fill="none"
+                                                    height="20"
+                                                    viewBox="0 0 20 20"
+                                                    width="20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
                                                     <path
-                                                        d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
+                                                        d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
                                                         stroke="#7D89AF"
                                                         stroke-linecap="round"
                                                         stroke-linejoin="round"
                                                         stroke-width="1.67"
                                                     />
-                                                </g>
-                                                <defs>
-                                                    <clipPath id="clip0_2255_765">
-                                                        <rect
-                                                            fill="white"
-                                                            height="20"
-                                                            width="20"
-                                                        />
-                                                    </clipPath>
-                                                </defs>
-                                            </svg>
+                                                </svg>
+                                            </span>
+                                            5 Peoples</span
+                                        >
+                                    </li>
+                                    <li class="inline-flex items-center flex-nowrap">
+                                        <span class="inline-flex items-center gap-2">
+                                            <span>
+                                                <svg
+                                                    fill="none"
+                                                    height="20"
+                                                    viewBox="0 0 20 20"
+                                                    width="20"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
+                                                        stroke="#7D89AF"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="1.67"
+                                                    />
+                                                </svg> </span
+                                            >Medium
                                         </span>
-                                        5 Days
-                                    </span>
-                                </li>
-                                <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span>
-                                            <svg
-                                                fill="none"
-                                                height="20"
-                                                viewBox="0 0 20 20"
-                                                width="20"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
-                                                    stroke="#7D89AF"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="1.67"
-                                                />
-                                            </svg>
-                                        </span>
-                                        5 Peoples</span
-                                    >
-                                </li>
-                                <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span>
-                                            <svg
-                                                fill="none"
-                                                height="20"
-                                                viewBox="0 0 20 20"
-                                                width="20"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
-                                                    stroke="#7D89AF"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="1.67"
-                                                />
-                                            </svg> </span
-                                        >Medium
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="inline-flex items-start gap-2">
-                                <del class="text-alert-red">$499</del>
-                                <strong class="text-5xl">$339</strong>
-                            </span>
-                            <a
-                                class="inline-block group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom px-6 py-3.5"
-                                href=""
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="border-t border-base-30 my-6"></div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="inline-flex items-start gap-2">
+                                    <del class="text-alert-red">$499</del>
+                                    <strong class="text-5xl">$339</strong>
+                                </span>
+                                <a
+                                    class="inline-block group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom px-6 py-3.5"
+                                    href=""
                                 >View Details</a
-                            >
+                                >
+                            </div>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
