@@ -25,8 +25,9 @@
     >
         @foreach ($destinations as $destination)
             <div
-                class="relative group overflow-hidden  max-h-[450px] rounded-3xl">
-                <figure class="">
+                class="relative group overflow-hidden  max-h-[450px] rounded-3xl {{ $destination->defaultImage ? '' : 'w-full h-full' }}">
+                
+                <figure class="{{ $destination->defaultImage ? '' : 'rounded-3xl h-full' }}">
                     @if ($destination->defaultImage)
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
@@ -34,8 +35,8 @@
                             class="rounded-3xl aspect-[auto_4/3] object-cover"
                         />
                     @else
-                    <div class="rounded-lg w-full  h-full  aspect-[auto_4/3]">
-                            <x-svgs.placeholder  />
+                    <div class="rounded-lg w-full  h-full  ">
+                            <x-svgs.placeholder class="w-full h-full rounded-3xl" />
                     </div>
                     @endif
                 </figure>

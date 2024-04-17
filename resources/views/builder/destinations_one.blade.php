@@ -23,7 +23,6 @@
                         />
                     @else
                     <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square">
-                            
                     </div>
                     @endif
                 </figure>
