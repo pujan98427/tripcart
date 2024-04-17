@@ -59,6 +59,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
     Route::apiResource('navigations', AgencyNavigationController::class);
     Route::get('trips/all-trips', [TripController::class, 'allTrips']);
+    Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Trip;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
+use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripSingleResource;
 use App\Models\DifficultyLevel;
@@ -14,17 +15,23 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripDestinationTrip;
+use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
+    public function __construct(
+        private readonly TripRepository $tripRepository,
+    ) {
+    }
     public function index(Request $request)
     {
         return TripResource::collection(Trip::filteredTripList());
@@ -294,5 +301,28 @@ class TripController extends Controller
         return ApiResponse::success([
             'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory',0)->get()
         ]);
+    }
+
+    public function getTripsForPageBuilder(Request $request)
+    {
+        $count = 3;
+        $layout_settings = $request->layout_settings?($request->layout_settings):null;
+
+        if ($layout_settings && $layout_settings[2]) {
+            $count = $layout_settings[2]['value'];
+        }
+        if ($layout_settings && $layout_settings[3]) {
+            if ($layout_settings[3]['value']=='based_on_discount') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id,$count);
+            } else {
+                $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
+                $trips = $this->tripRepository->getTrips(auth()->user()->id,$count,'custom',$trip_ids);
+            }
+        }
+        else {
+            $trips = $this->tripRepository->getTrips(auth()->user()->id,$count);
+        }
+        $currency = auth()->user()->agency->currency;
+        return ['trips'=>TripPageBuilderResource::collection($trips),'currency'=>$currency];
     }
 }

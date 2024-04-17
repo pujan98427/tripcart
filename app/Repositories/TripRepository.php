@@ -21,7 +21,7 @@ class TripRepository
         //return trip with default image and is_active and show trips having discount if trip_filter value is based on discount otherwise having tripIds if present
         if ($trip_filter=='based_on_discount') {
             return Trip::query()
-                ->with(['destinations', 'defaultImage'])
+                ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
                 ->where([
                     'user_id' => $userId,
                     'initial_factory' => false,
@@ -33,7 +33,7 @@ class TripRepository
                 ->get();
         }else{
             return Trip::query()
-                ->with(['destinations', 'defaultImage'])
+                ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
                 ->where([
                     'user_id' => $userId,
                     'initial_factory' => false,
