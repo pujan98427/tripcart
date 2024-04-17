@@ -8,7 +8,6 @@ use App\Exceptions\ClassNotFoundException;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
 use App\Payments\Payment;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PaymentService
