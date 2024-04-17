@@ -119,7 +119,7 @@ function closeModal() {
                         <h1 class="text-3xl">Connect Apps</h1>
                         <SearchField class="max-w-[320px]" />
                     </div>
-                    <div class="border-b border-gray-200">
+                    <div class="border-b border-base-20">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-5">
                             <button v-for="(item, index) in navigation" :key="item.label"
                                     :aria-current="item.current ? 'page' : undefined"

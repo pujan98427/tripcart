@@ -254,18 +254,18 @@ function paginationData(pagination_param, page_no) {
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                         >
                                             Status
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs text-center"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
                                         >
                                             Trip
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
                                         >
                                             Actions
                                         </th>

@@ -29,6 +29,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -684,7 +685,8 @@ function closeFeaturedImageModal(){
                                                         image, key
                                                     ) in images"
                                                     :key="key"
-                                                    class="flex-[0_0_160px] h-full w-full cursor-pointer rounded-xl"
+                                                    class="  h-full w-full cursor-pointer rounded-xl"
+                                                    :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'"
                                                 >
                                                     <div
                                                         class="relative rounded-lg"
@@ -745,16 +747,30 @@ function closeFeaturedImageModal(){
                                             </ul>
                                         </div>
 
-                                        <div
-                                            class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                                            v-if="
-                                                galleryDirective.attachmentDetail &&
-                                                imageModal
-                                            "
-                                        >
-                                            <h4 class="text-lg text-base-90">
-                                                Details
-                                            </h4>
+                                        <transition enter-active-class="transition ease-out duration-100"
+                                                enter-from-class="transform opacity-0 scale-95"
+                                                enter-to-class="transform opacity-100 scale-100"
+                                                leave-active-class="transition ease-in duration-75"
+                                                leave-from-class="transform opacity-100 scale-100"
+                                                leave-to-class="transform opacity-0 scale-95">
+
+                                            <div
+                                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
+                                                v-if="
+                                                    galleryDirective.attachmentDetail &&
+                                                    imageModal
+                                                "
+                                            >
+                                            <div class="flex items-center justify-between">
+                                                <h4 class="text-lg text-base-90">
+                                                    Details
+                                                </h4>
+                                                <button class="text-alert-red hover:opacity-70 " 
+                                                @click="galleryDirective.attachmentDetail = false"
+                                                    >
+                                                    <CrossSvg />
+                                                </button>
+                                            </div>
                                             <div
                                                 class="my-4 border-base-30 border-b"
                                             ></div>
@@ -904,6 +920,7 @@ function closeFeaturedImageModal(){
                                                 </div>
                                             </form>
                                         </div>
+                                        </transition>
                                     </div>
                                     <div
                                         class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"

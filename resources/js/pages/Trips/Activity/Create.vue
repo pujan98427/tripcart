@@ -23,6 +23,7 @@ import { useAuthStore } from "@/store/useAuthStore.js";
 import RankSvg from "@/svgs/RankSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { reactive } from "vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
 
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -713,14 +714,27 @@ function closeFeaturedImageModal(){
                                             </li>
                                         </ul>
                                     </div>
-
+                                    <transition enter-active-class="transition ease-out duration-100"
+                                        enter-from-class="transform opacity-0 scale-95"
+                                        enter-to-class="transform opacity-100 scale-100"
+                                        leave-active-class="transition ease-in duration-75"
+                                        leave-from-class="transform opacity-100 scale-100"
+                                        leave-to-class="transform opacity-0 scale-95">
                                     <div
                                         class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
                                         v-if="galleryDirective.attachmentDetail && imageModal"
                                     >
+                                    <div class="flex items-center justify-between">
                                         <h4 class="text-lg text-base-90">
                                             Details
                                         </h4>
+                                        <button class="text-alert-red hover:opacity-70 " 
+                                        @click="galleryDirective.attachmentDetail = false"
+                                            >
+                                            <CrossSvg />
+                                        </button>
+                                    </div>
+                                       
                                         <div
                                             class="my-4 border-base-30 border-b"
                                         ></div>
@@ -863,6 +877,7 @@ function closeFeaturedImageModal(){
                                             </div>
                                         </form>
                                     </div>
+                                    </transition>
                                 </div>
 
                             </template>
