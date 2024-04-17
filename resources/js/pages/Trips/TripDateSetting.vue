@@ -280,6 +280,7 @@ let categoryToObject = {};
 onMounted(() => {
     useTrip.fetchCategories();
     getCurrencies();
+    fetchPriceCategory();
     if (location.name === 'trips-edit') {
         fetchDates();
     }
@@ -287,6 +288,17 @@ onMounted(() => {
         (category) => (categoryToObject[category.slug] = category.name),
     );
 });
+
+function fetchPriceCategory(): void {
+    axios
+        .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
+        .then((response: AxiosResponse) => {
+            useTrip.pricing = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            toast.error("Unable to load the prices");
+        });
+}
 
 /**
  * Remove date
