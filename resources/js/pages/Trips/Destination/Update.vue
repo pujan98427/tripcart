@@ -816,7 +816,7 @@ function closeFeaturedImageModal(){
                                                     >
                                                         {{
                                                             galleryFormData.width
-                                                        }}*
+                                                        }}x
                                                         {{
                                                             galleryFormData.height
                                                         }}
@@ -846,7 +846,7 @@ function closeFeaturedImageModal(){
                                                             />
                                                             <ValidationError
                                                             :errors="
-                                                                validationErrors.title
+                                                                validationErrors.name
                                                             "
                                                         />
                                                         </div>

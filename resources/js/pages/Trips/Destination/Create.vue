@@ -740,7 +740,7 @@ function closeFeaturedImageModal(){
                                                         >
                                                             {{
                                                                 galleryFormData.width
-                                                            }}*
+                                                            }}x
                                                             {{
                                                                 galleryFormData.height
                                                             }}

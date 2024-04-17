@@ -15,11 +15,13 @@
                 class="relative group overflow-hidden rounded-lg">
                 <figure class="rounded-lg ">
                     @if ($destination->defaultImage)
+                    <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-lg aspect-[auto_4/3] object-cover"
                         />
+                    </a>
                     @else
                     <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full aspect-[auto_4/3]">
                             

@@ -789,7 +789,7 @@ function copyUrl() {
                                             >Dimensions:</label
                                         >
                                         <strong class="flex-1 text-right" v-if="formData.width && formData.height">
-                                            {{ formData.width }} * {{ formData.height }}</strong
+                                            {{ formData.width }} x {{ formData.height }}</strong
                                         >
                                     </div>
                                 </div>

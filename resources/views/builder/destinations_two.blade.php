@@ -29,11 +29,13 @@
                 
                 <figure class="{{ $destination->defaultImage ? '' : 'rounded-3xl h-full' }}">
                     @if ($destination->defaultImage)
+                        <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-3xl aspect-[auto_4/3] object-cover"
                         />
+                        </a>
                     @else
                     <div class="rounded-lg w-full  h-full  ">
                             <x-svgs.placeholder class="w-full h-full rounded-3xl" />

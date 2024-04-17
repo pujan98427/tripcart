@@ -778,7 +778,7 @@ function closeFeaturedImageModal(){
                                                         galleryFormData.height
                                                     "
                                                 >
-                                                    {{ galleryFormData.width }}*
+                                                    {{ galleryFormData.width }}x
                                                     {{ galleryFormData.height }}
                                                 </strong>
                                             </div>
