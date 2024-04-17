@@ -359,7 +359,7 @@ function copyUrl() {
                     <template v-else>
                         <!-- list layout -->
                         <div
-                            class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                             v-if="mediaLayout.list"
                         >
                             <table class="w-full rounded-lg">
@@ -396,18 +396,18 @@ function copyUrl() {
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                         >
                                             Date Added
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs text-center"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
                                         >
                                             Size
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
                                         >
                                             Actions
                                         </th>
@@ -580,7 +580,7 @@ function copyUrl() {
                                 <li
                                     v-for="(image, key) in images"
                                     :key="key"
-                                    class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
+                                    class="flex-[1_0_calc(100%_/_7)] max-w-[165px] h-full w-full cursor-pointer rounded-xl"
                                 >
                                     <div class="relative bg-base-20 rounded-lg">
                                         <div

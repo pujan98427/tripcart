@@ -648,8 +648,8 @@ function closeFeaturedImageModal(){
                                             <li
                                                 v-for="(image, key) in images"
                                                 :key="key"
-                                                class="flex-[0_0_160px]  h-full w-full cursor-pointer rounded-xl"
-                                                
+                                                class="  h-full w-full cursor-pointer rounded-xl"
+                                                :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'"
                                             >
                                                 <div
                                                     class="relative  rounded-lg"
