@@ -7,17 +7,23 @@ use App\Http\Requests\Trip\DestinationRequest;
 use App\Http\Resources\Trip\DestinationResource;
 use App\Models\Galleryable;
 use App\Models\TripDestination;
+use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class DestinationController extends Controller
 {
+    public function __construct(
+        private readonly DestinationRepository $destinationRepository,
+    ) {
+    }
     public function index(Request $request): AnonymousResourceCollection
     {
         return DestinationResource::collection(
@@ -170,5 +176,19 @@ class DestinationController extends Controller
         return ApiResponse::success([
             'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->get()
         ]);
+    }
+
+    public function getDestinationsForPageBuilder(Request $request)
+    {
+        $count = $request->count?($request->count):3;
+        $layout_settings = $request->layout_settings?($request->layout_settings):null;
+        if ($layout_settings && $layout_settings[3]['destinations_id'])
+        {
+            $destination_ids = Arr::pluck($layout_settings[3]['destinations_id'], 'id');
+            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$count,$destination_ids);
+        }else{
+            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$count);
+        }
+        return $destinations;
     }
 }
