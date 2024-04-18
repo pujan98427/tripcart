@@ -4,7 +4,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import { onMounted, ref, reactive } from "vue";
+import { onMounted, ref, reactive,watch } from "vue";
 import CheckBox from "@/components/CheckBox.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
@@ -31,7 +31,7 @@ import ListSvg from "@/svgs/ListSvg.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
-
+import { useDebounceFn } from "@vueuse/core";
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const {
@@ -184,9 +184,15 @@ const toggleModalGallery = (image): void => {
     };
 };
 
+const gallery_search = ref("");
+
 const getGalleryImages = () => {
     axios
-        .get("/api/v1/gallery/get-uploaded-images-for-gallery")
+        .get("/api/v1/gallery/get-uploaded-images-for-gallery",{
+            params: {
+                query: gallery_search.value
+            }
+        })
         .then((response) => {
             images.value = response.data.data;
         })
@@ -198,6 +204,20 @@ const getGalleryImages = () => {
             loading.value = false;
         });
 };
+
+const debounceFn = useDebounceFn(() => {
+    getGalleryImages();
+}, 500);
+
+watch(
+    gallery_search,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
 /*
     Bulk Delete Action
  */
@@ -282,6 +302,8 @@ function copyUrl() {
 }
 
 
+
+
 </script>
 
 <template>
@@ -307,7 +329,7 @@ function copyUrl() {
                     <div class="border-b border-base-30 mt-6 mb-4"></div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <SearchField class="lg:!w-[320px]" />
+                            <SearchField class="lg:!w-[320px]" v-model="gallery_search"/>
                         </div>
                         <div class="flex items-center gap-3">
                             <ButtonOutline
