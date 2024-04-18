@@ -14,7 +14,7 @@ const styles= reactive<Styles>({
 </script>
 <template>
     
-    <div :id="`userBlockLayout-${index}`" aria-labelledby="cta-section" class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  :alignment="styles.imageAlignment">
+    <div  aria-labelledby="cta-section" class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  :alignment="styles.imageAlignment">
         <div class="relative overflow-hidden rounded-[32px]">
           <div class="absolute inset-0 rounded-[32px]">
             <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" />

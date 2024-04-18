@@ -56,7 +56,7 @@ watch( props, () => {
             --descriptionFontSize:{{styles.descriptionFontSize}}; 
         }
     </component>
-    <div :id="`userBlockLayout-${index}`" class="mt-10 md:mt-24 relative feature-section">
+    <div  class="mt-10 md:mt-24 relative feature-section">
         <div
             class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].features">

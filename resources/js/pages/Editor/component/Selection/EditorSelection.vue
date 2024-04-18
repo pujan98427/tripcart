@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     index: null,
     userBlockId: null,
     userBlockType: null,
-    blockLayoutCount: null
+    blockLayoutCount: null,
 });
 
 const handleToggle = (position: "top" | "bottom") => {
@@ -29,7 +29,6 @@ const handleToggle = (position: "top" | "bottom") => {
     builderStore.userBlockLayoutIndex = props.index;
     builderStore.openPredefineBlock();
 };
-
 
 const emits = defineEmits(["handleCustomizerForBlockLayout"]);
 const settingClick = () => {
@@ -52,7 +51,9 @@ const changeBlockLayout = (position: "next" | "previous") => {
     }
 
     const blockLayouts = blockLayoutBlock.layouts;
-    const blockLayoutIndex = blockLayouts.findIndex(blockLayout => blockLayout.id === userBlockLayout.block_layout_id);
+    const blockLayoutIndex = blockLayouts.findIndex(
+        (blockLayout) => blockLayout.id === userBlockLayout.block_layout_id,
+    );
     const blockLayoutMaxIndex = blockLayoutBlock.layouts.length - 1;
 
     let blockLayoutNextIndex = 0;
@@ -73,9 +74,9 @@ const changeBlockLayout = (position: "next" | "previous") => {
 };
 
 const deleteHandler = (index, id) => {
-    document.body.style.overflow="hidden";
+    document.body.style.overflow = "hidden";
     builderStore.deleteBlock = true;
-    builderStore.deleteBlockReference.push([index, id] );
+    builderStore.deleteBlockReference.push([index, id]);
 };
 </script>
 
@@ -84,81 +85,96 @@ const deleteHandler = (index, id) => {
         <div
             class="outline-option hidden group-focus-visible:block group-hover:block group-focus-within:block group-target:block absolute top-0 left-0 right-0 bottom-0 after:content-[''] after:absolute after:left-0.5 after:right-0.5 after:top-0.5 after:bottom-0.5 after:outline after:outline-[3px] after:outline-primary-1003 after:outline-primary-100 after:animate-[customizer-pointer_0.75s]"
         >
-        <span
-            class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white  absolute -top-[33px]"
-        >
-            <slot> Default Section </slot>
-        </span>
+            <span
+                class="bg-primary-100 py-1.5 text-sm px-3 rounded-t z-[1] text-white absolute -top-[33px]"
+            >
+                <slot> Default Section </slot>
+            </span>
         </div>
         <div
-            class="outline-option hidden  group-hover:block   absolute top-0 left-0 right-0 bottom-0   "
+            class="outline-option hidden group-hover:block absolute top-0 left-0 right-0 bottom-0"
         >
+            <span
+                v-if="props.userBlockType === 'content'"
+                class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
+                ><button
+                    class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
+                    @click="handleToggle('top')"
+                >
+                    <AddSvg class="w-4 h-4" />
+                </button>
+            </span>
 
-
-        <span v-if="props.userBlockType === 'content'"
-              class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
-        ><button
-            class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
-            @click="handleToggle('top')"
-        >
-                <AddSvg class="w-4 h-4" />
-            </button>
-        </span>
-
-            <span v-if="props.userBlockType === 'content'"
-                  class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
-            ><button
-                class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
-                @click="handleToggle('bottom')"
-            >
-                <AddSvg class="w-4 h-4" />
-            </button>
-        </span>
+            <span
+                v-if="props.userBlockType === 'content'"
+                class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
+                ><button
+                    class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
+                    @click="handleToggle('bottom')"
+                >
+                    <AddSvg class="w-4 h-4" />
+                </button>
+            </span>
 
             <div class="absolute top-0 left-2/4 -translate-x-2/4 z-[1]">
                 <ul
                     class="h-9 px-4 py-1 text-white bg-alert-yellow rounded-b-lg flex items-center gap-3"
                 >
                     <li class="inline-flex">
-                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80 rotate-180"
-
+                        <button
+                            :disabled="props.blockLayoutCount < 2"
+                            class="hover:opacity-80 rotate-180"
                         >
-                            <ChevronRightDoubleSvg @click="changeBlockLayout('previous')" />
+                            <ChevronRightDoubleSvg
+                                @click="changeBlockLayout('previous')"
+                            />
                         </button>
                     </li>
                     <li class="inline-flex">
-                        <button class="hover:opacity-80" @click="settingClick()">
+                        <button
+                            class="hover:opacity-80"
+                            @click="settingClick()"
+                        >
                             <EditSvg />
                         </button>
                     </li>
                     <li class="inline-flex">
-                        <button :disabled="props.blockLayoutCount < 2" class="hover:opacity-80">
-                            <ChevronRightDoubleSvg @click="changeBlockLayout('next')" />
+                        <button
+                            :disabled="props.blockLayoutCount < 2"
+                            class="hover:opacity-80"
+                        >
+                            <ChevronRightDoubleSvg
+                                @click="changeBlockLayout('next')"
+                            />
                         </button>
                     </li>
                 </ul>
             </div>
-            <div v-if="props.userBlockType === 'content'"
-                 class="absolute top-0 right-0 z-[1]"
+            <div
+                v-if="props.userBlockType === 'content'"
+                class="absolute top-0 right-0 z-[1]"
             >
                 <ul class="flex">
                     <li
                         class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center"
                     >
                         <button class="text-white hover:opacity-80">
-                            
-                            <DeleteSvg @click.prevent="deleteHandler(index, userBlockId)"
+                            <DeleteSvg
+                                @click.prevent="
+                                    deleteHandler(index, userBlockId)
+                                "
                             />
                         </button>
                     </li>
                     <li class="h-9 px-4 py-1 bg-base-30 flex items-center">
                         <button class="hover:opacity-80">
-                            <CopySvg @click="builderStore.copyUserBlockLayout(index)" />
+                            <CopySvg
+                                @click="builderStore.copyUserBlockLayout(index)"
+                            />
                         </button>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
-
 </template>

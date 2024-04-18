@@ -5,9 +5,17 @@
             <x-svgs.ChevronDownSvg />
         </span>
     </div>
-
+    {{-- x-transition:enter="transition ease-out duration-100"
+    x-transition:enter-start="opacity-0 scale-90"
+    x-transition:enter-end="opacity-100 scale-100"
+    x-transition:leave="transition ease-in duration-100"
+    x-transition:leave-start="opacity-100 scale-100"
+    x-transition:leave-end="opacity-0 scale-90" --}}
+     
     @if($activeAccordion)
-        <div class="transition-all mt-4 duration-300 ease-in-out">
+        <div class="transition-all mt-4 duration-300 ease-in-out"
+   
+        >
             <x-editor-description :content="$description" />
         </div>
     @endif

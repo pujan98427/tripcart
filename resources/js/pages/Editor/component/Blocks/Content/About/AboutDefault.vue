@@ -2,7 +2,7 @@
 const index = 10;
 </script>
 <template>
-    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative">
+    <div  class="m-[var(--section-spacing)] relative">
         <div
             class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
         >
