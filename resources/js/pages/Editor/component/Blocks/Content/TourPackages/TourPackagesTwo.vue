@@ -318,8 +318,8 @@ const getTripsData = () => {
                     >
                         <figure class="relative px-4 rounded-2xl -mt-6">
                             <img
-                                v-if="trip.defaul_image"
-                                :src="trip.defaul_image"
+                                v-if="trip.default_image"
+                                :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                             <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video " v-else></div>
                             <div class="absolute -top-4 right-10"

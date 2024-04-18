@@ -19,7 +19,7 @@ class DestinationRepository
     {
         //return trip destinations with default image and is_active having destinationIds if present
         return TripDestination::query()
-            ->with(['defaultImage'])
+            ->with(['defaultImage','trips'])
             ->where([
                 'user_id' => $userId,
                 'is_active' => true

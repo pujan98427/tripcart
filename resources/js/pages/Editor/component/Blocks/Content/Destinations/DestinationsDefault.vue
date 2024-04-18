@@ -117,7 +117,7 @@ onMounted(() => {
 const getDestinationsData = () => {
     axios.post('/api/v1/trip/destinations-page-builder',{layout_settings:props.layout_settings})
         .then((response) => {
-            destinationsData.value = response.data;
+            destinationsData.value = response.data.data;
         })
         .catch((error) => {
             console.log(error);
@@ -185,9 +185,9 @@ const getDestinationsData = () => {
                 >
                     <figure class="w-full h-full min-h-[426px]">
                         <img
-                            :src="destination.default_image"
+                            :src="destination.image"
                             alt=""
-                            v-if="destination.default_image"
+                            v-if="destination.image"
                             class="rounded-lg aspect-[auto_4/3] object-cover"
                         />
                         <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full aspect-[auto_4/3]" v-else></div>

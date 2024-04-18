@@ -189,6 +189,6 @@ class DestinationController extends Controller
         }else{
             $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$count);
         }
-        return $destinations;
+        return DestinationResource::collection($destinations);
     }
 }
