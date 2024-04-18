@@ -69,6 +69,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                     this.userBlockLayouts = this.userBlockLayouts.filter(
                         (block, __index) => index !== __index,
                     );
+                    if(this.activeTab.id == userBlockId){
+                        this.openSettingTab = false;
+                    } 
                     toast.success("Block deleted successfully");
                 })
                 .catch((error) => {
