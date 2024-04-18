@@ -184,12 +184,7 @@ const getTripsData = () => {
                     class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out"
                     >
                         <figure class="relative px-4 rounded-2xl -mt-6">
-                            <img
-                                alt=""
-                                class="rounded-2xl shadow-[0px_24px_16px_-16px_#00000052] "
-                                src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
-                                srcset=""
-                            />
+                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video "></div>
                             <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                             <div class="absolute -top-4 right-10">
                                 <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
@@ -318,33 +313,29 @@ const getTripsData = () => {
                 </template>
                 <template v-else>
                     <div
-                        v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
+                        v-for="(trip,index) in tripsData" :key="index"
                         class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out"
                     >
                         <figure class="relative px-4 rounded-2xl -mt-6">
                             <img
-                                alt=""
-                                class="rounded-2xl shadow-[0px_24px_16px_-16px_#00000052] "
-                                src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg?w=1380&t=st=1709105373~exp=1709105973~hmac=ffbd953a186906afdff0ac2316b9b778ecb72dcbff63f7ad7462bc036ade40e8"
-                                srcset=""
-                            />
-                            <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
-                            <div class="absolute -top-4 right-10">
+                                v-if="trip.defaul_image"
+                                :src="trip.defaul_image"
+                                class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
+                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video " v-else></div>
+                            <div class="absolute -top-4 right-10"
+                                v-if="trip.default_price && trip.default_price.crossed_price && trip.default_price.selling_price">
                                 <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
                                 bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
-                                ">20% OFF</p>
+                                ">{{ Math.ceil((trip.default_price.crossed_price - trip.default_price.selling_price)*100 /trip.default_price.crossed_price)}}% OFF</p>
                             </div>
                         </figure>
                         <div class="px-6 pt-4 pb-8">
                             <div class="text-base-80 inline-flex items-center">
-                                <a class="hover:text-primary-100" href=""
-                                >Solukhumbu</a
-                                >,
-                                <a class="hover:text-primary-100" href="">Nepal</a>
+                                <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                             </div>
                             <h2 class="text-xl mt-2">
                                 <a class="hover:text-primary-100" href=""
-                                >Everest Base Camp Trek Without Lukla Flight</a
+                                >{{ trip.name }}</a
                                 >
                             </h2>
                             <div class="mt-6">
@@ -353,6 +344,7 @@ const getTripsData = () => {
                                 >
                                     <li
                                         class="inline-flex items-center flex-nowrap"
+                                        v-if="trip.duration_value_day"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2"
@@ -389,11 +381,12 @@ const getTripsData = () => {
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            5 Days
+                                            {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 0 ? 's' : '' }}
                                         </span>
                                     </li>
                                     <li
                                         class="inline-flex items-center flex-nowrap"
+                                        v-if="trip.default_price"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2"
@@ -415,11 +408,13 @@ const getTripsData = () => {
                                                     />
                                                 </svg>
                                             </span>
-                                            5 Peoples</span
+                                            {{ trip.default_price.max_pax }}
+                                            {{ trip.default_price.max_pax > 0 ? 'Peoples' : 'Person' }}</span
                                         >
                                     </li>
                                     <li
                                         class="inline-flex items-center flex-nowrap"
+                                        v-if="trip.difficulty_level"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2"
@@ -440,7 +435,7 @@ const getTripsData = () => {
                                                         stroke-width="1.67"
                                                     />
                                                 </svg> </span
-                                            >Medium
+                                            >{{ trip.difficulty_level.title }}
                                         </span>
                                     </li>
                                 </ul>

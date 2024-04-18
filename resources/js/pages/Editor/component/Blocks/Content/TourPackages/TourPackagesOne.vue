@@ -176,12 +176,7 @@ const getTripsData = () => {
             <template v-if="showDummyData">
                 <div v-for="items in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)" :key="item">
                     <figure>
-                        <img
-                            alt=""
-                            class="rounded-t-2xl"
-                            src="https://img.freepik.com/free-photo/two-female-tourists-hold-map-find-places_1150-5742.jpg?w=1380&t=st=1709031740~exp=1709032340~hmac=ec686ea3c7b4a639e2f84dbf5fc195b29341899ee66c6341f3ab7d4ebec5c8d0"
-                            srcset=""
-                        />
+                        <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
@@ -311,27 +306,24 @@ const getTripsData = () => {
                 </div>
             </template>
             <template v-else>
-                <div v-for="items in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)" :key="item">
+                <div v-for="(trip,index) in tripsData" :key="index">
                     <figure>
                         <img
-                            alt=""
-                            class="rounded-t-2xl"
-                            src="https://img.freepik.com/free-photo/two-female-tourists-hold-map-find-places_1150-5742.jpg?w=1380&t=st=1709031740~exp=1709032340~hmac=ec686ea3c7b4a639e2f84dbf5fc195b29341899ee66c6341f3ab7d4ebec5c8d0"
-                            srcset=""
-                        />
+                            :src="trip.default_image"
+                            class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
+                            v-if="trip.default_image"
+                            >
+                        <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video" v-else></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
                         <div class="text-base-80 inline-flex items-center">
-                            <a class="hover:text-primary-100" href=""
-                            >Solukhumbu</a
-                            >,
-                            <a class="hover:text-primary-100" href="">Nepal</a>
+                            <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                         </div>
                         <h2 class="text-3xl mt-2">
                             <a class="hover:text-primary-100" href=""
-                            >Everest Base Camp Trek Without Lukla Flight</a
+                            >{{ trip.name }}</a
                             >
                         </h2>
                         <div class="mt-6">
@@ -340,6 +332,7 @@ const getTripsData = () => {
                             >
                                 <li
                                     class="inline-flex items-center flex-nowrap"
+                                    v-if="trip.duration_value_day"
                                 >
                                     <span
                                         class="inline-flex items-center gap-2"
@@ -376,11 +369,12 @@ const getTripsData = () => {
                                                 </defs>
                                             </svg>
                                         </span>
-                                        5 Days
+                                        {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 0 ? 's' : '' }}
                                     </span>
                                 </li>
                                 <li
                                     class="inline-flex items-center flex-nowrap"
+                                    v-if="trip.default_price"
                                 >
                                     <span
                                         class="inline-flex items-center gap-2"
@@ -402,11 +396,13 @@ const getTripsData = () => {
                                                 />
                                             </svg>
                                         </span>
-                                        5 Peoples</span
+                                        {{ trip.default_price.max_pax }}
+                                        {{ trip.default_price.max_pax > 0 ? 'Peoples' : 'Person' }}</span
                                     >
                                 </li>
                                 <li
                                     class="inline-flex items-center flex-nowrap"
+                                    v-if="trip.difficulty_level"
                                 >
                                     <span
                                         class="inline-flex items-center gap-2"
@@ -427,7 +423,7 @@ const getTripsData = () => {
                                                     stroke-width="1.67"
                                                 />
                                             </svg> </span
-                                        >Medium
+                                        >{{ trip.difficulty_level.title }}
                                     </span>
                                 </li>
                             </ul>
@@ -435,8 +431,8 @@ const getTripsData = () => {
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
                             <span class="inline-flex items-start gap-2">
-                                <del class="text-alert-red">$499</del>
-                                <strong class="text-5xl">$339</strong>
+                                <del class="text-alert-red" v-if="trip.default_price !== null">{{ currency }} {{ trip.default_price.crossed_price }}</del>
+                                <strong class="text-5xl" v-if="trip.default_price!== null">{{ currency }} {{ trip.default_price.selling_price }}</strong>
                             </span>
                             <a
                                 class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
