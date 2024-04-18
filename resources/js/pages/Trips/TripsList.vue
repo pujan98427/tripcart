@@ -41,7 +41,6 @@ const fetchTripList = (): void => {
     axios
         .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
-            console.log(response.data);
             if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_trip.length > 0){
                 filters.value.page = 1;
                 loading.value = true;
