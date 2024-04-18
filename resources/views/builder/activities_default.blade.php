@@ -10,26 +10,24 @@
         </p>
     </div>
     <div
-        class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($activities as $activity)
             <div
                 class="text-center">
                 <figure class="pt-[139%] relative">
                     @if ($activity->defaultImage)
-                        <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
-                            alt=""
-                            class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                            srcset=""
-                        />
+                        <a href="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}">
+                            <img
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                alt=""
+                                class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                                srcset=""
+                            />
+
+                        </a>
                     @else
-                        <img
-                            src="https://picsum.photos/250/250"
-                            alt=""
-                            class="absolute top-0 left-0 rounded-[150px] object-cover  mx-auto w-full h-full"
-                            srcset=""
-                        />
+                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     @endif
                 </figure>
                 <div class="pt-6">

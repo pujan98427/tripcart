@@ -140,12 +140,7 @@ const getActivitiesData = () => {
                     class="text-center"
                 >
                     <figure class="pt-[139%] relative">
-                        <img
-                            src="https://picsum.photos/250/250"
-                            alt=""
-                            class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                            srcset=""
-                        />
+                        <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
                         <h2 class="text-2xl">
@@ -173,8 +168,9 @@ const getActivitiesData = () => {
                             alt=""
                             v-if="activity.image"
                             class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                            srcset=""
+                            
                         />
+                        <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
                         <h2 class="text-2xl">

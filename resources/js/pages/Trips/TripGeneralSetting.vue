@@ -777,7 +777,7 @@ function handleTabChange(event) {
                                 @input="
                                     updateAgeRange($event.target.textContent, 0)
                                 "
-                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[0] }}
                             </div>
@@ -793,7 +793,7 @@ function handleTabChange(event) {
                                     updateAgeRange($event.target.textContent, 1)
                                 "
                                 v-numericOnly
-                                class="font-semibold text-xs py-1.5 px-1.5 rounded shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[1] }}
                             </div>

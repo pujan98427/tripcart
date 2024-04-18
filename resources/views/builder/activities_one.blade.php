@@ -4,7 +4,7 @@
             {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Most Popular Activities" }}
         </h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgba(var(--base-color-60),1)]"
         >
             {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Find and book a great experience." }}
         </p>
@@ -17,19 +17,17 @@
                 class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out">
                 <figure>
                     @if ($activity->defaultImage)
+                    <a href="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-2xl max-w-[72px] max-h-[72px]  w-full h-full"
+                            class="rounded-2xl max-w-[72px] max-h-[72px] object-cover w-full h-full"
                             srcset=""
                         />
+
+                    </a>
                     @else
-                        <img
-                            src="https://picsum.photos/250/250"
-                            alt=""
-                            class="rounded-2xl max-w-[72px] max-h-[72px]  w-full h-full"
-                            srcset=""
-                        />
+                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px] object-cover  "></div>
                     @endif
                 </figure>
                 <div class="pt-6">
