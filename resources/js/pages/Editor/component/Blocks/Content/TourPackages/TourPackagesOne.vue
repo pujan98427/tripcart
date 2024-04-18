@@ -308,12 +308,8 @@ const getTripsData = () => {
             <template v-else>
                 <div v-for="items in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)" :key="item">
                     <figure>
-                        <img
-                            alt=""
-                            class="rounded-t-2xl"
-                            src="https://img.freepik.com/free-photo/two-female-tourists-hold-map-find-places_1150-5742.jpg?w=1380&t=st=1709031740~exp=1709032340~hmac=ec686ea3c7b4a639e2f84dbf5fc195b29341899ee66c6341f3ab7d4ebec5c8d0"
-                            srcset=""
-                        />
+                      
+                        <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video" ></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
