@@ -23,6 +23,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import { useAuthStore } from "@/store/useAuthStore.js";
+import CrossSvg from "@/svgs/CrossSvg.vue";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -596,7 +597,8 @@ function closeFeaturedImageModal(){
                                                             image, key
                                                         ) in images"
                                                         :key="key"
-                                                        class="flex-[0_0_160px] h-full w-full cursor-pointer rounded-xl"
+                                                        class="  h-full w-full cursor-pointer rounded-xl"
+                                                            :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'"
                                                     >
                                                         <div
                                                             class="relative rounded-lg"
@@ -662,6 +664,12 @@ function closeFeaturedImageModal(){
                                                     </li>
                                                 </ul>
                                             </div>
+                                            <transition enter-active-class="transition ease-out duration-100"
+                                                enter-from-class="transform opacity-0 scale-95"
+                                                enter-to-class="transform opacity-100 scale-100"
+                                                leave-active-class="transition ease-in duration-75"
+                                                leave-from-class="transform opacity-100 scale-100"
+                                                leave-to-class="transform opacity-0 scale-95">
 
                                             <div
                                                 class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
@@ -670,11 +678,16 @@ function closeFeaturedImageModal(){
                                                     imageModal
                                                 "
                                             >
-                                                <h4
-                                                    class="text-lg text-base-90"
-                                                >
+                                            <div class="flex items-center justify-between">
+                                                <h4 class="text-lg text-base-90">
                                                     Details
                                                 </h4>
+                                                <button class="text-alert-red hover:opacity-70 " 
+                                                @click="galleryDirective.attachmentDetail = false"
+                                                    >
+                                                    <CrossSvg />
+                                                </button>
+                                            </div>
                                                 <div
                                                     class="my-4 border-base-30 border-b"
                                                 ></div>
@@ -830,6 +843,7 @@ function closeFeaturedImageModal(){
                                                     </div>
                                                 </form>
                                             </div>
+                                            </transition>
                                         </div>
                                     </template>
                                 </div>
@@ -895,6 +909,7 @@ function closeFeaturedImageModal(){
                                                             ) in imageUrls"
                                                             :key="url"
                                                             class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
+                                                            
                                                         >
                                                             <div
                                                                 class="relative rounded-lg"

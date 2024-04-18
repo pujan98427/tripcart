@@ -407,7 +407,7 @@ function copyUrl() {
                                             Size
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
                                         >
                                             Actions
                                         </th>
@@ -574,15 +574,16 @@ function copyUrl() {
                         <!-- //grid layout -->
                         <div class="" v-if="mediaLayout.grid">
                             <ul
-                                class="flex flex-wrap gap-4 mt-6"
+                                class="flex flex-wrap gap-4 mt-6 "
                                 v-if="images.length > 0"
                             >
+                           
                                 <li
                                     v-for="(image, key) in images"
                                     :key="key"
                                     class="flex-[1_0_calc(100%_/_7)] max-w-[165px] h-full w-full cursor-pointer rounded-xl"
                                 >
-                                    <div class="relative bg-base-20 rounded-lg">
+                                    <div class="relative  rounded-lg">
                                         <div
                                             v-if="mediaLayout.bulkSelect"
                                             class="absolute top-0 right-0 left-0 bottom-0 z-10"
@@ -598,23 +599,7 @@ function copyUrl() {
                                                 :for="image.id + '-' + key"
                                                 class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
                                             ></label>
-                                            <!-- <span class="flex items-center">
-                                                <span
-                                                    class="inline-flex items-center"
-                                                >
-                                                    <input
-                                                        class="hidden simple-checkbox1"
-                                                        type="checkbox"
-                                                        :id="image.id + '-' + key"
-                                                        :value="image.id"
-                                                        v-model="checkedImages"
-                                                    />
-                                                    <label
-                                                        :for="image.id + '-' + key"
-                                                        class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
-                                                    ></label>
-                                                </span>
-                                            </span> -->
+                                           
                                         </div>
                                         <div
                                             class="before:content-[''] before:block before:pt-[70%] rounded-lg"

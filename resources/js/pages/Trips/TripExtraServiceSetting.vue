@@ -563,13 +563,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 </th>
 
                                 <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                 >
                                     Description
                                 </th>
 
                                 <th
-                                    class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
                                 >
                                     Actions
                                 </th>
@@ -710,13 +710,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     </th>
 
                                                     <th
-                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-gray-200 text-base-70 font-medium text-xs"
+                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                                     >
                                                         Description
                                                     </th>
 
                                                     <th
-                                                        class="px-6 py-3 border-b border-gray-200 text-base-70 font-medium text-xs"
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
                                                     >
                                                         Actions
                                                     </th>
