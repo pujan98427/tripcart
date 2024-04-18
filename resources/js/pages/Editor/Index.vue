@@ -198,7 +198,8 @@ function closeModal() {
                         :key="index"
                     >
                         <section
-                            class="relative outline-option-wrapper scroll-mt-12"
+                            class="relative outline-option-wrapper scroll-mt-28"
+                            :id="`userBlockLayout-${index}`"
                         >
                             <editor-selection
                                 v-if="userBlockLayout.block_type !== 'footer'"

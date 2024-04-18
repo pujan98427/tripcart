@@ -30,7 +30,7 @@ watch( props, () => {
 </script>
 <template>
 
-    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative destination-section">
+    <div  class="m-[var(--section-spacing)] relative destination-section">
         <h2 class="text-center text-6xl">
             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Next Travel Destinations" }}
         </h2>

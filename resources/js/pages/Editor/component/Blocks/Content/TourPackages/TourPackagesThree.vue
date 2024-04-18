@@ -163,7 +163,7 @@ const getTripsData = () => {
             --batchBackgroundColor:{{ styles.batchBackgroundColor }};
     }
     </component>
-    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative tour-package-section">
+    <div  class="m-[var(--section-spacing)] relative tour-package-section">
         <div
             class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >

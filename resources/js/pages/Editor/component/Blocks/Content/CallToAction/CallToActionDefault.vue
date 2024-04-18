@@ -19,7 +19,7 @@ const styles= reactive<Styles>({
             --descriptionFontSize:{{styles.descriptionFontSize}};
         }
     </component>
-    <div :id="`userBlockLayout-${index}`" class="m-[var(--section-spacing)] relative cta" :alignment="styles.imageAlignment">
+    <div  class="m-[var(--section-spacing)] relative cta" :alignment="styles.imageAlignment">
         <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
             <div
                 class="container-1320 mx-auto flex items-center cta-alignment  gap-10 md:gap-24"
