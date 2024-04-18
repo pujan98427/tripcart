@@ -192,7 +192,7 @@ const getTripsData = () => {
                                 <span>20 </span>% OFF
                             </span>
                         </figure>
-                     
+
                         <div
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
@@ -327,7 +327,7 @@ const getTripsData = () => {
                         <div
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
-                            <div class="text-base-80 inline-flex items-center">
+                            <div class="text-base-80 inline-flex items-center flex-wrap">
                                 <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                             </div>
                             <h2 class="text-xl mt-2">
@@ -369,7 +369,7 @@ const getTripsData = () => {
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 0 ? 's' : '' }}
+                                            {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 1 ? 's' : '' }}
                                         </span>
                                     </li>
                                     <li class="inline-flex items-center flex-nowrap" v-if="trip.default_price">

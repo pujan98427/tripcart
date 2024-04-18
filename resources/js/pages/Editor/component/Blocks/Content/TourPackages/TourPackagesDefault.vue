@@ -185,7 +185,7 @@ const getTripsData = () => {
                                     srcset=""
                                 />
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] 
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
                                     after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     "
@@ -320,7 +320,7 @@ const getTripsData = () => {
                                 />
                                 <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video" v-else></div>
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] 
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
                                     after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     "
@@ -333,7 +333,7 @@ const getTripsData = () => {
                                 </div>
                             </figure>
                             <div class="px-6 pt-4 pb-8">
-                                <div class="text-base-80 inline-flex items-center">
+                                <div class="text-base-80 inline-flex items-center flex-wrap">
                                     <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                                 </div>
                                 <h2 class="text-xl mt-2">
@@ -402,7 +402,7 @@ const getTripsData = () => {
                                                     >
                                                         Duration
                                                     </span>
-                                                    {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 0 ? 's' : '' }}
+                                                    {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 1 ? 's' : '' }}
                                                 </span>
                                             </span>
                                         </li>

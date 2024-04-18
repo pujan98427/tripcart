@@ -330,7 +330,7 @@ const getTripsData = () => {
                             </div>
                         </figure>
                         <div class="px-6 pt-4 pb-8">
-                            <div class="text-base-80 inline-flex items-center">
+                            <div class="text-base-80 inline-flex items-center flex-wrap">
                                 <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                             </div>
                             <h2 class="text-xl mt-2">
@@ -381,7 +381,7 @@ const getTripsData = () => {
                                                     </defs>
                                                 </svg>
                                             </span>
-                                            {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 0 ? 's' : '' }}
+                                            {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 1 ? 's' : '' }}
                                         </span>
                                     </li>
                                     <li
