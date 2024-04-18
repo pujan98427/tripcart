@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import axios from 'axios';
 import { onMounted, ref, reactive, watch } from 'vue';
 
 interface PropsInterface {
@@ -24,9 +25,98 @@ const styles = reactive<Style>({
     "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].value:'filled',
 })
 
+const activitiesData = ref([]);
+const showDummyData = ref(true);
+const defaultLayoutSettings =ref(
+    [
+        {
+            "type":"layout_selection",
+            "text" : "Layout",
+            "name":"layout_selector",
+            "options" : {
+                "image" : {"text" : "Image", "value" : null},
+                "video" : {"text" : "Video", "value" : null}
+            },
+            "value":null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"text",
+            "name":"title",
+            "text" : "Title",
+            "value" : null,
+            "classes":'my-2',
+        },
+        {
+            "type":"description",
+            "name":"description",
+            "text" : "Description",
+            "value" : null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"select",
+            "name":"activity_filter",
+            "text" : "Choose Activity",
+            "value":"custom",
+            "options":[
+                "custom"
+            ],
+            "activities_id":null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"text",
+            "name":"button_label",
+            "text" : "Button Label",
+            "value" : null,
+            "classes":'my-2',
+        },
+        {
+            "type":"text",
+            "name":"button_url",
+            "text" : "Button URL",
+            "value" : null,
+            "classes":'border-b my-4',
+        },
+    ]);
+const defaultStyleSettings = ref(
+    [
+        {
+            "type":"selection_option",
+            "text" : "Button Type",
+            "name" : "button_type",
+            "value" : "ghost",
+            "options" : {
+                "filled" : {"text" : "Filled", "value" : null},
+                "ghost" : {"text" : "Ghost", "value" : null},
+            },
+            "classes":'border-b my-4',
+        },
+    ]);
 watch( props, () => {
+    showDummyData.value = false;
     styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    getActivitiesData();
 });
+onMounted(() => {
+    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+        showDummyData.value = false;
+    }
+    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+        showDummyData.value = false;
+    }
+    getActivitiesData();
+});
+const getActivitiesData = () => {
+    axios.post('/api/v1/trip/activities-page-builder',{layout_settings:props.layout_settings,count:6})
+        .then((response) => {
+            activitiesData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+}
 </script>
 <template>
     <div  class="m-[var(--section-spacing)] relative">
@@ -43,32 +133,63 @@ watch( props, () => {
         <div
             class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
-            <div
-                v-for="index in 6"
-                :key="index"
-                class="text-center"
-            >
-                <figure class="pt-[139%] relative">
-                    <img
-                        src="https://picsum.photos/250/250"
-                        alt=""
-                        class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                        srcset=""
-                    />
-                </figure>
-                <div class="pt-6">
-                    <h2 class="text-2xl">
-                        <a
-                            class="hover:text-primary-100"
-                            href="javascript:void()"
-                        >Adventure
-                        </a>
-                    </h2>
-                    <p class="text-base-40 text-lg mt-1">
-                        50 tours
-                    </p>
+            <template v-if="showDummyData">
+                <div
+                    v-for="index in 6"
+                    :key="index"
+                    class="text-center"
+                >
+                    <figure class="pt-[139%] relative">
+                        <img
+                            src="https://picsum.photos/250/250"
+                            alt=""
+                            class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                            srcset=""
+                        />
+                    </figure>
+                    <div class="pt-6">
+                        <h2 class="text-2xl">
+                            <a
+                                class="hover:text-primary-100"
+                                href="javascript:void()"
+                            >Adventure
+                            </a>
+                        </h2>
+                        <p class="text-base-40 text-lg mt-1">
+                            50 tours
+                        </p>
+                    </div>
                 </div>
-            </div>
+            </template>
+            <template v-else>
+                <div
+                    v-for="(activity,index) in activitiesData"
+                    :key="index"
+                    class="text-center"
+                >
+                    <figure class="pt-[139%] relative">
+                        <img
+                            :src="activity.image"
+                            alt=""
+                            v-if="activity.image"
+                            class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                            srcset=""
+                        />
+                    </figure>
+                    <div class="pt-6">
+                        <h2 class="text-2xl">
+                            <a
+                                class="hover:text-primary-100"
+                                href="javascript:void()"
+                            >{{ activity.name }}
+                            </a>
+                        </h2>
+                        <p class="text-base-40 text-lg mt-1">
+                            {{ activity.trips_count }}{{ activity.trips_count>1?' tours':' tour'}}
+                        </p>
+                    </div>
+                </div>
+            </template>
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a

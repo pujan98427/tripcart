@@ -7,17 +7,24 @@ use App\Http\Requests\Trip\ActivityRequest;
 use App\Http\Resources\Trip\ActivityResource;
 use App\Models\Galleryable;
 use App\Models\TripActivity;
+use App\Repositories\ActivityRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class ActivityController extends Controller
 {
+    public function __construct(
+        private readonly ActivityRepository $activityRepository,
+    ) {
+    }
+
     public function index(Request $request): AnonymousResourceCollection
     {
         return ActivityResource::collection(TripActivity::query()
@@ -131,5 +138,19 @@ class ActivityController extends Controller
             Cache::forget($activity_slug);
         }
         ApiResponse::noContent();
+    }
+
+    public function getActivitiesForPageBuilder(Request $request)
+    {
+        $count = $request->count?($request->count):6;
+        $layout_settings = $request->layout_settings?($request->layout_settings):null;
+        if ($layout_settings && $layout_settings[3]['activities_id'])
+        {
+            $activity_ids = Arr::pluck($layout_settings[3]['activities_id'], 'id');
+            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count,$activity_ids);
+        }else{
+            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count);
+        }
+        return ActivityResource::collection($activities);
     }
 }
