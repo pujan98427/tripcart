@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { ref,reactive, watch } from 'vue';
+import axios from 'axios';
+import { ref,reactive, watch, onMounted } from 'vue';
 
 interface PropsInterface {
     name: string;
@@ -24,9 +25,105 @@ const styles = reactive<Style>({
     "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].value:'filled',
 })
 
+const destinationsData = ref([]);
+const showDummyData = ref(true);
+const defaultLayoutSettings =ref(
+    [
+        {
+            "type":"layout_selection",
+            "text" : "Layout",
+            "name":"layout_selector",
+            "options" : {
+                "image" : {"text" : "Image", "value" : null},
+                "video" : {"text" : "Video", "value" : null}
+            },
+            "value":null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"text",
+            "name":"title",
+            "text" : "Title",
+            "value" : null,
+            "classes":'my-2',
+        },
+        {
+            "type":"description",
+            "name":"description",
+            "text" : "Description",
+            "value" : null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"select",
+            "name":"destination_filter",
+            "text" : "Choose Destinations",
+            "value":"custom",
+            "options":[
+                "custom"
+            ],
+            "destinations_id":null,
+            "classes":'border-b my-4',
+        },
+        {
+            "type":"text",
+            "name":"destionation_button_label",
+            "text" : "Destination Button Label",
+            "value" : null,
+            "classes":'my-2',
+        },
+        {
+            "type":"text",
+            "name":"button_label",
+            "text" : "Button Label",
+            "value" : null,
+            "classes":'my-2',
+        },
+        {
+            "type":"text",
+            "name":"button_url",
+            "text" : "Button URL",
+            "value" : null,
+            "classes":'border-b my-4',
+        },
+    ]);
+const defaultStyleSettings = ref(
+    [
+        {
+            "type":"selection_option",
+            "text" : "Button Type",
+            "name" : "button_type",
+            "value" : "ghost",
+            "options" : {
+                "filled" : {"text" : "Filled", "value" : null},
+                "ghost" : {"text" : "Ghost", "value" : null},
+            },
+            "classes":'border-b my-4',
+        },
+    ]);
 watch( props, () => {
+    showDummyData.value = false;
     styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    getDestinationsData();
 });
+onMounted(() => {
+    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+        showDummyData.value = false;
+    }
+    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+        showDummyData.value = false;
+    }
+    getDestinationsData();
+});
+const getDestinationsData = () => {
+    axios.post('/api/v1/trip/destinations-page-builder',{layout_settings:props.layout_settings})
+        .then((response) => {
+            destinationsData.value = response.data.data;
+        })
+        .catch((error) => {
+            console.log(error);
+        });
+}
 </script>
 <template>
     <div  class="m-[var(--section-spacing)] relative">
@@ -39,49 +136,94 @@ watch( props, () => {
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
-            <div
-                v-for="item in 3"
-                class="relative group "
-            >
-            <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
-                <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
-                    <img
-                        src="https://img.freepik.com/free-photo/maldives-island_1203-7357.jpg"
-                        alt=""
-                        class="rounded-lg w-full object-cover h-full"
-                    />
-                </figure>
-                <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
-                    <div
-                        class="pt-8  text-center "
-                    >
+            <template v-if="showDummyData">
+                <div
+                    v-for="item in 3"
+                    class="relative group "
+                >
+                <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
+                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square"></div>
+                    </figure>
+                    <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                         <div
-                            class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                            class="pt-8  text-center "
                         >
-                            <h3 class="text-2xl text-base-100">
-                                <a
-                                    class="hover:text-primary-100"
-                                    href="javascript:void()"
-                                >Nepal</a
-                                >
-                            </h3>
-
-                            <p class="text-base-70 mt-2 text-lg">
-                                15 tours
-                            </p>
-                        </div>
-                        <div
-                            class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
-                        >
-                            <a
-                                class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
-                                href="javascript:void();"
-                            >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'Explore All Tours' }}</a
+                            <div
+                                class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                             >
+                                <h3 class="text-2xl text-base-100">
+                                    <a
+                                        class="hover:text-primary-100"
+                                        href="javascript:void()"
+                                    >Nepal</a
+                                    >
+                                </h3>
+
+                                <p class="text-base-70 mt-2 text-lg">
+                                    15 tours
+                                </p>
+                            </div>
+                            <div
+                                class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                            >
+                                <a
+                                    class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
+                                    href="javascript:void();"
+                                >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'Explore All Tours' }}</a
+                                >
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </template>
+            <template v-else>
+                <div
+                    v-for="(destination,index) in destinationsData" :key="index"
+                    class="relative group "
+                >
+                <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
+                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
+                        <img
+                            :src="destination.image"
+                            alt=""
+                            v-if="destination.image"
+                            class="rounded-lg aspect-video md:aspect-square object-cover "
+                        />
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square" v-else></div>
+                    </figure>
+                    <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
+                        <div
+                            class="pt-8  text-center "
+                        >
+                            <div
+                                class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                            >
+                                <h3 class="text-2xl text-base-100">
+                                    <a
+                                        class="hover:text-primary-100"
+                                        href="javascript:void()"
+                                    >{{ destination.name }}</a
+                                    >
+                                </h3>
+
+                                <p class="text-base-70 mt-2 text-lg">
+                                    {{ destination.trips_count }} {{ destination.trips_count>1?'tours':'tour' }}
+                                </p>
+                            </div>
+                            <div
+                                class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                            >
+                                <a
+                                    class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
+                                    href="javascript:void();"
+                                >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'Explore All Tours' }}</a
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
