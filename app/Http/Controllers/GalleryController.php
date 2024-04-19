@@ -30,10 +30,15 @@ class GalleryController extends Controller
         );
     }
 
-    public function getImagesForGallery(): AnonymousResourceCollection
+    public function getImagesForGallery(Request $request)
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at'])->where('user_id', auth()->id())->get()
+            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at'])
+            ->where(function($q) use($request){
+                $q->where('title','like','%' . $request['query'] . '%')
+                ->orWhere('alt_text','like','%' . $request['query'] . '%')
+                ->orWhere('caption','like','%' . $request['query'] . '%');
+            })->where('user_id', auth()->id())->get()
         );
     }
 
