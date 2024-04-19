@@ -7,9 +7,14 @@ export default function useGalleryFunctions() {
     const fileInput = ref(null);
     const imageUrls = ref([]);
     const filesArray = ref([]);
+    const progress = ref(0);
+    const growth = ref(0);
+    const upload_in_progress = ref(false);
 
     const previewImages = () => {
+        upload_in_progress.value = true;
         const files = fileInput.value.files;
+        growth.value = Math.ceil(100/files.length);
         imageUrls.value = [];
         filesArray.value = [];
 
@@ -64,6 +69,7 @@ export default function useGalleryFunctions() {
                     imageUrls.value = [];
                     filesArray.value = [];
                     fileInput.value.value = "";
+                    upload_in_progress.value = false;
                     resolve(response);
                 })
                 .catch((error) => {
@@ -82,5 +88,6 @@ export default function useGalleryFunctions() {
         removeSelectedImage,
         uploadInGallery,
         imageDrop,
+        upload_in_progress,
     };
 }

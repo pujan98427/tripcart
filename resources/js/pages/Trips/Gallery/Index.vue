@@ -43,6 +43,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
+    upload_in_progress
 } = useGalleryFunctions();
 const loading = ref(true);
 const ErrorModal = ref(false);
@@ -953,13 +954,9 @@ const dropImagesGallery = ($event)=>{
                                     </ul>
                                 </template>
                             </div>
-                            <Button
-                                type="submit"
-                                classes="py-[7px] px-6 mt-6"
-                                v-if="imageUrls.length > 0"
-                            >
-                                Upload Image
-                            </Button>
+                            <div class="mt-8" v-if="upload_in_progress">
+                                <TableLoader />
+                            </div>
                         </form>
                     </Modal>
                 </transition>
