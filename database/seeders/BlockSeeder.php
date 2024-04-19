@@ -97,8 +97,8 @@ class BlockSeeder extends Seeder
                         "text" => "Font Size",
                         "name"=>"font_size",
                         "options" => [
-                            "title" => ["text" => "Title", "value" => 20, "default"=>20,"name"=>"heading"],
-                            "description" => ["text" => "Description", "value" => 14, "default"=>14,"name"=>"description"]
+                            "title" => ["text" => "Title", "value" => 64, "default"=>64,"name"=>"heading"],
+                            "description" => ["text" => "Description", "value" => 22, "default"=>22,"name"=>"description"]
                         ],
                         "classes"=>'border-b my-4',
                     ]
@@ -177,16 +177,16 @@ class BlockSeeder extends Seeder
                             "type"=>"color_picker",
                             "text" => "Background Color",
                             "name"=>"background_color",
-                            "value"=>null,
-                            "default"=>"#ffffff",
+                            "value"=>"#F2F7FC",
+                            "default"=>"#F2F7FC",
                             "classes"=>'py-2',
                         ],
                         [
                             "type"=>"color_picker",
                             "text" => "Discount Batch",
                             "name"=>"discount_batch",
-                            "value"=>null,
-                            "default"=>"#ffffff",
+                            "value"=>"#FF754C",
+                            "default"=>"#FF754C",
                             "classes"=>'border-b my-4',
                         ]
                     ]
@@ -230,8 +230,8 @@ class BlockSeeder extends Seeder
                                         "type"=>"color_picker",
                                         "text" => "Icon Color",
                                         "name"=>"icon_color",
-                                        "value"=>'#000000',
-                                        "default"=>"#000000",
+                                        "value"=>'#878CFF',
+                                        "default"=>"#878CFF",
                                         "classes"=>'py-2',
                                     ],
                                     [
@@ -261,8 +261,8 @@ class BlockSeeder extends Seeder
                                         "type"=>"color_picker",
                                         "text" => "Icon Color",
                                         "name"=>"icon_color",
-                                        "value"=>'#000000',
-                                        "default"=>"#000000",
+                                        "value"=>'#4CD4AB',
+                                        "default"=>"#4CD4AB",
                                         "classes"=>'py-2',
                                     ],
                                     [
@@ -292,8 +292,8 @@ class BlockSeeder extends Seeder
                                         "type"=>"color_picker",
                                         "text" => "Icon Color",
                                         "name"=>"icon_color",
-                                        "value"=>'#000000',
-                                        "default"=>"#000000",
+                                        "value"=>'#FFAF4E',
+                                        "default"=>"#FFAF4E",
                                         "classes"=>'py-2',
                                     ],
                                     [
@@ -321,8 +321,8 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "Feature Title", "value" => 20, "default"=>20,"name"=>"feature_title"],
-                                "description" => ["text" => "Feature Description", "value" => 14, "default"=>14,"name"=>"feature_description"]
+                                "title" => ["text" => "Feature Title", "value" => 24, "default"=>24,"name"=>"feature_title"],
+                                "description" => ["text" => "Feature Description", "value" => 18, "default"=>18,"name"=>"feature_description"]
                             ],
                             "classes"=>'border-b my-4',
                         ]

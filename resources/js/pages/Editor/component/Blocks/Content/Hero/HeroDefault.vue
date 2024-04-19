@@ -61,7 +61,8 @@ watch( props, () => {
     <div  aria-labelledby="hero-section" class="mx-auto relative  hero-section scroll-mt-12"  :alignment="styles.textAlignment">
         <div class="relative overflow-hidden ">
           <div class="absolute inset-0">
-            <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" />
+            <!-- <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" /> -->
+            <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" ></div>
           </div>
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
               <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">

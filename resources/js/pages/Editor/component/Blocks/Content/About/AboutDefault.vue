@@ -7,11 +7,12 @@ const index = 10;
             class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
         >
             <figure class="md:basis-[572px]">
-                <img
+                <!-- <img
                     class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
                     src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
                     alt=""
-                />
+                /> -->
+                <div class=" bg-[rgba(var(--primary-color-10),1)] md:h-[672px]  object-cover rounded-3xl" ></div>
             </figure>
             <div class="flex-1">
                 <h2 class="text-6xl">
