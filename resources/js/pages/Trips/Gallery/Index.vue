@@ -301,8 +301,15 @@ function copyUrl() {
     toast.success("URL Copied");
 }
 
+const previewImagesGallery = ()=>{
+    previewImages();
+    uploadInGalleryIndex();
+}
 
-
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGalleryIndex();
+}
 
 </script>
 
@@ -893,14 +900,14 @@ function copyUrl() {
                                         accept="image/*"
                                         style="display: none"
                                         multiple
-                                        @change="previewImages"
+                                        @change="previewImagesGallery"
                                     />
 
                                     <label
                                         for="gallery-upload"
                                         @dragover.prevent="() => {}"
                                         @dragleave.prevent="() => {}"
-                                        @drop.prevent="imageDrop($event)"
+                                        @drop.prevent="dropImagesGallery($event)"
                                     >
                                         <div
                                             class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full"
