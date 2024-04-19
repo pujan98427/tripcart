@@ -19,12 +19,12 @@
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg aspect-[auto_4/3] m-auto object-cover"
+                            class="rounded-lg md:aspect-square m-auto object-cover"
                         />
                     </a>
                     @else
-                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full aspect-[auto_4/3]">
-                            
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square">
+
                     </div>
                     @endif
                 </figure>
@@ -64,7 +64,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 
+                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6
                 {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100' }}"
                 href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
             >
