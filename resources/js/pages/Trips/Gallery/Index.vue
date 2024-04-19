@@ -228,7 +228,7 @@ const checkedImages = ref([]);
 const cancelDeleteSelected = () => {
     checkedImages.value = [];
     isAllSelected.value = false;
-    mediaLayout.bulkSelect = false;
+    mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
 };
 
 const toggleDeleteModal = (slug: string): void => {
@@ -280,18 +280,21 @@ function toggleMediaUpload() {
 function closeUploadModal() {
     toggleMedia.value = false;
 }
-
-const mediaLayout = reactive({
+interface mediaLayoutInterface {
+    grid: boolean;
+    list: boolean;
+    bulkSelect: boolean;
+}
+const mediaLayout = reactive<mediaLayoutInterface>({
     grid: true,
     list: false,
     bulkSelect: false,
 });
-function handleMediaBulk() {
-    cancelDeleteSelected();
+const handleMediaBulk = () => {
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
+    checkedImages.value = [];
+    
 }
-
-
 /**
  * Copies the URL to the clipboard.
  */
@@ -305,6 +308,16 @@ function copyUrl() {
 const previewImagesGallery = ()=>{
     previewImages();
     uploadInGalleryIndex();
+}
+const handleListLayout = ()=>{
+    cancelDeleteSelected();
+    mediaLayout.grid = false;
+    mediaLayout.bulkSelect = false;
+    mediaLayout.list = true;
+}
+const handleGridLayout = ()=>{
+    mediaLayout.grid = true;
+    mediaLayout.list = false;
 }
 
 const dropImagesGallery = ($event)=>{
@@ -347,10 +360,7 @@ const dropImagesGallery = ($event)=>{
                                     ? 'text-primary-100 border-primary-100 '
                                         : ''
                                 "
-                                @click="
-                                    mediaLayout.grid = false;
-                                    mediaLayout.list = true;
-                                "
+                                @click=" handleListLayout"
                             >
                                 <ListSvg />
                             </ButtonOutline>
@@ -361,10 +371,7 @@ const dropImagesGallery = ($event)=>{
                                         ? 'text-primary-100 border-primary-100 '
                                         : ''
                                 "
-                                @click="
-                                    mediaLayout.grid = true;
-                                    mediaLayout.list = false;
-                                "
+                                @click="handleGridLayout"
                             >
                                 <GridSvg />
                             </ButtonOutline>
@@ -939,24 +946,28 @@ const dropImagesGallery = ($event)=>{
                                             class=" "
                                         >
                                             <div
-                                                class="relative flex items-center gap-4"
+                                                class="relative flex items-center gap-16"
                                             >
-                                                <figure class="w-8 h-8">
-                                                    <img
-                                                        :src="url"
-                                                        alt="Preview"
-                                                        class="rounded-full w-full h-full object-cover text-sm"
-                                                    />
-                                                </figure>
-                                                <h3>{{ filesArray[index].name }}</h3>
+                                                <div class="flex items-center gap-4">
+                                                    <figure class="w-8 h-8">
+                                                        <img
+                                                            :src="url"
+                                                            alt="Preview"
+                                                            class="rounded-full w-full h-full object-cover text-sm"
+                                                        />
+                                                    </figure>
+                                                    <h3>{{ filesArray[index].name }}</h3>
+
+                                                </div>
+                                                <div v-if="upload_in_progress" class="h-2 flex-1 w-full bg-primary-100 rounded-lg"></div>
                                             </div>
                                         </li>
                                     </ul>
                                 </template>
                             </div>
-                            <div class="mt-8" v-if="upload_in_progress">
+                            <!-- <div class="mt-8" v-if="upload_in_progress">
                                 <TableLoader />
-                            </div>
+                            </div> -->
                         </form>
                     </Modal>
                 </transition>

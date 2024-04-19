@@ -182,7 +182,7 @@ function closeModal() {
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
-                    class="container-1320 p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto"
+                    class="max-w-[1386px] p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto"
                 >
                     <div
                         class="max-w-[860px] mx-auto"
