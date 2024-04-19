@@ -44,11 +44,13 @@ const styles= reactive<Styles>({
                     >
                 </div>
                 <figure class="md:basis-[561px]">
-                    <img
+                    <!-- <img
                         class="max-h-[450px] w-full h-full object-cover rounded-3xl"
                         src="https://img.freepik.com/free-photo/paraglider-tandem-flying-sea-shore-with-blue-water-sky-horison-view-paraglider-blue-lagoon-turkey_158595-6947.jpg?t=st=1709106446~exp=1709110046~hmac=e3c7d343317aeaf99c1e2235513db52e652e138143333312454c8c8fddbd8b02&w=1380"
                         alt=""
-                    />
+                    /> -->
+                    <div class=" bg-[rgba(var(--primary-color-20),1)]  h-[450px] w-full  object-cover rounded-3xl" ></div>
+                             
                 </figure>
             </div>
         </div>

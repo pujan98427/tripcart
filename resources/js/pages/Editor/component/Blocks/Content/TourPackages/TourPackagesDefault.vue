@@ -113,9 +113,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const tripsData = ref([]);
 const currency = ref(null);
 const styles = reactive<Style>({
-    "sectionBackgroundColor": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'#f2f7fc',
-    "batchBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].value:'#FF754C',
-    "buttonType": props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].value:'filled',
+    "sectionBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc',
+    "batchBackgroundColor": props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C',
+    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled',
 })
 
 watch( props, () => {
