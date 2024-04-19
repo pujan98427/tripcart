@@ -318,7 +318,7 @@ const getTripsData = () => {
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
-                        <div class="text-base-80 inline-flex items-center">
+                        <div class="text-base-80 inline-flex items-center flex-wrap">
                             <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                         </div>
                         <h2 class="text-3xl mt-2">
