@@ -32,6 +32,7 @@ class TripSummary extends Component
     public array $initialServicesForReference = [];
 
     public int $travellerSubtotal = 0;
+
     public int $travellerDiscount = 0;
     public $extraServices = [];
     public int $extraServiceSubtotal = 0;
@@ -132,12 +133,14 @@ class TripSummary extends Component
                 foreach ($this->priceCategories as $category) {
 
                     if ($category->id === $temp['category_id']) {
+                        $discount_condition_check = $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0;
                         $this->initialPriceForReference[] = [
                             'label' => $category->localized ?? $category->label,
                             'category' => $category->id,
                             'selling_price' => $temp['selling_price'],
                             'crossed_price' => $temp['crossed_price'],
-                            'discount_percentage' => $temp['selling_price'] < $temp['crossed_price'] && $temp['crossed_price'] !== 0 ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null
+                            'discount_amount' => $temp['crossed_price'] - $temp['selling_price'],
+                            'discount_percentage' => $discount_condition_check ? ceil((($temp['crossed_price'] - $temp['selling_price']) / $temp['crossed_price']) * 100) : null,
                         ];
                     }
                 }

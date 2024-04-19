@@ -27,6 +27,7 @@ class SetterService
                 'accountable_id' => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
                 'base_price' => $category['price'],
+                'discount_amount' => $category['categoryDiscountAmount'],
                 'quantity' => (int) $category['quantity']
             ]);
         }

@@ -17,7 +17,8 @@ class Bookkeeping extends Model
         'accountable_type',
         'accountable_id',
         'quantity',
-        'base_price'
+        'base_price',
+        'discount_amount'
     ];
 
     public function accountable(): MorphTo

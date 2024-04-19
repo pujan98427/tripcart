@@ -64,7 +64,7 @@
                                     @if(count($initialPriceForReference) > 1)
                                         ({{ $price['label'] }})
                                     @endif
-                                   x {{ $currency }}{{ $price['crossed_price'] }}
+                                   x {{ $currency }}{{ $price['selling_price']}}
                                     @if($price['discount_percentage'])
                                         <span class="text-alert-green block" >({{$price['discount_percentage']}}% off)</span>
                                     @endif
@@ -72,6 +72,8 @@
                                 @if ($travellerDetail[$price['category']])
                                     <input type="hidden" name="category[{{ $loop->index }}][category]"
                                         form="checkout-form" value="{{ $price['category'] }}" />
+                                    <input type="hidden" name="category[{{ $loop->index }}][categoryDiscountAmount]"
+                                        form="checkout-form" value="{{ $price['discount_amount'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][price]" form="checkout-form"
                                         value="{{ $price['crossed_price'] }}" />
                                     <input type="hidden" name="category[{{ $loop->index }}][quantity]"
@@ -81,7 +83,7 @@
                         @endif
                     @endforeach
                 </label>
-                <span class=" font-semibold">{{ $currency }}{{ $travellerSubtotal }}</span>
+                <span class=" font-semibold">{{ $currency }}{{ $extraServiceSubtotal > 0 ? ($this->travellerTotalPrice - $extraServiceSubtotal) : $this->travellerTotalPrice  }}</span>
             </div>
             <div class=" ">
                 @foreach ($initialServicesForReference as $service)
