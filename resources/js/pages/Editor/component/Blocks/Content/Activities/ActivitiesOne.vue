@@ -140,7 +140,7 @@ const getActivitiesData = () => {
                     class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out"
                 >
                     <figure>
-                        
+
                         <div  class="rounded-2xl  bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px]"></div>
                     </figure>
                     <div class="pt-6">
@@ -168,7 +168,7 @@ const getActivitiesData = () => {
                             :src="activity.image"
                             alt=""
                             v-if="activity.image"
-                            class="rounded-2xl max-w-[72px] max-h-[72px] object-cover w-full h-full"
+                            class="rounded-2xl object-cover w-[72px] h-[72px]"
                             srcset=""
                         />
                         <div v-else  class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px]  "></div>

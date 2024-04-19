@@ -216,12 +216,12 @@ function closeModal() {
                                 {{ userBlockLayout.name }}
                             </editor-selection>
                             <transition
-                                enter-active-class="transition ease-out duration-100"
-                                enter-from-class="transform opacity-0 scale-95"
-                                enter-to-class="transform opacity-100 scale-100"
-                                leave-active-class="transition ease-in duration-75"
-                                leave-from-class="transform opacity-100 scale-100"
-                                leave-to-class="transform opacity-0 scale-95"
+                                enter-active-class="transition-opacity duration-1000 absolute"
+                                enter-from-class="opacity-0"
+                                enter-to-class="opacity-100"
+                                leave-active-class="transition-opacity duration-100"
+                                leave-from-class="opacity-100"
+                                leave-to-class="opacity-0 "
                             >
                                 <component
                                     :is="
@@ -288,7 +288,6 @@ function closeModal() {
                                     name="gallery-upload"
                                     style="display: none"
                                     type="file"
-                                   
                                 />
 
                                 <label for="gallery-upload">
@@ -313,10 +312,9 @@ function closeModal() {
                                     </div>
                                 </label>
                             </div>
-                            <template >
+                            <template>
                                 <ul class="flex flex-wrap gap-4 mt-4">
                                     <li
-                                       
                                         class="flex-[0_0_165px] h-full w-full p-2 cursor-pointer rounded-xl border border-base-30"
                                     >
                                         <div
@@ -325,7 +323,6 @@ function closeModal() {
                                             <button
                                                 class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                                 type="button"
-                                               
                                             >
                                                 <DeleteSvg />
                                             </button>
@@ -353,28 +350,19 @@ function closeModal() {
                         </div>
                     </div>
 
-                    <Button
-                       
-                        classes="py-[7px] px-6 mt-6"
-                        type="submit"
-                    >
+                    <Button classes="py-[7px] px-6 mt-6" type="submit">
                         Upload Image
                     </Button>
-                    <div
-                       
-                        class="border-t border-base-30 my-10"
-                    ></div>
+                    <div class="border-t border-base-30 my-10"></div>
                 </form>
 
-                <template >
+                <template>
                     <ul class="flex flex-wrap gap-4 mt-8">
                         <li
-                           
                             class="max-w-[172px] w-full relative p-2 rounded-xl border border-base-30"
                         >
                             <div
                                 class="relative bg-base-20 rounded-lg cursor-pointer"
-                               
                             >
                                 <div
                                     class="absolute -top-[18px] -right-[18px] z-10"
@@ -382,7 +370,6 @@ function closeModal() {
                                     <span class="flex items-center">
                                         <span class="inline-flex items-center">
                                             <input
-                                              
                                                 class="openInput hidden simple-checkbox1"
                                                 type="radio"
                                             />
@@ -393,7 +380,6 @@ function closeModal() {
                                             />
 
                                             <label
-                                               
                                                 class="rounded-md border bg-white shadow-13 border-base-30 w-6 h-6 cursor-pointer"
                                             ></label>
                                         </span>
@@ -409,7 +395,6 @@ function closeModal() {
                                             class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
                                         >
                                             <img
-                                               
                                                 :src="'./images/blocks/hero_default.jpg'"
                                                 class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                             />
