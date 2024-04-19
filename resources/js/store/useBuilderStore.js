@@ -71,7 +71,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                     );
                     if(this.activeTab.id == userBlockId){
                         this.openSettingTab = false;
-                    } 
+                    }
                     toast.success("Block deleted successfully");
                 })
                 .catch((error) => {
@@ -199,7 +199,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
 
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, duplicateUserBlockLayout);
 
-            toast.success(duplicateUserBlockLayout.block_name + " block copied successfully");
+            toast.success(duplicateUserBlockLayout.block_name + " block cloned successfully");
         },
         setSelectedPageName() {
             const selectedPage = this.pages.find(page => {
