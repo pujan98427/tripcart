@@ -183,14 +183,14 @@ const getDestinationsData = () => {
                     v-for="(destination,index) in destinationsData" :key="index"
                     class="relative group overflow-hidden"
                 >
-                    <figure class="w-full h-full min-h-[426px]">
+                    <figure class="w-full h-full flex items-center">
                         <img
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-[auto_4/3] object-cover"
+                            class="rounded-lg aspect-[auto_4/3] m-auto object-cover"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full aspect-[auto_4/3]" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full  aspect-[auto_4/3]" v-else></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div

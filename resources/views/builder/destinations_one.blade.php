@@ -14,7 +14,7 @@
             <div
                 v-for="item in 3"
                 class="relative group ">
-                <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out">
+                <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]">
                     @if ($destination->defaultImage)
                     <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img

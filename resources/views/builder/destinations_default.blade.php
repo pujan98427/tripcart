@@ -13,13 +13,13 @@
         @foreach ($destinations as $destination)
             <div
                 class="relative group overflow-hidden rounded-lg">
-                <figure class="rounded-lg ">
+                <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px]">
                     @if ($destination->defaultImage)
                     <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg aspect-[auto_4/3] object-cover"
+                            class="rounded-lg aspect-[auto_4/3] m-auto object-cover"
                         />
                     </a>
                     @else

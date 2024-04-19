@@ -183,7 +183,7 @@ const getDestinationsData = () => {
                     class="relative group "
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
-                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
+                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]">
                         <img
                             :src="destination.image"
                             alt=""
