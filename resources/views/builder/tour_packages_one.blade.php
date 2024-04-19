@@ -150,7 +150,7 @@
                     </div>
                     <div class="border-t border-[rgba(var(--base-color-30),1)] my-6"></div>
                     <div class="flex items-center justify-between gap-4">
-                        <span class="inline-flex items-start gap-2">
+                        <span class="inline-flex items-start flex-wrap gap-2">
                             @if ($trip->defaultPrice !== null)
                             <del class="text-alert-red"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
@@ -159,7 +159,7 @@
                             @endif
                         </span>
                         <a
-                            class="group relative overflow-hidden rounded-lg border-2 text-[rgba(var(--primary-color-100),1)] border-[rgba(var(--primary-color-100),1)] font-medium transition-all hover:bg-[rgba(var(--primary-color-100),1)] hover:text-white hover:border-[rgba(var(--primary-color-100),1)] px-6 py-3.5"
+                            class="group relative md:whitespace-nowrap overflow-hidden rounded-lg border-2 text-[rgba(var(--primary-color-100),1)] border-[rgba(var(--primary-color-100),1)] font-medium transition-all hover:bg-[rgba(var(--primary-color-100),1)] hover:text-white hover:border-[rgba(var(--primary-color-100),1)] px-6 py-3.5"
                             href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
                         >View Details</a
                         >

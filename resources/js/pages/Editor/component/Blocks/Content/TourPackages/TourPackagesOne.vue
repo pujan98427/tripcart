@@ -430,12 +430,12 @@ const getTripsData = () => {
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
-                            <span class="inline-flex items-start gap-2">
+                            <span class="inline-flex items-start flex-wrap gap-2">
                                 <del class="text-alert-red" v-if="trip.default_price !== null">{{ currency }} {{ trip.default_price.crossed_price }}</del>
                                 <strong class="text-5xl" v-if="trip.default_price!== null">{{ currency }} {{ trip.default_price.selling_price }}</strong>
                             </span>
                             <a
-                                class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
+                                class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
                                 href=""
                             >View Details</a
                             >
