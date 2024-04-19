@@ -31,6 +31,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
+    upload_in_progress
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -259,6 +260,16 @@ const updateImageInfo = (): void => {
 
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
+}
+
+const previewImagesGallery = ()=>{
+    previewImages();
+    uploadInGalleryMap();
+}
+
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGalleryMap();
 }
 </script>
 <template>
@@ -698,10 +709,10 @@ function handleTabChange(event) {
                                         name="gallery-upload"
                                         style="display: none"
                                         type="file"
-                                        @change="previewImages"
+                                        @change="previewImagesGallery"
                                     />
 
-                                    <label for="gallery-upload">
+                                    <label for="gallery-upload" @drop.prevent="dropImagesGallery($event)">
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                         >
@@ -777,7 +788,7 @@ function handleTabChange(event) {
                         >Insert
                     </Button>
                 </div>
-                <div
+                <!-- <div
                     class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                     v-if="
                         galleryDirective.selectedOption === 'upload' &&
@@ -791,7 +802,7 @@ function handleTabChange(event) {
                     >
                         Insert
                     </Button>
-                </div>
+                </div> -->
             </Modal>
         </transition>
         <template v-for="(errors, index, position) in validationError.image">

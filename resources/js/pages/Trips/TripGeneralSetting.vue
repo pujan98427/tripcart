@@ -68,6 +68,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
+    upload_in_progress
 } = useGalleryFunctions();
 
 let seoSelectedImage = ref({
@@ -632,6 +633,16 @@ const galleryDirective = reactive({
 
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
+}
+
+const previewImagesGallery = ()=>{
+    previewImages();
+    uploadInGallery();
+}
+
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGallery();
 }
 </script>
 
@@ -1619,10 +1630,10 @@ function handleTabChange(event) {
                                     name="gallery-upload"
                                     style="display: none"
                                     type="file"
-                                    @change="previewImages"
+                                    @change="previewImagesGallery"
                                 />
 
-                                <label for="gallery-upload">
+                                <label for="gallery-upload" @drop.prevent="dropImagesGallery($event)">
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                     >
@@ -1698,7 +1709,7 @@ function handleTabChange(event) {
                     >Insert
                 </Button>
             </div>
-            <div
+            <!-- <div
                 class="fixed w-full z-10 left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                 v-if="
                     galleryDirective.selectedOption === 'upload' &&
@@ -1712,7 +1723,7 @@ function handleTabChange(event) {
                 >
                     Insert
                 </Button>
-            </div>
+            </div> -->
 
             <!-- <form @submit.prevent="uploadInGalleryGeneralTrip">
                 <div class="">
