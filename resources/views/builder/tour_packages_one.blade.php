@@ -150,7 +150,7 @@
                     </div>
                     <div class="border-t border-[rgba(var(--base-color-30),1)] my-6"></div>
                     <div class="flex items-center justify-between gap-4">
-                        <span class="inline-flex items-start flex-wrap gap-2">
+                        <span class="inline-flex items-start flex-wrap gap-2 flex-1">
                             @if ($trip->defaultPrice !== null)
                             <del class="text-alert-red"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
