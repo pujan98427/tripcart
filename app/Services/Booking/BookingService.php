@@ -106,7 +106,7 @@ class BookingService extends SetterService
                 'accountable_type' => $accounting['accountable_type'],
                 'base_price' => $accounting['base_price'],
                 'quantity' => $accounting['quantity'],
-                'discount_amount' => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ?$accounting['discount_amount'] : null,
+                'discount_amount' => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ?$accounting['discount_amount'] : null, // different traveller categories may have discount but not the extra services
             ]);
         }
     }
