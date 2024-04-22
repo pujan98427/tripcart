@@ -64,7 +64,6 @@ class PaymentController extends Controller
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
-            \Log::info("The payment detail is missing");
             return redirect()->to(route('payments.fail', ['account' => $domain]));
         }
 
@@ -100,7 +99,6 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            \Log::info("The booking info is missing");
             return redirect()->to(route('payments.fail', ['account' => $domain]));
         }
 
@@ -147,7 +145,6 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-        \Log::info("Not specific but some issue is present here");
         return redirect()->to(route('payments.fail', ['account' => $domain]));
     }
 }
