@@ -44,7 +44,7 @@
                             @endif
                             @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
                                     after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     "
@@ -72,7 +72,7 @@
                             <div class="border-t border-[rgba(var(--base-color-20),1)] my-4"></div>
                             <div class="">
                                 <ul
-                                    class="flex items-center gap-8 flex-wrap "
+                                    class="flex items-center  flex-wrap gap-4 md:gap-7 "
                                 >
                                     @if ($trip->defaultPrice)
                                         <li class="inline-flex items-center flex-nowrap">

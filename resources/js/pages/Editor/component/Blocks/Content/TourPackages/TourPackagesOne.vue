@@ -1,195 +1,270 @@
 <script lang="ts" setup>
-import {onMounted, reactive, ref, watch} from 'vue';
+import { onMounted, reactive, ref, watch } from "vue";
 import axios from "axios";
 
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
-    layout_settings:Object;
-    style_settings:Object;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Style{
-    "sectionBackgroundColor": string;
-    "batchBackgroundColor": string;
-    "buttonType": string;
+interface Style {
+    sectionBackgroundColor: string;
+    batchBackgroundColor: string;
+    buttonType: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
     userBlockId: null,
-    layout_settings:null,
-    style_settings:null
+    layout_settings: null,
+    style_settings: null,
 });
 
 const tripsData = ref([]);
 const showDummyData = ref(true);
 const currency = ref(null);
-const defaultLayoutSettings =ref(
-    [
-        {
-            "type": "text",
-            "name": "title",
-            "text": "Title",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "description",
-            "name": "description",
-            "text": "Description",
-            "value": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "slider",
-            "name": "no_of_trips",
-            "text": "No of Tours",
-            "value": 6,
-            "default": 6,
-            "classes": "my-4"
-        },
-        {
-            "type": "select",
-            "name": "trips_filter",
-            "text": "Tours Filter",
-            "value": "based_on_discount",
-            "options": [
-                "based_on_discount",
-                "custom"
-            ],
-            "trips_id": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "text",
-            "name": "button_label",
-            "text": "Button Label",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "text",
-            "name": "button_url",
-            "text": "Button URL",
-            "value": null,
-            "classes": "border-b my-4"
-        }
-    ]);
-const defaultStyleSettings = ref(
-    [
-        {
-            "type": "selection_option",
-            "text": "Button Type",
-            "name": "button_type",
-            "value": "ghost",
-            "options": {
-                "filled": {
-                    "text": "Filled",
-                    "value": null
-                },
-                "ghost": {
-                    "text": "Ghost",
-                    "value": null
-                }
+const defaultLayoutSettings = ref([
+    {
+        type: "text",
+        name: "title",
+        text: "Title",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "description",
+        name: "description",
+        text: "Description",
+        value: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "slider",
+        name: "no_of_trips",
+        text: "No of Tours",
+        value: 6,
+        default: 6,
+        classes: "my-4",
+    },
+    {
+        type: "select",
+        name: "trips_filter",
+        text: "Tours Filter",
+        value: "based_on_discount",
+        options: ["based_on_discount", "custom"],
+        trips_id: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "button_label",
+        text: "Button Label",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "text",
+        name: "button_url",
+        text: "Button URL",
+        value: null,
+        classes: "border-b my-4",
+    },
+]);
+const defaultStyleSettings = ref([
+    {
+        type: "selection_option",
+        text: "Button Type",
+        name: "button_type",
+        value: "ghost",
+        options: {
+            filled: {
+                text: "Filled",
+                value: null,
             },
-            "classes": "border-b my-4"
+            ghost: {
+                text: "Ghost",
+                value: null,
+            },
         },
-        {
-            "type": "color_picker",
-            "text": "Background Color",
-            "name": "background_color",
-            "value": null,
-            "default": "#ffffff",
-            "classes": "py-2"
-        },
-        {
-            "type": "color_picker",
-            "text": "Discount Batch",
-            "name": "discount_batch",
-            "value": null,
-            "default": "#ffffff",
-            "classes": "border-b my-4"
-        }
-    ]);
+        classes: "border-b my-4",
+    },
+    {
+        type: "color_picker",
+        text: "Background Color",
+        name: "background_color",
+        value: null,
+        default: "#ffffff",
+        classes: "py-2",
+    },
+    {
+        type: "color_picker",
+        text: "Discount Batch",
+        name: "discount_batch",
+        value: null,
+        default: "#ffffff",
+        classes: "border-b my-4",
+    },
+]);
 
-    const styles = reactive<Style>({
-    "sectionBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc',
-    "batchBackgroundColor": props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C',
-    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled',
-})
+const styles = reactive<Style>({
+    sectionBackgroundColor:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc",
+    batchBackgroundColor:
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C",
+    buttonType:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled",
+});
 
-watch( props, () => {
-        styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
-        styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
-        styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
-    });
+watch(props, () => {
+    styles.sectionBackgroundColor =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc";
+    styles.batchBackgroundColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C";
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
+});
 
-watch( props, () => {
+watch(props, () => {
     showDummyData.value = false;
-    styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
-    styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
-    styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    styles.sectionBackgroundColor =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc";
+    styles.batchBackgroundColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C";
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
     getTripsData();
 });
 
 onMounted(() => {
-    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+    if (
+        JSON.stringify(props.layout_settings) !==
+        JSON.stringify(defaultLayoutSettings.value)
+    ) {
         showDummyData.value = false;
     }
-    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+    if (
+        JSON.stringify(props.style_settings) !==
+        JSON.stringify(defaultStyleSettings.value)
+    ) {
         showDummyData.value = false;
     }
     getTripsData();
 });
 
 const getTripsData = () => {
-    axios.post('/api/v1/trips/trips-page-builder',{layout_settings:props.layout_settings})
+    axios
+        .post("/api/v1/trips/trips-page-builder", {
+            layout_settings: props.layout_settings,
+        })
         .then((response) => {
             tripsData.value = response.data.trips;
             currency.value = response.data.currency;
+            tripsData.value.forEach((trip) => {
+                trip.showMoreDestination = false;
+            });
         })
         .catch((error) => {
             console.log(error);
         });
+};
+function showMoreDestinations(index) {
+    tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;
 }
-
 </script>
 <template>
-   <component :is="'style'">
-        .tour-package-section{
-            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
-            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
-    }
+    <component :is="'style'">
+        .tour-package-section{ --sectionBackgroundColor:
+        {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
+            styles.batchBackgroundColor
+        }}; }
     </component>
-    <div  class="m-[var(--section-spacing)] relative tour-package-section" >
-        <h2 class="text-center text-6xl">{{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}</h2>
-        <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
-        >
-        {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Find and book a great experience" }}
+    <div class="m-[var(--section-spacing)] relative tour-package-section">
+        <h2 class="text-center text-6xl">
+            {{
+                props.layout_settings &&
+                props.layout_settings[0] &&
+                props.layout_settings[0].value
+                    ? props.layout_settings[0].value
+                    : "Our Tour Packages"
+            }}
+        </h2>
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">
+            {{
+                props.layout_settings &&
+                props.layout_settings[1] &&
+                props.layout_settings[1].value
+                    ? props.layout_settings[1].value
+                    : "Find and book a great experience"
+            }}
         </p>
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
-                <div v-for="items in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)" :key="item">
+                <div
+                    v-for="items in props.layout_settings &&
+                    props.layout_settings[2] &&
+                    props.layout_settings[2].value
+                        ? props.layout_settings[2].value
+                        : 6"
+                    :key="item"
+                >
                     <figure>
-                        <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"></div>
+                        <div
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                        ></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
                         <div class="text-base-80 inline-flex items-center">
                             <a class="hover:text-primary-100" href=""
-                            >Solukhumbu</a
+                                >Solukhumbu</a
                             >,
                             <a class="hover:text-primary-100" href="">Nepal</a>
                         </div>
                         <h2 class="text-3xl mt-2">
                             <a class="hover:text-primary-100" href=""
-                            >Everest Base Camp Trek Without Lukla Flight</a
+                                >Everest Base Camp Trek Without Lukla Flight</a
                             >
                         </h2>
                         <div class="mt-6">
@@ -203,13 +278,13 @@ const getTripsData = () => {
                                         class="inline-flex items-center gap-2"
                                     >
                                         <span
-                                        ><svg
-                                            fill="none"
-                                            height="20"
-                                            viewBox="0 0 20 20"
-                                            width="20"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
+                                            ><svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
                                                 <g
                                                     clip-path="url(#clip0_2255_765)"
                                                 >
@@ -299,32 +374,73 @@ const getTripsData = () => {
                             <a
                                 class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
                                 href=""
-                            >View Details</a
+                                >View Details</a
                             >
                         </div>
                     </div>
                 </div>
             </template>
             <template v-else>
-                <div v-for="(trip,index) in tripsData" :key="index">
+                <div v-for="(trip, index) in tripsData" :key="index">
                     <figure>
                         <img
                             :src="trip.default_image"
-                            class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
+                            class="rounded-t-2xl aspect-video object-cover"
+                            alt=""
+                            srcset=""
                             v-if="trip.default_image"
-                            >
-                        <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video" v-else></div>
+                        />
+                        <div
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            v-else
+                        ></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
-                        <div class="text-base-80 inline-flex items-center flex-wrap">
-                            <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                        <div
+                            class="text-base-80 inline-flex items-center flex-wrap"
+                        >
+                            <!-- <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    <a href="">add rest of destinations here</a> -->
+
+                            <a
+                                class="hover:text-primary-100"
+                                href=""
+                                v-for="(
+                                    destination, destinationindex
+                                ) in trip.destinations.slice(0, 3)"
+                                :key="destinationindex"
+                                >{{ destinationindex === 0 ? "" : "," }}
+                                {{ destination }}</a
+                            >
+                            <button
+                                v-if="trip.destinations.length > 3"
+                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                @click="showMoreDestinations(index)"
+                            >
+                                +{{ trip.destinations.slice(3).length }} more
+                            </button>
+                            <span
+                                v-if="
+                                    trip.destinations.length > 3 &&
+                                    trip.showMoreDestination
+                                "
+                            >
+                                <a
+                                    href=""
+                                    v-for="(
+                                        destination, destinationindex
+                                    ) in trip.destinations.slice(3)"
+                                    >{{ destinationindex === 0 ? "" : "," }}
+                                    {{ destination }}</a
+                                >
+                            </span>
                         </div>
                         <h2 class="text-3xl mt-2">
-                            <a class="hover:text-primary-100" href=""
-                            >{{ trip.name }}</a
-                            >
+                            <a class="hover:text-primary-100" href="">{{
+                                trip.name
+                            }}</a>
                         </h2>
                         <div class="mt-6">
                             <ul
@@ -338,13 +454,13 @@ const getTripsData = () => {
                                         class="inline-flex items-center gap-2"
                                     >
                                         <span
-                                        ><svg
-                                            fill="none"
-                                            height="20"
-                                            viewBox="0 0 20 20"
-                                            width="20"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
+                                            ><svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
                                                 <g
                                                     clip-path="url(#clip0_2255_765)"
                                                 >
@@ -369,7 +485,13 @@ const getTripsData = () => {
                                                 </defs>
                                             </svg>
                                         </span>
-                                        {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 1 ? 's' : '' }}
+                                        {{ trip.duration_value_day }}
+                                        {{ trip.duration_type
+                                        }}{{
+                                            trip.duration_value_day > 1
+                                                ? "s"
+                                                : ""
+                                        }}
                                     </span>
                                 </li>
                                 <li
@@ -397,7 +519,11 @@ const getTripsData = () => {
                                             </svg>
                                         </span>
                                         {{ trip.default_price.max_pax }}
-                                        {{ trip.default_price.max_pax > 0 ? 'Peoples' : 'Person' }}</span
+                                        {{
+                                            trip.default_price.max_pax > 0
+                                                ? "Peoples"
+                                                : "Person"
+                                        }}</span
                                     >
                                 </li>
                                 <li
@@ -430,14 +556,28 @@ const getTripsData = () => {
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
-                            <span class="inline-flex items-start flex-wrap gap-2 flex-1">
-                                <del class="text-alert-red" v-if="trip.default_price !== null">{{ currency }} {{ trip.default_price.crossed_price }}</del>
-                                <strong class="text-5xl" v-if="trip.default_price!== null">{{ currency }} {{ trip.default_price.selling_price }}</strong>
+                            <span
+                                class="inline-flex items-start flex-wrap gap-2 flex-1"
+                            >
+                                <del
+                                    class="text-alert-red"
+                                    v-if="trip.default_price !== null"
+                                    >{{ currency }}
+                                    {{ trip.default_price.crossed_price }}</del
+                                >
+                                <strong
+                                    class="text-5xl"
+                                    v-if="trip.default_price !== null"
+                                    >{{ currency }}
+                                    {{
+                                        trip.default_price.selling_price
+                                    }}</strong
+                                >
                             </span>
                             <a
                                 class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
                                 href=""
-                            >View Details</a
+                                >View Details</a
                             >
                         </div>
                     </div>
@@ -446,13 +586,31 @@ const getTripsData = () => {
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                    class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                    :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'"
-                    :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
+                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+                :class="
+                    props.style_settings &&
+                    props.style_settings[0] &&
+                    props.style_settings[0].value &&
+                    props.style_settings[0].value == 'filled'
+                        ? 'text-white bg-gradient-custom'
+                        : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                "
+                :href="
+                    props.layout_settings &&
+                    props.layout_settings[5] &&
+                    props.layout_settings[5].value
+                        ? props.layout_settings[5].value
+                        : '#'
+                "
             >
-                {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:"View All Packages" }}
-            </a
-            >
+                {{
+                    props.layout_settings &&
+                    props.layout_settings[4] &&
+                    props.layout_settings[4].value
+                        ? props.layout_settings[4].value
+                        : "View All Packages"
+                }}
+            </a>
         </div>
     </div>
 </template>

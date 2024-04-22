@@ -141,11 +141,18 @@ const getTripsData = () => {
         .then((response) => {
             tripsData.value = response.data.trips;
             currency.value = response.data.currency;
+            tripsData.value.forEach((trip) => {
+                trip.showMoreDestination = false;
+            });
         })
         .catch((error) => {
             console.log(error);
         });
 }
+    
+    function showMoreDestinations(index) {
+        tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;
+    }
 </script>
 <template>
     <component :is="'style'">
@@ -180,7 +187,7 @@ const getTripsData = () => {
                             <figure class="relative">
                                 <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"></div>
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
                                     after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     "
@@ -329,7 +336,17 @@ const getTripsData = () => {
                             </figure>
                             <div class="px-6 pt-4 pb-8">
                                 <div class="text-base-80 inline-flex items-center flex-wrap">
-                                    <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    <!-- <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    <a href="">add rest of destinations here</a> -->
+
+                                    <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations.slice(0, 3)" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    <button v-if="trip.destinations.length > 3" class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal" @click="showMoreDestinations(index)">
+                                        +{{ trip.destinations.slice(3).length }} more
+                                    </button>
+                                    <span v-if="trip.destinations.length > 3 && trip.showMoreDestination">
+                                        <a href="" v-for="(destination,destinationindex) in trip.destinations.slice(3)">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    </span>
+
                                 </div>
                                 <h2 class="text-xl mt-2">
                                     <a class="hover:text-primary-100" href=""

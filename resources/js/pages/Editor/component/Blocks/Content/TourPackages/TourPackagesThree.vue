@@ -149,10 +149,16 @@ const getTripsData = () => {
         .then((response) => {
             tripsData.value = response.data.trips;
             currency.value = response.data.currency;
+            tripsData.value.forEach((trip) => {
+                trip.showMoreDestination = false;
+            });
         })
         .catch((error) => {
             console.log(error);
         });
+}
+function showMoreDestinations(index) {
+    tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;
 }
 
 </script>
@@ -332,7 +338,13 @@ const getTripsData = () => {
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
                             <div class="text-base-80 inline-flex items-center flex-wrap">
-                                <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations.slice(0, 3)" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    <button v-if="trip.destinations.length > 3" class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal" @click="showMoreDestinations(index)">
+                                        +{{ trip.destinations.slice(3).length }} more
+                                    </button>
+                                    <span v-if="trip.destinations.length > 3 && trip.showMoreDestination">
+                                        <a href="" v-for="(destination,destinationindex) in trip.destinations.slice(3)">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                    </span>
                             </div>
                             <h2 class="text-xl mt-2">
                                 <a class="hover:text-primary-100" href=""
