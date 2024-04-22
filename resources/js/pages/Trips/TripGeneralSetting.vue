@@ -378,6 +378,7 @@ const uploadInGalleryGeneralTrip = () => {
             getGalleryImages();
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
+            galleryDirective.selectedOption = 'library';
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
@@ -637,12 +638,12 @@ function handleTabChange(event) {
 
 const previewImagesGallery = ()=>{
     previewImages();
-    uploadInGallery();
+    uploadInGalleryGeneralTrip();
 }
 
 const dropImagesGallery = ($event)=>{
     imageDrop($event);
-    uploadInGallery();
+    uploadInGalleryGeneralTrip();
 }
 </script>
 

@@ -141,6 +141,7 @@ const uploadInGalleryMap = (): void => {
             getGalleryImages();
             validationError.value.image = [];
             toast.success("Image uploaded successfully");
+            galleryDirective.selectedOption = 'library';
         })
         .catch((error) => {
             validationError.value.image = error.response.data.errors;
