@@ -23,7 +23,7 @@
                         />
                     </a>
                     @else
-                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square">
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full w-full md:aspect-square">
 
                     </div>
                     @endif
