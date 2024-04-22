@@ -826,7 +826,7 @@
                                                             <div class="  flex-1">
                                                                 <p class="text-sm">Price/day</p>
                                                                 <strong class=" ">
-                                                                    @if ($trip->defaultPrice !== null)
+                                                                    @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                         {{ $currency }}
                                                                         {{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif

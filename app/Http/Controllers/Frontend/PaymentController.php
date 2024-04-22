@@ -145,7 +145,6 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-
         return redirect()->to(route('payments.fail', ['account' => $domain]));
     }
 }

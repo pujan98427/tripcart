@@ -243,6 +243,7 @@ const uploadInGalleryItinerary = () => {
             getGalleryImages();
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
+            galleryDirective.selectedOption = 'library';
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
