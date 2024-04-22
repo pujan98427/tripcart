@@ -1012,7 +1012,10 @@
         }
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
-            return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+            if (firstPrice && SecondPrice) {
+                return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+            }
+            return 0;
         }
 
         function clearFilters() {

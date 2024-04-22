@@ -138,7 +138,11 @@ class TripResource extends JsonResource
                 ]);
             }
         }
-        $galleries = $trip_gallery->merge($itinerary_gallery);
+        if (count($trip_gallery)) {
+            $galleries = $trip_gallery->merge($itinerary_gallery);
+        }else{
+            $galleries = $itinerary_gallery;
+        }
         return $galleries->unique();
     }
 }
