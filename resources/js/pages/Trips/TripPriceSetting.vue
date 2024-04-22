@@ -140,7 +140,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function savePricing(): void {
+const saveChangedData = () => {
+    savePricing(false);
+}
+
+function savePricing(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -151,7 +155,9 @@ function savePricing(): void {
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
+            if(showToast){
+                toast.success(response.data.message);
+            }
             emits("saved", "DateSetting");
         })
         .catch((error: AxiosError) => {
@@ -260,7 +266,7 @@ function errorMessage(
 
 <template>
     <div>
-        <the-section-header>{{ t("title") }}</the-section-header>
+        <the-section-header @saveChangedData="saveChangedData">{{ t("title") }}</the-section-header>
         <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->

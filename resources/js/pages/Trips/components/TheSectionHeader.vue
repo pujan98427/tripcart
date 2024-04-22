@@ -43,6 +43,7 @@ function savedAsPublished(): void {
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
+            emits('saveChangedData');
             toast.success('Trip published successfully');
             useTrip.generalTrip.is_active = 1;
         })
@@ -55,6 +56,7 @@ function savedAsDraft(): void {
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
+            emits('saveChangedData');
             toast.success('Trip saved as draft');
             useTrip.generalTrip.is_active = 0;
             route.push({
@@ -75,7 +77,11 @@ function closeSeoModal() {
     tripSeo.value = false;
 }
 
-const emits = defineEmits(['toggleImageModalGeneral', 'updateSelectedImages', 'removeSeoSelectedImage']);
+const emits = defineEmits(['toggleImageModalGeneral', 'updateSelectedImages', 'removeSeoSelectedImage', 'saveChangedData']);
+
+const saveChangedData = () => {
+    emits('saveChangedData');
+}
 
 const toggleImageModalGeneral = (socialType: string) => {
     emits('toggleImageModalGeneral', socialType);
@@ -106,11 +112,11 @@ const removeSeoSelectedImage = (socialType = null) => {
             </button>
             {{ useTrip.name }}
             <ButtonOutlinePrimary :disabled="!useTrip.isTripSaved" classes="py-[6px] px-6"
-                                  @button-clicked="savedAsDraft">
+                                  @button-clicked="savedAsDraft" @saveChangedData="saveChangedData">
                 Draft
             </ButtonOutlinePrimary>
 
-            <Button :disabled="!useTrip.isTripSaved" classes="py-[6px] px-6" @button-clicked="savedAsPublished">
+            <Button :disabled="!useTrip.isTripSaved" classes="py-[6px] px-6" @button-clicked="savedAsPublished" @saveChangedData="saveChangedData">
                 {{ useTrip.generalTrip.is_active == 1 ? 'Save' : 'Publish' }}
             </Button>
             <span class="text-base-50 border-l border-base-30 pl-4">

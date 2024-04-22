@@ -147,10 +147,14 @@ function createDate(date: string): void {
     localDate.value = '';
 }
 
+const saveChangedData = () => {
+    saveDate(false);
+}
+
 /**
  * Store date
  */
-function saveDate(): void {
+function saveDate(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
         return;
@@ -164,7 +168,9 @@ function saveDate(): void {
         })
         .then((response: AxiosResponse) => {
             datesError.value = {};
-            toast.success('Saved successfully');
+            if(showToast){
+                toast.success('Saved successfully');
+            }
             emits('saved', 'ExtraService');
         })
         .catch((error: AxiosError) => {
@@ -495,7 +501,7 @@ function priceChange(
 <template>
     <div class="">
         <div class="">
-            <the-section-header>Departure Dates</the-section-header>
+            <the-section-header @saveChangedData="saveChangedData">Departure Dates</the-section-header>
             <div class="border-b border-base-20 my-4"></div>
             <div class="space-y-6">
                 <!-- field -->

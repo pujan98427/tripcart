@@ -24,7 +24,12 @@ function saveOthers(): void {
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
-const updateOtherInfo = () => {
+
+const saveChangedData = () => {
+    updateOtherInfo(false);
+}
+
+const updateOtherInfo = (showToast = true) => {
     if (!tripStore.isTripSaved) {
         toast.warning('Please save the tour first');
         return;
@@ -41,7 +46,9 @@ const updateOtherInfo = () => {
             tripStore.setInitialTripSaved();
             tripStore.markTripAsSaved();
 
-            toast.success('Saved successfully');
+            if(showToast){
+                toast.success('Saved successfully');
+            }
             saveOthers();
         })
         .catch((error: AxiosError) => {
@@ -51,7 +58,7 @@ const updateOtherInfo = () => {
 </script>
 <template>
     <div>
-        <the-section-header>Others</the-section-header>
+        <the-section-header @saveChangedData="saveChangedData">Others</the-section-header>
         <div class="border-b border-base-30 mt-4 mb-6"></div>
 
             <Editor

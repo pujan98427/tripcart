@@ -60,7 +60,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function save(): void {
+const saveChangedData = () => {
+    save(false);
+}
+
+function save(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -69,7 +73,9 @@ function save(): void {
     useTrip
         .saveInfo()
         .then((response) => {
-            toast.success("Infos saved successfully");
+            if(showToast){
+                toast.success("Infos saved successfully");
+            }
             emits("saved", "TripMapSetting");
         })
         .catch((error) => {
@@ -140,7 +146,7 @@ const globalInfos = ref([
     <div class="">
         <div class=" ">
             <div class=" ">
-                <the-section-header>Tour Info</the-section-header>
+                <the-section-header @saveChangedData="saveChangedData">Tour Info</the-section-header>
                 <div class="border-b border-base-20 my-4"></div>
             </div>
             <div

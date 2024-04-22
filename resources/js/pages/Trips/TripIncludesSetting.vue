@@ -38,7 +38,11 @@ const emits = defineEmits<{
     (event: 'saved', menu: string);
 }>();
 
-const createIncludeExcludes = (): void => {
+const saveChangedData = () => {
+    createIncludeExcludes(false);
+}
+
+const createIncludeExcludes = (showToast = true): void => {
     /*if (!tripStore.isTripSaved) {
       toast.warning('Please save the tour first');
       return;
@@ -53,7 +57,9 @@ const createIncludeExcludes = (): void => {
         })
         .then((response: AxiosResponse) => {
             emits('saved', 'PriceSetting');
-            toast.success('Saved successfully');
+            if(showToast){
+                toast.success('Saved successfully');
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -85,7 +91,7 @@ onMounted(() => {
         <div class="  ">
             <form @submit.prevent="createIncludeExcludes">
                 <div>
-                    <the-section-header>Includes & Excludes</the-section-header>
+                    <the-section-header @saveChangedData="saveChangedData">Includes & Excludes</the-section-header>
                     <div class="border-b border-base-20 mt-4 mb-6"></div>
                 </div>
                 <div class="space-y-6">

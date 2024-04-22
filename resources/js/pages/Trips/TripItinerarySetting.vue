@@ -189,7 +189,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveItineraries = (): void => {
+const saveChangedData = () => {
+    saveItineraries(false);
+}
+
+const saveItineraries = (showToast = true): void => {
     axios
         .post(`/api/v1/trip/${tripSlug}/update-itinerary-title`, {
             itinerary_title: generalTrip.value.itinerary_title,
@@ -201,7 +205,9 @@ const saveItineraries = (): void => {
                     itineraries: itinerariesList.value,
                 })
                 .then((response: AxiosResponse) => {
-                    toast.success("Saved successfully");
+                    if(showToast){
+                        toast.success("Saved successfully");
+                    }
                     emits("saved", "IncludesSetting");
                 })
                 .catch((error: AxiosError) => {
@@ -375,7 +381,7 @@ const dropImagesGallery = ($event)=>{
     <div class="">
         <form @submit.prevent="saveItineraries">
             <div>
-                <the-section-header>Itinerary</the-section-header>
+                <the-section-header @saveChangedData="saveChangedData">Itinerary</the-section-header>
                 <ValidationError
                     :errors="validationTitleErrors.itinerary_title"
                 />

@@ -63,7 +63,11 @@ onMounted(() => {
     getGalleryImages();
 });
 
-const createMapSetting = (): void => {
+const saveChangedData = () => {
+    createMapSetting(false);
+}
+
+const createMapSetting = (showToast = true): void => {
     //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
 
     const form = new FormData();
@@ -87,7 +91,9 @@ const createMapSetting = (): void => {
         headers: { "Content-Type": "multipart/form-data" },
     })
         .then((response: AxiosResponse) => {
-            toast.success("Saved successfully");
+            if(showToast){
+                toast.success("Saved successfully");
+            }
             emits("saved", "TripFaqSetting");
         })
         .catch((error: AxiosError) => {
@@ -277,7 +283,7 @@ const dropImagesGallery = ($event)=>{
         <form @submit.prevent="createMapSetting">
             <div class="">
                 <div class=" ">
-                    <the-section-header>Map</the-section-header>
+                    <the-section-header @saveChangedData="saveChangedData">Map</the-section-header>
                     <div class="border-b border-base-20 my-4"></div>
                 </div>
                 <div class="space-y-6">

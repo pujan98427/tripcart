@@ -283,7 +283,11 @@ const resetValidationErrors = () => {
     };
 };
 
-const updateTrip = (): void => {
+const saveChangedData = () => {
+    updateTrip(false);
+}
+
+const updateTrip = (showToast = true): void => {
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -326,7 +330,9 @@ const updateTrip = (): void => {
             tripStore.setInitialTripSaved();
             tripStore.markTripAsSaved();
             resetValidationErrors();
-            toast.success(message);
+            if(showToast){
+                toast.success(message);
+            }
             emits("saved", "ItinerarySetting");
         })
         .catch((error: AxiosError) => {
@@ -658,6 +664,7 @@ const dropImagesGallery = ($event)=>{
                 @removeSeoSelectedImage="removeSeoSelectedImage"
                 @toggleImageModalGeneral="toggleImageModalGeneral"
                 @updateSelectedImages="updateSelectedImages"
+                @saveChangedData="saveChangedData"
             >
                 General
             </the-section-header>

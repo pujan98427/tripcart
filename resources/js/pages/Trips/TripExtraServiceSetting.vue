@@ -325,7 +325,11 @@ const updateExtraService = () => {
  *  Add Extra Service in Trip
  */
 
-const createTripExtraService = () => {
+const saveChangedData = () => {
+    createTripExtraService(false);
+}
+
+const createTripExtraService = (showToast = true) => {
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
             toast.warning('Please, save trip first');
@@ -340,7 +344,9 @@ const createTripExtraService = () => {
                 }/${selectExtraServices.value.map((data) => data.slug)}`,
             )
             .then((response: AxiosResponse) => {
-                toast.success('Created Successfully');
+                if(showToast){
+                    toast.success('Created Successfully');
+                }
                 emits('saved', 'TripInfoSetting');
             })
             .catch((error: AxiosError) => {
@@ -385,7 +391,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 </script>
 <template>
     <div>
-        <the-section-header>Add-ons</the-section-header>
+        <the-section-header @saveChangedData="saveChangedData">Add-ons</the-section-header>
         <div class="border-b border-base-20 my-4"></div>
 
         <form @submit.prevent="createTripExtraService">

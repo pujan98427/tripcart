@@ -314,7 +314,7 @@ const snakeToTitle = (option) =>
                                     </label>
                                 </span>
                             </div>
-                          
+
                             <div class="space-y-6 mt-6" v-if="block.value=='image'">
                                 <div class="" >
                                     <span class="text-sm inline-block">
@@ -340,7 +340,7 @@ const snakeToTitle = (option) =>
                                     <label class="text-sm">Overlay opacity</label>
                                     <div class="flex-1 flex gap-4 items-center mt-2.5">
                                         <Slider id="title-size" v-model="spacing" :tooltips="false"></Slider>
-    
+
                                         <div
                                             class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                             contenteditable="true" v-numeric-only
@@ -472,7 +472,7 @@ const snakeToTitle = (option) =>
                                     @input="updateAgeRange( $event.target.textContent  > 12 ? 12 : $event.target.textContent)">
                                     {{ block.value }}
                                 </div>
-                               
+
                             </div>
                         </div>
                         <div class="mt-6" v-if="block.type=='repeater'">

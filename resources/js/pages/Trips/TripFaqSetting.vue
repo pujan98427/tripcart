@@ -69,7 +69,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function save(canEmit = true): void {
+const saveChangedData = () => {
+    save(true, false);
+}
+
+function save(canEmit = true, showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -78,10 +82,12 @@ function save(canEmit = true): void {
     useTrip
         .saveFaq()
         .then((response) => {
-            if (canEmit) {
-                toast.success(response.data.message);
-            } else {
-                toast.success("Faqs arranged successfully");
+            if(showToast){
+                if (canEmit) {
+                    toast.success(response.data.message);
+                } else {
+                    toast.success("Faqs arranged successfully");
+                }
             }
             faqError.value = [];
             if (canEmit) {
@@ -157,7 +163,7 @@ function deleteFaq(index: number | string): void {
 </script>
 <template>
     <div>
-        <the-section-header>{{ t("title") }}</the-section-header>
+        <the-section-header @saveChangedData="saveChangedData">{{ t("title") }}</the-section-header>
         <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
