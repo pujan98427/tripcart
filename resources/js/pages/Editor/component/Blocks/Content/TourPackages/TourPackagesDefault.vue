@@ -1,143 +1,177 @@
 <script lang="ts" setup>
-import axios from 'axios';
-import { onMounted, reactive, ref, watch } from 'vue';
+import axios from "axios";
+import { onMounted, reactive, ref, watch } from "vue";
 
 const showDummyData = ref(true);
-const defaultLayoutSettings =ref(
-    [
-        {
-            "type": "text",
-            "name": "title",
-            "text": "Title",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "description",
-            "name": "description",
-            "text": "Description",
-            "value": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "slider",
-            "name": "no_of_trips",
-            "text": "No of Tours",
-            "value": 6,
-            "default": 6,
-            "classes": "my-4"
-        },
-        {
-            "type": "select",
-            "name": "trips_filter",
-            "text": "Tours Filter",
-            "value": "based_on_discount",
-            "options": [
-            "based_on_discount",
-            "custom"
-            ],
-            "trips_id": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "text",
-            "name": "button_label",
-            "text": "Button Label",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "text",
-            "name": "button_url",
-            "text": "Button URL",
-            "value": null,
-            "classes": "border-b my-4"
-        }
-    ]);
-const defaultStyleSettings = ref(
-    [
-        {
-            "type": "selection_option",
-            "text": "Button Type",
-            "name": "button_type",
-            "value": "ghost",
-            "options": {
-            "filled": {
-                "text": "Filled",
-                "value": null
+const defaultLayoutSettings = ref([
+    {
+        type: "text",
+        name: "title",
+        text: "Title",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "description",
+        name: "description",
+        text: "Description",
+        value: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "slider",
+        name: "no_of_trips",
+        text: "No of Tours",
+        value: 6,
+        default: 6,
+        classes: "my-4",
+    },
+    {
+        type: "select",
+        name: "trips_filter",
+        text: "Tours Filter",
+        value: "based_on_discount",
+        options: ["based_on_discount", "custom"],
+        trips_id: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "button_label",
+        text: "Button Label",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "text",
+        name: "button_url",
+        text: "Button URL",
+        value: null,
+        classes: "border-b my-4",
+    },
+]);
+const defaultStyleSettings = ref([
+    {
+        type: "selection_option",
+        text: "Button Type",
+        name: "button_type",
+        value: "ghost",
+        options: {
+            filled: {
+                text: "Filled",
+                value: null,
             },
-            "ghost": {
-                "text": "Ghost",
-                "value": null
-            }
+            ghost: {
+                text: "Ghost",
+                value: null,
             },
-            "classes": "border-b my-4"
         },
-        {
-            "type": "color_picker",
-            "text": "Background Color",
-            "name": "background_color",
-            "value": null,
-            "default": "#ffffff",
-            "classes": "py-2"
-        },
-        {
-            "type": "color_picker",
-            "text": "Discount Batch",
-            "name": "discount_batch",
-            "value": null,
-            "default": "#ffffff",
-            "classes": "border-b my-4"
-        }
-    ]);
+        classes: "border-b my-4",
+    },
+    {
+        type: "color_picker",
+        text: "Background Color",
+        name: "background_color",
+        value: "#F2F7FC",
+        default: "#F2F7FC",
+        classes: "py-2",
+    },
+    {
+        type: "color_picker",
+        text: "Discount Batch",
+        name: "discount_batch",
+        value: "#FF754C",
+        default: "#FF754C",
+        classes: "border-b my-4",
+    },
+]);
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
-    layout_settings:Object;
-    style_settings:Object;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Style{
-    "sectionBackgroundColor": string;
-    "batchBackgroundColor": string;
-    "buttonType": string;
+interface Style {
+    sectionBackgroundColor: string;
+    batchBackgroundColor: string;
+    buttonType: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
     userBlockId: null,
-    layout_settings:null,
-    style_settings:null
+    layout_settings: null,
+    style_settings: null,
 });
 const tripsData = ref([]);
 const currency = ref(null);
 const styles = reactive<Style>({
-    "sectionBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc',
-    "batchBackgroundColor": props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C',
-    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled',
-})
+    sectionBackgroundColor:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc",
+    batchBackgroundColor:
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C",
+    buttonType:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled",
+});
 
-watch( props, () => {
-        showDummyData.value = false;
-        styles.sectionBackgroundColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc';
-        styles.batchBackgroundColor = props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'#FF754C';
-        styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
-        getTripsData();
-    });
+watch(props, () => {
+    showDummyData.value = false;
+    styles.sectionBackgroundColor =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc";
+    styles.batchBackgroundColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C";
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
+    getTripsData();
+});
 
 onMounted(() => {
-    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+    if (
+        JSON.stringify(props.layout_settings) !==
+        JSON.stringify(defaultLayoutSettings.value)
+    ) {
         showDummyData.value = false;
     }
-    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+    if (
+        JSON.stringify(props.style_settings) !==
+        JSON.stringify(defaultStyleSettings.value)
+    ) {
         showDummyData.value = false;
     }
     getTripsData();
 });
 
 const getTripsData = () => {
-    axios.post('/api/v1/trips/trips-page-builder',{layout_settings:props.layout_settings})
+    axios
+        .post("/api/v1/trips/trips-page-builder", {
+            layout_settings: props.layout_settings,
+        })
         .then((response) => {
             tripsData.value = response.data.trips;
             currency.value = response.data.currency;
@@ -148,49 +182,63 @@ const getTripsData = () => {
         .catch((error) => {
             console.log(error);
         });
+};
+
+function showMoreDestinations(index) {
+    tripsData.value[index].showMoreDestination =
+        !tripsData.value[index].showMoreDestination;
 }
-    
-    function showMoreDestinations(index) {
-        tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;
-    }
 </script>
 <template>
     <component :is="'style'">
-        .tour-package-section{
-            --sectionBackgroundColor: {{ styles.sectionBackgroundColor }};
-            --batchBackgroundColor:{{ styles.batchBackgroundColor }};
-    }
+        .tour-package-section{ --sectionBackgroundColor:
+        {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
+            styles.batchBackgroundColor
+        }}; }
     </component>
-     <div  class="m-[var(--section-spacing)] relative tour-package-section">
+    <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
-            <div
-                class=" "
-            >
+            <div class=" ">
                 <h2 class="text-center text-6xl">
-                    {{ props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value?props.layout_settings[0].value:"Our Tour Packages" }}
+                    {{
+                        props.layout_settings &&
+                        props.layout_settings[0] &&
+                        props.layout_settings[0].value
+                            ? props.layout_settings[0].value
+                            : "Our Tour Packages"
+                    }}
                 </h2>
                 <p
                     class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
                 >
-                    {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Keep calm and travel" }}
+                    {{
+                        props.layout_settings &&
+                        props.layout_settings[1] &&
+                        props.layout_settings[1].value
+                            ? props.layout_settings[1].value
+                            : "Keep calm and travel"
+                    }}
                 </p>
-                    <div
-                        class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
-                    >
+                <div
+                    class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
+                >
                     <template v-if="showDummyData">
                         <div
-                            v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
+                            v-for="item in props.layout_settings &&
+                            props.layout_settings[2] &&
+                            props.layout_settings[2].value
+                                ? props.layout_settings[2].value
+                                : 6"
                             class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                         >
                             <figure class="relative">
-                                <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"></div>
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
-                                    after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
-                                    before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
-                                    "
+                                    class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                ></div>
+                                <div
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]"
                                 >
                                     <span
                                         class="bg-[var(--batchBackgroundColor)] text-center absolute text-xs font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-2.5 py-1.5"
@@ -199,14 +247,20 @@ const getTripsData = () => {
                                 </div>
                             </figure>
                             <div class="px-6 pt-4 pb-8">
-                                <div class="text-base-80 inline-flex items-center">
-                                    <a class="hover:text-primary-100" href="">Solukhumbu</a
+                                <div
+                                    class="text-base-80 inline-flex items-center"
+                                >
+                                    <a class="hover:text-primary-100" href=""
+                                        >Solukhumbu</a
                                     >,
-                                    <a class="hover:text-primary-100" href="">Nepal</a>
+                                    <a class="hover:text-primary-100" href=""
+                                        >Nepal</a
+                                    >
                                 </div>
                                 <h2 class="text-xl mt-2">
                                     <a class="hover:text-primary-100" href=""
-                                        >Everest Base Camp Trek Without Lukla Flight</a
+                                        >Everest Base Camp Trek Without Lukla
+                                        Flight</a
                                     >
                                 </h2>
                                 <div class="border-t border-base-20 my-4"></div>
@@ -214,8 +268,12 @@ const getTripsData = () => {
                                     <ul
                                         class="flex items-center gap-4 flex-wrap justify-between"
                                     >
-                                        <li class="inline-flex items-center flex-nowrap">
-                                            <span class="inline-flex items-center gap-2">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-2"
+                                            >
                                                 <span>
                                                     <svg
                                                         fill="none"
@@ -233,16 +291,20 @@ const getTripsData = () => {
                                                     </svg>
                                                 </span>
                                                 <span>
-                                                    <del class="text-alert-red block"
+                                                    <del
+                                                        class="text-alert-red block"
                                                         >$499</del
                                                     >
-                                                    <strong class="text-2xl block"
+                                                    <strong
+                                                        class="text-2xl block"
                                                         >$339</strong
                                                     >
                                                 </span>
                                             </span>
                                         </li>
-                                        <li class="inline-flex items-center flex-nowrap">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                        >
                                             <span
                                                 class="inline-flex items-center gap-2 text-lg"
                                             >
@@ -272,7 +334,9 @@ const getTripsData = () => {
                                                 </span>
                                             </span>
                                         </li>
-                                        <li class="inline-flex items-center flex-nowrap">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                        >
                                             <span
                                                 class="inline-flex items-center gap-2 text-lg"
                                             >
@@ -309,7 +373,8 @@ const getTripsData = () => {
                     </template>
                     <template v-else>
                         <div
-                            v-for="(trip,index) in tripsData" :key="index"
+                            v-for="(trip, index) in tripsData"
+                            :key="index"
                             class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                         >
                             <figure class="relative">
@@ -320,46 +385,107 @@ const getTripsData = () => {
                                     srcset=""
                                     v-if="trip.default_image"
                                 />
-                                <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video" v-else></div>
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px]  after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px]
-                                    after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
-                                    before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
+                                    class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                    v-else
+                                ></div>
+                                <div
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-5px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]"
+                                    v-if="
+                                        trip.default_price &&
+                                        trip.default_price.crossed_price &&
+                                        trip.default_price.selling_price
                                     "
-                                    v-if="trip.default_price && trip.default_price.crossed_price && trip.default_price.selling_price"
                                 >
                                     <span
                                         class="bg-[var(--batchBackgroundColor)] text-center absolute text-xs font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-2.5 py-1.5"
-                                        >{{ Math.ceil((trip.default_price.crossed_price - trip.default_price.selling_price)*100 /trip.default_price.crossed_price)}}% OFF</span
+                                        >{{
+                                            Math.ceil(
+                                                ((trip.default_price
+                                                    .crossed_price -
+                                                    trip.default_price
+                                                        .selling_price) *
+                                                    100) /
+                                                    trip.default_price
+                                                        .crossed_price,
+                                            )
+                                        }}% OFF</span
                                     >
                                 </div>
                             </figure>
                             <div class="px-6 pt-4 pb-8">
-                                <div class="text-base-80 inline-flex items-center flex-wrap">
-                                    <!-- <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    <a href="">add rest of destinations here</a> -->
-
-                                    <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations.slice(0, 3)" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    <button v-if="trip.destinations.length > 3" class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal" @click="showMoreDestinations(index)">
-                                        +{{ trip.destinations.slice(3).length }} more
+                                <div
+                                    class="text-base-80 inline-flex items-center flex-wrap"
+                                >
+                                    <a
+                                        class="hover:text-primary-100"
+                                        href=""
+                                        v-for="(
+                                            destination, destinationindex
+                                        ) in trip.destinations.slice(0, 3)"
+                                        :key="destinationindex"
+                                        >{{
+                                            destinationindex === 0 ? "" : ","
+                                        }}
+                                        {{ destination }}</a
+                                    >
+                                    <button
+                                        v-if="trip.destinations.length > 3"
+                                        class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                        @click="showMoreDestinations(index)"
+                                    >
+                                        +{{
+                                            trip.destinations.slice(3).length
+                                        }}
+                                        more
                                     </button>
-                                    <span v-if="trip.destinations.length > 3 && trip.showMoreDestination">
-                                        <a href="" v-for="(destination,destinationindex) in trip.destinations.slice(3)">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    </span>
-
+                                    <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                    >
+                                        <span
+                                            v-if="
+                                                trip.destinations.length > 3 &&
+                                                trip.showMoreDestination
+                                            "
+                                        >
+                                            <a
+                                                href=""
+                                                v-for="(
+                                                    destination,
+                                                    destinationindex
+                                                ) in trip.destinations.slice(3)"
+                                                >{{
+                                                    destinationindex === 0
+                                                        ? ""
+                                                        : ","
+                                                }}
+                                                {{ destination }}</a
+                                            >
+                                        </span>
+                                    </transition>
                                 </div>
                                 <h2 class="text-xl mt-2">
-                                    <a class="hover:text-primary-100" href=""
-                                        >{{ trip.name }}</a
-                                    >
+                                    <a class="hover:text-primary-100" href="">{{
+                                        trip.name
+                                    }}</a>
                                 </h2>
                                 <div class="border-t border-base-20 my-4"></div>
                                 <div class="">
                                     <ul
                                         class="flex items-center gap-4 flex-wrap justify-between"
                                     >
-                                        <li class="inline-flex items-center flex-nowrap" v-if="trip.default_price">
-                                            <span class="inline-flex items-center gap-2">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                            v-if="trip.default_price"
+                                        >
+                                            <span
+                                                class="inline-flex items-center gap-2"
+                                            >
                                                 <span>
                                                     <svg
                                                         fill="none"
@@ -377,18 +503,37 @@ const getTripsData = () => {
                                                     </svg>
                                                 </span>
                                                 <span>
-                                                    <del class="text-alert-red block"
-                                                        v-if="trip.default_price!== null"
-                                                        >{{ currency }} {{ trip.default_price.crossed_price }}</del
+                                                    <del
+                                                        class="text-alert-red block"
+                                                        v-if="
+                                                            trip.default_price !==
+                                                            null
+                                                        "
+                                                        >{{ currency }}
+                                                        {{
+                                                            trip.default_price
+                                                                .crossed_price
+                                                        }}</del
                                                     >
-                                                    <strong class="text-2xl block"
-                                                        v-if="trip.default_price!== null"
-                                                        >{{ currency }} {{ trip.default_price.selling_price }}</strong
+                                                    <strong
+                                                        class="text-2xl block"
+                                                        v-if="
+                                                            trip.default_price !==
+                                                            null
+                                                        "
+                                                        >{{ currency }}
+                                                        {{
+                                                            trip.default_price
+                                                                .selling_price
+                                                        }}</strong
                                                     >
                                                 </span>
                                             </span>
                                         </li>
-                                        <li class="inline-flex items-center flex-nowrap" v-if="trip.duration_value_day">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                            v-if="trip.duration_value_day"
+                                        >
                                             <span
                                                 class="inline-flex items-center gap-2 text-lg"
                                             >
@@ -414,11 +559,23 @@ const getTripsData = () => {
                                                     >
                                                         Duration
                                                     </span>
-                                                    {{ trip.duration_value_day }} {{ trip.duration_type }}{{ trip.duration_value_day > 1 ? 's' : '' }}
+                                                    {{
+                                                        trip.duration_value_day
+                                                    }}
+                                                    {{ trip.duration_type
+                                                    }}{{
+                                                        trip.duration_value_day >
+                                                        1
+                                                            ? "s"
+                                                            : ""
+                                                    }}
                                                 </span>
                                             </span>
                                         </li>
-                                        <li class="inline-flex items-center flex-nowrap" v-if="trip.difficulty_level">
+                                        <li
+                                            class="inline-flex items-center flex-nowrap"
+                                            v-if="trip.difficulty_level"
+                                        >
                                             <span
                                                 class="inline-flex items-center gap-2 text-lg"
                                             >
@@ -444,7 +601,10 @@ const getTripsData = () => {
                                                     >
                                                         Grade
                                                     </span>
-                                                    {{ trip.difficulty_level.title }}
+                                                    {{
+                                                        trip.difficulty_level
+                                                            .title
+                                                    }}
                                                 </span>
                                             </span>
                                         </li>
@@ -458,12 +618,30 @@ const getTripsData = () => {
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
                     class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                    :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'"
-                    :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
+                    :class="
+                        props.style_settings &&
+                        props.style_settings[0] &&
+                        props.style_settings[0].value &&
+                        props.style_settings[0].value == 'filled'
+                            ? 'text-white bg-gradient-custom'
+                            : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                    "
+                    :href="
+                        props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value
+                            ? props.layout_settings[5].value
+                            : '#'
+                    "
                 >
-                    {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:"View All Packages" }}
-                </a
-                >
+                    {{
+                        props.layout_settings &&
+                        props.layout_settings[4] &&
+                        props.layout_settings[4].value
+                            ? props.layout_settings[4].value
+                            : "View All Packages"
+                    }}
+                </a>
             </div>
         </div>
     </div>

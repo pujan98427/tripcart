@@ -89,22 +89,21 @@ const defaultStyleSettings = ref([
                 value: null,
             },
         },
-        classes: "border-b my-4",
     },
     {
         type: "color_picker",
         text: "Background Color",
         name: "background_color",
-        value: null,
-        default: "#ffffff",
+        value: "#F2F7FC",
+        default: "#F2F7FC",
         classes: "py-2",
     },
     {
         type: "color_picker",
         text: "Discount Batch",
         name: "discount_batch",
-        value: null,
-        default: "#ffffff",
+        value: "#FF754C",
+        default: "#FF754C",
         classes: "border-b my-4",
     },
 ]);
@@ -207,7 +206,8 @@ const getTripsData = () => {
         });
 };
 function showMoreDestinations(index) {
-    tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;
+    tripsData.value[index].showMoreDestination =
+        !tripsData.value[index].showMoreDestination;
 }
 </script>
 <template>
@@ -421,21 +421,32 @@ function showMoreDestinations(index) {
                             >
                                 +{{ trip.destinations.slice(3).length }} more
                             </button>
-                            <span
-                                v-if="
-                                    trip.destinations.length > 3 &&
-                                    trip.showMoreDestination
-                                "
+                            <transition
+                                enter-active-class="transition ease-out duration-100"
+                                enter-from-class="transform opacity-0 scale-95"
+                                enter-to-class="transform opacity-100 scale-100"
+                                leave-active-class="transition ease-in duration-75"
+                                leave-from-class="transform opacity-100 scale-100"
+                                leave-to-class="transform opacity-0 scale-95"
                             >
-                                <a
-                                    href=""
-                                    v-for="(
-                                        destination, destinationindex
-                                    ) in trip.destinations.slice(3)"
-                                    >{{ destinationindex === 0 ? "" : "," }}
-                                    {{ destination }}</a
+                                <span
+                                    v-if="
+                                        trip.destinations.length > 3 &&
+                                        trip.showMoreDestination
+                                    "
                                 >
-                            </span>
+                                    <a
+                                        href=""
+                                        v-for="(
+                                            destination, destinationindex
+                                        ) in trip.destinations.slice(3)"
+                                        >{{
+                                            destinationindex === 0 ? "" : ","
+                                        }}
+                                        {{ destination }}</a
+                                    >
+                                </span>
+                            </transition>
                         </div>
                         <h2 class="text-3xl mt-2">
                             <a class="hover:text-primary-100" href="">{{

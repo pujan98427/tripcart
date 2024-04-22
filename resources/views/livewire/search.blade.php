@@ -826,7 +826,7 @@
                                                             <div class="  flex-1">
                                                                 <p class="text-sm">Price/day</p>
                                                                 <strong class=" ">
-                                                                    @if ($trip->defaultPrice !== null)
+                                                                    @if ($trip->defaultPrice !== null && $trip->duration_value_day)
                                                                         {{ $currency }}
                                                                         {{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
@@ -1012,7 +1012,10 @@
         }
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
-            return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+            if (firstPrice && SecondPrice) {
+                return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+            }
+            return 0;
         }
 
         function clearFilters() {

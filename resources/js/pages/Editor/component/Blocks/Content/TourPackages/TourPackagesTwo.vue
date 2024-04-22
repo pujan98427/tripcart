@@ -101,16 +101,16 @@ const defaultStyleSettings = ref(
             "type": "color_picker",
             "text": "Background Color",
             "name": "background_color",
-            "value": null,
-            "default": "#ffffff",
+            "value": "#F2F7FC",
+            "default": "#F2F7FC",
             "classes": "py-2"
         },
         {
             "type": "color_picker",
             "text": "Discount Batch",
             "name": "discount_batch",
-            "value": null,
-            "default": "#ffffff",
+            "value": "#FF754C",
+            "default": "#FF754C",
             "classes": "border-b my-4"
         }
     ]);
@@ -341,9 +341,35 @@ function showMoreDestinations(index) {
                                     <button v-if="trip.destinations.length > 3" class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal" @click="showMoreDestinations(index)">
                                         +{{ trip.destinations.slice(3).length }} more
                                     </button>
-                                    <span v-if="trip.destinations.length > 3 && trip.showMoreDestination">
-                                        <a href="" v-for="(destination,destinationindex) in trip.destinations.slice(3)">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    </span>
+                                    <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                    >
+                                        <span
+                                            v-if="
+                                                trip.destinations.length > 3 &&
+                                                trip.showMoreDestination
+                                            "
+                                        >
+                                            <a
+                                                href=""
+                                                v-for="(
+                                                    destination,
+                                                    destinationindex
+                                                ) in trip.destinations.slice(3)"
+                                                >{{
+                                                    destinationindex === 0
+                                                        ? ""
+                                                        : ","
+                                                }}
+                                                {{ destination }}</a
+                                            >
+                                        </span>
+                                    </transition>
 
                                 </div>
                             <h2 class="text-xl mt-2">
