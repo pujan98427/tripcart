@@ -77,16 +77,16 @@ const defaultStyleSettings = ref(
             "type": "color_picker",
             "text": "Background Color",
             "name": "background_color",
-            "value": null,
-            "default": "#ffffff",
+            "value": "#F2F7FC",
+            "default": "#F2F7FC",
             "classes": "py-2"
         },
         {
             "type": "color_picker",
             "text": "Discount Batch",
             "name": "discount_batch",
-            "value": null,
-            "default": "#ffffff",
+            "value": "#FF754C",
+            "default": "#FF754C",
             "classes": "border-b my-4"
         }
     ]);
