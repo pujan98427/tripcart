@@ -8,6 +8,7 @@ import NavigationSvg from "@/svgs/NavigationSvg.vue";
 import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
+import BuilderSvg from "@/svgs/BuilderSvg.vue";
 import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import SiteSettingsSvg from "@/svgs/SiteSettingsSvg.vue";
@@ -124,8 +125,8 @@ const model = shallowRef([
                 icon: AppearanceSvg,
             },
             {
-                label: "Editor",
-                icon: AppearanceSvg,
+                label: "Website Builder",
+                icon: BuilderSvg,
                 to: "/editor",
             },
             {
