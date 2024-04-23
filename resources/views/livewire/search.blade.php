@@ -658,105 +658,110 @@
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full z-[1]">
-                                                    <div
-                                                        id="carouselExampleCaptions{{$trip->id}}"
-                                                        class="relative "
-                                                        data-te-carousel-init
-                                                        data-te-ride="carousel">
+                                                    @if ($trip->galleries->count() >1)
+                                                        <div
+                                                            id="carouselExampleCaptions{{$trip->id}}"
+                                                            class="relative "
+                                                            data-te-carousel-init
+                                                            data-te-ride="carousel">
 
-                                                        <!--Carousel indicators-->
-                                                        @if ($trip->galleries->count() >1)
+                                                            <!--Carousel indicators-->
+                                                                <div
+                                                                    class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%]
+                                                                    mb-4 flex list-none justify-center p-0"
+                                                                    data-te-carousel-indicators>
+                                                                    @foreach ($trip->galleries as $image)
+                                                                        <button
+                                                                            type="button"
+                                                                            data-te-target="#carouselExampleCaptions{{$trip->id}}"
+                                                                            data-te-slide-to="{{$loop->index}}"
+                                                                            data-te-carousel-active
+                                                                            class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer  bg-[#ffffff] hover:opacity-100 opacity-60  bg-clip-padding p-0 -indent-[999px]  transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none "
+                                                                            aria-current="{{  ($loop->index < 1) ? "true" : "false"}}"
+                                                                            aria-label="Slide {{ $loop->index+1 }}"></button>
+                                                                    @endforeach
+                                                                </div>
+                                                            {{-- overflow-hidden rounded-2xl  pt-[75%] w-full h-full  --}}
+                                                            <!--Carousel items-->
                                                             <div
-                                                                class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%]
-                                                                mb-4 flex list-none justify-center p-0"
-                                                                data-te-carousel-indicators>
+                                                                class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
                                                                 @foreach ($trip->galleries as $image)
-                                                                    <button
-                                                                        type="button"
-                                                                        data-te-target="#carouselExampleCaptions{{$trip->id}}"
-                                                                        data-te-slide-to="{{$loop->index}}"
-                                                                        data-te-carousel-active
-                                                                        class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer  bg-[#ffffff] hover:opacity-100 opacity-60  bg-clip-padding p-0 -indent-[999px]  transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none "
-                                                                        aria-current="{{  ($loop->index < 1) ? "true" : "false"}}"
-                                                                        aria-label="Slide {{ $loop->index+1 }}"></button>
+                                                                    <div
+                                                                        class="relative rounded-2xl float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                        {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
+                                                                        data-te-carousel-item
+                                                                        style="backface-visibility: hidden">
+                                                                        <figure
+                                                                            class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
+                                                                            <img
+                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
+                                                                                alt="..." />
+
+                                                                        </figure>
+                                                                    </div>
                                                                 @endforeach
                                                             </div>
-                                                        @endif
-                                                        {{-- overflow-hidden rounded-2xl  pt-[75%] w-full h-full  --}}
-                                                        <!--Carousel items-->
-                                                        <div
-                                                            class="relative w-full overflow-hidden after:clear-both after:block after:content-['']">
-                                                            @foreach ($trip->galleries as $image)
-                                                                <div
-                                                                    class="relative rounded-2xl float-left -mr-[100%] {{ ($loop->index > 0) ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
-                                                                    {{ ($loop->index < 1) ? "data-te-carousel-active" : "" }}
-                                                                    data-te-carousel-item
-                                                                    style="backface-visibility: hidden">
-                                                                    <figure
-                                                                        class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
-                                                                        <img
-                                                                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
-                                                                            class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
-                                                                            alt="..." />
 
-                                                                    </figure>
-                                                                </div>
-                                                            @endforeach
+                                                            @if ($trip->galleries->count() >1)
+                                                                <!--Carousel controls - prev item-->
+                                                                <button
+                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    type="button"
+                                                                    data-te-target="#carouselExampleCaptions{{$trip->id}}"
+                                                                    data-te-slide="prev">
+                                                                    <span class="inline-block h-8 w-8">
+                                                                      <svg
+                                                                          xmlns="http://www.w3.org/2000/svg"
+                                                                          fill="none"
+                                                                          viewBox="0 0 24 24"
+                                                                          stroke-width="1.5"
+                                                                          stroke="currentColor"
+                                                                          class="h-6 w-6">
+                                                                        <path
+                                                                            stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            d="M15.75 19.5L8.25 12l7.5-7.5" />
+                                                                      </svg>
+                                                                    </span>
+                                                                    <span
+                                                                        class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
+                                                                    >Previous</span
+                                                                    >
+                                                                </button>
+                                                                <!--Carousel controls - next item-->
+                                                                <button
+                                                                    class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    type="button"
+                                                                    data-te-target="#carouselExampleCaptions{{$trip->id}}"
+                                                                    data-te-slide="next">
+                                                                    <span class="inline-block h-8 w-8">
+                                                                      <svg
+                                                                          xmlns="http://www.w3.org/2000/svg"
+                                                                          fill="none"
+                                                                          viewBox="0 0 24 24"
+                                                                          stroke-width="1.5"
+                                                                          stroke="currentColor"
+                                                                          class="h-6 w-6">
+                                                                        <path
+                                                                            stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                                                      </svg>
+                                                                    </span>
+                                                                    <span
+                                                                        class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
+                                                                    >Next</span
+                                                                    >
+                                                                </button>
+                                                            @endif
                                                         </div>
-
-                                                        @if ($trip->galleries->count() >1)
-                                                            <!--Carousel controls - prev item-->
-                                                            <button
-                                                                class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
-                                                                type="button"
-                                                                data-te-target="#carouselExampleCaptions{{$trip->id}}"
-                                                                data-te-slide="prev">
-                                                                <span class="inline-block h-8 w-8">
-                                                                  <svg
-                                                                      xmlns="http://www.w3.org/2000/svg"
-                                                                      fill="none"
-                                                                      viewBox="0 0 24 24"
-                                                                      stroke-width="1.5"
-                                                                      stroke="currentColor"
-                                                                      class="h-6 w-6">
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M15.75 19.5L8.25 12l7.5-7.5" />
-                                                                  </svg>
-                                                                </span>
-                                                                <span
-                                                                    class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
-                                                                >Previous</span
-                                                                >
-                                                            </button>
-                                                            <!--Carousel controls - next item-->
-                                                            <button
-                                                                class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
-                                                                type="button"
-                                                                data-te-target="#carouselExampleCaptions{{$trip->id}}"
-                                                                data-te-slide="next">
-                                                                <span class="inline-block h-8 w-8">
-                                                                  <svg
-                                                                      xmlns="http://www.w3.org/2000/svg"
-                                                                      fill="none"
-                                                                      viewBox="0 0 24 24"
-                                                                      stroke-width="1.5"
-                                                                      stroke="currentColor"
-                                                                      class="h-6 w-6">
-                                                                    <path
-                                                                        stroke-linecap="round"
-                                                                        stroke-linejoin="round"
-                                                                        d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                                                                  </svg>
-                                                                </span>
-                                                                <span
-                                                                    class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]"
-                                                                >Next</span
-                                                                >
-                                                            </button>
-                                                        @endif
-                                                    </div>
+                                                    @endif
+                                                    {{--       Placeholder Image                                             --}}
+                                                    @if($trip->galleries->count() < 1)
+                                                        <div class="bg-[rgba(var(--primary-color-20),1)] aspect-video rounded-2xl align-top h-full object-cover block w-full">
+                                                        </div>
+                                                    @endif
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
                                                             class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-[rgb(var(--white-color))] text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
