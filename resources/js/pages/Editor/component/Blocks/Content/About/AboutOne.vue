@@ -1,10 +1,27 @@
 <script lang="ts" setup>
+import { reactive } from 'vue';
 const index = 10;
+interface Styles{
+    imageAlignment: string,
+    titleFontSize: string,
+    descriptionFontSize: string
+}
+const styles= reactive<Styles>({
+    "imageAlignment": 'right',
+    "titleFontSize": '40px',
+    "descriptionFontSize": '18px',
+})
 </script>
 <template>
-    <div  class="m-[var(--section-spacing)] relative">
+    <component :is="'style'">
+        .about-section{
+            --titleFontSize:{{ styles.titleFontSize }};
+            --descriptionFontSize:{{styles.descriptionFontSize}};
+        }
+    </component>
+    <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div
-            class="container-1320 mx-auto flex items-center flex-col md:flex-row gap-10 md:gap-24"
+            class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
         >
             <figure class="md:basis-[572px]">
                 <!-- <img
@@ -24,10 +41,10 @@ const index = 10;
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-6xl">
+                <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
                     Unleashing the Power of Your Wanderlust
                 </h2>
-                <div class="space-y-6 mt-6 text-base-80 text-lg">
+                <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
                     <p class="">
                         Welcome to Travel Engine, where every journey is an
                         exploration of passion, discovery, and the boundless
@@ -54,3 +71,15 @@ const index = 10;
         </div>
     </div>
 </template>
+<style lang="scss" scoped>
+.about-section{
+    &[alignment="left"] .about-alignment {
+        @apply flex-col-reverse md:flex-row-reverse;
+    }
+   
+    &[alignment="right"] .about-alignment{
+        @apply flex-col-reverse md:flex-row;
+    }
+  
+}
+</style>
