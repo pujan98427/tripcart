@@ -139,6 +139,11 @@ const model = shallowRef([
                 icon: GlobeSvg,
                 to: "/domain-setting",
             },
+            {
+                label: "Page",
+                icon: GlobeSvg,
+                to: "/page",
+            },
         ],
     },
 ]);

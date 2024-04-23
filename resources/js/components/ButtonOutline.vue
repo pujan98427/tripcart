@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from '@vue/reactivity';
+import { computed } from "@vue/reactivity";
 
 interface ButtonProps {
     buttonType?: string;
@@ -9,14 +9,14 @@ interface ButtonProps {
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
-    buttonType: 'button',
+    buttonType: "button",
     grow: false,
-    classes: '',
+    classes: "",
     IsFrontEndWheel: false,
 });
 
 const classes = computed<string>(() => {
-    let className = '';
+    let className = "";
     if (props.grow) {
         className = `${className} w-full`;
     }
@@ -26,12 +26,12 @@ const classes = computed<string>(() => {
     return className.trim();
 });
 const emits = defineEmits<{
-    (event: 'buttonClicked'): void;
+    (event: "buttonClicked"): void;
 }>();
 
 const emitElseSubmit = () => {
-    if (props.buttonType !== 'submit') {
-        emits('buttonClicked');
+    if (props.buttonType !== "submit") {
+        emits("buttonClicked");
     }
 };
 </script>
@@ -39,13 +39,10 @@ const emitElseSubmit = () => {
 <template>
     <button
         :type="props.buttonType"
-        class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border  text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100"
+        class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100"
         :class="classes"
         @click="emitElseSubmit"
     >
-       
-       
-            <slot></slot>
-       
+        <slot></slot>
     </button>
 </template>

@@ -189,6 +189,22 @@ let routes = [
             auth: false,
         },
     },
+    {
+        path: "/page",
+        name: "page",
+        component: importPageFromDir("Page", "Index"),
+        meta: {
+            title: "Pages",
+        },
+    },
+    {
+        path: "/page/create",
+        name: "page-create",
+        component: importPageFromDir("Page", "Create"),
+        meta: {
+            title: "Pages",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];

@@ -1,0 +1,168 @@
+<script lang="ts" setup>
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import layout from "@/layouts/Layout.vue";
+import Heading from "@/components/Header.vue";
+import asideMenu from "@/layouts/aside/AsideMenu.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import SearchField from "@/components/SearchField.vue";
+import PrimaryButtonOutline from "@/components/ButtonOutlinePrimary.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+</script>
+<template>
+    <layout>
+        <Heading />
+        <main>
+            <aside-menu />
+            <section class="pl-[298px]">
+
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <h1 class="inline-flex text-2xl text-base-90 items-center gap-2">
+                                Pages
+                            </h1>
+                            <router-link :to="{ name: 'page-create' }"
+                                class="group relative overflow-hidden rounded border font-medium transition-all text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100 py-[11px] gap-2 inline-flex  px-6  text-sm">
+                                <span class="inline-flex">
+                                        <AddSvg />
+                                </span>
+                                Add New Page
+                            </router-link>
+                        </div>
+                            <div class="flex justify-center items-center gap-3">
+                                <SearchField class="max-w-[320px]" />
+                                <PrimaryButtonOutline
+                                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                >
+                                    Search Pages
+                                </PrimaryButtonOutline>
+                            </div>
+                        </div>
+                    <div
+                        class="text-left bg-white mt-6 border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
+                            <thead class="w-full">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                            >Title
+                                            <span
+                                                class="inline-block transition-all"
+                                            >
+                                                <ArrowDownSvg />
+                                            </span>
+                                        </span>
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Date Added
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                                    >
+                                        Size
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <template v-for="image, index in 2" :key="index">
+                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                        >
+                                            <span
+                                                class="align-middle inline-block overflow-hidden"
+                                            >
+                                                <span
+                                                    class="line-clamp-1 hover:text-primary-100 cursor-pointer"
+                                                >
+                                                    Homepage
+                                                </span>
+                                            </span>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-sm">
+                                            <span class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]">Published</span>
+                                        </td>
+                                        <td class="px-6 py-4 text-center text-sm">
+                                            <span class="whitespace-nowrap">
+                                                16 Feb, 2024
+                                            </span>
+                                        </td>
+
+                                        <td
+                                                class="px-6 py-4 text-center whitespace-nowrap"
+                                            >
+                                                <span class="space-x-4">
+                                                    <span
+                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                       
+                                                    >
+                                                        <EditSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Edit
+                                                        </span>
+                                                    </span>
+                                                    <span
+                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                    >
+                                                        <a :href="image.path" download="image.jpg">
+                                                            <CopySvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Duplicate
+                                                            </span>
+                                                        </a>
+                                                    </span>
+                                                 
+
+                                                    <span
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                       
+                                                    >
+                                                        <DeleteSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Delete
+                                                        </span>
+                                                    </span>
+                                                </span>
+                                            </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </layout>
+</template>
+<style lang="scss" scoped></style>
