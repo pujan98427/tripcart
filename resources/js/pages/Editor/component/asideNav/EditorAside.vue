@@ -1089,11 +1089,7 @@ const snakeToTitle = (option) =>
                                     <div
                                         class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                         contenteditable="true"
-                                        @input="
-        updateAgeRange(
-            (
-                $event.target as HTMLDivElement
-            ).textContent,
+                                        @input="updateAgeRange(($event.target as HTMLDivElement).textContent,
         )
         ">
                                         {{ spacing }}&nbsp; %

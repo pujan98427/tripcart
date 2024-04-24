@@ -125,7 +125,7 @@ const model = shallowRef([
                 icon: AppearanceSvg,
             },
             {
-                label: "Website Builder",
+                label: " Builder",
                 icon: BuilderSvg,
                 to: "/editor",
             },
@@ -143,6 +143,11 @@ const model = shallowRef([
                 label: "Page",
                 icon: GlobeSvg,
                 to: "/page",
+            },
+            {
+                label: "Post",
+                icon: GlobeSvg,
+                to: "/post",
             },
         ],
     },
