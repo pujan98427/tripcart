@@ -90,9 +90,6 @@ const toggleCustomizer = ref(true);
 const previousBlockLayoutIndexForSettings = ref(null);
 const imageModal = ref(false);
 
-function toggleCustomizerGallery() {
-    imageModal.value = !imageModal.value;
-}
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
 }
@@ -162,9 +159,7 @@ function closeModal() {
                         v-if="toggleCustomizer"
                         class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                     >
-                        <EditorAside
-                            @toggleCustomizerGallery="toggleCustomizerGallery"
-                        />
+                        <EditorAside/>
                     </div>
                 </transition>
                 <div

@@ -61,8 +61,18 @@ watch( props, () => {
     <div  aria-labelledby="hero-section" class="mx-auto relative  hero-section scroll-mt-12"  :alignment="styles.textAlignment">
         <div class="relative overflow-hidden ">
           <div class="absolute inset-0">
-            <!-- <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" /> -->
-            <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" ></div>
+            <template v-if="props.layout_settings[0].value=='video'">
+                <div v-if="props.layout_settings[0].options['video'].value" v-html="props.layout_settings[0].options['video'].value" class="h-full w-full object-cover object-center">
+                </div>
+                <div v-else class="h-full w-full object-cover object-center">
+                    <iframe src="https://www.youtube.com/embed/Mv5oDuwmd64?si=c6CikKYSN7wX4lwR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </template>
+            <template v-else-if="props.layout_settings[0].value=='image'">
+                <img :src="props.layout_settings[0].options['image'].value.path" :alt="props.layout_settings[0].options['image'].value.alt_text" v-if="props.layout_settings[0].options['image'].value"/>
+                <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" v-else></div>
+            </template>
+            <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" v-else></div>
           </div>
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
               <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
