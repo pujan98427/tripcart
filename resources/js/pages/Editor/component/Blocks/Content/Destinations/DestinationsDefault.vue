@@ -190,7 +190,7 @@ const getDestinationsData = () => {
                             v-if="destination.image"
                             class="rounded-lg md:aspect-square m-auto object-cover"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full  md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full w-full md:aspect-square" v-else></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div
