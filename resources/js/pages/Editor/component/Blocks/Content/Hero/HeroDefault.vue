@@ -1,37 +1,52 @@
 <script lang="ts" setup>
-import { reactive, computed, watch } from 'vue';
-import EditorSelection from '../../Selection/EditorSelection.vue';
+import { reactive, computed, watch } from "vue";
+import EditorSelection from "../../Selection/EditorSelection.vue";
 
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
-    layout_settings:Object;
-    style_settings:Object;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Styles{
+interface Styles {
     textAlignment: string;
     headingFontSize: string;
     descriptionFontSize: string;
     selector: string;
 }
 const props = withDefaults(defineProps<PropsInterface>(), {
-    name: 'Default Section',
+    name: "Default Section",
     index: 0,
     userBlockId: null,
-    layout_settings:null,
-    style_settings:null
+    layout_settings: null,
+    style_settings: null,
 });
 
 const styles = reactive<Styles>({
     // textAlignment: 'left',
     // headingFontSize: '60px',
     // descriptionFontSize: '16px',
-    textAlignment: props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'left',
-    headingFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px',
-    descriptionFontSize: props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px',
-    selector: '.hero-section',
-})
+    textAlignment:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "left",
+    headingFontSize:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].options
+            ? props.style_settings[1].options["title"].value + "px"
+            : "16px",
+    descriptionFontSize:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].options
+            ? props.style_settings[1].options["description"].value + "px"
+            : "16px",
+    selector: ".hero-section",
+});
 // const computedStyles = computed(() => ({
 //     '--textAlignment': styles.textAlignment,
 //     '--fontSize': styles.fontSize,
@@ -42,61 +57,156 @@ const styles = reactive<Styles>({
 // const computedDataAttribute = computed(() => ({
 //     'has-border': styles.hasBorder,
 // }));
-watch( props, () => {
-        styles.textAlignment = props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'left';
-        styles.headingFontSize = props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['title'].value+'px':'16px';
-        styles.descriptionFontSize= props.style_settings && props.style_settings[1] && props.style_settings[1].options?props.style_settings[1].options['description'].value+'px':'16px';
-    });
+watch(props, () => {
+    styles.textAlignment =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "left";
+    styles.headingFontSize =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].options
+            ? props.style_settings[1].options["title"].value + "px"
+            : "16px";
+    styles.descriptionFontSize =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].options
+            ? props.style_settings[1].options["description"].value + "px"
+            : "16px";
+});
+
+const autoplayVideo = computed(() => {
+  let iframeCode = props.layout_settings[0].options['video'].value;
+  let doc = new DOMParser().parseFromString(iframeCode, "text/html");
+  let iframe = doc.querySelector('iframe');
+  if (iframe) {
+    let src = iframe.src;
+    if (src.includes('youtube')) {
+      let videoId = src.split('/')[src.split('/').length - 1].split('?')[0];
+      iframe.src = src.includes('?') ? `${src.split('?')[0]}?autoplay=1&loop=1&playlist=${videoId}` : `${src}?autoplay=1&loop=1&playlist=${videoId}`;
+    } else if (src.includes('vimeo')) {
+      iframe.src = src.includes('?') ? `${src}&autoplay=true&loop=true` : `${src}?autoplay=true&loop=true`;
+    }
+    return doc.body.innerHTML;
+  }
+  return iframeCode;
+});
 </script>
 
 <template>
-  
-    <component :is="'style'" >
-         .hero-section{  
-            --headingFontSize: {{styles.headingFontSize}};
-            --descriptionFontSize: {{styles.descriptionFontSize}}; 
-        } 
+    <component :is="'style'">
+        .hero-section{ --headingFontSize: {{ styles.headingFontSize }};
+        --descriptionFontSize: {{ styles.descriptionFontSize }}; } .hero-section
+        iframe{ width:100%; height:100%; }
     </component>
-    
-    <div  aria-labelledby="hero-section" class="mx-auto relative  hero-section scroll-mt-12"  :alignment="styles.textAlignment">
-        <div class="relative overflow-hidden ">
-          <div class="absolute inset-0">
-            <template v-if="props.layout_settings[0].value=='video'">
-                <div v-if="props.layout_settings[0].options['video'].value" v-html="props.layout_settings[0].options['video'].value" class="h-full w-full object-cover object-center">
-                </div>
-                <div v-else class="h-full w-full object-cover object-center">
-                    <iframe src="https://www.youtube.com/embed/Mv5oDuwmd64?si=c6CikKYSN7wX4lwR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-            </template>
-            <template v-else-if="props.layout_settings[0].value=='image'">
-                <img :src="props.layout_settings[0].options['image'].value.path" :alt="props.layout_settings[0].options['image'].value.alt_text" v-if="props.layout_settings[0].options['image'].value"/>
-                <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" v-else></div>
-            </template>
-            <div class=" bg-[rgba(var(--primary-color-90),1)] w-full h-full" v-else></div>
-          </div>
-          <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
-              <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
-                <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
-                <div class="relative   max-w-[634px]    hero-alignment " style="">
-                    <h2
-                            class="text-6xl text-white text-[clamp(32px,calc((32px_+_var(--headingFontSize))_/_2_+_1.0416666666666665vw),_var(--headingFontSize))]  font-bold  md:leading-[1.18]"
+
+    <div
+        aria-labelledby="hero-section"
+        class="mx-auto relative hero-section scroll-mt-12"
+        :alignment="styles.textAlignment"
+    >
+        <div class="relative overflow-hidden">
+            <div class="absolute inset-0">
+                <template v-if="props.layout_settings[0].value == 'video'">
+                    <div
+                        v-if="props.layout_settings[0].options['video'].value"
+                        v-html="autoplayVideo"
+                        class="h-full w-full object-cover object-center"
+                    ></div>
+                    <div
+                        v-else
+                        class="h-full w-full object-cover object-center"
+                    >
+                        <div
+                            class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
+                        ></div>
+                    </div>
+                </template>
+                <template v-else-if="props.layout_settings[0].value == 'image'">
+                    <img
+                        :src="
+                            props.layout_settings[0].options['image'].value.path
+                        "
+                        :alt="
+                            props.layout_settings[0].options['image'].value
+                                .alt_text
+                        "
+                        v-if="props.layout_settings[0].options['image'].value"
+                        class="object-cover mx-auto"
+                    />
+                    <div
+                        class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
+                        v-else
+                    ></div>
+                </template>
+                <div
+                    class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
+                    v-else
+                ></div>
+            </div>
+            <div
+                class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]"
+            >
+                <div
+                    class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"
+                >
+                    <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
+                    <div class="relative max-w-[634px] hero-alignment" style="">
+                        <h2
+                            class="text-6xl text-white text-[clamp(32px,calc((32px_+_var(--headingFontSize))_/_2_+_1.0416666666666665vw),_var(--headingFontSize))] font-bold md:leading-[1.18]"
                         >
-                            {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Let’s Explore Next Great Adventure!" }}
+                            {{
+                                props.layout_settings &&
+                                props.layout_settings[1] &&
+                                props.layout_settings[1].value
+                                    ? props.layout_settings[1].value
+                                    : "Let’s Explore Next Great Adventure!"
+                            }}
                         </h2>
-                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white">
-                            {{ props.layout_settings&& props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Explore and book a great experience." }}
+                        <p
+                            class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white"
+                        >
+                            {{
+                                props.layout_settings &&
+                                props.layout_settings[2] &&
+                                props.layout_settings[2].value
+                                    ? props.layout_settings[2].value
+                                    : "Explore and book a great experience."
+                            }}
                         </p>
                         <a
                             class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
-                            :href="props.layout_settings&& props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'#'"
+                            :href="
+                                props.layout_settings &&
+                                props.layout_settings[4] &&
+                                props.layout_settings[4].value
+                                    ? props.layout_settings[4].value
+                                    : '#'
+                            "
                         >
-                            {{ props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:"Explore Now" }}
+                            {{
+                                props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value
+                                    ? props.layout_settings[3].value
+                                    : "Explore Now"
+                            }}
                         </a>
+                    </div>
                 </div>
-              </div>
-          </div>
+            </div>
         </div>
-        <div class="-mt-[46px] px-4 relative" v-if="props.layout_settings&& props.layout_settings[5] && props.layout_settings[5].value">
+        <div
+            class="-mt-[46px] px-4 relative"
+            v-if="
+                props.layout_settings &&
+                props.layout_settings[5] &&
+                props.layout_settings[5].value
+            "
+        >
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
@@ -120,11 +230,7 @@ watch( props, () => {
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option>Destinations</option>
                         <option>Nepal</option>
                         <option>Illam</option>
@@ -148,11 +254,7 @@ watch( props, () => {
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option>Activities</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -179,11 +281,7 @@ watch( props, () => {
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option>Budget</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -223,7 +321,7 @@ watch( props, () => {
                 </div>
                 <div class="flex items-center basis-[57px]">
                     <button
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto rounded-lg bg-gradient-custom "
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto rounded-lg bg-gradient-custom"
                     >
                         <svg
                             fill="none"
@@ -247,18 +345,15 @@ watch( props, () => {
     </div>
 </template>
 <style lang="scss" scoped>
-.hero-section{
+.hero-section {
     &[alignment="left"] .hero-alignment {
         @apply text-left;
     }
-    &[alignment="center"] .hero-alignment{
+    &[alignment="center"] .hero-alignment {
         @apply mx-auto text-center;
     }
-    &[alignment="right"] .hero-alignment{
+    &[alignment="right"] .hero-alignment {
         @apply ml-auto text-right;
     }
-  
 }
-
 </style>
-
