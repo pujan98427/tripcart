@@ -205,6 +205,22 @@ let routes = [
             title: "Pages",
         },
     },
+    {
+        path: "/post",
+        name: "post",
+        component: importPageFromDir("Post", "Index"),
+        meta: {
+            title: "Post",
+        },
+    },
+    {
+        path: "/post/create",
+        name: "post-create",
+        component: importPageFromDir("Post", "Create"),
+        meta: {
+            title: "Post",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];

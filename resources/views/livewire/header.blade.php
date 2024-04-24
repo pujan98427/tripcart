@@ -143,7 +143,7 @@
                                         </span>
                                     </span>
                                     <ul
-                                        class="sub-menu opacity-0 rounded-lg invisible absolute top-full left-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px]">
+                                        class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px]">
                                         @foreach ($navigation['links'] as $secondLevel)
                                             <li
                                                 class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">

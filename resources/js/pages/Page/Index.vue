@@ -87,11 +87,11 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                             <span
                                                 class="align-middle inline-block overflow-hidden"
                                             >
-                                                <span
+                                                <router-link :to="{ name: 'page-create' }"
                                                     class="line-clamp-1 hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    Homepage
-                                                </span>
+                                                    Sample Page
+                                                </router-link>
                                             </span>
                                         </td>
 
@@ -108,7 +108,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                 class="px-6 py-4 text-center whitespace-nowrap"
                                             >
                                                 <span class="space-x-4">
-                                                    <span
+                                                    <router-link  :to="{ name: 'page-create' }"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                        
                                                     >
@@ -121,7 +121,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                             ></span>
                                                             Edit
                                                         </span>
-                                                    </span>
+                                                    </router-link>
                                                     <span
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                     >

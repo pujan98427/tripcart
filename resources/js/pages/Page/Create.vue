@@ -21,6 +21,7 @@ const pageEditor = ref("");
                             <h1
                                 v-pre
                                 class="inline-flex text-2xl text-base-90 items-center gap-2"
+                                
                             >
                                 {{ Sample Page }}
                             </h1>
@@ -71,7 +72,7 @@ const pageEditor = ref("");
                     </div>
                     <div class="border-b border-base-30 pt-6"></div>
                     <div class="mt-14">
-                        <h2 class="text-48 text-center">Sample Page</h2>
+                        <h2 class="text-48 text-center openInput" :contenteditable="true" autofocus>Sample Page</h2>
                         <div class="">
                             <Editor
                                 :note="pageEditor"
