@@ -227,7 +227,7 @@ const getNavigationLists = () => {
                                     </span>
                                 </span>
                                 <ul
-                                    class="sub-menu opacity-0 rounded-lg invisible absolute top-full left-0 z-10 bg-white shadow-8 min-w-[230px]"
+                                    class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-white shadow-8 min-w-[230px]"
                                 >
                                     <li
                                         v-for="(
