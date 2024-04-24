@@ -505,7 +505,7 @@ function removeImage(block) {
                             </div>
                             <div class="mt-6" v-if="block.value=='video'" >
                                     <span class="text-sm inline-block">
-                                        Iframe
+                                       Video Iframe
                                     </span>
                                     <div class="mt-4">
                                         <Input type="url" placeholder="  <iframe></iframe>" v-model="block.options.video.value"/>

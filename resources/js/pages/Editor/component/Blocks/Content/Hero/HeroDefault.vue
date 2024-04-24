@@ -24,9 +24,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const styles = reactive<Styles>({
-    // textAlignment: 'left',
-    // headingFontSize: '60px',
-    // descriptionFontSize: '16px',
     textAlignment:
         props.style_settings &&
         props.style_settings[0] &&
@@ -47,16 +44,7 @@ const styles = reactive<Styles>({
             : "16px",
     selector: ".hero-section",
 });
-// const computedStyles = computed(() => ({
-//     '--textAlignment': styles.textAlignment,
-//     '--fontSize': styles.fontSize,
-// }));
-// const computedClasses = computed(() => ({
-//     'mx-auto': styles.textAlignment === 'center',
-// }));
-// const computedDataAttribute = computed(() => ({
-//     'has-border': styles.hasBorder,
-// }));
+
 watch(props, () => {
     styles.textAlignment =
         props.style_settings &&
