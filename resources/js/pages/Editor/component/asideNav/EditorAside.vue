@@ -392,6 +392,10 @@ function selectThisImage(image) {
         created_at: "",
     };
 }
+
+function removeImage(block) {
+    block.options.image.value = null;
+}
 </script>
 
 <template>
@@ -463,6 +467,20 @@ function selectThisImage(image) {
                                                 </p>
                                             </div>
                                         </label>
+                                    </div>
+                                    <div class=" mt-4 ">
+                                        <div v-if="block.options.image.value"
+                                            class="w-[82px] group h-[58px] mx-auto relative ">
+                                            <img :src="block.options.image.value.path"
+                                                class="rounded-md w-full h-full object-cover" />
+                                            <button
+                                                class="bg-white group-hover:opacity-100 opacity-0  absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                type="button"
+                                                @click="removeImage(block)"
+                                            >
+                                                <DeleteSvg />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="">
