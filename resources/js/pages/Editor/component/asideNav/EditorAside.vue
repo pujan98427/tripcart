@@ -487,10 +487,10 @@ function selectThisImage(image) {
                             </div>
                             <div class="mt-6" v-if="block.value=='video'" >
                                     <span class="text-sm inline-block">
-                                       URL
+                                        Iframe
                                     </span>
                                     <div class="mt-4">
-                                        <Input type="url" placeholder="Enter url" v-model="block.options.video.value"/>
+                                        <Input type="url" placeholder="  <iframe></iframe>" v-model="block.options.video.value"/>
                                     </div>
                                 </div>
                         </div>
