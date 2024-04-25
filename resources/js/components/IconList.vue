@@ -19,13 +19,12 @@ defineEmits(['update:icon']);
         :options="solidIcons"
         v-model="selectedIcon"
         clearable
-        select-on-tab
-        taggable
+        select-on-tab  
         class="iconList"
         @input="$emit('update:icon', $event.target.value)"
     >
-        <template v-slot:no-options>
-            <span></span>
+        <template v-slot:no-options #footer>
+            <span class="text-sm whitespace-nowrap py-2 px-4">No options available</span>
         </template>
         <!-- <font-awesome-icon :icon="options" /> -->
         <template #selected-option="option">

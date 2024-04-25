@@ -15,6 +15,10 @@
         text-align: right;
         margin-left: auto;
     }
+    .hero-section iframe {
+        width: 100%;
+        height: 100%;
+    }
 </style>
 <section aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
     <div class="relative overflow-hidden ">
@@ -70,7 +74,7 @@
             <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
             <div class="relative   max-w-[634px]    hero-alignment " style="">
                 <h2
-                        class="text-6xl text-white text-[clamp(32px,calc((32px_+_var(--headingFontSize))_/_2_+_1.0416666666666665vw),_var(--headingFontSize))]  font-bold  md:leading-[1.18]"
+                        class=" text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))]  font-bold  md:leading-[1.18]"
                     >
                     {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Let’s Explore Next Great Adventure!" }}
                     </h2>

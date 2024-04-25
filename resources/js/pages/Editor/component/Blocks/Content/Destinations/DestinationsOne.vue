@@ -190,7 +190,7 @@ const getDestinationsData = () => {
                             v-if="destination.image"
                             class="rounded-lg aspect-video md:aspect-square object-cover "
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] w-full  aspect-video md:aspect-square" v-else></div>
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                         <div

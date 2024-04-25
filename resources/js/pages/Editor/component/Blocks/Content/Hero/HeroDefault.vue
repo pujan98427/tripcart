@@ -144,7 +144,7 @@ const autoplayVideo = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class="text-6xl text-white text-[clamp(32px,calc((32px_+_var(--headingFontSize))_/_2_+_1.0416666666666665vw),_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            class=" text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
                         >
                             {{
                                 props.layout_settings &&
