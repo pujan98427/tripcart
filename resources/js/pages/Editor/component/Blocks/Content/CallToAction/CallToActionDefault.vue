@@ -39,7 +39,7 @@ watch(props, () => {
 <template>
 
     <component :is="'style'">
-        .cta{
+        #userBlockLayout-{{index}} .cta{
         --titleFontSize:{{ styles.titleFontSize }};
         --descriptionFontSize:{{styles.descriptionFontSize}};
         }

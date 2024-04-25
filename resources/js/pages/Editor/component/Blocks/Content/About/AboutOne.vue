@@ -41,7 +41,7 @@ watch(props, () => {
 </script>
 <template>
     <component :is="'style'">
-        .about-section{
+        #userBlockLayout-{{index}} .about-section{
             --titleFontSize:{{ styles.titleFontSize }};
             --descriptionFontSize:{{styles.descriptionFontSize}};
         }
