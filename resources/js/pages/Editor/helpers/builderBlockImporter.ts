@@ -13,7 +13,6 @@ import DestinationsTwoComponent from "../component/Blocks/Content/Destinations/D
 import FeatureSectionDefaultComponent from "../component/Blocks/Content/FeaturesSection/FeatureSectionDefault.vue";
 import HeroDefaultComponent from "../component/Blocks/Content/Hero/HeroDefault.vue";
 import CallToActionDefaultComponent from "../component/Blocks/Content/CallToAction/CallToActionDefault.vue";
-import CallToActionOneComponent from "../component/Blocks/Content/CallToAction/CallToActionOne.vue";
 import TourPackagesThreeComponent from "../component/Blocks/Content/TourPackages/TourPackagesThree.vue";
 import TourPackagesDefaultComponent from "../component/Blocks/Content/TourPackages/TourPackagesDefault.vue";
 import TourPackagesOneComponent from "../component/Blocks/Content/TourPackages/TourPackagesOne.vue";
@@ -21,6 +20,7 @@ import TourPackagesTwoComponent from "../component/Blocks/Content/TourPackages/T
 import TripGalleryDefaultComponent from "../component/Blocks/Content/Gallery/TripGalleryDefault.vue";
 import AboutDefaultComponent from "../component/Blocks/Content/About/AboutDefault.vue";
 import AboutOneComponent from "../component/Blocks/Content/About/AboutOne.vue";
+import AboutTwoComponent from "../component/Blocks/Content/About/AboutTwo.vue";
 import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.vue";
 import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
 import ClientsAndPartnersDefaultComponent
@@ -43,13 +43,13 @@ export  {
     FeatureSectionDefaultComponent,
     HeroDefaultComponent,
     CallToActionDefaultComponent,
-    CallToActionOneComponent,
     TourPackagesThreeComponent,
     TourPackagesDefaultComponent,
     TourPackagesOneComponent,
     TripGalleryDefaultComponent,
     AboutDefaultComponent,
     AboutOneComponent,
+    AboutTwoComponent,
     BlogDefaultComponent,
     BlogOneComponent,
     ClientsAndPartnersDefaultComponent,

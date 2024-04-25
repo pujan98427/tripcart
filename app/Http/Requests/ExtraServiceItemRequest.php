@@ -24,6 +24,7 @@ class ExtraServiceItemRequest extends FormRequest
         $serviceItems = $this->input('serviceItems');
 
         $rules = [];
+        $rules['title'] = ['required', 'string', 'min:1'];
         foreach($serviceItems as $key => $items){
                 $rules["serviceItems.$key.title"] = ['required', 'string', 'min:1'];
                 $rules["serviceItems.$key.description"] = ['nullable', 'string'];
