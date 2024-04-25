@@ -507,8 +507,8 @@ function removeImage(block) {
                                     <span class="text-sm inline-block">
                                        Video Iframe
                                     </span>
-                                    <div class="mt-4">
-                                        <Input type="url" placeholder="  <iframe></iframe>" v-model="block.options.video.value"/>
+                                    <div class="mt-2">
+                                        <textarea class="w-full border text-sm border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px] " v-autoResize cols="50"  placeholder="<iframe></iframe>" v-model="block.options.video.value"/>
                                     </div>
                                 </div>
                         </div>

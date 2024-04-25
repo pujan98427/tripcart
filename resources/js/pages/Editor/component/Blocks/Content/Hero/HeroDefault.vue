@@ -74,9 +74,9 @@ const autoplayVideo = computed(() => {
     let src = iframe.src;
     if (src.includes('youtube')) {
       let videoId = src.split('/')[src.split('/').length - 1].split('?')[0];
-      iframe.src = src.includes('?') ? `${src.split('?')[0]}?autoplay=1&loop=1&playlist=${videoId}` : `${src}?autoplay=1&loop=1&playlist=${videoId}`;
+      iframe.src = src.includes('?') ? `${src.split('?')[0]}?mute=1&autoplay=1&loop=1&playlist=${videoId}` : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
     } else if (src.includes('vimeo')) {
-      iframe.src = src.includes('?') ? `${src}&autoplay=true&loop=true` : `${src}?autoplay=true&loop=true`;
+      iframe.src = src.includes('?') ? `${src}&autoplay=true&loop=true&muted=true` : `${src}?autoplay=true&loop=true&muted=true`;
     }
     return doc.body.innerHTML;
   }
