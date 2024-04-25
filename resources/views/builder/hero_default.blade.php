@@ -24,33 +24,24 @@
                 <div class="h-full w-full object-cover object-center">
                     @php
                         $iframe = $layout_settings[0]->options->video->value;
-                        $explode_string = explode('src',$iframe);
-                        $get_source = explode('"',$explode_string[1]);
+                        $explode_string = explode('src', $iframe);
+                        $get_source = explode('"', $explode_string[1]);
                         $src = $get_source[1];
+
                         // Check if the src contains 'youtube' or 'vimeo'
                         if (strpos($src, 'youtube') !== false) {
-                            $videoId = explode('/', parse_url($src, PHP_URL_PATH))[2];
-                            if (strpos($src, '?') !== false) {
-                                $explode = explode('?',$src);
-                                $src = "$explode[0]?autoplay=1&loop=1&playlist=$videoId";
-                            }else {
-                                $src = "$src?autoplay=1&loop=1&playlist=$videoId";
-                            }
+                        $videoId = explode('/', parse_url($src, PHP_URL_PATH))[2];
+                        $src = strpos($src, '?') !== false ? "$src&mute=1&autoplay=1&loop=1&playlist=$videoId" :
+                        "$src?mute=1&autoplay=1&loop=1&playlist=$videoId";
                         } elseif (strpos($src, 'vimeo') !== false) {
-                            $src = strpos($src, '?') !== false ? "{$src}&autoplay=true&loop=true" : "{$src}?autoplay=true&loop=true";
+                        $src = strpos($src, '?') !== false ? "$src&autoplay=true&loop=true&muted=true" :
+                        "$src?autoplay=true&loop=true&muted=true";
                         }
                         $final_iframe = $explode_string[0].'src="'.$src.'"';
-                        //concat the remaining text to video
-                        for ($i=2; $i < count($get_source); $i++) {
-                            if (strpos($get_source[$i], '=') !== false) {
-                                $final_iframe = $final_iframe.$get_source[$i]."'";
-                            }elseif(strpos($get_source[$i-1], '=') !== false){
-                                $final_iframe =  $final_iframe.$get_source[$i]."'";
-                            }else {
-                                $final_iframe =  $final_iframe.$get_source[$i];
-                            }
-                        }
-                    @endphp
+
+                        // Concat the remaining text to video
+                        for ($i=2; $i < count($get_source); $i++) { $final_iframe .=$get_source[$i]; }
+                        @endphp
                     {!! $final_iframe !!}
                 </div>
             @else
