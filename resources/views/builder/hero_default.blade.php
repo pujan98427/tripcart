@@ -19,7 +19,49 @@
 <section aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
     <div class="relative overflow-hidden ">
       <div class="absolute inset-0">
-        <img src="https://img.freepik.com/free-photo/tourist-sitting-phu-sub-lek-viewpoint-sunset-lopburi-thailand_335224-1390.jpg?w=1380&t=st=1709020375~exp=1709020975~hmac=bf7b593c9bbaa78661ce78fd41d849fe1706417572529b6d8f1e590ee6753a62&quot" alt="" class="h-full w-full object-cover object-center" />
+        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='video')
+            @if ($layout_settings[0]->options->video->value)
+                <div class="h-full w-full object-cover object-center">
+                    @php
+                        $iframe = $layout_settings[0]->options->video->value;
+                        $explode_string = explode('src',$iframe);
+                        $get_source = explode('"',$explode_string[1]);
+                        $src = $get_source[1];
+                        // Check if the src contains 'youtube' or 'vimeo'
+                        if (strpos($src, 'youtube') !== false) {
+                            $videoId = explode('/', parse_url($src, PHP_URL_PATH))[2];
+                            $src = strpos($src, '?') !== false ? "{$src}&autoplay=1&loop=1&playlist={$videoId}" : "{$src}?autoplay=1&loop=1&playlist={$videoId}";
+                        } elseif (strpos($src, 'vimeo') !== false) {
+                            $src = strpos($src, '?') !== false ? "{$src}&autoplay=true&loop=true" : "{$src}?autoplay=true&loop=true";
+                        }
+                        $final_iframe = $explode_string[0].'src='.$src;
+                        //concat the remaining text to video
+                        for ($i=2; $i < count($get_source); $i++) {
+                            $final_iframe = $final_iframe.$get_source[$i];
+                        }
+                    @endphp
+                    {!! $final_iframe !!}
+                </div>
+            @else
+                <div class="h-full w-full object-cover object-center">
+                    <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+                </div>
+            @endif
+        @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='image')
+            @if ($layout_settings[0]->options->image->value)
+                <img
+                    src="{{ $layout_settings[0]->options->image->value->path }}"
+                    alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
+                    class="object-cover mx-auto"
+                />
+            @else
+                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+            @endif
+        @else
+            <div class="h-full w-full object-cover object-center">
+                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+            </div>
+        @endif
       </div>
       <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
           <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
