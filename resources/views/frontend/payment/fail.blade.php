@@ -1,4 +1,16 @@
 @extends('layouts.master')
+@push('styles')
+<style>
+    :root{
+        --section-spacing:40px 0 0 0;
+    }
+    @media screen and (min-width: 767px) {
+        :root{
+            --section-spacing:96px 0 0 0;
+        }
+    }
+</style>
+@endpush
 @section('title')
     Payment failed
 @endsection
