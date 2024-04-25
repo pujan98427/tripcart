@@ -18,7 +18,7 @@ class BlockSeeder extends Seeder
                 'type' => 'header',
                 'identifier' => 'header'
             ],
-            
+
             [
                 'name' => 'Footer',
                 'type' => 'footer',
@@ -154,7 +154,7 @@ class BlockSeeder extends Seeder
                         [
                             "type"=>"text",
                             "name"=>"button_url",
-                            "text" => "Button URL", 
+                            "text" => "Button URL",
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
@@ -491,7 +491,86 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Call to action',
                 'type' => 'content',
-                'identifier' => 'call_to_action'
+                'identifier' => 'call_to_action',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"layout_selection",
+                            "text" => "Layout",
+                            "name"=>"layout_selector",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null],
+                                "video" => ["text" => "Video", "value" => null]
+                            ],
+                            "value"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Banner Image",
+                            "name"=>"banner_image",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_url",
+                            "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Text Alignment",
+                            "name" => "text_align",
+                            "value" => "center",
+                            "options" => [
+                                "left" => ["text" => "Left", "value" => null],
+                                "center" => ["text" => "Center", "value" => null],
+                                "right" => ["text" => "Right", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "title" => ["text" => "Call To Action Title", "value" => 40, "default"=>40,"name"=>"cta_title"],
+                                "description" => ["text" => "Call To Action Description", "value" => 18, "default"=>18,"name"=>"cta_description"]
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                )
             ],
             [
                 'name' => 'Blog',
@@ -501,7 +580,106 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'About',
                 'type' => 'content',
-                'identifier' => 'about'
+                'identifier' => 'about',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"layout_selection",
+                            "text" => "Layout",
+                            "name"=>"layout_selector",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null],
+                                "video" => ["text" => "Video", "value" => null]
+                            ],
+                            "value"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Primary Image",
+                            "name"=>"primary_banner",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Secondary Image",
+                            "name"=>"secondary_banner",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_url",
+                            "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Image Alignment",
+                            "name" => "image_align",
+                            "value" => "left",
+                            "options" => [
+                                "left" => ["text" => "Left", "value" => null],
+                                "right" => ["text" => "Right", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Button Type",
+                            "name" => "button_type",
+                            "value" => "ghost",
+                            "options" => [
+                                "filled" => ["text" => "Filled", "value" => null],
+                                "ghost" => ["text" => "Ghost", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "title" => ["text" => "About Title", "value" => 40, "default"=>40,"name"=>"about_title"],
+                                "description" => ["text" => "About Description", "value" => 18, "default"=>18,"name"=>"about_description"]
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                )
             ],
             [
                 'name' => 'Clients & Partners',

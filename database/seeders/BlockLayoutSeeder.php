@@ -28,7 +28,7 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 3,
                 'identifier' => 'hero_default'
             ],
-           
+
             [
                 'name' => 'Tour Packages Default',
                 'block_id' => 4,
@@ -81,16 +81,16 @@ class BlockLayoutSeeder extends Seeder
                 'identifier' => 'about_one'
             ],
             [
+                'name' => 'About Two',
+                'block_id' => 11,
+                'identifier' => 'about_two'
+            ],
+            [
                 'name' => 'Blog One',
                 'block_id' => 10,
                 'identifier' => 'blog_one'
             ],
-         
-            [
-                'name' => 'Call to action One',
-                'block_id' => 9,
-                'identifier' => 'call_to_action_one'
-            ],
+
             [
                 'name' => 'Activities One',
                 'block_id' => 8,
@@ -136,7 +136,7 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 1,
                 'identifier' => 'header_three'
             ],
-           
+
         ];
 
         array_walk($blockLayouts, fn($blockLayout) => BlockLayout::create($blockLayout));

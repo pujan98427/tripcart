@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ExtraServiceItemRequest;
-use App\Http\Requests\ExtraServiceRequest;
 use App\Http\Resources\ExtraServiceResource;
 use App\Models\ExtraService;
 use App\Models\ExtraServiceItem;
@@ -25,7 +24,7 @@ class ExtraServiceController extends Controller
         );
     }
 
-    public function store(ExtraServiceRequest $request, ExtraServiceItemRequest $itemRequest): JsonResponse
+    public function store(ExtraServiceItemRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
 
@@ -43,7 +42,7 @@ class ExtraServiceController extends Controller
             'status' => 1,
         ]);
 
-        foreach ($itemRequest->serviceItems as $item) {
+        foreach ($validatedData['serviceItems'] as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
             auth()->user()?->extra_service_items()->create([
@@ -69,7 +68,7 @@ class ExtraServiceController extends Controller
             ->first();
     }
 
-    public function update(ExtraServiceRequest $request, ExtraServiceItemRequest $itemRequest, string $slug)
+    public function update(ExtraServiceItemRequest $request, string $slug)
     {
         $validatedData = $request->validated();
         if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
@@ -85,7 +84,7 @@ class ExtraServiceController extends Controller
             ]);
 
             $extraService->extra_service_items()->delete();
-            foreach ($itemRequest->serviceItems as $item) {
+            foreach ($validatedData['serviceItems'] as $item) {
                 $item_slug = Str::slugify(ExtraServiceItem::class, $item['title']);
                 $extraService->extra_service_items()->create(
                     [

@@ -1,70 +1,90 @@
 <script lang="ts" setup>
-import { reactive } from 'vue';
-const index = 7;
-interface Styles{
-    imageAlignment: string,
-    titleFontSize: string,
-    descriptionFontSize: string
+import {reactive, watch} from 'vue';
+
+interface PropsInterface {
+    name: string;
+    index: string | number;
+    userBlockId: number;
+    layout_settings:Object;
+    style_settings:Object;
 }
-const styles= reactive<Styles>({
-    "imageAlignment": 'right',
-    "titleFontSize": '40px',
-    "descriptionFontSize": '18px',
+
+interface Styles{
+    textAlignment: string,
+    titleFontSize: string,
+    descriptionFontSize: string,
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    name: '',
+    index: 0,
+    userBlockId: null,
+    layout_settings: null,
+    style_settings: null,
 })
+
+const styles= reactive<Styles>({
+    "textAlignment": props.style_settings && props.style_settings[0] ? props.style_settings[0].value : 'center',
+    "titleFontSize": props.style_settings && props.style_settings[1].options['title'] ? props.style_settings[1].options['title'].value + 'px' : 40 + 'px',
+    "descriptionFontSize": props.style_settings && props.style_settings[1].options['description'] ? props.style_settings[1].options['description'].value + 'px' : 18 + 'px',
+})
+
+watch(props, () => {
+    styles.textAlignment = props.style_settings && props.style_settings[0] ? props.style_settings[0].value : 'center';
+    styles.titleFontSize = props.style_settings && props.style_settings[1].options['title'] ? props.style_settings[1].options['title'].value + 'px' : 40+ 'px';
+    styles.descriptionFontSize = props.style_settings && props.style_settings[1].options['description'] ? props.style_settings[1].options['description'].value + 'px' : 18+ 'px';
+});
+
 </script>
 <template>
+
     <component :is="'style'">
         .cta{
-            --titleFontSize:{{ styles.titleFontSize }};
-            --descriptionFontSize:{{styles.descriptionFontSize}};
+        --titleFontSize:{{ styles.titleFontSize }};
+        --descriptionFontSize:{{styles.descriptionFontSize}};
         }
     </component>
-    <div  class="m-[var(--section-spacing)] relative cta" :alignment="styles.imageAlignment">
-        <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
-            <div
-                class="container-1320 mx-auto flex items-center cta-alignment  gap-10 md:gap-24"
-            >
-                <div class="flex-1">
-                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
-                        Embark on Your Next Adventure: Where Every Journey
-                        Begins!
-                    </h2>
-                    <div class="space-y-6 mt-6 text-base-80 text-lg">
-                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
-                            Start your next adventure with Travel Engine – your
-                            ultimate travel companion. Let your wanderlust soar!
-                            Start exploring today and let unforgettable
-                            experiences await!
-                        </p>
-                    </div>
-                    <a
-                        href=""
-                        class="inline-block group rounded-lg mt-8 text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6"
-                        >Plan Your Trip</a
-                    >
-                </div>
-                <figure class="md:basis-[561px]">
-                    <!-- <img
-                        class="max-h-[450px] w-full h-full object-cover rounded-3xl"
-                        src="https://img.freepik.com/free-photo/paraglider-tandem-flying-sea-shore-with-blue-water-sky-horison-view-paraglider-blue-lagoon-turkey_158595-6947.jpg?t=st=1709106446~exp=1709110046~hmac=e3c7d343317aeaf99c1e2235513db52e652e138143333312454c8c8fddbd8b02&w=1380"
-                        alt=""
-                    /> -->
-                    <div class=" bg-[rgba(var(--primary-color-20),1)]  h-[450px] w-full  object-cover rounded-3xl" ></div>
-                             
-                </figure>
+
+    <div  aria-labelledby="cta-section" class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  :alignment="styles.textAlignment">
+        <div class="relative overflow-hidden rounded-[32px]">
+          <div class="absolute inset-0 rounded-[32px]">
+            <div class="rounded-t-lg bg-[rgba(var(--primary-color-90),1)]  h-full w-full object-cover object-center" ></div>
+
             </div>
+          <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]">
+              <div class="relative container-1320 mx-auto    py-32 text-center">
+                <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
+                <div class="relative   max-w-[874px]    cta-alignment " style="">
+                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]">
+                        {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value ? props.layout_settings[2].value : "Embark on Your Next Adventure: Where Every Journey Begins!" }}
+                    </h2>
+                    <div class="space-y-6 mt-6 text-[rgb(var(--white-color))]  text-lg">
+                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" v-else>Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
+                    </div>
+                    <a :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : '#'"
+                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">
+                        {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value ? props.layout_settings[4].value : "Plan Your Trip" }}
+                    </a>
+                </div>
+              </div>
+          </div>
         </div>
+
     </div>
 </template>
 <style lang="scss" scoped>
 .cta{
     &[alignment="left"] .cta-alignment {
-        @apply flex-col-reverse md:flex-row-reverse;
+        @apply text-left;
     }
-   
+    &[alignment="center"] .cta-alignment{
+        @apply mx-auto text-center;
+    }
     &[alignment="right"] .cta-alignment{
-        @apply flex-col-reverse md:flex-row;
+        @apply ml-auto text-right;
     }
-  
+
 }
+
 </style>
