@@ -42,7 +42,7 @@ class ExtraServiceController extends Controller
             'status' => 1,
         ]);
 
-        foreach ($validatedData['serviceItems'] as $item) {
+        foreach ($request->serviceItems as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
             auth()->user()?->extra_service_items()->create([
@@ -84,7 +84,7 @@ class ExtraServiceController extends Controller
             ]);
 
             $extraService->extra_service_items()->delete();
-            foreach ($validatedData['serviceItems'] as $item) {
+            foreach ($request->serviceItems as $item) {
                 $item_slug = Str::slugify(ExtraServiceItem::class, $item['title']);
                 $extraService->extra_service_items()->create(
                     [
