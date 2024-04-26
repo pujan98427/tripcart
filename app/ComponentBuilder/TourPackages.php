@@ -43,10 +43,10 @@ class TourPackages extends ComponentBuilder
             $trips = $this->tripRepository->getTrips($this->userId,$count);
         }
         $pageToRender = $userPageBlock->blockLayout->identifier;
-
+        $componentIndex = $userPageBlock->blockLayout->id;
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings')
+            compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex')
         );
     }
 }

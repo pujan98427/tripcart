@@ -1,11 +1,11 @@
-<style>
-    .tour-package-section{
+
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section" >
+    <style>
+        #userBlockLayout-{{$componentIndex}}.tour-package-section{
             --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value:'#f2f7fc' }};
             --batchBackgroundColor:{{ $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value:'#FF754C' }};
-    }
-</style>
-
-<div class="m-[var(--section-spacing)] relative tour-package-section" >
+        }
+    </style>
     <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
     <p
         class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgba(var(--base-color-60),1)]"
