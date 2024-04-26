@@ -182,6 +182,7 @@ function closeModal() {
     formExtraServiceTitle.value = [];
     extraServiceItemValidationErrors.value = [];
     editExtraServiceValidationErrors.value = [];
+    extraServiceValidationErrors.value = [];
     showCreateExtraServiceModal.value = false;
     showEditModal.value = false;
 }
@@ -302,6 +303,11 @@ const addEditExtraService = (): void => {
 const updateExtraService = () => {
     editExtraServiceValidationErrors.value =[];
 
+    if(singleExtraService.value.title.length < 1){
+        extraServiceValidationErrors.value.title = ["Title is required"];
+        return;
+    }
+    
     axios
         .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
             title: singleExtraService.value.title,
@@ -693,6 +699,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         placeholder="Untitled"
                                         autofocus
                                         v-model="singleExtraService.title"
+                                    />
+                                    <ValidationError
+                                        :errors="
+                                            extraServiceValidationErrors.title
+                                        "
                                     />
                                     <div class="border-t border-base-20 mb-6 mt-3"></div>
                                     <div
