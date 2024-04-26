@@ -1,1 +1,73 @@
-<h1>About one</h1>
+<style>
+    #userBlockLayout-{{$componentIndex}} {
+        --titleFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->title->value.'px':'40px'}};
+        --descriptionFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->description->value.'px':'18px'}};
+    }
+    #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+        flex-direction: column-reverse;
+    }
+    #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+        flex-direction: column-reverse;
+    }
+    @media(min-width:767px){
+            #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+            flex-direction: row-reverse;
+        }
+        #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+            flex-direction: row;
+        }
+    }
+
+</style>
+
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
+    <div
+        class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
+    >
+        <figure class="md:basis-[572px]">
+            <!-- <img
+                class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full"
+                src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
+                alt=""
+            /> -->
+            <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[672px] w-[426px]  object-cover rounded-full" ></div>
+            <div class="border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
+                <!-- <img
+                    class=" w-full h-full object-cover rounded-full"
+                    src="https://img.freepik.com/free-photo/3d-illustration-traditional-mexican-table-celebrating-dia-de-los-muertos_1142-42906.jpg?t=st=1711516953~exp=1711520553~hmac=71712d63d31842c57e931c1d612fb286d512df604fa46a4578f49f5e3c69b70c&w=826"
+                    alt=""
+                /> -->
+                <div class="bg-[rgba(var(--primary-color-20),1)] w-full h-full object-cover rounded-full" ></div>
+
+            </div>
+        </figure>
+        <div class="flex-1">
+            <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
+                {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Unleashing the Power of Your Wanderlust"}}
+            </h2>
+            <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+                @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                    <p>{{$layout_settings[4]->value}}</p>
+                @else
+                    <div>
+                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
+                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
+                    </div>
+                @endif
+            </div>
+            <a
+                href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}"
+                class="inline-block group rounded-lg mt-10 py-3.5 px-6
+                {{
+                    $style_settings &&
+                    $style_settings[1] &&
+                    $style_settings[1]->value &&
+                    $style_settings[1]->value == 'filled'
+                    ? 'text-white bg-gradient-custom'
+                    : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                }}"
+            >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "More About Us"}}</a
+            >
+        </div>
+    </div>
+</div>

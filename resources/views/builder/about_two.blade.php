@@ -1,1 +1,74 @@
-<h1>About two</h1>
+<style>
+    #userBlockLayout-{{$componentIndex}} {
+        --titleFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->title->value.'px':'40px'}};
+        --descriptionFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->description->value.'px':'18px'}};
+    }
+    #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+        flex-direction: column-reverse;
+    }
+    #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+        flex-direction: column-reverse;
+    }
+    @media(min-width:767px){
+            #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+            flex-direction: row-reverse;
+        }
+        #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+            flex-direction: row;
+        }
+    }
+
+</style>
+
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : 'left'}}">
+    <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
+        <div
+            class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
+        >
+            <div class="flex-1">
+                <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
+                    {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : " Embark on Your Next Adventure: Where Every Journey Begins!"}}
+                </h2>
+                <div class="space-y-6 mt-6 text-base-80 text-lg">
+                    @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                        <p>{{$layout_settings[4]->value}}</p>
+                    @else
+                        <div>
+                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+                                Start your next adventure with Travel Engine – your
+                                ultimate travel companion. Let your wanderlust soar!
+                                Start exploring today and let unforgettable
+                                experiences await!
+                            </p>
+                        </div>
+                    @endif
+                </div>
+                <a
+                    href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}"
+                    class="inline-block group rounded-lg mt-10 py-3.5 px-6
+                    {{
+                        $style_settings &&
+                        $style_settings[1] &&
+                        $style_settings[1]->value &&
+                        $style_settings[1]->value == 'filled'
+                        ? 'text-white bg-gradient-custom'
+                        : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                    }}"
+                >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "Plan Your Trip"}}</a
+                >
+            </div>
+            <figure class="md:basis-[561px]">
+                @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
+                    <img
+                        class="max-h-[450px] w-full h-full object-cover rounded-3xl"
+                        src="{{$layout_settings[1]->value}}"
+                        alt=""
+                    /> 
+                @else
+                    <div class="bg-[rgba(var(--primary-color-20),1)]  h-[450px] w-full  object-cover rounded-3xl" ></div>
+                @endif
+
+            </figure>
+        </div>
+    </div>
+</div>
