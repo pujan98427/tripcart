@@ -746,7 +746,7 @@ const dropImagesGallery = ($event)=>{
                                     <img
                                         :src="formData.path"
                                         alt=""
-                                        class="rounded-lg max-h-[769px] mx-auto"
+                                        class="rounded-lg max-h-[630px] mx-auto"
                                     />
                                 </figure>
                                 <fieldset class="mt-6 flex items-center gap-4" >
