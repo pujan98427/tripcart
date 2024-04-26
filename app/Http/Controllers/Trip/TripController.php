@@ -67,6 +67,14 @@ class TripController extends Controller
        }
     }
 
+    public function clone(Trip $trip)
+    {
+        $newTrip = $trip->replicateQuietly();
+        $newTrip->destinations()->attach($trip->destinations()->pluck("id"));
+        $newTrip->activities()->attach($trip->activities()->pluck("id"));
+//        $newTrip->dates()->createMany($trip->dates->map(function ($date){ $date->}));
+    }
+
     public function update(TripRequest $request, string $slug): JsonResponse
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
@@ -74,14 +82,16 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
-            if ($request->filled('slug')) {
-                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
-                if (in_array($request->slug, $userTripSlugs, true)) {
-                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
-                } else{
-                    $validatedData['slug'] = $request->slug;
-                }
-            }
+//            if ($request->filled('slug')) {
+//                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
+//                if (in_array($request->slug, $userTripSlugs, true)) {
+//                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
+//                } else{
+//                    $validatedData['slug'] = $request->slug;
+//                }
+//            }
+            $validatedData['slug'] = $request->slug;
+
 
             if ($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);

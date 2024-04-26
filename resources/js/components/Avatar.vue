@@ -35,7 +35,7 @@ const cardId = ref<string>('travel-header-card');
 
 const logoutUser = () => {
     axios
-        .post('logout')
+        .post('/logout')
         .then((response: AxiosResponse) => {
             router.push({
                 name: 'login',

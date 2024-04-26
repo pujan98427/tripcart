@@ -383,9 +383,6 @@ const dropImagesGallery = ($event)=>{
         <form @submit.prevent="saveItineraries">
             <div>
                 <the-section-header @saveChangedData="saveChangedData">Itinerary</the-section-header>
-                <ValidationError
-                    :errors="validationTitleErrors.itinerary_title"
-                />
                 <div class="border-b border-base-20 my-4"></div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">

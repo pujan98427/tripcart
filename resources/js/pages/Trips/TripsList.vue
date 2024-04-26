@@ -21,6 +21,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import SearchField from "@/components/SearchField.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -114,6 +115,18 @@ const deleteTrip = (tripSlug): void => {
             toast.error(error.response.data.message);
         });
 };
+
+const cloneTrip = (tripSlug) => {
+    axios
+        .post(`/api/v1/trips/${tripSlug}/clone`)
+        .then((response: AxiosResponse) => {
+            fetchTripList();
+            toast.success("Cloned Successfully !");
+        })
+        .catch((error: AxiosError) => {
+            toast.error(error.response.data.message);
+        });
+}
 
 /*
     Bulk Delete Action
@@ -390,6 +403,25 @@ const isAllChecked = computed(() => {
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                             ></span>
                                                             Delete
+                                                        </span>
+                                                    </span>
+
+                                                    <span
+                                                        class="inline-block relative group text-base-50 hover:text-alert-green cursor-pointer"
+                                                        @click="
+                                                            cloneTrip(
+                                                                trip.slug,
+                                                            )
+                                                        "
+                                                    >
+                                                        <CopySvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Clone
                                                         </span>
                                                     </span>
                                                 </span>
