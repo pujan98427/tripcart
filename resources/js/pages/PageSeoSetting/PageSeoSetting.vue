@@ -381,7 +381,7 @@ const permalinkPercentage = computed(() =>
     calculatePercentage(generalPermalinkCount.value, 75),
 );
 const generalDescriptionPercentage = computed(() =>
-    calculatePercentage(generalDescriptionCount.value, 1000),
+    calculatePercentage(generalDescriptionCount.value, 160),
 );
 </script>
 <template>
@@ -567,7 +567,7 @@ const generalDescriptionPercentage = computed(() =>
                                             <span
                                                 class="text-base-70 font-medium text-sm"
                                                 >{{ generalDescriptionCount }} /
-                                                1000
+                                                160
                                             </span>
                                             <span
                                                 class="inline-block ml-4 relative overflow-hidden"
@@ -630,7 +630,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         :class="
                                                             parseInt(
                                                                 generalDescriptionCount,
-                                                            ) > 1000
+                                                            ) > 160
                                                                 ? 'bg-[#E33D2B]'
                                                                 : 'bg-[linear-gradient(to_right,#E33E2B_0%,#F06818_100%)]'
                                                         "
@@ -640,7 +640,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         :class="
                                                             parseInt(
                                                                 generalDescriptionCount,
-                                                            ) > 1000
+                                                            ) > 160
                                                                 ? 'bg-[#E33D2B]'
                                                                 : 'bg-[linear-gradient(to_right,#F16B17_0%,#F1A104_100%)]'
                                                         "
@@ -650,7 +650,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         :class="
                                                             parseInt(
                                                                 generalDescriptionCount,
-                                                            ) > 1000
+                                                            ) > 160
                                                                 ? 'bg-[#E33D2B]'
                                                                 : 'bg-[linear-gradient(to_right,#F1A404_0%,#D9B507_100%)]'
                                                         "
@@ -660,7 +660,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         :class="
                                                             parseInt(
                                                                 generalDescriptionCount,
-                                                            ) > 1000
+                                                            ) > 160
                                                                 ? 'bg-[#E33D2B]'
                                                                 : 'bg-[linear-gradient(to_right,#D4B509_0%,#7BB02C_100%)]'
                                                         "
@@ -670,7 +670,7 @@ const generalDescriptionPercentage = computed(() =>
                                                         :class="
                                                             parseInt(
                                                                 generalDescriptionCount,
-                                                            ) > 1000
+                                                            ) > 160
                                                                 ? 'bg-[#E33D2B]'
                                                                 : 'bg-[linear-gradient(to_right,#76AE2E_0%,#2DA24C_100%)]'
                                                         "
