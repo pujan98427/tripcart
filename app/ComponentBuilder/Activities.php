@@ -34,10 +34,10 @@ class Activities extends ComponentBuilder
             $activities = $this->activityRepository->getActivities($this->userId,$count);
         }
         $pageToRender = $userPageBlock->blockLayout->identifier;
-
+        $componentIndex = base64_encode(strval($userPageBlock->id));
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('activities', 'settings', 'seoActivitySlug', 'layout_settings','style_settings')
+            compact('activities', 'settings', 'seoActivitySlug', 'layout_settings','style_settings','componentIndex')
         );
     }
 }
