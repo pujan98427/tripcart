@@ -67,28 +67,44 @@ watch(props, () => {
 });
 
 const autoplayVideo = computed(() => {
-  let iframeCode = props.layout_settings[0].options['video'].value;
-  let doc = new DOMParser().parseFromString(iframeCode, "text/html");
-  let iframe = doc.querySelector('iframe');
-  if (iframe) {
-    let src = iframe.src;
-    if (src.includes('youtube')) {
-      let videoId = src.split('/')[src.split('/').length - 1].split('?')[0];
-      iframe.src = src.includes('?') ? `${src.split('?')[0]}?mute=1&autoplay=1&loop=1&playlist=${videoId}` : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
-    } else if (src.includes('vimeo')) {
-      iframe.src = src.includes('?') ? `${src}&autoplay=true&loop=true&muted=true` : `${src}?autoplay=true&loop=true&muted=true`;
+    let iframeCode = props.layout_settings[0].options["video"].value;
+    let doc = new DOMParser().parseFromString(iframeCode, "text/html");
+    let iframe = doc.querySelector("iframe");
+    if (iframe) {
+        let src = iframe.src;
+        if (src.includes("youtube")) {
+            let videoId = src
+                .split("/")
+                [src.split("/").length - 1].split("?")[0];
+            iframe.src = src.includes("?")
+                ? `${
+                      src.split("?")[0]
+                  }?mute=1&autoplay=1&loop=1&playlist=${videoId}`
+                : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
+        } else if (src.includes("vimeo")) {
+            iframe.src = src.includes("?")
+                ? `${src}&autoplay=true&loop=true&muted=true`
+                : `${src}?autoplay=true&loop=true&muted=true`;
+        }
+        return doc.body.innerHTML;
     }
-    return doc.body.innerHTML;
-  }
-  return iframeCode;
+    return iframeCode;
 });
 </script>
 
 <template>
     <component :is="'style'">
-        .hero-section{ --headingFontSize: {{ styles.headingFontSize }};
-        --descriptionFontSize: {{ styles.descriptionFontSize }}; } .hero-section
-        iframe{ width:100%; height:100%; }
+        #userBlockLayout-{{ index }}{ --headingFontSize:
+        {{ styles.headingFontSize }}; --descriptionFontSize:
+        {{ styles.descriptionFontSize }}; } #userBlockLayout-{{ index }} iframe{
+        width:100%; height:100%; } #userBlockLayout-{{
+            index
+        }}[alignment="left"] .hero-alignment { text-align:left; }
+        #userBlockLayout-{{ index }}[alignment="center"] .hero-alignment {
+        margin:0 auto; text-align:center; } #userBlockLayout-{{
+            index
+        }}[alignment="right"] .hero-alignment { margin-left:auto;
+        text-align:right; }
     </component>
 
     <div
@@ -144,7 +160,7 @@ const autoplayVideo = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class=" text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            class="text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
                         >
                             {{
                                 props.layout_settings &&
@@ -332,16 +348,3 @@ const autoplayVideo = computed(() => {
         </div>
     </div>
 </template>
-<style lang="scss" scoped>
-.hero-section {
-    &[alignment="left"] .hero-alignment {
-        @apply text-left;
-    }
-    &[alignment="center"] .hero-alignment {
-        @apply mx-auto text-center;
-    }
-    &[alignment="right"] .hero-alignment {
-        @apply ml-auto text-right;
-    }
-}
-</style>

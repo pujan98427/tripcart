@@ -191,7 +191,7 @@ function showMoreDestinations(index) {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{index}} .tour-package-section{ 
+        #userBlockLayout-{{index}}{ 
             --sectionBackgroundColor:{{ styles.sectionBackgroundColor }}; 
             --batchBackgroundColor:{{styles.batchBackgroundColor}}; 
         }
