@@ -43,7 +43,8 @@ class TourPackages extends ComponentBuilder
             $trips = $this->tripRepository->getTrips($this->userId,$count);
         }
         $pageToRender = $userPageBlock->blockLayout->identifier;
-        $componentIndex = $userPageBlock->blockLayout->id;
+        //user page block id retrieve to make each builder component index unique
+        $componentIndex = base64_encode($userPageBlock->id);
         return Blade::render(
             'builder.' . $pageToRender,
             compact('trips', 'settings', 'seoDestinationSlug', 'seoTripSlug', 'currency','layout_settings','style_settings','componentIndex')
