@@ -190,13 +190,13 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             document.getElementById("userBlockLayout-" + userBlockLayoutsSlot).scrollIntoView({ behavior: "smooth" });
         },
         copyUserBlockLayout(index) {
-            const duplicateUserBlockLayout = this.userBlockLayouts[index];
-            if (!duplicateUserBlockLayout) {
+            const originalUserBlockLayout = this.userBlockLayouts[index];
+            if (!originalUserBlockLayout) {
                 return;
             }
 
             const userBlockLayoutsSlot = index +1;
-
+            const duplicateUserBlockLayout = JSON.parse(JSON.stringify(originalUserBlockLayout));
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, duplicateUserBlockLayout);
 
             toast.success(duplicateUserBlockLayout.block_name + " block cloned successfully");
