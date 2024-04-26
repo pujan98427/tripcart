@@ -1,26 +1,26 @@
 
 <style>
-    .hero-section{  
+    #userBlockLayout-{{$componentIndex}}{  
         --headingFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'64px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}}; 
     } 
-    .hero-section[alignment="left"] .hero-alignment{
+    #userBlockLayout-{{$componentIndex}}[alignment="left"] .hero-alignment{
         text-align: left;
     }
-    .hero-section[alignment="center"] .hero-alignment{
+    #userBlockLayout-{{$componentIndex}}[alignment="center"] .hero-alignment{
         text-align: center;
         margin: 0 auto;
     }
-    .hero-section[alignment="right"] .hero-alignment{
+    #userBlockLayout-{{$componentIndex}}[alignment="right"] .hero-alignment{
         text-align: right;
         margin-left: auto;
     }
-    .hero-section iframe {
+    #userBlockLayout-{{$componentIndex}} iframe {
         width: 100%;
         height: 100%;
     }
 </style>
-<section aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
+<section id="userBlockLayout-{{$componentIndex}}" aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
     <div class="relative overflow-hidden ">
       <div class="absolute inset-0">
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='video')

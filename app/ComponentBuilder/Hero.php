@@ -22,10 +22,10 @@ class Hero extends ComponentBuilder
         $style_settings = $settings?$settings[1]->style_settings:null;
 
         $pageToRender = $userPageBlock->blockLayout->identifier;
-
+        $componentIndex = $userPageBlock->id;
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings')
+            compact('layout_settings', 'style_settings','componentIndex')
         );
     }
 }
