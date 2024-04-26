@@ -1,11 +1,11 @@
 @vite('resources/scss/font-awesome.scss')
 <style>
-    .feature-section {
+     #userBlockLayout-{{$componentIndex}} {
         --titleFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->title->value.'px':'16px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->description->value.'px':'16px'}};
     }
 </style>
-<div class="mt-10 md:mt-24 relative feature-section">
+<div id="userBlockLayout-{{$componentIndex}}" class="mt-10 md:mt-24 relative feature-section">
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->features)
         <div class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20">
             @foreach ($layout_settings[2]->features as $feature)

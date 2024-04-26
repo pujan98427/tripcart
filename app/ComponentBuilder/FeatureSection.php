@@ -17,10 +17,10 @@ class FeatureSection extends ComponentBuilder
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         $pageToRender = $userPageBlock->blockLayout->identifier;
-
+        $componentIndex = base64_encode(strval($userPageBlock->id));
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings','style_settings')
+            compact('layout_settings','style_settings','componentIndex')
         );
     }
 }
