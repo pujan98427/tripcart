@@ -5,6 +5,7 @@ namespace App\Services\TripDate;
 
 use App\Models\Agency;
 use App\Models\TripDate;
+use App\Models\TripPrice;
 use App\Services\Dates\DatePeriodService;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -31,7 +32,14 @@ class DateService extends RepeatDateService
             ->where('starting_at', '<=', now()->addMonths(config('travel-saas-agent.trip_date_allowed_months')))
             ->get();
 
-        $expandedDate = static::expandDates($dates);
+        $tripGroupDiscounts = TripPrice::query()
+                                ->where('trip_id', $id)
+                                ->pluck('has_group_discount')
+                                ->toArray();
+
+        $tripHasGroupDiscount = collect($tripGroupDiscounts)->contains(true);
+
+        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -103,18 +111,16 @@ class DateService extends RepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates): array
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 
         if (!$dates) {
             return [];
         }
-
-        $dates->each(function ($date) use (&$expandedDates) {
-        $hasGroupDiscount = false;
+        $dates->each(function ($date) use (&$expandedDates, &$hasGroupDiscount) {
             $date->prices->each(function ($_date) use (&$hasGroupDiscount){
-                if(count($_date->groupDiscounts) > 0){
+                if(count($_date->groupDiscounts) > 0 && !$hasGroupDiscount){
                     $hasGroupDiscount = true;
                 }
             });
