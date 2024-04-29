@@ -25,11 +25,11 @@
         class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px]">
-            @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
+            @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <img
                     class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
-                    src="{{$layout_settings[1]->value}}"
-                    alt=""
+                    src="{{$layout_settings[0]->options->image->value->path}}"
+                    alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
                 <div class="bg-[rgba(var(--primary-color-20),1)] md:h-[672px]  object-cover rounded-3xl"></div>

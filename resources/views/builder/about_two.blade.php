@@ -58,14 +58,14 @@
                 >
             </div>
             <figure class="md:basis-[561px]">
-                @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
+                @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
                         class="max-h-[450px] w-full h-full object-cover rounded-3xl"
-                        src="{{$layout_settings[1]->value}}"
-                        alt=""
-                    /> 
+                        src="{{$layout_settings[0]->options->image->value->path}}"
+                        alt="{{$layout_settings[0]->options->image->value->alt_text}}"
+                    />
                 @else
-                    <div class="bg-[rgba(var(--primary-color-20),1)]  h-[450px] w-full  object-cover rounded-3xl" ></div>
+                    <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[450px] w-full  object-cover rounded-3xl" ></div>
                 @endif
 
             </figure>
