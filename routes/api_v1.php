@@ -26,6 +26,7 @@ use App\Http\Controllers\Trip\{ActivityController,
     ItineraryController,
     MapController,
     PriceController,
+    TripCloneController,
     TripController,
     TripInfoController};
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
@@ -63,7 +64,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
-    Route::post('trips/{trip}/clone', [TripController::class, 'clone']);
+    Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('trips', TripController::class)->except('show');

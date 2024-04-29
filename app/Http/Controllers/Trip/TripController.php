@@ -18,11 +18,10 @@ use App\Models\TripDestinationTrip;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
-use DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -30,8 +29,10 @@ class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
-    ) {
+    )
+    {
     }
+
     public function index(Request $request)
     {
         return TripResource::collection(Trip::filteredTripList());
@@ -58,21 +59,13 @@ class TripController extends Controller
 
     public function checkIfTripExists(string $slug)
     {
-       $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
+        $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
 
-       if(!$trip){
-           return ApiResponse::error([], "Trip Not Found");
-       }else{
-           return ApiResponse::success([], "Trip Found");
-       }
-    }
-
-    public function clone(Trip $trip)
-    {
-        $newTrip = $trip->replicateQuietly();
-        $newTrip->destinations()->attach($trip->destinations()->pluck("id"));
-        $newTrip->activities()->attach($trip->activities()->pluck("id"));
-//        $newTrip->dates()->createMany($trip->dates->map(function ($date){ $date->}));
+        if (!$trip) {
+            return ApiResponse::error([], "Trip Not Found");
+        } else {
+            return ApiResponse::success([], "Trip Found");
+        }
     }
 
     public function update(TripRequest $request, string $slug): JsonResponse
@@ -253,6 +246,7 @@ class TripController extends Controller
         DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
         return ApiResponse::created('Add-on updated successfully', Response::HTTP_OK);
     }
+
     public function getTripExtraService(string $slug)
     {
         $trip = Trip::where('user_id', auth()->id())->where('slug', $slug)->first();
@@ -309,30 +303,29 @@ class TripController extends Controller
     public function allTrips()
     {
         return ApiResponse::success([
-            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory',0)->get()
+            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->get()
         ]);
     }
 
     public function getTripsForPageBuilder(Request $request)
     {
         $count = 3;
-        $layout_settings = $request->layout_settings?($request->layout_settings):null;
+        $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
 
         if ($layout_settings && $layout_settings[2]) {
             $count = $layout_settings[2]['value'];
         }
         if ($layout_settings && $layout_settings[3]) {
-            if ($layout_settings[3]['value']=='based_on_discount') {
-                $trips = $this->tripRepository->getTrips(auth()->user()->id,$count);
+            if ($layout_settings[3]['value'] == 'based_on_discount') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
             } else {
                 $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
-                $trips = $this->tripRepository->getTrips(auth()->user()->id,$count,'custom',$trip_ids);
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
             }
-        }
-        else {
-            $trips = $this->tripRepository->getTrips(auth()->user()->id,$count);
+        } else {
+            $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
         }
         $currency = auth()->user()->agency->currency;
-        return ['trips'=>TripPageBuilderResource::collection($trips),'currency'=>$currency];
+        return ['trips' => TripPageBuilderResource::collection($trips), 'currency' => $currency];
     }
 }

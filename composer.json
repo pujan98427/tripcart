@@ -18,7 +18,8 @@
     "laravel/tinker": "^2.8",
     "livewire/livewire": "^3.4",
     "spatie/eloquent-sortable": "^4.2",
-    "srmklive/paypal": "~3.0"
+    "srmklive/paypal": "~3.0",
+      "ext-gd": "*"
   },
   "require-dev": {
     "barryvdh/laravel-debugbar": "^3.9",
