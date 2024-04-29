@@ -1,10 +1,13 @@
 <style>
-    #userBlockLayout-{{$componentIndex}}.tour-package-section{
+    .tour-package-section[id="userBlockLayout-{{$componentIndex}}"]{
         --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value:'#f2f7fc' }};
         --batchBackgroundColor:{{ $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value:'#FF754C' }};
     }
+
 </style>
+
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section">
+    
     <div
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
@@ -185,4 +188,5 @@
         </div>
     </div>
 </div>
+
 

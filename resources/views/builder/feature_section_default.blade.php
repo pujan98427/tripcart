@@ -1,6 +1,6 @@
 @vite('resources/scss/font-awesome.scss')
 <style>
-     #userBlockLayout-{{$componentIndex}} {
+     [id="userBlockLayout-{{$componentIndex}}"] {
         --titleFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->title->value.'px':'16px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->description->value.'px':'16px'}};
     }
