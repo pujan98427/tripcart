@@ -25,20 +25,25 @@
         class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px]">
-            <!-- <img
-                class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full"
-                src="https://img.freepik.com/free-photo/full-shot-people-jumping_23-2149153254.jpg?t=st=1709097673~exp=1709101273~hmac=4ff12c5c63e4221d94b54ff8cec40144c862ba8c179f6310418dc97a3b88fd0b&w=740"
-                alt=""
-            /> -->
-            <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[672px] w-[426px]  object-cover rounded-full" ></div>
+            @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
+                <img
+                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full"
+                    src="{{$layout_settings[0]->options->image->value->path}}"
+                    alt="{{$layout_settings[0]->options->image->value->alt_text}}"
+                />
+            @else
+                <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[672px] w-[426px]  object-cover rounded-full" ></div>
+            @endif
             <div class="border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
-                <!-- <img
-                    class=" w-full h-full object-cover rounded-full"
-                    src="https://img.freepik.com/free-photo/3d-illustration-traditional-mexican-table-celebrating-dia-de-los-muertos_1142-42906.jpg?t=st=1711516953~exp=1711520553~hmac=71712d63d31842c57e931c1d612fb286d512df604fa46a4578f49f5e3c69b70c&w=826"
-                    alt=""
-                /> -->
-                <div class="bg-[rgba(var(--primary-color-20),1)] w-full h-full object-cover rounded-full" ></div>
-
+                @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
+                    <img
+                        class=" w-full h-full object-cover rounded-full"
+                        src="{{$layout_settings[1]->options->image->value->path}}"
+                        alt="{{$layout_settings[1]->options->image->value->alt_text}}"
+                    />
+                @else
+                    <div class="bg-[rgba(var(--primary-color-20),1)] w-full h-full object-cover rounded-full" ></div>
+                @endif
             </div>
         </figure>
         <div class="flex-1">
