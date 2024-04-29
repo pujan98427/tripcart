@@ -508,7 +508,7 @@ function removeImage(block) {
                                        Video Iframe
                                     </span>
                                     <div class="mt-2">
-                                        <textarea class="w-full border text-sm border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px] " v-autoResize cols="50"  placeholder="<iframe></iframe>" v-model="block.options.video.value"/>
+                                        <textarea class="w-full border text-sm placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px] " v-autoResize cols="50"  placeholder="<iframe></iframe>" v-model="block.options.video.value"/>
                                     </div>
                                 </div>
                         </div>
@@ -521,7 +521,7 @@ function removeImage(block) {
                         <div class="px-6" v-if="block.type=='description'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
                             <fieldset class="mt-1.5 ">
-                                <textarea class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="block.value" cols="50"  placeholder="Enter text here" :name="block.name" v-autoResize></textarea>
+                                <textarea class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="block.value" cols="50"  placeholder="Enter text here" :name="block.name" v-autoResize></textarea>
                             </fieldset>
                         </div>
                         <div class="px-6" v-if="block.type=='select'">
@@ -699,7 +699,7 @@ function removeImage(block) {
                                                             <label
                                                                 class="inline-block text-sm font-semibold text-base-500 mb-1.5">{{ field.text }}</label>
                                                             <textarea
-                                                                class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4" v-model="field.value" cols="50"  placeholder="Enter text here" :name="field.name" v-autoResize></textarea>
+                                                                class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4" v-model="field.value" cols="50"  placeholder="Enter text here" :name="field.name" v-autoResize></textarea>
 
                                                         </div>
                                                     </template>
@@ -1036,7 +1036,7 @@ function removeImage(block) {
                                         <label
                                             class="inline-block text-sm font-semibold text-base-500 mb-1.5">Description</label>
                                         <textarea
-                                            class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"></textarea>
+                                            class="mt-1.5 w-full border border-base-30 placeholder:text-base-40 text-sm rounded shadow-1 py-2.5 px-4"></textarea>
 
                                     </div>
                                     <div class="mt-6">
@@ -1261,7 +1261,7 @@ function removeImage(block) {
                                 </label>
                                 <div class="mt-4">
                                     <textarea v-autoResize
-                                              class="w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                              class="w-full border border-base-30 placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                               placeholder="Heading here"></textarea>
                                 </div>
                             </div>
@@ -1838,7 +1838,7 @@ function removeImage(block) {
                                                 >
 
                                                 <textarea
-                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                    class="mt-1.5 w-full border placeholder:text-base-40 border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                     v-model="
                                                         galleryFormData.caption
                                                     "
