@@ -1,19 +1,19 @@
 <style>
-    #userBlockLayout-{{$componentIndex}} {
+    [id="userBlockLayout-{{$componentIndex}}"] {
         --titleFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->title->value.'px':'40px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[2] && $style_settings[2]->options ? $style_settings[2]->options->description->value.'px':'18px'}};
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="right"] .about-alignment{
         flex-direction: column-reverse;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .about-alignment{
         flex-direction: column-reverse;
     }
     @media(min-width:767px){
-            #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
+            [id="userBlockLayout-{{$componentIndex}}"][alignment="right"] .about-alignment{
             flex-direction: row-reverse;
         }
-        #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
+        [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .about-alignment{
             flex-direction: row;
         }
     }

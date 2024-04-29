@@ -1,17 +1,17 @@
 <style>
-    #userBlockLayout-{{$componentIndex}} {
+    [id="userBlockLayout-{{$componentIndex}}"] {
         --titleFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'40px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'18px'}};
     }
 
-    #userBlockLayout-{{$componentIndex}}[alignment="left"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .cta-alignment { 
         text-align: left;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="center"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="center"] .cta-alignment { 
         text-align: center;
         margin: 0 auto;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="right"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="right"] .cta-alignment { 
         text-align: right;
         margin-left: auto;
     }

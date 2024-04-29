@@ -1,21 +1,21 @@
 
 <style>
-    #userBlockLayout-{{$componentIndex}}{  
+    [id="userBlockLayout-{{$componentIndex}}"]{  
         --headingFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'64px'}};
         --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}}; 
     } 
-    #userBlockLayout-{{$componentIndex}}[alignment="left"] .hero-alignment{
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .hero-alignment{
         text-align: left;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="center"] .hero-alignment{
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="center"] .hero-alignment{
         text-align: center;
         margin: 0 auto;
     }
-    #userBlockLayout-{{$componentIndex}}[alignment="right"] .hero-alignment{
+    [id="userBlockLayout-{{$componentIndex}}"][alignment="right"] .hero-alignment{
         text-align: right;
         margin-left: auto;
     }
-    #userBlockLayout-{{$componentIndex}} iframe {
+    [id="userBlockLayout-{{$componentIndex}}"] iframe {
         width: 100%;
         height: 100%;
     }
