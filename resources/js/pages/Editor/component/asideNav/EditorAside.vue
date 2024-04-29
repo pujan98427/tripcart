@@ -58,6 +58,7 @@ const {
 const imageId = ref(null);
 const toast = createToaster();
 const showRepeater = ref(false);
+const secondaryImage = ref(false);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
 
@@ -288,7 +289,8 @@ interface validationErrorInterface {
 const validationError = ref<validationErrorInterface>({
     image: [],
 });
-function toggleGallery() {
+function toggleGallery(index=0) {
+    secondaryImage.value = index==0?false:true;
     imageUrls.value = [];
     validationError.value.image = [];
     toggleImageModal();
@@ -378,7 +380,11 @@ const uploadInEditor = (): void => {
         });
 };
 function selectThisImage(image) {
-    builderStore.activeTab.layout_settings[0].options.image.value = image;
+    if (secondaryImage.value==true) {
+        builderStore.activeTab.layout_settings[1].options.image.value = image;
+    } else {
+        builderStore.activeTab.layout_settings[0].options.image.value = image;
+    }
     imageModal.value = false;
     galleryFormData.value = {
         id: null,
@@ -436,7 +442,7 @@ function removeImage(block) {
                     <template v-for="(block,index) in builderStore.layout_settings" :key="index">
                         <div class="px-6" v-if="block.type=='selection_option'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
-                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1" v-if="block.options.length>1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
                                            class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
@@ -457,7 +463,7 @@ function removeImage(block) {
                                         <label for="gallery-upload">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
-                                                @click.prevent="toggleGallery">
+                                                @click.prevent="toggleGallery(index)">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>

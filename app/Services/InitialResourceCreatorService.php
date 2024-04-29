@@ -62,7 +62,7 @@ class InitialResourceCreatorService
     public static function createSeo($user): void
     {
         $user->seo()->create([
-            'trip' => 'tours',
+            'trip' => 'tour',
             'destination' => 'destinations',
             'activity' => 'activities',
             'is_breadcrumb_enabled' => 1,

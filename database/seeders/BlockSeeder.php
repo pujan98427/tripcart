@@ -495,6 +495,16 @@ class BlockSeeder extends Seeder
                 'layout_settings'=>json_encode(
                     [
                         [
+                            "type"=>"selection_option",
+                            "text" => "Banner Image",
+                            "name"=>"banner_image",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
                             "type"=>"layout_selection",
                             "text" => "Layout",
                             "name"=>"layout_selector",
@@ -503,16 +513,6 @@ class BlockSeeder extends Seeder
                                 "video" => ["text" => "Video", "value" => null]
                             ],
                             "value"=>null,
-                            "classes"=>'border-b my-4',
-                        ],
-                        [
-                            "type"=>"selection_option",
-                            "text" => "Banner Image",
-                            "name"=>"banner_image",
-                            "options" => [
-                                "image" => ["text" => "Image", "value" => null]
-                            ],
-                            "value"=>'image',
                             "classes"=>'border-b my-4',
                         ],
                         [
@@ -584,17 +584,6 @@ class BlockSeeder extends Seeder
                 'layout_settings'=>json_encode(
                     [
                         [
-                            "type"=>"layout_selection",
-                            "text" => "Layout",
-                            "name"=>"layout_selector",
-                            "options" => [
-                                "image" => ["text" => "Image", "value" => null],
-                                "video" => ["text" => "Video", "value" => null]
-                            ],
-                            "value"=>null,
-                            "classes"=>'border-b my-4',
-                        ],
-                        [
                             "type"=>"selection_option",
                             "text" => "Primary Image",
                             "name"=>"primary_banner",
@@ -612,6 +601,17 @@ class BlockSeeder extends Seeder
                                 "image" => ["text" => "Image", "value" => null]
                             ],
                             "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"layout_selection",
+                            "text" => "Layout",
+                            "name"=>"layout_selector",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null],
+                                "video" => ["text" => "Video", "value" => null]
+                            ],
+                            "value"=>null,
                             "classes"=>'border-b my-4',
                         ],
                         [
