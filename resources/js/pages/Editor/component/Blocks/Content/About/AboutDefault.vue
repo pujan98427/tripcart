@@ -53,9 +53,9 @@ watch(props, () => {
             <figure class="md:basis-[572px]">
                     <img
                         class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
-                        :src="props.layout_settings[1].value"
-                        alt=""
-                        v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options.value"
+                        :src="props.layout_settings[0].options['image'].value.path"
+                        :alt="props.layout_settings[0].options['image'].value.alt_text"
+                        v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"
                     />
                     <div class=" bg-[rgba(var(--primary-color-10),1)] md:h-[672px]  object-cover rounded-3xl" v-else></div>
             </figure>

@@ -46,12 +46,8 @@ watch(props, () => {
     </component>
 
     <div  aria-labelledby="cta-section" class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  :alignment="styles.textAlignment">
-        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="background-image: url(https://img.freepik.com/free-photo/person-caring-protecting-mother-earth-earth-day_23-2151262640.jpg?size=626&ext=jpg);">
-          <!-- <div class="absolute inset-0 rounded-[32px]">
-            <img src="https://img.freepik.com/free-photo/person-caring-protecting-mother-earth-earth-day_23-2151262640.jpg?size=626&ext=jpg" class="w-full h-full object-cover" alt="">
-            <div class="rounded-t-lg bg-[rgba(var(--primary-color-90),1)]  h-full w-full object-cover object-center" ></div>
-
-            </div> -->
+        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover"
+            :style="props.layout_settings[0].options['image'].value && props.layout_settings[0].options['image'].value.path ? `background-image: url(${props.layout_settings[0].options['image'].value.path});`:'background-color: #4092ff;'">
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]">
               <div class="relative container-1320 mx-auto    py-32 text-center">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
