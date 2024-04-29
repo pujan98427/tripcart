@@ -136,6 +136,11 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 1,
                 'identifier' => 'header_three'
             ],
+            [
+                'name' => 'Header Four',
+                'block_id' => 1,
+                'identifier' => 'header_four'
+            ],
 
         ];
 
