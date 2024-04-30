@@ -123,7 +123,7 @@ const overlayComputed = computed(() => {
             --headingFontSize:{{ styles.headingFontSize }};
              --descriptionFontSize:{{ styles.descriptionFontSize }};
          } 
-     
+         {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
     </component>
 
     <div

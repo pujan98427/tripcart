@@ -35,7 +35,7 @@ class BlockSeeder extends Seeder
                         "text" => "Banner Type",
                         "name"=>"banner_type",
                         "options" => [
-                            "image" => ["text" => "Image", "value" => null],
+                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8'],
                             "video" => ["text" => "Video", "value" => null]
                         ],
                         "value"=>'image',       //url or image based on condition above
@@ -76,7 +76,14 @@ class BlockSeeder extends Seeder
                         "value" => true,
                         "description" => "Enable this option to show the tour search",
                         "classes"=>'border-b my-4',
-                    ]
+                    ],
+                    [
+                        "name"=>"custom_css",
+                        "type"=>"custom_css",
+                        "text" => "Custom CSS",
+                        "value" => null,
+                        "classes"=>'border-b my-4',
+                    ],
                 ]),
                 'style_settings'=>json_encode(
                 [
@@ -155,6 +162,13 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_url",
                             "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
@@ -313,6 +327,13 @@ class BlockSeeder extends Seeder
                                 ]
                             ]
                         ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
                     ]),
                     'style_settings'=>json_encode(
                     [
@@ -388,6 +409,13 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_url",
                             "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
@@ -470,6 +498,13 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -540,6 +575,13 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_url",
                             "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
@@ -639,6 +681,13 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"button_url",
                             "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
