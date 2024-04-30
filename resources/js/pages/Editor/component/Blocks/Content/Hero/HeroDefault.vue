@@ -90,21 +90,40 @@ const autoplayVideo = computed(() => {
     }
     return iframeCode;
 });
+
+const overlayComputed = computed(() => {
+    if(styles.textAlignment == 'left'){
+        return {
+            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+        };
+    }
+    else if(styles.textAlignment == 'center'){
+        return {
+            backgroundColor: `rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100))`,
+        };
+    }
+    else if(styles.textAlignment == 'right'){
+        return {
+            backgroundImage: `linear-gradient(270deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+        };
+    }
+    else {
+        return{
+            backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
+
+        }
+    };
+});
+
 </script>
 
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }}{ --headingFontSize:
-        {{ styles.headingFontSize }}; --descriptionFontSize:
-        {{ styles.descriptionFontSize }}; } #userBlockLayout-{{ index }} iframe{
-        width:100%; height:100%; } #userBlockLayout-{{
-            index
-        }}[alignment="left"] .hero-alignment { text-align:left; }
-        #userBlockLayout-{{ index }}[alignment="center"] .hero-alignment {
-        margin:0 auto; text-align:center; } #userBlockLayout-{{
-            index
-        }}[alignment="right"] .hero-alignment { margin-left:auto;
-        text-align:right; }
+        #userBlockLayout-{{ index }}{ 
+            --headingFontSize:{{ styles.headingFontSize }};
+             --descriptionFontSize:{{ styles.descriptionFontSize }};
+         } 
+     
     </component>
 
     <div
@@ -112,6 +131,7 @@ const autoplayVideo = computed(() => {
         class="mx-auto relative hero-section scroll-mt-12"
         :alignment="styles.textAlignment"
     >
+        
         <div class="relative overflow-hidden">
             <div class="absolute inset-0">
                 <template v-if="props.layout_settings[0].value == 'video'">
@@ -151,8 +171,12 @@ const autoplayVideo = computed(() => {
                     v-else
                 ></div>
             </div>
+            <!-- class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]" 
+            :class="'relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_'+props.layout_settings[0].options['image'].opacity+')]'"
+            -->
             <div
-                :class="'relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_'+props.layout_settings[0].options['image'].opacity+')]'"
+                :class="'relative '"
+                :style="overlayComputed"
             >
                 <div
                     class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"
@@ -348,3 +372,13 @@ const autoplayVideo = computed(() => {
         </div>
     </div>
 </template>
+<style>
+    .hero-section iframe{
+    width:100%; height:100%; } 
+
+    .hero-alignment[alignment="left"] .hero-alignment{ text-align:left; }
+    .hero-section[alignment="center"] .hero-alignment {
+    margin:0 auto; text-align:center; } 
+    .hero-section[alignment="right"] .hero-alignment { margin-left:auto;
+    text-align:right; }
+</style>
