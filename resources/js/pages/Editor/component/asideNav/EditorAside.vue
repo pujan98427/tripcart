@@ -442,7 +442,7 @@ function removeImage(block) {
                     <template v-for="(block,index) in builderStore.layout_settings" :key="index">
                         <div class="px-6" v-if="block.type=='selection_option'">
                             <label class="text-sm inline-block"> {{ block.text }} </label>
-                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1" v-if="block.options.length>1">
+                            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1" v-if="Object.keys(block.options).length>1">
                                 <span v-for="(option,index) in block.options" :key="index" class="block flex-1">
                                     <input :id="index" v-model="block.value" :name="block.name" :value="index"
                                            class="hidden peer" type="radio" :checked="block.value==index?true:false"/>
