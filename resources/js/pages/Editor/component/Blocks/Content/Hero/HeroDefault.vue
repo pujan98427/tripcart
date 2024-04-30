@@ -152,7 +152,7 @@ const autoplayVideo = computed(() => {
                 ></div>
             </div>
             <div
-                class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]"
+                :class="'relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_'+props.layout_settings[0].options['image'].opacity+')]'"
             >
                 <div
                     class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"
