@@ -22,7 +22,7 @@
 </style>
 @if ($layout_settings[6] && $layout_settings[6]->value)
     <style>
-        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[6]->value }}
+        {{ $layout_settings[6]->value }}
     </style>
 @endif
 <section id="userBlockLayout-{{$componentIndex}}" aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
