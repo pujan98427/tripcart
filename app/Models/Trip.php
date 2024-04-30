@@ -176,4 +176,14 @@ class Trip extends Model
     {
         return $this->morphMany(PageSocialSeoSetting::class, 'seoable');
     }
+
+    public function extraServices()
+    {
+        return $this->belongsToMany(ExtraService::class, "trip_extra_services", "trip_id", "extra_service_id");
+    }
+
+    public function userTripInfos()
+    {
+        return $this->hasMany(UserTripInfo::class);
+    }
 }
