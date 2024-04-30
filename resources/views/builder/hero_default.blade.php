@@ -69,7 +69,7 @@
             </div>
         @endif
       </div>
-      <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]">
+      <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)]" style="{{$layout_settings[0]->options->image->opacity}}">
           <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
             <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
             <div class="relative   max-w-[634px]    hero-alignment " style="">
