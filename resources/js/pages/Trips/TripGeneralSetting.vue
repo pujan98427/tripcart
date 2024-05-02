@@ -403,6 +403,9 @@ const removeUploadedImageGeneral = (index): void => {
     validationErrors.value.images = [];
 };
 
+ const removeDestination=(index)=> {
+    generalTrip.value.destinations.splice(index, 1);
+ }
 const removeSelectedImage = (index): void => {
     generalTrip.value.selectedImages.splice(index, 1);
 };
@@ -508,9 +511,7 @@ const createActivity = (): void => {
         });
 };
 
-function toggleDropdown() {
-    showDropdown.value = !showDropdown.value;
-}
+
 
 function toggleDestinationModal() {
     newDestinationModal.value = !newDestinationModal.value;
@@ -552,11 +553,21 @@ function closeModal(closeGallery = null) {
         generalTrip.value.selectedImages = [...tempSelectedImages.value];
     }
 }
+function toggleDropdown(event) {
+    
+    if (
+        !event.target.closest(".fatCrossSvg") 
+    ){
+        showDropdown.value = !showDropdown.value;
 
+    }
+   
+}
 const emitAfterClickOutside = (event) => {
     if (
         !event.target.closest(".select-dropdown") &&
-        !event.target.closest(".destinationInput")
+        !event.target.closest(".destinationInput") &&
+        !event.target.closest(".eachDestination") 
     ) {
         showDropdown.value = false;
     }
@@ -850,11 +861,11 @@ const dropImagesGallery = ($event) => {
                                 :class="
                                     generalTrip.destinations.length <= 0
                                         ? 'px-3 py-[11px]'
-                                        : 'px-1 py-[3px]'
+                                        : 'px-1 py-[3px] '
                                 "
-                                class="w-full border border-base-30 destinationInput rounded text-left customFocus"
+                                class="w-full border border-base-30 destinationInput rounded text-left customFocus pr-6"
                                 type="button"
-                                @click="toggleDropdown"
+                                @click="toggleDropdown($event)"
                             >
                                 <p
                                     v-if="generalTrip.destinations.length <= 0"
@@ -867,11 +878,12 @@ const dropImagesGallery = ($event) => {
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2  m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
-                                            class="scale-[0.8] text-base-50 group-hover:text-white group-focus:text-white w-3 inline-block"
+                                            class="scale-[0.8] fatCrossSvg text-base-50 group-hover:text-white group-focus:text-white w-3 inline-block"
+                                            @click="removeDestination(index)"
                                         />
                                     </span>
                                 </p>
@@ -879,7 +891,7 @@ const dropImagesGallery = ($event) => {
                                     :class="
                                         showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
-                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-2/4 -translate-y-2/4 text-base-50"
+                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4  text-base-50"
                                 >
                                     <ChevronFatDownSvg />
                                 </span>
