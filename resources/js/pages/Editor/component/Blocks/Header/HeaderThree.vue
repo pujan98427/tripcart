@@ -65,7 +65,7 @@ const getNavigationLists = () => {
         }}; --topHeaderTextColor: {{ styles.topTextColor }};
         --topHeaderIconColor: {{ styles.topIconColor }}; }
     </component>
-    <header class="relative">
+    <header >
         <div class="bg-[var(--topHeaderBackgroundColor)] hidden md:block">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">

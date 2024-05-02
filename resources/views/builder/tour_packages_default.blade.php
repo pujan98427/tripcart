@@ -1,5 +1,5 @@
 <style>
-    .tour-package-section[id="userBlockLayout-{{$componentIndex}}"]{
+    [id="userBlockLayout-{{$componentIndex}}"]{
         --sectionBackgroundColor: {{ $style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value:'#f2f7fc' }};
         --batchBackgroundColor:{{ $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value:'#FF754C' }};
     }
