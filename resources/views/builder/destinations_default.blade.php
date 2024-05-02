@@ -1,3 +1,9 @@
+@if ($layout_settings[7] && $layout_settings[7]->value)
+    <style>
+        {{ $layout_settings[7]->value }}
+    </style>
+@endif
+
 <div class="m-[var(--section-spacing)] relative destination-section">
     <h2 class="text-center text-6xl">
         {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Next Travel Destinations" }}

@@ -50,18 +50,19 @@ watch( props, () => {
 </script>
 <template>
     <component :is="'style'">
-      
+
         #userBlockLayout-{{index}} {
             --titleFontSize:{{ styles.titleFontSize }};
-            --descriptionFontSize:{{styles.descriptionFontSize}}; 
+            --descriptionFontSize:{{styles.descriptionFontSize}};
         }
+        {{ props.layout_settings[3]?props.layout_settings[3].value:'' }}
     </component>
     <div  class="mt-10 md:mt-24 relative feature-section">
         <div
             class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].features">
             <div v-for="(feature, index) in props.layout_settings[2].features" :key="index" class="text-center"
-            
+
             >
                 <span
                     class="inline-flex items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"

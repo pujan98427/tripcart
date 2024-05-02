@@ -45,6 +45,7 @@ watch(props, () => {
             --titleFontSize:{{ styles.titleFontSize }};
             --descriptionFontSize:{{styles.descriptionFontSize}};
         }
+        {{ props.layout_settings[7]?props.layout_settings[7].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div

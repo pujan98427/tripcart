@@ -125,7 +125,9 @@ const getDestinationsData = () => {
 }
 </script>
 <template>
-
+    <component :is="'style'">
+        {{ props.layout_settings[7]?props.layout_settings[7].value:'' }}
+    </component>
     <div  class="m-[var(--section-spacing)] relative destination-section">
         <h2 class="text-center text-6xl">
             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Next Travel Destinations" }}

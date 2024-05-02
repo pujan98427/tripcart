@@ -4,21 +4,27 @@
         --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'18px'}};
     }
 
-    [id="userBlockLayout-{{$componentIndex}}"] [alignment="left"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"] [alignment="left"] .cta-alignment {
         text-align: left;
     }
-    [id="userBlockLayout-{{$componentIndex}}"] [alignment="center"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"] [alignment="center"] .cta-alignment {
         text-align: center;
         margin: 0 auto;
     }
-    [id="userBlockLayout-{{$componentIndex}}"] [alignment="right"] .cta-alignment { 
+    [id="userBlockLayout-{{$componentIndex}}"] [alignment="right"] .cta-alignment {
         text-align: right;
         margin-left: auto;
     }
-    
+
 </style>
 
-<div id="userBlockLayout-{{$componentIndex}}"  class="container-1320 mx-auto" >
+@if ($layout_settings[6] && $layout_settings[6]->value)
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[6]->value }}
+    </style>
+@endif
+
+<div id="userBlockLayout-{{$componentIndex}}"  class="container-1320 mx-auto cta" >
     <div class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'center'}}">
         <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? 'background-image: url('.$layout_settings[0]->options->image->value->path.');':'background-color: #4092ff;' }}">
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]">

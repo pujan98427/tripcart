@@ -4,6 +4,13 @@
         --batchBackgroundColor:{{ $style_settings && $style_settings[2] && $style_settings[2]->value ? $style_settings[2]->value:'#FF754C' }};
     }
 </style>
+
+@if ($layout_settings[6] && $layout_settings[6]->value)
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[6]->value }}
+    </style>
+@endif
+
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section" >
     <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
     <p

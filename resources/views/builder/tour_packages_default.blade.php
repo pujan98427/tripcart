@@ -6,8 +6,14 @@
 
 </style>
 
+@if ($layout_settings[6] && $layout_settings[6]->value)
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[6]->value }}
+    </style>
+@endif
+
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section">
-    
+
     <div
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
     >

@@ -1,4 +1,10 @@
-<div class="m-[var(--section-spacing)] relative">
+@if ($layout_settings[6] && $layout_settings[6]->value)
+    <style>
+        {{ $layout_settings[6]->value }}
+    </style>
+@endif
+
+<div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
         <h2 class="text-center text-6xl">
             {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Most Popular Activities" }}

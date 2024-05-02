@@ -119,7 +119,10 @@ const getActivitiesData = () => {
 }
 </script>
 <template>
-    <div  class="m-[var(--section-spacing)] relative">
+    <component :is="'style'">
+        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
+    </component>
+    <div  class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">
             <h2 class="text-center text-6xl">
                 {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Most Popular Activities" }}

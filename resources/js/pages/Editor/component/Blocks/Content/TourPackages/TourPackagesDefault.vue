@@ -191,10 +191,11 @@ function showMoreDestinations(index) {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{index}}{ 
-            --sectionBackgroundColor:{{ styles.sectionBackgroundColor }}; 
-            --batchBackgroundColor:{{styles.batchBackgroundColor}}; 
+        #userBlockLayout-{{index}}{
+            --sectionBackgroundColor:{{ styles.sectionBackgroundColor }};
+            --batchBackgroundColor:{{styles.batchBackgroundColor}};
         }
+        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div

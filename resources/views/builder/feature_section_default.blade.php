@@ -5,6 +5,13 @@
         --descriptionFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->description->value.'px':'16px'}};
     }
 </style>
+
+@if ($layout_settings[3] && $layout_settings[3]->value)
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[3]->value }}
+    </style>
+@endif
+
 <div id="userBlockLayout-{{$componentIndex}}" class="mt-10 md:mt-24 relative feature-section">
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->features)
         <div class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-20">

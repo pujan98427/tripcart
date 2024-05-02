@@ -119,7 +119,10 @@ const getActivitiesData = () => {
 }
 </script>
 <template>
-    <div  class="m-[var(--section-spacing)] relative">
+    <component :is="'style'">
+        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
+    </component>
+    <div  class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">
             <h2 class="text-center text-6xl">
                 {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Most Popular Activities" }}
@@ -168,7 +171,7 @@ const getActivitiesData = () => {
                             alt=""
                             v-if="activity.image"
                             class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
-                            
+
                         />
                         <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     </figure>

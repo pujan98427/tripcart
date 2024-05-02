@@ -20,7 +20,13 @@
 
 </style>
 
-<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[1] && $style_settings[1]->value ? $style_settings[1]->value : 'left'}}">
+@if ($layout_settings[7] && $layout_settings[7]->value)
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[7]->value }}
+    </style>
+@endif
+
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
         <div
             class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
