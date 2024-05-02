@@ -27,6 +27,10 @@
                 <span class="align-middle font-medium text-base-100">{{
                         message
                     }}</span>
+
+                 <span v-if="actionLink != null" class="font-medium text-blue-600 underline dark:text-blue-500 hover:no-underline">
+                         <a href="/" class="btn underline" target="_blank">View</a>
+                     </span>
             </span>
             <span
                 class="inline-block align-middle cursor-pointer transition-all duration-300 ease-in-out scale-100 hover:scale-110"
@@ -119,6 +123,10 @@ export default {
             type: Function,
             default: () => {
             }
+        },
+        actionLink : {
+            type: String,
+            default : null
         }
     },
     data() {

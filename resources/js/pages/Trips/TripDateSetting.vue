@@ -169,7 +169,7 @@ function saveDate(showToast = true): void {
         .then((response: AxiosResponse) => {
             datesError.value = {};
             if(showToast){
-                toast.success('Saved successfully');
+                toast.success('Saved successfully', {"actionLink" : "/"});
             }
             emits('saved', 'ExtraService');
         })

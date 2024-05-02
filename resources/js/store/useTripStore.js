@@ -52,6 +52,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         is_active: "1",
         images: [],
         selectedImages: [],
+        tripLink:"",
         other_info: "",
         bufferTime: {
             time: "",
