@@ -303,7 +303,7 @@ class TripController extends Controller
     public function allTrips()
     {
         return ApiResponse::success([
-            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->get()
+            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->where('is_active', 1)->whereNull('deleted_at')->get()
         ]);
     }
 
