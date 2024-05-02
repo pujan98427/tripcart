@@ -40,6 +40,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const generalTrip = ref({
         name: "",
         slug: "",
+        tripLink:"",
         duration_value_day: "1",
         duration_type: "Day",
         age_range: [10, 70],
@@ -52,7 +53,6 @@ export const useTripStore = defineStore("useTripStore", () => {
         is_active: "1",
         images: [],
         selectedImages: [],
-        tripLink:"",
         other_info: "",
         bufferTime: {
             time: "",
@@ -220,6 +220,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         generalTrip.value = {
             name: "",
             slug: "",
+            tripLink:"",
             duration_value_day: "1",
             duration_type: "Day",
             age_range: [10, 70],

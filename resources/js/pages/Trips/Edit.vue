@@ -20,6 +20,7 @@ import ExtraServices from './TripExtraServiceSetting.vue';
 
 const currentSection = ref<string>('GeneralSetting');
 const ProfileControl = ref<boolean>(true);
+const showTripUrl = ref(false)
 const useTrip = useTripStore();
 const router = useRouter();
 
@@ -59,9 +60,15 @@ function toggleProfileControl() {
 }
 
 function showNextComponent(menu: string) {
+    
+    
     if (menu !== 'CycleComplete') {
         currentSection.value = menu;
     }
+    showTripUrl.value = true;
+    setTimeout(() => {
+        showTripUrl.value = false;
+    }, 10000);
 }
 
 onBeforeRouteLeave((to, from, next) => {
@@ -79,6 +86,7 @@ const goBack = (): void => {
 };
 </script>
 <template>
+    
     <Layout>
         <Header />
         <main class="">
@@ -102,7 +110,9 @@ const goBack = (): void => {
                 </div>
             </aside>
             <section class="pl-[298px]">
+                
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
@@ -112,6 +122,13 @@ const goBack = (): void => {
                             @saved="showNextComponent"
                         ></component>
                     </div>
+                   
+                </div>
+                <div class="fixed bottom-6 left-2/4 translate-x-2/4 text-white text-sm bg-[#000000d9] rounded py-3 px-6" v-if="showTripUrl">
+                    <p class="inline-flex items-center">
+                        post updated.
+                        <router-link to="{{useTrip.generalTrip.tripLink}}"   class="ml-6 underline-offset-4  font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded" target="_blank">View post</router-link>
+                    </p> 
                 </div>
             </section>
         </main>

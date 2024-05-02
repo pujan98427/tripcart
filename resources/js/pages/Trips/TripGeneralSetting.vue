@@ -68,7 +68,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
-    upload_in_progress
+    upload_in_progress,
 } = useGalleryFunctions();
 
 let seoSelectedImage = ref({
@@ -179,6 +179,9 @@ const fetchTripData = () => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
             tripStore.setOldSlug(generalTrip.value.slug);
+            generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+                seoData.trip ?? ""
+            }/${generalTrip.value.slug}/`;
         })
         .catch((error: AxiosError) => {
             toast.error("Unable to fetch trip data");
@@ -285,7 +288,7 @@ const resetValidationErrors = () => {
 
 const saveChangedData = () => {
     updateTrip(false);
-}
+};
 
 const updateTrip = (showToast = true): void => {
     resetValidationErrors();
@@ -330,7 +333,7 @@ const updateTrip = (showToast = true): void => {
             tripStore.setInitialTripSaved();
             tripStore.markTripAsSaved();
             resetValidationErrors();
-            if(showToast){
+            if (showToast) {
                 toast.success(message);
             }
             emits("saved", "ItinerarySetting");
@@ -384,7 +387,7 @@ const uploadInGalleryGeneralTrip = () => {
             getGalleryImages();
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
-            galleryDirective.selectedOption = 'library';
+            galleryDirective.selectedOption = "library";
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
@@ -642,15 +645,15 @@ function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
 
-const previewImagesGallery = ()=>{
+const previewImagesGallery = () => {
     previewImages();
     uploadInGalleryGeneralTrip();
-}
+};
 
-const dropImagesGallery = ($event)=>{
+const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInGalleryGeneralTrip();
-}
+};
 </script>
 
 <template>
@@ -1641,7 +1644,10 @@ const dropImagesGallery = ($event)=>{
                                     @change="previewImagesGallery"
                                 />
 
-                                <label for="gallery-upload" @drop.prevent="dropImagesGallery($event)">
+                                <label
+                                    for="gallery-upload"
+                                    @drop.prevent="dropImagesGallery($event)"
+                                >
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                     >
@@ -1717,8 +1723,6 @@ const dropImagesGallery = ($event)=>{
                     >Insert
                 </Button>
             </div>
-           
-            
         </Modal>
     </transition>
     <template v-for="(errors, index, position) in validationErrors.images">
