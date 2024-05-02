@@ -7,7 +7,23 @@ import Button from "@/components/Button.vue";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import Editor from "@/components/Editor.vue";
 import { ref } from "vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Input from "@/components/Input.vue";
 const pageEditor = ref("");
+const title = ref("");
+
+interface ValidationErrorsInterface {
+    title?: Array<string>;
+    description?: Array<string>;
+    author_id?: Array<string>;
+}
+
+const validationErrors = ref<ValidationErrorsInterface>({
+    title: [],
+    description: [],
+    author_id: [],
+});
+
 </script>
 <template>
     <layout>
@@ -21,7 +37,7 @@ const pageEditor = ref("");
                             <h1
                                 v-pre
                                 class="inline-flex text-2xl text-base-90 items-center gap-2"
-                                
+
                             >
                                 {{ Sample Page }}
                             </h1>
@@ -57,7 +73,7 @@ const pageEditor = ref("");
                             <Button
                                 classes="py-[11px]  inline-flex   px-6  text-sm"
                             >
-                                
+
                                 Publish
                             </Button>
                             <PrimaryButtonOutline
@@ -73,6 +89,26 @@ const pageEditor = ref("");
                     <div class="border-b border-base-30 pt-6"></div>
                     <div class="mt-14">
                         <h2 class="text-48 text-center openInput" :contenteditable="true" autofocus>Sample Page</h2>
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    for="email_address"
+                                >
+                                    Title</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <Input
+                                    v-model="title"
+                                    class="w-full"
+                                    placeholder="Title goes here..."
+                                    type="string"
+                                />
+                                <ValidationError :errors="validationErrors.title" />
+                            </div>
+                        </div>
+
                         <div class="">
                             <Editor
                                 :note="pageEditor"

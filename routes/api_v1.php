@@ -13,6 +13,7 @@ use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
+use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
@@ -182,6 +183,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/pages', [PageController::class, 'index']);
     Route::get('/blocks', [BlockController::class, 'index']);
+    Route::apiResource('/posts', PostController::class);
 
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);

@@ -23,7 +23,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                             <h1 class="inline-flex text-2xl text-base-90 items-center gap-2">
                                 Post
                             </h1>
-                            <router-link :to="{ name: 'page-create' }"
+                            <router-link :to="{ name: 'post-create' }"
                                 class="group relative overflow-hidden rounded border font-medium transition-all text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100 py-[11px] gap-2 inline-flex  px-6  text-sm">
                                 <span class="inline-flex">
                                         <AddSvg />
@@ -110,7 +110,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                 <span class="space-x-4">
                                                     <router-link  :to="{ name: 'page-create' }"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                       
+
                                                     >
                                                         <EditSvg />
                                                         <span
@@ -137,11 +137,11 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                             </span>
                                                         </a>
                                                     </span>
-                                                 
+
 
                                                     <span
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                       
+
                                                     >
                                                         <DeleteSvg />
                                                         <span
