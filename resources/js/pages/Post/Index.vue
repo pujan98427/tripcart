@@ -9,6 +9,8 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import PrimaryButtonOutline from "@/components/ButtonOutlinePrimary.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { ref } from "vue";
+const loading = ref(true);
 </script>
 <template>
     <layout>
@@ -59,17 +61,15 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                             </span>
                                         </span>
                                     </th>
-
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                                    >
+                                        Status
+                                    </th>
                                     <th
                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         Date Added
-                                    </th>
-
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
-                                    >
-                                        Size
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
@@ -79,7 +79,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <template v-for="image, index in 2" :key="index">
+                                <template v-for="(image, index) in 2" :key="index">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"

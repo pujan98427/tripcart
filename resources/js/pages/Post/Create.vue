@@ -24,6 +24,10 @@ const validationErrors = ref<ValidationErrorsInterface>({
     author_id: [],
 });
 
+const saveNote = (note) => {
+    generalTrip.value.description = note;
+};
+
 </script>
 <template>
     <layout>
@@ -39,7 +43,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
                                 class="inline-flex text-2xl text-base-90 items-center gap-2"
 
                             >
-                                {{ Sample Page }}
+<!--                                {{ Sample Page }}-->
                             </h1>
                             <Button
                                 classes="py-[11px] gap-2 inline-flex items-center  px-6  text-sm"
@@ -88,7 +92,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
                     </div>
                     <div class="border-b border-base-30 pt-6"></div>
                     <div class="mt-14">
-                        <h2 class="text-48 text-center openInput" :contenteditable="true" autofocus>Sample Page</h2>
+<!--                        <h2 class="text-48 text-center openInput" :contenteditable="true" autofocus>Sample Page</h2>-->
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[200px] inline-flex items-center gap-1.5">
                                 <label
@@ -109,7 +113,18 @@ const validationErrors = ref<ValidationErrorsInterface>({
                             </div>
                         </div>
 
-                        <div class="">
+                        <div class="flex flex-col tablet-md:flex-row gap-4 mt-6">
+                            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                                <label
+                                    class="text-sm font-semibold text-base-100"
+                                    for="email_address"
+                                >
+                                    Post</label
+                                >
+                            </div>
+                        </div>
+
+                        <div class="border-t border-b border-base-20 mt-4 p-6 min-h-[230px] relative z-[100]">
                             <Editor
                                 :note="pageEditor"
                                 class=""

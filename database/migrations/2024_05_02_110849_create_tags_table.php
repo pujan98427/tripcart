@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string("title");
             $table->string("slug");
             $table->foreignId("user_id")->constrained()->cascadeOnDelete();
-            $table->softDeletes();
             $table->timestamps();
         });
     }

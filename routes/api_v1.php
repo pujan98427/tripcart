@@ -183,6 +183,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/pages', [PageController::class, 'index']);
     Route::get('/blocks', [BlockController::class, 'index']);
+    Route::apiResource('page-categories', DestinationController::class);
     Route::apiResource('/posts', PostController::class);
 
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
