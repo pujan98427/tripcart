@@ -126,6 +126,7 @@
                         class="w-full sass-ui openInput pl-2"
                         name=""
                     >
+                        <option disabled selected>Destinations</option>
                         @foreach($userDestinations as $destinations)
                             @foreach($destinations as $destination)
                                 <option value="{{$destination['slug']}}">
@@ -161,6 +162,7 @@
                         class="w-full sass-ui openInput pl-2"
                         name=""
                     >
+                        <option disabled selected>Activities</option>
                         @foreach($userActivities as $activity)
                             <option value="{{$activity['slug']}}">{{$activity['name']}}</option>
                         @endforeach
