@@ -37,13 +37,13 @@
                     @endif
                 </figure>
                 <div class="pt-6">
-                    <h2 class="text-2xl">
+                    <h3 class="text-2xl">
                         <a
                             class="hover:text-primary-100"
                             href="{{ ' /' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>
-                    </h2>
+                    </h3>
                     <p class="text-base-40 text-lg mt-1">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>

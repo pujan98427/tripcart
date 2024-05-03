@@ -258,12 +258,12 @@ function showMoreDestinations(index) {
                                         >Nepal</a
                                     >
                                 </div>
-                                <h2 class="text-xl mt-2">
+                                <h3 class="text-xl mt-2">
                                     <a class="hover:text-primary-100" href=""
                                         >Everest Base Camp Trek Without Lukla
                                         Flight</a
                                     >
-                                </h2>
+                                </h3>
                                 <div class="border-t border-base-20 my-4"></div>
                                 <div class="">
                                     <ul
@@ -470,11 +470,11 @@ function showMoreDestinations(index) {
                                         </span>
                                     </transition>
                                 </div>
-                                <h2 class="text-xl mt-2">
+                                <h3 class="text-xl mt-2">
                                     <a class="hover:text-primary-100" href="">{{
                                         trip.name
                                     }}</a>
-                                </h2>
+                                </h3>
                                 <div class="border-t border-base-20 my-4"></div>
                                 <div class="">
                                     <ul

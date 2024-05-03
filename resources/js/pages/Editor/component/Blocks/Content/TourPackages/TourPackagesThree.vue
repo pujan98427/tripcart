@@ -208,11 +208,11 @@ function showMoreDestinations(index) {
                                 >,
                                 <a class="hover:text-primary-100" href="">Nepal</a>
                             </div>
-                            <h2 class="text-xl mt-2">
+                            <h3 class="text-xl mt-2">
                                 <a class="hover:text-primary-100" href=""
                                     >Everest Base Camp Trek Without Lukla Flight</a
                                 >
-                            </h2>
+                            </h3>
                             <div class="mt-6">
                                 <ul
                                     class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
@@ -373,11 +373,11 @@ function showMoreDestinations(index) {
                                         </span>
                                     </transition>
                             </div>
-                            <h2 class="text-xl mt-2">
+                            <h3 class="text-xl mt-2">
                                 <a class="hover:text-primary-100" href=""
                                 >{{ trip.name }}</a
                                 >
-                            </h2>
+                            </h3>
                             <div class="mt-6">
                                 <ul
                                     class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
