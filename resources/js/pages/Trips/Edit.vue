@@ -110,7 +110,7 @@ const goBack = (): void => {
                 </div>
             </aside>
             <section class="pl-[298px]">
-                {{ useTrip.generalTrip.tripLink }}
+                
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     
                     <div
