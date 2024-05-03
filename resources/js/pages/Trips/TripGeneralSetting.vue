@@ -179,9 +179,12 @@ const fetchTripData = () => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
             tripStore.setOldSlug(generalTrip.value.slug);
-            generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-                seoData.trip ?? ""
-            }/${generalTrip.value.slug}/`;
+            setTimeout(() => {
+                generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+                    seoData.value.trip ?? ""
+                }/${generalTrip.value.slug}/`;
+                
+            }, 5000);
         })
         .catch((error: AxiosError) => {
             toast.error("Unable to fetch trip data");
