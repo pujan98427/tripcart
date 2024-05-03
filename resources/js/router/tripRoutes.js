@@ -138,6 +138,14 @@ export default [
         },
     },
     {
+        path: "/trip/settings/notifications",
+        name: "notifications",
+        component: importFromTripsSettingDir("Email", "Index"),
+        meta: {
+            title: "SEO",
+        },
+    },
+    {
         path: "/trip/trip-name",
         name: "trip-name",
         component: importFromTrips("TripDetail"),

@@ -1,0 +1,78 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import Heading from "@/components/Header.vue";
+import Notification from "./Notification/Index.vue";
+import Settings from "./Settings.vue";
+import EmailLog from "./EmailLog.vue";
+import { computed } from "vue";
+
+const selectedOption = ref<string>("notification");
+
+// Define the tab navigation options
+const tabNavigation = [
+    {
+        label: "Notifications",
+        value: "notification",
+        file: Notification,
+    },
+    {
+        label: "Settings",
+        value: "settings",
+        file: Settings,
+    },
+    {
+        label: "Email Log",
+        value: "emailLog",
+        file: EmailLog,
+    },
+];
+
+// Compute the selected tab based on the selectedOption value
+const selectedTab = computed(() => {
+    return tabNavigation.find((tab) => tab.value === selectedOption.value)
+        ?.file;
+});
+</script>
+<template>
+    <layout>
+        <heading />
+        <main>
+            <aside-menu />
+            <section class="pl-[298px]">
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <h2 class="text-2xl text-base-90">Email Settings</h2>
+                    <div
+                        class="flex gap-5 bg-white mt-6 border-b border-base-30"
+                    >
+                        <span class="" v-for="element in tabNavigation">
+                            <input
+                                :id="`travel-${element.value}`"
+                                v-model="selectedOption"
+                                class="hidden peer"
+                                name="emailTab"
+                                type="radio"
+                                :value="element.value"
+                            />
+                            <label
+                                class="block py-3.5 cursor-pointer text-sm font-semibold border-b-2 peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:text-border-500 transition-all duration-300 w-full text-center ease-in-out px-1"
+                                :class="
+                                    selectedOption == element.value
+                                        ? 'text-primary-100 border-primary-100'
+                                        : 'text-base-50 border-white'
+                                "
+                                :for="`travel-${element.value}`"
+                            >
+                                {{ element.label }}
+                            </label>
+                        </span>
+                    </div>
+                    <component :is="selectedTab"> </component>
+                </div>
+            </section>
+        </main>
+    </layout>
+</template>
+
+<style scoped></style>
