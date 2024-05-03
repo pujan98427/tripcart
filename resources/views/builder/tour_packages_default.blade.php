@@ -73,9 +73,9 @@
                                     :showMore="false"
                                     :key="'destinations-' . $trip->destinations" />
                             </div>
-                            <h2 class="text-xl mt-2">
+                            <h3 class="text-xl mt-2">
                                 <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
-                            </h2>
+                            </h3>
                             <div class="border-t border-[rgba(var(--base-color-20),1)] my-4"></div>
                             <div class="">
                                 <ul

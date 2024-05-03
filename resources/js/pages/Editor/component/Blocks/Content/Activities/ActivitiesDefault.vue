@@ -146,13 +146,13 @@ const getActivitiesData = () => {
                         <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
-                        <h2 class="text-2xl">
+                        <h3 class="text-2xl">
                             <a
                                 class="hover:text-primary-100"
                                 href="javascript:void()"
                             >Adventure
                             </a>
-                        </h2>
+                        </h3>
                         <p class="text-base-40 text-lg mt-1">
                             50 tours
                         </p>
@@ -176,13 +176,13 @@ const getActivitiesData = () => {
                         <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
-                        <h2 class="text-2xl">
+                        <h3 class="text-2xl">
                             <a
                                 class="hover:text-primary-100"
                                 href="javascript:void()"
                             >{{ activity.name }}
                             </a>
-                        </h2>
+                        </h3>
                         <p class="text-base-40 text-lg mt-1">
                             {{ activity.trips_count }}{{ activity.trips_count>1?' tours':' tour'}}
                         </p>

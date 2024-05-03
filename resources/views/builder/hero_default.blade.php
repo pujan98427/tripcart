@@ -1,9 +1,9 @@
 
 <style>
-    [id="userBlockLayout-{{$componentIndex}}"]{  
+    [id="userBlockLayout-{{$componentIndex}}"]{
         --headingFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'64px'}};
-        --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}}; 
-    } 
+        --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}};
+    }
     [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .hero-alignment{
         text-align: left;
     }
@@ -126,10 +126,18 @@
                         class="w-full sass-ui openInput pl-2"
                         name=""
                     >
-                        <option>Destinations</option>
-                        <option>Nepal</option>
-                        <option>Illam</option>
-                        <option>Kathmandu</option>
+                        <option disabled selected>Destinations</option>
+                        @foreach($userDestinations as $destinations)
+                            @foreach($destinations as $destination)
+                                <option value="{{$destination['slug']}}">
+                                    @if($destination['parent_id'])
+                                        -{{$destination['name']}}
+                                    @else
+                                        {{$destination['name']}}
+                                    @endif
+                                </option>
+                            @endforeach
+                        @endforeach
                     </select>
                 </div>
                 <div
@@ -154,10 +162,10 @@
                         class="w-full sass-ui openInput pl-2"
                         name=""
                     >
-                        <option>Activities</option>
-                        <option>Hiking</option>
-                        <option>Skiing</option>
-                        <option>Ride</option>
+                        <option disabled selected>Activities</option>
+                        @foreach($userActivities as $activity)
+                            <option value="{{$activity['slug']}}">{{$activity['name']}}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div
@@ -223,8 +231,9 @@
                     </select>
                 </div>
                 <div class="flex items-center basis-[57px]">
-                    <button
+                    <a
                         class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                        href="{{'/' . $userSeo['trip']}}"
                     >
                         <svg
                             fill="none"
@@ -241,7 +250,7 @@
                                 stroke-width="2"
                             />
                         </svg>
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
