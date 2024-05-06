@@ -22,7 +22,7 @@
 
 @if ($layout_settings[7] && $layout_settings[7]->value)
     <style>
-        [id="userBlockLayout-{{$componentIndex}}"]{{ $layout_settings[7]->value }}
+        {{ $layout_settings[7]->value }}
     </style>
 @endif
 
