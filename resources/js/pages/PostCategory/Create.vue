@@ -15,7 +15,7 @@ import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch, reactive } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import {  useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Modal from "@/components/Modal.vue";
@@ -34,7 +34,6 @@ const {
     selectedImage,
     fileInput,
     imageUrls,
-    filesArray,
     previewImages,
     removeUploadedImage,
     removeSelectedImage,
@@ -42,49 +41,45 @@ const {
 } = useGalleryFunctions();
 
 const toast = createToaster();
-const route = useRoute();
 const router = useRouter();
-const parentDestinations = ref<Array<any>>([]);
-const parentDestinationsList = ref<Array<any>>([]);
+const parentPostCategories = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
-const isDestinationDraft = ref(false);
-const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
-const domain = authStore.user.domain;
+const isDraft = ref(false);
 
 interface FormDataInterface {
-    name: string;
-    is_active: boolean;
+    title: string;
+    status: boolean;
     slug: string;
     parent_id?: string | number | null;
     description: string;
 }
 
 interface ValidationErrorsInterface {
-    name: Array<string>;
-    is_active: Array<string>;
+    title: Array<string>;
+    status: Array<string>;
     description: Array<string>;
     slug: Array<string>;
     images: Array<string>;
 }
 
 const formData = ref<FormDataInterface>({
-    name: "",
-    is_active: true,
+    title: "",
+    status: true,
     slug: "",
     parent_id: "",
     description: "",
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
-    name: [],
-    is_active: [],
+    title: [],
+    status: [],
     description: [],
     slug: [],
     images: [],
 });
 
 onMounted(() => {
-    fetchParentDestinations();
+    fetchParentPostCategories();
     fetchSeo();
     getGalleryImages();
 });
@@ -98,7 +93,7 @@ const generateSlug = (name) => {
 };
 
 watch(
-    () => formData.value.name,
+    () => formData.value.title,
     debounce((newName) => {
         formData.value.slug = generateSlug(newName);
     }, 600),
@@ -111,34 +106,34 @@ watch(
     }, 600),
 );
 
-const fetchParentDestinations = () => {
+const fetchParentPostCategories = () => {
     axios
-        .get("/api/v1/trip/get-parent-destinations")
+        .get("/api/v1/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations;
+            parentPostCategories.value = response.data.data.parentPostCategories;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
             toast.error(error.response.data.message);
         });
 };
-const createDestination = (): void => {
+const createPostCategory = (): void => {
     const form = new FormData();
-    form.append("name", formData.value.name);
+    form.append("title", formData.value.title);
     form.append("slug", formData.value.slug);
     form.append("description", JSON.stringify(formData.value.description));
-    form.append("is_active", isDestinationDraft.value ? "0" : "1");
-    form.append("parent_id", formData.value.parent_id.label ?? "");
+    form.append("status", isDraft.value ? "0" : "1");
+    form.append("parent_id", formData.value.parent_id.id ?? "");
     form.append("gallery_id", selectedImage.value?.id ?? "");
 
     axios({
         method: "POST",
-        url: "/api/v1/trip/destinations",
+        url: "/api/v1/post-categories",
         data: form,
     })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
-            router.push({ name: "destination" });
+            router.push({ name: "post-category" });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -294,17 +289,17 @@ function closeFeaturedImageModal(){
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="text-left">
-                        <form @submit.prevent="createDestination">
+                        <form @submit.prevent="createPostCategory">
                             <div>
                                 <input
                                     type="text"
                                     class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                                    placeholder="Destination Name"
-                                    v-model="formData.name"
+                                    placeholder="Post Category Name"
+                                    v-model="formData.title"
                                     autofocus
                                 />
                                 <ValidationError
-                                    :errors="validationErrors.name"
+                                    :errors="validationErrors.title"
                                 />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
@@ -362,7 +357,7 @@ function closeFeaturedImageModal(){
                                 <div class="space-y-6 flex-1">
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4"
-                                        v-if="parentDestinations.length > 0"
+                                        v-if="parentPostCategories.length > 0"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -391,7 +386,7 @@ function closeFeaturedImageModal(){
                                                     :value="destination.name"
                                                     v-for="(
                                                         destination, index
-                                                    ) in parentDestinations"
+                                                    ) in parentPostCategories"
                                                     :key="index"
                                                     class="py-2"
                                                 >
@@ -401,10 +396,10 @@ function closeFeaturedImageModal(){
                                             <v-select
                                                 class="w-full"
                                                 v-model="formData.parent_id"
-                                                :options="parentDestinations"
+                                                :options="parentPostCategories"
                                                 clearable
                                                 selectOnTab
-                                                placeholder="Select Parent Destination"
+                                                placeholder="Select Parent Post Category"
                                             >
                                                 <template v-slot:no-options>
                                                     <span></span>
@@ -504,7 +499,7 @@ function closeFeaturedImageModal(){
                             <div class="flex gap-4">
                                 <Button
                                     type="submit"
-                                    @click="isDestinationDraft = false"
+                                    @click="isDraft = false"
                                     class="py-[7px] px-6"
                                 >
                                     Add
@@ -682,7 +677,7 @@ function closeFeaturedImageModal(){
                                                 <h4 class="text-lg text-base-90">
                                                     Details
                                                 </h4>
-                                                <button class="text-alert-red hover:opacity-70 " 
+                                                <button class="text-alert-red hover:opacity-70 "
                                                 @click="galleryDirective.attachmentDetail = false"
                                                     >
                                                     <CrossSvg />
@@ -909,7 +904,7 @@ function closeFeaturedImageModal(){
                                                             ) in imageUrls"
                                                             :key="url"
                                                             class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-                                                            
+
                                                         >
                                                             <div
                                                                 class="relative rounded-lg"

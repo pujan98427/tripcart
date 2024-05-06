@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Post;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Post\PostCategoryRequest;
 use App\Http\Requests\Trip\DestinationRequest;
+use App\Http\Resources\Post\PostCategoryResource;
 use App\Http\Resources\Trip\DestinationResource;
 use App\Models\Galleryable;
+use App\Models\PostCategory;
 use App\Models\TripDestination;
 use App\Repositories\DestinationRepository;
 use App\Response\ApiResponse;
@@ -21,49 +24,37 @@ class PostCategoryController extends Controller
 {
     public function __construct(
         private readonly DestinationRepository $destinationRepository,
-    ) {
+    )
+    {
     }
+
     public function index(Request $request): AnonymousResourceCollection
     {
-        return DestinationResource::collection(
-            TripDestination::query()
-                ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
-                ->with('galleries', 'childDestinations.galleries','parentDestination')
+        return PostCategoryResource::collection(
+            PostCategory::query()
+                ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
+                ->with('galleries', 'childPostCategories.galleries', 'parentPostCategory')
                 ->withCount('posts')
                 ->whereUserId(auth()->id())
-                ->orderBy('created_at','asc')
+                ->orderBy('created_at', 'asc')
                 ->paginate($request->perPage)
         );
     }
 
-    public function store(DestinationRequest $request): JsonResponse
+    public function store(PostCategoryRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
-
-        if ($request->has('slug')) {
-            $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();
-            if (in_array($request->slug, $userDestinationSlugs, true)) {
-                return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
-            } else{
-                $validatedData['slug'] = $request->slug;
-            }
-        }
-        if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first()->id;
-
-            $validatedData['parent_id'] = $parentDestination;
-        }
-
-        $destination = auth()->user()?->destinations()->create($validatedData);
+        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
+        $validatedData["user_id"] = auth()->id();
+        $postCategory = PostCategory::create($validatedData);
 
         if ($request->filled('gallery_id')) {
-            GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
+            GalleryService::storeGalleryAssociations($request->gallery_id, $postCategory->id, PostCategory::class);
         }
-        Cache::forget("destinations_list_" . auth()->user()->slug);
+        Cache::forget("post_category_list_" . auth()->user()->slug);
         return ApiResponse::success([
-            'label' => $destination->name,
-        ],'Created successfully');
+            'label' => $postCategory->name,
+        ], 'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
@@ -126,13 +117,13 @@ class PostCategoryController extends Controller
         return ApiResponse::noContent();
     }
 
-    public function getParentDestinations(): JsonResponse
+    public function getParentPostCategories(): JsonResponse
     {
         return ApiResponse::success([
-            'destinations' => TripDestination::query()
-                ->select(['id', 'name as label', 'slug'])
+            'parentPostCategories' => PostCategory::query()
+                ->select(['id', 'title as label', 'slug'])
                 ->whereUserId(auth()->id())
-                ->whereIsActive(true)
+                ->whereStatus(true)
                 ->whereNull('parent_id')
                 ->latest()
                 ->get()

@@ -22,15 +22,12 @@ import { onMounted, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
 const toast = createToaster();
-const pageCategories = ref<Array<any>>([]);
-const totalDestinations = ref<Number>(0);
+const postCategories = ref<Array<any>>([]);
 const loading = ref(true);
 const showDeleteModal = ref(false);
 const deleteSlug = ref('');
 
 const router = useRouter();
-
-// const newDestinationModal = ref(false);
 
 onMounted(() => {
     fetchPostCategories();
@@ -40,13 +37,12 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchPostCategories = (): void => {
     axios
-        .get('/api/v1/trip/page-categories', { params: filters.value })
+        .get('/api/v1/post-categories', { params: filters.value })
         .then((response: AxiosResponse) => {
             if(response.data.data.length < 1 && filters.value.page > 1){
                 filters.value.page = filters.value.page - 1;
             } else{
-                pageCategories.value = response.data;
-                totalDestinations.value = response.data.meta.total;
+                postCategories.value = response.data;
             }
         })
         .catch((error: AxiosError) => {
@@ -58,9 +54,9 @@ const fetchPostCategories = (): void => {
         });
 };
 
-const deletePageCategories = (slug: string): void => {
+const deletePostCategories = (slug: string): void => {
     axios
-        .delete(`/api/v1/trip/page-categories/${slug}`)
+        .delete(`/api/v1/post-categories/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success('Deleted successfully');
             fetchPostCategories();
@@ -82,14 +78,14 @@ const confirmDelete = (): void => {
         deleteSelected();
         checkedPostCategories.value = [];
     } else {
-        deletePageCategories(deleteSlug.value);
+        deletePostCategories(deleteSlug.value);
     }
 };
 
 const deleteSelected = (): void => {
     axios
-        .post('/api/v1/trip/delete-selected-page-categories', {
-            destination_slugs: checkedPostCategories.value,
+        .post('/api/v1/delete-selected-post-categories', {
+            post_category_slugs: checkedPostCategories.value,
         })
         .then(() => {
             fetchPostCategories();
@@ -113,11 +109,11 @@ const isAllSelected = ref(false);
 
 const checkedPostCategories = ref([]);
 
-const checkAllDestinations = () => {
+const checkAllPostCategories = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedPostCategories.value = pageCategories.value.data.map(
+        checkedPostCategories.value = postCategories.value.data.map(
             (postCategory) => postCategory.slug,
         );
     } else {
@@ -126,12 +122,12 @@ const checkAllDestinations = () => {
 };
 
 const isAllChecked = computed(() => {
-    return checkedPostCategories.value.length === pageCategories.value.data.length;
+    return checkedPostCategories.value.length === postCategories.value.data.length;
 });
 
-function addDestination() {
+function addPostCategory() {
     router.push({
-        name: 'create-destination',
+        name: 'post-category-create',
     });
 }
 
@@ -175,28 +171,16 @@ function paginationData(pagination_param, page_no) {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div
                         class="flex items-center justify-between"
-                        v-if="pageCategories"
+                        v-if="postCategories"
                     >
-<!--                        <h1 class="inline-flex items-center gap-2">-->
-<!--                            Destinations-->
-<!--                            <span-->
-<!--                                class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"-->
-<!--                                >{{ totalDestinations }}-->
-<!--                                {{-->
-<!--                                    totalDestinations > 1-->
-<!--                                        ? 'pageCategories'-->
-<!--                                        : 'destination'-->
-<!--                                }}</span-->
-<!--                            >-->
-<!--                        </h1>-->
                         <ButtonOutline
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                            @click="addDestination"
+                            @click="addPostCategory"
                         >
                             <span class="inline-flex">
                                 <AddSvg />
                             </span>
-                            Add New Destinations
+                            Add New Post Category
                         </ButtonOutline>
                     </div>
                     <div class="mt-8" v-if="loading">
@@ -204,8 +188,8 @@ function paginationData(pagination_param, page_no) {
                     </div>
                     <template v-else>
                         <EmptyCase
-                            v-if="pageCategories.data.length < 1"
-                            title="You don't have any page categories yet"
+                            v-if="postCategories.data.length < 1"
+                            title="You don't have any post categories yet"
                         >
                         </EmptyCase>
                         <div
@@ -224,13 +208,13 @@ function paginationData(pagination_param, page_no) {
                                                 <input
                                                     class="hidden select-all-checkbox"
                                                     type="checkbox"
-                                                    id="checkAllDestination"
+                                                    id="checkAllPostCategories"
                                                     :checked="isAllChecked"
-                                                    @click="checkAllDestinations"
+                                                    @click="checkAllPostCategories"
                                                     v-model="isAllSelected"
                                                 />
                                                 <label
-                                                    for="checkAllDestination"
+                                                    for="checkAllPostCategories"
                                                     class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
@@ -271,7 +255,7 @@ function paginationData(pagination_param, page_no) {
                                 </thead>
                                 <tbody class="w-full">
                                     <template
-                                        v-for="(destination, index) in pageCategories.data"
+                                        v-for="(postCategory, index) in postCategories.data"
                                         :key="index"
                                     >
                                         <tr
@@ -290,10 +274,10 @@ function paginationData(pagination_param, page_no) {
                                                             class="hidden simple-checkbox"
                                                             type="checkbox"
                                                             :id="
-                                                                destination.slug
+                                                                postCategory.slug
                                                             "
                                                             :value="
-                                                                destination.slug
+                                                                postCategory.slug
                                                             "
                                                             v-model="
                                                                 checkedPostCategories
@@ -301,7 +285,7 @@ function paginationData(pagination_param, page_no) {
                                                         />
                                                         <label
                                                             :for="
-                                                                destination.slug
+                                                                postCategory.slug
                                                             "
                                                             class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                         ></label>
@@ -311,8 +295,8 @@ function paginationData(pagination_param, page_no) {
                                                     class="align-middle pl-8 inline-block mr-3"
                                                 >
                                                     <img
-                                                        v-if="destination.image"
-                                                        :src="destination.image"
+                                                        v-if="postCategory.image"
+                                                        :src="postCategory.image"
                                                         alt="Destination image"
                                                         class="w-10 h-10 object-cover rounded-lg"
                                                     />
@@ -329,17 +313,17 @@ function paginationData(pagination_param, page_no) {
                                                     <router-link
                                                         class="line-clamp-1 hover:text-primary-100"
                                                         :to="{
-                                                            name: 'update-destination',
+                                                            name: 'update-post-category',
                                                             params: {
-                                                                slug: destination.slug,
+                                                                slug: postCategory.slug,
                                                             },
                                                         }"
                                                     >
                                                         {{
-                                                            destination.parent_id
+                                                            postCategory.parent_id
                                                                 ? '-'
                                                                 : ''
-                                                        }}{{ destination.name }}
+                                                        }}{{ postCategory.title }}
                                                     </router-link>
                                                 </span>
                                             </td>
@@ -348,39 +332,29 @@ function paginationData(pagination_param, page_no) {
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                         v-if="
-                                                            destination.description &&
-                                                            destination.description.blocks &&
-                                                            destination
+                                                            postCategory.description &&
+                                                            postCategory.description.blocks &&
+                                                            postCategory
                                                                 .description
                                                                 .blocks.length >
                                                                 0
                                                         "
                                                         :blocks="[
-                                                            destination
+                                                            postCategory
                                                                 .description
                                                                 .blocks[0],
                                                         ]"
                                                     />
-                                                    <!-- {{ destination.description }} -->
+                                                     {{
+                                                postCategory.description   }}
                                                 </span>
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
                                                 <span
                                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                                                    :class="
-                                                        destination.is_active ==
-                                                        true
-                                                            ? 'text-primary-100 bg-primary-10'
-                                                            : 'bg-red-100 text-red-800'
-                                                    "
                                                 >
-                                                    {{
-                                                        destination.is_active ==
-                                                        true
-                                                            ? 'Active '
-                                                            : 'Inactive '
-                                                    }}
+                                                    {{ postCategory.slug }}
                                                 </span>
                                             </td>
 
@@ -388,8 +362,8 @@ function paginationData(pagination_param, page_no) {
                                                 class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
                                             >
                                                 {{
-                                                    destination.trips_count > 0
-                                                        ? destination.trips_count
+                                                    postCategory.posts_count > 0
+                                                        ? postCategory.posts_count
                                                         : '-'
                                                 }}
                                             </td>
@@ -402,7 +376,7 @@ function paginationData(pagination_param, page_no) {
                                                         :to="{
                                                             name: 'update-destination',
                                                             params: {
-                                                                slug: destination.slug,
+                                                                slug: postCategory.slug,
                                                             },
                                                         }"
                                                     >
@@ -421,7 +395,7 @@ function paginationData(pagination_param, page_no) {
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                         @click="
                                                             toggleDeleteModal(
-                                                                destination.slug,
+                                                                postCategory.slug,
                                                             )
                                                         "
                                                     >
@@ -456,12 +430,12 @@ function paginationData(pagination_param, page_no) {
                         </div>
                         <Pagination
                             v-if="
-                                pageCategories.meta &&
-                                pageCategories.meta.total > filters.perPage
+                                postCategories.meta &&
+                                postCategories.meta.total > filters.perPage
                             "
-                            :meta="pageCategories.meta"
+                            :meta="postCategories.meta"
                             :class="'pb-0'"
-                            :links="pageCategories.links"
+                            :links="postCategories.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
                     </template>
