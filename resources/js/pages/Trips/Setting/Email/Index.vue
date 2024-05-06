@@ -4,8 +4,8 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Heading from "@/components/Header.vue";
 import Notification from "./Notification/Index.vue";
-import Settings from "./Settings.vue";
-import EmailLog from "./EmailLog.vue";
+import Settings from "./Settings/Index.vue";
+import EmailLog from "./Log/Index.vue";
 import { computed } from "vue";
 
 const selectedOption = ref<string>("notification");
