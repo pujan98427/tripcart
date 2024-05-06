@@ -319,8 +319,12 @@ class TripController extends Controller
             if ($layout_settings[3]['value'] == 'based_on_discount') {
                 $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
             } else {
-                $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
-                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
+                if ($layout_settings[3]['trips_id']) {
+                    $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
+                }else{
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
+                }
             }
         } else {
             $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
