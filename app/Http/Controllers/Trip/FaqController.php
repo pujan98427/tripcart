@@ -19,7 +19,6 @@ class FaqController extends Controller
         $trip = Trip::with('faqs')
             ->where('slug', $slug)
             ->where('user_id', auth()->id())
-            ->where('is_active', 1)
             ->where('initial_factory', 0)
             ->first(['id', 'faq_section_title']);
 
