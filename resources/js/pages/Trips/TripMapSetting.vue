@@ -19,6 +19,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import {useRouter} from "vue-router";
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -35,6 +36,7 @@ const {
 } = useGalleryFunctions();
 
 const toast = createToaster();
+const router = useRouter();
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -63,11 +65,11 @@ onMounted(() => {
     getGalleryImages();
 });
 
-const saveChangedData = () => {
-    createMapSetting(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    createMapSetting(false, pushToTripList);
 }
 
-const createMapSetting = (showToast = true): void => {
+const createMapSetting = (showToast = true, pushToTripList): void => {
     //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
 
     const form = new FormData();
@@ -92,9 +94,14 @@ const createMapSetting = (showToast = true): void => {
     })
         .then((response: AxiosResponse) => {
             if(showToast){
+                emits("saved", "TripFaqSetting");
                 toast.success("Saved successfully");
             }
-            emits("saved", "TripFaqSetting");
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

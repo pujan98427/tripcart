@@ -18,13 +18,14 @@ import { ref, onMounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
-import { useRoute } from "vue-router";
+import {useRoute, useRouter} from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
+const router = useRouter();
 
 interface FAQ {
     id?: number;
@@ -69,11 +70,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    save(true, false);
+const saveChangedData = (pushToTripList: boolean) => {
+    save(true, false, pushToTripList);
 }
 
-function save(canEmit = true, showToast = true): void {
+function save(canEmit = true, showToast = true, pushToTripList): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -84,14 +85,17 @@ function save(canEmit = true, showToast = true): void {
         .then((response) => {
             if(showToast){
                 if (canEmit) {
+                    emits("saved", "TripOthersSetting");
                     toast.success(response.data.message);
                 } else {
                     toast.success("Faqs arranged successfully");
                 }
             }
             faqError.value = [];
-            if (canEmit) {
-                emits("saved", "TripOthersSetting");
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
             }
         })
         .catch((error) => {

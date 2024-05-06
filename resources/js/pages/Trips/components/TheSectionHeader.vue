@@ -43,9 +43,9 @@ function savedAsPublished(): void {
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
-            emits('saveChangedData');
-            toast.success('Trip published successfully');
             useTrip.generalTrip.is_active = 1;
+            toast.success('Trip published successfully');
+            emits('saveChangedData');
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
@@ -56,12 +56,9 @@ function savedAsDraft(): void {
     axios
         .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
-            emits('saveChangedData');
-            toast.success('Trip saved as draft');
             useTrip.generalTrip.is_active = 0;
-            route.push({
-                name: 'trips-list'
-            });
+            toast.success('Trip saved as draft');
+            emits('saveChangedData', true);
         })
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
@@ -79,8 +76,8 @@ function closeSeoModal() {
 
 const emits = defineEmits(['toggleImageModalGeneral', 'updateSelectedImages', 'removeSeoSelectedImage', 'saveChangedData']);
 
-const saveChangedData = () => {
-    emits('saveChangedData');
+const saveChangedData = (pushToTripList: boolean = false) => {
+    emits('saveChangedData', pushToTripList);
 }
 
 const toggleImageModalGeneral = (socialType: string) => {

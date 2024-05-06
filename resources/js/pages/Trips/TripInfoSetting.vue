@@ -13,8 +13,10 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
 import { onMounted, ref } from "vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import {useRouter} from "vue-router";
 
 const toast = createToaster();
+const router = useRouter();
 const useTrip = useTripStore();
 
 interface Info {
@@ -60,11 +62,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    save(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    save(false, pushToTripList);
 }
 
-function save(showToast = true): void {
+function save(showToast = true, pushToTripList): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -74,9 +76,14 @@ function save(showToast = true): void {
         .saveInfo()
         .then((response) => {
             if(showToast){
+                emits("saved", "TripMapSetting");
                 toast.success("Infos saved successfully");
             }
-            emits("saved", "TripMapSetting");
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error) => {
             if (error.response.status === 422) {

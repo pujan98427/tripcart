@@ -183,7 +183,7 @@ const fetchTripData = () => {
                 generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
                     seoData.value.trip ?? ""
                 }/${generalTrip.value.slug}/`;
-                
+
             }, 5000);
         })
         .catch((error: AxiosError) => {
@@ -289,11 +289,11 @@ const resetValidationErrors = () => {
     };
 };
 
-const saveChangedData = () => {
-    updateTrip(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    updateTrip(false, pushToTripList);
 };
 
-const updateTrip = (showToast = true): void => {
+const updateTrip = (showToast = true, pushToTripList): void => {
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -337,9 +337,14 @@ const updateTrip = (showToast = true): void => {
             tripStore.markTripAsSaved();
             resetValidationErrors();
             if (showToast) {
+                emits("saved", "ItinerarySetting");
                 toast.success(message);
             }
-            emits("saved", "ItinerarySetting");
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {
@@ -557,20 +562,20 @@ function closeModal(closeGallery = null) {
     }
 }
 function toggleDropdown(event) {
-    
+
     if (
-        !event.target.closest(".fatCrossSvg") 
+        !event.target.closest(".fatCrossSvg")
     ){
         showDropdown.value = !showDropdown.value;
 
     }
-   
+
 }
 const emitAfterClickOutside = (event) => {
     if (
         !event.target.closest(".select-dropdown") &&
         !event.target.closest(".destinationInput") &&
-        !event.target.closest(".eachDestination") 
+        !event.target.closest(".eachDestination")
     ) {
         showDropdown.value = false;
     }

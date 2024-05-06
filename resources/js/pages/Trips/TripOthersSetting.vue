@@ -8,8 +8,10 @@ import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { storeToRefs } from 'pinia';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import {useRouter} from "vue-router";
 
 const toast = createToaster();
+const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
 
@@ -25,11 +27,11 @@ const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
 
-const saveChangedData = () => {
-    updateOtherInfo(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    updateOtherInfo(false, pushToTripList);
 }
 
-const updateOtherInfo = (showToast = true) => {
+const updateOtherInfo = (showToast = true, pushToTripList) => {
     if (!tripStore.isTripSaved) {
         toast.warning('Please save the tour first');
         return;
@@ -47,9 +49,14 @@ const updateOtherInfo = (showToast = true) => {
             tripStore.markTripAsSaved();
 
             if(showToast){
+                saveOthers();
                 toast.success('Saved successfully');
             }
-            saveOthers();
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error: AxiosError) => {
             toast.error('Unable to save other info');

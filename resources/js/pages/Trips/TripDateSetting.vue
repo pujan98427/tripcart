@@ -22,10 +22,11 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import monthToReadableLabel from '@/helpers/monthProvider';
 import { DateInterface } from '@/helpers/tripDateTypes.ts';
 import TheDiscountModal from '@/pages/Trips/components/TheDiscountModal.vue';
-import { useRoute } from 'vue-router';
+import {useRoute, useRouter} from 'vue-router';
 import { useAuthStore } from "@/store/useAuthStore.js";
 
 const useAuth = useAuthStore();
+const router = useRouter();
 const currency = ref([]);
 
 const bufferTime = ref([
@@ -147,14 +148,14 @@ function createDate(date: string): void {
     localDate.value = '';
 }
 
-const saveChangedData = () => {
-    saveDate(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    saveDate(false, pushToTripList);
 }
 
 /**
  * Store date
  */
-function saveDate(showToast = true): void {
+function saveDate(showToast = true, pushToTripList): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
         return;
@@ -169,9 +170,14 @@ function saveDate(showToast = true): void {
         .then((response: AxiosResponse) => {
             datesError.value = {};
             if(showToast){
+                emits('saved', 'ExtraService');
                 toast.success('Saved successfully');
             }
-            emits('saved', 'ExtraService');
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {

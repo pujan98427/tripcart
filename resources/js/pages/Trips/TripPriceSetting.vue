@@ -15,7 +15,7 @@ import useLocalization from "@/composables/useLocalization";
 import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
-import { useRoute } from "vue-router";
+import {useRoute, useRouter} from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore.js";
 
@@ -23,6 +23,7 @@ const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
+const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
 
@@ -140,11 +141,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    savePricing(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    savePricing(false, pushToTripList);
 }
 
-function savePricing(showToast = true): void {
+function savePricing(showToast = true, pushToTripList): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -156,9 +157,14 @@ function savePricing(showToast = true): void {
         .savePricing()
         .then((response: AxiosResponse) => {
             if(showToast){
+                emits("saved", "DateSetting");
                 toast.success(response.data.message);
             }
-            emits("saved", "DateSetting");
+            if(pushToTripList){
+                router.push({
+                    name: 'trips-list'
+                });
+            }
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;

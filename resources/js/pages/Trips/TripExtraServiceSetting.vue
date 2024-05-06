@@ -307,7 +307,7 @@ const updateExtraService = () => {
         extraServiceValidationErrors.value.title = ["Title is required"];
         return;
     }
-    
+
     axios
         .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
             title: singleExtraService.value.title,
@@ -331,11 +331,11 @@ const updateExtraService = () => {
  *  Add Extra Service in Trip
  */
 
-const saveChangedData = () => {
-    createTripExtraService(false);
+const saveChangedData = (pushToTripList: boolean) => {
+    createTripExtraService(false, pushToTripList);
 }
 
-const createTripExtraService = (showToast = true) => {
+const createTripExtraService = (showToast = true, pushToTripList) => {
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
             toast.warning('Please, save trip first');
@@ -351,9 +351,14 @@ const createTripExtraService = (showToast = true) => {
             )
             .then((response: AxiosResponse) => {
                 if(showToast){
+                    emits('saved', 'TripInfoSetting');
                     toast.success('Created Successfully');
                 }
-                emits('saved', 'TripInfoSetting');
+                if(pushToTripList){
+                    router.push({
+                        name: 'trips-list'
+                    });
+                }
             })
             .catch((error: AxiosError) => {
                 toast.error('Failed to save extra info');
