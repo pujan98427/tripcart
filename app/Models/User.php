@@ -56,6 +56,11 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_login_at' => 'datetime'
     ];
 
+    public function emailIntegration()
+    {
+        return $this->hasMany(EmailIntegration::class, 'user_id');
+    }
+    
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);
