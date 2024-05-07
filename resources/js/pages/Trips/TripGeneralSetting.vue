@@ -1016,7 +1016,7 @@ const dropImagesGallery = ($event) => {
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full"
+                                class="w-full text-xs "
                                 clearable
                                 multiple
                                 placeholder="select trip activities"
@@ -1059,7 +1059,7 @@ const dropImagesGallery = ($event) => {
                             <v-select
                                 v-model="generalTrip.difficulty_level"
                                 :options="difficultyLevelsData"
-                                class="w-full"
+                                class="w-full text-sm"
                                 clearable
                                 placeholder="Select difficulty level"
                                 selectOnTab

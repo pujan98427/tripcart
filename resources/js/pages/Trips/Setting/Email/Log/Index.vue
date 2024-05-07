@@ -1,14 +1,27 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
+import Modal from "@/components/Modal.vue";
 import SearchField from "@/components/SearchField.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
+import { ref } from "vue";
+
+const logModal = ref(false);
 const statusList = [
     { name: "All Status", value: "all_status" },
     { name: "Successful", value: "successful" },
     { name: "Failed", value: "failed" },
 ];
+function toggleModal() {
+    logModal.value = !logModal.value;
+}
+function closeModal() {
+    document.body.classList.remove('overflow-hidden');
+    logModal.value = false;
+}
 </script>
 <template>
     <div>
@@ -98,18 +111,18 @@ const statusList = [
                         <th
                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                         >
-                        To
+                            To
                         </th>
                         <th
                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                         >
-                        Status
+                            Status
                         </th>
 
                         <th
                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
                         >
-                        Date-Time
+                            Date-Time
                         </th>
                         <th
                             class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
@@ -142,18 +155,16 @@ const statusList = [
                                     </span>
                                 </span>
 
-                                <span
-                                    class=" inline-block overflow-hidden pl-8"
-                                >
-                                    <router-link
-                                    to="/"
-                                        class="line-clamp-1 hover:text-primary-100"
+                                <span class="inline-block overflow-hidden pl-8">
+                                    <span
+                                        @click="toggleModal"
+                                        class="line-clamp-1 hover:text-primary-100 cursor-pointer"
                                     >
                                         Booking Confirmation
-                                    </router-link>
+                                    </span>
                                 </span>
                             </td>
-                            <td class="px-6 py-4  text-sm">
+                            <td class="px-6 py-4 text-sm">
                                 <span class="whitespace-nowrap">
                                     name@company.com
                                 </span>
@@ -161,7 +172,7 @@ const statusList = [
                             <td class="px-6 py-4 text-sm">
                                 <span
                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
-                                    >Published</span
+                                    >Sent</span
                                 >
                             </td>
                             <td class="px-6 py-4 text-center text-sm">
@@ -172,28 +183,37 @@ const statusList = [
 
                             <td class="px-6 py-4 text-center whitespace-nowrap">
                                 <span class="space-x-4">
-                                    <router-link
-                                        :to="{ name: 'page-create' }"
-                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                    >
-                                        <EditSvg />
-                                        <span
-                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                        >
-                                            <span
-                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                            ></span>
-                                            Edit
-                                        </span>
-                                    </router-link>
                                     <span
                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                     >
-                                        <a
-                                            href="#"
-                                            download="image.jpg"
+                                        <button
+                                            class="bg-alert-green text-white inline-flex items-center gap-2 py-1.5 px-2 text-sm rounded-lg"
                                         >
-                                            <CopySvg />
+                                            <span>
+                                                <svg
+                                                    width="18"
+                                                    height="18"
+                                                    viewBox="0 0 18 18"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M16.8328 7.33333C16.8328 7.33333 15.162 5.05685 13.8047 3.69854C12.4473 2.34022 10.5715 1.5 8.49951 1.5C4.35738 1.5 0.999512 4.85786 0.999512 9C0.999512 13.1421 4.35738 16.5 8.49951 16.5C11.9188 16.5 14.8036 14.2119 15.7064 11.0833M16.8328 7.33333V2.33333M16.8328 7.33333H11.8328"
+                                                        stroke="white"
+                                                        stroke-width="2"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                    />
+                                                </svg>
+                                            </span>
+                                            Resend
+                                        </button>
+                                    </span>
+                                    <span
+                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                    >
+                                        <button @click="logModal=!logModal">
+                                            <EyeSvg />
                                             <span
                                                 class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                             >
@@ -202,11 +222,11 @@ const statusList = [
                                                 ></span>
                                                 Duplicate
                                             </span>
-                                        </a>
+                                        </button>
                                     </span>
 
                                     <span
-                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                        class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                     >
                                         <DeleteSvg />
                                         <span
@@ -226,6 +246,88 @@ const statusList = [
             </table>
         </div>
     </div>
+
+    <Modal v-if="logModal" title="Email Log" @closeModal="closeModal">
+        <div class="border-t border-base-30 my-4"></div>
+        <div class="flex items-center ">
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">Status:</label>
+                <span
+                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
+                    >Sent</span
+                >
+            </div>
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">Date-Time:</label>
+                <span
+                    class="text-sm text-base-80 font-medium"
+                    >16 Feb, 2024 3:30PM</span
+                >
+            </div>
+        </div>
+        <div class="border-t border-base-30 my-4"></div>
+        <div class="flex items-center ">
+            <div class=" flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">From </label>
+                <p
+                    class="text-sm text-base-80 font-medium"
+                    > Name name@company.com
+                </p
+                >
+            </div>
+            <div class="   flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">To:</label>
+                <p
+                    class="text-sm text-base-80 font-medium" 
+                    >
+                    name@company.com
+                     </p
+                >
+            </div>
+        </div>
+        <div class="border-t border-base-30 my-4"></div>
+        <div class="flex items-center ">
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">Subject:</label>
+                <p class="text-sm text-base-80 font-medium">Booking Confirmed!</p>
+            </div>
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold">Mailer:</label>
+                <span
+                    class="text-sm text-base-80 font-medium"
+                    > TravelSaaS</span
+                >
+            </div>
+        </div>
+        <div class="border-t border-base-30 my-4"></div>
+        <label for="" class="text-base-80 text-sm font-semibold">Email Body:</label>
+        <div class="border border-base-30 rounded-lg mt-4">
+            <div class="bg-primary-20 rounded-t-lg px-4 py-1.5 font-semibold">Name</div>
+            <p class="px-12 py-1.5 font-medium ">Traveller's Name</p>
+            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Email</div>
+            <p class="px-12 py-1.5 font-medium ">name@company.com</p>
+            <div class="bg-primary-20  px-4 py-1.5 font-semibold">How did you hear about me?</div>
+            <p class="px-12 py-1.5 font-medium ">Google</p>
+            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Subject</div>
+            <p class="px-12 py-1.5 font-medium ">Booking Confirmed!</p>
+            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Subject</div>
+            <p class="px-12 py-1.5 font-medium ">
+                
+                    Traveller's Name
+                    <br />
+                    <br />
+                    We are delighted to confirm your booking for an unforgettable trip to Indonesia! 🎉 Get ready to immerse yourself in the breathtaking beauty, rich culture, and diverse landscapes of this tropical paradise.
+                    <br />
+                    <br />
+                    Warm regards,
+                    <br />
+                    Your Name
+
+                
+            </p>
+        </div>
+
+    </Modal>
 </template>
 
 <style scoped></style>

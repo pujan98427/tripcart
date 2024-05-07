@@ -484,7 +484,7 @@ function closeFeaturedImageModal(){
                                             <v-select
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
-                                                class="w-full"
+                                                class="w-full text-sm"
                                                 clearable
                                                 placeholder="Select Parent Destination"
                                                 selectOnTab

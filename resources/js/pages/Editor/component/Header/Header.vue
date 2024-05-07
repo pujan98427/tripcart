@@ -100,7 +100,7 @@ function getPreviewUrl() {
                 :clearable="false"
                 :options="builderStore.pages"
                 :reduce="option=> option.id"
-                class="w-full no-border min-w-[136px]"
+                class="w-full no-border min-w-[136px] text-sm"
                 label="name"
                 placeholder="Select page"
                 select-on-tab>

@@ -399,7 +399,7 @@ function closeFeaturedImageModal(){
                                                 </option>
                                             </select> -->
                                             <v-select
-                                                class="w-full"
+                                                class="w-full text-sm"
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
                                                 clearable

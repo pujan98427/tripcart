@@ -214,7 +214,7 @@ const computeIcon = (label):void=>{
 
                                         <td class="px-6 py-4 text-sm">
 
-                                            <v-select :options="selectDifficultyIcon"  class="w-full" v-model="difficultyLevel.icon" clearable select-on-tab>
+                                            <v-select :options="selectDifficultyIcon"  class="w-full text-sm" v-model="difficultyLevel.icon" clearable select-on-tab>
                                                 <template #selected-option="option">
                                                     <div class="flex gap-1.5 items-center">
 

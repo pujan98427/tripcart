@@ -657,8 +657,8 @@ function removeImage(block) {
                                 <v-select
                                     v-model="block.value"
                                     :options="block.options"
-                                    :label="option"
-                                    class="w-full"
+                                    :label="option "
+                                    class="w-full text-sm"
                                     clearable
                                     placeholder="Select option"
                                     selectOnTab
@@ -710,7 +710,7 @@ function removeImage(block) {
                                 <v-select
                                     v-model="block.destinations_id"
                                     :options="destinationsData"
-                                    class="w-full"
+                                    class="w-full text-sm"
                                     clearable
                                     multiple
                                     v-if="block.value == 'custom'"
@@ -729,7 +729,7 @@ function removeImage(block) {
                                 <v-select
                                     v-model="block.activities_id"
                                     :options="activitiesData"
-                                    class="w-full"
+                                    class="w-full text-sm"
                                     clearable
                                     multiple
                                     v-if="block.value == 'custom'"
@@ -2040,7 +2040,7 @@ function removeImage(block) {
                                 >
                                     <v-select
                                         :options="googleFonts"
-                                        class="w-full"
+                                        class="w-full text-sm"
                                         label="text"
                                         placeholder="Font Family"
                                     ></v-select>
@@ -2131,7 +2131,7 @@ function removeImage(block) {
                                 >
                                     <v-select
                                         :options="fontWeights"
-                                        class="w-full"
+                                        class="w-full text-sm"
                                         label="text"
                                         placeholder="Font Weight"
                                     ></v-select>

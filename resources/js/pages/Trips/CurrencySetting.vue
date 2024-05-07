@@ -87,7 +87,7 @@ const saveCurrency = () => {
                             </div>
                             <div class="w-full">
                                 <v-select
-                                    class="w-full"
+                                    class="w-full text-sm"
                                     v-model="savedCurrency"
                                     :options="currencies"
                                     clearable
