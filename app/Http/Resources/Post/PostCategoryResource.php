@@ -2,6 +2,8 @@
 
 namespace App\Http\Resources\Post;
 
+use App\Models\PostCategory;
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,12 +16,19 @@ class PostCategoryResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $firstGallery = $this->galleries()->first();
+
         return [
             'id' => $this->id,
+            'parent_id' => $this->parentPostCategory ? $this->parentPostCategory->title : null,
             'title' => $this->title,
             'slug' => $this->slug,
-            'description' => $this->description,
-            'posts' => $this->post_count,
+            'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image_id' => $firstGallery ? $firstGallery->id : null,
+            'status' => (bool)$this->status,
+            'posts_count' => 0,
+            'description' => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
+            'created_at' => $this->created_at,
         ];
     }
 }

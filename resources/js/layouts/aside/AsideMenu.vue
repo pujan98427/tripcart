@@ -150,6 +150,11 @@ const model = shallowRef([
                 to: "/page",
             },
             {
+                label: "Post Category",
+                icon: GlobeSvg,
+                to: "/post-category",
+            },
+            {
                 label: "Post",
                 icon: GlobeSvg,
                 to: "/post",

@@ -374,7 +374,7 @@ function paginationData(pagination_param, page_no) {
                                                     <router-link
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :to="{
-                                                            name: 'update-destination',
+                                                            name: 'update-post-category',
                                                             params: {
                                                                 slug: postCategory.slug,
                                                             },

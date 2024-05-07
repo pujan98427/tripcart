@@ -184,7 +184,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/pages', [PageController::class, 'index']);
     Route::get('/blocks', [BlockController::class, 'index']);
+
     Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories']);
+    Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories']);
+    Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage']);
     Route::apiResource('post-categories', PostCategoryController::class);
     Route::apiResource('/posts', PostController::class);
 

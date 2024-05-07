@@ -33,7 +33,7 @@ class PostCategoryController extends Controller
         return PostCategoryResource::collection(
             PostCategory::query()
                 ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
-                ->with('galleries', 'childPostCategories.galleries', 'parentPostCategory')
+                ->with(['galleries', 'childPostCategories.galleries', 'parentPostCategory'])
                 ->withCount('posts')
                 ->whereUserId(auth()->id())
                 ->orderBy('created_at', 'asc')
@@ -59,59 +59,54 @@ class PostCategoryController extends Controller
 
     public function show(string $slug): JsonResponse
     {
-        $destination = TripDestination::query()
-            ->with('galleries')
+        $postCategory = PostCategory::query()
+            ->with(['galleries', 'parentPostCategory'])
             ->whereSlug($slug)
             ->where('user_id', auth()->id())
             ->first();
 
         return ApiResponse::success([
-            'destination' => new DestinationResource($destination)
+            'postCategory' => new PostCategoryResource($postCategory)
         ]);
     }
 
-    public function update(DestinationRequest $request, string $slug): JsonResponse
+    public function update(PostCategoryRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
-        $destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->first();
+        $postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->first();
 
-        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();
-        if (in_array($request->slug, $userDestinationSlugs, true)) {
-            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
+        if ($postCategory->title != $validatedData['title']) {
+            $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
         }
 
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->first();
-            $validatedData['parent_id'] = $parentDestination->id;
+            $parentCategory = PostCategory::where('title', $request->parent_id)->where('user_id', auth()->id())->first();
+            $validatedData['parent_id'] = $parentCategory->id;
         }
 
         if ($request->has('previous_image_id')) {
-            GalleryService::removeGalleryAssociations($request->previous_image_id, $destination->id, TripDestination::class);
+            GalleryService::removeGalleryAssociations($request->previous_image_id, $postCategory->id, PostCategory::class);
         }
 
         if ($request->filled('gallery_id')) {
-            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
+            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $postCategory->id, 'galleryable_type' => PostCategory::class]);
         }
 
-        $destination->update($validatedData);
-        Cache::forget("destinations_list_" . auth()->user()->slug);
-        Cache::forget($destination->slug);
+        $postCategory->update($validatedData);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->first()) {
+        if ($postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->first()) {
             Galleryable::where([
-                ['galleryable_id', $destination->id],
-                ['galleryable_type', TripDestination::class],
+                ['galleryable_id', $postCategory->id],
+                ['galleryable_type', PostCategory::class],
             ])->delete();
-            $destination->delete();
-            Cache::forget("destinations_list_" . auth()->user()->slug);
-            Cache::forget($destination->slug);
+            $postCategory->delete();
         }
 
         return ApiResponse::noContent();
@@ -130,42 +125,22 @@ class PostCategoryController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getParentWithChildDestination()
-    {
-        return TripDestination::query()
-            ->select(['id', 'name', 'slug'])
-            ->with('childDestinations:id,name,slug,parent_id')
-            ->whereUserId(auth()->id())
-            ->whereIsActive(true)
-            ->whereNull('parent_id')
-            ->latest()
-            ->get();
-    }
 
-    public function deleteDestinationImage(Request $request): void
+    public function deleteImage(Request $request): void
     {
-        if ($galleryableId = TripDestination::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
-            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
-        }
-        Cache::forget("destinations_list_" . auth()->user()->slug);
-        ApiResponse::noContent();
-    }
-
-    public function deleteSelectedDestinations(Request $request): void
-    {
-        TripDestination::whereUserId(auth()->id())->whereIn('slug', $request->destination_slugs)->delete();
-        Cache::forget("destinations_list_" . auth()->user()->slug);
-        foreach ($request->destination_slugs as $destination_slug) {
-            Cache::forget($destination_slug);
+        if ($galleryableId = PostCategory::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, PostCategory::class);
         }
         ApiResponse::noContent();
     }
 
-    public function allDestinations()
+    public function deleteSelectedPostCategories(Request $request): void
     {
-        return ApiResponse::success([
-            'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->get()
-        ]);
+        PostCategory::whereUserId(auth()->id())->whereIn('slug', $request->post_category_slugs)->delete();
+//        foreach ($request->post_category_slugs as $post_category_slug) {
+//            Cache::forget($post_category_slug);
+//        }
+        ApiResponse::noContent();
     }
 
 }

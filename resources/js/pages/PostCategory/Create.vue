@@ -508,7 +508,7 @@ function closeFeaturedImageModal(){
                                 <router-link
                                     class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                     :to="{
-                                        name: 'destination',
+                                        name: 'post-category',
                                     }"
                                 >
                                     <ButtonOutline class="py-[7px] px-6">
