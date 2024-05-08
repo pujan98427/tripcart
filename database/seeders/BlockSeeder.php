@@ -82,7 +82,7 @@ class BlockSeeder extends Seeder
                         "type"=>"custom_css",
                         "text" => "Custom CSS",
                         "value" => null,
-                        "classes"=>'border-b my-4',
+                        "classes"=>'',
                     ],
                 ]),
                 'style_settings'=>json_encode(
@@ -170,7 +170,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -332,7 +332,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]),
                     'style_settings'=>json_encode(
@@ -417,7 +417,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -503,7 +503,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -583,7 +583,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -689,7 +689,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -733,7 +733,69 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Clients & Partners',
                 'type' => 'content',
-                'identifier' => 'clients_and_partners'
+                'identifier' => 'clients_and_partners',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"repeater",
+                            "name"=>"repeator",
+                            "text" => "Brands",
+                            "classes"=>'border-b my-4',
+                            "features"=>[
+                                [
+                                    [
+                                        "type"=>"image_picker",
+                                        "name"=>"brand_logo",
+                                        "text" => "Logo",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_name",
+                                        "text" => "Brand Name",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_link",
+                                        "text" => "Brand Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                            ]
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "title" => ["text" => "About Title", "value" => 40, "default"=>40,"name"=>"about_title"],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                )
             ],
         ];
 
