@@ -1,0 +1,51 @@
+<style>
+    [id="userBlockLayout-{{$componentIndex}}"] {
+       --titleFontSize: {{$style_settings && $style_settings[0] && $style_settings[0]->options ? $style_settings[0]->options->title->value.'px':'16px'}};
+   }
+</style>
+
+@if ($layout_settings[2] && $layout_settings[2]->value)
+   <style>
+       {{ $layout_settings[2]->value }}
+   </style>
+@endif
+
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative">
+    <div class=" container-1320 mx-auto">
+        <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]">
+            <span class="bg-[rgb(var(--white-color)),_var(--titleFontSize)] inline-block px-6">
+                {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value? $layout_settings[0]->value : 'Associated with:' }}
+            </span>
+        </h2>
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->features)
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
+                @foreach ($layout_settings[1]->features as $brand)
+                    <div>
+                        @if ($brand[0] && $brand[0]->value)
+                            <figure class="">
+                                <a href="{{ $brand[2]->value? :'#'}}">
+                                    <img src="{{ $brand[0]->value->path }}"
+                                        class="rounded-full max-w-[202px] max-h-[280px] w-full h-full" alt="{{ $brand[1]->value }}" srcset="">
+                                </a>
+                            </figure>
+                        @else
+                            <figure class="w-full h-full min-h-[187px]">
+                                <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square"></div>
+                            </figure>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
+                @for ($i = 0; $i < 6; $i++)
+                    <div>
+                        <figure class="w-full h-full min-h-[187px]">
+                            <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square"></div>
+                        </figure>
+                    </div>
+                @endfor
+            </div>
+        @endif
+    </div>
+</div>

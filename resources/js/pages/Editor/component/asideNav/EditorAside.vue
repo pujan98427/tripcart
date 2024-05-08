@@ -59,6 +59,8 @@ const imageId = ref(null);
 const toast = createToaster();
 const showRepeater = ref(false);
 const secondaryImage = ref(false);
+const repeatorImage = ref(false);
+const repeatorIndex = ref(0);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
 
@@ -235,40 +237,65 @@ const showHideRepeater = (feature_block) => {
     }
 };
 
-const addField = () => {
+const addField = (block_name) => {
     builderStore.activeTab.layout_settings.forEach((block) => {
         if (block.name == "repeator") {
-            block.features.push([
-                {
-                    type: "icon_selector",
-                    name: "feature_icon",
-                    text: "Icon",
-                    value: null,
-                    classes: "my-2",
-                },
-                {
-                    type: "color_picker",
-                    text: "Icon Color",
-                    name: "icon_color",
-                    value: "#000000",
-                    default: "#000000",
-                    classes: " py-2 ",
-                },
-                {
-                    type: "text",
-                    name: "feature_title",
-                    text: "Feature Title",
-                    value: null,
-                    classes: "my-2",
-                },
-                {
-                    type: "description",
-                    name: "feature_description",
-                    text: "Feature Description",
-                    value: null,
-                    classes: "my-2",
-                },
-            ]);
+            if (block_name == "Features") {
+                block.features.push([
+                    {
+                        type: "image_picker",
+                        name: "feature_image",
+                        text: "Feature Image",
+                        value: null,
+                        classes: "my-2",
+                    },
+                    {
+                        type: "icon_selector",
+                        name: "feature_icon",
+                        text: "Icon",
+                        value: null,
+                        classes: "my-2",
+                    },
+                    {
+                        type: "text",
+                        name: "feature_title",
+                        text: "Feature Title",
+                        value: null,
+                        classes: "my-2",
+                    },
+                    {
+                        type: "description",
+                        name: "feature_description",
+                        text: "Feature Description",
+                        value: null,
+                        classes: "my-2",
+                    },
+                ]);
+            }   else if (block_name == "Brands") {
+                block.features.push([
+                    {
+                        type: "image_picker",
+                        name: "brand_logo",
+                        text: "Logo",
+                        value: null,
+                        classes: "my-2",
+                    },
+                    {
+                        type: "text",
+                        name: "brand_name",
+                        text: "Brand Name",
+                        value: null,
+                        classes: "my-2",
+                    },
+                    {
+                        type: "text",
+                        name: "brand_link",
+                        text: "Brand Link",
+                        value: null,
+                        classes: "my-2",
+                    },
+                ]);
+            }
         }
     });
 };
@@ -290,7 +317,15 @@ const validationError = ref<validationErrorInterface>({
     image: [],
 });
 function toggleGallery(index = 0) {
+    repeatorImage.value = false;
     secondaryImage.value = index == 0 ? false : true;
+    imageUrls.value = [];
+    validationError.value.image = [];
+    toggleImageModal();
+}
+function toggleRepeaterGallery(index) {
+    repeatorImage.value = true;
+    repeatorIndex.value = index;
     imageUrls.value = [];
     validationError.value.image = [];
     toggleImageModal();
@@ -380,10 +415,14 @@ const uploadInEditor = (): void => {
         });
 };
 function selectThisImage(image) {
-    if (secondaryImage.value == true) {
-        builderStore.activeTab.layout_settings[1].options.image.value = image;
-    } else {
-        builderStore.activeTab.layout_settings[0].options.image.value = image;
+    if (repeatorImage.value == true) {
+        builderStore.activeTab.layout_settings[1].features[repeatorIndex.value][0].value = image;
+    }else{
+        if (secondaryImage.value == true) {
+            builderStore.activeTab.layout_settings[1].options.image.value = image;
+        } else {
+            builderStore.activeTab.layout_settings[0].options.image.value = image;
+        }
     }
     imageModal.value = false;
     galleryFormData.value = {
@@ -832,11 +871,11 @@ function removeImage(block) {
                                             >
                                                 <label
                                                     class="text-sm font-medium cursor-pointer"
-                                                    >{{
-                                                        feature[2].value
+                                                    >{{block.text=='Features' ? (feature[2].value
                                                             ? feature[2].value
-                                                            : "Feature"
-                                                    }}</label
+                                                            : "Feature") : feature[1].value
+                                                            ? feature[1].value
+                                                            : "Brand"}}</label
                                                 >
                                             </div>
                                             <span
@@ -882,6 +921,72 @@ function removeImage(block) {
                                                     ) in feature"
                                                     :key="index"
                                                 >
+                                                    <template v-if="field.type=='image_picker'">
+                                                        <div class="">
+                                                            <span
+                                                                class="text-sm inline-flex items-center gap-2"
+                                                            >
+                                                                Select Image
+                                                                <span
+                                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                                >
+                                                                    <HelpToolSvg />
+                                                                    <ToolTip
+                                                                        class="max-w-[200px!important]"
+                                                                        :centerMode="true"
+                                                                        >Recommended image size 187px x
+                                                                        187px</ToolTip
+                                                                    >
+                                                                </span>
+                                                            </span>
+                                                            <div class="mt-4">
+                                                                <label for="gallery-upload">
+                                                                    <div
+                                                                        class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                        @click.prevent="
+                                                                            toggleRepeaterGallery(featureindex)
+                                                                        "
+                                                                    >
+                                                                        <span
+                                                                            class="inline-block text-center text-primary-100"
+                                                                        >
+                                                                            <UploadSvg />
+                                                                        </span>
+                                                                        <p
+                                                                            class="text-sm mt-2 max-w-[112px] mx-auto"
+                                                                        >
+                                                                            <span
+                                                                                class="font-semibold text-primary-100"
+                                                                                >Click to upload</span
+                                                                            >
+                                                                            or drag and drop
+                                                                        </p>
+                                                                    </div>
+                                                                </label>
+                                                            </div>
+                                                            <div class="mt-4">
+                                                                <div
+                                                                    v-if="field.value"
+                                                                    class="w-[82px] group h-[58px] mx-auto relative"
+                                                                >
+                                                                    <img
+                                                                        :src="
+                                                                            field.value
+                                                                                .path
+                                                                        "
+                                                                        class="rounded-md w-full h-full object-cover"
+                                                                    />
+                                                                    <button
+                                                                        class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                                                        type="button"
+                                                                        @click="removeImage(field)"
+                                                                    >
+                                                                        <DeleteSvg />
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
                                                     <template
                                                         v-if="
                                                             field.type ==
@@ -1030,7 +1135,7 @@ function removeImage(block) {
                                     <div class="">
                                         <button
                                             class="flex items-center justify-between text-sm font-normal rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
-                                            @click="addField"
+                                            @click="addField(block.text)"
                                         >
                                             <span
                                                 class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out"
