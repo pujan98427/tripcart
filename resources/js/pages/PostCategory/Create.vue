@@ -322,7 +322,7 @@ function closeFeaturedImageModal(){
                                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/`"
+                                            }/${seoData.post_category ?? ''}/`"
                                             readonly
                                         />
                                         <Input
@@ -337,7 +337,7 @@ function closeFeaturedImageModal(){
                                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                             :href="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/${
+                                            }/${seoData.post_category ?? ''}/${
                                                 formData.slug
                                             }/`"
                                             target="_blank"
@@ -959,7 +959,6 @@ function closeFeaturedImageModal(){
                                         @click="
                                             selectThisImage(
                                                 galleryFormData,
-                                                seoSocialType,
                                             )
                                         "
                                         >Insert

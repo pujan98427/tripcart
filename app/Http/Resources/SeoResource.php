@@ -18,6 +18,7 @@ class SeoResource extends JsonResource
             'trip' => $this->trip,
             'destination' => $this->destination,
             'activity' => $this->activity,
+            'post_category' => $this->post_category,
             'is_breadcrumb_enabled' => $this->is_breadcrumb_enabled ? true : false,
             'breadcrumb_separator' => $this->breadcrumb_separator,
             'homepage_label' => $this->homepage_label,
