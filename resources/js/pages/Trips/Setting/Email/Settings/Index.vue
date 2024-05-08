@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Input from "@/components/Input.vue";
 import { ref, computed } from "vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -63,6 +66,56 @@ const currentSetting = computed(() => {
         >
             <component :is="currentSetting" />
         </transition>
+
+        <div class="border-t border-base-30 my-6"></div>
+        <div class="space-y-6">
+            <h3 class="text-xl">Sender Details</h3>
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                        for="email_address"
+                    >
+                        From Name
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <Input
+                        class="w-full"
+                        placeholder="Name here..."
+                        type="url"
+                    />
+
+                    <ValidationError />
+                </div>
+            </div>
+            <div class="flex  flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label
+                        class="text-sm font-semibold text-base-100"
+                        for="email_address"
+                    >
+                        From Email
+                    </label>
+                </div>
+                <div class="flex-1">
+                    <Input
+                        class="w-full"
+                        placeholder="user@travelsaas.com"
+                        type="url"
+                    />
+
+                    <ValidationError />
+                </div>
+            </div>
+
+            <div class="border-t border-base-30 my-8"></div>
+            <div class="flex gap-4">
+                <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
+                <Button classes="py-2.5 px-6 text-sm" type="submit"> Save Settings </Button>
+
+            </div>
+        </div>
     </div>
 </template>
 

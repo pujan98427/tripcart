@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\EmailSetting;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class EmailIntegrationRequest extends FormRequest
+class BrevoRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -14,7 +14,8 @@ class EmailIntegrationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'integration_data' => ['required'],
+            'api_key' => ['required', 'string', 'min:1'],
+            'list_id' => ['nullable'],
         ];
     }
 }

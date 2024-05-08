@@ -12,7 +12,14 @@ class EmailIntegration extends Model
     protected $fillable = [
         'user_id',
         'integration_type',
-        'integration_data',
+        'sender_name',
+        'sender_email',
+    ];
+
+    protected $casts = [
+        'brevo' => 'Brevo',
+        'send_grid' => 'SendGrid',
+        'other' => 'SMTP',
     ];
 
     public function user()

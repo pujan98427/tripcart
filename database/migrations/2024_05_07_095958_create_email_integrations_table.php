@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('email_integrations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('integration_type');
-            $table->json('integration_data');
+            $table->string('integration_type')->comment("Email integrations type brevo, SMTP, SendInGrid");
+            $table->string('sender_name');
+            $table->string('sender_email'); 
             $table->timestamps();
         });
     }

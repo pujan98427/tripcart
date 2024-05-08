@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
@@ -69,55 +67,6 @@ let passwordTypePassword = ref(true, true);
                     <ValidationError />
                 </div>
             </div>
-            <div class="border-t border-base-30"></div>
-            <h3 class="text-xl">Sender Details</h3>
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Name
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="Name here..."
-                        type="url"
-                    />
-
-                    <ValidationError />
-                </div>
-            </div>
-            <div class="flex items-start flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Email
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="user@travelsaas.com"
-                        type="url"
-                    />
-                    <p class="text-xs text-base-70 mt-1 leading-[1.7]">
-                        You should use your domain email address. Avoid using Gmail, Yahoo, etc., to avoid landing your emails in spam.
-                    </p>
-
-                    <ValidationError />
-                </div>
-            </div>
-        </div>
-        <div class="border-t border-base-30 my-8"></div>
-        <div class="flex gap-4">
-            <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
-            <Button classes="py-2.5 px-6 text-sm" type="submit"> Save Settings </Button>
-
         </div>
     </div>
 </template>
