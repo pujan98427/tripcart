@@ -26,7 +26,7 @@ import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch, reactive } from "vue";
+import { onMounted, onUnmounted, ref, watch,watchEffect, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
@@ -179,17 +179,19 @@ const fetchTripData = () => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
             tripStore.setOldSlug(generalTrip.value.slug);
-            setTimeout(() => {
-                generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-                    seoData.value.trip ?? ""
-                }/${generalTrip.value.slug}/`;
-
-            }, 5000);
         })
         .catch((error: AxiosError) => {
             toast.error("Unable to fetch trip data");
         });
 };
+
+watchEffect(() => {
+    if (authStore.user.agency_domain && generalTrip.value.slug) {
+        generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+            seoData.value.trip ?? ""
+        }/${generalTrip.value.slug}/`;
+    }
+});
 
 const getDurations = () => {
     axios
