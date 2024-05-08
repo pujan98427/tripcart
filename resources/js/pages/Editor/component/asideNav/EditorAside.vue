@@ -1215,9 +1215,12 @@ function removeImage(block) {
                             </fieldset>
                         </div>
                         <div class="px-6" v-if="block.type == 'slider'">
-                            <label class="text-sm inline-block font-medium">
-                                {{ block.text }}
-                            </label>
+                            <p class=" font-medium  ">
+                                   
+                                    {{ block.text }}
+                               
+                            </p>
+                            
 
                             <fieldset
                                 v-for="(option, index) in block.options"
