@@ -82,7 +82,7 @@ class BlockSeeder extends Seeder
                         "type"=>"custom_css",
                         "text" => "Custom CSS",
                         "value" => null,
-                        "classes"=>'border-b my-4',
+                        "classes"=>'',
                     ],
                 ]),
                 'style_settings'=>json_encode(
@@ -170,7 +170,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -332,7 +332,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]),
                     'style_settings'=>json_encode(
@@ -417,7 +417,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -503,7 +503,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -583,7 +583,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
@@ -689,7 +689,7 @@ class BlockSeeder extends Seeder
                             "type"=>"custom_css",
                             "text" => "Custom CSS",
                             "value" => null,
-                            "classes"=>'border-b my-4',
+                            "classes"=>'',
                         ],
                     ]
                 ),
