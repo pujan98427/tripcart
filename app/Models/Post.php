@@ -29,5 +29,10 @@ class Post extends Model
     {
         return $this->belongsToMany(PostCategory::class);
     }
+
+    public function authors(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, "author_post", "post_id", "author_id");
+    }
 }
 
