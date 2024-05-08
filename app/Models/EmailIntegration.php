@@ -18,7 +18,7 @@ class EmailIntegration extends Model
 
     protected $casts = [
         'brevo' => 'Brevo',
-        'send_in_grid' => 'SendInGrid',
+        'send_grid' => 'SendGrid',
         'other' => 'SMTP',
     ];
 
