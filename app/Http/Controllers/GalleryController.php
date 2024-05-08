@@ -44,7 +44,7 @@ class GalleryController extends Controller
 
     public function deleteImage($id): JsonResponse
     {
-        Gallery::query()->where('user_id', auth()->id())->where('id', $id)->delete();
+        Gallery::where('user_id', auth()->id())->where('id', $id)->first()->delete();
         return ApiResponse::noContent();
     }
 
@@ -61,7 +61,10 @@ class GalleryController extends Controller
 
     public function deleteSelectedImages(Request $request): JsonResponse
     {
-        Gallery::query()->where('user_id', auth()->id())->whereIn('id', $request->image_ids)->delete();
+        $galleries = Gallery::where('user_id', auth()->id())->whereIn('id', $request->image_ids)->get();
+        foreach ($galleries as $gallery){
+            $gallery->delete();
+        }
         return ApiResponse::created();
     }
 }

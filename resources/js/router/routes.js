@@ -221,6 +221,30 @@ let routes = [
             title: "Post",
         },
     },
+    {
+        path: "/post-category",
+        name: "post-category",
+        component: importPageFromDir("PostCategory", "Index"),
+        meta: {
+            title: "Post Category",
+        },
+    },
+    {
+        path: "/post-category/create",
+        name: "post-category-create",
+        component: importPageFromDir("PostCategory", "Create"),
+        meta: {
+            title: "Post Category",
+        },
+    },
+    {
+        path: "/post-category/edit/:slug",
+        name: "update-post-category",
+        component: importPageFromDir("PostCategory", "Update"),
+        meta: {
+            title: "Update PostCategory",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes];

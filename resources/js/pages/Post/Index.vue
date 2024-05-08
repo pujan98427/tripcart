@@ -9,6 +9,8 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import PrimaryButtonOutline from "@/components/ButtonOutlinePrimary.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
+import { ref } from "vue";
+const loading = ref(true);
 </script>
 <template>
     <layout>
@@ -23,7 +25,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                             <h1 class="inline-flex text-2xl text-base-90 items-center gap-2">
                                 Post
                             </h1>
-                            <router-link :to="{ name: 'page-create' }"
+                            <router-link :to="{ name: 'post-create' }"
                                 class="group relative overflow-hidden rounded border font-medium transition-all text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100 py-[11px] gap-2 inline-flex  px-6  text-sm">
                                 <span class="inline-flex">
                                         <AddSvg />
@@ -59,17 +61,15 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                             </span>
                                         </span>
                                     </th>
-
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                                    >
+                                        Status
+                                    </th>
                                     <th
                                         class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                     >
                                         Date Added
-                                    </th>
-
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
-                                    >
-                                        Size
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
@@ -79,7 +79,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <template v-for="image, index in 2" :key="index">
+                                <template v-for="(image, index) in 2" :key="index">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -110,7 +110,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                 <span class="space-x-4">
                                                     <router-link  :to="{ name: 'page-create' }"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                       
+
                                                     >
                                                         <EditSvg />
                                                         <span
@@ -137,11 +137,11 @@ import AddSvg from "@/svgs/AddSvg.vue";
                                                             </span>
                                                         </a>
                                                     </span>
-                                                 
+
 
                                                     <span
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                       
+
                                                     >
                                                         <DeleteSvg />
                                                         <span

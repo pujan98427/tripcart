@@ -16,9 +16,10 @@ class TripCloneController extends Controller
 {
     public function clone(Trip $trip)
     {
+        $previouslyClonedTrips = Trip:: where("slug", "like", $trip->slug . "%")->get();
         $newTrip = $trip->replicateQuietly()->fill([
             "name" => $trip->name . " Copy",
-            "slug" => Str::slugify(Trip::class, $trip->name),
+            "slug" => Str::slug($trip->slug) . "-".$previouslyClonedTrips->count(),
         ]);
 
         try {
@@ -28,7 +29,7 @@ class TripCloneController extends Controller
 
 
             if ($trip->galleries->count()) {
-                foreach ($trip->galleries as $gallery) {
+                foreach ($trip->galleries->sortBy("created_at") as $gallery) {
                     GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $gallery->id, 'galleryable_id' => $newTrip->id, 'galleryable_type' => Trip::class]);
                 }
             }
