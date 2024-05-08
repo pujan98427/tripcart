@@ -12,20 +12,20 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative">
     <div class=" container-1320 mx-auto">
-        <h2 class=" text-center  relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:-z-[1]">
-            <span class="bg-[rgb(var(--white-color)),_var(--titleFontSize)] inline-block px-6">
+        <h2 class=" text-center   relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
+            <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,0.284vw_+_0.898rem,_var(--titleFontSize))]  inline-block px-6">
                 {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value? $layout_settings[0]->value : 'Associated with:' }}
             </span>
         </h2>
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->features)
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
+            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 ">
                 @foreach ($layout_settings[1]->features as $brand)
-                    <div>
+                    <div class="basis-[245px]">
                         @if ($brand[0] && $brand[0]->value)
                             <figure class="">
                                 <a href="{{ $brand[2]->value? :'#'}}">
                                     <img src="{{ $brand[0]->value->path }}"
-                                        class="rounded-full max-w-[202px] max-h-[280px] w-full h-full" alt="{{ $brand[1]->value }}" srcset="">
+                                        class="" alt="{{ $brand[1]->value }}" srcset="">
                                 </a>
                             </figure>
                         @else
