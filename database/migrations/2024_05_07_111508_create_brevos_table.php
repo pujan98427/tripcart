@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('api_key');
-            $table->string('list_id');
+            $table->string('list_id')->nullable()->comment('The id from the contacts of the users brevo dashboard');
             $table->timestamps();
         });
     }
