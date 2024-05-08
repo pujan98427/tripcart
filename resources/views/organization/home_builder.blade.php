@@ -53,6 +53,9 @@ Blog
 @if (!$renderedHtmlComponents)
     
 <div>
+    {{-- @if ($breadcrumb_settings['enabled'])
+        <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+    @endif --}}
     <div class="container-1320 mx-auto">
 
         <div class="md:mt-4  ">
@@ -114,6 +117,11 @@ Blog
                         </div>
                     @endfor
                 </div>
+
+                {{-- <div class="mt-8"> 
+                     add blog pagination here 
+                     {{ $blogs->onEachSide(1)->links('livewire.pagination') }} 
+                </div> --}}
             </div>
         </div>
 
