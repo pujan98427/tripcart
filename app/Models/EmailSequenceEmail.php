@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class EmailSequenceEmail extends Model
+{
+    use HasFactory;
+
+    protected $table = 'email_sequence_emails';
+
+    protected $fillable = [
+        'user_id',
+        'subject',
+        'body',
+        'trigger_timing',
+        'trigger_duration',
+        'trigger_unit',
+        'is_active',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
