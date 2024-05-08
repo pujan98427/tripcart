@@ -84,7 +84,7 @@ const disableSave = computed<boolean>(() => {
         <div class="px-4 mt-6">
             <label class="font-medium text-sm" for="">Page</label>
             <v-select
-                class="w-full"
+                class="w-full text-sm"
                 :options="processedMenus"
                 clearable
                 selectOnTab

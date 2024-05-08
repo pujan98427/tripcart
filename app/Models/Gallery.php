@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Services\GalleryService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class Gallery extends Model
 {
@@ -29,5 +32,12 @@ class Gallery extends Model
     public function galleryable()
     {
         return $this->morphToMany(Galleryable::class, 'galleryable');
+    }
+
+    protected static function booted(): void
+    {
+        static::deleted(function (Gallery $gallery) {
+            Storage::delete(GalleryService::getImageStoragePath(). DIRECTORY_SEPARATOR.$gallery->image);
+        });
     }
 }

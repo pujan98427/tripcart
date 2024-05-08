@@ -151,7 +151,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="no-border max-w-[150px] w-full mb-1"
+                        class="no-border max-w-[150px] w-full mb-1 text-sm"
                         placeholder="Personalization"
                         selectOnTab
                     >
@@ -193,7 +193,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="max-w-[234px] w-full mb-1"
+                        class="max-w-[234px] w-full mb-1 text-sm"
                         placeholder="Booking Confirmation"
                         selectOnTab
                     >
@@ -230,7 +230,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="w-full"
+                        class="w-full text-sm"
                         placeholder="Booking Confirmation"
                         selectOnTab
                     >
@@ -249,7 +249,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="w-full"
+                        class="w-full text-sm"
                         placeholder="Booking Confirmation"
                         selectOnTab
                     >
@@ -262,7 +262,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="w-full"
+                        class="w-full text-sm"
                         placeholder="Booking Confirmation"
                         selectOnTab
                     >
@@ -286,7 +286,7 @@ function fetchMailOwner(mailOwner: string) {
                     <v-select
                         :options="personalizationData"
                         clearable
-                        class="no-border max-w-[150px] w-full"
+                        class="no-border max-w-[150px] w-full text-sm"
                         placeholder="Personalization"
                         selectOnTab
                     >

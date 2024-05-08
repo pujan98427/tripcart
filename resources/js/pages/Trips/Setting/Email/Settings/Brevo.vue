@@ -97,7 +97,7 @@ let passwordTypePassword = ref(true, true);
                     <ValidationError />
                 </div>
             </div>
-            <div class="flex items-start flex-col tablet-md:flex-row gap-4">
+            <div class="flex  flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
                         class="text-sm font-semibold text-base-100"

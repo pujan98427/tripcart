@@ -222,7 +222,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 11px 16px !important;
     outline: none !important;
     box-shadow: none !important;
-    font-size: 14px !important;
+    font-size: inherit !important;
 }
 
 .vs__selected {
@@ -234,7 +234,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     line-height: 1.2 !important;
     margin: 7px 0.25rem !important;
     display: inline-flex;
-    font-size: 12px !important;
+    font-size: inherit  !important;
 
     @apply gap-1 font-medium hover:bg-primary-100;
 
@@ -274,7 +274,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply text-sm font-medium p-4;
+        @apply  font-medium p-4;
 
         &:not(:last-child) {
             @apply border-b border-base-20;
