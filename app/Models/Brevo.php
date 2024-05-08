@@ -11,9 +11,12 @@ class Brevo extends Model
 
     protected $fillable = [
         'user_id',
-        'slug',
-        'title',
         'api_key',
         'list_id',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

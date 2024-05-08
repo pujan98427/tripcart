@@ -61,6 +61,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(EmailIntegration::class, 'user_id');
     }
     
+    public function brevo()
+    {
+        return $this->hasOne(Brevo::class, 'user_id');
+    }
+    
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);

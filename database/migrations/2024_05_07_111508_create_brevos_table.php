@@ -13,9 +13,7 @@ return new class extends Migration
     {
         Schema::create('brevos', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->index();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('title');
             $table->string('api_key');
             $table->string('list_id');
             $table->timestamps();
