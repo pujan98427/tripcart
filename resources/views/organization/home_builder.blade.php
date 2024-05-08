@@ -44,7 +44,7 @@
     }
 </style>
 @section('title')
-Blog
+Home
 @endsection
 
 
