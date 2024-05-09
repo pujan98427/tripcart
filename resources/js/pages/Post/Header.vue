@@ -1,16 +1,66 @@
-<script setup>
+<script setup lang="ts">
+import { ref,onMounted,onUnmounted } from "vue";
 import Button from "@/components/Button.vue";
-// import RankSvg from "@/components/RankSvg.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
+import KidStarSvg from "@/svgs/KidStarSvg.vue";
+import UserSvg from "@/svgs/UserSvg.vue";
+import CategorySvg from "@/svgs/CategorySvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import GoBackButtton from "@/pages/Trips/nav/GoBackButton.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
+import DropdownCard from "@/components/DropdownCard.vue";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+const expandDropdown = ref<boolean>(false);
+const selectedImage = ref<boolean>(false);
+function showDropdown() {
+    expandDropdown.value = true;
+}
+
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".postSetting") &&
+        !event.target.closest(".postSettingIcon")
+    ) {
+        console.log("outside clicked");
+        
+        expandDropdown.value = false;
+    }
+};
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+});
+
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
+
+const CategoryData = ref([
+    { label: "Trekking", value: "trekking" },
+    { label: "Adventure", value: "adventure" },
+    { label: "Hiking", value: "hiking" },
+]);
 </script>
 
 <template>
     <div
         class="flex items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
-        <GoBackButtton />
+        
+       
+            <router-link
+                :to="{ name: 'dashboard' }"
+                class="flex items-center gap-3 text-base-100 hover:text-primary-100">
+                <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
+                    <ArrowLeftSvg />
+                </span>
+                <strong class="font-semibold  ">Go Back</strong>
+            </router-link>
+            
+      
         <div class="flex items-center justify-end gap-4">
             <router-link to="/" class="text-base-100 hover:text-primary-100">
                 <svg
@@ -37,16 +87,146 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
                 </span>
                 SEO
             </button>
-            <Button classes="py-[11px]  inline-flex   px-6  text-sm">
-                Publish
-            </Button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
             >
-                Copy this
+                Draft
             </ButtonOutlinePrimary>
-            <span class="text-base-50 border-l border-base-30 pl-4">
-                <SettingSvg />
+            <Button classes="py-[11px]  inline-flex   px-6  text-sm">
+                Publish
+            </Button>
+            <span
+                class="border-l border-base-30 pl-4 relative"
+                @click="showDropdown"
+            >
+                <span
+                    class="text-base-50 postSettingIcon cursor-pointer"
+                    :class="expandDropdown ? 'text-primary-100' : ''"
+                >
+                    <SettingSvg />
+                </span>
+                <transition
+                    enter-active-class="transition ease-out duration-100"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                >
+                    <DropdownCard
+                        v-if="expandDropdown"
+                        :left="true"
+                        class="min-w-[295px] postSetting right-0 z-10 px-4"
+                        @outside="outsideClicked"
+                    >
+                        <div class="">
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <KidStarSvg class="text-base-50" />
+                                    Featured image
+                                </label>
+                                <div class="mt-1" v-if="!selectedImage">
+                                    <div
+                                        class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                    >
+                                        <span
+                                            class="inline-block text-center text-primary-100"
+                                        >
+                                            <UploadSvg />
+                                        </span>
+                                        <p class="text-sm">
+                                            <span
+                                                class="font-semibold text-primary-100"
+                                                >Open Image Gallery</span
+                                            >
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-2">
+                                    <div
+                                        v-if="selectedImage"
+                                        class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                    >
+                                        <img
+                                            class="rounded-md w-full h-full object-cover"
+                                        />
+                                    </div>
+                                    <div
+                                        class="mt-4 flex items-center justify-center gap-4"
+                                    >
+                                        <Button class="py-[7px] px-6">
+                                            Replace
+                                        </Button>
+
+                                        <button
+                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                            type="button"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <CategorySvg class="text-base-50" />
+                                    Categories
+                                </label>
+                                <v-select
+                                    :options="CategoryData"
+                                    clearable
+                                    class=" w-full mt-2 text-sm"
+                                    placeholder="select category"
+                                    selectOnTab
+                                    multiple
+                                >
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <fieldset>
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
+                                    <UserSvg class="text-base-50" />
+                                    Author
+                                </label>
+                                <v-select
+                                    :options="CategoryData"
+                                    clearable
+                                    class=" w-full mt-2 text-sm"
+                                    placeholder="select category"
+                                    selectOnTab
+                                    multiple
+                                >
+                                    <template v-slot:no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                            </fieldset>
+                            <div class="border-b border-base-20 my-4"></div>
+                            <button
+                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
+                               
+                            >
+                                <DeleteSvg class="text-alert-red" />
+                                Delete
+                            </button>
+                        
+                        </div>
+                    </DropdownCard>
+                </transition>
             </span>
         </div>
     </div>
