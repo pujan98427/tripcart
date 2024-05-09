@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug');
+            $table->boolean('status')->default(true);
             $table->longText('description')->nullable();
             $table->foreignId("user_id")->constrained()->cascadeOnDelete();
             $table->timestamps();
