@@ -2,8 +2,53 @@
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
-import { ref } from "vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { createToaster } from '@/toast';
+
+const toast = createToaster();
 let passwordTypePassword = ref(true, true);
+interface BrevoInterface {
+    api_key : string,
+    list_id : string,
+}
+
+interface BrevoValidationErrorInterface {
+    api_key : Array<string>,
+    list_id : Array<string>,
+}
+
+const brevo = ref<BrevoInterface>({
+    api_key: '',
+    list_id: '',
+});
+
+const brevoValidationErrors = ref<BrevoValidationErrorInterface>({
+    api_key: [],
+    list_id: [],
+});
+
+const emit = defineEmits(['getIntegrationData']);
+
+const getIntegrationData = () => {
+    emit('getIntegrationData', brevo.value);
+}
+
+onMounted(() => {
+    fetchIntegrationData();
+});
+
+const fetchIntegrationData = () => {
+    axios
+    .get('/api/v1/email-settings/brevo')
+    .then((response: AxiosResponse) => {
+        brevo.value = response.data.data.integration;
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while fetching integration");
+    })
+}
+
 </script>
 <template>
     <div class="mt-6">
@@ -23,6 +68,8 @@ let passwordTypePassword = ref(true, true);
                             class="w-full"
                             placeholder="xkeysib------"
                             :type="passwordTypePassword ? 'password' : 'text'"
+                            v-model="brevo.api_key"
+                            @change="getIntegrationData"
                         />
                         <span
                         v-if="!passwordTypePassword"
@@ -52,16 +99,18 @@ let passwordTypePassword = ref(true, true);
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
                     >
-                        Sending Domain
+                        List Id
                     </label>
                 </div>
                 <div class="flex-1">
                     <div class="">
-                        <Input
-                            class="w-full"
-                            placeholder="Domain..."
-                            type="url"
-                        />
+                        <select @change="getIntegrationData" v-model="brevo.list_id" class="rounded px-4 w-full shadow-1 h-11 border border-base-30 text-sm text-base-100 placeholder-base-40">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
                     </div>
                     <p class="text-xs text-base-70 mt-1 leading-[1.7]">
                         Please input the sending domain/subdomain you configured
