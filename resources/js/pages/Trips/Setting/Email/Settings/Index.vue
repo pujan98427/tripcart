@@ -2,13 +2,17 @@
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
-import { ref, computed } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Brevo from "./Brevo.vue";
 import SendGrid from "./SendGrid.vue";
 import Other from "./Other.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from '@/toast';
 
+const toast = createToaster();
+const selectedIntegrationData = ref<Array<any>>([]);
 const selectedIntegration = ref([{ label: "Brevo", identifier: "brevo" }]);
 const IntegrationData = ref([
     { label: "Brevo", identifier: "brevo" },
@@ -27,6 +31,48 @@ const currentSetting = computed(() => {
             return Brevo;
     }
 });
+
+interface globalIntegrationData {
+    sender_name : string,
+    sender_email : string,
+}
+
+interface globalIntegrationVallidationErrors {
+    sender_name : Array<string>,
+    sender_email : Array<string>,
+}
+
+const globalIntegrationData = ref<globalIntegrationData>({
+    sender_name : "",
+    sender_email : "", 
+});
+
+const globalIntegrationValidationErrors = ref<globalIntegrationVallidationErrors>({
+    sender_name : [],
+    sender_email : [],
+});
+
+const getIntegrationData = (data) => {
+    selectedIntegrationData.value = data;
+};
+
+const saveIntegrationData = () => {
+    axios
+    .post(`/api/v1/email-settings`, {
+            integration_type: selectedIntegration.value.identifier ?? 'brevo',
+            sender_name: globalIntegrationData.value.sender_name,
+            sender_email: globalIntegrationData.value.sender_email,
+            integration_data: selectedIntegrationData.value
+        }
+    )
+    .then((response: AxiosResponse) => {
+        toast.success("Saved Successfully");
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while saving integration");
+    })
+}
+
 </script>
 <template>
     <div class="mt-6">
@@ -64,7 +110,7 @@ const currentSetting = computed(() => {
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
         >
-            <component :is="currentSetting" />
+            <component :is="currentSetting" @getIntegrationData="getIntegrationData" />
         </transition>
 
         <div class="border-t border-base-30 my-6"></div>
@@ -83,7 +129,8 @@ const currentSetting = computed(() => {
                     <Input
                         class="w-full"
                         placeholder="Name here..."
-                        type="url"
+                        type="text"
+                        v-model="globalIntegrationData.sender_name"
                     />
 
                     <ValidationError />
@@ -102,7 +149,8 @@ const currentSetting = computed(() => {
                     <Input
                         class="w-full"
                         placeholder="user@travelsaas.com"
-                        type="url"
+                        type="email"
+                        v-model="globalIntegrationData.sender_email"
                     />
 
                     <ValidationError />
@@ -112,7 +160,7 @@ const currentSetting = computed(() => {
             <div class="border-t border-base-30 my-8"></div>
             <div class="flex gap-4">
                 <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
-                <Button classes="py-2.5 px-6 text-sm" type="submit"> Save Settings </Button>
+                <Button classes="py-2.5 px-6 text-sm" type="submit" @click="saveIntegrationData"> Save Settings </Button>
 
             </div>
         </div>
