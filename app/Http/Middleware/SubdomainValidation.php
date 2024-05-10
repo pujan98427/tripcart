@@ -24,12 +24,7 @@ class SubdomainValidation
             $available_domains = Agency::pluck('domain')->toArray();
             Cache::put('available_domains', $available_domains);
         }
-        if (Cache::has('available_custom_domains')) {
-            $available_custom_domains = Cache::get('available_custom_domains');
-        } else {
-            $available_custom_domains = Agency::pluck('custom_domain')->toArray();
-            Cache::put('available_custom_domains', $available_custom_domains);
-        }
+
         $domain = $request->route('account');
         if (in_array($domain, $available_domains)) {
             return $next($request);
