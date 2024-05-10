@@ -21,17 +21,17 @@ $agency = Agency::where('custom_domain',"https://$url")->first();
 if ($agency) {
     $domain = "$agency->custom_domain";
     Route::group(['domain' => "$domain"], function () use($domain) {
-        Route::get('/', [PageController::class, 'index'])->name('agency.home')->defaults('account', $domain);
-        Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog')->defaults('account', $domain);
+        Route::get('/', [PageController::class, 'index'])->name('agency.home')->defaults('domain', $domain);
+        Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog')->defaults('domain', $domain);
 
-        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout')->defaults('account', $domain);
-        Route::post('/checkout', [CheckoutController::class, 'store'])->defaults('account', $domain);
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout')->defaults('domain', $domain);
+        Route::post('/checkout', [CheckoutController::class, 'store'])->defaults('domain', $domain);
 
         Route::prefix('payments')->group(function () use($domain) {
-            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success')->defaults('account', $domain);
-            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel')->defaults('account', $domain);
-            Route::post('book', [PaymentController::class, 'book'])->name('payments.book')->defaults('account', $domain);
-            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail')->defaults('account', $domain);
+            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success')->defaults('domain', $domain);
+            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel')->defaults('domain', $domain);
+            Route::post('book', [PaymentController::class, 'book'])->name('payments.book')->defaults('domain', $domain);
+            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail')->defaults('domain', $domain);
         });
 
         if (!app()->runningInConsole()) {
@@ -52,12 +52,12 @@ if ($agency) {
 
             $searchClass = "App\Livewire\Search";
 
-            Route::get("/$seoTrip", $searchClass)->defaults('account', $domain);
+            Route::get("/$seoTrip", $searchClass)->defaults('domain', $domain);
 
-            Route::get("/$seoActivity", [ActivityController::class, 'index'])->defaults('account', $domain);
-            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass)->defaults('account', $domain);
+            Route::get("/$seoActivity", [ActivityController::class, 'index'])->defaults('domain', $domain);
+            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass)->defaults('domain', $domain);
 
-            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass)->defaults('account', $domain);
+            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass)->defaults('domain', $domain);
         }
 
         Route::get('/{destination}', [DestinationFrontController::class, 'index']);
