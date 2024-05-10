@@ -199,6 +199,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
 
     Route::prefix('email-settings')->group( function() {
+        Route::get('/', [EmailIntegrationController::class, 'index']);
         Route::post('/', [EmailIntegrationController::class, 'store']);
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('smtp', [SmtpController::class, 'index']);

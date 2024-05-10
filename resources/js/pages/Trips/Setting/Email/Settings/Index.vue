@@ -32,24 +32,28 @@ const currentSetting = computed(() => {
     }
 });
 
-interface globalIntegrationData {
+interface EmailSettingsInterface {
     sender_name : string,
     sender_email : string,
 }
 
-interface globalIntegrationVallidationErrors {
+interface EmailSettingsValidationErrorInterface {
     sender_name : Array<string>,
     sender_email : Array<string>,
 }
 
-const globalIntegrationData = ref<globalIntegrationData>({
+const emailSettings = ref<EmailSettingsInterface>({
     sender_name : "",
     sender_email : "", 
 });
 
-const globalIntegrationValidationErrors = ref<globalIntegrationVallidationErrors>({
+const emailSettingsValidationErrors = ref<EmailSettingsValidationErrorInterface>({
     sender_name : [],
     sender_email : [],
+});
+
+onMounted(() => {
+    fetchEamilSettings();
 });
 
 const getIntegrationData = (data) => {
@@ -60,16 +64,28 @@ const saveIntegrationData = () => {
     axios
     .post(`/api/v1/email-settings`, {
             integration_type: selectedIntegration.value.identifier ?? 'brevo',
-            sender_name: globalIntegrationData.value.sender_name,
-            sender_email: globalIntegrationData.value.sender_email,
+            sender_name: emailSettings.value.sender_name,
+            sender_email: emailSettings.value.sender_email,
             integration_data: selectedIntegrationData.value
         }
     )
     .then((response: AxiosResponse) => {
+        console.log("Saved");
         toast.success("Saved Successfully");
     })
     .catch((error: AxiosError) => {
         toast.error("Error while saving integration");
+    })
+}
+
+const fetchEamilSettings = () => {
+    axios
+    .get('/api/v1/email-settings')
+    .then((response: AxiosResponse) => {
+        emailSettings.value = response.data.data.user_detail;
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while fetching email settings");
     })
 }
 
@@ -130,7 +146,7 @@ const saveIntegrationData = () => {
                         class="w-full"
                         placeholder="Name here..."
                         type="text"
-                        v-model="globalIntegrationData.sender_name"
+                        v-model="emailSettings.sender_name"
                     />
 
                     <ValidationError />
@@ -150,7 +166,7 @@ const saveIntegrationData = () => {
                         class="w-full"
                         placeholder="user@travelsaas.com"
                         type="email"
-                        v-model="globalIntegrationData.sender_email"
+                        v-model="emailSettings.sender_email"
                     />
 
                     <ValidationError />

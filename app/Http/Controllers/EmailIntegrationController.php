@@ -8,9 +8,9 @@ use App\Response\ApiResponse;
 
 class EmailIntegrationController extends Controller
 {
-    public function index(String $integration_type)
+    public function index()
     {
-        $userIntegration = EmailIntegration::select(['sender_name', 'sender_email'])->where('user_id', auth()->id())->where('integration_type', $integration_type)->first();
+        $userIntegration = EmailIntegration::select(['sender_name', 'sender_email'])->where('user_id', auth()->id())->first();
 
         if(!$userIntegration){
             return ApiResponse::error([],"Integration not found");
