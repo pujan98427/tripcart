@@ -153,8 +153,29 @@ const fetchSeo = (): void => {
 /**
  * Destination image handling
  */
+ const originalImageId = ref(null);
 
-const uploadInGalleryDestination = (): void => {
+const removeImageFromGallery = (id): void => {
+    if (originalImageId.value && originalImageId.value == id) {
+        axios
+            .post(`/api/v1/delete-post-category-image`, {
+                image_id: id,
+                slug: routeSlug.value,
+            })
+            .then((response: AxiosResponse) => {
+                originalImageId.value = "";
+                toast.success("Deleted successfully");
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error("Unable to delete image");
+            });
+    }
+    removeSelectedImage();
+    validationErrors.value.images = [];
+};
+
+const uploadInGalleryCategory = (): void => {
     uploadInGallery()
         .then((response) => {
             galleryDirective.selectedOption = "library";
@@ -169,7 +190,7 @@ const uploadInGalleryDestination = (): void => {
         });
 };
 
-const removeUploadedImageDestination = (index): void => {
+const removeUploadedImagePostCategory = (index): void => {
     removeUploadedImage(index);
     validationErrors.value.images = [];
 };
@@ -1005,7 +1026,7 @@ function closeFeaturedImageModal(){
                                     <Button
                                         classes="py-[7px] px-6 "
                                         type="submit"
-                                        @click="uploadInGalleryDestination"
+                                        @click="uploadInGalleryCategory"
                                     >
                                         Insert
                                     </Button>

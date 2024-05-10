@@ -224,7 +224,7 @@ const removeUploadedImagePostCategory = (index): void => {
     validationErrors.value.images = [];
 };
 
-const uploadInGalleryDestination = (): void => {
+const uploadInGalleryCategory = (): void => {
     uploadInGallery()
         .then((response) => {
             galleryDirective.selectedOption = "library";
@@ -1082,7 +1082,7 @@ function closeFeaturedImageModal() {
                                 <Button
                                     classes="py-[7px] px-6 "
                                     type="submit"
-                                    @click="uploadInGalleryDestination"
+                                    @click="uploadInGalleryCategory"
                                 >
                                     Insert
                                 </Button>
