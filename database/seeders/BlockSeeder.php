@@ -342,8 +342,8 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "Feature Title", "value" => 24, "default"=>24,"name"=>"feature_title"],
-                                "description" => ["text" => "Feature Description", "value" => 18, "default"=>18,"name"=>"feature_description"]
+                                "title" => ["text" => " Title", "value" => 24, "default"=>24,"name"=>"feature_title"],
+                                "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"feature_description"]
                             ],
                             "classes"=>'border-b my-4',
                         ]
@@ -600,8 +600,8 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "Call To Action Title", "value" => 40, "default"=>40,"name"=>"cta_title"],
-                                "description" => ["text" => "Call To Action Description", "value" => 18, "default"=>18,"name"=>"cta_description"]
+                                "title" => ["text" => "Title", "value" => 40, "default"=>40,"name"=>"cta_title"],
+                                "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"cta_description"]
                             ],
                             "classes"=>'border-b my-4',
                         ],
@@ -716,8 +716,8 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "About Title", "value" => 40, "default"=>40,"name"=>"about_title"],
-                                "description" => ["text" => "About Description", "value" => 18, "default"=>18,"name"=>"about_description"]
+                                "title" => ["text" => " Title", "value" => 40, "default"=>40,"name"=>"about_title"],
+                                "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"about_description"]
                             ],
                             "classes"=>'border-b my-4',
                         ],
@@ -784,7 +784,7 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "About Title", "value" => 40, "default"=>40,"name"=>"about_title"],
+                                "title" => ["text" => "Title", "value" => 40, "default"=>40,"name"=>"about_title"],
                             ],
                             "classes"=>'border-b my-4',
                         ],

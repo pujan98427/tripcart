@@ -4,7 +4,7 @@
 
 
 <footer class=" absolute bottom-0 left-0 right-0 p-[var(--section-spacing)] ">
-    <div class="bg-[#101F37] text-[rgb(var(--white-color))] py-16">
+    {{-- <div class="bg-[#101F37] text-[rgb(var(--white-color))] py-16">
         <div class="container-1320 mx-auto">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div class="space-y-6">
@@ -119,17 +119,18 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
-    <div class="bg-[rgb(var(--white-color))]  text-center md:text-left py-6 px-4  ">
-        <div class="container-1320 mx-auto md:flex md:justify-between md:items-center md:gap-4 md:flex-wrap">
+    <div class="bg-[#101F37] text-[rgb(var(--white-color))]  text-center md:text-left py-6 px-4  ">
+        {{--  md:flex md:justify-between md:items-center md:gap-4 md:flex-wrap --}}
+        <div class="container-1320 mx-auto text-center">
             <p>{{$text}}</p>
-            <div class="hidden md:flex items-center gap-4 font-semibold">
+            {{-- <div class="hidden md:flex items-center gap-4 font-semibold">
                 <span class="">We Accept:</span>
                 <figure class="">
                     <img src="/images/payByCard.png" alt="">
                 </figure>
-            </div>
+            </div> --}}
 
         </div>
     </div>

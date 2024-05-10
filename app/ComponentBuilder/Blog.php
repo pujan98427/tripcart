@@ -1,13 +1,25 @@
 <?php
 
-namespace App\Livewire;
+declare(strict_types = 1);
 
-use Livewire\Component;
+namespace App\ComponentBuilder;
 
-class Blog extends Component
+use App\Models\UserPageBlock;
+use Illuminate\Support\Facades\Blade;
+
+class Blog extends ComponentBuilder
 {
-    public function render()
+    public function __construct(private readonly int $userId)
     {
-        return view('livewire.blog');
+    }
+
+    public function renderPage(UserPageBlock $userPageBlock): string
+    {
+        $pageToRender = $userPageBlock->blockLayout->identifier;
+        if ($pageToRender) {
+            return Blade::render('builder.' . $pageToRender);
+        }else{
+            return Blade::render('builder.blog_default');
+        }
     }
 }

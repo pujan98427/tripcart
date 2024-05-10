@@ -5,14 +5,17 @@ namespace App\Http\Controllers\Frontend;
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
+use App\Models\Post;
 use App\Services\UserPageBlock\UserPageBlockService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use App\Traits\AgencyHomePage;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    use AgencyHomePage;
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
@@ -44,6 +47,26 @@ class PageController extends Controller
 
     public function blog(Request $request, string $domain): View|RedirectResponse
     {
-        return $this->renderPage($request, $domain, PageType::BLOG);
+        $domain = $request->route('account');
+        $agency = Agency::with([
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $domain)->first();
+        $navigations = $agency->navigationMenuProvider();
+        $seo = $agency->user->seo;
+        $home_page_url = $this->useAgencyHomePage('', $agency);
+        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        $breadcrumbs = [
+            [
+                'url' => $home_page_url,
+                'label' => $seo->homepage_label ?: 'Home'
+            ],
+            [
+                'url' => null,
+                'label' => "Blogs"
+            ]
+        ];
+        return view('livewire.blogs', compact('navigations','breadcrumb_settings','breadcrumbs'));
     }
 }

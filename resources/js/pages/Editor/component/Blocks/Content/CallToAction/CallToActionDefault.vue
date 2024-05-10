@@ -61,7 +61,7 @@ watch(props, () => {
                         <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" v-else>Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                     </div>
                     <a :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : '#'"
-                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">
+                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6  ">
                         {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value ? props.layout_settings[4].value : "Plan Your Trip" }}
                     </a>
                 </div>
