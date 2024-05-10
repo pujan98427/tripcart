@@ -65,6 +65,7 @@ class CheckoutController extends Controller
                 ->with('extra_service_items')
                 ->has('extra_service_items', '>', '0')
                 ->where('user_id', $trip->user_id)
+                ->where('status',1)
                 ->whereIn('id', $tripExtraServiceIds)
                 ->get();
         }
