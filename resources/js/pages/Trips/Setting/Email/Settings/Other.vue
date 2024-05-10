@@ -2,8 +2,61 @@
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
-import { ref } from "vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { createToaster } from '@/toast';
+
+const toast = createToaster();
 let passwordTypePassword = ref(true, true);
+interface SmtpInterface{
+    host : string,
+    port : number,
+    username : string,
+    password : string,
+}
+
+interface SmtpValidationError{
+    host : Array<string>,
+    port : Array<string>,
+    username : Array<string>,
+    password : Array<string>,
+}
+
+const smtp = ref<SmtpInterface>({
+    host: '',
+    port: 1,
+    username: '',
+    password: '',
+})
+
+const smtpValidationErrors = ref<SmtpValidationError>({
+    host: [],
+    port: [],
+    username: [],
+    password: [],
+})
+
+const emit = defineEmits(['getIntegrationData']);
+
+const getIntegrationData = () => {
+    emit('getIntegrationData', smtp.value);
+}
+
+onMounted(() => {
+    fetchIntegrationData();
+});
+
+const fetchIntegrationData = () => {
+    axios
+    .get('/api/v1/email-settings/smtp')
+    .then((response: AxiosResponse) => {
+        smtp.value = response.data.data.integration;
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while fetching integration");
+    })
+}
+
 </script>
 <template>
     <div class="mt-6">
@@ -22,7 +75,9 @@ let passwordTypePassword = ref(true, true);
                         <Input
                             class="w-full"
                             placeholder=""
-                            type="url"
+                            type="text"
+                            v-model="smtp.host"
+                            @change="getIntegrationData"
                         />
                     </div>
                   
@@ -43,7 +98,9 @@ let passwordTypePassword = ref(true, true);
                         <Input
                             class="w-full"
                             placeholder=""
-                            type="url"
+                            type="number"
+                            v-model="smtp.port"
+                            @change="getIntegrationData"
                         />
                     </div>
                   
@@ -64,7 +121,9 @@ let passwordTypePassword = ref(true, true);
                         <Input
                             class="w-full"
                             placeholder=""
-                            type="url"
+                            type="text"
+                            v-model="smtp.username"
+                            @change="getIntegrationData"
                         />
                     </div>
                   
@@ -86,6 +145,8 @@ let passwordTypePassword = ref(true, true);
                             class="w-full"
                             placeholder="***********"
                             :type="passwordTypePassword ? 'password' : 'text'"
+                            v-model="smtp.password"
+                            @change="getIntegrationData"
                         />
                         <span
                         v-if="!passwordTypePassword"

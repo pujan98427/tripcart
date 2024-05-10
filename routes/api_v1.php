@@ -4,7 +4,9 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\DifficultyController;
+use App\Http\Controllers\EmailIntegrationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
@@ -16,6 +18,7 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\SmtpController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
@@ -194,6 +197,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+
+    Route::prefix('email-settings')->group( function() {
+        Route::post('/', [EmailIntegrationController::class, 'store']);
+        Route::get('brevo', [BrevoController::class, 'index']);
+        Route::get('smtp', [SmtpController::class, 'index']);
+    });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

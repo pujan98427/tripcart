@@ -68,7 +68,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function smtp()
     {
-        return $this->hasOne(User::class, 'user_id');
+        return $this->hasOne(Smtp::class, 'user_id');
     }
     
     public function trips(): HasMany

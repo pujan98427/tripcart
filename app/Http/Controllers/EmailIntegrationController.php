@@ -2,9 +2,64 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\EmailSetting\EmailIntegrationRequest;
+use App\Models\EmailIntegration;
+use App\Response\ApiResponse;
 
 class EmailIntegrationController extends Controller
 {
-    //
+    public function index(String $integration_type)
+    {
+        $userIntegration = EmailIntegration::select(['sender_name', 'sender_email'])->where('user_id', auth()->id())->where('integration_type', $integration_type)->first();
+
+        if(!$userIntegration){
+            return ApiResponse::error([],"Integration not found");
+        }
+
+        return ApiResponse::success(['user_detail' => $userIntegration], "Integration found");
+    }
+    
+    public function store(EmailIntegrationRequest $request)
+    {
+        $emailIntegration = EmailIntegration::updateOrCreate([
+            'user_id' => auth()->id(),
+            'integration_type' => $request->integration_type,
+                ],[
+            'user_id' => auth()->id(),
+            'integration_type' => $request->integration_type,
+            'sender_name' => $request->sender_name,
+            'sender_email' => $request->sender_email,
+        ]);
+
+        if ($request->integration_type == 'brevo') {
+            auth()->user()->brevo()->updateOrCreate([
+                'user_id' => auth()->id(),
+                    ],[
+                'user_id' => auth()->id(),
+                'api_key' => $request->integration_data['api_key'],
+                'list_id' => $request->integration_data['list_id'],
+            ]);
+        } elseif($request->integration_type == 'other'){
+            auth()->user()->smtp()->updateOrCreate([
+                'user_id' => auth()->id(),
+                    ],[
+                'user_id' => auth()->id(),
+                'host' => $request->integration_data['host'],
+                'port' => $request->integration_data['port'],
+                'username' => $request->integration_data['username'],
+                'password' => $request->integration_data['password'],
+            ]);
+            // add sendGrid after adding it
+        }else{
+            auth()->user()->brevo()->updateOrCreate([
+                'user_id' => auth()->id(),
+                    ],[
+                'user_id' => auth()->id(),
+                'api_key' => $request->integration_data['api_key'],
+                'list_id' => $request->integration_data['list_id'],
+            ]);
+        }
+
+        return ApiResponse::success([], "Saved Successfully");
+    }
 }
