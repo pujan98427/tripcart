@@ -5,6 +5,7 @@ use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
+use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Middleware\SubdomainValidation;
 use App\Models\Agency;
@@ -62,4 +63,5 @@ Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
 
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 })->middleware(SubdomainValidation::class);

@@ -60,5 +60,22 @@ class Post extends Model
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));
     }
+
+    public static function filteredPostListByUserId($userId)
+    {
+        $posts = Post::query()
+            ->with('galleries')
+            ->select(['id', 'title', 'slug', 'status', 'description', 'created_at'])
+            ->whereUserId($userId)
+            ->latest();
+
+        return app(Pipeline::class)
+            ->send($posts)
+            ->through([
+                SearchPost::class,
+            ])
+            ->thenReturn()
+            ->paginate(request()->input('perPage', 10));
+    }
 }
 
