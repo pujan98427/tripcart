@@ -20,14 +20,14 @@ $url = request()->getHttpHost();
 $agency = Agency::where('custom_domain',"https://$url")->first();
 if ($agency) {
     $domain = "$agency->custom_domain";
-    Route::group(['domain' => "{domain}"], function () use($domain) {
+    Route::group(['domain' => "{domain}"], function () {
         Route::get('/', [PageController::class, 'index'])->name('agency.home');
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
 
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
         Route::post('/checkout', [CheckoutController::class, 'store']);
 
-        Route::prefix('payments')->group(function () use($domain) {
+        Route::prefix('payments')->group(function () {
             Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
             Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
             Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
