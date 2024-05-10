@@ -16,7 +16,55 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-
+$url = request()->getHttpHost();
+$agency = Agency::where('custom_domain',"https://$url")->first();
+if ($agency) {
+    Route::group(['domain' => "$domain"], function () {
+        Route::get('/', [PageController::class, 'index'])->name('agency.home');
+        Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+    
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+        Route::post('/checkout', [CheckoutController::class, 'store']);
+    
+        Route::prefix('payments')->group(function () {
+            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
+            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+            Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
+            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+        });
+    
+    
+        if (!app()->runningInConsole()) {
+            //SEO dynamic routing
+            $domain = request()->getHttpHost();
+    
+            $agency = Agency::whereCustomDomain($domain)->first();
+    
+            if (!$agency) {
+                return redirect(env('APP_URL'));
+            }
+    
+            $seo = Seo::whereUserId($agency->user_id)->first();
+    
+            $seoTrip = $seo->trip;
+            $seoDestination = $seo->destination;
+            $seoActivity = $seo->activity;
+    
+            $searchClass = "App\Livewire\Search";
+    
+            Route::get("/$seoTrip", $searchClass);
+    
+            Route::get("/$seoActivity", [ActivityController::class, 'index']);
+            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
+    
+            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+        }
+    
+        Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+    
+        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
+    });
+}else{
 $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
@@ -63,3 +111,4 @@ Route::group(['domain' => "{account}.$domain"], function () {
 
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
 })->middleware(SubdomainValidation::class);
+}
