@@ -391,7 +391,13 @@ class BlockSeeder extends Seeder
                             "destinations_id"=>null,
                             "classes"=>'border-b my-4',
                         ],
-                      
+                        [
+                            "type"=>"text",
+                            "name"=>"destionation_button_label",
+                            "text" => "Destination Button Label",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
                         [
                             "type"=>"text",
                             "name"=>"button_label",
