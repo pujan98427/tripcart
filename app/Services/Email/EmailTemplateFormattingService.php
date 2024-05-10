@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Services\Email;
+
+use App\Mail\MasterEmailFormat;
+use App\Models\EmailSequenceEmail;
+use App\Models\SequenceEntry;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+
+class EmailTemplateFormattingService
+{
+    public static function sendFormattedEmail(SequenceEntry $entry): void
+    {
+        $customer = json_decode($entry?->customer_details);
+        if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
+            $user = User::select(['id', 'first_name', 'last_name', 'email'])->where('id', $entry->user_id)->first();
+            //get the formatted email after keyword replacement
+            $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
+
+            $enToken = base64_encode($user->email);
+            $enEmail = base64_encode($customer->email);
+
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry);
+        }
+    }
+
+    private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
+    {
+        $clientName = static::resolveClientName($sequenceEntryInstance);
+
+        $fillUpTable = [
+            '{coach_full_name}' =>  $user?->first_name . ' ' . $user?->last_name,
+            '{coach_first_name}' => $user?->first_name,
+            '{coach_last_name}' => $user->last_name,
+            '{client_full_name}' => $clientName['full_name'],
+            '{client_first_name}' => $clientName['first_name'],
+            '{client_last_name}' => $clientName['last_name'],
+            '{assessment_name}' => $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id)->title
+        ];
+
+        $keyWordsArray = [
+            '{coach_full_name}',
+            '{coach_first_name}',
+            '{coach_last_name}',
+            '{client_full_name}',
+            '{client_first_name}',
+            '{client_last_name}',
+            '{assessment_name}',
+        ];
+
+        $keyWordsPlacementArray = [
+            $fillUpTable['{coach_full_name}'] ?? 'Coach Name',
+            $fillUpTable['{coach_first_name}'] ?? 'Coach',
+            $fillUpTable['{coach_last_name}'] ?? 'Name',
+            $fillUpTable['{client_full_name}'] ?? 'Client Name',
+            $fillUpTable['{client_first_name}'] ?? 'Client',
+            $fillUpTable['{client_last_name}'] ?? 'Name',
+            $fillUpTable['{assessment_name}'],
+        ];
+
+        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
+
+        $formattedSubject = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->subject
+        );
+
+        $formattedBody = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->body
+        );
+
+        $emailBody = str_ireplace('<p><br></p>', '', $formattedBody);
+
+        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
+    }
+
+    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry): void
+    {
+        $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
+            if (str_starts_with($matches[0], '<a')) {
+                // If it's already wrapped in an <a> tag, extract href and inner HTML
+                $href = $matches[2];
+                $innerHTML = strip_tags($matches[0]);
+            } else {
+                // If it's plain link, use the entire URL as both href and inner HTML
+                $href = $matches[0];
+                $innerHTML = htmlspecialchars($matches[0]);
+            }
+
+            $uniqueId = $entry->sequence->slug;
+            $trackingLink = route('track_clicks_on_email', ['sequence_id' => $uniqueId, 'url' => $href]);
+
+            return '<a href="' . $trackingLink . '">' . $innerHTML . '</a>';
+        }, $formattedEmailContent['formattedBody']);
+
+        $basic_info = [
+            'subject' => $formattedEmailContent['formattedSubject'],
+            'body' => $finalModifiedBody,
+        ];
+
+
+
+        $headerImage = null;
+
+        $user_name = $user?->first_name . ' ' . $user?->last_name;
+
+        $sender_information = [
+            'user_name' => $user_name,
+            'to_email' => $client?->email,
+            'from_email' => $user?->email,
+        ];
+
+        // Mail::to($sender_information['to_email'])
+            // ->queue(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info, $entry->sequence->slug));
+    }
+
+    private static function split_name($name): array
+    {
+        $name = trim($name);
+        $last_name = (!str_contains($name, ' ')) ? '' : preg_replace('#.*\s([\w-]*)$#', '$1', $name);
+        $first_name = trim(preg_replace('#' . preg_quote($last_name, '#') . '#', '', $name));
+        return ['first_name' => $first_name, 'last_name' => $last_name];
+    }
+
+    public static function resolveClientName($sequenceEntryInstance): array
+    {
+        $clientFullName = '';
+        $split_name = ['first_name' => '', 'last_name' => ''];
+
+        $decodedClientDetails = json_decode($sequenceEntryInstance->client_details);
+
+        if (!$decodedClientDetails) {
+            $clientFullName = '';
+        }
+
+        if (property_exists($decodedClientDetails, 'name')) {
+            $clientFullName = $decodedClientDetails->name;
+        }
+
+        if ($clientFullName !== '') {
+            $split_name = static::split_name($clientFullName);
+        }
+
+        return ['full_name' => $clientFullName, 'first_name' => $split_name['first_name'], 'last_name' => $split_name['last_name']];
+    }
+}

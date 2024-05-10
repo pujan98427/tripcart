@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
@@ -134,6 +135,7 @@ class PaymentController extends Controller
                         $currency
                     )
                 );
+            // ProcessSequenceEntriesJob::dispatch($trip->id, Trip::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email);
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,

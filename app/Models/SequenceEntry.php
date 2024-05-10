@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class SequenceEntry extends Model
+{
+    use HasFactory;
+
+    protected $table = 'sequence_entries';
+
+    protected $fillable = [
+        'user_id',
+        'resourceable_type',
+        'resourceable_id',
+        'customer_details',
+        'sequence_email_id',
+        'is_pending',
+        'is_executed',
+        'execute_at',
+        'executed_at'
+    ];
+
+    protected $casts = [
+        'execute_at' => 'datetime',
+        'executed_at' => 'datetime',
+        'created_at' => 'datetime',
+        'customer_details' => 'json'
+    ];
+
+    public function coach()
+    {
+        return $this->belongsTo(User::class,'user_id');
+    }
+
+    public function sequenceEmail()
+    {
+        return $this->belongsTo(EmailSequenceEmail::class, 'sequence_email_id');
+    }
+}
