@@ -31,8 +31,7 @@ class SubdomainValidation
             Cache::put('available_custom_domains', $available_custom_domains);
         }
         $domain = $request->route('account');
-        $custom_domain =$request->getHttpHost();
-        if (in_array($domain, $available_domains)|| in_array($custom_domain, $available_custom_domains)) {
+        if (in_array($domain, $available_domains)) {
             return $next($request);
         } else {
             return Redirect::to(env('APP_URL'));
