@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Post;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PostRequest extends FormRequest
 {
@@ -23,10 +24,13 @@ class PostRequest extends FormRequest
     {
         return [
             'title'            => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255'],
+            'slug'             => ['required', 'string', 'max:255', Rule::unique("posts")->ignore($this->post)],
+            'status'           => ['required', 'boolean'],
+            'published'        => ['required', 'boolean'],
             'description'      => ['nullable', 'string'],
             'post_category_id' => ['required', 'array', 'min:1'],
-            'author_id'        => ['required', 'array', 'min:1'],
+            'gallery_id'       => ['nullable'],
+            'author_id'        => ['nullable'],
         ];
     }
 }

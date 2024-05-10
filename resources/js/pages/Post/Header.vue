@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref,onMounted,onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import Button from "@/components/Button.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import KidStarSvg from "@/svgs/KidStarSvg.vue";
@@ -7,30 +7,53 @@ import UserSvg from "@/svgs/UserSvg.vue";
 import CategorySvg from "@/svgs/CategorySvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
-import GoBackButtton from "@/pages/Trips/nav/GoBackButton.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+
 const expandDropdown = ref<boolean>(false);
-const selectedImage = ref<boolean>(false);
+
 function showDropdown() {
     expandDropdown.value = true;
 }
 
+const emits = defineEmits(["toggleImageModalPost", "removeImageFromGallery", "submit"]);
+
+const toggleImageModal = () => {
+    return emits("toggleImageModalPost");
+};
+
+const removeImageFromGallery = (imageId) => {
+    return emits("removeImageFromGallery", imageId);
+};
+
+const submit = (published) => {
+    return emits("submit", published);
+};
+
+
+const props = defineProps<{
+    selectedImage?: object,
+    formData?: object,
+    validationErrors?: object,
+    btnText?:string
+}>();
+
 const emitAfterClickOutside = (event) => {
     if (
         !event.target.closest(".postSetting") &&
-        !event.target.closest(".postSettingIcon")
+        !event.target.closest(".postSettingIcon") &&
+        !event.target.closest(".post-image-modal")
     ) {
-        console.log("outside clicked");
-        
         expandDropdown.value = false;
     }
 };
 onMounted(() => {
+    fetchParentData();
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -38,29 +61,41 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
-const CategoryData = ref([
-    { label: "Trekking", value: "trekking" },
-    { label: "Adventure", value: "adventure" },
-    { label: "Hiking", value: "hiking" },
-]);
+const postCategories = ref();
+const authors = ref();
+
+const fetchParentData = () => {
+    axios
+        .post("/api/v1/post/get-parent-data")
+        .then((response: AxiosResponse) => {
+            postCategories.value = response.data.data.postCategories;
+            authors.value = response.data.data.authors;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
+
+
 </script>
 
 <template>
     <div
         class="flex items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
-        
-       
-            <router-link
-                :to="{ name: 'dashboard' }"
-                class="flex items-center gap-3 text-base-100 hover:text-primary-100">
+
+
+        <router-link
+            :to="{ name: 'dashboard' }"
+            class="flex items-center gap-3 text-base-100 hover:text-primary-100">
                 <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
                     <ArrowLeftSvg />
                 </span>
-                <strong class="font-semibold  ">Go Back</strong>
-            </router-link>
-            
-      
+            <strong class="font-semibold">Go Back</strong>
+        </router-link>
+
+
         <div class="flex items-center justify-end gap-4">
             <router-link to="/" class="text-base-100 hover:text-primary-100">
                 <svg
@@ -89,11 +124,15 @@ const CategoryData = ref([
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                @click="submit(false)"
             >
                 Draft
             </ButtonOutlinePrimary>
-            <Button classes="py-[11px]  inline-flex   px-6  text-sm">
-                Publish
+            <Button
+                classes="py-[11px]  inline-flex   px-6  text-sm"
+                @click="submit(true)"
+            >
+                {{ btnText }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
@@ -116,12 +155,11 @@ const CategoryData = ref([
                     <DropdownCard
                         v-if="expandDropdown"
                         :left="true"
-                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4  overflow-y-hidden transition-all transition-[max-height] duration-10000 ease-in-out "
+                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4   transition-[max-height] duration-10000 ease-in-out "
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >
-                        <div class=" "
-                            
-                      
+                        <div
+                            class="post-sidebar"
                         >
                             <fieldset>
                                 <label
@@ -131,9 +169,10 @@ const CategoryData = ref([
                                     <KidStarSvg class="text-base-50" />
                                     Featured image
                                 </label>
-                                <div class="mt-1" v-if="!selectedImage">
+                                <div class="mt-1" v-if="!props.selectedImage">
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                        @click="toggleImageModal"
                                     >
                                         <span
                                             class="inline-block text-center text-primary-100"
@@ -143,31 +182,36 @@ const CategoryData = ref([
                                         <p class="text-sm">
                                             <span
                                                 class="font-semibold text-primary-100"
-                                                >Open Image Gallery</span
+                                            >Open Image Gallery</span
                                             >
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="mt-2">
+                                <div class="mt-2" v-if="props.selectedImage">
                                     <div
-                                        v-if="selectedImage"
+                                        v-if="props.selectedImage"
                                         class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
                                     >
                                         <img
+                                            :src="props.selectedImage.path"
                                             class="rounded-md w-full h-full object-cover"
                                         />
                                     </div>
                                     <div
                                         class="mt-4 flex items-center justify-center gap-4"
                                     >
-                                        <Button class="py-[7px] px-6">
+                                        <Button
+                                            class="py-[7px] px-6"
+                                            @click="toggleImageModal"
+                                        >
                                             Replace
                                         </Button>
 
                                         <button
                                             class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
                                             type="button"
+                                            @click="removeImageFromGallery(props.selectedImage.id)"
                                         >
                                             Delete
                                         </button>
@@ -184,12 +228,14 @@ const CategoryData = ref([
                                     Categories
                                 </label>
                                 <v-select
-                                    :options="CategoryData"
+                                    :options="postCategories"
                                     clearable
                                     class=" w-full mt-2 text-sm"
                                     placeholder="select category"
                                     selectOnTab
                                     multiple
+                                    v-model="formData.post_category_id"
+                                    :reduce="(post_category) => post_category.id"
                                 >
                                     <template v-slot:no-options>
                                         <span></span>
@@ -206,27 +252,27 @@ const CategoryData = ref([
                                     Author
                                 </label>
                                 <v-select
-                                    :options="CategoryData"
+                                    :options="authors"
+                                    v-model="formData.author_id"
                                     clearable
                                     class=" w-full mt-2 text-sm"
-                                    placeholder="select category"
+                                    placeholder="select author"
                                     selectOnTab
-                                    multiple
+                                    :reduce="(author) => author.id"
                                 >
                                     <template v-slot:no-options>
                                         <span></span>
                                     </template>
                                 </v-select>
                             </fieldset>
+                         <div v-if="btnText.value == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>
-                            <button
-                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
-                               
-                            >
+                            <button class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
                                 <DeleteSvg class="text-alert-red" />
                                 Delete
                             </button>
-                        
+                         </div>
+
                         </div>
                     </DropdownCard>
                 </transition>
@@ -237,14 +283,14 @@ const CategoryData = ref([
 
 <style scoped>
 
-.showSetting{
-   
-    overflow-y: hidden;
+.showSetting {
+
     max-height: 1500px !important;
     transition: max-height 200ms ease-in-out;
-     animation-iteration-count: infinite; 
-     animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
 }
+
 .hideSetting {
     animation: 200ms ease 0s 1 normal none running cySQeB;
     max-height: 0 !important;

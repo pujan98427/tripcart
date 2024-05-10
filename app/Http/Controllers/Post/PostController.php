@@ -7,6 +7,8 @@ use App\Http\Requests\Post\PostRequest;
 use App\Http\Resources\Post\PostResource;
 use App\Models\Galleryable;
 use App\Models\Post;
+use App\Models\PostCategory;
+use App\Models\User;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -28,32 +30,41 @@ class PostController extends Controller
     public function store(PostRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(Post::class, $validatedData['title']);
+        $validatedData["user_id"] = auth()->id();
+        $validatedData["published_on"] = now();
+        try {
+            DB::beginTransaction();
+            $post = Post::create($validatedData);
 
-        $post = Post::create($validatedData);
-        if ($request->has("author_id")) {
-            $post->authors()->attach($request["author_id"]);
+            if ($request->has("post_category_id")) {
+                $post->postCategories()->attach($request["post_category_id"]);
+            }
+
+            if ($request->filled('gallery_id')) {
+                GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
+            }
+            Cache::forget("posts_list_" . auth()->user()->slug);
+
+            DB::commit();
+            return ApiResponse::success([
+                'id'    => $post->id,
+                'label' => $post->title,
+            ], 'Created successfully');
+
+        } catch (\Exception $exception) {
+            dd($exception);
+            DB::rollBack();
+
+            return ApiResponse::error([], 'Error Occurred, try contact system admin.');
         }
 
-        if ($request->has("post_category_id")) {
-            $post->authors()->attach($request["post_category_id"]);
-        }
 
-        if ($request->filled('gallery_id')) {
-            GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
-        }
-        Cache::forget("activities_list_" . auth()->user()->slug);
-
-        return ApiResponse::success([
-            'id'    => $post->id,
-            'label' => $post->title,
-        ], 'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
     {
         return ApiResponse::success([
-            'activity' => new PostResource(
+            'post' => new PostResource(
                 Post::query()
                     ->with('galleries')
                     ->whereSlug($slug)
@@ -143,5 +154,24 @@ class PostController extends Controller
 
         }
         return ApiResponse::error([], 'Could not clone!!!');
+    }
+
+    public function getParentData(Request $request)
+    {
+        return ApiResponse::success([
+            'postCategories' => PostCategory::query()
+                ->select(['id', 'title as label', 'slug'])
+                ->whereUserId(auth()->id())
+                ->whereStatus(true)
+                ->latest()
+                ->get(),
+
+            'authors' => User::query()
+                ->select(['id', 'first_name as label', 'slug'])
+                ->whereId(auth()->id())
+                ->where("is_active", true)
+                ->latest()
+                ->get()
+        ], 'Fetched successfully');
     }
 }

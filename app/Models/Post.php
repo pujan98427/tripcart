@@ -7,6 +7,7 @@ use App\QueryFilters\SearchPost;
 use App\QueryFilters\SearchTrip;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Routing\Pipeline;
@@ -15,8 +16,15 @@ class Post extends Model
 {
     use HasFactory;
     protected $guarded = ["id"];
+
     protected $casts = [
         'identifier' => PageType::class,
+    ];
+
+    protected $dates = [
+        'created_at',
+        'updated_at',
+        'published_on'
     ];
 
     public function user()
@@ -34,9 +42,9 @@ class Post extends Model
         return $this->belongsToMany(PostCategory::class);
     }
 
-    public function authors(): BelongsToMany
+    public function author(): BelongsTo
     {
-        return $this->belongsToMany(User::class, "author_post", "post_id", "author_id");
+        return $this->belongsTo(User::class, "author_id");
     }
 
     public function galleries(): MorphToMany
@@ -48,7 +56,7 @@ class Post extends Model
     {
         $posts = Post::query()
             ->with('galleries')
-            ->select(['id', 'title', 'slug', 'status', 'description', 'created_at'])
+            ->select(['id', 'title', 'published_on', 'slug', 'status', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 

@@ -24,9 +24,12 @@ class PostResource extends JsonResource
             'image'           => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
             'image_id'        => $firstGallery ? $firstGallery->id : null,
             'status'          => (bool)$this->status,
+            'published'       => (bool)$this->published,
+            'published_on'    => $this->published_on,
+//            'published_on'    => $this->published_on->format("jS m Y"),
             'description'     => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
             'post_categories' => $this->postCategories,
-            'authors'         => $this->authors,
+            'author'          => $this->author,
             'created_at'      => $this->created_at->format("d M, Y"),
         ];
     }

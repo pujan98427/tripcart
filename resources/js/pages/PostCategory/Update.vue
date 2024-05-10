@@ -422,7 +422,7 @@ function closeFeaturedImageModal() {
                                         <Input
                                             :value="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/`"
+                                            }/${seoData.post_category ?? ''}/`"
                                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                             readonly
                                             type="url"
@@ -439,7 +439,7 @@ function closeFeaturedImageModal() {
                                         <a
                                             :href="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/${
+                                            }/${seoData.post_category ?? ''}/${
                                                 formData.slug
                                             }/`"
                                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
@@ -746,7 +746,7 @@ function closeFeaturedImageModal() {
                                                                             image.path
                                                                         "
                                                                         :alt="
-                                                                            index +
+                                                                            key +
                                                                             'image'
                                                                         "
                                                                         class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
@@ -890,7 +890,7 @@ function closeFeaturedImageModal() {
                                                                 />
                                                                 <ValidationError
                                                                     :errors="
-                                                                        validationErrors.name
+                                                                        validationErrors.title
                                                                     "
                                                                 />
                                                             </div>
@@ -1037,7 +1037,7 @@ function closeFeaturedImageModal() {
                                                                 class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                                                 type="button"
                                                                 @click="
-                                                                    removeUploadedImageDestination(
+                                                                    removeUploadedImagePostCategory(
                                                                         index,
                                                                     )
                                                                 "
