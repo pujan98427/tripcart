@@ -39,7 +39,7 @@ if ($agency) {
             //SEO dynamic routing
             $domain = request()->getHttpHost();
     
-            $agency = Agency::whereCustomDomain($domain)->first();
+            $agency = Agency::whereCustomDomain("https://$domain")->first();
     
             if (!$agency) {
                 return redirect(env('APP_URL'));
