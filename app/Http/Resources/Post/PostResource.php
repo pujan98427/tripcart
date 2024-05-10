@@ -27,7 +27,7 @@ class PostResource extends JsonResource
             'description'     => $this->description ? json_decode($this->description, false, 512, JSON_THROW_ON_ERROR) : null,
             'post_categories' => $this->postCategories,
             'authors'         => $this->authors,
-            'created_at'      => $this->created_at,
+            'created_at'      => $this->created_at->format("d M, Y"),
         ];
     }
 }

@@ -13,20 +13,16 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
 
-    public function index(Request $request): AnonymousResourceCollection
+    public function index(): AnonymousResourceCollection
     {
-        return PostResource::collection(Post::query()
-            ->select(['id', 'name', 'slug', 'status', 'description'])
-            ->with('galleries')
-            ->whereUserId(auth()->id())
-            ->latest()
-            ->paginate($request->perPage));
+        return PostResource::collection(Post::filteredPostList());
     }
 
     public function store(PostRequest $request): JsonResponse
@@ -35,11 +31,11 @@ class PostController extends Controller
         $validatedData['slug'] = Str::slugify(Post::class, $validatedData['title']);
 
         $post = Post::create($validatedData);
-        if ($request->has("author_id")){
+        if ($request->has("author_id")) {
             $post->authors()->attach($request["author_id"]);
         }
 
-        if ($request->has("post_category_id")){
+        if ($request->has("post_category_id")) {
             $post->authors()->attach($request["post_category_id"]);
         }
 
@@ -49,7 +45,7 @@ class PostController extends Controller
         Cache::forget("activities_list_" . auth()->user()->slug);
 
         return ApiResponse::success([
-            'id' => $post->id,
+            'id'    => $post->id,
             'label' => $post->title,
         ], 'Created successfully');
     }
@@ -115,5 +111,37 @@ class PostController extends Controller
             Cache::forget($post_slug);
         }
         ApiResponse::noContent();
+    }
+
+    public function clone(Request $request)
+    {
+        $oldPost = Post::whereSlug($request["slug"])->first();
+        if ($oldPost) {
+            try {
+                DB::beginTransaction();
+                $post = $oldPost->replicate()->fill([
+                    "slug" => Str::slugify(Post::class, $oldPost->title)
+                ]);
+                $post->save();
+                if ($oldPost->authors) {
+                    $post->authors()->attach($oldPost->authors->pluck("id")->toArray());
+                }
+
+                if ($oldPost->postCategories) {
+                    $post->postCategories()->attach($oldPost->postCategories->pluck("id")->toArray());
+                }
+
+                if ($oldPost->galleries->count()) {
+                    GalleryService::storeGalleryAssociations($oldPost->galleries->first()->id, $post->id, Post::class);
+                }
+                DB::commit();
+                return ApiResponse::success([], 'Cloned successfully!!!');
+
+            } catch (\Exception $e) {
+                DB::rollBack();
+            }
+
+        }
+        return ApiResponse::error([], 'Could not clone!!!');
     }
 }

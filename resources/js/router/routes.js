@@ -222,6 +222,14 @@ let routes = [
         },
     },
     {
+        path: "/post/edit/:slug",
+        name: "update-post",
+        component: importPageFromDir("Post", "Update"),
+        meta: {
+            title: "Update Post",
+        },
+    },
+    {
         path: "/post-category",
         name: "post-category",
         component: importPageFromDir("PostCategory", "Index"),
