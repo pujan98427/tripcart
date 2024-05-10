@@ -472,7 +472,7 @@ function removeImage(block) {
                     class="block gap-2 py-3.5 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
                     for="travel-layout"
                 >
-                    Layout
+                    General
                 </label>
             </span>
             <span class="flex-1">

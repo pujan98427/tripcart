@@ -36,9 +36,9 @@
                     </h2>
                     <div class="space-y-6 mt-6 text-[rgb(var(--white-color))]  text-lg">
                         @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">{{ $layout_settings[3]->value }}</p>
+                            <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">{{ $layout_settings[3]->value }}</p>
                         @else
-                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" >Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
+                            <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]" >Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                         @endif
                     </div>
                     <a href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}"

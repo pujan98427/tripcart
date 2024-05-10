@@ -97,11 +97,11 @@
             <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
             <div class="relative   max-w-[634px]    hero-alignment " style="">
                 <h2
-                        class=" text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))]  font-bold  md:leading-[1.3]"
+                        class=" text-white text-[clamp(32px,45.07vw,_var(--headingFontSize))]  font-bold  md:leading-[1.3]"
                     >
                     {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Let’s Explore Next Great Adventure!" }}
                     </h2>
-                    <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white">
+                    <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white">
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Explore and book a great experience." }}
                     </p>
                     <a

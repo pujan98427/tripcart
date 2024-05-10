@@ -118,6 +118,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .slider-horizontal {
     --slider-height: 8px;
     width: 100%;
+    .slider-origin{
+        transition: transform 0.2s ease-in-out;
+    }
 }
 
 .slider-base {

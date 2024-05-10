@@ -236,17 +236,21 @@ const CategoryData = ref([
 </template>
 
 <style scoped>
+
 .showSetting{
+   
     overflow-y: hidden;
     max-height: 1500px !important;
-    transition: max-height 0.5s ease-in-out;
+    transition: max-height 200ms ease-in-out;
      animation-iteration-count: infinite; 
      animation-direction: alternate;
 }
 .hideSetting {
+    animation: 200ms ease 0s 1 normal none running cySQeB;
     max-height: 0 !important;
-    transition: max-height 0.5s ease-in-out;
+    transition: max-height 200ms ease-in-out;
     animation-iteration-count: infinite;
     animation-direction: alternate;
 }
+
 </style>
