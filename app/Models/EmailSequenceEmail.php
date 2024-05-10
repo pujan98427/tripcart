@@ -14,8 +14,11 @@ class EmailSequenceEmail extends Model
 
     protected $fillable = [
         'user_id',
+        'name',
         'subject',
         'body',
+        'is_scheduled',
+        'trigger',
         'trigger_timing',
         'trigger_duration',
         'trigger_unit',
