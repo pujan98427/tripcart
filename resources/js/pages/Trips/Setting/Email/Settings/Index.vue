@@ -70,7 +70,6 @@ const saveIntegrationData = () => {
         }
     )
     .then((response: AxiosResponse) => {
-        console.log("Saved");
         toast.success("Saved Successfully");
     })
     .catch((error: AxiosError) => {
