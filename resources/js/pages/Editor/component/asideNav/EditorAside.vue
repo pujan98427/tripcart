@@ -1030,7 +1030,7 @@ function removeImage(block) {
                                                             >
                                                                 <span
                                                                     :style="`background-color: ${field.value}`"
-                                                                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                                                                    class="w-7 h-7 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                                                                     @click="
                                                                         colorPicker(
                                                                             field.name +
@@ -1258,8 +1258,8 @@ function removeImage(block) {
                             </label>
                             <fieldset class="relative inline-flex">
                                 <span
-                                    :style="`background-color: ${block.value}`"
-                                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                                    :style="`background-color: ${block.value}; border-color:${block.value}`"
+                                    class="w-7 h-7 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                                     @click="colorPicker(block.name)"
                                 >
                                 </span>

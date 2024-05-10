@@ -146,7 +146,7 @@ class BlockSeeder extends Seeder
                             "value"=>"based_on_discount",
                             "options"=>[
                                 "based_on_discount",
-                                "custom"
+                                "choose_tours"
                             ],
                             "trips_id"=>null,
                             "classes"=>'border-b my-4',
@@ -193,7 +193,7 @@ class BlockSeeder extends Seeder
                             "name"=>"background_color",
                             "value"=>"#F2F7FC",
                             "default"=>"#F2F7FC",
-                            "classes"=>'py-2',
+                            "classes"=>'py-3',
                         ],
                         [
                             "type"=>"color_picker",
@@ -391,13 +391,7 @@ class BlockSeeder extends Seeder
                             "destinations_id"=>null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "type"=>"text",
-                            "name"=>"destionation_button_label",
-                            "text" => "Destination Button Label",
-                            "value" => null,
-                            "classes"=>'my-2',
-                        ],
+                      
                         [
                             "type"=>"text",
                             "name"=>"button_label",
