@@ -94,7 +94,7 @@
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($itineraries && count($itineraries))
-                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Trip Itinerary'" :itineraries="$itineraries" />
+                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'" :itineraries="$itineraries" />
                         @endif
                     </section>
 
