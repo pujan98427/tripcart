@@ -1,4 +1,4 @@
-@if ($layout_settings[6] && $layout_settings[6]->value)
+@if ($layout_settings && $layout_settings[6] && $layout_settings[6]->value)
     <style>
         {{ $layout_settings[6]->value }}
     </style>
