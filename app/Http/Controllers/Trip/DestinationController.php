@@ -174,7 +174,7 @@ class DestinationController extends Controller
     public function allDestinations()
     {
         return ApiResponse::success([
-            'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->get()
+            'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->where('is_active', 1)->get()
         ]);
     }
 
