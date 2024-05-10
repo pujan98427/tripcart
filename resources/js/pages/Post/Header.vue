@@ -116,10 +116,13 @@ const CategoryData = ref([
                     <DropdownCard
                         v-if="expandDropdown"
                         :left="true"
-                        class="min-w-[295px] postSetting right-0 z-10 px-4"
-                        @outside="outsideClicked"
+                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4  overflow-y-hidden transition-all transition-[max-height] duration-10000 ease-in-out "
+                        :class="expandDropdown ? '' : 'hideSetting'"
                     >
-                        <div class="">
+                        <div class=" "
+                            
+                      
+                        >
                             <fieldset>
                                 <label
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
@@ -231,3 +234,19 @@ const CategoryData = ref([
         </div>
     </div>
 </template>
+
+<style scoped>
+.showSetting{
+    overflow-y: hidden;
+    max-height: 1500px !important;
+    transition: max-height 0.5s ease-in-out;
+     animation-iteration-count: infinite; 
+     animation-direction: alternate;
+}
+.hideSetting {
+    max-height: 0 !important;
+    transition: max-height 0.5s ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+</style>
