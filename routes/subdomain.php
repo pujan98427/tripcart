@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Route;
 $url = request()->getHttpHost();
 $agency = Agency::where('custom_domain',"https://$url")->first();
 if ($agency) {
-    Route::group(['domain' => "https://$url"], function () {
+    $domain = "https://$url";
+    Route::group(['domain' => "$domain"], function () {
         Route::get('/', [PageController::class, 'index'])->name('agency.home');
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
     
