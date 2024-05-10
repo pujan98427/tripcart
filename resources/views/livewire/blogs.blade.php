@@ -1,17 +1,44 @@
 @extends('layouts.master')
+
+
+<style>
+    :root {
+        --section-spacing: 40px 0 0 0;
+    }
+
+    @media screen and (min-width: 767px) {
+        :root {
+            --section-spacing: 96px 0 0 0;
+        }
+    }
+    .header-bg{
+        background:  url(/images/background.png) lightgray 50% / cover no-repeat;
+    }
+
+</style>
+
 @section('title')
     Blogs
 @endsection
 @section('content')
 @livewire('header', ['navigations' => $navigations])
-<div>
-    <div class="container-1320 mx-auto">
-        @if ($breadcrumb_settings['enabled'])
-            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-        @endif
+
+    <div class="">
+        <div class="header-bg ">
+            <div class="container-1320 mx-auto pt-6">
+                @if ($breadcrumb_settings['enabled'])
+                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @endif
+
+            </div>
+            <div class="container-1320 mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
+                <h1 class="text-6xl text-center">Blog</h1>
+            </div>
+
+        </div>
         <div class="md:mt-4  ">
-            <div class="">
-                <h1 class="text-6xl text-center">Latest Blogs & Articles</h1>
+            <div class="container-1320 mx-auto">
+                
                 {{-- Trip Info Section --}}
                 <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
                     @for ($i = 0; $i < 5; $i++) 
@@ -21,20 +48,8 @@
                                     class="rounded-t-2xl" alt="" srcset="">
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                                <div class=" inline-flex items-center gap-6">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span>
-                                            <svg width="16" height="17" viewBox="0 0 16 17" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M14.6654 16.0664C14.6654 14.9034 14.6654 14.3219 14.5218 13.8488C14.1987 12.7834 13.365 11.9498 12.2997 11.6266C11.8265 11.4831 11.245 11.4831 10.082 11.4831H5.91537C4.7524 11.4831 4.17091 11.4831 3.69775 11.6266C2.63241 11.9498 1.79873 12.7834 1.47556 13.8488C1.33203 14.3219 1.33203 14.9034 1.33203 16.0664M11.7487 4.81641C11.7487 6.88747 10.0698 8.56641 7.9987 8.56641C5.92763 8.56641 4.2487 6.88747 4.2487 4.81641C4.2487 2.74534 5.92763 1.06641 7.9987 1.06641C10.0698 1.06641 11.7487 2.74534 11.7487 4.81641Z"
-                                                    stroke="#2A85FF" stroke-width="1.5" stroke-linecap="round"
-                                                    stroke-linejoin="round" />
-                                            </svg>
-
-
-                                        </span> Travel_Engine
-                                    </span>
+                                <div class="">
+                                    
                                     <span class="inline-flex items-center gap-2           ">
                                         <a href=""
                                             class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
@@ -79,5 +94,6 @@
 
     </div>
 
-</div>
+
 @endsection
+

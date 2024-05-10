@@ -140,14 +140,15 @@ const overlayComputed = computed(() => {
                         v-html="autoplayVideo"
                         class="h-full w-full object-cover object-center"
                     ></div>
-                    <div
-                        v-else
-                        class="h-full w-full object-cover object-center"
-                    >
-                        <div
-                            class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
-                        ></div>
-                    </div>
+                
+                    <img
+                    v-else
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover w-full h-full mx-auto"
+                    />
+                  
+                    
                 </template>
                 <template v-else-if="props.layout_settings[0].value == 'image'">
                     <img
@@ -161,10 +162,12 @@ const overlayComputed = computed(() => {
                         v-if="props.layout_settings[0].options['image'].value"
                         class="object-cover mx-auto"
                     />
-                    <div
-                        class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
-                        v-else
-                    ></div>
+                  
+                    <img  v-else
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover w-full h-full mx-auto"
+                    />
                 </template>
                 <div
                     class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"

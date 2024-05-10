@@ -55,7 +55,11 @@
                 </div>
             @else
                 <div class="h-full w-full object-cover object-center">
-                    <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+                    <img
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover mx-auto"
+                    />
                 </div>
             @endif
         @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='image')
@@ -66,12 +70,18 @@
                     class="object-cover mx-auto"
                 />
             @else
-                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+            <img
+            src="/images/static/hero_bg.jpg"
+            alt="excurlo static hero banner image"
+            class="object-cover mx-auto"
+        />
             @endif
         @else
-            <div class="h-full w-full object-cover object-center">
-                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
-            </div>
+        <img
+        src="/images/static/hero_bg.jpg"
+        alt="excurlo static hero banner image"
+        class="object-cover mx-auto"
+    />
         @endif
       </div>
         @php
