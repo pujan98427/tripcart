@@ -26,7 +26,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}"  class="container-1320 mx-auto cta" >
     <div class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'center'}}">
-        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? 'background-image: url('.$layout_settings[0]->options->image->value->path.');':'background-color: #4092ff;' }}">
+        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? 'background-image: url('.$layout_settings[0]->options->image->value->path.');':'background-image:url(/images/static/hero_bg.jpg)' }}">
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]">
               <div class="relative container-1320 mx-auto    py-32 text-center">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
