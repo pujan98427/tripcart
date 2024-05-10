@@ -22,7 +22,7 @@ class PostController extends Controller
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Posts'],
         ];
-        $posts = PostResource::collection(Post::filteredPostListByUserId($agency->user_id));
+        $posts = Post::filteredPostListByUserId($agency->user_id);
         return view(
             'frontend.posts.index',
             [
