@@ -129,6 +129,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 });
         },
         saveUserBlockLayouts() {
+            console.log(this.userBlockLayouts);
             this.userBlockLayouts.map((userBlockLayout, index) => {
                 userBlockLayout.order = index + 1;
                 return userBlockLayout;
