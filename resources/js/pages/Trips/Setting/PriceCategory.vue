@@ -213,113 +213,127 @@ function orderCategories(): void {
                                 </tr>
                             </thead>
                             <tbody class="w-full">
-                                <tr
-                                    class="border-b border-light last:border-b-0"
-                                    v-for="category in categories"
-                                    :key="category.slug"
-                                >
-                                    <td
-                                        class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]"
+                                <transition-group name="slide-up" appear>
+                                    <tr
+                                        class="border-b border-light last:border-b-0"
+                                        v-for="category in categories"
+                                        :key="category.slug"
                                     >
-                                        <span class="flex items-center"
-                                            >{{ category.name }} ―
-                                            <!-- <filled-star
-                                      @click="
-                                          updateCategory(
-                                              category.slug,
-                                              'default',
-                                          )
-                                      "
-                                      v-if="category.isDefault" /> -->
-                                            <span class="ml-3">
-                                                <star-svg
-                                                    :class="[
-                                                        category.isDefault
-                                                            ? 'text-primary-100'
-                                                            : 'text-base-50',
-                                                        category.status
-                                                            ? 'cursor-pointer'
-                                                            : 'pointer-events-none',
-                                                    ]"
-                                                    @click="
-                                                        updateCategory(
-                                                            category.slug,
-                                                            'default',
-                                                        )
-                                                    "
-                                                />
+                                        <td
+                                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]"
+                                        >
+                                            <span class="flex items-center"
+                                                >{{ category.name }} ―
+                                                <!-- <filled-star
+                                        @click="
+                                            updateCategory(
+                                                category.slug,
+                                                'default',
+                                            )
+                                        "
+                                        v-if="category.isDefault" /> -->
+                                                <span class="ml-3">
+                                                    <star-svg
+                                                        :class="[
+                                                            category.isDefault
+                                                                ? 'text-primary-100'
+                                                                : 'text-base-50',
+                                                            category.status
+                                                                ? 'cursor-pointer'
+                                                                : 'pointer-events-none',
+                                                        ]"
+                                                        @click="
+                                                            updateCategory(
+                                                                category.slug,
+                                                                'default',
+                                                            )
+                                                        "
+                                                    />
+                                                </span>
                                             </span>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            v-if="category.canDelete"
-                                            :class="[
-                                                category.status
-                                                    ? 'bg-[#12B76A1A] text-[#12B76A]'
-                                                    : 'bg-[#F044381A] text-[#F04438]',
-                                                'py-0.5 px-2.5 rounded-2xl text-sm',
-                                            ]"
-                                            v-text="
-                                                category.status
-                                                    ? 'Active'
-                                                    : 'Inactive'
-                                            "
-                                        />
-                                    </td>
-                                    <td
-                                        class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
-                                    >
-                                        <delete-svg
-                                            class="cursor-pointer inline-block"
-                                            @click="
-                                                deleteCategory(category.slug)
-                                            "
-                                            v-if="category.canDelete"
-                                        />
-                                        <switch-toggle
-                                            :is-default="category.isDefault"
-                                            @update:model-value="
-                                                updateCategory(category.slug)
-                                            "
-                                            v-model="category.status"
-                                            v-else
-                                        />
-                                    </td>
-                                </tr>
-                                <tr
-                                    class="border-b border-light last:border-b-0"
-                                    v-if="newCategory.name !== false"
-                                >
-                                    <td class="px-6 py-4">
-                                        <input
-                                            v-model="newCategory.name"
-                                            placeholder="Adult"
-                                            class="w-full tripCategoryTitle openInput"
-                                        />
-                                        <ValidationError
-                                            :errors="categoryError.name ?? []"
-                                        />
-                                    </td>
-                                    <td class="px-6 py-4"></td>
-                                    <td
-                                        class="px-6 py-4 flex items-center space-x-2"
-                                    >
-                                        <button-outline-primary
-                                            @button-clicked="saveNewCategory"
-                                            classes="py-2 px-6"
+                                        </td>
+                                        <td>
+                                            <span
+                                                v-if="category.canDelete"
+                                                :class="[
+                                                    category.status
+                                                        ? 'bg-[#12B76A1A] text-[#12B76A]'
+                                                        : 'bg-[#F044381A] text-[#F04438]',
+                                                    'py-0.5 px-2.5 rounded-2xl text-sm',
+                                                ]"
+                                                v-text="
+                                                    category.status
+                                                        ? 'Active'
+                                                        : 'Inactive'
+                                                "
+                                            />
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 text-center w-16 text-alert-red hover:text-alert-red/90"
                                         >
-                                            Add
-                                        </button-outline-primary>
-                                        <button-outline-primary
-                                            @button-clicked="removeNewCategory"
-                                            classes="py-2 px-6"
-                                            danger
+                                            <delete-svg
+                                                class="cursor-pointer inline-block"
+                                                @click="
+                                                    deleteCategory(
+                                                        category.slug,
+                                                    )
+                                                "
+                                                v-if="category.canDelete"
+                                            />
+                                            <switch-toggle
+                                                :is-default="category.isDefault"
+                                                @update:model-value="
+                                                    updateCategory(
+                                                        category.slug,
+                                                    )
+                                                "
+                                                v-model="category.status"
+                                                v-else
+                                            />
+                                        </td>
+                                    </tr>
+                                </transition-group>
+                                <transition name="slide-up">
+                                    <tr
+                                        class="border-b border-light last:border-b-0"
+                                        v-if="newCategory.name !== false"
+                                    >
+                                        <td class="px-6 py-4">
+                                            <input
+                                                v-model="newCategory.name"
+                                                placeholder="Adult"
+                                                class="w-full tripCategoryTitle openInput"
+                                            />
+                                            <ValidationError
+                                                :errors="
+                                                    categoryError.name ?? []
+                                                "
+                                            />
+                                        </td>
+                                        <td class="px-6 py-4"></td>
+                                        <td
+                                            class="px-6 py-4 flex items-center space-x-2"
                                         >
-                                            Delete
-                                        </button-outline-primary>
-                                    </td>
-                                </tr>
+                                            <button-outline-primary
+                                                @button-clicked="
+                                                    saveNewCategory
+                                                "
+                                                classes="py-2 px-6"
+                                            >
+                                                Add
+                                            </button-outline-primary>
+                                            <button-outline-primary
+                                                @button-clicked="
+                                                    removeNewCategory
+                                                "
+                                                classes="py-2 px-6"
+                                                danger
+                                            >
+                                                Delete
+                                            </button-outline-primary>
+                                        </td>
+                                    </tr>
+                                </transition>
                             </tbody>
                         </table>
                     </div>
@@ -339,3 +353,20 @@ function orderCategories(): void {
         </main>
     </layout>
 </template>
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
+}
+</style>
