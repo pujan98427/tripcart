@@ -203,29 +203,28 @@ function closeModal() {
                             class="relative outline-option-wrapper scroll-mt-28"
                             :id="`userBlockLayout-${index}`"
                         >
-                            <editor-selection
-                                v-if="userBlockLayout.block_type !== 'footer'"
-                                :block-layout-count="
-                                    userBlockLayout.block_layout_count
-                                "
-                                :index="index"
-                                :user-block-id="userBlockLayout.id"
-                                :user-block-type="userBlockLayout.block_type"
-                                @handle-customizer-for-block-layout="
-                                    handleCustomizerForBlockLayout
-                                "
-                            >
-                                {{ userBlockLayout.name }}
-                            </editor-selection>
+                            <transition name="slide-up" appear>
+                                <editor-selection
+                                    v-if="
+                                        userBlockLayout.block_type !== 'footer'
+                                    "
+                                    :block-layout-count="
+                                        userBlockLayout.block_layout_count
+                                    "
+                                    :index="index"
+                                    :user-block-id="userBlockLayout.id"
+                                    :user-block-type="
+                                        userBlockLayout.block_type
+                                    "
+                                    @handle-customizer-for-block-layout="
+                                        handleCustomizerForBlockLayout
+                                    "
+                                >
+                                    {{ userBlockLayout.name }}
+                                </editor-selection>
+                            </transition>
 
-                            <transition
-                                enter-active-class="transition-opacity duration-1000 "
-                                enter-from-class="opacity-0 absolute top-0"
-                                enter-to-class="opacity-100 absolute top-0"
-                                leave-active-class="transition-opacity duration-100 "
-                                leave-from-class="opacity-100 absolute top-0"
-                                leave-to-class="opacity-0 absolute top-0"
-                            >
+                            <transition name="slide-up" appear>
                                 <component
                                     :is="
                                         getBlockComponent(

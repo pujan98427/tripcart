@@ -362,6 +362,9 @@ function orderCategories(): void {
 .slide-up-leave-active {
     transition: all 0.2s ease;
 }
+.slide-up-leave-active {
+    position: absolute;
+}
 .slide-up-leave-to {
     transform: translateX(-10px);
     opacity: 0;

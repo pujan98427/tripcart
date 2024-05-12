@@ -11,7 +11,7 @@ import GoBackButton from "./nav/GoBackButton.vue";
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
-    const showTripUrl = ref(false)
+const showTripUrl = ref(false);
 const useTrip = useTripStore();
 const router = useRouter();
 
@@ -59,7 +59,6 @@ function toggleProfileControl() {
 }
 
 function showNextComponent(menu: string) {
-    
     if (menu !== "CycleComplete") {
         currentSection.value = menu;
     }
@@ -125,17 +124,27 @@ const goBack = (): void => {
                         v-if="customizeField"
                         class="transition-all duration-100"
                     >
-                        <component
-                            :is="customizeField"
-                            @saved="showNextComponent"
-                        ></component>
+                        <transition name="slide-up" mode="out-in">
+                            <component
+                                :is="customizeField"
+                                @saved="showNextComponent"
+                            ></component>
+                        </transition>
                     </div>
                 </div>
-                <div class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] rounded py-3 px-6" v-if="showTripUrl">
+                <div
+                    class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] rounded py-3 px-6"
+                    v-if="showTripUrl"
+                >
                     <p class="inline-flex items-center">
                         post updated.
-                        <a :href='useTrip.generalTrip.tripLink'   class="ml-6 underline-offset-4  font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded" target="_blank">View post</a>
-                    </p> 
+                        <a
+                            :href="useTrip.generalTrip.tripLink"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded"
+                            target="_blank"
+                            >View post</a
+                        >
+                    </p>
                 </div>
             </section>
         </main>

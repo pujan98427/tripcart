@@ -282,20 +282,3 @@ function errorMessage(index: number, field: string): Array<string | null> {
         </main>
     </Layout>
 </template>
-<style scoped>
-.slide-up-enter {
-    transform: translateX(10px);
-    opacity: 0;
-}
-.slide-up-enter-active,
-.slide-up-leave-active {
-    transition: all 0.2s ease;
-}
-.slide-up-leave-to {
-    transform: translateX(-10px);
-    opacity: 0;
-}
-.slide-up-move {
-    transition: transform 0.5s ease-out;
-}
-</style>

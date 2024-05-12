@@ -135,17 +135,3 @@ const goBack = (): void => {
         </main>
     </Layout>
 </template>
-<style scoped>
-.slide-up-enter {
-    transform: translateY(10px);
-    opacity: 0;
-}
-.slide-up-enter-active,
-.slide-up-leave-active {
-    transition: all 0.1s ease;
-}
-.slide-up-leave-to {
-    transform: translateY(-10px);
-    opacity: 0;
-}
-</style>
