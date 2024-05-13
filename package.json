@@ -27,6 +27,7 @@
     "dependencies": {
         "@editorjs/editorjs": "^2.28.2",
         "@editorjs/header": "^2.8.1",
+        "@editorjs/image": "^2.9.0",
         "@editorjs/list": "^1.9.0",
         "@fortawesome/fontawesome-svg-core": "^6.5.1",
         "@fortawesome/free-solid-svg-icons": "^6.5.1",

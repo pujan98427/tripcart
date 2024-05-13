@@ -34,4 +34,27 @@ class PostController extends Controller
             ]
         );
     }
+    public function show(string $domain,$slug)
+    {
+        $agency = Agency::where('domain', $domain)->first();
+        $seo = $agency->user->seo; 
+        $url = env('HOSTING_DOMAIN_URL');
+        $site_url = "https://$domain.$url/$seo->activity";
+        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        $breadcrumbs = [
+            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => '#', 'label' => 'Posts'],
+        ];
+        // $posts = Post::filteredPostListByUserId($agency->user_id);
+        return view(
+            'frontend.posts.show',
+            [
+                // 'posts' => $posts,
+                'breadcrumbs' => $breadcrumbs,
+                'breadcrumb_settings' => $breadcrumb_settings,
+                'site_url' => $site_url,
+                'navigations' => $agency->navigationMenuProvider()
+            ]
+        );
+    }
 }

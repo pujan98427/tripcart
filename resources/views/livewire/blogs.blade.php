@@ -31,7 +31,7 @@
                 @endif
 
             </div>
-            <div class="container-1320 mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
+            <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
                 <h1 class="text-6xl text-center">Blog</h1>
             </div>
 

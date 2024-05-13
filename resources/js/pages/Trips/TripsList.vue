@@ -382,7 +382,7 @@ const isAllChecked = computed(() => {
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-center"
                                                 >
-                                                    <span class="space-x-6">
+                                                    <span class="space-x-4">
                                                         <router-link
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             :to="{
@@ -423,7 +423,7 @@ const isAllChecked = computed(() => {
                                                         </span>
 
                                                         <span
-                                                            class="inline-block relative group text-base-50 hover:text-alert-green cursor-pointer"
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             @click="
                                                                 cloneTrip(
                                                                     trip.slug,
