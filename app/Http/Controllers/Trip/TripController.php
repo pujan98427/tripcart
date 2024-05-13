@@ -255,6 +255,7 @@ class TripController extends Controller
             'extraServices' => ExtraService::query()
                 ->select(['title', 'slug'])
                 ->where('user_id', auth()->id())
+                ->where('status', 1)
                 ->whereIn('id', $extraServiceId)
                 ->get()
         ], 'Fetched successfully');
