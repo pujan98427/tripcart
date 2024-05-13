@@ -1,4 +1,4 @@
-<div class="text-[rgb(var(--base-color-100))] text-sm mt-8 hidden lg:block ">
+<div class="text-[rgb(var(--base-color-100))] text-sm   block ">
     @foreach($breadcrumbs as $breadcrumb)
         @if($breadcrumb['url'])
             <span class="inline-block align-middle">

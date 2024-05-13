@@ -19,7 +19,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
-import { ColorPicker } from "vue-color-kit";
+import { ColorPicker } from "vue-color-kit"
 import "vue-color-kit/dist/vue-color-kit.css";
 const showRepeater = ref(false);
 const builderStore = useBuilderStore();
@@ -78,7 +78,7 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-function updateAgeRange(count)  {
+function updateAgeRange(count) {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         builderStore.activeTab.layout_settings.forEach((block) => {
@@ -87,7 +87,7 @@ function updateAgeRange(count)  {
             }
         });
     }
-};
+}
 const text = ref({
     time: 1550476186479,
     blocks: [
@@ -141,6 +141,7 @@ const text = ref({
                 text: 'Workspace in classic editors is made of a single contenteditable element, used to create different HTML markups. Editor.js <mark class="cdx-marker">workspace consists of separate Blocks: paragraphs, headings, images, lists, quotes, etc</mark>. Each of them is an independent contenteditable element (or more complex structure) provided by Plugin and united by Editor\'s Core.',
             },
         },
+     
     ],
     version: "2.8.1",
 });
@@ -396,9 +397,9 @@ const saveNote = (note) => {
                                             class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                             contenteditable="true"
                                             @input="
-                                               updateAgeRange(
-                                                            $event.target.textContent
-                                                        )
+                                                updateAgeRange(
+                                                    $event.target.textContent,
+                                                )
                                             "
                                         >
                                             {{ spacing }}
@@ -489,7 +490,8 @@ const saveNote = (note) => {
                                                     contenteditable="true"
                                                     @input="
                                                         updateAgeRange(
-                                                            $event.target.textContent
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -514,8 +516,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -541,7 +544,8 @@ const saveNote = (note) => {
                                                     contenteditable="true"
                                                     @input="
                                                         updateAgeRange(
-                                                            $event.target.textContent
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -566,8 +570,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -877,10 +882,11 @@ const saveNote = (note) => {
                                                     class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                            updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
-                                        "
+                                                    "
                                                 >
                                                     {{ spacing }}&nbsp; %
                                                 </div>
@@ -1139,8 +1145,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                      updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1166,8 +1173,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                     updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1193,8 +1201,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1399,10 +1408,11 @@ const saveNote = (note) => {
                                                     class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                             updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
-                                        "
+                                                    "
                                                 >
                                                     {{ spacing }}&nbsp; %
                                                 </div>

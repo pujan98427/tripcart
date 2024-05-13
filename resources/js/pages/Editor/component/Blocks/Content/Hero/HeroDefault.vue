@@ -140,14 +140,15 @@ const overlayComputed = computed(() => {
                         v-html="autoplayVideo"
                         class="h-full w-full object-cover object-center"
                     ></div>
-                    <div
-                        v-else
-                        class="h-full w-full object-cover object-center"
-                    >
-                        <div
-                            class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
-                        ></div>
-                    </div>
+                
+                    <img
+                    v-else
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover w-full h-full mx-auto"
+                    />
+                  
+                    
                 </template>
                 <template v-else-if="props.layout_settings[0].value == 'image'">
                     <img
@@ -161,10 +162,12 @@ const overlayComputed = computed(() => {
                         v-if="props.layout_settings[0].options['image'].value"
                         class="object-cover mx-auto"
                     />
-                    <div
-                        class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
-                        v-else
-                    ></div>
+                  
+                    <img  v-else
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover w-full h-full mx-auto"
+                    />
                 </template>
                 <div
                     class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"
@@ -184,7 +187,7 @@ const overlayComputed = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class="text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            class="text-white text-[clamp(32px,45.07vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
                         >
                             {{
                                 props.layout_settings &&
@@ -195,7 +198,7 @@ const overlayComputed = computed(() => {
                             }}
                         </h2>
                         <p
-                            class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white"
+                            class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
                             {{
                                 props.layout_settings &&

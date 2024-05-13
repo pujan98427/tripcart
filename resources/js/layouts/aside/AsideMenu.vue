@@ -13,7 +13,9 @@ import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import SiteSettingsSvg from "@/svgs/SiteSettingsSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
+import PinSvg from "@/svgs/PinSvg.vue";
 import { shallowRef } from "vue";
+import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 
 const model = shallowRef([
     {
@@ -144,21 +146,51 @@ const model = shallowRef([
                 icon: GlobeSvg,
                 to: "/domain-setting",
             },
+          
             {
                 label: "Page",
-                icon: GlobeSvg,
-                to: "/page",
+                icon:  FileCheckSvg,
+                items: [
+                
+                    {
+                        label: "All Page",
+                        icon: false,
+                        to: "/page",
+                    },
+                    {
+                        label: "Add New Page",
+                        icon: false,
+                        to: "/page/create",
+                    },
+                   
+                ],
             },
-            {
-                label: "Post Category",
-                icon: GlobeSvg,
-                to: "/post-category",
-            },
+            
             {
                 label: "Post",
-                icon: GlobeSvg,
-                to: "/post",
+                icon:  PinSvg,
+                items: [
+                
+                    {
+                        label: "All Posts",
+                        icon: false,
+                        to: "/post",
+                    },
+                    {
+                        label: "Add New Post",
+                        icon: false,
+                        to: "/post/create",
+                    },
+                    {
+                        label: "Post Category",
+                        icon: false,
+                        to: "/post-category",
+                    },
+                ],
             },
+            
+            
+           
         ],
     },
 ]);

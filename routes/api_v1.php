@@ -41,7 +41,6 @@ use Illuminate\Support\Facades\Route;
 | API Routes Version One
 |--------------------------------------------------------------------------
 */
-
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'authUser']);
 
@@ -189,6 +188,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories']);
     Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage']);
     Route::apiResource('post-categories', PostCategoryController::class);
+
+    Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts']);
+    Route::post('delete-post-image', [PostController::class, 'deletePostImage']);
+    Route::post('post/clone', [PostController::class, 'clone']);
+    Route::post('post/get-parent-data', [PostController::class, 'getParentData']);
     Route::apiResource('/posts', PostController::class);
 
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);

@@ -57,9 +57,11 @@
 
     <div>
         <div class="container-1320 mx-auto">
-            @if ($breadcrumb_settings['enabled'])
-                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-            @endif
+            <div class="mt-6">
+                @if ($breadcrumb_settings['enabled'])
+                    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @endif
+            </div>
             <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
                 <div class="flex-1">
                     <h1 class="text-6xl">{{ $tripTitle }}</h1>
