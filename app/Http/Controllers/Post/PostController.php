@@ -52,7 +52,6 @@ class PostController extends Controller
             ], 'Created successfully');
 
         } catch (\Exception $exception) {
-            dd($exception);
             DB::rollBack();
 
             return ApiResponse::error([], 'Error Occurred, try contact system admin.');
@@ -88,7 +87,7 @@ class PostController extends Controller
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);
         }
 
-        return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Post updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(string $slug): JsonResponse

@@ -4,12 +4,12 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import Editor from "@/components/Editor.vue";
-import { onMounted, reactive, ref, watch } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { useRoute, useRouter } from "vue-router";
-import { debounce } from "lodash";
-import { createToaster } from "@/toast";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import {onMounted, reactive, ref, watch} from "vue";
+import axios, {AxiosError, AxiosResponse} from "axios";
+import {useRoute, useRouter} from "vue-router";
+import {debounce} from "lodash";
+import {createToaster} from "@/toast";
+import {useAuthStore} from "@/store/useAuthStore.js";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -19,6 +19,7 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import Button from "@/components/Button.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -30,6 +31,7 @@ const router = useRouter();
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
+const postSeo = ref(false);
 let seoSocialType = ref(null);
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -37,7 +39,6 @@ const {
     selectedImage,
     fileInput,
     imageUrls,
-    filesArray,
     previewImages,
     removeUploadedImage,
     removeSelectedImage,
@@ -55,6 +56,10 @@ let seoSelectedImage = ref({
     twitter: null,
 });
 
+function toggleSeoModal() {
+    postSeo.value = !postSeo.value;
+}
+
 interface FormDataInterface {
     id: number;
     title: string;
@@ -65,7 +70,7 @@ interface FormDataInterface {
     gallery_id: string;
     author_id: number;
     post_category_id: [],
-    published_date: string;
+    published_on: string;
 }
 
 interface ValidationErrorsInterface {
@@ -110,7 +115,7 @@ const formData = ref<FormDataInterface>({
     gallery_id: "",
     author_id: null,
     post_category_id: [],
-    published_date: defaultPublishedDate()
+    published_on: defaultPublishedDate()
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -213,7 +218,7 @@ const updatePost = (): void => {
     axios
         .put(`/api/v1/posts/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            router.push({ name: "posts" });
+            router.push({ name: "post" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -294,6 +299,11 @@ const toggleImageModalPost = (socialType = null): void => {
     validationErrors.value.images = [];
     toggleImageModal();
 };
+
+function closeSeoModal() {
+    document.body.classList.remove("overflow-hidden");
+    postSeo.value = false;
+}
 
 interface galleryFormDataInterface {
     id: number | null;
@@ -392,13 +402,16 @@ function closeModal2() {
 
 </script>
 <template>
-    <div class="bg-white min-h-full ">
+    <div class="bg-white min-h-full">
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
             :validationErrors="validationErrors"
             :btnText="btnText"
+            :createMode="createMode"
+            :postSeo="postSeo"
             @submit="submitForm"
+            @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
             @removeImageFromGallery="removeImageFromGallery"
         />
@@ -450,9 +463,10 @@ function closeModal2() {
                             </span>
                         </span>
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
-                            this on <strong>{{ formData.published_date }}.</strong></p>
+                            this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
                             <Editor
+                                v-if="loaded"
                                 :note="formData.description"
                                 class=""
                                 @save-note="saveNote"
@@ -563,16 +577,9 @@ function closeModal2() {
                                                                     type="radio"
                                                                 />
                                                                 <label
-                                                                    :for="
-                                                                        image.id
-                                                                    "
+                                                                    :for="image.id"
                                                                     class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
-                                                                    :class="
-                                                                        clickedImage ==
-                                                                        image.id
-                                                                            ? 'border-primary-100 border-[5px] '
-                                                                            : ''
-                                                                    "
+                                                                    :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ': ''"
                                                                 ></label>
                                                             </div>
                                                             <div
@@ -639,10 +646,8 @@ function closeModal2() {
                                                             <strong
                                                                 class="flex-1 text-right"
                                                             >
-                                                                {{
-                                                                    galleryFormData.title
-                                                                }}</strong
-                                                            >
+                                                                {{galleryFormData.title}}
+                                                            </strong>
                                                         </div>
                                                         <div
                                                             class="flex text-sm justify-between gap-3"
@@ -855,7 +860,7 @@ function closeModal2() {
                                                                     class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                                                     type="button"
                                                                     @click="
-                                                                        removeUploadedImageDestination(
+                                                                        removeUploadedImagePostCategory(
                                                                             index,
                                                                         )
                                                                     "
@@ -960,6 +965,23 @@ function closeModal2() {
 
                     </div>
                 </div>
+                <PageSeoSetting
+                    v-if="postSeo"
+                    :description="formData.description"
+                    :page-id="formData.id"
+                    :seoSelectedImage="seoSelectedImage"
+                    :slug="formData.slug"
+                    :title="formData.title"
+                    :url="`${authStore.user.agency_domain}/${
+                        seoData.post ?? ''
+                    }/${formData.slug}/`"
+                    page-type="post"
+                    style="z-index: 9999"
+                    @closeModal="closeSeoModal"
+                    @openSeoGallery="toggleImageModalPost"
+                    @removeSeoSelectedImage="removeSeoSelectedImage"
+                    @selectSeoImage="selectThisImage"
+                />
             </section>
         </main>
 

@@ -24,7 +24,7 @@ class PostRequest extends FormRequest
     {
         return [
             'title'            => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255', Rule::unique("posts")->ignore($this->post)],
+            'slug'             => ['required', 'string', 'max:255', Rule::unique("posts")->ignore($this->post, 'slug')],
             'status'           => ['required', 'boolean'],
             'published'        => ['required', 'boolean'],
             'description'      => ['nullable', 'string'],

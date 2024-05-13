@@ -21,12 +21,6 @@ class Post extends Model
         'identifier' => PageType::class,
     ];
 
-    protected $dates = [
-        'created_at',
-        'updated_at',
-        'published_on'
-    ];
-
     public function user()
     {
         return $this->belongsTo(User::class);

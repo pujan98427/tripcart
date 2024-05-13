@@ -20,7 +20,7 @@ return new class extends Migration
             $table->longText('description')->nullable();
             $table->foreignId("user_id")->constrained()->cascadeOnDelete();
             $table->foreignId("author_id")->nullable()->constrained("users")->cascadeOnDelete();
-            $table->timestamp("published_on")->default(null);
+            $table->timestamp("published_on")->nullable();
             $table->timestamps();
         });
     }
