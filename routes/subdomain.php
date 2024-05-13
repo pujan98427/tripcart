@@ -20,7 +20,7 @@ $url = request()->getHttpHost();
 $agency = Agency::where('custom_domain',"https://$url")->first();
 if ($agency) {
     $domain = "$agency->custom_domain";
-    Route::group(['domain' => "{domain}"], function () {
+    Route::group(['domain' => "$domain"], function () {
         Route::get('/', [PageController::class, 'index'])->name('agency.home');
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
 
