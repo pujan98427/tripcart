@@ -16,6 +16,7 @@ use App\Repositories\PageRepository;
 use App\Repositories\UserPageBlockRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 class UserPageBlockService
@@ -50,9 +51,16 @@ class UserPageBlockService
             ];
         }
 
+        Log::info("User Block Layout count before deletion of existing blocks: " . count($userBlockLayouts));
+        
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
+
+        Log::info("User Block Layout count after deletion of existing blocks: " . count($userBlockLayouts));
+        
         $page->userPageBlocks()->createMany($userBlockLayouts);
 
+        Log::info("User Block Layout count after creation of blocks: " . count($userBlockLayouts));
+        
         return $page->userPageBlocks;
     }
 
