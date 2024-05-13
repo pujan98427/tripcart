@@ -54,7 +54,7 @@ if ($agency) {
 
             Route::get("/$seoTrip", $searchClass);
 
-            Route::get("/$seoActivity", [ActivityController::class, 'index']);
+            Route::get("/$seoActivity", [ActivityController::class, 'customDomainIndex']);
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
