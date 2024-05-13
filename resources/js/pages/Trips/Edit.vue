@@ -1,50 +1,50 @@
 <script setup lang="ts">
-import Header from '@/components/Header.vue';
-import Layout from '@/layouts/Layout.vue';
-import TripAside from '@/pages/Trips/nav/TripAside.vue';
-import { useTripStore } from '@/store/useTripStore';
-import axios from 'axios';
-import { computed, ref } from 'vue';
-import { onBeforeRouteLeave, useRouter } from 'vue-router';
-import TripDateSetting from './TripDateSetting.vue';
-import TripFaqSetting from './TripFaqSetting.vue';
-import TripGeneralSetting from './TripGeneralSetting.vue';
-import TripIncludesSetting from './TripIncludesSetting.vue';
-import TripInfoSetting from './TripInfoSetting.vue';
-import TripItinerarySetting from './TripItinerarySetting.vue';
-import TripMapSetting from './TripMapSetting.vue';
-import TripOthersSetting from './TripOthersSetting.vue';
-import TripPriceSetting from './TripPriceSetting.vue';
-import GoBackButton from './nav/GoBackButton.vue';
-import ExtraServices from './TripExtraServiceSetting.vue';
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import TripAside from "@/pages/Trips/nav/TripAside.vue";
+import { useTripStore } from "@/store/useTripStore";
+import axios from "axios";
+import { computed, ref } from "vue";
+import { onBeforeRouteLeave, useRouter } from "vue-router";
+import TripDateSetting from "./TripDateSetting.vue";
+import TripFaqSetting from "./TripFaqSetting.vue";
+import TripGeneralSetting from "./TripGeneralSetting.vue";
+import TripIncludesSetting from "./TripIncludesSetting.vue";
+import TripInfoSetting from "./TripInfoSetting.vue";
+import TripItinerarySetting from "./TripItinerarySetting.vue";
+import TripMapSetting from "./TripMapSetting.vue";
+import TripOthersSetting from "./TripOthersSetting.vue";
+import TripPriceSetting from "./TripPriceSetting.vue";
+import GoBackButton from "./nav/GoBackButton.vue";
+import ExtraServices from "./TripExtraServiceSetting.vue";
 
-const currentSection = ref<string>('GeneralSetting');
+const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
-const showTripUrl = ref(false)
+const showTripUrl = ref(false);
 const useTrip = useTripStore();
 const router = useRouter();
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
-        case 'GeneralSetting':
+        case "GeneralSetting":
             return TripGeneralSetting;
-        case 'ItinerarySetting':
+        case "ItinerarySetting":
             return TripItinerarySetting;
-        case 'IncludesSetting':
+        case "IncludesSetting":
             return TripIncludesSetting;
-        case 'PriceSetting':
+        case "PriceSetting":
             return TripPriceSetting;
-        case 'DateSetting':
+        case "DateSetting":
             return TripDateSetting;
-        case 'ExtraService':
+        case "ExtraService":
             return ExtraServices;
-        case 'TripInfoSetting':
+        case "TripInfoSetting":
             return TripInfoSetting;
-        case 'TripMapSetting':
+        case "TripMapSetting":
             return TripMapSetting;
-        case 'TripFaqSetting':
+        case "TripFaqSetting":
             return TripFaqSetting;
-        case 'TripOthersSetting':
+        case "TripOthersSetting":
             return TripOthersSetting;
         default:
             return TripGeneralSetting;
@@ -60,9 +60,7 @@ function toggleProfileControl() {
 }
 
 function showNextComponent(menu: string) {
-    
-    
-    if (menu !== 'CycleComplete') {
+    if (menu !== "CycleComplete") {
         currentSection.value = menu;
     }
     showTripUrl.value = true;
@@ -72,7 +70,7 @@ function showNextComponent(menu: string) {
 }
 
 onBeforeRouteLeave((to, from, next) => {
-    if (to.name === '402') {
+    if (to.name === "402") {
         useTrip.$reset();
         next();
     } else {
@@ -82,11 +80,10 @@ onBeforeRouteLeave((to, from, next) => {
     return;
 });
 const goBack = (): void => {
-    router.push({ name: 'trips-list' });
+    router.push({ name: "trips-list" });
 };
 </script>
 <template>
-    
     <Layout>
         <Header />
         <main class="">
@@ -110,27 +107,69 @@ const goBack = (): void => {
                 </div>
             </aside>
             <section class="pl-[298px]">
-                
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    
-                    <div
-                        v-if="customizeField"
-                        class="transition-all duration-100"
-                    >
-                        <component
-                            :is="customizeField"
-                            @saved="showNextComponent"
-                        ></component>
+                    <div v-if="customizeField">
+                        <transition name="slide-anim" >
+                            <component
+                                :is="customizeField"
+                                @saved="showNextComponent"
+                            ></component>
+                        </transition>
                     </div>
-                   
                 </div>
-                <div class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded py-3 px-6" v-if="showTripUrl">
+                <div
+                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded py-3 px-6"
+                    v-if="showTripUrl"
+                >
                     <p class="inline-flex items-center">
                         post updated.
-                        <a :href='useTrip.generalTrip.tripLink'   class="ml-6 underline-offset-4  font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded" target="_blank">View post</a>
-                    </p> 
+                        <a
+                            :href="useTrip.generalTrip.tripLink"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded"
+                            target="_blank"
+                            >View post</a
+                        >
+                    </p>
                 </div>
             </section>
         </main>
     </Layout>
 </template>
+<style scoped>
+@keyframes slide-up-enter {
+    0% {
+        transform: translateX(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up-leave {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+}
+
+.slide-anim-enter-active,
+.slide-anim-leave-active {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+}
+
+.slide-anim-enter-active {
+    animation-name: slide-up-enter;
+}
+
+.slide-anim-leave-active {
+    animation-name: slide-up-leave;
+    position: absolute;
+}
+</style>

@@ -11,7 +11,7 @@ import GoBackButton from "./nav/GoBackButton.vue";
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
-    const showTripUrl = ref(false)
+const showTripUrl = ref(false);
 const useTrip = useTripStore();
 const router = useRouter();
 
@@ -59,7 +59,6 @@ function toggleProfileControl() {
 }
 
 function showNextComponent(menu: string) {
-    
     if (menu !== "CycleComplete") {
         currentSection.value = menu;
     }
@@ -125,19 +124,67 @@ const goBack = (): void => {
                         v-if="customizeField"
                         class="transition-all duration-100"
                     >
-                        <component
-                            :is="customizeField"
-                            @saved="showNextComponent"
-                        ></component>
+                    <transition name="slide-anim" >
+                            <component
+                                :is="customizeField"
+                                @saved="showNextComponent"
+                            ></component>
+                        </transition>
                     </div>
                 </div>
-                <div class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] rounded py-3 px-6" v-if="showTripUrl">
+                <div
+                    class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] rounded py-3 px-6"
+                    v-if="showTripUrl"
+                >
                     <p class="inline-flex items-center">
                         post updated.
-                        <a :href='useTrip.generalTrip.tripLink'   class="ml-6 underline-offset-4  font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded" target="_blank">View post</a>
-                    </p> 
+                        <a
+                            :href="useTrip.generalTrip.tripLink"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded"
+                            target="_blank"
+                            >View post</a
+                        >
+                    </p>
                 </div>
             </section>
         </main>
     </Layout>
 </template>
+<style scoped>
+@keyframes slide-up-enter {
+    0% {
+        transform: translateX(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up-leave {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+}
+
+.slide-anim-enter-active,
+.slide-anim-leave-active {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+}
+
+.slide-anim-enter-active {
+    animation-name: slide-up-enter;
+}
+
+.slide-anim-leave-active {
+    animation-name: slide-up-leave;
+    position: absolute;
+}
+</style>

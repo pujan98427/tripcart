@@ -42,10 +42,14 @@ const fetchTripList = (): void => {
     axios
         .get("/api/v1/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
-            if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_trip.length > 0){
+            if (
+                filters.value.page != 1 &&
+                response.data.data.length < 1 &&
+                filters.value.search_trip.length > 0
+            ) {
                 filters.value.page = 1;
                 loading.value = true;
-            }else{
+            } else {
                 filters.value.page = response.data.meta.current_page;
                 trips.value = response.data;
                 loading.value = false;
@@ -57,7 +61,10 @@ const fetchTripList = (): void => {
         })
         .finally(() => {
             loading.value = false;
-            if(trips.value.data.length < 1 && filters.value.search_trip.length > 0){
+            if (
+                trips.value.data.length < 1 &&
+                filters.value.search_trip.length > 0
+            ) {
                 emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
             }
         });
@@ -76,7 +83,7 @@ const debounceFn = useDebounceFn(() => {
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_trip: '',
+    search_trip: "",
 });
 watch(
     filters,
@@ -126,7 +133,7 @@ const cloneTrip = (tripSlug) => {
         .catch((error: AxiosError) => {
             toast.error(error.response.data.message);
         });
-}
+};
 
 /*
     Bulk Delete Action
@@ -201,7 +208,10 @@ const isAllChecked = computed(() => {
                                 All Tours
                             </h1>
                             <div class="flex justify-center items-center gap-3">
-                                <SearchField class="max-w-[320px]" v-model="filters.search_trip"/>
+                                <SearchField
+                                    class="max-w-[320px]"
+                                    v-model="filters.search_trip"
+                                />
                                 <ButtonOutline
                                     classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                                     @click="addNewTrips"
@@ -275,158 +285,165 @@ const isAllChecked = computed(() => {
                                         v-for="(trip, index) in trips.data"
                                         :key="index"
                                     >
-                                        <tr
-                                            class="rounded-2xl border-b border-light last:border-b-0"
+                                        <transition-group
+                                            name="slide-up"
+                                            appear
                                         >
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                            <tr
+                                                class="rounded-2xl border-b border-light last:border-b-0"
                                             >
-                                                <span
-                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                                <td
+                                                    class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <span
-                                                        class="inline-flex items-center"
+                                                        class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                     >
-                                                        <input
-                                                            class="hidden simple-checkbox"
-                                                            type="checkbox"
-                                                            :id="trip.slug"
-                                                            :value="trip.slug"
-                                                            v-model="
-                                                                checkedTrips
-                                                            "
+                                                        <span
+                                                            class="inline-flex items-center"
+                                                        >
+                                                            <input
+                                                                class="hidden simple-checkbox"
+                                                                type="checkbox"
+                                                                :id="trip.slug"
+                                                                :value="
+                                                                    trip.slug
+                                                                "
+                                                                v-model="
+                                                                    checkedTrips
+                                                                "
+                                                            />
+                                                            <label
+                                                                :for="trip.slug"
+                                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                            ></label>
+                                                        </span>
+                                                    </span>
+                                                    <span
+                                                        class="align-middle pl-8 inline-block mr-3"
+                                                        v-if="trip.image"
+                                                    >
+                                                        <img
+                                                            :src="trip.image"
+                                                            :alt="trip.name"
+                                                            class="w-10 h-10 rounded-lg"
                                                         />
-                                                        <label
-                                                            :for="trip.slug"
-                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                        ></label>
                                                     </span>
-                                                </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
-                                                    v-if="trip.image"
-                                                >
-                                                    <img
-                                                        :src="trip.image"
-                                                        :alt="trip.name"
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
-                                                </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
-                                                    v-else
-                                                >
-                                                    <PlaceholderSvg
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
-                                                </span>
-
-                                                <span
-                                                    class="align-middle inline-block overflow-hidden"
-                                                >
-                                                    <router-link
-                                                        class="line-clamp-1 hover:text-primary-100"
-                                                        :to="{
-                                                            name: 'trips-edit',
-                                                            params: {
-                                                                slug: trip.slug,
-                                                            },
-                                                        }"
-                                                    >
-                                                        {{ trip.name }}
-                                                        <span
-                                                            class="text-sm italic font-light"
-                                                            >({{
-                                                                trip.status
-                                                            }})</span
-                                                        >
-                                                    </router-link>
-                                                </span>
-                                            </td>
-
-                                            <td class="px-6 py-4 text-sm">
-                                                <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                        v-if="
-                                                            trip.description &&
-                                                            trip.description
-                                                                .blocks &&
-                                                            trip.description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                        :blocks="[
-                                                            trip.description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
-                                                    <span v-else> ― </span>
-                                                </span>
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-center"
-                                            >
-                                                <span class="space-x-6">
-                                                    <router-link
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                        :to="{
-                                                            name: 'trips-edit',
-                                                            params: {
-                                                                slug: trip.slug,
-                                                            },
-                                                        }"
-                                                    >
-                                                        <EditSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Edit
-                                                        </span>
-                                                    </router-link>
-
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                        @click="
-                                                            toggleDeleteModal(
-                                                                trip.slug,
-                                                            )
-                                                        "
+                                                        class="align-middle pl-8 inline-block mr-3"
+                                                        v-else
                                                     >
-                                                        <DeleteSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Delete
-                                                        </span>
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
                                                     </span>
 
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-alert-green cursor-pointer"
-                                                        @click="
-                                                            cloneTrip(
-                                                                trip.slug,
-                                                            )
-                                                        "
+                                                        class="align-middle inline-block overflow-hidden"
                                                     >
-                                                        <CopySvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        <router-link
+                                                            class="line-clamp-1 hover:text-primary-100"
+                                                            :to="{
+                                                                name: 'trips-edit',
+                                                                params: {
+                                                                    slug: trip.slug,
+                                                                },
+                                                            }"
                                                         >
+                                                            {{ trip.name }}
                                                             <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Clone
+                                                                class="text-sm italic font-light"
+                                                                >({{
+                                                                    trip.status
+                                                                }})</span
+                                                            >
+                                                        </router-link>
+                                                    </span>
+                                                </td>
+
+                                                <td class="px-6 py-4 text-sm">
+                                                    <span class="line-clamp-2">
+                                                        <editorjs-render
+                                                            v-if="
+                                                                trip.description &&
+                                                                trip.description
+                                                                    .blocks &&
+                                                                trip.description
+                                                                    .blocks
+                                                                    .length > 0
+                                                            "
+                                                            :blocks="[
+                                                                trip.description
+                                                                    .blocks[0],
+                                                            ]"
+                                                        />
+                                                        <span v-else> ― </span>
+                                                    </span>
+                                                </td>
+                                                <td
+                                                    class="px-6 py-4 whitespace-nowrap text-center"
+                                                >
+                                                    <span class="space-x-6">
+                                                        <router-link
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                            :to="{
+                                                                name: 'trips-edit',
+                                                                params: {
+                                                                    slug: trip.slug,
+                                                                },
+                                                            }"
+                                                        >
+                                                            <EditSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Edit
+                                                            </span>
+                                                        </router-link>
+
+                                                        <span
+                                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                            @click="
+                                                                toggleDeleteModal(
+                                                                    trip.slug,
+                                                                )
+                                                            "
+                                                        >
+                                                            <DeleteSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Delete
+                                                            </span>
+                                                        </span>
+
+                                                        <span
+                                                            class="inline-block relative group text-base-50 hover:text-alert-green cursor-pointer"
+                                                            @click="
+                                                                cloneTrip(
+                                                                    trip.slug,
+                                                                )
+                                                            "
+                                                        >
+                                                            <CopySvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Clone
+                                                            </span>
                                                         </span>
                                                     </span>
-                                                </span>
-                                            </td>
-                                        </tr>
+                                                </td>
+                                            </tr>
+                                        </transition-group>
                                     </template>
                                 </tbody>
                             </table>
@@ -440,22 +457,55 @@ const isAllChecked = computed(() => {
                             :links="trips.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
-
-                        <DeleteModal
-                            v-if="show_delete_modal"
-                            @confirmDelete="confirmDelete"
-                            @cancelDelete="cancelDelete"
-                        />
-
-                        <MultiDelete
-                            v-if="checkedTrips.length > 0"
-                            :imageIds="checkedTrips"
-                            @deleteClicked="toggleDeleteModal"
-                            @deleteCancelled="cancelDeleteSelected"
-                        ></MultiDelete>
+                        <transition
+                            enter-active-class="transition ease-out duration-100"
+                            enter-from-class="transform opacity-0 scale-95"
+                            enter-to-class="transform opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75"
+                            leave-from-class="transform opacity-100 scale-100"
+                            leave-to-class="transform opacity-0 scale-95"
+                        >
+                            <DeleteModal
+                                v-if="show_delete_modal"
+                                @confirmDelete="confirmDelete"
+                                @cancelDelete="cancelDelete"
+                            />
+                        </transition>
+                        <transition
+                            enter-active-class="transition-all ease duration-200"
+                            enter-from-class="opacity-0"
+                            enter-to-class="translate-y-0"
+                            leave-active-class="transition-all ease duration-200"
+                            leave-from-class="translate-y-0"
+                            leave-to-class="opacity-0 translate-y-10"
+                        >
+                            <MultiDelete
+                                v-if="checkedTrips.length > 0"
+                                :imageIds="checkedTrips"
+                                @deleteClicked="toggleDeleteModal"
+                                @deleteCancelled="cancelDeleteSelected"
+                            ></MultiDelete>
+                        </transition>
                     </div>
                 </div>
             </section>
         </main>
     </Layout>
 </template>
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
+}
+</style>

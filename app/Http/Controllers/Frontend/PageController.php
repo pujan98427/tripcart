@@ -32,7 +32,10 @@ class PageController extends Controller
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+            ])->where(function($q) use($domain){
+                $q->where('domain', $domain);
+                $q->orWhere('custom_domain', $domain);
+            })->first();
 
         if (!$subdomain) {
             return Redirect::to(env('APP_URL'));

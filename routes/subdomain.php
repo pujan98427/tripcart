@@ -64,7 +64,7 @@ if ($agency) {
         Route::get('/{destination}', [DestinationFrontController::class, 'index']);
 
         Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-    });
+    })->middleware(SubdomainValidation::class);
 }else{
 $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
