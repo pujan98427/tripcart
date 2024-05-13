@@ -1,5 +1,6 @@
 <script setup>
 import Editor from "@/components/Editor.vue";
+import PostEditor from "@/components/PostEditor.vue";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
@@ -168,7 +169,10 @@ const saveNote = (note) => {
                         <h6 class="text-xl text-primary-90">Dashboard</h6>
                         <h6 class="text-xl text-primary-100">Dashboard</h6>
 
+                        <PostEditor :note="text" @save-note="saveNote" />
+                        <div class="border-t border-base-30 my-6"></div>
                         <Editor :note="text" @save-note="saveNote" />
+                    
                         <div class="max-w-[500px] mx-auto my-8">
                             <div
                                 class="flex items-center justify-between text-sm px-6"
