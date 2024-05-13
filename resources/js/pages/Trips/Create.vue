@@ -124,7 +124,7 @@ const goBack = (): void => {
                         v-if="customizeField"
                         class="transition-all duration-100"
                     >
-                        <transition name="slide-up" mode="out-in">
+                    <transition name="slide-anim" >
                             <component
                                 :is="customizeField"
                                 @saved="showNextComponent"
@@ -150,3 +150,41 @@ const goBack = (): void => {
         </main>
     </Layout>
 </template>
+<style scoped>
+@keyframes slide-up-enter {
+    0% {
+        transform: translateX(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up-leave {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+}
+
+.slide-anim-enter-active,
+.slide-anim-leave-active {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+}
+
+.slide-anim-enter-active {
+    animation-name: slide-up-enter;
+}
+
+.slide-anim-leave-active {
+    animation-name: slide-up-leave;
+    position: absolute;
+}
+</style>
