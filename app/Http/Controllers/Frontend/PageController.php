@@ -25,6 +25,14 @@ class PageController extends Controller
         return $this->renderPage($request, $domain, PageType::HOME);
     }
 
+    public function customDomainIndex(Request $request): View|RedirectResponse
+    {
+        $url = request()->getHttpHost();
+        $agency = Agency::where('custom_domain',"https://$url")->first();
+        $domain = $agency->domain;
+        return $this->renderPage($request, $domain, PageType::HOME);
+    }
+
     private function renderPage(Request $request, string $domain, PageType $pageType): View|RedirectResponse
     {
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
