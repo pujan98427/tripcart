@@ -28,10 +28,10 @@ if ($agency) {
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);
 
         Route::prefix('payments')->group(function () {
-            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
-            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
-            Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
-            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+            Route::get('success/{paymentId}', [PaymentController::class, 'customDomainSuccess'])->name('payments.custom.success');
+            Route::get('cancel/{paymentId}', [PaymentController::class, 'customDomainCancel'])->name('payments.custom.cancel');
+            Route::post('book', [PaymentController::class, 'customDomainBook'])->name('payments.custom.book');
+            Route::get('fail', [PaymentController::class, 'customDomainFail'])->name('payments.custom.fail');
         });
 
         if (!app()->runningInConsole()) {
