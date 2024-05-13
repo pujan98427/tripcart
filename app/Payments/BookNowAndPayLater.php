@@ -37,8 +37,11 @@ class BookNowAndPayLater extends Payment
             ];
 
             $payment = $this->paymentRepository->create($paymentData);
-
-            return route('payments.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            if (Route::current()->parameter('account')) {
+                return route('payments.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            }else{
+                return route('payments.custom.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            }
         } catch (Exception $exception) {
             throw new PaymentException($exception->getMessage());
         }

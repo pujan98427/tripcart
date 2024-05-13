@@ -37,34 +37,63 @@ class Stripe extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED);
 
             $currency  = BookingService::getCurrencyCode($this->booking, false);
-
-            $session = Session::create([
-                'line_items' => [
-                    [
-                        'price_data' => [
-                            'currency' => $currency,
-                            'product_data' => [
-                                'name' => 'Booking for id: ' . $this->booking->id,
-                            ],
-                            'unit_amount' => $orderAmount * 100,
-                        ],
-                        'quantity' => 1,
-                    ],
-                ],
-                'mode' => 'payment',
-                'success_url' => urldecode(
-                    route(
-                        'payments.success',
+            if (Route::current()->parameter('account')) {
+                $session = Session::create([
+                    'line_items' => [
                         [
-                            'paymentId' => encrypt($payment->id),
-                            'session_id' => '{CHECKOUT_SESSION_ID}',
-                            'account' => $subdomain,
-                        ]
-                    )
-                ),
-                'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
-                ),
-            ]);
+                            'price_data' => [
+                                'currency' => $currency,
+                                'product_data' => [
+                                    'name' => 'Booking for id: ' . $this->booking->id,
+                                ],
+                                'unit_amount' => $orderAmount * 100,
+                            ],
+                            'quantity' => 1,
+                        ],
+                    ],
+                    'mode' => 'payment',
+                    'success_url' => urldecode(
+                        route(
+                            'payments.success',
+                            [
+                                'paymentId' => encrypt($payment->id),
+                                'session_id' => '{CHECKOUT_SESSION_ID}',
+                                'account' => $subdomain,
+                            ]
+                        )
+                    ),
+                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                    ),
+                ]);
+            }else{
+                $session = Session::create([
+                    'line_items' => [
+                        [
+                            'price_data' => [
+                                'currency' => $currency,
+                                'product_data' => [
+                                    'name' => 'Booking for id: ' . $this->booking->id,
+                                ],
+                                'unit_amount' => $orderAmount * 100,
+                            ],
+                            'quantity' => 1,
+                        ],
+                    ],
+                    'mode' => 'payment',
+                    'success_url' => urldecode(
+                        route(
+                            'payments.custom.success',
+                            [
+                                'paymentId' => encrypt($payment->id),
+                                'session_id' => '{CHECKOUT_SESSION_ID}',
+                                'account' => $subdomain,
+                            ]
+                        )
+                    ),
+                    'cancel_url' => route('payments.custom.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                    ),
+                ]);
+            }
 
             $this->paymentRepository->updateTokenById($payment->id, $session->id, $this->booking->user_id);
             $this->paymentRepository->updateStatus($payment, PaymentStatusType::PENDING, $this->booking->user_id);
