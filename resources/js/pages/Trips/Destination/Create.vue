@@ -39,6 +39,7 @@ const {
     removeUploadedImage,
     removeSelectedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -283,6 +284,11 @@ function closeFeaturedImageModal(){
     clickedImage.value = null;
     galleryDirective.attachmentDetail = false;
     closeModal();
+}
+
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGalleryDestination();
 }
 </script>
 
@@ -869,7 +875,11 @@ function closeFeaturedImageModal(){
                                                         @change="previewImages"
                                                     />
 
-                                                    <label for="gallery-upload">
+                                                    <label for="gallery-upload"
+                                                    @dragover.prevent="() => {}"
+                                                    @dragleave.prevent="() => {}"
+                                                    @drop.prevent="dropImagesGallery($event)"
+                                                    >
                                                         <div
                                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                         >

@@ -45,6 +45,7 @@ const {
     removeUploadedImage,
     removeSelectedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -362,7 +363,10 @@ const updateImageInfo = (): void => {
             validationErrors.value = error.response.data.errors;
         });
 };
-
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGalleryDestination();
+}
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
@@ -963,7 +967,10 @@ function closeFeaturedImageModal(){
                                                     @change="previewImages"
                                                 />
 
-                                                <label for="gallery-upload">
+                                                <label for="gallery-upload"
+                                                @dragover.prevent="() => {}"
+                                                    @dragleave.prevent="() => {}"
+                                                    @drop.prevent="dropImagesGallery($event)">
                                                     <div
                                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                     >

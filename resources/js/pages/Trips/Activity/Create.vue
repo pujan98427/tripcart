@@ -37,6 +37,7 @@ const {
     removeUploadedImage,
     removeSelectedImage,
     uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 const clickedImage = ref(null);
 const ErrorModal = ref(false);
@@ -373,6 +374,11 @@ const updateImageInfo = (): void => {
             validationErrors.value = error.response.data.errors;
         });
 };
+
+const dropImagesGallery = ($event)=>{
+    imageDrop($event);
+    uploadInGalleryActivity();
+}
 const galleryDirective = reactive({
     attachmentDetail: false,
     selectedOption: "library",
@@ -901,7 +907,10 @@ function closeFeaturedImageModal(){
                                                 @change="previewImages"
                                             />
 
-                                            <label for="gallery-upload">
+                                            <label for="gallery-upload"
+                                            @dragover.prevent="() => {}"
+                                                    @dragleave.prevent="() => {}"
+                                                    @drop.prevent="dropImagesGallery($event)">
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                 >
