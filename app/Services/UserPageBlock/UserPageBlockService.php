@@ -50,16 +50,11 @@ class UserPageBlockService
                 'settings' => $blockLayout['layout_settings']?json_encode([['layout_settings'=>$blockLayout['layout_settings']],['style_settings'=>$blockLayout['style_settings']]]):null,
             ];
         }
-
-        Log::info("User Block Layout count before deletion of existing blocks: " . count($userBlockLayouts));
-        
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
 
-        Log::info("User Block Layout count after deletion of existing blocks: " . count($userBlockLayouts));
-        
         $page->userPageBlocks()->createMany($userBlockLayouts);
 
-        Log::info("User Block Layout count after creation of blocks: " . count($userBlockLayouts));
+        Log::info("User Block Layout count after creation of blocks: " . count($page->userPageBlocks));
         
         return $page->userPageBlocks;
     }
