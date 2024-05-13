@@ -15,6 +15,7 @@ use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
+use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
@@ -194,6 +195,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('post/clone', [PostController::class, 'clone']);
     Route::post('post/get-parent-data', [PostController::class, 'getParentData']);
     Route::apiResource('/posts', PostController::class);
+
+
+    Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages']);
+    Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage']);
+    Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
+    Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
+    Route::apiResource('/blog-pages', BlogPageController::class);
+
 
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);

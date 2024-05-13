@@ -190,19 +190,27 @@ let routes = [
         },
     },
     {
-        path: "/page",
-        name: "page",
-        component: importPageFromDir("Page", "Index"),
+        path: "/blog-page",
+        name: "blog-page",
+        component: importPageFromDir("BlogPage", "Index"),
         meta: {
-            title: "Pages",
+            title: "Blog Pages",
         },
     },
     {
-        path: "/page/create",
-        name: "page-create",
-        component: importPageFromDir("Page", "Create"),
+        path: "/blog-page/create",
+        name: "blog-page-create",
+        component: importPageFromDir("BlogPage", "Create"),
         meta: {
-            title: "Pages",
+            title: "Blog Pages",
+        },
+    },
+    {
+        path: "/blog-page/edit/:slug",
+        name: "update-blog-page",
+        component: importPageFromDir("BlogPage", "Create"),
+        meta: {
+            title: "Update Blog Page",
         },
     },
     {

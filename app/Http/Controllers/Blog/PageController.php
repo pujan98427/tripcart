@@ -1,0 +1,161 @@
+<?php
+
+namespace App\Http\Controllers\Blog;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Blog\PageRequest;
+use App\Http\Resources\Post\PostResource;
+use App\Models\BlogPage;
+use App\Models\Galleryable;
+use App\Models\Post;
+use App\Response\ApiResponse;
+use App\Services\GalleryService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
+
+class PageController extends Controller
+{
+
+    public function index(): AnonymousResourceCollection
+    {
+        return PostResource::collection(Post::filteredPostList());
+    }
+
+    public function store(PageRequest $request): JsonResponse
+    {
+        $validatedData            = $request->validated();
+        $validatedData["user_id"] = auth()->id();
+        try {
+            DB::beginTransaction();
+            $page = BlogPage::create($validatedData);
+
+            if ($request->filled('gallery_id')) {
+                GalleryService::storeGalleryAssociations($request->gallery_id, $page->id, BlogPage::class);
+            }
+            Cache::forget("posts_list_".auth()->user()->slug);
+
+            DB::commit();
+
+            return ApiResponse::success([
+                'id'    => $page->id,
+                'label' => $page->title,
+            ], 'Created successfully');
+
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            dd($exception);
+
+            return ApiResponse::error([], 'Error Occurred, try contact system admin.');
+        }
+
+
+    }
+
+    public function show(string $slug): JsonResponse
+    {
+        return ApiResponse::success([
+            'page' => new PostResource(
+                BlogPage::query()
+                    ->with('galleries')
+                    ->whereSlug($slug)
+                    ->whereUserId(auth()->id())
+                    ->first()
+            ),
+        ]);
+    }
+
+    public function update(PageRequest $request, string $slug): JsonResponse
+    {
+        $blogPage      = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->first();
+        $validatedData = $request->validated();
+
+        $blogPage->update($validatedData);
+
+        if ($request->filled('previous_image_id')) {
+            GalleryService::removeGalleryAssociations($request->previous_image_id, $blogPage->id, BlogPage::class);
+        }
+        if ($request->filled('gallery_id')) {
+            GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
+        }
+
+        return ApiResponse::created('Blog page updated successfully', Response::HTTP_OK);
+    }
+
+    public function destroy(string $slug): JsonResponse
+    {
+        if ($post = BlogPage::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+            Galleryable::where([
+                ['galleryable_id', $post->id],
+                ['galleryable_type', BlogPage::class],
+            ])->delete();
+
+            $post->delete();
+        }
+
+        return ApiResponse::noContent();
+    }
+
+    public function deleteBlogPageImage(Request $request): void
+    {
+        if ($galleryableId = BlogPage::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
+        }
+        Cache::forget("posts_list_".auth()->user()->slug);
+
+        ApiResponse::noContent();
+    }
+
+    public function deleteSelectedPages(Request $request): void
+    {
+        BlogPage::whereUserId(auth()->id())->whereIn('slug', $request->post_slugs)->delete();
+        Cache::forget("blog_pages_list_".auth()->user()->slug);
+        foreach ($request->page_slugs as $page_slug) {
+            Cache::forget($page_slug);
+        }
+        ApiResponse::noContent();
+    }
+
+    public function clone(Request $request)
+    {
+        $oldBlogPage = BlogPage::whereSlug($request["slug"])->first();
+        if ($oldBlogPage) {
+            try {
+                DB::beginTransaction();
+                $page = $oldBlogPage->replicate()->fill([
+                    "slug" => Str::slugify(BlogPage::class, $oldBlogPage->title),
+                ]);
+                $page->save();
+
+                if ($oldBlogPage->galleries->count()) {
+                    GalleryService::storeGalleryAssociations($oldBlogPage->galleries->first()->id, $page->id, Post::class);
+                }
+                DB::commit();
+
+                return ApiResponse::success([], 'Cloned successfully!!!');
+
+            } catch (\Exception $e) {
+                DB::rollBack();
+            }
+
+        }
+
+        return ApiResponse::error([], 'Could not clone!!!');
+    }
+
+    public function getParentData(Request $request)
+    {
+        return ApiResponse::success([
+            'pages' => BlogPage::query()
+                ->select(['id', 'title as label', 'slug'])
+                ->whereUserId(auth()->id())
+                ->whereStatus(true)
+                ->latest()
+                ->get(),
+        ], 'Fetched successfully');
+    }
+}
