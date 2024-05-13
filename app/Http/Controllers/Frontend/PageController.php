@@ -80,4 +80,31 @@ class PageController extends Controller
         ];
         return view('livewire.blogs', compact('navigations','breadcrumb_settings','breadcrumbs'));
     }
+
+    public function customDomainBlog(Request $request): View|RedirectResponse
+    {
+        $url = request()->getHttpHost();
+        $agency = Agency::where('custom_domain',"https://$url")->first();
+        $domain = $agency->domain;
+        $agency = Agency::with([
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+        ])->where('domain', $domain)->first();
+        $navigations = $agency->navigationMenuProvider();
+        $seo = $agency->user->seo;
+        $home_page_url = $this->useAgencyHomePage('', $agency);
+        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+        $breadcrumbs = [
+            [
+                'url' => $home_page_url,
+                'label' => $seo->homepage_label ?: 'Home'
+            ],
+            [
+                'url' => null,
+                'label' => "Blogs"
+            ]
+        ];
+        return view('livewire.blogs', compact('navigations','breadcrumb_settings','breadcrumbs'));
+    }
 }
