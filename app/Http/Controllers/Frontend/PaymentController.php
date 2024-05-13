@@ -189,7 +189,7 @@ class PaymentController extends Controller
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
         }
 
         $agency = Agency::where('domain', $domain)->first();
@@ -224,7 +224,7 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
         }
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
@@ -270,6 +270,6 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-        return redirect()->to(route('payments.fail', ['account' => $domain]));
+        return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
     }
 }
