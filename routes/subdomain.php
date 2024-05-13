@@ -24,8 +24,8 @@ if ($agency) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
         Route::get('/blog', [PageController::class, 'customDomainBlog'])->name('agency.custom.blog');
 
-        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-        Route::post('/checkout', [CheckoutController::class, 'store']);
+        Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
+        Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);
 
         Route::prefix('payments')->group(function () {
             Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
@@ -60,9 +60,9 @@ if ($agency) {
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
         }
 
-        Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+        Route::get('/{destination}', [DestinationFrontController::class, 'customDomainIndex']);
 
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
+        Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
     })->middleware(SubdomainValidation::class);
 }else{
 $domain = env('HOSTING_DOMAIN_URL');

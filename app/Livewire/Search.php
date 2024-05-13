@@ -67,7 +67,13 @@ class Search extends Component
     public function mount(): void
     {
         if (!isset($this->account)) {
-            $this->account = Route::current()->parameter('account');
+            if (Route::current()->parameter('account')) {
+                $this->account = Route::current()->parameter('account');
+            }else{
+                $url = request()->getHttpHost();
+                $agency = Agency::where('custom_domain',"https://$url")->first();
+                $this->account = $agency->domain;
+            }
         }
 
         $agency = Agency::with([
