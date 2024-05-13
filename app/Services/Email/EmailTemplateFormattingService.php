@@ -6,6 +6,7 @@ use App\Mail\MasterEmailFormat;
 use App\Models\EmailSequenceEmail;
 use App\Models\SequenceEntry;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
 
 class EmailTemplateFormattingService
@@ -28,38 +29,48 @@ class EmailTemplateFormattingService
     private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
+        $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
+        $endsOn = Carbon::parse($booking->starts_at);
 
+        if (strtolower($booking->trip->duration_type) === 'day') {
+            $endsOn->addDays($booking->trip->duration_value_day - 1);
+        } else {
+            $endsOn->addHours($booking->trip->duration_value_day - 1);
+        }
         $fillUpTable = [
-            '{coach_full_name}' =>  $user?->first_name . ' ' . $user?->last_name,
-            '{coach_first_name}' => $user?->first_name,
-            '{coach_last_name}' => $user->last_name,
-            '{client_full_name}' => $clientName['full_name'],
-            '{client_first_name}' => $clientName['first_name'],
-            '{client_last_name}' => $clientName['last_name'],
-            '{assessment_name}' => $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id)->title
+            '{tour_name}' => $booking->trip->name,
+            '{customer_first_name}' => $clientName['first_name'],
+            '{customer_full_name}' => $clientName['full_name'],
+            '{customer_last_name}' => $clientName['last_name'],
+            '{booking_details}' => $booking,
+            '{tour_booked_date}' => $booking->created_at>format('j M, Y (D)'),
+            '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
+            '{tour_end_date}' => $endsOn->format('j M, Y (D)')
         ];
 
         $keyWordsArray = [
-            '{coach_full_name}',
-            '{coach_first_name}',
-            '{coach_last_name}',
-            '{client_full_name}',
-            '{client_first_name}',
-            '{client_last_name}',
-            '{assessment_name}',
+            '{tour_name}',
+            '{customer_first_name}',
+            '{customer_full_name}',
+            '{customer_last_name}',
+            '{booking_details}',
+            '{tour_booked_date}',
+            '{tour_start_date}',
+            '{tour_end_date}',
         ];
 
         $keyWordsPlacementArray = [
-            $fillUpTable['{coach_full_name}'] ?? 'Coach Name',
-            $fillUpTable['{coach_first_name}'] ?? 'Coach',
-            $fillUpTable['{coach_last_name}'] ?? 'Name',
-            $fillUpTable['{client_full_name}'] ?? 'Client Name',
-            $fillUpTable['{client_first_name}'] ?? 'Client',
-            $fillUpTable['{client_last_name}'] ?? 'Name',
-            $fillUpTable['{assessment_name}'],
+            $fillUpTable['{tour_name}'] ?? 'Tour Name',
+            $fillUpTable['{customer_first_name}'] ?? 'Customer',
+            $fillUpTable['{customer_full_name}'] ?? 'Customer Name',
+            $fillUpTable['{customer_last_name}'] ?? 'Name',
+            $fillUpTable['{booking_details}'] ?? 'Booking Details',
+            $fillUpTable['{tour_booked_date}'],
+            $fillUpTable['{tour_start_date}'],
+            $fillUpTable['{tour_end_date}'],
         ];
 
-        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
+        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->id)->first();
 
         $formattedSubject = str_replace(
             $keyWordsArray,
