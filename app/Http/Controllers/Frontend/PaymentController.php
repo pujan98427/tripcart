@@ -41,7 +41,7 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
-        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
+        return view('frontend.payment.fail', ['home' => route('agency.custom.home', ['account' => $domain])]);
     }
 
     public function cancel(string $domain, Payment $payment, Request $request): View
@@ -71,7 +71,7 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
-        $checkoutURI = route('trip.detail', [
+        $checkoutURI = route('trip.custom.detail', [
             'account' => $domain,
             'trip' => $payment->booking->user->seo->trip,
             'slug' => $payment->booking->trip->slug
