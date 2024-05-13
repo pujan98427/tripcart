@@ -361,7 +361,7 @@ const isAllChecked = computed(() => {
                                                 </td>
 
                                                 <td class="px-6 py-4 text-sm">
-                                                    <span class="line-clamp-2">
+                                                    <span class="line-clamp-2 [&_*]:inline [&_*]:px-1">
                                                         <editorjs-render
                                                             v-if="
                                                                 trip.description &&
@@ -375,6 +375,7 @@ const isAllChecked = computed(() => {
                                                                 trip.description
                                                                     .blocks[0],
                                                             ]"
+                                                         
                                                         />
                                                         <span v-else> ― </span>
                                                     </span>
