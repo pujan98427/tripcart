@@ -7,7 +7,7 @@ import { ref, onMounted } from "vue";
 import { createToaster } from '@/toast';
 
 const toast = createToaster();
-let passwordTypePassword = ref(true, true);
+let passwordTypePassword = ref(true);
 interface SmtpInterface{
     host : string,
     port : number,
@@ -24,7 +24,7 @@ interface SmtpValidationError{
 
 const smtp = ref<SmtpInterface>({
     host: '',
-    port: 1,
+    port: '',
     username: '',
     password: '',
 })

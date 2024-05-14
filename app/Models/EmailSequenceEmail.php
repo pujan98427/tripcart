@@ -14,6 +14,7 @@ class EmailSequenceEmail extends Model
 
     protected $fillable = [
         'user_id',
+        'type',
         'name',
         'subject',
         'body',
@@ -23,6 +24,7 @@ class EmailSequenceEmail extends Model
         'trigger_duration',
         'trigger_unit',
         'is_active',
+        'is_default',
     ];
 
     public function user(): BelongsTo

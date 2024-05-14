@@ -15,6 +15,7 @@ return new class extends Migration
         Schema::create('email_sequence_emails', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constraint('users')->cascadeOnDelete();
+            $table->string('type')->default('admin');
             $table->string('name');
             $table->text('subject');
             $table->longText('body');
@@ -23,7 +24,8 @@ return new class extends Migration
             $table->string('trigger_timing')->comment('Before or After');
             $table->string('trigger_duration')->comment('Actual time to send the email like 1,2 or 3');
             $table->string('trigger_unit')->comment('Unit of duration like days or hours or minute');
-            $table->boolean('is_active');
+            $table->boolean('is_active')->default(1);
+            $table->boolean('is_default')->default(0);
             $table->timestamps();
         });
     }

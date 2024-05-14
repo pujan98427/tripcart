@@ -45,7 +45,8 @@ class EmailTemplateFormattingService
             '{booking_details}' => $booking,
             '{tour_booked_date}' => $booking->created_at>format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
-            '{tour_end_date}' => $endsOn->format('j M, Y (D)')
+            '{tour_end_date}' => $endsOn->format('j M, Y (D)'),
+            '{site_name}' => 'Excurlo',
         ];
 
         $keyWordsArray = [
@@ -57,6 +58,7 @@ class EmailTemplateFormattingService
             '{tour_booked_date}',
             '{tour_start_date}',
             '{tour_end_date}',
+            '{site_name}',
         ];
 
         $keyWordsPlacementArray = [
@@ -68,6 +70,7 @@ class EmailTemplateFormattingService
             $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{tour_start_date}'],
             $fillUpTable['{tour_end_date}'],
+            $fillUpTable['{site_name}']??'Excurlo',
         ];
 
         $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->id)->first();
