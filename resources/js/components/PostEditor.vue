@@ -2,10 +2,14 @@
 import EditorJS from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
-import LinkTool from '@editorjs/link';
-import RawTool from '@editorjs/raw';
-import SimpleImage from "@editorjs/simple-image";
-import Embed from '@editorjs/embed';
+import LinkTool from "@editorjs/link";
+import RawTool from "@editorjs/raw";
+import Quote from "@editorjs/quote";
+import Table from "@editorjs/table";
+import Checklist from "@editorjs/checklist";
+import ImageTool from "@editorjs/image";
+import NestedList from "@editorjs/nested-list";
+import Embed from "@editorjs/embed";
 import { ref } from "vue";
 
 interface PropsInterface {
@@ -33,9 +37,16 @@ const editor = new EditorJS({
             class: Header,
             inlineToolbar: ["link"],
         },
+        // list: {
+        //     class: List,
+        //     inlineToolbar: true,
+        // },
         list: {
-            class: List,
+            class: NestedList,
             inlineToolbar: true,
+            config: {
+                defaultStyle: "unordered",
+            },
         },
         LinkTool: {
             class: LinkTool,
@@ -45,13 +56,50 @@ const editor = new EditorJS({
             class: RawTool,
             inlineToolbar: true,
         },
-        SimpleImage: {
-            class: SimpleImage,
+        quote: {
+            class: Quote,
+            inlineToolbar: true,
+            shortcut: "CMD+SHIFT+O",
+            config: {
+                quotePlaceholder: "Enter a quote",
+                captionPlaceholder: "Quote's author",
+            },
+        },
+        checklist: {
+            class: Checklist,
             inlineToolbar: true,
         },
-        Embed: {
+        table: {
+            class: Table,
+            inlineToolbar: true,
+        },
+        embed: {
             class: Embed,
             inlineToolbar: true,
+            config: {
+                services: {
+                    youtube: true,
+                    codepen: {
+                        regex: /https?:\/\/codepen.io\/([^\/\?\&]*)\/pen\/([^\/\?\&]*)/,
+                        embedUrl:
+                            "https://codepen.io/<%= remote_id %>?height=300&theme-id=0&default-tab=css,result&embed-version=2",
+                        html: "<iframe height='300' scrolling='no' frameborder='no' allowtransparency='true' allowfullscreen='true' style='width: 100%;'></iframe>",
+                        height: 300,
+                        width: 600,
+                        id: (groups) => groups.join("/embed/"),
+                    },
+                },
+            },
+        },
+
+        image: {
+            class: ImageTool,
+            config: {
+                endpoints: {
+                    byFile: "http://localhost:8008/uploadFile", // Your backend file uploader endpoint
+                    byUrl: "http://localhost:8008/fetchUrl", // Your endpoint that provides uploading by Url
+                },
+            },
         },
     },
     onChange: () => {
@@ -65,25 +113,24 @@ const emit = defineEmits<{
 }>();
 
 const getTrimmedText = (text) => {
-    text = text.replace(/&nbsp;/g, '');
+    text = text.replace(/&nbsp;/g, "");
     return text.trim();
-}
+};
 
 function autoSave(): void {
     editor.save().then((savedData) => {
         savedData.blocks.forEach((block) => {
-            if(typeof block.data === 'string'){
+            if (typeof block.data === "string") {
                 block.data = JSON.parse(block.data);
             }
-                if(block.type === "list"){
-                    block.data.items.forEach((item, index) => {
-                        block.data.items[index] =  getTrimmedText(item);
-                    })
-                } else{
-                   block.data.text = getTrimmedText(block.data.text);
-                }
-
-        })
+            if (block.type === "list") {
+                block.data.items.forEach((item, index) => {
+                    block.data.items[index] = getTrimmedText(item);
+                });
+            } else {
+                block.data.text = getTrimmedText(block.data.text);
+            }
+        });
 
         notes.value = savedData;
         emit("saveNote", notes.value);
