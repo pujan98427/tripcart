@@ -52,15 +52,9 @@ class UserPageBlockService
         }
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
 
-        $page->userPageBlocks()->createMany($userBlockLayouts);
+        $pageLayouts = $page->userPageBlocks()->createMany($userBlockLayouts);
         
-        Log::info("User Block Layout count after creation of blocks: " . count($page->userPageBlocks));
-
-        Log::info("Blocks after creating blocks: " . count($userBlockLayouts));
-
-        Log::info("After creation count: " . count($page->userPageBlocks()->createMany($userBlockLayouts)));
-
-        return $page->userPageBlocks;
+        return $pageLayouts;
     }
 
     public function renderPage(PageType $pageType, $userId)
