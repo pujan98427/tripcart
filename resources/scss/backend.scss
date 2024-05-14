@@ -225,6 +225,9 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 4px 0 !important;
     box-shadow: none;
 }
+.vs__dropdown-toggle .vs__search::placeholder{
+    @apply text-sm;
+}
 
 .vs__search,
 .vs__dropdown-toggle .vs__search:focus {
@@ -233,6 +236,11 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     outline: none !important;
     box-shadow: none !important;
     font-size: inherit !important;
+ 
+}
+.vs__search,
+.dp__input{
+    min-height: 44px;
 }
 
 .vs__selected {
@@ -286,7 +294,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply font-medium p-4;
+        @apply font-medium text-sm p-4;
 
         &:not(:last-child) {
             @apply border-b border-base-20;

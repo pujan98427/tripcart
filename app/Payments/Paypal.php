@@ -8,6 +8,7 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
+use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
@@ -25,7 +26,13 @@ class Paypal extends Payment
 
             $currency = BookingService::getCurrencyCode($this->booking, true);
 
-            $subdomain = Route::current()->parameter('account');
+            if (Route::current()->parameter('account')) {
+                $subdomain = Route::current()->parameter('account');
+            }else{
+                $url = request()->getHttpHost();
+                $agency = Agency::where('custom_domain',"https://$url")->first();
+                $subdomain = $agency->domain;
+            }
             $this->setConfig();
             $this->setProvider();
 
