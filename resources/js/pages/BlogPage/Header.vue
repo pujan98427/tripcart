@@ -14,6 +14,7 @@ import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
+import ValidationError from "@/components/ValidationError.vue";
 
 const expandDropdown = ref<boolean>(false);
 
@@ -245,6 +246,9 @@ const fetchParentData = () => {
                                         <span></span>
                                     </template>
                                 </v-select>
+                                    <ValidationError
+                                        :errors="validationErrors.parent_id"
+                                    />
                             </fieldset>
                          <div v-if="btnText.value == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>

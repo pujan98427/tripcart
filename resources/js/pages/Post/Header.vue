@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import {onMounted, onUnmounted, ref, watch} from "vue";
 import Button from "@/components/Button.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import KidStarSvg from "@/svgs/KidStarSvg.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
 import CategorySvg from "@/svgs/CategorySvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
@@ -14,7 +15,7 @@ import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import axios, {AxiosError, AxiosResponse} from "axios";
 
 const expandDropdown = ref<boolean>(false);
 
@@ -45,8 +46,8 @@ const props = defineProps<{
     selectedImage?: object,
     formData?: object,
     validationErrors?: object,
-    btnText?:string
-    createMode?:boolean
+    btnText?: string
+    createMode?: boolean
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -96,7 +97,7 @@ const fetchParentData = () => {
             :to="{ name: 'dashboard' }"
             class="flex items-center gap-3 text-base-100 hover:text-primary-100">
                 <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
-                    <ArrowLeftSvg />
+                    <ArrowLeftSvg/>
                 </span>
             <strong class="font-semibold">Go Back</strong>
         </router-link>
@@ -112,7 +113,7 @@ const fetchParentData = () => {
                 class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded-lg inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
             >
                 <span>
-                    <RankSvg />
+                    <RankSvg/>
                 </span>
                 SEO
             </button>
@@ -136,7 +137,7 @@ const fetchParentData = () => {
                     class="text-base-50 postSettingIcon cursor-pointer"
                     :class="expandDropdown ? 'text-primary-100' : ''"
                 >
-                    <SettingSvg />
+                    <SettingSvg/>
                 </span>
                 <transition
                     enter-active-class="transition ease-out duration-100"
@@ -160,7 +161,7 @@ const fetchParentData = () => {
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <KidStarSvg class="text-base-50" />
+                                    <KidStarSvg class="text-base-50"/>
                                     Featured image
                                 </label>
                                 <div class="mt-1" v-if="!props.selectedImage">
@@ -171,7 +172,7 @@ const fetchParentData = () => {
                                         <span
                                             class="inline-block text-center text-primary-100"
                                         >
-                                            <UploadSvg />
+                                            <UploadSvg/>
                                         </span>
                                         <p class="text-sm">
                                             <span
@@ -218,7 +219,7 @@ const fetchParentData = () => {
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <CategorySvg class="text-base-50" />
+                                    <CategorySvg class="text-base-50"/>
                                     Categories
                                 </label>
                                 <v-select
@@ -235,6 +236,9 @@ const fetchParentData = () => {
                                         <span></span>
                                     </template>
                                 </v-select>
+                                   <ValidationError
+                                       :errors="validationErrors.post_category_id"
+                                   />
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
                             <fieldset>
@@ -242,7 +246,7 @@ const fetchParentData = () => {
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <UserSvg class="text-base-50" />
+                                    <UserSvg class="text-base-50"/>
                                     Author
                                 </label>
                                 <v-select
@@ -261,8 +265,9 @@ const fetchParentData = () => {
                             </fieldset>
                          <div v-if="btnText.value == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>
-                            <button class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
-                                <DeleteSvg class="text-alert-red" />
+                            <button
+                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
+                                <DeleteSvg class="text-alert-red"/>
                                 Delete
                             </button>
                          </div>

@@ -33,4 +33,11 @@ class PostRequest extends FormRequest
             'author_id'        => ['nullable'],
         ];
     }
+
+    public function messages()
+    {
+        return [
+            "post_category_id.required" => "Please select post category"
+        ];
+    }
 }

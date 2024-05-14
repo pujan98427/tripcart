@@ -399,6 +399,9 @@ function closeModal2() {
                             placeholder="Add Title"
                             type="text"
                         />
+                        <ValidationError
+                            :errors="validationErrors.title"
+                        />
 <!--                        <span class="inline-flex items-center gap-4">-->
 <!--                            <span>-->
 <!--                                <span v-if="editTitle" class="inline-flex gap-4 ml-2">-->
