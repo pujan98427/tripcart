@@ -70,7 +70,7 @@ const saveCurrency = () => {
             <AsideMenu />
             <section class="pl-[298px]  ">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h1>Currency Setting Page</h1>
+                    <h2 class="text-3xl text-base-90" > Currency Setting Page </h2>
 
                     <div class="border-t border-base-20 my-6"></div>
 

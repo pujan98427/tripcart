@@ -196,7 +196,7 @@ function paginationData(pagination_param, page_no) {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
                         <h2
-                            class="inline-flex text-2xl text-base-90 items-center gap-2"
+                            class="text-3xl text-base-90 "
                         >
                             All Posts
                         </h2>

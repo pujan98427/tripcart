@@ -204,9 +204,9 @@ const isAllChecked = computed(() => {
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
-                            <h1 class="inline-flex items-center gap-2">
+                            <h2 class="text-3xl ">
                                 All Tours
-                            </h1>
+                            </h2>
                             <div class="flex justify-center items-center gap-3">
                                 <SearchField
                                     class="max-w-[320px]"

@@ -88,7 +88,7 @@ const cancelModal = () => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-2xl text-base-90">Add-ons</h2>
+                        <h2 class="text-3xl text-base-90">Add-ons</h2>
                         <Button
                             class="py-[11px] gap-2 inline-flex px-6 text-sm"
                             @click="handleNewExtraService"

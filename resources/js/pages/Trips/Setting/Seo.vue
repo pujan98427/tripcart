@@ -168,7 +168,7 @@ const finalUrl = computed<string>(() => {
                         <TableLoader />
                     </div>
                     <div class="text-left" v-if="isSeoDataFetched">
-                        <h2 class="text-2xl text-base-90">SEO</h2>
+                        <h2 class="text-3xl text-base-90">SEO</h2>
                         <div class="border-t border-base-20 my-6"></div>
                         <h3 class="text-base-90">Permalink</h3>
                         <p class="text-base-70 text-sm mt-2">
