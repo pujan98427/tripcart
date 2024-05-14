@@ -38,34 +38,47 @@
         </div>
         <div class="md:mt-4  ">
             <div class="container-1320 mx-auto">
-                
+
                 {{-- Trip Info Section --}}
                 <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
-                    @for ($i = 0; $i < 5; $i++) 
+                    @foreach($posts as $post)
                         <div>
                             <figure>
-                                <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"
-                                    class="rounded-t-2xl" alt="" srcset="">
+                                @if ($post->featured_image)
+                                    <img src="{{ $post->featured_image }}"
+                                         class="rounded-t-2xl" alt="" srcset="">
+                                @else
+                                    <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"
+                                         class="rounded-t-2xl" alt="" srcset="">
+                                @endif
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                                 <div class="">
-                                    
-                                    <span class="inline-flex items-center gap-2           ">
-                                        <a href=""
-                                            class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                                        <a href=""
-                                            class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                                    <span class="inline-flex items-center gap-2">
+                                        @foreach ($post->postCategories as $postCategory)
+                                           <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                        @endforeach
                                     </span>
                                 </div>
-                                <h2 class="text-xl mt-4 "><a href=""
-                                        class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust:
-                                        How
-                                        We Enhances Exploration</a></h2>
+                                <h2 class="text-xl mt-4 ">
+                                    <a href=""
+                                        class="hover:text-[rgb(var(--primary-color-100))]">
+                                        {{ $post->title }}
+                                    </a>
+                                </h2>
                                 <p class="mt-2 text-lg">
-                                    Learn how features like destination insights, local recommendations, and interactive
-                                    maps empower travelers...
+                                    @foreach($post->blocks as $block)
+                                        @switch($block['type'])
+                                            @case('paragraph')
+                                                <p>{!! Illuminate\Support\Str::limit($block['data']['text'], 22) !!}...</p>
+                                                @break
+                                            {{-- Add more cases for other block types --}}
+                                            @default
+                                                {{-- Do nothing --}}
+                                        @endswitch
+                                    @endforeach
                                 </p>
-                                <a href=""
+                                <a href="{{ route("posts.show", ["account" => $domain, "slug" => $post->slug]) }}"
                                     class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
                                     Read more <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
@@ -81,12 +94,12 @@
                                 </a>
                             </div>
                         </div>
-                    @endfor
+                    @endforeach
                 </div>
 
-                {{-- <div class="mt-8"> 
-                     add blog pagination here 
-                     {{ $blogs->onEachSide(1)->links('livewire.pagination') }} 
+                {{-- <div class="mt-8">
+                     add blog pagination here
+                     {{ $blogs->onEachSide(1)->links('livewire.pagination') }}
                 </div> --}}
             </div>
         </div>

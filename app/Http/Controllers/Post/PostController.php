@@ -80,6 +80,10 @@ class PostController extends Controller
 
         $post->update($validatedData);
 
+        if ($request->has("post_category_id")) {
+            $post->postCategories()->sync($request["post_category_id"]);
+        }
+
         if ($request->filled('previous_image_id')) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $post->id, Post::class);
         }
