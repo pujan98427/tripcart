@@ -445,6 +445,8 @@ function selectThisImage(image) {
 function removeImage(block) {
     block.options.image.value = null;
 }
+
+
 </script>
 
 <template>
@@ -1676,8 +1678,11 @@ function removeImage(block) {
 
                                 <label
                                     for="gallery-upload"
+                                    @dragover.prevent="() => {}"
+                                    @dragleave.prevent="() => {}"
                                     @drop.prevent="dropImagesGallery($event)"
                                 >
+                                    
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                     >
