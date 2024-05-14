@@ -31,7 +31,7 @@ const router = useRouter();
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
-const postSeo = ref(false);
+const pageSeo = ref(false);
 let seoSocialType = ref(null);
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -57,7 +57,7 @@ let seoSelectedImage = ref({
 });
 
 function toggleSeoModal() {
-    postSeo.value = !postSeo.value;
+    pageSeo.value = !pageSeo.value;
 }
 
 interface FormDataInterface {
@@ -141,13 +141,13 @@ const fetchBlogPage = (slug: string): void => {
     axios
         .get(`/api/v1/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
-            formData.value = response.data.data.post;
+            formData.value = response.data.data.page;
             loaded.value = true;
-            if (response.data.data.post.image_id) {
-                const imageId = response.data.data.post.image_id;
+            if (response.data.data.page.image_id) {
+                const imageId = response.data.data.page.image_id;
                 selectedImage.value = {
                     id: imageId,
-                    path: response.data.data.post.image
+                    path: response.data.data.page.image
                 };
                 originalImageId.value = imageId;
             }
@@ -273,7 +273,7 @@ const toggleImageModalPost = (socialType = null): void => {
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
-    postSeo.value = false;
+    pageSeo.value = false;
 }
 
 interface galleryFormDataInterface {
@@ -380,7 +380,7 @@ function closeModal2() {
             :validationErrors="validationErrors"
             :btnText="btnText"
             :createMode="createMode"
-            :postSeo="postSeo"
+            :pageSeo="pageSeo"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
@@ -910,16 +910,16 @@ function closeModal2() {
                     </div>
                 </div>
                 <PageSeoSetting
-                    v-if="postSeo"
+                    v-if="pageSeo"
                     :description="formData.description"
                     :page-id="formData.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.title"
                     :url="`${authStore.user.agency_domain}/${
-                        seoData.post ?? ''
+                        seoData.page ?? ''
                     }/${formData.slug}/`"
-                    page-type="post"
+                    page-type="page"
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleImageModalPost"

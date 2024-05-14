@@ -13,6 +13,8 @@ class Seo extends Model
         'activity',
         'destination',
         'post_category',
+        'post',
+        'blog_page',
         'is_breadcrumb_enabled',
         'breadcrumb_separator',
         'homepage_label',

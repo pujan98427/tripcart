@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Blog;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
+use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\Post\PostResource;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
@@ -23,7 +24,7 @@ class PageController extends Controller
 
     public function index(): AnonymousResourceCollection
     {
-        return PostResource::collection(Post::filteredPostList());
+        return PageResource::collection(BlogPage::filteredBlogPageList());
     }
 
     public function store(PageRequest $request): JsonResponse
@@ -59,7 +60,7 @@ class PageController extends Controller
     public function show(string $slug): JsonResponse
     {
         return ApiResponse::success([
-            'page' => new PostResource(
+            'page' => new PageResource(
                 BlogPage::query()
                     ->with('galleries')
                     ->whereSlug($slug)
@@ -105,16 +106,16 @@ class PageController extends Controller
         if ($galleryableId = BlogPage::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
-        Cache::forget("posts_list_".auth()->user()->slug);
+        Cache::forget("pages_list_".auth()->user()->slug);
 
         ApiResponse::noContent();
     }
 
     public function deleteSelectedPages(Request $request): void
     {
-        BlogPage::whereUserId(auth()->id())->whereIn('slug', $request->post_slugs)->delete();
+        BlogPage::whereUserId(auth()->id())->whereIn('slug', $request->blog_page_slugs)->delete();
         Cache::forget("blog_pages_list_".auth()->user()->slug);
-        foreach ($request->page_slugs as $page_slug) {
+        foreach ($request->blog_page_slugs as $page_slug) {
             Cache::forget($page_slug);
         }
         ApiResponse::noContent();

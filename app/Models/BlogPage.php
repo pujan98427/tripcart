@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PageType;
+use App\QueryFilters\SearchBlogPage;
 use App\QueryFilters\SearchPost;
 use App\QueryFilters\SearchTrip;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,18 +29,18 @@ class BlogPage extends Model
         return $this->morphToMany(Gallery::class, 'galleryable');
     }
 
-    public static function filteredPostList()
+    public static function filteredBlogPageList()
     {
-        $posts = Post::query()
+        $pages = BlogPage::query()
             ->with('galleries')
-            ->select(['id', 'title', 'published_on', 'slug', 'status', 'description', 'created_at'])
+            ->select(['id', 'title', 'slug', 'status', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 
         return app(Pipeline::class)
-            ->send($posts)
+            ->send($pages)
             ->through([
-                SearchPost::class,
+                SearchBlogPage::class,
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));

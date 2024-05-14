@@ -146,31 +146,30 @@ const model = shallowRef([
                 icon: GlobeSvg,
                 to: "/domain-setting",
             },
-          
+
             {
                 label: "Page",
                 icon:  FileCheckSvg,
                 items: [
-                
                     {
                         label: "All Page",
                         icon: false,
-                        to: "/page",
+                        to: "/blog-page",
                     },
                     {
                         label: "Add New Page",
                         icon: false,
-                        to: "/page/create",
+                        to: "/blog-page/create",
                     },
-                   
+
                 ],
             },
-            
+
             {
                 label: "Post",
                 icon:  PinSvg,
                 items: [
-                
+
                     {
                         label: "All Posts",
                         icon: false,
@@ -188,9 +187,9 @@ const model = shallowRef([
                     },
                 ],
             },
-            
-            
-           
+
+
+
         ],
     },
 ]);

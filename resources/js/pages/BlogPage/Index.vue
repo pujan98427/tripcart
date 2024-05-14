@@ -1,21 +1,23 @@
 <script lang="ts" setup>
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import layout from "@/layouts/Layout.vue";
 import Heading from "@/components/Header.vue";
+import asideMenu from "@/layouts/aside/AsideMenu.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-import {onMounted, ref, watch} from "vue";
+import { onMounted, ref, watch } from "vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
-import {useDebounceFn} from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-import {createToaster} from "@/toast";
-import {computed} from "@vue/reactivity";
-import {useRouter} from "vue-router";
+import { createToaster } from "@/toast";
+import { computed } from "@vue/reactivity";
+import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
 
 const showDeleteModal = ref(false);
@@ -29,12 +31,12 @@ const emptyMessage = ref({
 });
 
 onMounted(() => {
-    fetchBlogPages();
+    fetchPages();
 });
 const debounceFn = useDebounceFn(() => {
-    fetchBlogPages();
+    fetchPages();
 }, 500);
-const fetchBlogPages = (): void => {
+const fetchPages = (): void => {
     axios
         .get("/api/v1/blog-pages", { params: filters.value })
         .then((response: AxiosResponse) => {
@@ -45,7 +47,7 @@ const fetchBlogPages = (): void => {
             // }
             pages.value = response.data;
 
-            if (filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_post.length > 0) {
+            if (filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_blog_page.length > 0) {
                 loading.value = true;
                 filters.value.page = 1;
             } else {
@@ -59,18 +61,18 @@ const fetchBlogPages = (): void => {
         })
         .finally(() => {
             loading.value = false;
-            if (pages.value.data.length < 1 && filters.value.search_post.length > 0) {
-                emptyMessage.value.title = `${filters.value.search_post} doesn't exist`;
+            if (pages.value.data.length < 1 && filters.value.search_blog_page.length > 0) {
+                emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
             }
         });
 };
 
 const deleteBlogPages = (slug: string): void => {
     axios
-        .delete(`/api/v1/pages/${slug}`)
+        .delete(`/api/v1/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
-            fetchBlogPages();
+            fetchPages();
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -85,9 +87,9 @@ const toggleDeleteModal = (slug: string): void => {
 
 const confirmDelete = (): void => {
     showDeleteModal.value = false;
-    if (checkedPages.value.length > 0) {
+    if (checkedBlogPages.value.length > 0) {
         deleteSelected();
-        checkedPages.value = [];
+        checkedBlogPages.value = [];
     } else {
         deleteBlogPages(deleteSlug.value);
     }
@@ -96,10 +98,10 @@ const confirmDelete = (): void => {
 const deleteSelected = (): void => {
     axios
         .post("/api/v1/delete-selected-blog-pages", {
-            post_slugs: checkedPages.value
+            blog_page_slugs: checkedBlogPages.value
         })
         .then(() => {
-            fetchPosts();
+            fetchPages();
             toast.success("Deleted successfully");
         })
         .catch((error) => {
@@ -111,10 +113,10 @@ const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
 
-const clonePost = (slug): void => {
+const clonePage = (slug): void => {
     axios.post("/api/v1/blog-page/clone", { slug })
         .then(() => {
-            fetchPosts();
+            fetchPages();
             toast.success("Cloned successfully");
         })
         .catch(() => {
@@ -123,31 +125,31 @@ const clonePost = (slug): void => {
 };
 
 const cancelDeleteSelected = () => {
-    checkedPages.value = [];
+    checkedBlogPages.value = [];
     isAllSelected.value = false;
 };
 
 const isAllSelected = ref(false);
 
-const checkedPages = ref([]);
+const checkedBlogPages = ref([]);
 
-const checkAllPosts = () => {
+const checkAllBlogPages = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedPages.value = pages.value.data.map(
+        checkedBlogPages.value = pages.value.data.map(
             (page) => page.slug
         );
     } else {
-        checkedPages.value = [];
+        checkedBlogPages.value = [];
     }
 };
 
 const isAllChecked = computed(() => {
-    return checkedPages.value.length === pages.value.data?.length;
+    return checkedBlogPages.value.length === pages.value.data?.length;
 });
 
-function addPost() {
+function addBlogPage() {
     router.push({
         name: "blog-page-create"
     });
@@ -156,7 +158,7 @@ function addPost() {
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_post: ""
+    search_blog_page: ""
 });
 watch(
     filters,
@@ -189,28 +191,28 @@ function paginationData(pagination_param, page_no) {
     <layout>
         <Heading />
         <main>
-            <aside-menu />
+            <aside-menu/>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
                         <h2
                             class="inline-flex text-2xl text-base-90 items-center gap-2"
                         >
-                            All Blog Pages
+                            All Blog Page
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
-                            <SearchField class="max-w-[320px]" v-model="filters.search_post" />
+                            <SearchField class="max-w-[320px]" v-model="filters.search_blog_page" />
 
                             <router-link
-                                :to="{ name: 'post-create' }"
+                                :to="{ name: 'blog-page-create' }"
                                 class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                             >
                                 <span class="inline-flex"
-                                      @click="addPost">
+                                      @click="addBlogPage">
                                     <AddSvg />
                                 </span>
-                                Add New Blog Page
+                                Add New Page
                             </router-link>
                         </div>
                     </div>
@@ -230,13 +232,13 @@ function paginationData(pagination_param, page_no) {
                                        <input
                                            class="hidden select-all-checkbox"
                                            type="checkbox"
-                                           id="checkAllPosts"
+                                           id="checkAllBlogPages"
                                            :checked="isAllChecked"
-                                           @click="checkAllPosts"
+                                           @click="checkAllBlogPages"
                                            v-model="isAllSelected"
                                        />
                                             <label
-                                                for="checkAllPosts"
+                                                for="checkAllBlogPages"
                                                 class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                             ></label>
                                         </span>
@@ -270,7 +272,7 @@ function paginationData(pagination_param, page_no) {
                             </thead>
                             <tbody class="w-full">
                             <template
-                                v-for="(post, index) in pages.data"
+                                v-for="(page, index) in pages.data"
                                 :key="index"
                             >
                                 <tr
@@ -288,12 +290,12 @@ function paginationData(pagination_param, page_no) {
                                                     <input
                                                         class="hidden simple-checkbox"
                                                         type="checkbox"
-                                                        :id="post.slug"
-                                                        :value="post.slug"
-                                                        v-model="checkedPages"
+                                                        :id="page.slug"
+                                                        :value="page.slug"
+                                                        v-model="checkedBlogPages"
                                                     />
                                                     <label
-                                                        :for="post.slug"
+                                                        :for="page.slug"
                                                         class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
@@ -304,14 +306,14 @@ function paginationData(pagination_param, page_no) {
                                         >
                                                 <router-link
                                                     :to="{
-                                                        name: 'update-post',
+                                                        name: 'update-blog-page',
                                                          params: {
-                                                            slug: post.slug,
+                                                            slug: page.slug,
                                                         },
                                                     }"
                                                     class="line-clamp-1 hover:text-primary-100 cursor-pointer"
                                                 >
-                                                    {{ post.title }}
+                                                    {{ page.title }}
                                                 </router-link>
                                             </span>
                                     </td>
@@ -326,7 +328,7 @@ function paginationData(pagination_param, page_no) {
                                         class="px-6 py-4  text-sm"
                                     >
                                             <span class="whitespace-nowrap">
-                                                {{ post.created_at }}
+                                                {{ page.created_at }}
                                             </span>
                                     </td>
 
@@ -352,9 +354,9 @@ function paginationData(pagination_param, page_no) {
                                                 </router-link>
                                                 <router-link
                                                     :to="{
-                                                        name: 'update-post',
+                                                        name: 'update-blog-page',
                                                         params: {
-                                                            slug: post.slug,
+                                                            slug: page.slug,
                                                         },
                                                     }"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
@@ -371,7 +373,7 @@ function paginationData(pagination_param, page_no) {
                                                 </router-link>
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                    @click="clonePost(post.slug)"
+                                                    @click="clonePage(page.slug)"
                                                 >
                                                         <CopySvg />
                                                         <span
@@ -388,7 +390,7 @@ function paginationData(pagination_param, page_no) {
                                                     class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                     @click="
                                                             toggleDeleteModal(
-                                                                post.slug,
+                                                                page.slug,
                                                             )
                                                         "
                                                 >
@@ -414,8 +416,8 @@ function paginationData(pagination_param, page_no) {
                             />
 
                             <MultiDelete
-                                v-if="checkedPages.length > 0"
-                                :imageIds="checkedPages"
+                                v-if="checkedBlogPages.length > 0"
+                                :imageIds="checkedBlogPages"
                                 @deleteClicked="toggleDeleteModal"
                                 @deleteCancelled="cancelDeleteSelected"
                             ></MultiDelete>
