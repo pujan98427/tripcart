@@ -187,6 +187,45 @@ const text = ref({
                 },
             },
         },
+        {
+            type: "checklist",
+            data: {
+                items: [
+                    {
+                        text: "This is a block-styled editor",
+                        checked: true,
+                    },
+                    {
+                        text: "Clean output data",
+                        checked: false,
+                    },
+                    {
+                        text: "Simple and powerful API",
+                        checked: true,
+                    },
+                ],
+            },
+        },
+        {
+            type: "image",
+            data: {
+                file: {
+                    url: "https://www.tesla.com/tesla_theme/assets/img/_vehicle_redesign/roadster_and_semi/roadster/hero.jpg",
+                },
+                caption: "Roadster // tesla.com",
+                withBorder: false,
+                withBackground: false,
+                stretched: true,
+            },
+        },
+        {
+            type: "quote",
+            data: {
+                text: "The unexamined life is not worth living.",
+                caption: "Socrates",
+                alignment: "left",
+            },
+        },
     ],
     version: "2.8.1",
 });
@@ -216,7 +255,7 @@ const saveNote = (note) => {
 
                         <PostEditor :note="text" @save-note="saveNote" />
                         <div class="border-t border-base-30 my-6"></div>
-                        <Editor :note="text" @save-note="saveNote" />
+                        <!-- <Editor :note="text" @save-note="saveNote" /> -->
 
                         <div class="max-w-[500px] mx-auto my-8">
                             <div

@@ -50,9 +50,12 @@ const emit = defineEmits<{
 }>();
 
 const getTrimmedText = (text) => {
-    text = text.replace(/&nbsp;/g, '');
+    if (typeof text !== 'string') {
+        return text;
+    }
+    text = text.replace(/&nbsp;/g, "");
     return text.trim();
-}
+};
 
 function autoSave(): void {
     editor.save().then((savedData) => {

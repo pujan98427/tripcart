@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import EditorJS from "@editorjs/editorjs";
 import Header from "@editorjs/header";
-import List from "@editorjs/list";
+import Delimiter from "@editorjs/delimiter";
 import LinkTool from "@editorjs/link";
 import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
@@ -37,10 +37,6 @@ const editor = new EditorJS({
             class: Header,
             inlineToolbar: ["link"],
         },
-        // list: {
-        //     class: List,
-        //     inlineToolbar: true,
-        // },
         list: {
             class: NestedList,
             inlineToolbar: true,
@@ -67,6 +63,10 @@ const editor = new EditorJS({
         },
         checklist: {
             class: Checklist,
+            inlineToolbar: true,
+        },
+        delimiter: {
+            class: Delimiter,
             inlineToolbar: true,
         },
         table: {
@@ -113,10 +113,28 @@ const emit = defineEmits<{
 }>();
 
 const getTrimmedText = (text) => {
+    if (typeof text !== 'string') {
+        return text;
+    }
     text = text.replace(/&nbsp;/g, "");
     return text.trim();
 };
-
+function processNestedItems(obj) {
+    for (let key in obj) {
+        if (Array.isArray(obj[key])) {
+            obj[key] = obj[key].map((item) => {
+                if (typeof item === "object" && item !== null) {
+                    return processNestedItems(item);
+                } else {
+                    return getTrimmedText(item);
+                }
+            });
+        } else if (typeof obj[key] === "object" && obj[key] !== null) {
+            processNestedItems(obj[key]);
+        }
+    }
+    return obj;
+}
 function autoSave(): void {
     editor.save().then((savedData) => {
         savedData.blocks.forEach((block) => {
@@ -124,12 +142,24 @@ function autoSave(): void {
                 block.data = JSON.parse(block.data);
             }
             if (block.type === "list") {
-                block.data.items.forEach((item, index) => {
-                    block.data.items[index] = getTrimmedText(item);
-                });
-            } else {
-                block.data.text = getTrimmedText(block.data.text);
+                block.data = processNestedItems(block.data);
             }
+            if (block.type === "image") {
+                // Save image data here
+                // You can access the image URL using block.data.file.url
+               
+            }
+            if (block.type === "checklist") {
+                // Save checklist data here
+                // You can access the checklist items using block.data.items
+             
+            }
+            if (block.type === "quote") {
+                // Save quote data here
+                // You can access the quote text using block.data.text
+               
+            }
+            block.data.text = getTrimmedText(block.data.text);
         });
 
         notes.value = savedData;
