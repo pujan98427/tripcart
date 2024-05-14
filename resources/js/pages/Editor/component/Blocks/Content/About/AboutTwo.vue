@@ -54,13 +54,13 @@ watch(props, () => {
                 class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
             >
                 <div class="flex-1">
-                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
+                    <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                         {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : " Embark on Your Next Adventure: Where Every Journey Begins!"}}
                     </h2>
                     <div class="space-y-6 mt-6 text-base-80 text-lg">
                         <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                         <div v-else>
-                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+                            <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                                 Start your next adventure with Travel Engine – your
                                 ultimate travel companion. Let your wanderlust soar!
                                 Start exploring today and let unforgettable

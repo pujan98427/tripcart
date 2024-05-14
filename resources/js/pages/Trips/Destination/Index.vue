@@ -177,7 +177,7 @@ function paginationData(pagination_param, page_no) {
                         class="flex items-center justify-between"
                         v-if="destinations"
                     >
-                        <h1 class="inline-flex items-center gap-2">
+                    <h2 class="text-3xl inline-flex items-center gap-2">
                             Destinations
                             <span
                                 class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"
@@ -188,7 +188,7 @@ function paginationData(pagination_param, page_no) {
                                         : "destination"
                                 }}</span
                             >
-                        </h1>
+                        </h2>
                         <ButtonOutline
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addDestination"

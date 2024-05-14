@@ -9,9 +9,9 @@ const pagination = defineProps({
         required: true,
     },
 });
-const emits = defineEmits(['buttonClicked']);
+const emits = defineEmits(["buttonClicked"]);
 const clicked = (pagination_param, page_no = null) => {
-    return emits('buttonClicked', pagination_param, page_no);
+    return emits("buttonClicked", pagination_param, page_no);
 };
 </script>
 
