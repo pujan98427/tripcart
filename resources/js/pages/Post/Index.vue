@@ -228,7 +228,7 @@ function paginationData(pagination_param, page_no) {
                         class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                         v-else
                         >
-                   
+
                         <table class="w-full rounded-lg" >
                             <thead class="w-full">
                             <tr class="rounded-t-2xl bg-base-10">

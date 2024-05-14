@@ -229,9 +229,11 @@ const text = ref({
     ],
     version: "2.8.1",
 });
+
 const saveNote = (note) => {
     text.value = note;
 };
+
 </script>
 
 <template>
@@ -255,6 +257,9 @@ const saveNote = (note) => {
 
                         <PostEditor :note="text" @save-note="saveNote" />
                         <div class="border-t border-base-30 my-6"></div>
+                        <button class="ce-example__button" @click="saveNote">
+                            editor.save()
+                        </button>
                         <!-- <Editor :note="text" @save-note="saveNote" /> -->
 
                         <div class="max-w-[500px] mx-auto my-8">

@@ -144,21 +144,7 @@ function autoSave(): void {
             if (block.type === "list") {
                 block.data = processNestedItems(block.data);
             }
-            if (block.type === "image") {
-                // Save image data here
-                // You can access the image URL using block.data.file.url
-               
-            }
-            if (block.type === "checklist") {
-                // Save checklist data here
-                // You can access the checklist items using block.data.items
-             
-            }
-            if (block.type === "quote") {
-                // Save quote data here
-                // You can access the quote text using block.data.text
-               
-            }
+
             block.data.text = getTrimmedText(block.data.text);
         });
 
