@@ -27,6 +27,7 @@ const totalDestinations = ref<Number>(0);
 const loading = ref(true);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
+const selectedAll = ref(false);
 
 const router = useRouter();
 
@@ -222,7 +223,7 @@ function paginationData(pagination_param, page_no) {
                                                 class="inline-flex items-center"
                                             >
                                                 <input
-                                                    class="hidden select-all-checkbox"
+                                                    class="hidden select-all-checkbox "
                                                     type="checkbox"
                                                     id="checkAllDestination"
                                                     :checked="isAllChecked"

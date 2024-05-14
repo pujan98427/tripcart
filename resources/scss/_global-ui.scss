@@ -78,17 +78,34 @@ input {
 
 //check box :select all check-box
 input.select-all-checkbox {
-    &:checked {
+    &:checked{
         @apply accent-primary-100;
-
-        &+label {
-            @apply border-primary-100 bg-primary-10;
-
+        &+label{
+            @apply border-primary-100 bg-primary-10 relative;
             &:after {
-                @apply content-[''] relative top-[-3.5px] left-[5px] bg-primary-100 w-[8.17px] h-[2px] inline-block text-sm text-primary-100;
+                @apply content-[''] absolute top-0.5 left-0.5 bg-primary-100 w-full h-full text-sm text-primary-100;
+                -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+                mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
+                -webkit-mask-repeat: no-repeat;
+                mask-repeat: no-repeat;
             }
         }
     }
+    // &:not(.selectedAll){
+    //     &:checked {
+    //         @apply accent-primary-100;
+    
+    //         &+label {
+    //             @apply border-primary-100 bg-primary-10;
+    
+    //             &:after {
+    //                 @apply content-[''] relative top-[-3.5px] left-[5px] bg-primary-100 w-[8.17px] h-[2px] inline-block text-sm text-primary-100;
+    //             }
+    //         }
+    //     }
+
+    // }
+   
 }
 
 //check box :simple check box
@@ -242,8 +259,6 @@ input.toggle-checkbox {
     }
 }
 
-
-
 .hoverElement {
 
     &:hover,
@@ -255,49 +270,6 @@ input.toggle-checkbox {
 }
 
 
-// .with-toggle-text {
-//     &+.switch {
-//         &::after {
-//             @apply content-['Disabled'] pl-[50px] font-normal text-base align-middle text-base-100 duration-300 transition-all ease-in-out;
-//         }
-//     }
-
-//     &:checked {
-//         &+.switch {
-//             &::after {
-//                 @apply content-['Enabled'] font-medium text-base-100;
-//             }
-//         }
-//     }
-// }
-
-// .with-toggle-text-active {
-//     &+.switch {
-//         flex-direction: row-reverse;
-
-//         &::after {
-//             @apply content-['Inactive'] pr-[50px] text-base align-middle font-medium text-base-100 duration-300 transition-all ease-in-out;
-//         }
-//     }
-
-//     &:checked {
-//         &+.switch {
-//             &::after {
-//                 @apply content-['Active'] text-base-100;
-//             }
-//         }
-//     }
-// }
-
-// table
-
-// table:not(.table1) tbody tr:nth-child(even) .submission-number {
-//     @apply bg-primary-100;
-// }
-
-// .table1 tbody tr:nth-child(odd) .submission-number {
-//     @apply bg-primary-100;
-// }
 
 //divider with or text
 .excurlo-OR-divider {
