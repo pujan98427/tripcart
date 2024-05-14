@@ -751,7 +751,7 @@ function removeImage(block) {
                                 >
                                     <label
                                         class="text-sm inline-block py-6 font-medium"
-                                        v-if="block.value == 'custom'"
+                                        v-if="block.value == 'choose_tours'"
                                     >
                                         Choose Tours
                                     </label>
@@ -761,7 +761,7 @@ function removeImage(block) {
                                         class="w-full text-sm"
                                         clearable
                                         multiple
-                                        v-if="block.value == 'custom'"
+                                        v-if="block.value == 'choose_tours'"
                                         placeholder="Select tours"
                                         selectOnTab
                                     >
