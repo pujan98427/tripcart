@@ -116,7 +116,7 @@
                     </p>
                     <a
                     class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
-                    :href="$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'"
+                    href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
                     >
                         {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}
                     </a>
