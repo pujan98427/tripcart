@@ -34,6 +34,10 @@ const editor = new EditorJS({
             class: List,
             inlineToolbar: true,
         },
+        // image: {
+        //     class: ImageTool,
+        //     inlineToolbar: true,
+        // },
     },
     onChange: () => {
         autoSave();
