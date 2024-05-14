@@ -5,6 +5,7 @@ import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -217,12 +218,18 @@ function paginationData(pagination_param, page_no) {
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                    <EmptyCase v-if="posts.data?.length < 1 && !loading" :title="emptyMessage.title">
+                    </EmptyCase>
                     <div
                         class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
-                    >
-                        <EmptyCase v-if="posts.data?.length < 1 && !loading" :title="emptyMessage.title">
-                        </EmptyCase>
-                        <table class="w-full rounded-lg" v-else>
+                        v-else
+                        >
+                   
+                        <table class="w-full rounded-lg" >
                             <thead class="w-full">
                             <tr class="rounded-t-2xl bg-base-10">
                                 <th
@@ -338,7 +345,7 @@ function paginationData(pagination_param, page_no) {
                                             <span class="space-x-4">
                                                 <router-link
                                                     :to="{
-                                                        name: 'page-create',
+                                                        name: 'blog-post-create',
                                                     }"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
@@ -423,6 +430,7 @@ function paginationData(pagination_param, page_no) {
                             ></MultiDelete>
                         </table>
                     </div>
+                    </template>
                     <div class="mt-8">
                         <Pagination
                             v-if="posts.meta && posts.meta.total > filters.perPage"
