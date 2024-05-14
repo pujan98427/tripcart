@@ -14,6 +14,7 @@ class InitialResourceCreatorService
         static::createSeo($user);
         static::createTripInfo($user);
         static::createDifficultyLevel($user);
+        static::createDefaultEmailTemplate($user);
     }
 
     /*
@@ -98,6 +99,25 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->create($difficulty));
+        return;
+    }
+
+    public static function createDefaultEmailTemplate($user): void
+    {
+        $globalEmailTemplates = [
+            [
+                'name' => 'Booking Confirmation',
+                'subject' => 'Congrats Booking Confirmed',
+                'body' => 'Booking Confirmation email is here',
+                'is_scheduled' => false,
+                'trigger' => 'booking',
+                'trigger_timing' => 'after',
+                'trigger_duration' => 1,
+                'trigger_unit' => 'minute',
+                'is_active' => true,
+            ],
+        ];
+        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
         return;
     }
 }

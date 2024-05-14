@@ -2,12 +2,15 @@
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
+import ValidationError from "@/components/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { createToaster } from '@/toast';
+import { useDebounceFn } from "@vueuse/core";
 
 const toast = createToaster();
-let passwordTypePassword = ref(true, true);
+let passwordTypePassword = ref(true);
+const listids = ref([]);
 interface BrevoInterface {
     api_key : string,
     list_id : string,
@@ -48,7 +51,24 @@ const fetchIntegrationData = () => {
         toast.error("Error while fetching integration");
     })
 }
-
+const getBrevoListIds = (api_key) =>{
+    axios
+        .get("/api/v1/email-settings/brevo/brevo-list-ids",{
+            params: {
+                api_key: api_key
+            }
+        })
+        .then((response:AxiosResponse) => {
+            listids.value = response.data;
+        })
+        .catch((error: AxiosError) => {
+            listids.value = [];
+        });
+}
+const debounceFn = useDebounceFn(() => {
+    getIntegrationData();
+    getBrevoListIds(brevo.value.api_key);
+}, 600);
 </script>
 <template>
     <div class="mt-6">
@@ -69,7 +89,7 @@ const fetchIntegrationData = () => {
                             placeholder="xkeysib------"
                             :type="passwordTypePassword ? 'password' : 'text'"
                             v-model="brevo.api_key"
-                            @change="getIntegrationData"
+                            @keyup="debounceFn"
                         />
                         <span
                         v-if="!passwordTypePassword"
@@ -90,7 +110,7 @@ const fetchIntegrationData = () => {
                         <a href="" class="text-primary-100">Follow this link</a>
                         to get an API Key for Brave
                     </p>
-                    <ValidationError />
+                    <ValidationError :errors="brevoValidationErrors.api_key"/>
                 </div>
             </div>
             <div class="flex items-start flex-col tablet-md:flex-row gap-4">
@@ -105,11 +125,15 @@ const fetchIntegrationData = () => {
                 <div class="flex-1">
                     <div class="">
                         <select @change="getIntegrationData" v-model="brevo.list_id" class="rounded px-4 w-full shadow-1 h-11 border border-base-30 text-sm text-base-100 placeholder-base-40">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                            <option value="5">5</option>
+                            <option
+                                v-for="(
+                                data, list_index
+                                ) in listids"
+                                :value="list_index"
+                                :key="list_index"
+                            >
+                                {{ data }}
+                            </option>
                         </select>
                     </div>
                     <p class="text-xs text-base-70 mt-1 leading-[1.7]">
@@ -120,7 +144,7 @@ const fetchIntegrationData = () => {
                             >Brevo Documentation</a
                         >
                     </p>
-                    <ValidationError />
+                    <ValidationError :errors="brevoValidationErrors.list_id"/>
                 </div>
             </div>
         </div>
