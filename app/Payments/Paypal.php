@@ -42,28 +42,51 @@ class Paypal extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
             $orderAmount = $this->booking->amount;
-
-            $response = $this->provider->createOrder([
-                "intent" => "CAPTURE",
-                "application_context" => [
-                    "return_url" => route(
-                        'payments.success',
-                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
-                    ),
-                    "cancel_url" => route(
-                        'payments.cancel',
-                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
-                    ),
-                ],
-                "purchase_units" => [
-                    0 => [
-                        "amount" => [
-                            "currency_code" => $currency,
-                            "value" => "$orderAmount"
+            if (Route::current()->parameter('account')) {
+                $response = $this->provider->createOrder([
+                    "intent" => "CAPTURE",
+                    "application_context" => [
+                        "return_url" => route(
+                            'payments.success',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                        "cancel_url" => route(
+                            'payments.cancel',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                    ],
+                    "purchase_units" => [
+                        0 => [
+                            "amount" => [
+                                "currency_code" => $currency,
+                                "value" => "$orderAmount"
+                            ]
                         ]
                     ]
-                ]
-            ]);
+                ]);
+            }else{
+                $response = $this->provider->createOrder([
+                    "intent" => "CAPTURE",
+                    "application_context" => [
+                        "return_url" => route(
+                            'payments.custom.success',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                        "cancel_url" => route(
+                            'payments.custom.cancel',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                    ],
+                    "purchase_units" => [
+                        0 => [
+                            "amount" => [
+                                "currency_code" => $currency,
+                                "value" => "$orderAmount"
+                            ]
+                        ]
+                    ]
+                ]);
+            }
 
             if (isset($response['id']) && $response['id'] != null) {
                 // redirect to approve href

@@ -42,10 +42,10 @@
             @endif
         </figure>
         <div class="flex-1">
-            <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
+            <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                 {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Unleashing the Power of Your Wanderlust"}}
             </h2>
-            <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+            <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                 @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                     <p>{{$layout_settings[4]->value}}</p>
                 @else

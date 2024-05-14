@@ -61,10 +61,10 @@ watch(props, () => {
                     <div class=" bg-[rgba(var(--primary-color-10),1)] md:h-[672px]  object-cover rounded-3xl" v-else></div>
             </figure>
             <div class="flex-1">
-                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3]">
+                    <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                         {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : "Unleashing the Power of Your Wanderlust"}}
                     </h2>
-                    <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+                    <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                         <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                         <div v-else>
                             <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>

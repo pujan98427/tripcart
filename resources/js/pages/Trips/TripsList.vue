@@ -204,9 +204,9 @@ const isAllChecked = computed(() => {
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
-                            <h1 class="inline-flex items-center gap-2">
+                            <h2 class="text-3xl ">
                                 All Tours
-                            </h1>
+                            </h2>
                             <div class="flex justify-center items-center gap-3">
                                 <SearchField
                                     class="max-w-[320px]"
@@ -383,7 +383,7 @@ const isAllChecked = computed(() => {
                                                 <td
                                                     class="px-6 py-4 whitespace-nowrap text-center"
                                                 >
-                                                    <span class="space-x-6">
+                                                    <span class="space-x-4">
                                                         <router-link
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             :to="{
@@ -424,7 +424,7 @@ const isAllChecked = computed(() => {
                                                         </span>
 
                                                         <span
-                                                            class="inline-block relative group text-base-50 hover:text-alert-green cursor-pointer"
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             @click="
                                                                 cloneTrip(
                                                                     trip.slug,

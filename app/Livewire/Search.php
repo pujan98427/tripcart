@@ -113,7 +113,7 @@ class Search extends Component
             //seo data populate
             if($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !=='null')
             {
-                $this->decodedDescription = json_decode($destination->description)->blocks[0]->data->text;
+                $this->decodedDescription = $destination && json_decode($destination->description) && json_decode($destination->description)->blocks[0] ? json_decode($destination->description)->blocks[0]->data->text : null;
             }
             $seo_data = $destination->seoSetting;
             $seoFbData = $destination->seoSocialSetting()->whereType('facebook')->first();
@@ -140,7 +140,7 @@ class Search extends Component
             //seo data populate
             if($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !=='null')
             {
-                $this->decodedDescription = json_decode($activity->description)->blocks[0]->data->text;
+                $this->decodedDescription = $activity && json_decode($activity->description) && json_decode($activity->description)->blocks[0] ? json_decode($activity->description)->blocks[0]->data->text : null;
             }
             $seo_data = $activity->seoSetting;
             $seoFbData = $activity->seoSocialSetting()->whereType('facebook')->first();

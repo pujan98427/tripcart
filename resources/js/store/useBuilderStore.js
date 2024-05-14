@@ -129,7 +129,6 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 });
         },
         saveUserBlockLayouts() {
-            console.log(this.userBlockLayouts);
             this.userBlockLayouts.map((userBlockLayout, index) => {
                 userBlockLayout.order = index + 1;
                 return userBlockLayout;
@@ -138,12 +137,10 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             const formData = {
                 "user_block_layouts": this.userBlockLayouts
             };
-            console.log(formData);
             axios
                 .post(`/api/v1/user-page-blocks/${this.selectedPageId}`, {...formData})
                 .then((response) => {
                     this.userBlockLayouts = response.data.data;
-                    console.log(this.userBlockLayouts);
                     toast.success("Page saved successfully");
                 })
                 .catch((error) => {

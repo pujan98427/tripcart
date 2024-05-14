@@ -41,7 +41,7 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
-        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
+        return view('frontend.payment.fail', ['home' => route('agency.custom.home', ['account' => $domain])]);
     }
 
     public function cancel(string $domain, Payment $payment, Request $request): View
@@ -71,7 +71,7 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
-        $checkoutURI = route('trip.detail', [
+        $checkoutURI = route('trip.custom.detail', [
             'account' => $domain,
             'trip' => $payment->booking->user->seo->trip,
             'slug' => $payment->booking->trip->slug
@@ -189,7 +189,7 @@ class PaymentController extends Controller
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
         }
 
         $agency = Agency::where('domain', $domain)->first();
@@ -224,7 +224,7 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
         }
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
@@ -270,6 +270,6 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-        return redirect()->to(route('payments.fail', ['account' => $domain]));
+        return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
     }
 }

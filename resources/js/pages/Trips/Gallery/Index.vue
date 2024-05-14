@@ -335,7 +335,7 @@ const dropImagesGallery = ($event)=>{
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-2xl text-base-90">Files</h2>
+                        <h2 class="text-3xl text-base-90">Files</h2>
                         <div class="">
                             <Button
                                 class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6"

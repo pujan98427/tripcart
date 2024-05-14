@@ -165,7 +165,7 @@ function orderCategories(): void {
             <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h2 class="text-2xl text-base-90">Price Category</h2>
+                    <h2 class="text-3xl text-base-90">Price Category</h2>
                     <subdued>
                         Organize and categorize your listings based on pricing
                         tiers.

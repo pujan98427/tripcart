@@ -79,7 +79,7 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-function updateAgeRange(count)  {
+function updateAgeRange(count) {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         builderStore.activeTab.layout_settings.forEach((block) => {
@@ -88,7 +88,7 @@ function updateAgeRange(count)  {
             }
         });
     }
-};
+}
 const text = ref({
     time: 1550476186479,
     blocks: [
@@ -142,6 +142,51 @@ const text = ref({
                 text: 'Workspace in classic editors is made of a single contenteditable element, used to create different HTML markups. Editor.js <mark class="cdx-marker">workspace consists of separate Blocks: paragraphs, headings, images, lists, quotes, etc</mark>. Each of them is an independent contenteditable element (or more complex structure) provided by Plugin and united by Editor\'s Core.',
             },
         },
+        {
+            type: "list",
+            data: {
+                style: "unordered",
+                items: [
+                    {
+                        content: "Apples",
+                        items: [
+                            {
+                                content: "Red",
+                                items: [],
+                            },
+                            {
+                                content: "Green",
+                                items: [],
+                            },
+                        ],
+                    },
+                    {
+                        content: "Bananas",
+                        items: [
+                            {
+                                content: "Yellow",
+                                items: [],
+                            },
+                        ],
+                    },
+                ],
+            },
+        },
+        {
+            type: "linkTool",
+            data: {
+                link: "https://codex.so",
+                meta: {
+                    title: "CodeX Team",
+                    site_name: "CodeX",
+                    description:
+                        "Club of web-development, design and marketing. We build team learning how to build full-valued projects on the world market.",
+                    image: {
+                        url: "https://codex.so/public/app/img/meta_img.png",
+                    },
+                },
+            },
+        },
     ],
     version: "2.8.1",
 });
@@ -172,7 +217,7 @@ const saveNote = (note) => {
                         <PostEditor :note="text" @save-note="saveNote" />
                         <div class="border-t border-base-30 my-6"></div>
                         <Editor :note="text" @save-note="saveNote" />
-                    
+
                         <div class="max-w-[500px] mx-auto my-8">
                             <div
                                 class="flex items-center justify-between text-sm px-6"
@@ -400,9 +445,9 @@ const saveNote = (note) => {
                                             class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                             contenteditable="true"
                                             @input="
-                                               updateAgeRange(
-                                                            $event.target.textContent
-                                                        )
+                                                updateAgeRange(
+                                                    $event.target.textContent,
+                                                )
                                             "
                                         >
                                             {{ spacing }}
@@ -493,7 +538,8 @@ const saveNote = (note) => {
                                                     contenteditable="true"
                                                     @input="
                                                         updateAgeRange(
-                                                            $event.target.textContent
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -518,8 +564,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -545,7 +592,8 @@ const saveNote = (note) => {
                                                     contenteditable="true"
                                                     @input="
                                                         updateAgeRange(
-                                                            $event.target.textContent
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -570,8 +618,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -881,10 +930,11 @@ const saveNote = (note) => {
                                                     class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                            updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
-                                        "
+                                                    "
                                                 >
                                                     {{ spacing }}&nbsp; %
                                                 </div>
@@ -1143,8 +1193,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                      updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1170,8 +1221,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                     updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1197,8 +1249,9 @@ const saveNote = (note) => {
                                                     class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                                       updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
                                                     "
                                                 >
@@ -1403,10 +1456,11 @@ const saveNote = (note) => {
                                                     class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                     contenteditable="true"
                                                     @input="
-                                             updateAgeRange(
-                                                            $event.target.textContent
+                                                        updateAgeRange(
+                                                            $event.target
+                                                                .textContent,
                                                         )
-                                        "
+                                                    "
                                                 >
                                                     {{ spacing }}&nbsp; %
                                                 </div>
