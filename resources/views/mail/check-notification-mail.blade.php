@@ -98,6 +98,12 @@
             ;
         }
 
+        .mt-4 {
+            margin-top: 1rem
+                /* 16px */
+            ;
+        }
+
         .text-base-100 {
             --tw-text-opacity: 1;
             color: rgb(17 19 34 / var(--tw-text-opacity))
@@ -109,6 +115,10 @@
             padding: 2rem
                 /* 32px */
             ;
+        }
+        .text-base-70 {
+            --tw-text-opacity: 1;
+            color: rgb(74 85 120 / var(--tw-text-opacity)) ;
         }
     </style>
 </head>
@@ -149,12 +159,13 @@
                                                 <p>Please <a href="" class="text-primary-100">click here</a> to view the
                                                     booking details on your dashboard.</p>
                                             </div>
-                                            <footer class=" text-xs max-w-[470px] mx-auto text-base-100 mt-10">
-                                                <span>
+                                            <footer class=" text-xs max-w-[470px] mx-auto text-base-70 mt-4 text-center">
+                                                <p class="text-center">
                                                     This is an automated email. You are receiving this email because you
                                                     booked a tour on our website.
-                                                    © 2024 Excurlo. All rights reserved.
-                                                </span>
+                                                   
+                                                </p >
+                                                <p class="text-center"> © 2024 Excurlo. All rights reserved.</p>
 
                                             </footer>
 
