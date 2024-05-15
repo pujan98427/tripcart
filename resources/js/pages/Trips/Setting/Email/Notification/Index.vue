@@ -15,7 +15,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from '@/toast';
 import smartTags from "@/helpers/emailSmartTags";
-import { useDebounceFn, useClipboard } from "@vueuse/core";
+import { useDebounceFn, useClipboard, rand } from "@vueuse/core";
 import { Quill, QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
 
@@ -89,6 +89,30 @@ function addSmartTagQuill(text_to_add) {
     var caret = quill_instance.getSelection(true);
     quill_instance.insertText(caret, text_to_add);
 }
+
+const addNotification = ()=>{
+    notification.value = {
+        id:rand(1, 1000),
+        type: notificationType.value,
+        name: "",
+        subject: "",
+        body: "",
+        is_scheduled: false,
+        trigger: "",
+        trigger_timing: "",
+        trigger_duration: "",
+        trigger_unit: "",
+        is_active: true,
+        is_default: false,
+        created_at: "",
+    };
+    if (notificationType.value === "admin") {
+        notifications.value.admin_email_notifications.push(notification.value);
+    } else {
+        notifications.value.customer_email_notifications.push(notification.value);
+    }
+
+};
 </script>
 <template>
     <div class="flex gap-5 mt-6">
@@ -96,6 +120,7 @@ function addSmartTagQuill(text_to_add) {
             <AsideNotification
                 @mailType="fetchMailTemplate"
                 @mailOwner="fetchMailOwner"
+                @addNotification="addNotification"
                 :admin_notifications="notifications.admin_email_notifications"
                 :customer_notifications="notifications.customer_email_notifications"
             />
@@ -114,7 +139,7 @@ function addSmartTagQuill(text_to_add) {
                         >
                     </div>
                     <div class="flex-1">
-                        <SwitchToggle v-model="notification.is_active"/>
+                        <SwitchToggle v-model="notification.is_active" name="enable_notification"/>
                     </div>
                 </div>
                 <span class="text-base-100 pl-2 relative">

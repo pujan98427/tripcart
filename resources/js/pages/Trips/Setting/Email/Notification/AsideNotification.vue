@@ -39,10 +39,13 @@ const ACNavigation = [
     },
 ];
 
-const emits = defineEmits(["mailType", "mailOwner"]);
+const emits = defineEmits(["mailType", "mailOwner", "addNotification"]);
 const fetchMailTemplate = (mailType: Object) => {
     ActiveMailType.value = mailType.id;
     return emits("mailType", mailType);
+};
+const addNotification = () => {
+    return emits("addNotification");
 };
 
 function emitOwner(mailOwner: string) {
@@ -77,6 +80,7 @@ function emitOwner(mailOwner: string) {
     <div class="space-y-4">
         <Button
             class="flex items-center justify-center text-sm font-semibold gap-2 py-[11px] px-4 w-full"
+            @click="addNotification"
         >
             <span>
                 <AddSvg />

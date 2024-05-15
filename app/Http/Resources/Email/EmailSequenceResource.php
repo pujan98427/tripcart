@@ -26,7 +26,7 @@ class EmailSequenceResource extends JsonResource
             'trigger_timing' => $this->trigger_timing,
             'trigger_duration' => $this->trigger_duration,
             'trigger_unit' => $this->trigger_unit,
-            'is_active' => $this->is_active,
+            'is_active' => $this->is_active?true:false,
             'is_default'=> $this->is_default,
             'created_at'=> $this->created_at,
         ];
