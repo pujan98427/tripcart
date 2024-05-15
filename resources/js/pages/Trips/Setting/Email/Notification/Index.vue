@@ -68,7 +68,8 @@ onMounted(() => {
             <AsideNotification
                 @mailType="fetchMailTemplate"
                 @mailOwner="fetchMailOwner"
-                :notifications="notifications"
+                :admin_notifications="notifications.admin_email_notifications"
+                :customer_notifications="notifications.customer_email_notifications"
             />
         </div>
         <div class="flex-1 space-y-6 pb-24">
