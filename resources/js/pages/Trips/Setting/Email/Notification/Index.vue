@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import AsideNotification from "./AsideNotification.vue";
 import ValidationError from "@/components/ValidationError.vue";
@@ -12,11 +12,14 @@ import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from '@/toast';
 
+const toast = createToaster();
 
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
-
+const notifications = ref<Array<any>>([]);
 function showDropdown() {
     if (expandDropdown.value) {
         expandDropdown.value = false;
@@ -47,6 +50,17 @@ function fetchMailTemplate(mailType: string) {
 function fetchMailOwner(mailOwner: string) {
     console.log(mailOwner);
 }
+const getNotifications = ()=>{
+    axios.get('/api/v1/email/notifications')
+    .then((response: AxiosResponse) => {
+        notifications.value = response.data.data;
+    }).catch((error: AxiosError) => {
+        toast.error("Notification fetch failed");
+    })
+};
+onMounted(() => {
+    getNotifications();
+});
 </script>
 <template>
     <div class="flex gap-5 mt-6">
@@ -54,6 +68,7 @@ function fetchMailOwner(mailOwner: string) {
             <AsideNotification
                 @mailType="fetchMailTemplate"
                 @mailOwner="fetchMailOwner"
+                :notifications="notifications"
             />
         </div>
         <div class="flex-1 space-y-6 pb-24">

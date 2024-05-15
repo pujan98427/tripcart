@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\EmailIntegrationController;
+use App\Http\Controllers\EmailNotificationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
@@ -204,6 +205,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
+    });
+    Route::prefix('email')->group( function() {
+        Route::get('/notifications', [EmailNotificationController::class, 'index']);
     });
 });
 

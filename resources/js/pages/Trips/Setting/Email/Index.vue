@@ -7,12 +7,8 @@ import Notification from "./Notification/Index.vue";
 import Settings from "./Settings/Index.vue";
 import EmailLog from "./Log/Index.vue";
 import { computed } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { createToaster } from '@/toast';
 
-const toast = createToaster();
 const selectedOption = ref<string>("notification");
-const notifications = ref<Array<any>>([]);
 // Define the tab navigation options
 const tabNavigation = [
     {
@@ -38,17 +34,6 @@ const selectedTab = computed(() => {
         ?.file;
 });
 
-const getNotifications = ()=>{
-    axios.get('/api/v1/notifications')
-    .then((response:AxiosResponse) => {
-        notifications.value = response.data.data;
-    }).catch((error:AxiosError) => {
-        toast.error("Notification fetch failed");
-    })
-};
-onMounted(() => {
-    getNotifications();
-});
 </script>
 <template>
     <layout>
