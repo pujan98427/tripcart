@@ -12,17 +12,24 @@ import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { onMounted, ref } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
+import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import WarningSvg from "@/svgs/WarningSvg.vue";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 
 const toast = createToaster();
-
+const is_saved =ref<Boolean>(false);
 interface agencyDataInterface {
     subdomain: string;
     has_custom_domain: boolean;
+    has_sub_domain: boolean;
     custom_domain: string;
 }
 
 const agencyData = ref<agencyDataInterface>({
     subdomain: null,
+    has_sub_domain: null,
     has_custom_domain: null,
     custom_domain: null,
 });
@@ -36,6 +43,7 @@ const updateDomain = (): void => {
     axios
         .put("/api/v1/domain", agencyData.value)
         .then((response: AxiosResponse) => {
+            is_saved.value = !is_saved.value;
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -107,41 +115,51 @@ const testConnection = (): void => {
                                     <ToolTip>this is tooltip</ToolTip>
                                 </span>
                             </div>
-                            <div class="flex-1">
-                                <Input
-                                    type="text"
-                                    placeholder="https://codewing.co"
-                                    class="w-full"
-                                    v-model="agencyData.custom_domain"
-                                />
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        Enable Custom Domain</label
-                                    >
-                                    <span
-                                        class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip>this is tooltip</ToolTip>
-                                    </span>
-                                </div>
-                                <div
-                                    class="flex items-center gap-1.5 flex-1"
-                                    v-if="agencyData.has_custom_domain !== null"
-                                >
-                                    <SwitchToggle
-                                        v-model="agencyData.has_custom_domain"
+                            <div class="flex-1 flex items-center gap-3">
+                                <div class="relative flex-1">
+                                    <Input
+                                        type="text"
+                                        placeholder="subdomain"
+                                        class="w-full"
+                                        disabled
+                                        v-if="agencyData.has_sub_domain"
                                     />
+                                    <Input
+                                        type="text"
+                                        placeholder="subdomain"
+                                        class="w-full"
+                                        v-model="agencyData.subdomain"
+                                        :disabled="agencyData.has_sub_domain"
+                                        v-else
+                                        
+                                    />
+
+                                    <button
+                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r"
+                                    >
+                                        Preview
+                                        <span>
+                                            <ExternalLinkSvg />
+                                        </span>
+                                    </button>
                                 </div>
+                                <transition name="slide" >
+                                    <span class="cursor-pointer text-base-50 hover:text-primary-100" @click="agencyData.has_sub_domain=!agencyData.has_sub_domain"
+                                    v-if="agencyData.has_sub_domain"
+                                    >
+                                        <EditSvg />
+                                    </span>
+                                </transition>
+                                <transition name="slide" >
+                                    <div class="flex items-center gap-2" v-if="!agencyData.has_sub_domain">
+                                        <button class="text-alert-green" @click="agencyData.has_sub_domain=!agencyData.has_sub_domain">
+                                            <CheckedCircleSvg />
+                                        </button>
+                                        <button class="text-alert-red">
+                                            <CancelCircleSvg/>
+                                        </button>
+                                    </div>
+                                </transition>
                             </div>
                         </div>
                         <div
@@ -154,30 +172,70 @@ const testConnection = (): void => {
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
                                 >
-                                    Custom Domain
-                                </label>
+                                    Custom Domain</label
+                                >
+                                <span
+                                    class="inline-block text-base-50 hoverElement relative cursor-pointer"
+                                >
+                                    <HelpToolSvg />
+                                    <ToolTip>this is tooltip</ToolTip>
+                                </span>
                             </div>
-                            <div class="flex-1">
-                                <Input
-                                    type="text"
-                                    placeholder="https://codewing.co"
-                                    class="w-full"
-                                    v-model="agencyData.custom_domain"
-                                    v-if="agencyData.has_custom_domain"
-                                />
+                            <div class="flex-1 flex items-center gap-3">
+                                <div class=" flex-1">
+                                    <Input
+                                        type="text"
+                                        placeholder="Custom domain..."
+                                        class="w-full"
+                                        v-model="agencyData.custom_domain"
+                                       
+                                    />
 
-                                <p class="text-xs mt-1 leading-[1.7]">
-                                    Picture a serene island with lush greenery
-                                    and a peaceful lake or shoreline. On this
-                                    island, a lone man sits by the water's edge,
-                                    his fishing rod cast out into the calm
-                                    waters.
-                                    <router-Link
-                                        :to="{ name: 'domain-setting' }"
-                                        class="text-primary-100 italic"
-                                        >Learn More</router-Link
+                                </div>
+                               
+                                <transition name="slide" >
+                                    
+                                    <Button  v-if="agencyData.has_custom_domain" @click="updateDomain" class="px-6 py-1.5"> {{ is_saved ? 'Edit' : 'Save' }} </Button>
+                                </transition>
+                                <transition name="slide" >
+                                    <div class="flex items-center gap-2" v-if="is_saved" >
+                                        <button class="text-alert-green" @click="agencyData.has_custom_domain=!agencyData.has_custom_domain">
+                                            <CheckedCircleSvg />
+                                        </button>
+                                        <button class="text-alert-red">
+                                            <CancelCircleSvg/>
+                                        </button>
+                                    </div>
+                                </transition>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-md"
+                        >
+                            <div class="space-y-1 ">
+                                <label
+                                    class=" font-semibold text-base-100 pl-9 relative"
+                                >
+                                    <span
+                                        class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
                                     >
-                                </p>
+                                        <WarningSvg />
+                                    </span>
+                                    Instructions
+                                    
+                                </label>
+                                <p class="text-base-80 pl-9">Set the following DNS records to activate your domain. </p>
+                                <div class="flex gap-6 mt-4 pl-9">
+                                    <div class="basis-[120px]">
+                                        <span for="" class="font-semibold">Type</span>
+                                        <p class="mt-3">CNAME</p>
+                                    </div>
+                                    <div class="">
+                                        <span for="" class="font-semibold">Answer</span>
+                                        <p class="mt-3">Your domain name here</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div
@@ -241,17 +299,6 @@ const testConnection = (): void => {
                                     Outage
                                 </div>
                             </div>
-                        </div>
-                        <div class="border-b border-base-20"></div>
-                        <div class="flex items-center gap-4">
-                            <ButtonOutline
-                                class="py-1.5 px-6"
-                                @click="testConnection"
-                                >Test Domain</ButtonOutline
-                            >
-                            <Button @click="updateDomain" class="py-1.5 px-6"
-                                >Save</Button
-                            >
                         </div>
                     </div>
                 </div>

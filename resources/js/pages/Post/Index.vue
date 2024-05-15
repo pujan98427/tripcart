@@ -345,7 +345,7 @@ function paginationData(pagination_param, page_no) {
                                             <span class="space-x-4">
                                                 <router-link
                                                     :to="{
-                                                        name: 'blog-post-create',
+                                                        name: 'post-create',
                                                     }"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
