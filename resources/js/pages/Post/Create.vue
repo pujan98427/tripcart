@@ -4,12 +4,12 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import Editor from "@/components/Editor.vue";
-import {onMounted, reactive, ref, watch} from "vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
-import {useRoute, useRouter} from "vue-router";
-import {debounce} from "lodash";
-import {createToaster} from "@/toast";
-import {useAuthStore} from "@/store/useAuthStore.js";
+import { onMounted, reactive, ref, watch } from "vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { useRoute, useRouter } from "vue-router";
+import { debounce } from "lodash";
+import { createToaster } from "@/toast";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -42,7 +42,8 @@ const {
     previewImages,
     removeUploadedImage,
     removeSelectedImage,
-    uploadInGallery
+    uploadInGallery,
+    imageDrop,
 } = useGalleryFunctions();
 const clickedImage = ref(null);
 const ErrorModal = ref(false);
@@ -69,7 +70,7 @@ interface FormDataInterface {
     description: object;
     gallery_id: string;
     author_id: number;
-    post_category_id: [],
+    post_category_id: [];
     published_on: string;
 }
 
@@ -84,12 +85,12 @@ const defaultPublishedDate = () => {
     // Get today's date
     let today = new Date();
 
-// Extract day, month, and year
+    // Extract day, month, and year
     let day = today.getDate();
     let month = today.toLocaleString("default", { month: "long" });
     let year = today.getFullYear();
 
-// Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
+    // Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
     let daySuffix = "";
     if (day === 1 || day === 21 || day === 31) {
         daySuffix = "st";
@@ -101,7 +102,7 @@ const defaultPublishedDate = () => {
         daySuffix = "th";
     }
 
-// Format the date
+    // Format the date
     return day + daySuffix + " " + month + " " + year;
 };
 
@@ -115,14 +116,14 @@ const formData = ref<FormDataInterface>({
     gallery_id: "",
     author_id: null,
     post_category_id: [],
-    published_on: defaultPublishedDate()
+    published_on: defaultPublishedDate(),
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
     description: [],
     author_id: [],
-    images : []
+    images: [],
 });
 
 onMounted(() => {
@@ -134,7 +135,7 @@ onMounted(() => {
         btnText.value = "Update";
         createMode.value = false;
     } else {
-        formData.author_id
+        formData.author_id;
         loaded.value = true;
     }
 });
@@ -147,22 +148,20 @@ const generateSlug = (name) => {
         .replace(/[^a-z0-9-]/g, "");
 };
 
-
-
 watch(
     () => formData.value.title,
     debounce((newTitle) => {
         if (typeof slug.value == "undefined") {
             formData.value.slug = generateSlug(newTitle);
         }
-    }, 600)
+    }, 600),
 );
 
 watch(
     () => formData.value.slug,
     debounce((newTitle) => {
         formData.value.slug = generateSlug(newTitle);
-    }, 600)
+    }, 600),
 );
 
 const fetchPost = (slug: string): void => {
@@ -176,7 +175,7 @@ const fetchPost = (slug: string): void => {
                 const imageId = response.data.data.post.image_id;
                 selectedImage.value = {
                     id: imageId,
-                    path: response.data.data.post.image
+                    path: response.data.data.post.image,
                 };
                 originalImageId.value = imageId;
             }
@@ -233,15 +232,14 @@ const fetchSeo = (): void => {
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 const saveNote = (note) => {
     formData.value.description = note;
 };
 
 const submitForm = (publishedVal) => {
-    formData.value.published = publishedVal
+    formData.value.published = publishedVal;
     if (typeof route.params.slug != "undefined") {
         updatePost();
     } else {
@@ -275,7 +273,7 @@ const removeUploadedImagePostCategory = (index): void => {
     validationErrors.value.images = [];
 };
 
-const uploadInGalleryDestination = (): void => {
+const uploadInGalleryPost = (): void => {
     uploadInGallery()
         .then((response) => {
             galleryDirective.selectedOption = "library";
@@ -384,6 +382,10 @@ const updateImageInfo = (): void => {
         });
 };
 
+const dropImagesGallery = ($event) => {
+    imageDrop($event);
+    uploadInGalleryPost();
+};
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
@@ -394,12 +396,14 @@ function closeFeaturedImageModal() {
     galleryDirective.attachmentDetail = false;
     closeModal();
 }
+function PostTitle(text){
+    formData.value.title = text;
 
+}
 function closeModal2() {
     document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
 }
-
 </script>
 <template>
     <div class="bg-white min-h-full">
@@ -416,54 +420,81 @@ function closeModal2() {
             @removeImageFromGallery="removeImageFromGallery"
         />
         <main>
-
             <section class="">
                 <div class="max-w-[1127px] px-8 bg-white ml-auto 2xl:mx-auto">
-
                     <div class="mt-14">
-                        <!--                        <h2 class="text-48 openInput postTitle" placeholder="Add title" :contenteditable="true" autofocus>Sample Page</h2>-->
-                        <input
+                        <h2
+                            class="text-48 openInput postTitle"
+                            placeholder="Add title"
+                            contenteditable="true"
+                            @input="PostTitle($event.target.innerText)"
+                            autofocus
+                        >
+                           {{formData.title}}
+                        </h2>
+                        <!-- <input
                             v-model="formData.title"
                             autofocus
                             class="text-48 openInput postTitle block"
                             placeholder="Add Title"
                             type="text"
-                        />
-                        <span class="inline-flex items-center gap-4">
+                        /> -->
+                        <div class="inline-flex items-center mt-4 gap-4">
                             <span>
-                                <router-link class="text-base-50" to="https://localhost/excurlo/">
-                                    https://localhost/excurlo/<span v-if="!editTitle">{{ formData.slug}}</span>
+                                <router-link
+                                    class="text-base-50"
+                                    to="https://localhost/excurlo/"
+                                >
+                                    https://localhost/excurlo/<span
+                                        v-if="!editTitle"
+                                        >{{ formData.slug }}</span
+                                    >
                                 </router-link>
-                                <span v-if="editTitle" class="inline-flex gap-4 ml-2">
-<!--                                    <span-->
-<!--                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"-->
-<!--                                        :contenteditable="true">slug</span>-->
+                                <span
+                                    v-if="editTitle"
+                                    class="inline-flex gap-4 ml-2"
+                                >
                                     <input
                                         class="border border-base-30 shadow-1 py-2 rounded-lg px-4 min-w-[212px] inline-block"
                                         :contenteditable="true"
                                         v-model="formData.slug"
                                         type="text"
+                                    />
+                                    <span
+                                        class="inline-flex gap-4 items-center"
                                     >
-                                    <span class="inline-flex gap-4 items-center ">
-                                        <span class="cursor-pointer" @click="editTitle = !editTitle">
-                                            <CheckedSvg class="w-4 h-4  text-alert-green hover:text-alert-green/90" />
-
+                                        <span
+                                            class="cursor-pointer"
+                                            @click="editTitle = !editTitle"
+                                        >
+                                            <CheckedSvg
+                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"
+                                            />
                                         </span>
-                                        <span class="cursor-pointer" @click="editTitle = !editTitle">
-                                            <CrossSvg class="w-4 h-4 text-alert-red hover:text-alert-red/90" />
+                                        <span
+                                            class="cursor-pointer"
+                                            @click="editTitle = !editTitle"
+                                        >
+                                            <CrossSvg
+                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"
+                                            />
                                         </span>
                                     </span>
                                 </span>
                             </span>
-                            <span class="text-base-50 hover:text-primary-100 cursor-pointer"
-                                  v-if="!editTitle"
-                                  @click="editTitle = !editTitle"
+                            <span
+                                class="text-base-50 hover:text-primary-100 cursor-pointer"
+                                v-if="!editTitle"
+                                @click="editTitle = !editTitle"
                             >
                                 <EditSvg />
                             </span>
-                        </span>
-                        <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
-                            this on <strong>{{ formData.published_on }}.</strong></p>
+                        </div>
+                        <p class="text-base-50 mt-6 font-medium">
+                            <strong>{{ authStore.user.name }}</strong> published
+                            this on
+                            <strong>{{ formData.published_on }}.</strong>
+                        </p>
                         <div class="mt-14">
                             <Editor
                                 v-if="loaded"
@@ -608,26 +639,34 @@ function closeModal2() {
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <transition enter-active-class="transition ease-out duration-100"
-                                                        enter-from-class="transform opacity-0 scale-95"
-                                                        enter-to-class="transform opacity-100 scale-100"
-                                                        leave-active-class="transition ease-in duration-75"
-                                                        leave-from-class="transform opacity-100 scale-100"
-                                                        leave-to-class="transform opacity-0 scale-95">
-
+                                            <transition
+                                                enter-active-class="transition ease-out duration-100"
+                                                enter-from-class="transform opacity-0 scale-95"
+                                                enter-to-class="transform opacity-100 scale-100"
+                                                leave-active-class="transition ease-in duration-75"
+                                                leave-from-class="transform opacity-100 scale-100"
+                                                leave-to-class="transform opacity-0 scale-95"
+                                            >
                                                 <div
                                                     class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
                                                     v-if="
-                                                    galleryDirective.attachmentDetail &&
-                                                    imageModal
-                                                "
+                                                        galleryDirective.attachmentDetail &&
+                                                        imageModal
+                                                    "
                                                 >
-                                                    <div class="flex items-center justify-between">
-                                                        <h4 class="text-lg text-base-90">
+                                                    <div
+                                                        class="flex items-center justify-between"
+                                                    >
+                                                        <h4
+                                                            class="text-lg text-base-90"
+                                                        >
                                                             Details
                                                         </h4>
-                                                        <button class="text-alert-red hover:opacity-70 "
-                                                                @click="galleryDirective.attachmentDetail = false"
+                                                        <button
+                                                            class="text-alert-red hover:opacity-70"
+                                                            @click="
+                                                                galleryDirective.attachmentDetail = false
+                                                            "
                                                         >
                                                             <CrossSvg />
                                                         </button>
@@ -641,7 +680,8 @@ function closeModal2() {
                                                         >
                                                             <label
                                                                 class="basis-[102px]"
-                                                            >File name:</label
+                                                                >File
+                                                                name:</label
                                                             >
                                                             <strong
                                                                 class="flex-1 text-right"
@@ -689,9 +729,9 @@ function closeModal2() {
                                                             <strong
                                                                 class="flex-1 text-right"
                                                                 v-if="
-                                                                galleryFormData.width &&
-                                                                galleryFormData.height
-                                                            "
+                                                                    galleryFormData.width &&
+                                                                    galleryFormData.height
+                                                                "
                                                             >
                                                                 {{
                                                                     galleryFormData.width
@@ -705,14 +745,20 @@ function closeModal2() {
                                                     <div
                                                         class="my-6 border-base-30 border-b"
                                                     ></div>
-                                                    <form @submit.prevent="updateImageInfo">
+                                                    <form
+                                                        @submit.prevent="
+                                                            updateImageInfo
+                                                        "
+                                                    >
                                                         <div class="">
-                                                            <div class="space-y-4">
+                                                            <div
+                                                                class="space-y-4"
+                                                            >
                                                                 <div class="">
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                    >File
+                                                                        >File
                                                                         Name</label
                                                                     >
                                                                     <Input
@@ -720,20 +766,20 @@ function closeModal2() {
                                                                         placeholder="Enter Image Alt Text"
                                                                         class="w-full mt-1.5"
                                                                         v-model="
-                                                                        galleryFormData.title
-                                                                    "
+                                                                            galleryFormData.title
+                                                                        "
                                                                     />
                                                                     <ValidationError
                                                                         :errors="
-                                                                validationErrors.title
-                                                            "
+                                                                            validationErrors.title
+                                                                        "
                                                                     />
                                                                 </div>
                                                                 <div class="">
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                    >Alternative
+                                                                        >Alternative
                                                                         Text</label
                                                                     >
                                                                     <Input
@@ -741,8 +787,8 @@ function closeModal2() {
                                                                         placeholder="Enter Image Alt Text"
                                                                         class="w-full mt-1.5"
                                                                         v-model="
-                                                                        galleryFormData.alt_text
-                                                                    "
+                                                                            galleryFormData.alt_text
+                                                                        "
                                                                     />
                                                                     <!-- <ValidationError
                                                                 :errors="
@@ -754,14 +800,14 @@ function closeModal2() {
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                    >Caption</label
+                                                                        >Caption</label
                                                                     >
 
                                                                     <textarea
                                                                         class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                                         v-model="
-                                                                        galleryFormData.caption
-                                                                    "
+                                                                            galleryFormData.caption
+                                                                        "
                                                                         cols="50"
                                                                         placeholder="Enter Image Caption"
                                                                         v-autoResize
@@ -778,7 +824,7 @@ function closeModal2() {
                                                                     <Button
                                                                         classes="py-[7px] px-6 inline-flex"
                                                                         type="submit"
-                                                                    >Update</Button
+                                                                        >Update</Button
                                                                     >
                                                                 </div>
                                                             </div>
@@ -811,7 +857,20 @@ function closeModal2() {
                                                         @change="previewImages"
                                                     />
 
-                                                    <label for="gallery-upload">
+                                                    <label
+                                                        for="gallery-upload"
+                                                        @dragover.prevent="
+                                                            () => {}
+                                                        "
+                                                        @dragleave.prevent="
+                                                            () => {}
+                                                        "
+                                                        @drop.prevent="
+                                                            dropImagesGallery(
+                                                                $event,
+                                                            )
+                                                        "
+                                                        >>
                                                         <div
                                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                         >
@@ -825,7 +884,7 @@ function closeModal2() {
                                                             >
                                                                 <span
                                                                     class="font-semibold text-primary-100"
-                                                                >Click to
+                                                                    >Click to
                                                                     upload</span
                                                                 >
                                                                 or drag and drop
@@ -851,7 +910,6 @@ function closeModal2() {
                                                             ) in imageUrls"
                                                             :key="url"
                                                             class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-
                                                         >
                                                             <div
                                                                 class="relative rounded-lg"
@@ -895,7 +953,7 @@ function closeModal2() {
                                     </form>
                                 </div>
                                 <div
-                                    class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                                    class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                                     v-if="
                                         galleryDirective.selectedOption ===
                                         'library'
@@ -904,15 +962,13 @@ function closeModal2() {
                                     <Button
                                         classes="py-[7px] px-6 inline-flex"
                                         @click="
-                                            selectThisImage(
-                                                galleryFormData,
-                                            )
+                                            selectThisImage(galleryFormData)
                                         "
-                                    >Insert
+                                        >Insert
                                     </Button>
                                 </div>
                                 <div
-                                    class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                                    class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                                     v-if="
                                         galleryDirective.selectedOption ===
                                             'upload' && imageUrls.length > 0
@@ -921,7 +977,7 @@ function closeModal2() {
                                     <Button
                                         classes="py-[7px] px-6 "
                                         type="submit"
-                                        @click="uploadInGalleryDestination"
+                                        @click="uploadInGalleryPost"
                                     >
                                         Insert
                                     </Button>
@@ -962,7 +1018,6 @@ function closeModal2() {
                                 </div>
                             </Modal>
                         </template>
-
                     </div>
                 </div>
                 <PageSeoSetting
@@ -984,13 +1039,11 @@ function closeModal2() {
                 />
             </section>
         </main>
-
     </div>
-
 </template>
 <style lang="scss" scoped>
 .postTitle:empty:before {
     content: "Add title";
-    color: #7D89AF;
+    color: #7d89af;
 }
 </style>
