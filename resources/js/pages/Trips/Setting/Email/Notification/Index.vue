@@ -255,15 +255,12 @@ function addSmartTagQuill(text_to_add) {
                 </div>
                 <div class="flex-1">
                     <v-select
-                        :options="personalizationData"
                         clearable
                         class="max-w-[234px] w-full mb-1 text-sm"
                         placeholder="Booking Confirmation"
+                        disable
                         selectOnTab
                     >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
                     </v-select>
                     <ValidationError />
                 </div>
