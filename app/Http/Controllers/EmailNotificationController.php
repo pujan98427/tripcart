@@ -12,11 +12,15 @@ class EmailNotificationController extends Controller
 {
     public function index(Request $request)
     {
-        $email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->get();
+        $admin_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->whereType('admin')->get();
+        $customer_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->whereType('customer')->get();
 
-        if(!$email_notifications){
-            return ApiResponse::error([],"Integration not found");
+        if(!$admin_email_notifications && !$customer_email_notifications){
+            return ApiResponse::error([],"Notifications not found");
         }
-        return ApiResponse::successObject(EmailSequenceResource::collection($email_notifications), 'Loaded successfully', Response::HTTP_OK);
+        return ApiResponse::successObject([
+                                            'admin_email_notifications'=>EmailSequenceResource::collection($admin_email_notifications),
+                                            'customer_email_notifications'=>EmailSequenceResource::collection($customer_email_notifications),
+                                        ], 'Loaded successfully', Response::HTTP_OK);
     }
 }
