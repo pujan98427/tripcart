@@ -6,6 +6,7 @@ import { ref } from "vue";
 const ACSelector = ref<string>("admin");
 const ActiveMailType = ref<string>("");
 interface PropsInterface {
+    'id' :number,
     'type' :string,
     'name' :string,
     'subject' :string,
@@ -39,8 +40,8 @@ const ACNavigation = [
 ];
 
 const emits = defineEmits(["mailType", "mailOwner"]);
-const fetchMailTemplate = (mailType: string) => {
-    ActiveMailType.value = mailType;
+const fetchMailTemplate = (mailType: Object) => {
+    ActiveMailType.value = mailType.name;
     return emits("mailType", mailType);
 };
 
@@ -86,7 +87,7 @@ function emitOwner(mailOwner: string) {
             <button
                 v-for="(mailType, index) in props.admin_notifications"
                 :key="index"
-                @click="fetchMailTemplate(mailType.name)"
+                @click="fetchMailTemplate(mailType)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
                     ActiveMailType == mailType.name
@@ -118,7 +119,7 @@ function emitOwner(mailOwner: string) {
             <button
                 v-for="(mailType, index) in props.customer_notifications"
                 :key="index"
-                @click="fetchMailTemplate(mailType.name)"
+                @click="fetchMailTemplate(mailType)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
                     ActiveMailType == mailType.name

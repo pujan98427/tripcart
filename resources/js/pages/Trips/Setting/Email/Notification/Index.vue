@@ -14,12 +14,20 @@ import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from '@/toast';
+import smartTags from "@/helpers/emailSmartTags";
+import { useDebounceFn, useClipboard } from "@vueuse/core";
+import { Quill, QuillEditor } from "@vueup/vue-quill";
+import "@vueup/vue-quill/dist/vue-quill.snow.css";
 
 const toast = createToaster();
 
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
 const notifications = ref<Array<any>>([]);
+const notification = ref<Object>({});
+const notificationType = ref<string>('admin');
+const currentEmailIndex = ref(0);
+
 function showDropdown() {
     if (expandDropdown.value) {
         expandDropdown.value = false;
@@ -44,11 +52,11 @@ const personalizationData = ref([
     { label: "{First name}", value: "%trip_name%" },
     { label: "{Last name}", value: "%trip_name%" },
 ]);
-function fetchMailTemplate(mailType: string) {
-    console.log(mailType);
+function fetchMailTemplate(mailType: Object) {
+    notification.value = mailType;
 }
 function fetchMailOwner(mailOwner: string) {
-    console.log(mailOwner);
+    notificationType.value = mailOwner;
 }
 const getNotifications = ()=>{
     axios.get('/api/v1/email/notifications')
@@ -61,6 +69,26 @@ const getNotifications = ()=>{
 onMounted(() => {
     getNotifications();
 });
+
+const { copy, copied } = useClipboard();
+const { copy: copyForBody, copied: copiedForBody } = useClipboard();
+
+function addSmartTag(text_to_add) {
+    let input = document.getElementById("notification_subject");
+    let start_position = input.selectionStart;
+    let end_position = input.selectionEnd;
+    input.value = `${input.value.substring(
+        0,
+        start_position
+    )}${text_to_add}${input.value.substring(end_position, input.value.length)}`;
+    input.focus();
+}
+function addSmartTagQuill(text_to_add) {
+    let div = document.getElementById("editorquill");
+    let quill_instance = Quill.find(div);
+    var caret = quill_instance.getSelection(true);
+    quill_instance.insertText(caret, text_to_add);
+}
 </script>
 <template>
     <div class="flex gap-5 mt-6">
@@ -72,7 +100,7 @@ onMounted(() => {
                 :customer_notifications="notifications.customer_email_notifications"
             />
         </div>
-        <div class="flex-1 space-y-6 pb-24">
+        <div class="flex-1 space-y-6 pb-24" v-if="notification">
             <div class="flex items-center justify-between">
                 
 
@@ -86,7 +114,7 @@ onMounted(() => {
                         >
                     </div>
                     <div class="flex-1">
-                        <SwitchToggle />
+                        <SwitchToggle v-model="notification.is_active"/>
                     </div>
                 </div>
                 <span class="text-base-100 pl-2 relative">
@@ -155,8 +183,8 @@ onMounted(() => {
                 <div class="flex-1">
                     <Input
                         class="w-full"
-                        value="Booking Confirmation"
                         type="url"
+                        v-model="notification.name"
                     />
                     <ValidationError />
                 </div>
@@ -164,17 +192,36 @@ onMounted(() => {
             <!-- field -->
             <div class="">
                 <div class="flex justify-end">
-                    <v-select
-                        :options="personalizationData"
-                        clearable
-                        class="no-border max-w-[150px] w-full mb-1 text-sm"
-                        placeholder="Personalization"
-                        selectOnTab
+                    <span
+                        class="text-xs text-base-500"
+                        v-if="copied"
+                        >Copied</span
                     >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
-                    </v-select>
+                    <select
+                        class="inline-block py-1.5 border border-dark text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
+                        id="smart_tag_for_subject"
+                        @change="
+                            addSmartTag(
+                                (
+                                    $event.target as HTMLSelectElement
+                                ).value
+                            )
+                        "
+                    >
+                        <!-- use select 2 -->
+                        <option value="" selected disabled>
+                            Personalization
+                        </option>
+                        <option
+                            :value="tag"
+                            v-for="(
+                                tag, index
+                            ) in smartTags"
+                            :key="index"
+                        >
+                            {{ tag }}
+                        </option>
+                    </select>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
@@ -187,9 +234,10 @@ onMounted(() => {
                     </div>
                     <div class="flex-1">
                         <Input
+                            id="notification_subject"
                             class="w-full"
-                            value="%trip_name% has been booked."
-                            type="url"
+                            type="text"
+                            v-model="notification.subject"
                         />
                         <ValidationError />
                     </div>
@@ -221,7 +269,7 @@ onMounted(() => {
                 </div>
             </div>
             <!-- field -->
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-4" v-if="! notification.is_default">
                 <div class="basis-[200px]">
                     <label
                         for="enable_breadcrumb"
@@ -231,11 +279,11 @@ onMounted(() => {
                     >
                 </div>
                 <div class="flex-1">
-                    <SwitchToggle />
+                    <SwitchToggle v-model="notification.is_scheduled"/>
                 </div>
             </div>
             <!-- field -->
-            <div class="flex items-end gap-4">
+            <div class="flex items-end gap-4" v-if="!notification.is_default">
                 <div class="flex-1">
                     <label
                         for="enable_breadcrumb"
@@ -299,24 +347,49 @@ onMounted(() => {
                     >
                         Email Content
                     </label>
-                    <v-select
-                        :options="personalizationData"
-                        clearable
-                        class="no-border max-w-[150px] w-full text-sm"
-                        placeholder="Personalization"
-                        selectOnTab
-                    >
-                        <template v-slot:no-options>
-                            <span></span>
-                        </template>
-                    </v-select>
+                    <div class="space-x-2">
+                        <span
+                            class="text-xs"
+                            v-if="copiedForBody"
+                            >Copied</span
+                        >
+                        <select
+                            class="inline-block py-1.5 border-dark border rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"
+                            @change="
+                                addSmartTagQuill(
+                                    (
+                                        $event.target as HTMLSelectElement
+                                    ).value
+                                )
+                            "
+                        >
+                            <!-- use select 2 -->
+                            <option value="" selected disabled>
+                                Personalization
+                            </option>
+                            <option
+                                :value="tag"
+                                v-for="(
+                                    tag, index
+                                ) in smartTags"
+                                :key="index"
+                            >
+                                {{ tag }}
+                            </option>
+                        </select>
+                    </div>
                 </div>
                 <div class="border-b border-base-30 mt-4"></div>
                 <div class="mt-6">
-                    <Editor
-                        :note="text"
-                        class="min-h-[120px]"
-                        @save-note="saveNote"
+                    <QuillEditor
+                        id="editorquill"
+                        theme="snow"
+                        toolbar="essential"
+                        content-type="html"
+                        style="min-height: 400px"
+                        v-model:content="
+                            notification.body
+                        "
                     />
                 </div>
                 <div class="border-b border-base-30 mt-6"></div>
