@@ -438,13 +438,13 @@ function closeModal2() {
                         >
                            {{formData.title}}
                         </h2>
-                        <!-- <input
+                         <!-- <input
                             v-model="formData.title"
                             autofocus
                             class="text-48 openInput postTitle block"
                             placeholder="Add Title"
                             type="text"
-                        />
+                        /> -->
                         <ValidationError
                             :errors="validationErrors.title"
                         />
@@ -764,11 +764,11 @@ function closeModal2() {
                                                                         galleryFormData.alt_text
                                                                     "
                                                                     />
-                                                                    <!-- <ValidationError
+                                                                     <ValidationError
                                                                 :errors="
                                                                     ValidationErrors.title
                                                                 "
-                                                            /> -->
+                                                            /> 
                                                                 </div>
                                                                 <div class="">
                                                                     <label
@@ -844,7 +844,7 @@ function closeModal2() {
                                                                 $event,
                                                             )
                                                         "
-                                                        >>
+                                                        >
                                                         <div
                                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                         >
