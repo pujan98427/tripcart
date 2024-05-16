@@ -87,22 +87,22 @@
         @php
             $textAlignment = $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left';
             $overlay = $layout_settings[0] && $layout_settings[0]->options->image && $layout_settings[0]->options->image->opacity?$layout_settings[0]->options->image->opacity:'80';
-            $imageWithOverlay = 0.8;
+            $imageOverlay = 0.8;
                 if($textAlignment === 'left'){
-                    $imageWithOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                    $imageOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
                 }
                 else if($textAlignment === 'center'){
-                   $imageWithOverlay =  "rgba(0,0,0,calc($overlay/100))";
+                   $imageOverlay =  "rgba(0,0,0,calc($overlay/100))";
                 }
                 else if($textAlignment === 'right'){
-                    $imageWithOverlay =  "linear-gradient(270deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                    $imageOverlay =  "linear-gradient(270deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
                 }
                 else {
-                    $imageWithOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                    $imageOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
                 }
         @endphp
 
-      <div class="relative " style="background-image: {{ $imageWithOverlay }}">
+      <div class="relative " style="background-color: {{ $layout_settings[0]->value == 'image' ? $imageOverlay : '' }}">
           <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
             <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
             <div class="relative   max-w-[634px]    hero-alignment " style="">
