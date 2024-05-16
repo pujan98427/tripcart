@@ -141,20 +141,6 @@ export const useTripStore = defineStore("useTripStore", () => {
     const pricing = ref([]);
 
     function savePricing() {
-        pricing.value.forEach((price) => {
-            if (price.sellingPrice) {
-                price.sellingPrice = price.sellingPrice.replace(
-                    useAuth.user.currency,
-                    "",
-                );
-            }
-            if (price.crossedPrice) {
-                price.crossedPrice = price.crossedPrice.replace(
-                    useAuth.user.currency,
-                    "",
-                );
-            }
-        });
         return new Promise((resolve, reject) => {
             axios
                 .post(`/api/v1/trip/${oldSlug.value}/prices`, {
