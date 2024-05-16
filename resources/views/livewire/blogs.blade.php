@@ -45,11 +45,14 @@
                         <div>
                             <figure>
                                 @if ($post->featured_image)
+                                <a href="{{ route("posts.show", ["account" => $domain, "slug" => $post->slug]) }}">
                                     <img src="{{ $post->featured_image }}"
                                          class="rounded-t-2xl" alt="" srcset="">
-{{--                                @else--}}
-{{--                                    <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"--}}
-{{--                                         class="rounded-t-2xl" alt="" srcset="">--}}
+                                        </a>
+                                        <div
+                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                        v-else
+                                    ></div>
                                 @endif
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -61,7 +64,7 @@
                                     </span>
                                 </div>
                                 <h2 class="text-xl mt-4 ">
-                                    <a href=""
+                                    <a href="{{ route("posts.show", ["account" => $domain, "slug" => $post->slug]) }}"
                                         class="hover:text-[rgb(var(--primary-color-100))]">
                                         {{ $post->title }}
                                     </a>

@@ -3,6 +3,7 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import layout from "@/layouts/Layout.vue";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -26,12 +27,16 @@ const loading = ref(true);
 const pages = ref<Array<any>>([]);
 const toast = createToaster();
 const router = useRouter();
+const authStore = useAuthStore();
 const emptyMessage = ref({
-    title: "No pages available"
+    title: "No pages available",
 });
+const seoData = ref<Array<any>>([]);
+
 
 onMounted(() => {
     fetchPages();
+    fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
     fetchPages();
@@ -47,7 +52,11 @@ const fetchPages = (): void => {
             // }
             pages.value = response.data;
 
-            if (filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_blog_page.length > 0) {
+            if (
+                filters.value.page != 1 &&
+                response.data.data.length < 1 &&
+                filters.value.search_blog_page.length > 0
+            ) {
                 loading.value = true;
                 filters.value.page = 1;
             } else {
@@ -61,7 +70,10 @@ const fetchPages = (): void => {
         })
         .finally(() => {
             loading.value = false;
-            if (pages.value.data.length < 1 && filters.value.search_blog_page.length > 0) {
+            if (
+                pages.value.data.length < 1 &&
+                filters.value.search_blog_page.length > 0
+            ) {
                 emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
             }
         });
@@ -98,7 +110,7 @@ const confirmDelete = (): void => {
 const deleteSelected = (): void => {
     axios
         .post("/api/v1/delete-selected-blog-pages", {
-            blog_page_slugs: checkedBlogPages.value
+            blog_page_slugs: checkedBlogPages.value,
         })
         .then(() => {
             fetchPages();
@@ -114,7 +126,8 @@ const cancelDelete = (): void => {
 };
 
 const clonePage = (slug): void => {
-    axios.post("/api/v1/blog-page/clone", { slug })
+    axios
+        .post("/api/v1/blog-page/clone", { slug })
         .then(() => {
             fetchPages();
             toast.success("Cloned successfully");
@@ -137,9 +150,7 @@ const checkAllBlogPages = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedBlogPages.value = pages.value.data.map(
-            (page) => page.slug
-        );
+        checkedBlogPages.value = pages.value.data.map((page) => page.slug);
     } else {
         checkedBlogPages.value = [];
     }
@@ -151,14 +162,14 @@ const isAllChecked = computed(() => {
 
 function addBlogPage() {
     router.push({
-        name: "blog-page-create"
+        name: "blog-page-create",
     });
 }
 
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_blog_page: ""
+    search_blog_page: "",
 });
 watch(
     filters,
@@ -166,8 +177,8 @@ watch(
         debounceFn();
     },
     {
-        deep: true
-    }
+        deep: true,
+    },
 );
 
 function paginationData(pagination_param, page_no) {
@@ -185,13 +196,20 @@ function paginationData(pagination_param, page_no) {
             break;
     }
 }
-
+const fetchSeo = (): void => {
+    axios
+        .get("/api/v1/get-seo")
+        .then((response) => {
+            seoData.value = response.data.data;
+        })
+        .catch((error) => {});
+};
 </script>
 <template>
     <layout>
         <Heading />
         <main>
-            <aside-menu/>
+            <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
@@ -202,14 +220,16 @@ function paginationData(pagination_param, page_no) {
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
-                            <SearchField class="max-w-[320px]" v-model="filters.search_blog_page" />
+                            <SearchField
+                                class="max-w-[320px]"
+                                v-model="filters.search_blog_page"
+                            />
 
                             <router-link
                                 :to="{ name: 'blog-page-create' }"
                                 class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                             >
-                                <span class="inline-flex"
-                                      @click="addBlogPage">
+                                <span class="inline-flex" @click="addBlogPage">
                                     <AddSvg />
                                 </span>
                                 Add New Page
@@ -220,67 +240,70 @@ function paginationData(pagination_param, page_no) {
                     <div
                         class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                     >
-                        <EmptyCase v-if="pages.data?.length < 1 && !loading" :title="emptyMessage.title">
+                        <EmptyCase
+                            v-if="pages.data?.length < 1 && !loading"
+                            :title="emptyMessage.title"
+                        >
                         </EmptyCase>
                         <table class="w-full rounded-lg" v-else>
                             <thead class="w-full">
-                            <tr class="rounded-t-2xl bg-base-10">
-                                <th
-                                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                >
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                    >
                                         <span class="inline-flex items-center">
-                                       <input
-                                           class="hidden select-all-checkbox"
-                                           type="checkbox"
-                                           id="checkAllBlogPages"
-                                           :checked="isAllChecked"
-                                           @click="checkAllBlogPages"
-                                           v-model="isAllSelected"
-                                       />
+                                            <input
+                                                class="hidden select-all-checkbox"
+                                                type="checkbox"
+                                                id="checkAllBlogPages"
+                                                :checked="isAllChecked"
+                                                @click="checkAllBlogPages"
+                                                v-model="isAllSelected"
+                                            />
                                             <label
                                                 for="checkAllBlogPages"
                                                 class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                             ></label>
                                         </span>
 
-                                    <span
-                                        class="inline-flex items-center gap-1"
-                                    >Title
+                                        <span
+                                            class="inline-flex items-center gap-1"
+                                            >Title
                                             <span
                                                 class="inline-block transition-all"
                                             >
                                                 <ArrowDownSvg />
                                             </span>
                                         </span>
-                                </th>
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs "
-                                >
-                                    Status
-                                </th>
-                                <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                >
-                                    Date Added
-                                </th>
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
-                                >
-                                    Actions
-                                </th>
-                            </tr>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Status
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Date Added
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
                             </thead>
                             <tbody class="w-full">
-                            <template
-                                v-for="(page, index) in pages.data"
-                                :key="index"
-                            >
-                                <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                <template
+                                    v-for="(page, index) in pages.data"
+                                    :key="index"
                                 >
-                                    <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                     >
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                        >
                                             <span
                                                 class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                             >
@@ -292,7 +315,9 @@ function paginationData(pagination_param, page_no) {
                                                         type="checkbox"
                                                         :id="page.slug"
                                                         :value="page.slug"
-                                                        v-model="checkedBlogPages"
+                                                        v-model="
+                                                            checkedBlogPages
+                                                        "
                                                     />
                                                     <label
                                                         :for="page.slug"
@@ -301,13 +326,13 @@ function paginationData(pagination_param, page_no) {
                                                 </span>
                                             </span>
 
-                                        <span
-                                            class=" inline-block overflow-hidden pl-8"
-                                        >
+                                            <span
+                                                class="inline-block overflow-hidden pl-8"
+                                            >
                                                 <router-link
                                                     :to="{
                                                         name: 'update-blog-page',
-                                                         params: {
+                                                        params: {
                                                             slug: page.slug,
                                                         },
                                                     }"
@@ -316,30 +341,32 @@ function paginationData(pagination_param, page_no) {
                                                     {{ page.title }}
                                                 </router-link>
                                             </span>
-                                    </td>
+                                        </td>
 
-                                    <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                             <span
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
-                                            >Published</span
+                                                >Published</span
                                             >
-                                    </td>
-                                    <td
-                                        class="px-6 py-4  text-sm"
-                                    >
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">
                                             <span class="whitespace-nowrap">
                                                 {{ page.created_at }}
                                             </span>
-                                    </td>
+                                        </td>
 
-                                    <td
-                                        class="px-6 py-4 text-center whitespace-nowrap"
-                                    >
+                                        <td
+                                            class="px-6 py-4 text-center whitespace-nowrap"
+                                        >
                                             <span class="space-x-4">
-                                                <router-link
-                                                    :to="{
-                                                        name: 'blog-page-create',
-                                                    }"
+                                                <a
+                                                    :href="`${
+                                                        authStore.user
+                                                            .agency_domain
+                                                    }/${
+                                                        seoData.page ??
+                                                        ''
+                                                    }/${page.slug}/`"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
                                                     <EyeSvg />
@@ -349,9 +376,9 @@ function paginationData(pagination_param, page_no) {
                                                         <span
                                                             class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                         ></span>
-                                                        Edit
+                                                        Preview
                                                     </span>
-                                                </router-link>
+                                                </a>
                                                 <router-link
                                                     :to="{
                                                         name: 'update-blog-page',
@@ -373,26 +400,28 @@ function paginationData(pagination_param, page_no) {
                                                 </router-link>
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                    @click="clonePage(page.slug)"
+                                                    @click="
+                                                        clonePage(page.slug)
+                                                    "
                                                 >
-                                                        <CopySvg />
+                                                    <CopySvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Duplicate
-                                                        </span>
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Duplicate
+                                                    </span>
                                                 </span>
 
                                                 <span
                                                     class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                     @click="
-                                                            toggleDeleteModal(
-                                                                page.slug,
-                                                            )
-                                                        "
+                                                        toggleDeleteModal(
+                                                            page.slug,
+                                                        )
+                                                    "
                                                 >
                                                     <DeleteSvg />
                                                     <span
@@ -405,9 +434,9 @@ function paginationData(pagination_param, page_no) {
                                                     </span>
                                                 </span>
                                             </span>
-                                    </td>
-                                </tr>
-                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
                             </tbody>
                             <DeleteModal
                                 v-if="showDeleteModal"
@@ -425,15 +454,15 @@ function paginationData(pagination_param, page_no) {
                     </div>
                     <div class="mt-8">
                         <Pagination
-                            v-if="pages.meta && pages.meta.total > filters.perPage"
+                            v-if="
+                                pages.meta && pages.meta.total > filters.perPage
+                            "
                             :meta="pages.meta"
                             :class="'pb-0'"
                             :links="pages.links"
                             @buttonClicked="paginationData"
                         ></Pagination>
                     </div>
-
-
                 </div>
             </section>
         </main>

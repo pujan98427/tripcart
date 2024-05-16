@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import layout from "@/layouts/Layout.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
@@ -30,9 +31,11 @@ const router = useRouter();
 const emptyMessage = ref({
     title: "No posts available"
 });
-
+const authStore = useAuthStore();
+const seoData = ref<Array<any>>([]);
 onMounted(() => {
     fetchPosts();
+    fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
     fetchPosts();
@@ -186,7 +189,14 @@ function paginationData(pagination_param, page_no) {
             break;
     }
 }
-
+const fetchSeo = (): void => {
+    axios
+        .get("/api/v1/get-seo")
+        .then((response) => {
+            seoData.value = response.data.data;
+        })
+        .catch((error) => {});
+};
 </script>
 <template>
     <layout>
@@ -343,10 +353,10 @@ function paginationData(pagination_param, page_no) {
                                         class="px-6 py-4 text-center whitespace-nowrap"
                                     >
                                             <span class="space-x-4">
-                                                <router-link
-                                                    :to="{
-                                                        name: 'post-create',
-                                                    }"
+                                                <a
+                                                :href="`${authStore.user.agency_domain}/${
+                                                    seoData.post_category ?? ''
+                                                }/${post.slug}/`"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
                                                     <EyeSvg />
@@ -358,9 +368,9 @@ function paginationData(pagination_param, page_no) {
                                                         ></span>
                                                         Preview
                                                     </span>
-                                                </router-link>
+                                                </a>
                                                 <router-link
-                                                    :to="{
+                                                :to="{
                                                         name: 'update-post',
                                                         params: {
                                                             slug: post.slug,
