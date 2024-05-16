@@ -243,18 +243,19 @@ const addField = (block_name) => {
             if (block_name == "Features") {
                 block.features.push([
                     {
-                        type: "image_picker",
-                        name: "feature_image",
-                        text: "Feature Image",
-                        value: null,
-                        classes: "my-2",
-                    },
-                    {
                         type: "icon_selector",
                         name: "feature_icon",
                         text: "Icon",
                         value: null,
                         classes: "my-2",
+                    },
+                    {
+                        type: "color_picker",
+                        text :  "Icon Color",
+                        name: "icon_color",
+                        value: '#FFAF4E',
+                        default: "#FFAF4E",
+                        classes: 'py-2',
                     },
                     {
                         type: "text",
