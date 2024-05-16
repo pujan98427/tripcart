@@ -4,12 +4,12 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import ToolTip from "@/components/ToolTip.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watchEffect } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
@@ -20,6 +20,9 @@ import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
+const authStore = useAuthStore();
+
+const domain = authStore.user.domain;
 interface agencyDataInterface {
     subdomain: string;
     has_custom_domain: boolean;
@@ -83,6 +86,13 @@ const testConnection = (): void => {
     }
 };
 
+const siteDomain = ref<string>('');
+watchEffect(() => {
+    if (authStore.user.agency_domain ) {
+        siteDomain.value = `${authStore.user.agency_domain}`;
+    }
+});
+
 function SaveSubDomain() {
     agencyData.value.check_custom_domain =
         !agencyData.value.check_custom_domain;
@@ -129,6 +139,7 @@ function SaveCustomDomain() {
                                     <ToolTip>this is tooltip</ToolTip>
                                 </span>
                             </div>
+                         
                             <div class="flex-1 flex items-center gap-3">
                                 <div
                                     class="relative flex-1 transition-all duration-200 ease-in-out"
@@ -141,14 +152,15 @@ function SaveCustomDomain() {
                                         :disabled="agencyData.has_sub_domain"
                                     />
 
-                                    <button
-                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
+                                    <a
+                                        :href="siteDomain"
+                                        class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
                                     >
                                         Preview
                                         <span>
                                             <ExternalLinkSvg />
                                         </span>
-                                    </button>
+                                    </a>
                                 </div>
                                 <transition
                                     enter-active-class="transition ease-out duration-100"
@@ -393,7 +405,10 @@ function SaveCustomDomain() {
                                         Outage
                                     </div>
                                 </div>
-                                <ButtonOutline class="px-4 py-[7px]" @click="testConnection">
+                                <ButtonOutline
+                                    class="px-4 py-[7px]"
+                                    @click="testConnection"
+                                >
                                     <span>
                                         <svg
                                             width="20"
