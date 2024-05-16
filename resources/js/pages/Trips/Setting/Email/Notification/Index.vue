@@ -138,9 +138,7 @@ const saveNotification = ()=>{
     notificationErrors.value = [];
     axios.post('/api/v1/email/notifications', notification.value)
     .then((response: AxiosResponse) => {
-        console.log(currentEmailIndex.value);
         notification.value = response.data.data;
-        console.log(notification.value);
         if (notificationType.value === "admin") {
             notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1,notification.value);
         } else {
