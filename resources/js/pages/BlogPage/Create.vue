@@ -354,7 +354,10 @@ const updateImageInfo = (): void => {
             validationErrors.value = error.response.data.errors;
         });
 };
+function PageTitle(text){
+    formData.value.title = text;
 
+}
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
@@ -392,13 +395,22 @@ function closeModal2() {
                 <div class="max-w-[1127px] px-8 bg-white ml-auto 2xl:mx-auto">
 
                     <div class="mt-14">
-                        <input
+                        <h2
+                            class="text-48 openInput pageTitle"
+                            placeholder="Add title"
+                            contenteditable="true"
+                            @input="PageTitle($event.target.innerText)"
+                            autofocus
+                        >
+                           {{formData.title}}
+                        </h2>
+                        <!-- <input
                             v-model="formData.title"
                             autofocus
                             class="text-48 openInput postTitle block"
                             placeholder="Add Title"
                             type="text"
-                        />
+                        /> -->
                         <ValidationError
                             :errors="validationErrors.title"
                         />
@@ -936,7 +948,7 @@ function closeModal2() {
 
 </template>
 <style lang="scss" scoped>
-.postTitle:empty:before {
+.pageTitle:empty:before {
     content: "Add title";
     color: #7D89AF;
 }
