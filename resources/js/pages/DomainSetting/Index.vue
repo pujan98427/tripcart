@@ -30,9 +30,9 @@ interface agencyDataInterface {
 
 const agencyData = ref<agencyDataInterface>({
     subdomain: null,
-    has_sub_domain: null,
+    has_sub_domain: false,
     check_custom_domain: null,
-    has_custom_domain: null,
+    has_custom_domain: false,
     custom_domain: null,
 });
 
@@ -59,6 +59,8 @@ const getDomain = (): void => {
         .get("/api/v1/domain")
         .then((response: AxiosResponse) => {
             agencyData.value = response.data.data;
+            agencyData.value.has_sub_domain = true;
+            agencyData.value.check_custom_domain = true;
         })
         .catch((error: AxiosError) => {
             toast.error("Error while accessing domain information");
@@ -127,20 +129,12 @@ function SaveCustomDomain(){
                             </div>
                             <div class="flex-1 flex items-center gap-3">
                                 <div class="relative flex-1 transition-all duration-200 ease-in-out">
-                                    <!-- <Input
-                                        type="text"
-                                        placeholder="subdomain"
-                                        class="w-full"
-                                        disabled
-                                        v-if="agencyData.has_sub_domain"
-                                    /> -->
                                     <Input
                                         type="text"
                                         placeholder="subdomain"
                                         class="w-full"
                                         v-model="agencyData.subdomain"
                                         :disabled="agencyData.has_sub_domain"
-                                        
                                     />
 
                                     <button
@@ -187,7 +181,8 @@ function SaveCustomDomain(){
                                             class="text-alert-green"
                                             @click="
                                                 agencyData.has_sub_domain =
-                                                    !agencyData.has_sub_domain
+                                                    !agencyData.has_sub_domain,
+                                                updateDomain()
                                             "
                                         >
                                             <CheckedCircleSvg />
@@ -321,7 +316,7 @@ function SaveCustomDomain(){
                         </div>
                         <div
                             class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                            v-if="agencyData.has_custom_domain"
+                            v-if="agencyData.custom_domain"
                         >
                             <div
                                 class="basis-[248px] inline-flex items-center gap-1.5"
@@ -380,6 +375,7 @@ function SaveCustomDomain(){
                                     Outage
                                 </div>
                             </div>
+                            <button @click="testConnection">Refresh</button>
                         </div>
                     </div>
                 </div>

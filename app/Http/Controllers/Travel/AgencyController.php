@@ -106,17 +106,16 @@ class AgencyController extends Controller
 
         $this->validate($request, [
             'subdomain' => "required|unique:agencies,domain,{$agency->id}",
-            'has_custom_domain' => 'boolean',
-            'custom_domain' => 'required_if:subdomain,null|nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+            'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
         ]);
 
         $agency->update([
-            'domain' => $request->domain && (!$request->has_custom_domain) ? $request->domain : $agency->domain,
-            'has_custom_domain' => $request->has_custom_domain,
-            'custom_domain' => $request->has_custom_domain ? $request->custom_domain : null
+            'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
+            'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true:false,
+            'custom_domain' => $request->custom_domain ? $request->custom_domain : null
         ]);
 
-        if ($request->has_custom_domain && $request->custom_domain) {
+        if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
             Notification::route('mail', config('mail.admin_email'))
                 ->notify(
                     new CustomDomainRequestMail(
