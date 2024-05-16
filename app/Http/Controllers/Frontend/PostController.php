@@ -44,7 +44,8 @@ class PostController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Posts'],
+            ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
+            ['url' => '#', 'label' => $slug],
         ];
         $post = Post::query()
             ->with(["author:id,first_name,last_name", "postCategories:id,title"])

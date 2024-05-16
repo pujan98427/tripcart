@@ -6,8 +6,6 @@ namespace Database\Seeders;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
-use App\Models\TripExtraService;
-use App\Models\TripFaq;
 use App\Models\TripIncludeExclude;
 use App\Models\TripItinerary;
 use App\Models\TripMap;
@@ -38,7 +36,8 @@ class DatabaseSeeder extends Seeder
             TravelCategorySeeder::class,
             TripMealSeeder::class,
             PaymentGatewaySeeder::class,
-            PaymentGatewayCredentialFieldSeeder::class
+            PaymentGatewayCredentialFieldSeeder::class,
+            SeoSeeder::class
         ]);
     }
 }
