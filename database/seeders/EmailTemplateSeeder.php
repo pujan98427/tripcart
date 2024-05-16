@@ -6,6 +6,7 @@ use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class EmailTemplateSeeder extends Seeder
 {
@@ -107,6 +108,7 @@ class EmailTemplateSeeder extends Seeder
                 'is_default' => true,
             ],
         ];
+        DB::table('email_sequence_emails')->truncate();;
         foreach(User::where('user_type', UserType::TRAVELADMIN->value)->get() as $user) {
             array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
         }

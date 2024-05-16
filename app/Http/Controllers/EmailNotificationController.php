@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TriggerType;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
 use App\Models\EmailSequenceEmail;
@@ -22,5 +23,32 @@ class EmailNotificationController extends Controller
                                             'admin_email_notifications'=>EmailSequenceResource::collection($admin_email_notifications),
                                             'customer_email_notifications'=>EmailSequenceResource::collection($customer_email_notifications),
                                         ], 'Loaded successfully', Response::HTTP_OK);
+    }
+
+    public function store(Request $reqest)
+    {
+        $reqest->validate([
+            'type' => 'required|in:admin,customer',
+            'name' => 'required|string',
+            'subject' => 'required|string',
+            'body' => 'required|string',
+        ]);
+        $email_notification = EmailSequenceEmail::updateOrCreate([
+            'user_id' => auth()->id(),
+            'id'=>$reqest->id,
+        ],[
+            'user_id' => auth()->id(),
+            'type' => $reqest->type=='admin'?'admin':'customer',
+            'name' => $reqest->name,
+            'subject' => $reqest->subject,
+            'body' => $reqest->body,
+            'is_scheduled' => $reqest->is_scheduled?:false,
+            'trigger' => TriggerType::BookingConfirmed->value,
+            'trigger_timing' => $reqest->trigger_timing?:'after',
+            'trigger_duration' => $reqest->trigger_timing?:'1',
+            'trigger_unit' => $reqest->trigger_unit?:'minute',
+            'is_active' => $reqest->is_active?:true,
+        ]);
+        return ApiResponse::successObject($email_notification, 'Email notification created successfully', Response::HTTP_CREATED);
     }
 }

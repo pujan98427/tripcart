@@ -55,13 +55,22 @@ const personalizationData = ref([
     { label: "{Last name}", value: "%trip_name%" },
 ]);
 
-const fetchMailTemplate = (mailType: Object) => {
+const fetchMailTemplate = (mailType: Object, index: number) => {
     notification.value = mailType;
+    currentEmailIndex.value = index;
+    console.log(currentEmailIndex.value);
 };
 
 const fetchMailOwner= (mailOwner: string) => {
     notificationType.value = mailOwner;
 };
+
+interface NotificationError {
+    name?: Array<string>;
+    subject?: Array<string>;
+    body?: Array<string>;
+}
+const notificationErrors = ref<Array<NotificationError>>([]);
 
 const getNotifications = ()=>{
     isLoading.value = true;
@@ -118,10 +127,30 @@ const addNotification = ()=>{
     };
     if (notificationType.value === "admin") {
         notifications.value.admin_email_notifications.push(notification.value);
+        currentEmailIndex.value = (notifications.value.admin_email_notifications.length-1);
     } else {
         notifications.value.customer_email_notifications.push(notification.value);
+        currentEmailIndex.value = (notifications.value.customer_email_notifications.length-1);
     }
 
+};
+const saveNotification = ()=>{
+    notificationErrors.value = [];
+    axios.post('/api/v1/email/notifications', notification.value)
+    .then((response: AxiosResponse) => {
+        console.log(currentEmailIndex.value);
+        notification.value = response.data.data;
+        console.log(notification.value);
+        if (notificationType.value === "admin") {
+            notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1,notification.value);
+        } else {
+            notifications.value.customer_email_notifications.splice(currentEmailIndex.value,1,notification.value);
+        }
+        toast.success("Notification saved successfully");
+    }).catch((error: AxiosError) => {
+        notificationErrors.value = error.response.data.errors;
+        toast.error("Notification save failed");
+    });
 };
 </script>
 <template>
@@ -225,7 +254,11 @@ const addNotification = ()=>{
                         type="url"
                         v-model="notification.name"
                     />
-                    <ValidationError />
+                    <ValidationError
+                        :errors="
+                            notificationErrors.name ?? []
+                        "
+                    />
                 </div>
             </div>
             <!-- field -->
@@ -278,7 +311,9 @@ const addNotification = ()=>{
                             type="text"
                             v-model="notification.subject"
                         />
-                        <ValidationError />
+                        <ValidationError :errors="
+                            notificationErrors.subject ?? []
+                        "/>
                     </div>
                 </div>
             </div>
@@ -301,7 +336,6 @@ const addNotification = ()=>{
                         selectOnTab
                     >
                     </v-select>
-                    <ValidationError />
                 </div>
             </div>
             <!-- field -->
@@ -428,10 +462,15 @@ const addNotification = ()=>{
                         "
                     />
                 </div>
+                <ValidationError
+                    :errors="
+                            notificationErrors.body ?? []
+                        "
+                />
                 <div class="border-b border-base-30 mt-6"></div>
             </div>
             <!-- field -->
-            <Button class="py-2 px-6">Save</Button>
+            <Button class="py-2 px-6" @click="saveNotification">Save</Button>
         </div>
     </div>
 </template>

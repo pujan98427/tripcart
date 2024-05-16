@@ -35,15 +35,15 @@ const ACNavigation = [
     },
     {
         label: "Customers",
-        value: "customers",
+        value: "customer",
         // file: Settings,
     },
 ];
 
 const emits = defineEmits(["mailType", "mailOwner", "addNotification"]);
-const fetchMailTemplate = (mailType: Object) => {
+const fetchMailTemplate = (mailType: Object,index:number) => {
     ActiveMailType.value = mailType.id;
-    return emits("mailType", mailType);
+    return emits("mailType", mailType,index);
 };
 const addNotification = () => {
     return emits("addNotification");
@@ -92,7 +92,7 @@ function emitOwner(mailOwner: string) {
             <button
                 v-for="(mailType, index) in props.admin_notifications"
                 :key="index"
-                @click="fetchMailTemplate(mailType)"
+                @click="fetchMailTemplate(mailType,index)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
                     ActiveMailType == mailType.id || current_notification.id == mailType.id
@@ -124,7 +124,7 @@ function emitOwner(mailOwner: string) {
             <button
                 v-for="(mailType, index) in props.customer_notifications"
                 :key="index"
-                @click="fetchMailTemplate(mailType)"
+                @click="fetchMailTemplate(mailType,index)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
                     ActiveMailType == mailType.id || current_notification.id == mailType.id

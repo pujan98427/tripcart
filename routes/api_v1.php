@@ -221,6 +221,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     Route::prefix('email')->group( function() {
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
+        Route::post('/notifications', [EmailNotificationController::class, 'store']);
     });
 });
 
