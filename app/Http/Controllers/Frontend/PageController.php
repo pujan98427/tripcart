@@ -28,15 +28,6 @@ class PageController extends Controller
         return $this->renderPage($request, $domain, PageType::HOME);
     }
 
-    public function customDomainIndex(Request $request): View|RedirectResponse
-    {
-        $url    = request()->getHttpHost();
-        $agency = Agency::where('custom_domain', "https://$url")->first();
-        $domain = $agency->domain;
-
-        return $this->renderPage($request, $domain, PageType::HOME);
-    }
-
     private function renderPage(Request $request, string $domain, PageType $pageType): View|RedirectResponse
     {
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
@@ -60,19 +51,28 @@ class PageController extends Controller
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents'));
     }
 
+    public function customDomainIndex(Request $request): View|RedirectResponse
+    {
+        $url = request()->getHttpHost();
+        $agency = Agency::where('custom_domain', "https://$url")->first();
+        $domain = $agency->domain;
+
+        return $this->renderPage($request, $domain, PageType::HOME);
+    }
+
     public function blog(Request $request, string $domain): View|RedirectResponse
     {
-        $domain              = $request->route('account');
-        $agency              = Agency::with([
+        $domain = $request->route('account');
+        $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->where('domain', $domain)->first();
-        $navigations         = $agency->navigationMenuProvider();
-        $seo                 = $agency->user->seo;
-        $home_page_url       = $this->useAgencyHomePage('', $agency);
+        $navigations = $agency->navigationMenuProvider();
+        $seo = $agency->user->seo;
+        $home_page_url = $this->useAgencyHomePage('', $agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs         = [
+        $breadcrumbs = [
             [
                 'url'   => $home_page_url,
                 'label' => $seo->homepage_label ?: 'Home',
@@ -82,31 +82,33 @@ class PageController extends Controller
                 'label' => "Blogs",
             ],
         ];
-        $posts               = Post::with(["galleries", "postCategories:id,title"])->get()->map(function ($post) {
-            $post->blocks         = $post->description ? json_decode($post->description, true)["blocks"] : [];
-            $post->featured_image = $post->galleries ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
+        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])->paginate(config('travel-sass.search_per_page'));;
+        $posts = collect($paginated_posts->items())->map(function ($post) {
+            $description = json_decode($post->description, true);
+            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
 
             return $post;
         });
 
-        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts'));
+        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts','paginated_posts' ));
     }
 
     public function customDomainBlog(Request $request): View|RedirectResponse
     {
-        $url                 = request()->getHttpHost();
-        $agency              = Agency::where('custom_domain', "https://$url")->first();
-        $domain              = $agency->domain;
-        $agency              = Agency::with([
+        $url = request()->getHttpHost();
+        $agency = Agency::where('custom_domain', "https://$url")->first();
+        $domain = $agency->domain;
+        $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->where('domain', $domain)->first();
-        $navigations         = $agency->navigationMenuProvider();
-        $seo                 = $agency->user->seo;
-        $home_page_url       = $this->useAgencyHomePage('', $agency);
+        $navigations = $agency->navigationMenuProvider();
+        $seo = $agency->user->seo;
+        $home_page_url = $this->useAgencyHomePage('', $agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs         = [
+        $breadcrumbs = [
             [
                 'url'   => $home_page_url,
                 'label' => $seo->homepage_label ?: 'Home',
@@ -122,21 +124,21 @@ class PageController extends Controller
 
     public function show(string $domain, $slug)
     {
-        $agency              = Agency::where('domain', $domain)->first();
-        $seo                 = $agency->user->seo;
-        $url                 = env('HOSTING_DOMAIN_URL');
-        $site_url            = "https://$domain.$url/$seo->activity";
+        $agency = Agency::where('domain', $domain)->first();
+        $seo = $agency->user->seo;
+        $url = env('HOSTING_DOMAIN_URL');
+        $site_url = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs         = [
+        $breadcrumbs = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Posts'],
         ];
-        $page                = BlogPage::query()
+        $page = BlogPage::query()
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
             ->firstOrFail();
 
-        $page->blocks         = $page->description ? json_decode($page->description, true)["blocks"] : [];
+        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
         $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
 
         return view(

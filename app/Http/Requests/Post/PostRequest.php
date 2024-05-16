@@ -28,7 +28,7 @@ class PostRequest extends FormRequest
             'status'           => ['required', 'boolean'],
             'published'        => ['required', 'boolean'],
             'description'      => ['nullable', 'string'],
-            'post_category_id' => ['required', 'array', 'min:1'],
+            'post_category_id' => ['nullable', 'array'],
             'gallery_id'       => ['nullable'],
             'author_id'        => ['nullable'],
         ];

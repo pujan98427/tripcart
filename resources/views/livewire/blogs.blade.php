@@ -47,9 +47,9 @@
                                 @if ($post->featured_image)
                                     <img src="{{ $post->featured_image }}"
                                          class="rounded-t-2xl" alt="" srcset="">
-                                @else
-                                    <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"
-                                         class="rounded-t-2xl" alt="" srcset="">
+{{--                                @else--}}
+{{--                                    <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"--}}
+{{--                                         class="rounded-t-2xl" alt="" srcset="">--}}
                                 @endif
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -70,12 +70,15 @@
                                     @foreach($post->blocks as $block)
                                         @switch($block['type'])
                                             @case('paragraph')
-                                                <p>{!! Illuminate\Support\Str::limit($block['data']['text'], 22) !!}...</p>
+                                                <p>{!! Illuminate\Support\Str::limit($block['data']['text'], 55) !!}...</p>
                                                 @break
                                             {{-- Add more cases for other block types --}}
                                             @default
                                                 {{-- Do nothing --}}
                                         @endswitch
+                                        @if($block['type'] == 'paragraph')
+                                            @break
+                                        @endif
                                     @endforeach
                                 </p>
                                 <a href="{{ route("posts.show", ["account" => $domain, "slug" => $post->slug]) }}"
@@ -97,10 +100,9 @@
                     @endforeach
                 </div>
 
-                {{-- <div class="mt-8">
-                     add blog pagination here
-                     {{ $blogs->onEachSide(1)->links('livewire.pagination') }}
-                </div> --}}
+                 <div class="mt-8">
+                     {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }}
+                </div>
             </div>
         </div>
 

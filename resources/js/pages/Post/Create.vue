@@ -67,7 +67,7 @@ interface FormDataInterface {
     slug: string;
     status: boolean;
     published: boolean;
-    description: object;
+    description: string;
     gallery_id: string;
     author_id: number;
     post_category_id: [];
@@ -114,7 +114,7 @@ const formData = ref<FormDataInterface>({
     slug: "",
     status: true,
     published: false,
-    description: {},
+    description: "",
     gallery_id: "",
     author_id: null,
     post_category_id: [],

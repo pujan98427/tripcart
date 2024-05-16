@@ -21,7 +21,7 @@ Route::prefix('local/{account}')->group(function () {
     Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+    Route::get('page/{slug}', [PageController::class, 'show'])->name('pages.show');
 
     Route::get('search', Search::class);
 
