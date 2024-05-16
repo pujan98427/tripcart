@@ -230,7 +230,7 @@ const saveNote = (note) => {
                                         :class="
                                             expandDropdown ? 'bg-[#EFF1F5]' : ''
                                         "
-                                        class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-md px-1"
+                                        class="cursor-pointer hover:bg-[#EFF1F5] inline-block rounded-lg px-1"
                                         @click="showDropdown"
                                     >
                                         <HorizontalDotSvg />
@@ -342,7 +342,7 @@ const saveNote = (note) => {
                                             value="Container"
                                         />
                                         <label
-                                            class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                                            class="gap-2 py-2 inline-block rounded-lg cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
                                             for="container-width"
                                         >
                                             Container
@@ -357,7 +357,7 @@ const saveNote = (note) => {
                                             value="full"
                                         />
                                         <label
-                                            class="inline-block gap-2 py-2 rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-4 w-full text-center"
+                                            class="inline-block gap-2 py-2 rounded-lg cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-4 w-full text-center"
                                             for="container-full"
                                         >
                                             Full
@@ -442,7 +442,7 @@ const saveNote = (note) => {
                                         ></Slider>
 
                                         <div
-                                            class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                            class="text-primary-100 openInput inline- items-center text-xs py-1.5 px-1.5 rounded-lg shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                             contenteditable="true"
                                             @input="
                                                 updateAgeRange(

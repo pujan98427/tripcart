@@ -83,11 +83,13 @@ const testConnection = (): void => {
     }
 };
 
-function SaveSubDomain(){
-    agencyData.value.check_custom_domain = !agencyData.value.check_custom_domain
-} 
-function SaveCustomDomain(){
-    agencyData.value.check_custom_domain =!agencyData.value.check_custom_domain
+function SaveSubDomain() {
+    agencyData.value.check_custom_domain =
+        !agencyData.value.check_custom_domain;
+}
+function SaveCustomDomain() {
+    agencyData.value.check_custom_domain =
+        !agencyData.value.check_custom_domain;
     updateDomain();
 }
 </script>
@@ -128,7 +130,9 @@ function SaveCustomDomain(){
                                 </span>
                             </div>
                             <div class="flex-1 flex items-center gap-3">
-                                <div class="relative flex-1 transition-all duration-200 ease-in-out">
+                                <div
+                                    class="relative flex-1 transition-all duration-200 ease-in-out"
+                                >
                                     <Input
                                         type="text"
                                         placeholder="subdomain"
@@ -138,7 +142,7 @@ function SaveCustomDomain(){
                                     />
 
                                     <button
-                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r"
+                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
                                     >
                                         Preview
                                         <span>
@@ -180,18 +184,19 @@ function SaveCustomDomain(){
                                         <button
                                             class="text-alert-green"
                                             @click="
-                                                agencyData.has_sub_domain =
-                                                    !agencyData.has_sub_domain,
-                                                updateDomain()
+                                                (agencyData.has_sub_domain =
+                                                    !agencyData.has_sub_domain),
+                                                    updateDomain()
                                             "
                                         >
                                             <CheckedCircleSvg />
                                         </button>
-                                        <button class="text-alert-red"
-                                        @click="
-                                            agencyData.has_sub_domain =
-                                                !agencyData.has_sub_domain
-                                        "
+                                        <button
+                                            class="text-alert-red"
+                                            @click="
+                                                agencyData.has_sub_domain =
+                                                    !agencyData.has_sub_domain
+                                            "
                                         >
                                             <CancelCircleSvg />
                                         </button>
@@ -225,7 +230,9 @@ function SaveCustomDomain(){
                                         placeholder="Custom domain..."
                                         class="w-full"
                                         v-model="agencyData.custom_domain"
-                                        :disabled="agencyData.check_custom_domain"
+                                        :disabled="
+                                            agencyData.check_custom_domain
+                                        "
                                     />
                                 </div>
 
@@ -243,7 +250,10 @@ function SaveCustomDomain(){
                                 >
                                     <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
-                                        @click=" agencyData.check_custom_domain = !agencyData.check_custom_domain"
+                                        @click="
+                                            agencyData.check_custom_domain =
+                                                !agencyData.check_custom_domain
+                                        "
                                         v-if="agencyData.check_custom_domain"
                                     >
                                         <EditSvg />
@@ -260,16 +270,19 @@ function SaveCustomDomain(){
                                     <div
                                         class="flex items-center gap-2"
                                         v-if="!agencyData.check_custom_domain"
-                                        
                                     >
                                         <button
                                             class="text-alert-green"
-                                            @click=" SaveCustomDomain"
+                                            @click="SaveCustomDomain"
                                         >
                                             <CheckedCircleSvg />
                                         </button>
-                                        <button class="text-alert-red"
-                                            @click=" agencyData.check_custom_domain = !agencyData.check_custom_domain"
+                                        <button
+                                            class="text-alert-red"
+                                            @click="
+                                                agencyData.check_custom_domain =
+                                                    !agencyData.check_custom_domain
+                                            "
                                         >
                                             <CancelCircleSvg />
                                         </button>
@@ -279,7 +292,7 @@ function SaveCustomDomain(){
                         </div>
 
                         <div
-                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-md"
+                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
                         >
                             <div class="space-y-1">
                                 <label
@@ -328,17 +341,60 @@ function SaveCustomDomain(){
                                     Domain Status
                                 </label>
                             </div>
-                            <div
-                                class="flex items-center gap-10 flex-1"
-                                v-if="connectionStatus !== null"
-                            >
+                            <div class="flex items-center gap-4 flex-1">
                                 <!-- if not active class="text-base-50"-->
                                 <div
-                                    class="inline-flex items-center gap-1.5"
-                                    v-if="connectionStatus"
+                                    class="flex items-center gap-10 border-r border-base-30 pr-4"
+                                    v-if="connectionStatus !== null"
                                 >
-                                    <!-- if not active class="text-base-50"-->
-                                    <span class="inline-block text-alert-green">
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-if="connectionStatus"
+                                    >
+                                        <!-- if not active class="text-base-50"-->
+                                        <span
+                                            class="inline-block text-alert-green"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M8.6 14.6L15.65 7.55L14.25 6.15L8.6 11.8L5.75 8.95L4.35 10.35L8.6 14.6ZM10 20C8.61667 20 7.31667 19.7375 6.1 19.2125C4.88333 18.6875 3.825 17.975 2.925 17.075C2.025 16.175 1.3125 15.1167 0.7875 13.9C0.2625 12.6833 0 11.3833 0 10C0 8.61667 0.2625 7.31667 0.7875 6.1C1.3125 4.88333 2.025 3.825 2.925 2.925C3.825 2.025 4.88333 1.3125 6.1 0.7875C7.31667 0.2625 8.61667 0 10 0C11.3833 0 12.6833 0.2625 13.9 0.7875C15.1167 1.3125 16.175 2.025 17.075 2.925C17.975 3.825 18.6875 4.88333 19.2125 6.1C19.7375 7.31667 20 8.61667 20 10C20 11.3833 19.7375 12.6833 19.2125 13.9C18.6875 15.1167 17.975 16.175 17.075 17.075C16.175 17.975 15.1167 18.6875 13.9 19.2125C12.6833 19.7375 11.3833 20 10 20Z"
+                                                    fill="currentcolor"
+                                                />
+                                            </svg>
+                                        </span>
+                                        Pinging
+                                    </div>
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-else
+                                    >
+                                        <span
+                                            class="inline-block text-alert-red"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M10 20C7.34784 20 4.8043 18.9464 2.92893 17.0711C1.05357 15.1957 0 12.6522 0 10C0 7.34784 1.05357 4.8043 2.92893 2.92893C4.8043 1.05357 7.34784 0 10 0C12.6522 0 15.1957 1.05357 17.0711 2.92893C18.9464 4.8043 20 7.34784 20 10C20 12.6522 18.9464 15.1957 17.0711 17.0711C15.1957 18.9464 12.6522 20 10 20ZM15 9H5V11H15V9Z"
+                                                    fill="currentcolor"
+                                                />
+                                            </svg>
+                                        </span>
+                                        Outage
+                                    </div>
+                                </div>
+                                <ButtonOutline class="px-4 py-[7px]" @click="testConnection">
+                                    <span>
                                         <svg
                                             width="20"
                                             height="20"
@@ -347,35 +403,17 @@ function SaveCustomDomain(){
                                             xmlns="http://www.w3.org/2000/svg"
                                         >
                                             <path
-                                                d="M8.6 14.6L15.65 7.55L14.25 6.15L8.6 11.8L5.75 8.95L4.35 10.35L8.6 14.6ZM10 20C8.61667 20 7.31667 19.7375 6.1 19.2125C4.88333 18.6875 3.825 17.975 2.925 17.075C2.025 16.175 1.3125 15.1167 0.7875 13.9C0.2625 12.6833 0 11.3833 0 10C0 8.61667 0.2625 7.31667 0.7875 6.1C1.3125 4.88333 2.025 3.825 2.925 2.925C3.825 2.025 4.88333 1.3125 6.1 0.7875C7.31667 0.2625 8.61667 0 10 0C11.3833 0 12.6833 0.2625 13.9 0.7875C15.1167 1.3125 16.175 2.025 17.075 2.925C17.975 3.825 18.6875 4.88333 19.2125 6.1C19.7375 7.31667 20 8.61667 20 10C20 11.3833 19.7375 12.6833 19.2125 13.9C18.6875 15.1167 17.975 16.175 17.075 17.075C16.175 17.975 15.1167 18.6875 13.9 19.2125C12.6833 19.7375 11.3833 20 10 20Z"
-                                                fill="currentcolor"
+                                                d="M1.6665 8.33333C1.6665 8.33333 3.33732 6.05685 4.6947 4.69854C6.05208 3.34022 7.92784 2.5 9.99984 2.5C14.142 2.5 17.4998 5.85786 17.4998 10C17.4998 14.1421 14.142 17.5 9.99984 17.5C6.58059 17.5 3.69576 15.2119 2.79298 12.0833M1.6665 8.33333V3.33333M1.6665 8.33333H6.6665"
+                                                stroke="currentcolor"
+                                                stroke-width="1.67"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
                                             />
                                         </svg>
                                     </span>
-                                    Pinging
-                                </div>
-                                <div
-                                    class="inline-flex items-center gap-1.5"
-                                    v-else
+                                    Refresh</ButtonOutline
                                 >
-                                    <span class="inline-block text-alert-red">
-                                        <svg
-                                            width="20"
-                                            height="20"
-                                            viewBox="0 0 20 20"
-                                            fill="none"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                        >
-                                            <path
-                                                d="M10 20C7.34784 20 4.8043 18.9464 2.92893 17.0711C1.05357 15.1957 0 12.6522 0 10C0 7.34784 1.05357 4.8043 2.92893 2.92893C4.8043 1.05357 7.34784 0 10 0C12.6522 0 15.1957 1.05357 17.0711 2.92893C18.9464 4.8043 20 7.34784 20 10C20 12.6522 18.9464 15.1957 17.0711 17.0711C15.1957 18.9464 12.6522 20 10 20ZM15 9H5V11H15V9Z"
-                                                fill="currentcolor"
-                                            />
-                                        </svg>
-                                    </span>
-                                    Outage
-                                </div>
                             </div>
-                            <button @click="testConnection">Refresh</button>
                         </div>
                     </div>
                 </div>

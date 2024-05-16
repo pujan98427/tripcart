@@ -345,7 +345,7 @@ const dropImagesGallery = ($event)=>{
                                         ? ' pointer-events-none'
                                         : ''
                                 "
-                                class="w-full min-h-[100px] border border-base-30 text-sm rounded shadow-1 py-2.5 px-4"
+                                class="w-full min-h-[100px] border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
                                 placeholder="Map Iframe goes here..."
                             />
                         </div>
@@ -406,7 +406,7 @@ const dropImagesGallery = ($event)=>{
                                     class="w-[82px] h-[58px] group mx-auto relative"
                                 >
                                     <img
-                                        class="rounded-md w-full h-full object-cover"
+                                        class="rounded-lg w-full h-full object-cover"
                                         :src="map.selectedImage.path"
                                     />
                                     <button
@@ -678,7 +678,7 @@ const dropImagesGallery = ($event)=>{
                                                 >
 
                                                 <textarea
-                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                    class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                     v-model="
                                                         galleryFormData.caption
                                                     "

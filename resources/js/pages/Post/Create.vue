@@ -439,7 +439,7 @@ function closeModal2() {
 <!--                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"-->
 <!--                                        :contenteditable="true">slug</span>-->
                                     <input
-                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
+                                        class="border border-base-30 shadow-1 py-2 rounded-lg px-4 min-w-[212px] inline-block"
                                         :contenteditable="true"
                                         v-model="formData.slug"
                                         type="text"
@@ -758,7 +758,7 @@ function closeModal2() {
                                                                     >
 
                                                                     <textarea
-                                                                        class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                                        class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                                         v-model="
                                                                         galleryFormData.caption
                                                                     "

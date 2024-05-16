@@ -207,7 +207,7 @@ function paginationData(pagination_param, page_no) {
 
                             <router-link
                                 :to="{ name: 'post-create' }"
-                                class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                                class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                             >
                                 <span class="inline-flex"
                                       @click="addPost">
@@ -246,7 +246,7 @@ function paginationData(pagination_param, page_no) {
                                        />
                                             <label
                                                 for="checkAllPosts"
-                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                             ></label>
                                         </span>
 
@@ -303,7 +303,7 @@ function paginationData(pagination_param, page_no) {
                                                     />
                                                     <label
                                                         :for="post.slug"
-                                                        class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                        class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
                                             </span>

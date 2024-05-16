@@ -118,14 +118,14 @@ const goBack = (): void => {
                     </div>
                 </div>
                 <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded py-3 px-6"
+                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
                     v-if="showTripUrl"
                 >
                     <p class="inline-flex items-center">
                         post updated.
                         <a
                             :href="useTrip.generalTrip.tripLink"
-                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
                             >View post</a
                         >

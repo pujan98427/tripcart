@@ -352,11 +352,11 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-base-20 rounded-e-md;
+        @apply bg-base-20 rounded-e-lg;
     }
 
     &::-webkit-scrollbar-thumb {
-        @apply bg-dark rounded-e-md;
+        @apply bg-dark rounded-e-lg;
     }
 }
 
@@ -366,11 +366,11 @@ button[disabled] {
     }
 
     &::-webkit-scrollbar-track {
-        @apply bg-base-20 rounded-e-md;
+        @apply bg-base-20 rounded-e-full;
     }
 
     &::-webkit-scrollbar-thumb {
-        @apply bg-dark rounded-e-md;
+        @apply bg-dark rounded-e-full;
     }
 }
 

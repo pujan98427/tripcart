@@ -556,11 +556,11 @@ function closeFeaturedImageModal() {
                                         <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                             >
                                                 <img
                                                     :src="selectedImage.path"
-                                                    class="rounded-md w-full h-full object-cover"
+                                                    class="rounded-lg w-full h-full object-cover"
                                                 />
                                             </div>
                                             <div
@@ -923,7 +923,7 @@ function closeFeaturedImageModal() {
                                                                 >
 
                                                                 <textarea
-                                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                                    class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                                     v-model="
                                                                         galleryFormData.caption
                                                                     "

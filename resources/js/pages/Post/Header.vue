@@ -122,7 +122,7 @@ const fetchParentData = () => {
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"
-                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded-lg inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
             >
                 <span>
                     <RankSvg />
@@ -198,11 +198,11 @@ const fetchParentData = () => {
                                 <div class="mt-2" v-if="props.selectedImage">
                                     <div
                                         v-if="props.selectedImage"
-                                        class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                        class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                     >
                                         <img
                                             :src="props.selectedImage.path"
-                                            class="rounded-md w-full h-full object-cover"
+                                            class="rounded-lg w-full h-full object-cover"
                                         />
                                     </div>
                                     <div
@@ -216,7 +216,7 @@ const fetchParentData = () => {
                                         </Button>
 
                                         <button
-                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
                                             type="button"
                                             @click="removeImageFromGallery(props.selectedImage.id)"
                                         >

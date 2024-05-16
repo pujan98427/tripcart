@@ -96,7 +96,7 @@ function closeModal() {
                                 />
                                 <label
                                     for="checkAllEmailslog"
-                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                    class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                 ></label>
                             </span>
 
@@ -150,7 +150,7 @@ function closeModal() {
                                         />
                                         <label
                                             for="email-log"
-                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                         ></label>
                                     </span>
                                 </span>

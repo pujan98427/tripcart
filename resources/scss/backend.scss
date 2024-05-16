@@ -98,7 +98,7 @@ p {
 }
 
 code {
-    @apply bg-[#24292e] px-2 py-1 rounded-md text-[#E1E4E8];
+    @apply bg-[#24292e] px-2 py-1 rounded-lg text-[#E1E4E8];
 }
 
 .drop-shadow-9 {
@@ -196,12 +196,12 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     --vs-dropdown-option--active-bg: #2A85FF;
     --vs-border-color: #DCDFEA;
     --vs-search-input-placeholder-color: #B9C0D4;
-    --vs-border-radius: 4px;
+    --vs-border-radius: 8px;
 }
 
 .vs--open .vs__dropdown-toggle {
     border-bottom-color: #DCDFEA !important;
-    --vs-border-radius: 4px;
+    --vs-border-radius: 8px;
     border-bottom-left-radius: var(--vs-border-radius) !important;
     border-bottom-right-radius: var(--vs-border-radius) !important;
     border-radius: var(--vs-border-radius) !important;
@@ -244,7 +244,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .vs__selected {
-    --vs-border-radius: 4px;
+    --vs-border-radius: 8px;
     --vs-selected-bg: #EFF1F5;
     --vs-selected-color: #111322;
     border: 0 !important;
@@ -285,7 +285,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .vs__dropdown-menu {
     --vs-dropdown-option--active-bg: #2A85FF;
     --vs-border-color: #EAECF0;
-    --vs-border-radius: 4px;
+    --vs-border-radius: 8px;
     border: 1px solid var(--vs-border-color);
     top: calc(100% + 3px) !important;
     border-radius: var(--vs-border-radius) !important;

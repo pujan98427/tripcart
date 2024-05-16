@@ -813,7 +813,7 @@ const dropImagesGallery = ($event) => {
                                 @input="
                                     updateAgeRange($event.target.textContent, 0)
                                 "
-                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded-lg shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[0] }}
                             </div>
@@ -829,7 +829,7 @@ const dropImagesGallery = ($event) => {
                                     updateAgeRange($event.target.textContent, 1)
                                 "
                                 v-numericOnly
-                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded-lg shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[1] }}
                             </div>
@@ -866,7 +866,7 @@ const dropImagesGallery = ($event) => {
                                         ? 'px-3 py-[11px]'
                                         : 'px-1 py-[3px] '
                                 "
-                                class="w-full border border-base-30 destinationInput rounded text-left customFocus pr-6"
+                                class="w-full border border-base-30 destinationInput rounded-lg text-left customFocus pr-6"
                                 type="button"
                                 @click="toggleDropdown($event)"
                             >
@@ -881,7 +881,7 @@ const dropImagesGallery = ($event) => {
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded-lg group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
@@ -909,7 +909,7 @@ const dropImagesGallery = ($event) => {
                             >
                                 <div
                                     v-if="showDropdown"
-                                    class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-md z-[9999]"
+                                    class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-lg z-[9999]"
                                 >
                                     <div
                                         v-for="destination in savedDestinations"
@@ -922,7 +922,7 @@ const dropImagesGallery = ($event) => {
                                                     ? 'border-b border-base-20'
                                                     : ''
                                             "
-                                            class="flex items-center p-4 hover:bg-gray-50 rounded-t-md"
+                                            class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg"
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -955,7 +955,7 @@ const dropImagesGallery = ($event) => {
                                                 destination.child_destinations
                                                     .length > 0
                                             "
-                                            class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 rounded-md"
+                                            class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 -lg"
                                         >
                                             <span class="flex items-center">
                                                 <input
@@ -1156,7 +1156,7 @@ const dropImagesGallery = ($event) => {
                             >
                                 <img
                                     :src="selectedImage.path"
-                                    class="rounded-md w-full h-full object-cover"
+                                    class="rounded-lg w-full h-full object-cover"
                                 />
                                 <button
                                     class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
@@ -1614,7 +1614,7 @@ const dropImagesGallery = ($event) => {
                                                 >
 
                                                 <textarea
-                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                    class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                                     v-model="
                                                         galleryFormData.caption
                                                     "

@@ -644,7 +644,7 @@ function removeImage(block) {
                                             ></Slider>
 
                                             <div
-                                                class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
+                                                class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded-lg shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
                                                 contenteditable="true"
                                                 v-numeric-only
                                                 @input="
@@ -673,7 +673,7 @@ function removeImage(block) {
                                     </span>
                                     <div class="mt-2">
                                         <textarea
-                                            class="w-full border text-sm placeholder:text-base-40 border-base-30 rounded small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
+                                            class="w-full border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
                                             v-autoResize
                                             cols="50"
                                             placeholder="<iframe></iframe>"
@@ -704,7 +704,7 @@ function removeImage(block) {
                                 </label>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Enter text here"
@@ -858,7 +858,7 @@ function removeImage(block) {
                                         :step="3"
                                     ></Slider>
                                     <div
-                                        class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                                        class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                                         contenteditable="true"
                                         v-numericOnly
                                         @input="
@@ -893,7 +893,7 @@ function removeImage(block) {
                                                 feature, featureindex
                                             ) in block.features"
                                             :key="featureindex"
-                                            class="border border-base-20 rounded-md transition-all ease-in-out"
+                                            class="border border-base-20 rounded-lg transition-all ease-in-out"
                                         >
                                             <div class="relative">
                                                 <div
@@ -1046,7 +1046,7 @@ function removeImage(block) {
                                                                                     .value
                                                                                     .path
                                                                             "
-                                                                            class="rounded-md w-full h-full object-cover"
+                                                                            class="rounded-lg w-full h-full object-cover"
                                                                         />
                                                                         <button
                                                                             class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
@@ -1194,7 +1194,7 @@ function removeImage(block) {
                                                                     }}</label
                                                                 >
                                                                 <textarea
-                                                                    class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4"
+                                                                    class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4"
                                                                     v-model="
                                                                         field.value
                                                                     "
@@ -1233,7 +1233,7 @@ function removeImage(block) {
                                 </label>
                                 <fieldset class="mt-1.5">
                                     <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
                                         v-model="block.value"
                                         cols="50"
                                         placeholder="Enter css here"
@@ -1320,7 +1320,7 @@ function removeImage(block) {
                                             class="flex-1"
                                         ></Slider>
                                         <div
-                                            class="text-primary-100 openInput inline-flex items-center text-xs py-1.5 px-1.5 min-w-[40px] rounded shadow-1 border border-primary-100 whitespace-nowrap"
+                                            class="text-primary-100 openInput inline-flex items-center text-xs py-1.5 px-1.5 min-w-[40px] rounded-lg shadow-1 border border-primary-100 whitespace-nowrap"
                                             contenteditable="true"
                                             @input="
                                                 updateAgeRange(

@@ -970,7 +970,7 @@ function priceChange(
                                                                     :for="
                                                                         week.value
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                    class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label

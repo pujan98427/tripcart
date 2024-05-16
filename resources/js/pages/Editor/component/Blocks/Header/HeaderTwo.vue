@@ -144,7 +144,7 @@ const getNavigationLists = () => {
                 <nav aria-label="Global" class=" ">
                     <div class="flex lg:hidden">
                         <button
-                            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
+                            class="-m-2.5 inline-flex items-center justify-center rounded-lg p-2.5 text-base-100"
                             type="button"
                         >
                             <span class="sr-only">Open main menu</span>

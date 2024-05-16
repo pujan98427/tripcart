@@ -138,7 +138,7 @@ function closeModal() {
                             <div class=" flex  items-center py-4">
                                 <div class="flex gap-4 flex-1">
                                     <figure>
-                                        <img :src="`/images/${paymentGateway.name}.png`" alt="" class="rounded-8" />
+                                        <img :src="`/images/${paymentGateway.name}.png`" alt="" class="rounded-lg" />
                                     </figure>
                                     <div class="">
                                         <h3 class="text-base-100 text-lg ">
@@ -213,7 +213,7 @@ function closeModal() {
                             </label>
                         </div>
                         <div class="mt-4 ">
-                            <textarea v-model="formData.message" class="w-full border border-base-30 text-sm rounded shadow-1 py-2.5 px-4 min-h-[115px]"
+                            <textarea v-model="formData.message" class="w-full border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4 min-h-[115px]"
                                       placeholder="Enter Message"/>
                             <ValidationError :errors="validationErrors.message" />
                         </div>
