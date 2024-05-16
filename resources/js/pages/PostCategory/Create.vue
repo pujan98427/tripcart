@@ -9,7 +9,7 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -374,7 +374,7 @@ function closeFeaturedImageModal(){
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
                                     </div>
 

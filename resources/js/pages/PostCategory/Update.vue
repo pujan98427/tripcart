@@ -21,7 +21,7 @@ import { onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
@@ -445,7 +445,7 @@ function closeFeaturedImageModal() {
                                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
                                     </div>
                                     <div>

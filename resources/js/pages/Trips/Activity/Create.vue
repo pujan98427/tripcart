@@ -13,7 +13,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
@@ -466,7 +466,7 @@ function closeFeaturedImageModal(){
                                         class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                         target="_blank"
                                     >
-                                        <LinkSvg />
+                                        <PreviewSvg />
                                     </a>
                                 </div>
                                 <ValidationError

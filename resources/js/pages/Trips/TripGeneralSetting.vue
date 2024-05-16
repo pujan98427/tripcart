@@ -16,7 +16,7 @@ import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import Slider from "@vueform/slider";
@@ -740,7 +740,7 @@ const dropImagesGallery = ($event) => {
                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                             target="_blank"
                         >
-                            <LinkSvg />
+                            <PreviewSvg />
                         </a>
                     </div>
                     <ValidationError :errors="validationErrors.slug" />

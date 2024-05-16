@@ -14,7 +14,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore.js";
 import { debounce } from "lodash";
@@ -258,7 +258,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError
@@ -318,7 +318,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError
@@ -370,7 +370,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError
@@ -424,7 +424,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError
@@ -478,7 +478,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError
@@ -533,7 +533,7 @@ const finalUrl = computed<string>(() => {
                                             }/`"
                                             target="_blank"
                                         >
-                                            <LinkSvg />
+                                            <PreviewSvg />
                                         </a>
 
                                         <ValidationError

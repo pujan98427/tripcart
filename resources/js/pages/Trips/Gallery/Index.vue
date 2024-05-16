@@ -30,7 +30,7 @@ import GridSvg from "@/svgs/GridSvg.vue";
 import ListSvg from "@/svgs/ListSvg.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import LinkSvg from "@/svgs/LinkSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useDebounceFn } from "@vueuse/core";
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
@@ -571,7 +571,7 @@ const dropImagesGallery = ($event)=>{
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                         target="_blank"
                                                     >
-                                                        <LinkSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
