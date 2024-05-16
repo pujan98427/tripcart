@@ -101,7 +101,8 @@
                 </div>
 
                  <div class="mt-8">
-                     {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }}
+{{--                     {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }}--}}
+                     {{ $paginated_posts->onEachSide(1)->links() }}
                 </div>
             </div>
         </div>

@@ -138,9 +138,12 @@ class PageController extends Controller
             ->whereSlug($slug)
             ->firstOrFail();
 
-        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
-        $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
+//        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
+//        $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
 
+        $description = json_decode($page->description, true);
+        $page->blocks = is_array($description) ? $description["blocks"] : [];
+        $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
         return view(
             'frontend.pages.show',
             [
