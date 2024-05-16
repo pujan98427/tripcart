@@ -38,6 +38,7 @@ interface DiscountInterface {
 }
 
 interface PricingInterface {
+    name: string,
     for: string;
     sellingPrice?: number;
     sellingType: "per_person" | "per_group";
@@ -93,6 +94,7 @@ const getCurrencies = () => {
 function populatePriceAndDiscount(): void {
     useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
+            name: category.name,
             for: category.slug,
             sellingPrice: null,
             sellingType: "per_person",
@@ -110,6 +112,31 @@ function fetchPriceCategory(): void {
         .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
+            
+            // removing the index of pricing categories which are not active
+            pricing.value = pricing.value.filter(obj => Object.keys(obj).length > 0);
+
+            // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
+
+            let pricingSlugs = [];
+            pricing.value.forEach((price) => {
+                pricingSlugs.push(price.for);
+            });
+                useTrip.priceCategories.map((category) => {
+                        if(!pricingSlugs.includes(category.slug)){
+                            pricing.value.push({
+                                name: category.name,
+                                for: category.slug,
+                                sellingPrice: null,
+                                sellingType: "per_person",
+                                crossedPrice: null,
+                                minPax: 1,
+                                maxPax: null,
+                                groupDiscountEnabled: false,
+                                discounts: [],
+                        });
+                    }
+                });
             if (pricing.value.length < 1) {
                 populatePriceAndDiscount();
             }
@@ -287,7 +314,7 @@ function errorMessage(
                             class="border-b border-base-20 my-4"
                             v-if="index !== 0"
                         ></div>
-                        <h2>{{ useTrip.priceCategories[index].name }}</h2>
+                        <h2>{{ price.name }}</h2>
                         <div class="mt-6 space-y-6">
                             <div>
                                 <div

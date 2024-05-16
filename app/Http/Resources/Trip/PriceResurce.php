@@ -16,20 +16,26 @@ class PriceResurce extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
-            'for' => $this->provisionPriceCategory(),
-            'sellingPrice' => $this->selling_price ?? null,
-            'sellingType' => $this->selling_type,
-            'crossedPrice' => $this->crossed_price,
-            'minPax' => $this->min_pax,
-            'maxPax' => $this->max_pax,
-            'groupDiscountEnabled' => $this->has_group_discount === 1,
-            'discounts' => GroupDiscountResource::collection($this->groupDiscounts)
-        ];
+    // To get only active price categories data
+        if($this->provisionPriceCategory()->status){
+            return [
+                'name' => $this->provisionPriceCategory()->label,
+                'for' => $this->provisionPriceCategory()->slug,
+                'sellingPrice' => $this->selling_price ?? null,
+                'sellingType' => $this->selling_type,
+                'crossedPrice' => $this->crossed_price,
+                'minPax' => $this->min_pax,
+                'maxPax' => $this->max_pax,
+                'groupDiscountEnabled' => $this->has_group_discount === 1,
+                'discounts' => GroupDiscountResource::collection($this->groupDiscounts)
+            ];
+        }else{
+            return [];
+        }
     }
 
-    private function provisionPriceCategory(): string
+    private function provisionPriceCategory(): object
     {
-        return (TripPriceCategory::where('id', $this->trip_price_category_id)->first('slug'))->slug;
+        return (TripPriceCategory::where('id', $this->trip_price_category_id)->where('user_id', auth()->id())->first(['label', 'slug', 'status']));
     }
 }
