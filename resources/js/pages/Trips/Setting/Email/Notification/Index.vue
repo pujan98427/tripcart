@@ -5,6 +5,7 @@ import AsideNotification from "./AsideNotification.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Input from "@/components/Input.vue";
 import VSelect from "vue-select";
+import TableLoader from "@/components/TableLoader.vue";
 import "vue-select/dist/vue-select.css";
 import Editor from "@/components/Editor.vue";
 import Button from "@/components/Button.vue";
@@ -21,6 +22,7 @@ import "@vueup/vue-quill/dist/vue-quill.snow.css";
 
 const toast = createToaster();
 
+const isLoading = ref(true);
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
 const notifications = ref<Array<any>>([]);
@@ -52,19 +54,26 @@ const personalizationData = ref([
     { label: "{First name}", value: "%trip_name%" },
     { label: "{Last name}", value: "%trip_name%" },
 ]);
-function fetchMailTemplate(mailType: Object) {
+
+const fetchMailTemplate = (mailType: Object) => {
     notification.value = mailType;
-}
-function fetchMailOwner(mailOwner: string) {
+};
+
+const fetchMailOwner= (mailOwner: string) => {
     notificationType.value = mailOwner;
-}
+};
+
 const getNotifications = ()=>{
+    isLoading.value = true;
     axios.get('/api/v1/email/notifications')
     .then((response: AxiosResponse) => {
         notifications.value = response.data.data;
+        notification.value = notifications.value.admin_email_notifications[0];
     }).catch((error: AxiosError) => {
         toast.error("Notification fetch failed");
-    })
+    }).finally(() => {
+        isLoading.value = false;
+    });
 };
 onMounted(() => {
     getNotifications();
@@ -73,7 +82,7 @@ onMounted(() => {
 const { copy, copied } = useClipboard();
 const { copy: copyForBody, copied: copiedForBody } = useClipboard();
 
-function addSmartTag(text_to_add) {
+const addSmartTag = (text_to_add) => {
     let input = document.getElementById("notification_subject");
     let start_position = input.selectionStart;
     let end_position = input.selectionEnd;
@@ -82,13 +91,14 @@ function addSmartTag(text_to_add) {
         start_position
     )}${text_to_add}${input.value.substring(end_position, input.value.length)}`;
     input.focus();
-}
-function addSmartTagQuill(text_to_add) {
+};
+
+const addSmartTagQuill = (text_to_add) => {
     let div = document.getElementById("editorquill");
     let quill_instance = Quill.find(div);
     var caret = quill_instance.getSelection(true);
     quill_instance.insertText(caret, text_to_add);
-}
+};
 
 const addNotification = ()=>{
     notification.value = {
@@ -96,7 +106,7 @@ const addNotification = ()=>{
         type: notificationType.value,
         name: "",
         subject: "",
-        body: "",
+        body: "<p></p>",
         is_scheduled: false,
         trigger: "",
         trigger_timing: "",
@@ -115,12 +125,16 @@ const addNotification = ()=>{
 };
 </script>
 <template>
-    <div class="flex gap-5 mt-6">
+    <div class="mt-8" v-if="isLoading">
+        <TableLoader />
+    </div>
+    <div class="flex gap-5 mt-6" v-else>
         <div class="bg-primary-10 max-w-[237px] rounded-t-lg w-full space-y-4 p-4">
             <AsideNotification
                 @mailType="fetchMailTemplate"
                 @mailOwner="fetchMailOwner"
                 @addNotification="addNotification"
+                :current_notification="notification"
                 :admin_notifications="notifications.admin_email_notifications"
                 :customer_notifications="notifications.customer_email_notifications"
             />

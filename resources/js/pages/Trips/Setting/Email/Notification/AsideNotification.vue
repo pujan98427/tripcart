@@ -22,8 +22,9 @@ interface PropsInterface {
 }
 
 const props = defineProps({
-    admin_notifications:<PropsInterface>{},
-    customer_notifications:<PropsInterface>{},
+    admin_notifications:Array<PropsInterface>(),
+    customer_notifications:Array<PropsInterface>(),
+    current_notification:<PropsInterface>{},
 });
 // Define the tab navigation options
 const ACNavigation = [
@@ -94,7 +95,7 @@ function emitOwner(mailOwner: string) {
                 @click="fetchMailTemplate(mailType)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
-                    ActiveMailType == mailType.id
+                    ActiveMailType == mailType.id || current_notification.id == mailType.id
                         ? 'bg-primary-20'
                         : 'bg-white'
                 "
@@ -126,7 +127,7 @@ function emitOwner(mailOwner: string) {
                 @click="fetchMailTemplate(mailType)"
                 class="w-[calc(100%_+_16px)] flex items-center justify-between rounded-l-md text-left relative text-sm hover:bg-primary-20 px-4 py-3"
                 :class="
-                    ActiveMailType == mailType.id
+                    ActiveMailType == mailType.id || current_notification.id == mailType.id
                         ? 'bg-primary-20'
                         : 'bg-white'
                 "
