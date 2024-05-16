@@ -137,11 +137,9 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             const formData = {
                 "user_block_layouts": this.userBlockLayouts
             };
-
             axios
                 .post(`/api/v1/user-page-blocks/${this.selectedPageId}`, {...formData})
                 .then((response) => {
-                    this.userBlockLayouts = response.data.data;
                     toast.success("Page saved successfully");
                 })
                 .catch((error) => {

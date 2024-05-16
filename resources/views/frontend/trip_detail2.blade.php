@@ -57,9 +57,11 @@
 
     <div>
         <div class="container-1320 mx-auto">
-            @if ($breadcrumb_settings['enabled'])
-                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-            @endif
+            <div class="mt-6">
+                @if ($breadcrumb_settings['enabled'])
+                    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @endif
+            </div>
             <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
                 <div class="flex-1">
                     <h1 class="text-6xl">{{ $tripTitle }}</h1>
@@ -94,7 +96,7 @@
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($itineraries && count($itineraries))
-                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Trip Itinerary'" :itineraries="$itineraries" />
+                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'" :itineraries="$itineraries" />
                         @endif
                     </section>
 

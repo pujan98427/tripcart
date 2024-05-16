@@ -69,7 +69,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted,reactive } from "vue";
+import { ref, onMounted, reactive } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -159,7 +159,7 @@ function closeModal() {
                         v-if="toggleCustomizer"
                         class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                     >
-                        <EditorAside/>
+                        <EditorAside />
                     </div>
                 </transition>
                 <div
@@ -203,28 +203,28 @@ function closeModal() {
                             class="relative outline-option-wrapper scroll-mt-28"
                             :id="`userBlockLayout-${index}`"
                         >
-                            <editor-selection
-                                v-if="userBlockLayout.block_type !== 'footer'"
-                                :block-layout-count="
-                                    userBlockLayout.block_layout_count
-                                "
-                                :index="index"
-                                :user-block-id="userBlockLayout.id"
-                                :user-block-type="userBlockLayout.block_type"
-                                @handle-customizer-for-block-layout="
-                                    handleCustomizerForBlockLayout
-                                "
-                            >
-                                {{ userBlockLayout.name }}
-                            </editor-selection>
-                            <transition
-                                enter-active-class="transition-opacity duration-1000 absolute top-0"
-                                enter-from-class="opacity-0"
-                                enter-to-class="opacity-100"
-                                leave-active-class="transition-opacity duration-100 "
-                                leave-from-class="opacity-100"
-                                leave-to-class="opacity-0 "
-                            >
+                            <transition name="slide-up" appear>
+                                <editor-selection
+                                    v-if="
+                                        userBlockLayout.block_type !== 'footer'
+                                    "
+                                    :block-layout-count="
+                                        userBlockLayout.block_layout_count
+                                    "
+                                    :index="index"
+                                    :user-block-id="userBlockLayout.id"
+                                    :user-block-type="
+                                        userBlockLayout.block_type
+                                    "
+                                    @handle-customizer-for-block-layout="
+                                        handleCustomizerForBlockLayout
+                                    "
+                                >
+                                    {{ userBlockLayout.name }}
+                                </editor-selection>
+                            </transition>
+
+                            <transition name="slide-up" appear>
                                 <component
                                     :is="
                                         getBlockComponent(
@@ -322,7 +322,7 @@ function closeModal() {
                     class=""
                     v-if="galleryDirective.selectedOption === 'library'"
                 >
-                    <template >
+                    <template>
                         <div class="flex gap-6">
                             <div class="flex-1">
                                 <ul class="flex flex-wrap gap-4">
@@ -337,22 +337,15 @@ function closeModal() {
                                                 : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'
                                         "
                                     >
-                                        <div
-                                            class="relative rounded-lg"
-                                           
-                                        >
+                                        <div class="relative rounded-lg">
                                             <div
                                                 class="absolute top-0 right-0 left-0 bottom-0 z-10"
                                             >
-                                              
                                                 <input
-                                                  
                                                     :id="image.id"
-                                                   
                                                     :value="image"
                                                     class="hidden peer"
                                                     type="checkbox"
-                                                   
                                                 />
                                                 <label
                                                     :for="image.id"
@@ -370,7 +363,6 @@ function closeModal() {
                                                     >
                                                         <img
                                                             :src="image.path"
-                                                           
                                                             class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
                                                         />
                                                     </div>
@@ -425,8 +417,7 @@ function closeModal() {
                                                 <!-- {{
                                                     galleryFormData.title
                                                 }} -->
-                                                </strong
-                                            >
+                                            </strong>
                                         </div>
                                         <div
                                             class="flex text-sm justify-between gap-3"
@@ -448,8 +439,7 @@ function closeModal() {
                                                 <!-- {{
                                                     galleryFormData.created_at
                                                 }} -->
-                                                </strong
-                                            >
+                                            </strong>
                                         </div>
                                         <div
                                             class="flex text-sm justify-between gap-3"
@@ -457,10 +447,7 @@ function closeModal() {
                                             <label class="basis-[102px]"
                                                 >Dimensions:</label
                                             >
-                                            <strong
-                                                class="flex-1 text-right"
-                                               
-                                            >
+                                            <strong class="flex-1 text-right">
                                                 <!-- {{ galleryFormData.width }} x
                                                 {{ galleryFormData.height }} -->
                                             </strong>
@@ -469,7 +456,7 @@ function closeModal() {
                                     <div
                                         class="my-6 border-base-30 border-b"
                                     ></div>
-                                    <form >
+                                    <form>
                                         <div class="">
                                             <div class="space-y-4">
                                                 <div class="">
@@ -482,7 +469,6 @@ function closeModal() {
                                                         type="text"
                                                         placeholder="Enter Image Alt Text"
                                                         class="w-full mt-1.5"
-                                                      
                                                     />
                                                     <!-- <ValidationError
                                                             :errors="
@@ -500,7 +486,6 @@ function closeModal() {
                                                         type="text"
                                                         placeholder="Enter Image Alt Text"
                                                         class="w-full mt-1.5"
-                                                      
                                                     />
                                                     <!-- <ValidationError
                                                             :errors="
@@ -517,7 +502,6 @@ function closeModal() {
 
                                                     <textarea
                                                         class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                       
                                                         cols="50"
                                                         placeholder="Enter Image Caption"
                                                         v-autoResize
@@ -559,13 +543,9 @@ function closeModal() {
                                         name="gallery-upload"
                                         style="display: none"
                                         type="file"
-                                       
                                     />
 
-                                    <label
-                                        for="gallery-upload"
-                                     
-                                    >
+                                    <label for="gallery-upload">
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                         >
@@ -587,7 +567,7 @@ function closeModal() {
                                         </div>
                                     </label>
                                 </div>
-                                <template >
+                                <template>
                                     <ul class="flex flex-wrap gap-4 mt-4">
                                         <li
                                             v-for="(url, index) in 6"
@@ -598,7 +578,6 @@ function closeModal() {
                                                 <button
                                                     class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
                                                     type="button"
-                                                   
                                                 >
                                                     <DeleteSvg />
                                                 </button>
@@ -631,11 +610,7 @@ function closeModal() {
                     class="fixed w-full z-10 left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                     v-if="galleryDirective.selectedOption === 'library'"
                 >
-                    <Button
-                        classes="py-[7px] px-6 inline-flex"
-                        
-                        >Insert
-                    </Button>
+                    <Button classes="py-[7px] px-6 inline-flex">Insert </Button>
                 </div>
             </Modal>
         </transition>
@@ -655,6 +630,14 @@ function closeModal() {
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
 }
+// .fade-enter-active,
+// .face-leave-active {
+//     transition: opacity 200ms ease-out;
+// }
+// .fade-enter-from,
+// .fade-leave-to {
+//     @apply opacity-0 scale-95;
+// }
 
 .outline-option-wrapper {
     &:hover,

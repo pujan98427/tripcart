@@ -1,0 +1,99 @@
+@extends('layouts.master')
+
+
+<style>
+    :root {
+        --section-spacing: 40px 0 0 0;
+    }
+
+    @media screen and (min-width: 767px) {
+        :root {
+            --section-spacing: 96px 0 0 0;
+        }
+    }
+    .header-bg{
+        background:  url(/images/background.png) lightgray 50% / cover no-repeat;
+    }
+
+</style>
+
+@section('title')
+    Blogs
+@endsection
+@section('content')
+@livewire('header', ['navigations' => $navigations])
+
+    <div class="">
+        <div class="header-bg ">
+            <div class="container-1320 mx-auto pt-6">
+                @if ($breadcrumb_settings['enabled'])
+                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @endif
+
+            </div>
+            <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
+                <h1 class="text-6xl text-center">Blog</h1>
+            </div>
+
+        </div>
+        <div class="md:mt-4  ">
+            <div class="container-1320 mx-auto">
+                
+                {{-- Trip Info Section --}}
+                <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
+                    @for ($i = 0; $i < 5; $i++) 
+                        <div>
+                            <figure>
+                                <img src="https://img.freepik.com/free-photo/beautiful-young-woman-smiling-outdoors_23-2149130659.jpg?t=st=1709106835~exp=1709110435~hmac=46fd4c35f6bb6aeb471c7a3db76de501b2530f16a0bb0ff44106812eccc12842&w=1380"
+                                    class="rounded-t-2xl" alt="" srcset="">
+                            </figure>
+                            <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
+                                <div class="">
+                                    
+                                    <span class="inline-flex items-center gap-2           ">
+                                        <a href=""
+                                            class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                                        <a href=""
+                                            class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                                    </span>
+                                </div>
+                                <h2 class="text-xl mt-4 "><a href=""
+                                        class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust:
+                                        How
+                                        We Enhances Exploration</a></h2>
+                                <p class="mt-2 text-lg">
+                                    Learn how features like destination insights, local recommendations, and interactive
+                                    maps empower travelers...
+                                </p>
+                                <a href=""
+                                    class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                                    Read more <span
+                                        class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
+                                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641"
+                                                stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round"
+                                                stroke-linejoin="round" />
+                                        </svg>
+
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    @endfor
+                </div>
+
+                {{-- <div class="mt-8"> 
+                     add blog pagination here 
+                     {{ $blogs->onEachSide(1)->links('livewire.pagination') }} 
+                </div> --}}
+            </div>
+        </div>
+
+
+    </div>
+
+
+@endsection
+

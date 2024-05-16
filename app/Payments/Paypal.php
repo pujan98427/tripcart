@@ -8,6 +8,7 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
+use App\Models\Agency;
 use App\Models\Payment as PaymentModel;
 use App\Services\Booking\BookingService;
 use Exception;
@@ -25,7 +26,13 @@ class Paypal extends Payment
 
             $currency = BookingService::getCurrencyCode($this->booking, true);
 
-            $subdomain = Route::current()->parameter('account');
+            if (Route::current()->parameter('account')) {
+                $subdomain = Route::current()->parameter('account');
+            }else{
+                $url = request()->getHttpHost();
+                $agency = Agency::where('custom_domain',"https://$url")->first();
+                $subdomain = $agency->domain;
+            }
             $this->setConfig();
             $this->setProvider();
 
@@ -35,28 +42,51 @@ class Paypal extends Payment
             $payment = $this->createPayment(PaymentStatusType::STARTED, $accessToken['access_token']);
 
             $orderAmount = $this->booking->amount;
-
-            $response = $this->provider->createOrder([
-                "intent" => "CAPTURE",
-                "application_context" => [
-                    "return_url" => route(
-                        'payments.success',
-                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
-                    ),
-                    "cancel_url" => route(
-                        'payments.cancel',
-                        ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
-                    ),
-                ],
-                "purchase_units" => [
-                    0 => [
-                        "amount" => [
-                            "currency_code" => $currency,
-                            "value" => "$orderAmount"
+            if (Route::current()->parameter('account')) {
+                $response = $this->provider->createOrder([
+                    "intent" => "CAPTURE",
+                    "application_context" => [
+                        "return_url" => route(
+                            'payments.success',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                        "cancel_url" => route(
+                            'payments.cancel',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                    ],
+                    "purchase_units" => [
+                        0 => [
+                            "amount" => [
+                                "currency_code" => $currency,
+                                "value" => "$orderAmount"
+                            ]
                         ]
                     ]
-                ]
-            ]);
+                ]);
+            }else{
+                $response = $this->provider->createOrder([
+                    "intent" => "CAPTURE",
+                    "application_context" => [
+                        "return_url" => route(
+                            'payments.custom.success',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                        "cancel_url" => route(
+                            'payments.custom.cancel',
+                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                        ),
+                    ],
+                    "purchase_units" => [
+                        0 => [
+                            "amount" => [
+                                "currency_code" => $currency,
+                                "value" => "$orderAmount"
+                            ]
+                        ]
+                    ]
+                ]);
+            }
 
             if (isset($response['id']) && $response['id'] != null) {
                 // redirect to approve href

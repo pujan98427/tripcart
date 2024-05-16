@@ -1,25 +1,25 @@
 <script setup lang="ts">
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import DeleteModal from '@/components/DeleteModal.vue';
-import EmptyCase from '@/components/EmptyCase.vue';
-import Header from '@/components/Header.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import Pagination from '@/components/Pagination.vue';
-import TableLoader from '@/components/TableLoader.vue';
-import EditorjsRender from '@/editorjs/EditorjsRender.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
-import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import { createToaster } from '@/toast';
-import { computed } from '@vue/reactivity';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+import Header from "@/components/Header.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import Pagination from "@/components/Pagination.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import { createToaster } from "@/toast";
+import { computed } from "@vue/reactivity";
+import { useDebounceFn } from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
@@ -27,7 +27,7 @@ const router = useRouter();
 const totalActivities = ref<Number>(0);
 const loading = ref(true);
 const show_delete_modal = ref(false);
-const deleteSlug = ref('');
+const deleteSlug = ref("");
 
 onMounted(() => {
     fetchActivities();
@@ -35,11 +35,11 @@ onMounted(() => {
 
 const fetchActivities = (): void => {
     axios
-        .get('/api/v1/trip/activities', { params: filters.value })
+        .get("/api/v1/trip/activities", { params: filters.value })
         .then((response: AxiosResponse) => {
-            if(response.data.data.length < 1 && filters.value.page > 1){
-                filters.value.page  = filters.value.page - 1;
-            } else{
+            if (response.data.data.length < 1 && filters.value.page > 1) {
+                filters.value.page = filters.value.page - 1;
+            } else {
                 activities.value = response.data;
                 totalActivities.value = response.data.meta.total;
             }
@@ -56,7 +56,7 @@ const deleteActivity = (slug: string): void => {
     axios
         .delete(`/api/v1/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
             fetchActivities();
         })
         .catch((error: AxiosError) => {
@@ -66,7 +66,7 @@ const deleteActivity = (slug: string): void => {
 
 function addActivity() {
     router.push({
-        name: 'create-activity',
+        name: "create-activity",
     });
 }
 
@@ -89,13 +89,13 @@ watch(
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
-        case 'prev':
+        case "prev":
             filters.value.page = filters.value.page - 1;
             break;
-        case 'page':
+        case "page":
             filters.value.page = page_no;
             break;
-        case 'next':
+        case "next":
             filters.value.page = filters.value.page + 1;
             break;
         default:
@@ -127,15 +127,15 @@ const confirmDelete = (): void => {
 
 const deleteSelected = () => {
     axios
-        .post('/api/v1/trip/delete-selected-activities', {
+        .post("/api/v1/trip/delete-selected-activities", {
             activity_slugs: checkedActivities.value,
         })
         .then(() => {
             fetchActivities();
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
         })
         .catch((error) => {
-            toast.error('Unable to delete');
+            toast.error("Unable to delete");
         });
 };
 
@@ -173,7 +173,7 @@ const isAllChecked = computed(() => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h1 class="inline-flex items-center gap-2">
+                        <h2 class="text-3xl inline-flex items-center gap-2">
                             Activities
                             <span
                                 class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"
@@ -181,11 +181,11 @@ const isAllChecked = computed(() => {
                                 {{ totalActivities }}
                                 {{
                                     totalActivities > 1
-                                        ? 'Activities'
-                                        : 'Activity'
+                                        ? "Activities"
+                                        : "Activity"
                                 }}
                             </span>
-                        </h1>
+                        </h2>
                         <ButtonOutline
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addActivity"
@@ -339,7 +339,8 @@ const isAllChecked = computed(() => {
                                                     <editorjs-render
                                                         v-if="
                                                             activity.description &&
-                                                            activity.description.blocks &&
+                                                            activity.description
+                                                                .blocks &&
                                                             activity.description
                                                                 .blocks.length >
                                                                 0
@@ -365,8 +366,8 @@ const isAllChecked = computed(() => {
                                                     {{
                                                         activity.is_active ==
                                                         true
-                                                            ? 'Active '
-                                                            : 'Inactive '
+                                                            ? "Active "
+                                                            : "Inactive "
                                                     }}
                                                 </span>
                                             </td>
@@ -377,7 +378,7 @@ const isAllChecked = computed(() => {
                                                 {{
                                                     activity.trips_count > 0
                                                         ? activity.trips_count
-                                                        : '-'
+                                                        : "-"
                                                 }}
                                             </td>
                                             <td
@@ -395,7 +396,7 @@ const isAllChecked = computed(() => {
                                                     >
                                                         <EditSvg />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -414,7 +415,7 @@ const isAllChecked = computed(() => {
                                                     >
                                                         <DeleteSvg />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -427,18 +428,35 @@ const isAllChecked = computed(() => {
                                         </tr>
                                     </template>
                                 </tbody>
-                                <DeleteModal
-                                    v-if="show_delete_modal"
-                                    @confirmDelete="confirmDelete"
-                                    @cancelDelete="cancelDelete"
-                                />
-
-                                <MultiDelete
-                                    v-if="checkedActivities.length > 0"
-                                    :imageIds="checkedActivities"
-                                    @deleteClicked="toggleDeleteModal"
-                                    @deleteCancelled="cancelDeleteSelected"
-                                ></MultiDelete>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <DeleteModal
+                                        v-if="show_delete_modal"
+                                        @confirmDelete="confirmDelete"
+                                        @cancelDelete="cancelDelete"
+                                    />
+                                </transition>
+                                <transition
+                                    enter-active-class="transition-all ease duration-200"
+                                    enter-from-class="opacity-0"
+                                    enter-to-class="translate-y-0"
+                                    leave-active-class="transition-all ease duration-200"
+                                    leave-from-class="translate-y-0"
+                                    leave-to-class="opacity-0 translate-y-10"
+                                >
+                                    <MultiDelete
+                                        v-if="checkedActivities.length > 0"
+                                        :imageIds="checkedActivities"
+                                        @deleteClicked="toggleDeleteModal"
+                                        @deleteCancelled="cancelDeleteSelected"
+                                    ></MultiDelete>
+                                </transition>
                             </table>
                         </div>
                         <Pagination

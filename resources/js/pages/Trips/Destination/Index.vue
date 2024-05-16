@@ -1,32 +1,32 @@
 <script setup lang="ts">
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import DeleteModal from '@/components/DeleteModal.vue';
-import EmptyCase from '@/components/EmptyCase.vue';
-import Header from '@/components/Header.vue';
-import MultiDelete from '@/components/MultiDelete.vue';
-import Pagination from '@/components/Pagination.vue';
-import TableLoader from '@/components/TableLoader.vue';
-import EditorjsRender from '@/editorjs/EditorjsRender.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
-import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
-import { createToaster } from '@/toast';
-import { computed } from '@vue/reactivity';
-import { useDebounceFn } from '@vueuse/core';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+import Header from "@/components/Header.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
+import Pagination from "@/components/Pagination.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
+import { createToaster } from "@/toast";
+import { computed } from "@vue/reactivity";
+import { useDebounceFn } from "@vueuse/core";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
 const totalDestinations = ref<Number>(0);
 const loading = ref(true);
 const show_delete_modal = ref(false);
-const deleteSlug = ref('');
+const deleteSlug = ref("");
 
 const router = useRouter();
 
@@ -40,11 +40,11 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchDestinations = (): void => {
     axios
-        .get('/api/v1/trip/destinations', { params: filters.value })
+        .get("/api/v1/trip/destinations", { params: filters.value })
         .then((response: AxiosResponse) => {
-            if(response.data.data.length < 1 && filters.value.page > 1){
+            if (response.data.data.length < 1 && filters.value.page > 1) {
                 filters.value.page = filters.value.page - 1;
-            } else{
+            } else {
                 destinations.value = response.data;
                 totalDestinations.value = response.data.meta.total;
             }
@@ -62,7 +62,7 @@ const deleteDestination = (slug: string): void => {
     axios
         .delete(`/api/v1/trip/destinations/${slug}`)
         .then((response: AxiosResponse) => {
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
             fetchDestinations();
         })
         .catch((error: AxiosError) => {
@@ -88,15 +88,15 @@ const confirmDelete = (): void => {
 
 const deleteSelected = (): void => {
     axios
-        .post('/api/v1/trip/delete-selected-destinations', {
+        .post("/api/v1/trip/delete-selected-destinations", {
             destination_slugs: checkedDestination.value,
         })
         .then(() => {
             fetchDestinations();
-            toast.success('Deleted successfully');
+            toast.success("Deleted successfully");
         })
         .catch((error) => {
-            toast.error('Unable to delete');
+            toast.error("Unable to delete");
         });
 };
 
@@ -131,7 +131,7 @@ const isAllChecked = computed(() => {
 
 function addDestination() {
     router.push({
-        name: 'create-destination',
+        name: "create-destination",
     });
 }
 
@@ -151,13 +151,13 @@ watch(
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
-        case 'prev':
+        case "prev":
             filters.value.page = filters.value.page - 1;
             break;
-        case 'page':
+        case "page":
             filters.value.page = page_no;
             break;
-        case 'next':
+        case "next":
             filters.value.page = filters.value.page + 1;
             break;
         default:
@@ -177,18 +177,18 @@ function paginationData(pagination_param, page_no) {
                         class="flex items-center justify-between"
                         v-if="destinations"
                     >
-                        <h1 class="inline-flex items-center gap-2">
+                    <h2 class="text-3xl inline-flex items-center gap-2">
                             Destinations
                             <span
                                 class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"
                                 >{{ totalDestinations }}
                                 {{
                                     totalDestinations > 1
-                                        ? 'destinations'
-                                        : 'destination'
+                                        ? "destinations"
+                                        : "destination"
                                 }}</span
                             >
-                        </h1>
+                        </h2>
                         <ButtonOutline
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addDestination"
@@ -341,8 +341,8 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         {{
                                                             destination.parent_id
-                                                                ? '-'
-                                                                : ''
+                                                                ? "-"
+                                                                : ""
                                                         }}{{ destination.name }}
                                                     </router-link>
                                                 </span>
@@ -353,7 +353,9 @@ function paginationData(pagination_param, page_no) {
                                                     <editorjs-render
                                                         v-if="
                                                             destination.description &&
-                                                            destination.description.blocks &&
+                                                            destination
+                                                                .description
+                                                                .blocks &&
                                                             destination
                                                                 .description
                                                                 .blocks.length >
@@ -382,8 +384,8 @@ function paginationData(pagination_param, page_no) {
                                                     {{
                                                         destination.is_active ==
                                                         true
-                                                            ? 'Active '
-                                                            : 'Inactive '
+                                                            ? "Active "
+                                                            : "Inactive "
                                                     }}
                                                 </span>
                                             </td>
@@ -394,7 +396,7 @@ function paginationData(pagination_param, page_no) {
                                                 {{
                                                     destination.trips_count > 0
                                                         ? destination.trips_count
-                                                        : '-'
+                                                        : "-"
                                                 }}
                                             </td>
                                             <td
@@ -412,7 +414,7 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         <EditSvg />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -431,7 +433,7 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         <DeleteSvg />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
                                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -444,18 +446,36 @@ function paginationData(pagination_param, page_no) {
                                         </tr>
                                     </template>
                                 </tbody>
-                                <DeleteModal
-                                    v-if="show_delete_modal"
-                                    @confirmDelete="confirmDelete"
-                                    @cancelDelete="cancelDelete"
-                                />
-
-                                <MultiDelete
-                                    v-if="checkedDestination.length > 0"
-                                    :imageIds="checkedDestination"
-                                    @deleteClicked="toggleDeleteModal"
-                                    @deleteCancelled="cancelDeleteSelected"
-                                ></MultiDelete>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <DeleteModal
+                                        v-if="show_delete_modal"
+                                        @confirmDelete="confirmDelete"
+                                        @cancelDelete="cancelDelete"
+                                    />
+                                </transition>
+                                <transition
+                                    enter-active-class="transition-all ease duration-200"
+                                    enter-from-class="opacity-0"
+                                    enter-to-class="translate-y-0"
+                                    leave-active-class="transition-all ease duration-200"
+                                    leave-from-class="translate-y-0"
+                                    leave-to-class="opacity-0 translate-y-10"
+                                >
+                                    <!-- <transition name="slide-up"> -->
+                                    <MultiDelete
+                                        v-if="checkedDestination.length > 0"
+                                        :imageIds="checkedDestination"
+                                        @deleteClicked="toggleDeleteModal"
+                                        @deleteCancelled="cancelDeleteSelected"
+                                    ></MultiDelete>
+                                </transition>
                             </table>
                         </div>
                         <Pagination
@@ -474,3 +494,17 @@ function paginationData(pagination_param, page_no) {
         </main>
     </Layout>
 </template>
+<style scoped>
+.slide-up-enter {
+    transform: translateY(-10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateY(10px);
+    opacity: 0;
+}
+</style>

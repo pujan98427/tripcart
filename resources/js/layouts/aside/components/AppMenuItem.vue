@@ -171,11 +171,20 @@ const checkActiveRoute = (item) => {
                 <ChevronDownSvg />
             </span>
         </router-link>
-        <Transition
+        <transition
+                    enter-active-class="transition ease-out duration-300"
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-100"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95"
+                
             v-if="item.items && item.visible !== false"
             name="layout-submenu"
         >
-            <ul v-show="root ? true : isActiveMenu" class="layout-submenu">
+            <ul v-show="root ? true : isActiveMenu" class="layout-submenu"
+           
+            >
                 <app-menu-item
                     v-for="(child, i) in item.items"
                     :key="child"
@@ -185,7 +194,7 @@ const checkActiveRoute = (item) => {
                     :root="false"
                 ></app-menu-item>
             </ul>
-        </Transition>
+        </transition>
     </li>
 </template>
 
@@ -216,5 +225,20 @@ const checkActiveRoute = (item) => {
 
 .d-menu-list .layout-submenu :has(.router-link-exact-active) {
     display: block !important;
+}
+.layout-submenu.show{
+   
+   overflow-y: hidden;
+   max-height: 1500px !important;
+   transition: max-height 200ms ease-in-out;
+    animation-iteration-count: infinite; 
+    animation-direction: alternate;
+}
+.layout-submenu.hide {
+   animation: 200ms ease 0s 1 normal none running cySQeB;
+   max-height: 0 !important;
+   transition: max-height 200ms ease-in-out;
+   animation-iteration-count: infinite;
+   animation-direction: alternate;
 }
 </style>

@@ -1,18 +1,22 @@
 <script setup lang="ts">
+import Button from '@/components/Button.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
 import DeleteModal from '@/components/DeleteModal.vue';
 import EmptyCase from '@/components/EmptyCase.vue';
 import Header from '@/components/Header.vue';
 import MultiDelete from '@/components/MultiDelete.vue';
 import Pagination from '@/components/Pagination.vue';
+import SearchField from '@/components/SearchField.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import EditorjsRender from '@/editorjs/EditorjsRender.vue';
+import { useAuthStore } from "@/store/useAuthStore.js";
 import Layout from '@/layouts/Layout.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import EyeSvg from '@/svgs/EyeSvg.vue';
 import PlaceholderSvg from '@/svgs/PlaceholderSvg.vue';
 import { createToaster } from '@/toast';
 import { computed } from '@vue/reactivity';
@@ -26,8 +30,9 @@ const postCategories = ref<Array<any>>([]);
 const loading = ref(true);
 const showDeleteModal = ref(false);
 const deleteSlug = ref('');
-
+const authStore = useAuthStore();
 const router = useRouter();
+const domain = authStore.user.domain;
 
 onMounted(() => {
     fetchPostCategories();
@@ -169,21 +174,30 @@ function paginationData(pagination_param, page_no) {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div
-                        class="flex items-center justify-between"
-                        v-if="postCategories"
-                    >
-                        <ButtonOutline
+                    <div class="flex items-center justify-between">
+                        <h2
+                            class="inline-flex text-3xl text-base-90 items-center gap-2"
+                        >
+                        Categories
+                        </h2>
+
+                        <div class="flex justify-center items-center gap-3">
+                            <SearchField class="max-w-[320px]" />
+
+                            <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                            v-if="postCategories"
                             @click="addPostCategory"
                         >
                             <span class="inline-flex">
                                 <AddSvg />
                             </span>
-                            Add New Post Category
-                        </ButtonOutline>
+                            Add New Category
+                        </Button>
+                        </div>
                     </div>
-                    <div class="mt-8" v-if="loading">
+                    <div class="border-b border-base-30 my-6"></div>
+                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>
@@ -200,7 +214,7 @@ function paginationData(pagination_param, page_no) {
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -230,24 +244,24 @@ function paginationData(pagination_param, page_no) {
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Description
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                            Slug
+                                        URL
                                         </th>
 
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                         >
                                             Posts
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Actions
                                         </th>
@@ -345,14 +359,13 @@ function paginationData(pagination_param, page_no) {
                                                                 .blocks[0],
                                                         ]"
                                                     />
-                                                     {{
-                                                postCategory.description   }}
+                                                    
                                                 </span>
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
                                                 <span
-                                                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                    class="inline-block  "
                                                 >
                                                     {{ postCategory.slug }}
                                                 </span>
@@ -371,8 +384,23 @@ function paginationData(pagination_param, page_no) {
                                                 class="px-6 py-4 whitespace-nowrap"
                                             >
                                                 <span class="space-x-6">
-                                                    <router-link
+                                                    <a
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
+                                                    >
+                                                        <EyeSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Preview
+                                                        </span>
+                                                    </a>
+                                                    <router-link
+                                                  
+                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :to="{
                                                             name: 'update-post-category',
                                                             params: {

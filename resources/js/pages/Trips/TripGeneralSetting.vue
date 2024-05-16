@@ -26,7 +26,7 @@ import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch, reactive } from "vue";
+import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
@@ -179,17 +179,19 @@ const fetchTripData = () => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
             tripStore.setOldSlug(generalTrip.value.slug);
-            setTimeout(() => {
-                generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
-                    seoData.value.trip ?? ""
-                }/${generalTrip.value.slug}/`;
-
-            }, 5000);
         })
         .catch((error: AxiosError) => {
             toast.error("Unable to fetch trip data");
         });
 };
+
+watchEffect(() => {
+    if (authStore.user.agency_domain && generalTrip.value.slug) {
+        generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
+            seoData.value.trip ?? ""
+        }/${generalTrip.value.slug}/`;
+    }
+});
 
 const getDurations = () => {
     axios
@@ -340,9 +342,9 @@ const updateTrip = (showToast = true, pushToTripList): void => {
                 emits("saved", "ItinerarySetting");
                 toast.success(message);
             }
-            if(pushToTripList){
+            if (pushToTripList) {
                 router.push({
-                    name: 'trips-list'
+                    name: "trips-list",
                 });
             }
         })
@@ -411,9 +413,9 @@ const removeUploadedImageGeneral = (index): void => {
     validationErrors.value.images = [];
 };
 
- const removeDestination=(index)=> {
+const removeDestination = (index) => {
     generalTrip.value.destinations.splice(index, 1);
- }
+};
 const removeSelectedImage = (index): void => {
     generalTrip.value.selectedImages.splice(index, 1);
 };
@@ -519,8 +521,6 @@ const createActivity = (): void => {
         });
 };
 
-
-
 function toggleDestinationModal() {
     newDestinationModal.value = !newDestinationModal.value;
 }
@@ -562,14 +562,9 @@ function closeModal(closeGallery = null) {
     }
 }
 function toggleDropdown(event) {
-
-    if (
-        !event.target.closest(".fatCrossSvg")
-    ){
+    if (!event.target.closest(".fatCrossSvg")) {
         showDropdown.value = !showDropdown.value;
-
     }
-
 }
 const emitAfterClickOutside = (event) => {
     if (
@@ -886,7 +881,7 @@ const dropImagesGallery = ($event) => {
                                         v-for="(
                                             destination, index
                                         ) in generalTrip.destinations"
-                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2  m-1 hover:bg-primary-100 hover:text-white"
+                                        class="bg-base-20 eachDestination rounded-md group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
                                         >{{ destination }}
                                         <FatCrossSvg
@@ -899,7 +894,7 @@ const dropImagesGallery = ($event) => {
                                     :class="
                                         showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
-                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4  text-base-50"
+                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
                                 >
                                     <ChevronFatDownSvg />
                                 </span>
@@ -1016,7 +1011,7 @@ const dropImagesGallery = ($event) => {
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-xs "
+                                class="w-full text-xs"
                                 clearable
                                 multiple
                                 placeholder="select trip activities"
@@ -1666,6 +1661,8 @@ const dropImagesGallery = ($event) => {
 
                                 <label
                                     for="gallery-upload"
+                                    @dragover.prevent="() => {}"
+                                    @dragleave.prevent="() => {}"
                                     @drop.prevent="dropImagesGallery($event)"
                                 >
                                     <div

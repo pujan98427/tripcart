@@ -7,6 +7,7 @@ namespace App\Payments;
 use App\Enums\PaymentGatewayType;
 use App\Enums\PaymentStatusType;
 use App\Exceptions\PaymentException;
+use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Payment as PaymentModel;
 use Exception;
@@ -19,7 +20,13 @@ class BookNowAndPayLater extends Payment
     public function processPayment(): string
     {
         try {
-            $subdomain = Route::current()->parameter('account');
+            if (Route::current()->parameter('account')) {
+                $subdomain = Route::current()->parameter('account');
+            }else{
+                $url = request()->getHttpHost();
+                $agency = Agency::where('custom_domain',"https://$url")->first();
+                $subdomain = $agency->domain;
+            }
             $paymentGateway = $this->paymentGatewayRepository->firstOrFail(
                 PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value
             );
@@ -30,8 +37,11 @@ class BookNowAndPayLater extends Payment
             ];
 
             $payment = $this->paymentRepository->create($paymentData);
-
-            return route('payments.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            if (Route::current()->parameter('account')) {
+                return route('payments.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            }else{
+                return route('payments.custom.success', ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]);
+            }
         } catch (Exception $exception) {
             throw new PaymentException($exception->getMessage());
         }

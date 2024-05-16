@@ -49,11 +49,12 @@ class UserPageBlockService
                 'settings' => $blockLayout['layout_settings']?json_encode([['layout_settings'=>$blockLayout['layout_settings']],['style_settings'=>$blockLayout['style_settings']]]):null,
             ];
         }
-
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
-        $page->userPageBlocks()->createMany($userBlockLayouts);
 
-        return $page->userPageBlocks;
+        $pageLayouts = $page->userPageBlocks()->createMany($userBlockLayouts);
+        
+        // Returning the added layout to get the exact data of user block layouts which is created recently
+        return $pageLayouts;
     }
 
     public function renderPage(PageType $pageType, $userId)

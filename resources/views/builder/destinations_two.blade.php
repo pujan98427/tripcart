@@ -12,7 +12,7 @@
 
 </style>
 
-@if ($layout_settings[7] && $layout_settings[7]->value)
+@if ($layout_settings && $layout_settings[7] && $layout_settings[7]->value)
     <style>
         {{ $layout_settings[7]->value }}
     </style>

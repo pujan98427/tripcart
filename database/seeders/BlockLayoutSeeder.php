@@ -44,11 +44,11 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 6,
                 'identifier' => 'destinations_default'
             ],
-            [
-                'name' => 'Trip Gallery Default',
-                'block_id' => 7,
-                'identifier' => 'trip_gallery_default'
-            ],
+            // [
+            //     'name' => 'Trip Gallery Default',
+            //     'block_id' => 7,
+            //     'identifier' => 'trip_gallery_default'
+            // ],
             [
                 'name' => 'Activities Default',
                 'block_id' => 8,

@@ -124,6 +124,7 @@ class ExtraServiceController extends Controller
             'extraServices' => ExtraService::query()
                 ->select(['id', 'title', 'slug'])
                 ->where('user_id', auth()->id())
+                ->where('status', 1)
                 ->get()
         ], 'Fetched successfully');
     }

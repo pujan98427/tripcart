@@ -18,7 +18,7 @@
 
 </style>
 
-@if ($layout_settings[6] && $layout_settings[6]->value)
+@if ($layout_settings && $layout_settings[6] && $layout_settings[6]->value)
     <style>
         {{ $layout_settings[6]->value }}
     </style>
@@ -26,7 +26,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}"  class="container-1320 mx-auto cta" >
     <div class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'center'}}">
-        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? 'background-image: url('.$layout_settings[0]->options->image->value->path.');':'background-color: #4092ff;' }}">
+        <div class="relative overflow-hidden rounded-[32px] bg-fixed bg-cover" style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? 'background-image: url('.$layout_settings[0]->options->image->value->path.');':'background-image:url(/images/static/hero_bg.jpg)' }}">
           <div class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]">
               <div class="relative container-1320 mx-auto    py-32 text-center">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
@@ -36,13 +36,13 @@
                     </h2>
                     <div class="space-y-6 mt-6 text-[rgb(var(--white-color))]  text-lg">
                         @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">{{ $layout_settings[3]->value }}</p>
+                            <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">{{ $layout_settings[3]->value }}</p>
                         @else
-                            <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" >Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
+                            <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]" >Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                         @endif
                     </div>
                     <a href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}"
-                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">
+                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">
                         {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "Plan Your Trip" }}
                     </a>
                 </div>

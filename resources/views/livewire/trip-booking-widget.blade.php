@@ -8,6 +8,7 @@
             ">{{ $pricing['discount_percentage'] }}% OFF</span>
         </div>
     @endif
+    @if($pricing['starting_price'])
     <div class="">
         <div class="">
             <span class="text-xl font-semibold mb-1"> From <del
@@ -19,8 +20,9 @@
             <strong class="text-5xl block">{{$pricing['discount_price']}}</strong>
         </div> --}}
     </div>
+    @endif
 
-    <ul class="list-none mt-6 space-y-2">
+    <ul class="list-none  space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
         {{-- @for($i = 0; $i < 4; $i++) --}}
         <li class="flex items-start gap-3 text-sm font-medium">
             <span class="text-[#58C27D]">

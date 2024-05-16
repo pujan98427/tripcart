@@ -20,7 +20,7 @@
         height: 100%;
     }
 </style>
-@if ($layout_settings[6] && $layout_settings[6]->value)
+@if ($layout_settings && $layout_settings[6] && $layout_settings[6]->value)
     <style>
         {{ $layout_settings[6]->value }}
     </style>
@@ -55,7 +55,11 @@
                 </div>
             @else
                 <div class="h-full w-full object-cover object-center">
-                    <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+                    <img
+                        src="/images/static/hero_bg.jpg"
+                        alt="excurlo static hero banner image"
+                        class="object-cover mx-auto"
+                    />
                 </div>
             @endif
         @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='image')
@@ -66,12 +70,18 @@
                     class="object-cover mx-auto"
                 />
             @else
-                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
+            <img
+            src="/images/static/hero_bg.jpg"
+            alt="excurlo static hero banner image"
+            class="object-cover mx-auto"
+        />
             @endif
         @else
-            <div class="h-full w-full object-cover object-center">
-                <div class="bg-[rgba(var(--primary-color-90),1)] w-full h-full"></div>
-            </div>
+        <img
+        src="/images/static/hero_bg.jpg"
+        alt="excurlo static hero banner image"
+        class="object-cover mx-auto"
+    />
         @endif
       </div>
         @php
@@ -97,16 +107,16 @@
             <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
             <div class="relative   max-w-[634px]    hero-alignment " style="">
                 <h2
-                        class=" text-white text-[clamp(32px,0.7896rem_+_2.0033vw,_var(--headingFontSize))]  font-bold  md:leading-[1.3]"
+                        class=" text-white text-[clamp(32px,45.07vw,_var(--headingFontSize))]  font-bold  md:leading-[1.3]"
                     >
                     {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Let’s Explore Next Great Adventure!" }}
                     </h2>
-                    <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))] mt-6 text-white">
+                    <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white">
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Explore and book a great experience." }}
                     </p>
                     <a
                     class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
-                    :href="$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'"
+                    href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
                     >
                         {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}
                     </a>

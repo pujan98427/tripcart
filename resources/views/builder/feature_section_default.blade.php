@@ -6,7 +6,7 @@
     }
 </style>
 
-@if ($layout_settings[3] && $layout_settings[3]->value)
+@if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
     <style>
         {{ $layout_settings[3]->value }}
     </style>
@@ -29,10 +29,10 @@
                     >
                         <i class="fas fa-{{$feature[0] && $feature[0]->value ?$feature[0]->value:'plane-up'}}"></i>
                     </span>
-                    <h2 class="text-[clamp(1.375rem,calc(1.375rem_+_((1vw_-_7.68px)_*_0.1736)),_var(--titleFontSize))] mt-4 md:mt-8">
+                    <h2 class="text-[clamp(1.375rem,45.07vw,_var(--titleFontSize))] mt-4 md:mt-8">
                         {{ $feature[2] && $feature[2]->value ?$feature[2]->value:'Best Price Guarantee' }}
                     </h2>
-                    <p class="mt-2 text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]">
+                    <p class="mt-2 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                         {{ $feature[3] && $feature[3]->value ? $feature[3]->value:'Discover diverse destinations tailored to your interests through our user-friendly platform.' }}
                     </p>
                 </div>

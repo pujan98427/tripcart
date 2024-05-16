@@ -91,10 +91,17 @@ function deleteNavigation(slug: string | number): void {
                                         </tr>
                                     </thead>
                                     <tbody class="w-full">
-                                        <template v-if="navigations.length">
+                                        <transition-group
+                                            name="slide-up"
+                                            appear
+                                        >
                                             <tr
+                                                v-if="navigations.length"
                                                 class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
-                                                v-for="navigation in navigations"
+                                                v-for="(
+                                                    navigation, index
+                                                ) in navigations"
+                                                :key="index"
                                             >
                                                 <td
                                                     class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -140,18 +147,19 @@ function deleteNavigation(slug: string | number): void {
                                                     </span>
                                                 </td>
                                             </tr>
-                                        </template>
-                                        <tr
-                                            v-else
-                                            class="bg-base-150 rounded-2xl border-light border-b-0"
-                                        >
-                                            <td
-                                                class="px-6 py-4 text-sm text-center"
-                                                colspan="2"
+
+                                            <tr
+                                                v-else
+                                                class="bg-base-150 rounded-2xl border-light border-b-0"
                                             >
-                                                Add menus to view them.
-                                            </td>
-                                        </tr>
+                                                <td
+                                                    class="px-6 py-4 text-sm text-center"
+                                                    colspan="2"
+                                                >
+                                                    Add menus to view them.
+                                                </td>
+                                            </tr>
+                                        </transition-group>
                                     </tbody>
                                 </table>
                             </div>

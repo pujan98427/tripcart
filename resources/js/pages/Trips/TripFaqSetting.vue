@@ -18,7 +18,7 @@ import { ref, onMounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
-import {useRoute, useRouter} from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 
 const toast = createToaster();
@@ -72,7 +72,7 @@ const emits = defineEmits<{
 
 const saveChangedData = (pushToTripList: boolean) => {
     save(true, false, pushToTripList);
-}
+};
 
 function save(canEmit = true, showToast = true, pushToTripList): void {
     if (!useTrip.isTripSaved) {
@@ -83,7 +83,7 @@ function save(canEmit = true, showToast = true, pushToTripList): void {
     useTrip
         .saveFaq()
         .then((response) => {
-            if(showToast){
+            if (showToast) {
                 if (canEmit) {
                     emits("saved", "TripOthersSetting");
                     toast.success(response.data.message);
@@ -92,9 +92,9 @@ function save(canEmit = true, showToast = true, pushToTripList): void {
                 }
             }
             faqError.value = [];
-            if(pushToTripList){
+            if (pushToTripList) {
                 router.push({
-                    name: 'trips-list'
+                    name: "trips-list",
                 });
             }
         })
@@ -167,7 +167,9 @@ function deleteFaq(index: number | string): void {
 </script>
 <template>
     <div>
-        <the-section-header @saveChangedData="saveChangedData">{{ t("title") }}</the-section-header>
+        <the-section-header @saveChangedData="saveChangedData">{{
+            t("title")
+        }}</the-section-header>
         <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
@@ -186,128 +188,136 @@ function deleteFaq(index: number | string): void {
             </div>
             <!-- field -->
             <template v-if="faqs.length">
-                <draggable
-                    item-key="faq-list"
-                    v-bind="dragConfig"
-                    class="space-y-4"
-                    v-model="faqs"
-                    @end="arrange"
-                >
-                    <template #item="{ element, index }">
-                        <div class="flex items-start gap-4">
-                            <div
-                                class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                            >
-                                <Accordion v-if="element.type === 'faq'">
-                                    <template #AccodionTitle>
-                                        <h3 class="flex items-center gap-3">
-                                            <span class="text-base-50 faq-drag">
-                                                <DragSvg /> </span
-                                            ><span class="faqEmpty">
-                                                {{ element.title }}
-                                            </span>
-                                        </h3>
-                                    </template>
-                                    <div class="mt-6 space-y-4">
-                                        <!-- field -->
-                                        <div>
-                                            <div
-                                                class="flex flex-col tablet-md:flex-row gap-4"
-                                            >
-                                                <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                <transition-group name="slide-up" appear>
+                    <draggable
+                        item-key="faq-list"
+                        v-bind="dragConfig"
+                        class="space-y-4"
+                        v-model="faqs"
+                        @end="arrange"
+                    >
+                        <template #item="{ element, index }">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                                >
+                                    <Accordion v-if="element.type === 'faq'">
+                                        <template #AccodionTitle>
+                                            <h3 class="flex items-center gap-3">
+                                                <span
+                                                    class="text-base-50 faq-drag"
                                                 >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-100"
-                                                    >
-                                                        {{
-                                                            t("question")
-                                                        }}</label
-                                                    >
-                                                </div>
-                                                <div class="flex-1">
-                                                    <Input
-                                                        type="text"
-                                                        class="w-full"
-                                                        v-model="element.title"
-                                                        placeholder="Provide a question"
-                                                    />
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'title',
-                                                            )
-                                                        "
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- field -->
-                                        <div>
-                                            <div
-                                                class="flex flex-col items-start tablet-md:flex-row gap-4"
-                                            >
+                                                    <DragSvg /> </span
+                                                ><span class="faqEmpty">
+                                                    {{ element.title }}
+                                                </span>
+                                            </h3>
+                                        </template>
+                                        <div class="mt-6 space-y-4">
+                                            <!-- field -->
+                                            <div>
                                                 <div
-                                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    class="flex flex-col tablet-md:flex-row gap-4"
                                                 >
-                                                    <label
-                                                        for="email_address"
-                                                        class="text-sm font-semibold text-base-100"
+                                                    <div
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                                     >
-                                                        {{ t("answer") }}
-                                                    </label>
-                                                </div>
-                                                <div class="flex-1">
-                                                    <Editor
-                                                        :note="
-                                                            element.description
-                                                        "
-                                                        placeholder="Provide an answer"
-                                                        @saveNote="
-                                                            (data) =>
-                                                                saveDescription(
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-100"
+                                                        >
+                                                            {{
+                                                                t("question")
+                                                            }}</label
+                                                        >
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <Input
+                                                            type="text"
+                                                            class="w-full"
+                                                            v-model="
+                                                                element.title
+                                                            "
+                                                            placeholder="Provide a question"
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                errorMessage(
                                                                     index,
-                                                                    data,
+                                                                    'title',
                                                                 )
-                                                        "
-                                                    />
-                                                    <ValidationError
-                                                        :errors="
-                                                            errorMessage(
-                                                                index,
-                                                                'description',
-                                                            )
-                                                        "
-                                                    />
+                                                            "
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- field -->
+                                            <div>
+                                                <div
+                                                    class="flex flex-col items-start tablet-md:flex-row gap-4"
+                                                >
+                                                    <div
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                                    >
+                                                        <label
+                                                            for="email_address"
+                                                            class="text-sm font-semibold text-base-100"
+                                                        >
+                                                            {{ t("answer") }}
+                                                        </label>
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <Editor
+                                                            :note="
+                                                                element.description
+                                                            "
+                                                            placeholder="Provide an answer"
+                                                            @saveNote="
+                                                                (data) =>
+                                                                    saveDescription(
+                                                                        index,
+                                                                        data,
+                                                                    )
+                                                            "
+                                                        />
+                                                        <ValidationError
+                                                            :errors="
+                                                                errorMessage(
+                                                                    index,
+                                                                    'description',
+                                                                )
+                                                            "
+                                                        />
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </Accordion>
-                                <div v-else class="flex items-center gap-3">
-                                    <span
-                                        class="text-base-50 cursor-pointer faq-drag"
-                                    >
-                                        <DragSvg />
-                                    </span>
-                                    <Input
-                                        class="min-h-[28px] min-w-[150px]"
-                                        placeholder="Enter Subtitle"
-                                        v-model="element.title"
-                                    />
+                                    </Accordion>
+                                    <transition name="slide-up" appear v-else>
+                                        <div class="flex items-center gap-3">
+                                            <span
+                                                class="text-base-50 cursor-pointer faq-drag"
+                                            >
+                                                <DragSvg />
+                                            </span>
+                                            <Input
+                                                class="min-h-[28px] min-w-[150px]"
+                                                placeholder="Enter Subtitle"
+                                                v-model="element.title"
+                                            />
+                                        </div>
+                                    </transition>
                                 </div>
+                                <button
+                                    class="text-alert-red hover:text-alert-red/80 mt-6"
+                                    @click="deleteFaq(index)"
+                                >
+                                    <DeleteSvg />
+                                </button>
                             </div>
-                            <button
-                                class="text-alert-red hover:text-alert-red/80 mt-6"
-                                @click="deleteFaq(index)"
-                            >
-                                <DeleteSvg />
-                            </button>
-                        </div>
-                    </template>
-                </draggable>
+                        </template>
+                    </draggable>
+                </transition-group>
             </template>
         </div>
         <ButtonOutline
@@ -338,5 +348,22 @@ function deleteFaq(index: number | string): void {
 .faqEmpty:empty:before {
     content: "Ask your question here...";
     color: #dcdfea;
+}
+</style>
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
 }
 </style>

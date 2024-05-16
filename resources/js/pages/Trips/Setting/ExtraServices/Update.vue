@@ -9,7 +9,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import axios, {AxiosError, AxiosResponse} from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
@@ -50,21 +50,21 @@ const addExtraService = (): void => {
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get("/api/v1/currencies")
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
-            if(useAuth.user.currency != null){
+            if (useAuth.user.currency != null) {
                 currencies.map((data) => {
-                    if(data.symbol === useAuth.user.currency){
-                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    if (data.symbol === useAuth.user.currency) {
+                        currency.value =
+                            data.code.toUpperCase() + " " + data.symbol;
                     }
                 });
             }
         })
-        .catch((error: AxiosError) => {
-        })
-}
+        .catch((error: AxiosError) => {});
+};
 
 const fetchSingleExtraService = () => {
     axios
@@ -85,11 +85,11 @@ const updateExtraServiceItem = () => {
         })
         .then((response: AxiosResponse) => {
             extraServiceItemValidationErrors.value = [];
-            toast.success('Updated Successfully');
+            toast.success("Updated Successfully");
         })
         .catch((error) => {
             extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error('Error while creating extra service');
+            toast.error("Error while creating extra service");
         });
 };
 const deleteServiceItem = (index, slug = null) => {
@@ -132,12 +132,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <form @submit.prevent="updateExtraServiceItem">
-                        <h2 class="text-xl text-base-90">
-                            Edit New Add-ons
-                        </h2>
+                        <h2 class="text-xl text-base-90">Edit New Add-ons</h2>
                         <subdued>
-                            Edit one or more of this add-on. Traveller
-                            will be able to select one of the option.
+                            Edit one or more of this add-on. Traveller will be
+                            able to select one of the option.
                         </subdued>
                         <div class="border-t border-base-20 mt-4 mb-10"></div>
                         <input
@@ -169,7 +167,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <th
                                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
                                         >
-                                            Price <span v-if="currency.length > 0">({{currency}})</span>
+                                            Price
+                                            <span v-if="currency.length > 0"
+                                                >({{ currency }})</span
+                                            >
                                         </th>
 
                                         <th
@@ -186,13 +187,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template
-                                        v-for="(
-                                            service, index
-                                        ) in extraService.extra_service_items"
-                                        :key="index"
-                                    >
+                                    <transition-group name="slide-up" appear>
                                         <tr
+                                            v-for="(
+                                                service, index
+                                            ) in extraService.extra_service_items"
+                                            :key="index"
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
                                             <td
@@ -273,7 +273,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 </span>
                                             </td>
                                         </tr>
-                                    </template>
+                                    </transition-group>
                                 </tbody>
                             </table>
                         </div>

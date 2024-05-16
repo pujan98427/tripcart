@@ -153,8 +153,29 @@ const fetchSeo = (): void => {
 /**
  * Destination image handling
  */
+ const originalImageId = ref(null);
 
-const uploadInGalleryDestination = (): void => {
+const removeImageFromGallery = (id): void => {
+    if (originalImageId.value && originalImageId.value == id) {
+        axios
+            .post(`/api/v1/delete-post-category-image`, {
+                image_id: id,
+                slug: routeSlug.value,
+            })
+            .then((response: AxiosResponse) => {
+                originalImageId.value = "";
+                toast.success("Deleted successfully");
+            })
+            .catch((error: AxiosError) => {
+                // @ts-expect-error
+                toast.error("Unable to delete image");
+            });
+    }
+    removeSelectedImage();
+    validationErrors.value.images = [];
+};
+
+const uploadInGalleryCategory = (): void => {
     uploadInGallery()
         .then((response) => {
             galleryDirective.selectedOption = "library";
@@ -169,7 +190,7 @@ const uploadInGalleryDestination = (): void => {
         });
 };
 
-const removeUploadedImageDestination = (index): void => {
+const removeUploadedImagePostCategory = (index): void => {
     removeUploadedImage(index);
     validationErrors.value.images = [];
 };
@@ -291,13 +312,24 @@ function closeFeaturedImageModal(){
                     <div class="text-left">
                         <form @submit.prevent="createPostCategory">
                             <div>
-                                <input
-                                    type="text"
-                                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                                    placeholder="Post Category Name"
-                                    v-model="formData.title"
-                                    autofocus
-                                />
+                                <div class="flex items-center justify-between gap-4">
+                                    <input
+                                        v-model="formData.title"
+                                        autofocus
+                                        class="text-2xl openInput text-base-100 font-medium p-1 w-full"
+                                        placeholder="Post Category"
+                                        type="text"
+                                    />
+                                    <button
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                                        @click.prevent="toggleSeoModal"
+                                    >
+                                        <span>
+                                            <RankSvg />
+                                        </span>
+                                        SEO
+                                    </button>
+                                </div>
                                 <ValidationError
                                     :errors="validationErrors.title"
                                 />
@@ -322,7 +354,7 @@ function closeFeaturedImageModal(){
                                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
                                             :value="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/`"
+                                            }/${seoData.post_category ?? ''}/`"
                                             readonly
                                         />
                                         <Input
@@ -337,7 +369,7 @@ function closeFeaturedImageModal(){
                                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
                                             :href="`${
                                                 authStore.user.agency_domain
-                                            }/${seoData.destination ?? ''}/${
+                                            }/${seoData.post_category ?? ''}/${
                                                 formData.slug
                                             }/`"
                                             target="_blank"
@@ -394,7 +426,7 @@ function closeFeaturedImageModal(){
                                                 </option>
                                             </select> -->
                                             <v-select
-                                                class="w-full"
+                                                class="w-full text-sm"
                                                 v-model="formData.parent_id"
                                                 :options="parentPostCategories"
                                                 clearable
@@ -448,11 +480,13 @@ function closeFeaturedImageModal(){
                                                 <HelpToolSvg />
                                             </span>
                                         </div>
-                                        <div class="mt-1">
+                                        <div class="mt-1" v-if="!selectedImage">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                 @click="
-                                                    toggleImageModalDestination
+                                                    toggleImageModalDestination(
+                                                        null,
+                                                    )
                                                 "
                                             >
                                                 <span
@@ -470,23 +504,41 @@ function closeFeaturedImageModal(){
                                             </div>
                                         </div>
 
-                                        <div
-                                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                        >
+                                        <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="w-[82px] h-[58px] group mx-auto relative"
+                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
                                             >
                                                 <img
-                                                    class="rounded-md w-full h-full object-cover"
                                                     :src="selectedImage.path"
+                                                    class="rounded-md w-full h-full object-cover"
                                                 />
-                                                <button
-                                                    type="button"
-                                                    @click="removeSelectedImage"
-                                                    class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                            </div>
+                                            <div
+                                                class="mt-4 flex items-center justify-center gap-4"
+                                                v-if="selectedImage"
+                                            >
+                                                <Button
+                                                    class="py-[7px] px-6"
+                                                    @click="
+                                                        toggleImageModalDestination(
+                                                            null,
+                                                        )
+                                                    "
                                                 >
-                                                    <DeleteSvg />
+                                                    Replace
+                                                </Button>
+
+                                                <button
+                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                    type="button"
+                                                    @click="
+                                                        removeImageFromGallery(
+                                                            selectedImage.id,
+                                                        )
+                                                    "
+                                                >
+                                                    Delete
                                                 </button>
                                             </div>
                                         </div>
@@ -959,7 +1011,6 @@ function closeFeaturedImageModal(){
                                         @click="
                                             selectThisImage(
                                                 galleryFormData,
-                                                seoSocialType,
                                             )
                                         "
                                         >Insert
@@ -975,7 +1026,7 @@ function closeFeaturedImageModal(){
                                     <Button
                                         classes="py-[7px] px-6 "
                                         type="submit"
-                                        @click="uploadInGalleryDestination"
+                                        @click="uploadInGalleryCategory"
                                     >
                                         Insert
                                     </Button>

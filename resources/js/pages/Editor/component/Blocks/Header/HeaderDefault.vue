@@ -7,6 +7,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
 import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
+import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
 import EditorSelection from "../../Selection/EditorSelection.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
@@ -112,7 +113,7 @@ const getNavigationLists = () => {
                                 class="text-[var(--topHeaderTextColor)] hover:text-primary-100"
                                 href=""
                             >
-                                <FacebookSvgVue />
+                                <InstagramSvgVue />
                             </a>
                         </div>
                         <a
