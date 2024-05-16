@@ -19,17 +19,19 @@ import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 
 const toast = createToaster();
-const is_saved =ref<Boolean>(false);
+const is_saved = ref<Boolean>(false);
 interface agencyDataInterface {
     subdomain: string;
     has_custom_domain: boolean;
     has_sub_domain: boolean;
+    check_custom_domain: boolean;
     custom_domain: string;
 }
 
 const agencyData = ref<agencyDataInterface>({
     subdomain: null,
     has_sub_domain: null,
+    check_custom_domain: null,
     has_custom_domain: null,
     custom_domain: null,
 });
@@ -78,6 +80,14 @@ const testConnection = (): void => {
             });
     }
 };
+
+function SaveSubDomain(){
+    agencyData.value.check_custom_domain = !agencyData.value.check_custom_domain
+} 
+function SaveCustomDomain(){
+    agencyData.value.check_custom_domain =!agencyData.value.check_custom_domain
+    updateDomain();
+}
 </script>
 
 <template>
@@ -116,26 +126,25 @@ const testConnection = (): void => {
                                 </span>
                             </div>
                             <div class="flex-1 flex items-center gap-3">
-                                <div class="relative flex-1">
-                                    <Input
+                                <div class="relative flex-1 transition-all duration-200 ease-in-out">
+                                    <!-- <Input
                                         type="text"
                                         placeholder="subdomain"
                                         class="w-full"
                                         disabled
                                         v-if="agencyData.has_sub_domain"
-                                    />
+                                    /> -->
                                     <Input
                                         type="text"
                                         placeholder="subdomain"
                                         class="w-full"
                                         v-model="agencyData.subdomain"
                                         :disabled="agencyData.has_sub_domain"
-                                        v-else
                                         
                                     />
 
                                     <button
-                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r"
+                                        class="py-2.5 absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r"
                                     >
                                         Preview
                                         <span>
@@ -143,20 +152,53 @@ const testConnection = (): void => {
                                         </span>
                                     </button>
                                 </div>
-                                <transition name="slide" >
-                                    <span class="cursor-pointer text-base-50 hover:text-primary-100" @click="agencyData.has_sub_domain=!agencyData.has_sub_domain"
-                                    v-if="agencyData.has_sub_domain"
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <span
+                                        class="cursor-pointer text-base-50 hover:text-primary-100"
+                                        @click="
+                                            agencyData.has_sub_domain =
+                                                !agencyData.has_sub_domain
+                                        "
+                                        v-if="agencyData.has_sub_domain"
                                     >
                                         <EditSvg />
                                     </span>
                                 </transition>
-                                <transition name="slide" >
-                                    <div class="flex items-center gap-2" v-if="!agencyData.has_sub_domain">
-                                        <button class="text-alert-green" @click="agencyData.has_sub_domain=!agencyData.has_sub_domain">
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <div
+                                        class="flex items-center gap-2"
+                                        v-if="!agencyData.has_sub_domain"
+                                    >
+                                        <button
+                                            class="text-alert-green"
+                                            @click="
+                                                agencyData.has_sub_domain =
+                                                    !agencyData.has_sub_domain
+                                            "
+                                        >
                                             <CheckedCircleSvg />
                                         </button>
-                                        <button class="text-alert-red">
-                                            <CancelCircleSvg/>
+                                        <button class="text-alert-red"
+                                        @click="
+                                            agencyData.has_sub_domain =
+                                                !agencyData.has_sub_domain
+                                        "
+                                        >
+                                            <CancelCircleSvg />
                                         </button>
                                     </div>
                                 </transition>
@@ -182,28 +224,59 @@ const testConnection = (): void => {
                                 </span>
                             </div>
                             <div class="flex-1 flex items-center gap-3">
-                                <div class=" flex-1">
+                                <div class="flex-1">
                                     <Input
                                         type="text"
                                         placeholder="Custom domain..."
                                         class="w-full"
                                         v-model="agencyData.custom_domain"
-                                       
+                                        :disabled="agencyData.check_custom_domain"
                                     />
-
                                 </div>
-                               
-                                <transition name="slide" >
+
+                                <!-- <transition name="slide" >
                                     
-                                    <Button  v-if="agencyData.has_custom_domain" @click="updateDomain" class="px-6 py-1.5"> {{ is_saved ? 'Edit' : 'Save' }} </Button>
+                                    <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
+                                </transition> -->
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <span
+                                        class="cursor-pointer text-base-50 hover:text-primary-100"
+                                        @click=" agencyData.check_custom_domain = !agencyData.check_custom_domain"
+                                        v-if="agencyData.check_custom_domain"
+                                    >
+                                        <EditSvg />
+                                    </span>
                                 </transition>
-                                <transition name="slide" >
-                                    <div class="flex items-center gap-2" v-if="is_saved" >
-                                        <button class="text-alert-green" @click="agencyData.has_custom_domain=!agencyData.has_custom_domain">
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <div
+                                        class="flex items-center gap-2"
+                                        v-if="!agencyData.check_custom_domain"
+                                        
+                                    >
+                                        <button
+                                            class="text-alert-green"
+                                            @click=" SaveCustomDomain"
+                                        >
                                             <CheckedCircleSvg />
                                         </button>
-                                        <button class="text-alert-red">
-                                            <CancelCircleSvg/>
+                                        <button class="text-alert-red"
+                                            @click=" agencyData.check_custom_domain = !agencyData.check_custom_domain"
+                                        >
+                                            <CancelCircleSvg />
                                         </button>
                                     </div>
                                 </transition>
@@ -213,9 +286,9 @@ const testConnection = (): void => {
                         <div
                             class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-md"
                         >
-                            <div class="space-y-1 ">
+                            <div class="space-y-1">
                                 <label
-                                    class=" font-semibold text-base-100 pl-9 relative"
+                                    class="font-semibold text-base-100 pl-9 relative"
                                 >
                                     <span
                                         class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
@@ -223,17 +296,25 @@ const testConnection = (): void => {
                                         <WarningSvg />
                                     </span>
                                     Instructions
-                                    
                                 </label>
-                                <p class="text-base-80 pl-9">Set the following DNS records to activate your domain. </p>
+                                <p class="text-base-80 pl-9">
+                                    Set the following DNS records to activate
+                                    your domain.
+                                </p>
                                 <div class="flex gap-6 mt-4 pl-9">
                                     <div class="basis-[120px]">
-                                        <span for="" class="font-semibold">Type</span>
-                                        <p class="mt-3">CNAME</p>
+                                        <span for="" class="font-semibold"
+                                            >Type</span
+                                        >
+                                        <p class="mt-3 text-base-80">CNAME</p>
                                     </div>
                                     <div class="">
-                                        <span for="" class="font-semibold">Answer</span>
-                                        <p class="mt-3">Your domain name here</p>
+                                        <span for="" class="font-semibold"
+                                            >Answer</span
+                                        >
+                                        <p class="mt-3 text-base-80">
+                                            Your domain name here
+                                        </p>
                                     </div>
                                 </div>
                             </div>
