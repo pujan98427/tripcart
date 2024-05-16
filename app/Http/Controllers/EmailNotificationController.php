@@ -45,7 +45,7 @@ class EmailNotificationController extends Controller
             'is_scheduled' => $reqest->is_scheduled?:false,
             'trigger' => TriggerType::BookingConfirmed->value,
             'trigger_timing' => $reqest->trigger_timing?:'after',
-            'trigger_duration' => $reqest->trigger_timing?:'1',
+            'trigger_duration' => $reqest->trigger_duration?:'1',
             'trigger_unit' => $reqest->trigger_unit?:'minute',
             'is_active' => $reqest->is_active?:true,
         ]);

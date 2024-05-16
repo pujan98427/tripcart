@@ -360,10 +360,11 @@ const saveNotification = ()=>{
                         Schedule
                     </label>
                     <v-select
-                        :options="personalizationData"
+                        :options="['After','Before']"
                         clearable
+                        v-model="notification.trigger_timing"
                         class="w-full text-sm"
-                        placeholder="Booking Confirmation"
+                        placeholder="Schedule"
                         selectOnTab
                     >
                         <template v-slot:no-options>
@@ -379,10 +380,11 @@ const saveNotification = ()=>{
                         Choose when
                     </label>
                     <v-select
-                        :options="personalizationData"
+                        :options="[1,2,3,4,5,6,7,8,9,10]"
                         clearable
+                        v-model="notification.trigger_duration"
                         class="w-full text-sm"
-                        placeholder="Booking Confirmation"
+                        placeholder="Duration"
                         selectOnTab
                     >
                         <template v-slot:no-options>
@@ -392,10 +394,11 @@ const saveNotification = ()=>{
                 </div>
                 <div class="flex-1">
                     <v-select
-                        :options="personalizationData"
+                        :options="['Minute','Hour','Day','Week','Month']"
                         clearable
+                        v-model="notification.trigger_unit"
                         class="w-full text-sm"
-                        placeholder="Booking Confirmation"
+                        placeholder="Period"
                         selectOnTab
                     >
                         <template v-slot:no-options>
