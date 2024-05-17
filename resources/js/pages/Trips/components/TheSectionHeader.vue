@@ -44,7 +44,7 @@ function savedAsPublished(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
             useTrip.generalTrip.is_active = 1;
-            toast.success('Trip published successfully');
+            toast.success('Tour published successfully');
             emits('saveChangedData');
         })
         .catch((error: AxiosError) => {
@@ -57,7 +57,7 @@ function savedAsDraft(): void {
         .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
             useTrip.generalTrip.is_active = 0;
-            toast.success('Trip saved as draft');
+            toast.success('Tour saved as draft');
             emits('saveChangedData', true);
         })
         .catch((error: AxiosError) => {
