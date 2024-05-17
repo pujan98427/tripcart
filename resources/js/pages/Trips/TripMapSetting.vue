@@ -329,7 +329,7 @@ const dropImagesGallery = ($event)=>{
                                 v-model="map.map_type"
                                 value="iframe"
                                 class="gap-3 font-semibold text-sm"
-                                label="Map Iframe"
+                                label="Map iframe"
                             ></RadioToggle>
                         </div>
                         <div class="flex-1">
@@ -341,7 +341,7 @@ const dropImagesGallery = ($event)=>{
                                         : ''
                                 "
                                 class="w-full min-h-[100px] border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
-                                placeholder="Map Iframe goes here..."
+                                placeholder="Map iframe goes here..."
                             />
                         </div>
                     </div>
