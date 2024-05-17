@@ -1014,7 +1014,7 @@ const dropImagesGallery = ($event) => {
                                 class="w-full text-xs"
                                 clearable
                                 multiple
-                                placeholder="select trip activities"
+                                placeholder="Select Trip Activities"
                                 selectOnTab
                             >
                                 <template v-slot:no-options>
