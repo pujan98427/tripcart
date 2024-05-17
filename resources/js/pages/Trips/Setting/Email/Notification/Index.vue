@@ -56,9 +56,10 @@ const personalizationData = ref([
 ]);
 
 const fetchMailTemplate = (mailType: Object, index: number) => {
+    isLoading.value = true;
     notification.value = mailType;
     currentEmailIndex.value = index;
-    console.log(currentEmailIndex.value);
+    isLoading.value = false;
 };
 
 const fetchMailOwner= (mailOwner: string) => {
@@ -150,6 +151,31 @@ const saveNotification = ()=>{
         toast.error("Notification save failed");
     });
 };
+
+const sendTestEmail = ()=>{
+    axios.post(`/api/v1/email/notifications/${notification.value.id}/send-test-email`)
+    .then((response: AxiosResponse) => {
+        toast.success("Test email sent successfully");
+    }).catch((error: AxiosError) => {
+        toast.error("Test email send failed");
+    });
+};
+
+const deleteEmail = ()=>{
+    axios.delete(`/api/v1/email/notifications/${notification.value.id}`)
+    .then((response: AxiosResponse) => {
+        if (notificationType.value === "admin") {
+            notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1);
+            notification.value = notifications.value.admin_email_notifications[0];
+        } else {
+            notifications.value.customer_email_notifications.splice(currentEmailIndex.value,1);
+            notification.value = notifications.value.customer_email_notifications[0];
+        }
+        toast.success("Notification deleted successfully");
+    }).catch((error: AxiosError) => {
+        toast.error("Notification delete failed");
+    });
+};
 </script>
 <template>
     <div class="mt-8" v-if="isLoading">
@@ -173,14 +199,14 @@ const saveNotification = ()=>{
                 <div class="flex items-center gap-4">
                     <div class="basis-[200px]">
                         <label
-                            for="enable_breadcrumb"
+                            for="enable_notification"
                             class="text-sm font-semibold text-base-100"
                         >
                             Enable This Notification</label
                         >
                     </div>
                     <div class="flex-1">
-                        <SwitchToggle v-model="notification.is_active" name="enable_notification"/>
+                        <SwitchToggle v-model="notification.is_active" id="enable_notification" name="enable_notification"/>
                     </div>
                 </div>
                 <span class="text-base-100 pl-2 relative">
@@ -209,7 +235,7 @@ const saveNotification = ()=>{
                                 <div class="">
                                     <button
                                         class="px-3 py-2.5 cursor-pointer w-full text-left   flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                        to="#"
+                                        @click="sendTestEmail"
                                     >
                                         <span class="inline-block mr-3.5 text-base-50">
                                             <EmailOutlineSvg /></span
@@ -218,10 +244,10 @@ const saveNotification = ()=>{
                                 </div>
                                 <div class="border-b border-base-20"></div>
 
-                                <div class="">
+                                <div class="" v-if="! notification.is_default">
                                     <button
                                         class="px-3 py-2.5 cursor-pointer text-alert-red w-full text-left   flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
-                                        to="#"
+                                        @click="deleteEmail"
                                     >
                                         <span class="inline-block mr-3.5">
                                             <DeleteSvg /></span
@@ -340,18 +366,18 @@ const saveNotification = ()=>{
             <div class="flex items-center gap-4" v-if="! notification.is_default">
                 <div class="basis-[200px]">
                     <label
-                        for="enable_breadcrumb"
+                        for="schedule_email"
                         class="text-sm font-semibold text-base-100"
                     >
                         Schedule this email</label
                     >
                 </div>
                 <div class="flex-1">
-                    <SwitchToggle v-model="notification.is_scheduled"/>
+                    <SwitchToggle v-model="notification.is_scheduled" id="schedule_email" name="schedule_email"/>
                 </div>
             </div>
             <!-- field -->
-            <div class="flex items-end gap-4" v-if="!notification.is_default">
+            <div class="flex items-end gap-4" v-if="!notification.is_default && notification.is_scheduled">
                 <div class="flex-1">
                     <label
                         for="enable_breadcrumb"
@@ -360,7 +386,7 @@ const saveNotification = ()=>{
                         Schedule
                     </label>
                     <v-select
-                        :options="['After','Before']"
+                        :options="['After Booked Date','Before Tour Starting Date','After Tour End Date']"
                         clearable
                         v-model="notification.trigger_timing"
                         class="w-full text-sm"

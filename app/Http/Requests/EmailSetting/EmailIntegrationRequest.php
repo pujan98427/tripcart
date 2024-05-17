@@ -40,7 +40,9 @@ class EmailIntegrationRequest extends FormRequest
                     'integration_data.password' => ['required', 'string', 'max:100'],
                 ];
                 break;
-                // Add here case for sendGrid after adding sendGrid
+            case 'custom':
+                
+                break;
             default:
                 $customRules = [
                     'integration_data.api_key' => ['required', 'string', 'max:240'],

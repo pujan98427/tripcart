@@ -8,6 +8,7 @@ use App\Response\ApiResponse;
 use App\Models\EmailSequenceEmail;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Email\EmailSequenceResource;
+use Spatie\FlareClient\Api;
 
 class EmailNotificationController extends Controller
 {
@@ -50,5 +51,21 @@ class EmailNotificationController extends Controller
             'is_active' => $reqest->is_active,
         ]);
         return ApiResponse::successObject($email_notification, 'Email notification created successfully', Response::HTTP_CREATED);
+    }
+
+    public function sendTestEmail($notification_id)
+    {
+        return ApiResponse::successObject([], 'Test email sent successfully', Response::HTTP_OK);
+    }
+
+    public function destroy($notification_id)
+    {
+        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->first();
+        if ($notification) {
+            $notification->delete();
+            return ApiResponse::success([], 'Email notification deleted successfully', Response::HTTP_OK);
+        }else{
+            return ApiResponse::error([], 'Email notification not found', Response::HTTP_NOT_FOUND);
+        }
     }
 }

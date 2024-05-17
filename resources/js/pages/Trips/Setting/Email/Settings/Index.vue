@@ -14,8 +14,9 @@ import { createToaster } from '@/toast';
 
 const toast = createToaster();
 const selectedIntegrationData = ref<Array<any>>([]);
-const selectedIntegration = ref([{ label: "Brevo", identifier: "brevo" }]);
+const selectedIntegration = ref({ label: "Custom", identifier: "custom" });
 const IntegrationData = ref([
+    { label: "Custom", identifier: "custom" },
     { label: "Brevo", identifier: "brevo" },
     { label: "SendGrid", identifier: "sendgrid" },
     { label: "Other", identifier: "other" },
@@ -29,7 +30,7 @@ const currentSetting = computed(() => {
         case "other":
             return Other;
         default:
-            return Brevo;
+            return ;
     }
 });
 
@@ -71,7 +72,7 @@ const saveIntegrationData = () => {
     };
     axios
     .post(`/api/v1/email-settings`, {
-            integration_type: selectedIntegration.value.identifier ?? 'brevo',
+            integration_type: selectedIntegration.value.identifier ?? 'custom',
             sender_name: emailSettings.value.sender_name,
             sender_email: emailSettings.value.sender_email,
             integration_data: selectedIntegrationData.value
@@ -133,11 +134,12 @@ const fetchEamilSettings = () => {
             leave-active-class="transition ease-in duration-75"
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
+            v-if="currentSetting"
         >
             <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="emailSettingsValidationErrors"/>
         </transition>
 
-        <div class="border-t border-base-30 my-6"></div>
+        <div class="border-t border-base-30 my-6" v-if="selectedIntegration.identifier !== 'custom'" ></div>
         <div class="space-y-6">
             <h3 class="text-xl">Sender Details</h3>
             <div class="flex flex-col tablet-md:flex-row gap-4">

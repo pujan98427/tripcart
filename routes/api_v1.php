@@ -19,6 +19,7 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
+use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
 use App\Http\Controllers\Travel\AgencyController;
@@ -223,6 +224,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('email')->group( function() {
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
+        Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
     });
 });
 
