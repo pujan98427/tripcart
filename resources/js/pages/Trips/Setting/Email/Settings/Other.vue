@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
+import ValidationError from "@/components/ValidationError.vue";
 import EyeSvg from '@/svgs/EyeSvg.vue';
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
@@ -15,13 +16,6 @@ interface SmtpInterface{
     password : string,
 }
 
-interface SmtpValidationError{
-    host : Array<string>,
-    port : Array<string>,
-    username : Array<string>,
-    password : Array<string>,
-}
-
 const smtp = ref<SmtpInterface>({
     host: '',
     port: '',
@@ -29,12 +23,10 @@ const smtp = ref<SmtpInterface>({
     password: '',
 })
 
-const smtpValidationErrors = ref<SmtpValidationError>({
-    host: [],
-    port: [],
-    username: [],
-    password: [],
-})
+
+const props = defineProps({
+    errors:[],
+});
 
 const emit = defineEmits(['getIntegrationData']);
 
@@ -81,7 +73,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.host:null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -104,7 +96,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.port:null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -127,7 +119,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.username:null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -164,7 +156,7 @@ const fetchIntegrationData = () => {
                                 </span>
                     </div>
                  
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.password:null"/>
                 </div>
             </div>
         </div>

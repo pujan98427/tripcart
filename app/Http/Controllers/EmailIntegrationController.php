@@ -50,6 +50,13 @@ class EmailIntegrationController extends Controller
                 'password' => $request->integration_data['password'],
             ]);
             // add sendGrid after adding it
+        }elseif($request->integration_type == 'sendgrid'){
+            auth()->user()->sendgrid()->updateOrCreate([
+                'user_id' => auth()->id(),
+                    ],[
+                'user_id' => auth()->id(),
+                'api_key' => $request->integration_data['api_key'],
+            ]);
         }else{
             auth()->user()->brevo()->updateOrCreate([
                 'user_id' => auth()->id(),

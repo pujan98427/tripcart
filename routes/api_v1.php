@@ -218,6 +218,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('brevo', [BrevoController::class, 'index']);
         Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
         Route::get('smtp', [SmtpController::class, 'index']);
+        Route::get('sendgrid', [SendGridController::class, 'index']);
     });
     Route::prefix('email')->group( function() {
         Route::get('/notifications', [EmailNotificationController::class, 'index']);

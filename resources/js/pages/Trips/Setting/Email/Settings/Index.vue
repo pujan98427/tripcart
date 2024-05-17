@@ -8,6 +8,7 @@ import "vue-select/dist/vue-select.css";
 import Brevo from "./Brevo.vue";
 import SendGrid from "./SendGrid.vue";
 import Other from "./Other.vue";
+import ValidationError from "@/components/ValidationError.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from '@/toast';
 
@@ -16,8 +17,8 @@ const selectedIntegrationData = ref<Array<any>>([]);
 const selectedIntegration = ref([{ label: "Brevo", identifier: "brevo" }]);
 const IntegrationData = ref([
     { label: "Brevo", identifier: "brevo" },
-    { label: "sendGrid", identifier: "sendgrid" },
-    { label: "other", identifier: "other" },
+    { label: "SendGrid", identifier: "sendgrid" },
+    { label: "Other", identifier: "other" },
 ]);
 const currentSetting = computed(() => {
     switch (selectedIntegration.value?.identifier) {
@@ -40,6 +41,7 @@ interface EmailSettingsInterface {
 interface EmailSettingsValidationErrorInterface {
     sender_name : Array<string>,
     sender_email : Array<string>,
+    integration_data : Array<string>,
 }
 
 const emailSettings = ref<EmailSettingsInterface>({
@@ -50,6 +52,7 @@ const emailSettings = ref<EmailSettingsInterface>({
 const emailSettingsValidationErrors = ref<EmailSettingsValidationErrorInterface>({
     sender_name : [],
     sender_email : [],
+    integration_data : [],
 });
 
 onMounted(() => {
@@ -61,6 +64,11 @@ const getIntegrationData = (data) => {
 };
 
 const saveIntegrationData = () => {
+    emailSettingsValidationErrors.value = {
+        sender_name : [],
+        sender_email : [],
+        integration_data : [],
+    };
     axios
     .post(`/api/v1/email-settings`, {
             integration_type: selectedIntegration.value.identifier ?? 'brevo',
@@ -73,6 +81,7 @@ const saveIntegrationData = () => {
         toast.success("Saved Successfully");
     })
     .catch((error: AxiosError) => {
+        emailSettingsValidationErrors.value = error.response.data.errors;
         toast.error("Error while saving integration");
     })
 }
@@ -97,7 +106,7 @@ const fetchEamilSettings = () => {
                     class="text-sm font-semibold text-base-100"
                     for="email_address"
                 >
-                    Trigger
+                    Choose Email Provider
                 </label>
             </div>
             <div class="flex-1">
@@ -125,7 +134,7 @@ const fetchEamilSettings = () => {
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
         >
-            <component :is="currentSetting" @getIntegrationData="getIntegrationData" />
+            <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="emailSettingsValidationErrors"/>
         </transition>
 
         <div class="border-t border-base-30 my-6"></div>
@@ -148,7 +157,9 @@ const fetchEamilSettings = () => {
                         v-model="emailSettings.sender_name"
                     />
 
-                    <ValidationError />
+                    <ValidationError :errors="
+                            emailSettingsValidationErrors.sender_name ?? []
+                        "/>
                 </div>
             </div>
             <div class="flex  flex-col tablet-md:flex-row gap-4">
@@ -168,7 +179,9 @@ const fetchEamilSettings = () => {
                         v-model="emailSettings.sender_email"
                     />
 
-                    <ValidationError />
+                    <ValidationError :errors="
+                            emailSettingsValidationErrors.sender_email ?? []
+                        "/>
                 </div>
             </div>
 

@@ -60,7 +60,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(EmailIntegration::class, 'user_id');
     }
-    
+
     public function brevo()
     {
         return $this->hasOne(Brevo::class, 'user_id');
@@ -69,6 +69,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function smtp()
     {
         return $this->hasOne(Smtp::class, 'user_id');
+    }
+
+    public function sendgrid()
+    {
+        return $this->hasOne(Sendgrid::class, 'user_id');
     }
     
     public function trips(): HasMany

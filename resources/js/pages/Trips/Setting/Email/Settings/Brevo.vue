@@ -11,14 +11,14 @@ import { useDebounceFn } from "@vueuse/core";
 const toast = createToaster();
 let passwordTypePassword = ref(true);
 const listids = ref([]);
+
+const props = defineProps({
+    errors:[],
+});
+
 interface BrevoInterface {
     api_key : string,
     list_id : string,
-}
-
-interface BrevoValidationErrorInterface {
-    api_key : Array<string>,
-    list_id : Array<string>,
 }
 
 const brevo = ref<BrevoInterface>({
@@ -26,10 +26,6 @@ const brevo = ref<BrevoInterface>({
     list_id: '',
 });
 
-const brevoValidationErrors = ref<BrevoValidationErrorInterface>({
-    api_key: [],
-    list_id: [],
-});
 
 const emit = defineEmits(['getIntegrationData']);
 
@@ -110,7 +106,7 @@ const debounceFn = useDebounceFn(() => {
                         <a href="" class="text-primary-100">Follow this link</a>
                         to get an API Key for Brave
                     </p>
-                    <ValidationError :errors="brevoValidationErrors.api_key"/>
+                    <ValidationError :errors="props.errors?props.errors.api_key:null"/>
                 </div>
             </div>
             <div class="flex items-start flex-col tablet-md:flex-row gap-4">
@@ -144,7 +140,7 @@ const debounceFn = useDebounceFn(() => {
                             >Brevo Documentation</a
                         >
                     </p>
-                    <ValidationError :errors="brevoValidationErrors.list_id"/>
+                    <ValidationError :errors="props.errors?props.errors.list_id:null"/>
                 </div>
             </div>
         </div>

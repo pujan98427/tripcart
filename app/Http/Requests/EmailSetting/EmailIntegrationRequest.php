@@ -3,6 +3,7 @@
 namespace App\Http\Requests\EmailSetting;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 
 class EmailIntegrationRequest extends FormRequest
 {
@@ -26,7 +27,11 @@ class EmailIntegrationRequest extends FormRequest
                     'integration_data.list_id' => ['nullable'],
                 ];
                 break;
-            
+            case 'sendgrid':
+                $customRules = [
+                    'integration_data.api_key' => ['required', 'string', 'max:240'],
+                ];
+                break;
             case 'other':
                 $customRules = [
                     'integration_data.host' => ['required', 'string', 'max:200'],
@@ -35,7 +40,6 @@ class EmailIntegrationRequest extends FormRequest
                     'integration_data.password' => ['required', 'string', 'max:100'],
                 ];
                 break;
-            
                 // Add here case for sendGrid after adding sendGrid
             default:
                 $customRules = [
@@ -44,8 +48,14 @@ class EmailIntegrationRequest extends FormRequest
                 ];
                 break;
         }
-        $finalRules = array_merge($defaultRules, $customRules);
-
+        $integration_data = [];
+        foreach ($customRules as $key=>$rule) {
+            if (str_contains($key, 'integration_data')) {
+                $key = explode('.', $key)[1];
+                $integration_data[$key] = $rule;
+            }
+        }
+        $finalRules = array_merge($defaultRules, $integration_data);
         return $finalRules;
     }
     
