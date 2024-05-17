@@ -35,7 +35,7 @@ class PriceController extends Controller
             return ApiResponse::error([], 'Trip not found');
         }
 
-        $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();
@@ -49,7 +49,7 @@ class PriceController extends Controller
             $price->groupDiscounts()->delete();
             $price->delete();
         });
-
+        
         foreach ($request->pricing as $key=>$price) {
             if (!array_key_exists($price['for'], $categoryArray)) {
                 continue;
