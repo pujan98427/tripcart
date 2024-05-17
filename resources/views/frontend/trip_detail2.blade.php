@@ -76,9 +76,13 @@
                         </div>
                     </div>
 
+                    @php
+                        $hasTripDescription = $tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !=='null';
+                    @endphp
+
                     <div id="tripNav" class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998]">
                         <livewire:trip-detail-nav :trip="[
-                            'overview' => true,
+                            'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
                             'includeExclude' => $includeExcludes ? true : false,
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
@@ -88,11 +92,11 @@
                         ]" />
                     </div>
 
-                    <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
-                        @if ($tripDescription)
+                    @if ($hasTripDescription)
+                        <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
                             <x-overview :content="$tripDescription" />
-                        @endif
-                    </section>
+                        </section>
+                    @endif
 
                     <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                         @if ($itineraries && count($itineraries))
