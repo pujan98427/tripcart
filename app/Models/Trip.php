@@ -53,7 +53,7 @@ class Trip extends Model
 
     public static function filteredTripList()
     {
-        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description'])->latest();
+        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description', 'created_at'])->latest();
         return app(Pipeline::class)
             ->send($trips)
             ->through([
