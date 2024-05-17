@@ -82,8 +82,8 @@ class DateController extends Controller
                     continue;
                 }
 
-                if($price['crossedPrice'] < $price['sellingPrice']){
-                    return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than selling price"]]], 422);
+                if($price['crossedPrice'] <= $price['sellingPrice']){
+                    return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price"]]], 422);
                 }
 
                 $tripDatePrice = TripDatePrice::create([

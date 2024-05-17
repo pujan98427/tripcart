@@ -55,8 +55,8 @@ class PriceController extends Controller
                 continue;
             }
 
-            if($price['crossedPrice'] < $price['sellingPrice']){
-                return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than selling price for {$price['for']}"]]], 422);
+            if($price['crossedPrice'] <= $price['sellingPrice']){
+                return response()->json(['errors' => ["pricing.{$key}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price for {$price['for']}"]]], 422);
             }
 
             $tripPrice = TripPrice::create([
