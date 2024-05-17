@@ -111,6 +111,7 @@ Route::group(['domain' => "{account}.$domain"], function () {
         Route::get("/$seoTrip", $searchClass);
 
         Route::get("/$seoActivity", [ActivityController::class, 'index']);
+        Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
         Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
         Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
