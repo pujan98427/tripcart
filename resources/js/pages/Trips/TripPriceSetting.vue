@@ -149,9 +149,7 @@ function fetchPriceCategory(): void {
 function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     useTrip.fetchCategories();
     if (location.name === "trips-edit") {
-        if (!pricing.value.length) {
             fetchPriceCategory();
-        }
         return;
     }
     if (!pricing.value.length) {
