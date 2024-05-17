@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Email;
 
+use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;
 use App\Models\SequenceEntry;
@@ -28,8 +29,9 @@ class ProcessSequenceEntriesJob implements ShouldQueue
         public string $customerName,
         public string $customerEmail,
         public string $paymentProcessor,
+        public string $startsOn,
         public string $endsOn,
-        public string $trip,
+        public array $trip,
         public float $travellerSumAmount,
         public float $extraServiceSumAmount,
         public string $currency
@@ -41,38 +43,60 @@ class ProcessSequenceEntriesJob implements ShouldQueue
     public function handle(): void
     {
         $user = User::where('id', $this->userId)->first();
-        $sequence = EmailSequenceEmail::where('user_id', $this->userId)->first();
-        if ($sequence->is_active === 0) {
-            return;
+        $sequences = EmailSequenceEmail::where('user_id', $this->userId)->where('is_active',1)->get();
+        foreach ($sequences as $key=>$sequence) {
+            if ($sequence->is_active === 0) {
+                return;
+            }
+            $time = now();
+            if ($sequence->is_scheduled) {
+                switch ($sequence->trigger_timing) {
+                    case 'After Booked Date':
+                        $time = $this->trip['created_at'];
+                        break;
+                    case 'Before Tour Starting Date':
+                        $time = $this->startsOn;
+                        break;
+                    case 'After Tour End Date':
+                        $time = $this->endsOn;
+                        break;
+                    default:
+                        $time = now();
+                        break;
+                }
+                $time = DelayDatetimeService::timestamp($time)
+                        ->specifyTime($sequence->trigger_duration)
+                        ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
+            }else{
+                $time = DelayDatetimeService::timestamp($time)
+                        ->specifyTime(2)
+                        ->generate('minutes');
+            }
+            SequenceEntry::create([
+                'user_id' => $this->userId,
+                'resourceable_type' => $this->resourceType,
+                'resourceable_id' => $this->resourceId,
+                'customer_details' =>json_encode(
+                    [
+                        'name' => $this->customerName,
+                        'email' => $this->customerEmail
+                    ]
+                ),
+                'booking_info'=>json_encode(
+                    [
+                        'payment_processor' => $this->paymentProcessor??null,
+                        'ends_on' => $this->endsOn??null,
+                        'trip' => $this->trip??null,
+                        'traveller_sum_amount' => $this->travellerSumAmount??null,
+                        'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
+                        'currency' => $this->currency??null
+                    ]
+                ),
+                'sequence_email_id' => $sequence->id,
+                'is_pending' => false,
+                'is_executed' => false,
+                'execute_at' => $time,
+            ]);
         }
-        $time = now();
-        $time = DelayDatetimeService::timestamp($time)
-                    ->specifyTime($sequence->trigger_duration)
-                    ->generate($sequence->trigger_unit);
-        SequenceEntry::create([
-            'user_id' => $this->userId,
-            'resourceable_type' => $this->resourceType,
-            'resourceable_id' => $this->resourceId,
-            'customer_details' =>json_encode(
-                [
-                    'name' => $this->customerName,
-                    'email' => $this->customerEmail
-                ]
-            ),
-            'booking_info'=>json_encode(
-                [
-                    'payment_processor' => $this->paymentProcessor??null,
-                    'ends_on' => $this->endsOn??null,
-                    'trip' => $this->trip??null,
-                    'traveller_sum_amount' => $this->travellerSumAmount??null,
-                    'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
-                    'currency' => $this->currency??null
-                ]
-            ),
-            'sequence_email_id' => $sequence->id,
-            'is_pending' => false,
-            'is_executed' => false,
-            'execute_at' => $time,
-        ]);
     }
 }

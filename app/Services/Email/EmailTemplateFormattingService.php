@@ -25,9 +25,6 @@ class EmailTemplateFormattingService
             //get the formatted email after keyword replacement
             $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
 
-            $enToken = base64_encode($user->email);
-            $enEmail = base64_encode($customer->email);
-
             static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry);
         }
     }
@@ -38,14 +35,17 @@ class EmailTemplateFormattingService
         $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
         $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
         $endsOn = $booking_details?$booking_details['ends_on']:null;
+        $currency = $booking_details?$booking_details['currency']:null;
+        $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
+        $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
+        $trip = $booking_details?$booking_details['trip']:null;
         $agency = Agency::where('user_id', $user->id)->first();
-
         $fillUpTable = [
             '{tour_name}' => $booking->trip->name,
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
-            '{booking_details}' => $booking_details,
+            '{booking_details}' => 'Booking_details',
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
             '{tour_end_date}' => $endsOn?$endsOn->format('j M, Y (D)'):null,
@@ -76,7 +76,7 @@ class EmailTemplateFormattingService
             $fillUpTable['{site_name}']??'Excurlo',
         ];
 
-        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->id)->first();
+        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
 
         $formattedSubject = str_replace(
             $keyWordsArray,
@@ -119,10 +119,6 @@ class EmailTemplateFormattingService
             'body' => $finalModifiedBody,
         ];
 
-
-
-        $headerImage = null;
-
         $user_name = $user?->first_name . ' ' . $user?->last_name;
 
         $sender_information = [
@@ -131,8 +127,8 @@ class EmailTemplateFormattingService
             'from_email' => $user?->email,
         ];
 
-        // Mail::to($sender_information['to_email'])
-            // ->queue(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info, $entry->sequence->slug));
+        Mail::to($sender_information['to_email'])
+            ->queue(new MasterEmailFormat($sender_information, $basic_info));
     }
 
     private static function split_name($name): array
@@ -148,7 +144,7 @@ class EmailTemplateFormattingService
         $clientFullName = '';
         $split_name = ['first_name' => '', 'last_name' => ''];
 
-        $decodedClientDetails = json_decode($sequenceEntryInstance->client_details);
+        $decodedClientDetails = json_decode($sequenceEntryInstance->customer_details);
 
         if (!$decodedClientDetails) {
             $clientFullName = '';
@@ -168,7 +164,7 @@ class EmailTemplateFormattingService
     public static function resolveBookingDetails($sequenceEntryInstance): array
     {
         $booking_details = [];
-        $decodedBookingDetails = json_decode($sequenceEntryInstance->booking_details);
+        $decodedBookingDetails = json_decode($sequenceEntryInstance->booking_info);
 
         if (!$decodedBookingDetails) {
             $booking_details = [];
