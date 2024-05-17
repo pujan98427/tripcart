@@ -48,6 +48,7 @@ const props = defineProps<{
     validationErrors?: object,
     btnText?: string
     createMode?: boolean
+    postUrl?: string
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -77,6 +78,7 @@ const fetchParentData = () => {
         .then((response: AxiosResponse) => {
             postCategories.value = response.data.data.postCategories;
             authors.value = response.data.data.authors;
+            props.formData.author_id = response.data.data.author_id;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -91,10 +93,8 @@ const fetchParentData = () => {
     <div
         class="flex items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
-
-
         <router-link
-            :to="{ name: 'dashboard' }"
+            :to="{ name: 'post' }"
             class="flex items-center gap-3 text-base-100 hover:text-primary-100">
                 <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
                     <ArrowLeftSvg/>
@@ -104,9 +104,13 @@ const fetchParentData = () => {
 
 
         <div class="flex items-center justify-end gap-4">
-            <router-link to="/" class="text-base-100 hover:text-primary-100">
+            <a
+                :href="postUrl"
+                target="_blank"
+               class="text-base-100 hover:text-primary-100"
+            >
                 <PreviewSvg />
-            </router-link>
+            </a>
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"

@@ -33,7 +33,7 @@ class BlogPage extends Model
     {
         $pages = BlogPage::query()
             ->with('galleries')
-            ->select(['id', 'title', 'slug', 'status', 'description', 'created_at'])
+            ->select(['id', 'title', 'slug', 'status', 'published', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 

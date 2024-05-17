@@ -7,6 +7,7 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
+use App\Http\Controllers\FileController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\Page\PageController;
@@ -42,6 +43,9 @@ use Illuminate\Support\Facades\Route;
 | API Routes Version One
 |--------------------------------------------------------------------------
 */
+Route::post('/upload-file', [FileController::class, 'upload']);
+Route::get('/fetch-url', [FileController::class, 'authUser']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'authUser']);
 

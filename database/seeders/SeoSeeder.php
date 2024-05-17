@@ -14,7 +14,7 @@ class SeoSeeder extends Seeder
     {
         if ($seo = Seo::first()) {
             $seo->update([
-                "post_category" => "post-category",
+                "post_category" => "category",
                 "post"          => "blog",
                 "blog_page"     => "page",
             ]);

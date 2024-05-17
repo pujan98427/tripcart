@@ -23,7 +23,12 @@ if ($agency) {
     $domain = "$agency->custom_domain";
     Route::group(['domain' => "$domain"], function () {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
-        Route::get('/blog', [PageController::class, 'customDomainBlog'])->name('agency.custom.blog');
+//        Route::get('/blog', [PageController::class, 'customDomainBlog'])->name('agency.custom.blog');
+        Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+        Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+        Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+        Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
+
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);

@@ -21,7 +21,7 @@
     <div class=" ">
         <div class="container-1320 mx-auto pt-6">
             @if ($breadcrumb_settings['enabled'])
-                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings"/>
+                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
             @endif
 
         </div>
@@ -45,22 +45,23 @@
                 </span>
 
             </div>
-        </span>
+            </span>
         </div>
         <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
             @if ($post->featured_image)
                 <img
                     src="{{ $post->featured_image }}"
                     class="rounded-[32px] mx-auto" alt="" srcset="">
-            {{-- @else
-                <img
-                    src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
-                    class="rounded-[32px]" alt="" srcset=""> --}}
+                {{-- @else
+                    <img
+                        src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
+                        class="rounded-[32px]" alt="" srcset=""> --}}
             @endif
         </figure>
 
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
+        <div id="editorjs"></div>
         @foreach($post->blocks as $block)
             @switch($block['type'])
                 @case('paragraph')
@@ -68,6 +69,9 @@
                     @break
                 @case('header')
                     <h{{$block["data"]["level"]}}>{{ $block['data']['text'] }}</h{{$block["data"]["level"]}}>
+                    @break
+                @case('image')
+                    <img src="{{ $block["data"]["file"]["url"] }}" alt="{{ $block["data"]["caption"] }}">
                     @break
                 @case('list')
                     @if ($block["data"]["style"] == "ordered")
@@ -84,11 +88,12 @@
                         </ul>
                     @endif
                     @break
-                    {{--Todo add remaining cases likes of images --}}
+                    Todo add remaining cases likes of images
                 @default
-                    {{-- Do nothing --}}
+                    Do nothing
             @endswitch
         @endforeach
     </div>
 
 @endsection
+

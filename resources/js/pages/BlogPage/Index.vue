@@ -216,7 +216,7 @@ const fetchSeo = (): void => {
                         <h2
                             class="inline-flex text-2xl text-base-90 items-center gap-2"
                         >
-                            All Blog Page
+                            All Blog Pages
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
@@ -315,9 +315,7 @@ const fetchSeo = (): void => {
                                                         type="checkbox"
                                                         :id="page.slug"
                                                         :value="page.slug"
-                                                        v-model="
-                                                            checkedBlogPages
-                                                        "
+                                                        v-model="checkedBlogPages"
                                                     />
                                                     <label
                                                         :for="page.slug"
@@ -344,9 +342,13 @@ const fetchSeo = (): void => {
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
-                                            <span
+                                            <span v-if="page.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
                                                 >Published</span
+                                            >
+                                            <span v-else
+                                                  class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-red bg-[#E6F5EE]"
+                                            >Non Published</span
                                             >
                                         </td>
                                         <td class="px-6 py-4 text-sm">
@@ -360,13 +362,8 @@ const fetchSeo = (): void => {
                                         >
                                             <span class="space-x-4">
                                                 <a
-                                                    :href="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.page ??
-                                                        ''
-                                                    }/${page.slug}/`"
+                                                    :href="`${authStore.user.agency_domain}/${page.slug}/`"
+                                                    target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
                                                     <EyeSvg />

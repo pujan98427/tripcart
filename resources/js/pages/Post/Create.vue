@@ -4,7 +4,7 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import Editor from "@/components/Editor.vue";
-import { computed, onMounted, reactive, ref, watch, watchEffect } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
@@ -20,6 +20,7 @@ import Button from "@/components/Button.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import PostEditor from "@/components/PostEditor.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -43,18 +44,18 @@ const {
     removeUploadedImage,
     removeSelectedImage,
     uploadInGallery,
-    imageDrop,
+    imageDrop
 } = useGalleryFunctions();
 const clickedImage = ref(null);
 const ErrorModal = ref(false);
 const originalImageId = ref(null);
 const galleryDirective = reactive({
     attachmentDetail: false,
-    selectedOption: "library",
+    selectedOption: "library"
 });
 let seoSelectedImage = ref({
     facebook: null,
-    twitter: null,
+    twitter: null
 });
 
 function toggleSeoModal() {
@@ -118,7 +119,7 @@ const formData = ref<FormDataInterface>({
     gallery_id: "",
     author_id: null,
     post_category_id: [],
-    published_on: defaultPublishedDate(),
+    published_on: defaultPublishedDate()
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -127,7 +128,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     description: [],
     author_id: [],
     post_category_id: [],
-    images : []
+    images: []
 });
 
 onMounted(() => {
@@ -158,7 +159,7 @@ watch(
         if (typeof slug.value == "undefined") {
             formData.value.slug = generateSlug(newTitle);
         }
-    }, 600),
+    }, 600)
 );
 
 watch(
@@ -167,18 +168,17 @@ watch(
         if (typeof slug.value == "undefined") {
             formData.value.slug = generateSlug(newTitle);
         }
-    }, 600),
+    }, 600)
 );
 
 watch(
     () => formData.value.slug,
     debounce((newTitle) => {
         formData.value.slug = generateSlug(newTitle);
-    }, 600),
+    }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain+"/"+seoData.value.post +"/"+ formData.value.slug)
-
+const postUrl = computed(() => authStore.user.agency_domain + "/" + seoData.value.post + "/" + formData.value.slug);
 
 
 const fetchPost = (slug: string): void => {
@@ -192,7 +192,7 @@ const fetchPost = (slug: string): void => {
                 const imageId = response.data.data.post.image_id;
                 selectedImage.value = {
                     id: imageId,
-                    path: response.data.data.post.image,
+                    path: response.data.data.post.image
                 };
                 originalImageId.value = imageId;
             }
@@ -212,6 +212,7 @@ const createPost = (): void => {
         .post("/api/v1/posts", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
+            // router.push({ name: "post" });
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -233,6 +234,7 @@ const updatePost = (): void => {
     axios
         .put(`/api/v1/posts/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            // router.push({ name: "post" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -247,7 +249,8 @@ const fetchSeo = (): void => {
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {});
+        .catch((error) => {
+        });
 };
 const saveNote = (note) => {
     formData.value.description = note;
@@ -267,7 +270,7 @@ const removeImageFromGallery = (id): void => {
         axios
             .post(`/api/v1/delete-post-category-image`, {
                 image_id: id,
-                slug: slug.value,
+                slug: slug.value
             })
             .then((response: AxiosResponse) => {
                 originalImageId.value = "";
@@ -329,6 +332,7 @@ interface galleryFormDataInterface {
     path: string;
     created_at: string;
 }
+
 const galleryFormData = ref<galleryFormDataInterface>({
     id: null,
     title: "",
@@ -338,7 +342,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     width: "",
     size: "",
     path: "",
-    created_at: "",
+    created_at: ""
 });
 
 function selectThisImage(image, socialType = null) {
@@ -358,7 +362,7 @@ function selectThisImage(image, socialType = null) {
             width: "",
             size: "",
             path: "",
-            created_at: "",
+            created_at: ""
         };
     }
 }
@@ -385,7 +389,7 @@ const updateImageInfo = (): void => {
     axios
         .put(
             `/api/v1/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
+            galleryFormData.value
         )
         .then((response: AxiosResponse) => {
             getGalleryImages();
@@ -401,6 +405,7 @@ const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInGalleryPost();
 };
+
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
@@ -411,10 +416,12 @@ function closeFeaturedImageModal() {
     galleryDirective.attachmentDetail = false;
     closeModal();
 }
-function PostTitle(text){
+
+function PostTitle(text) {
     formData.value.title = text;
 
 }
+
 function closeModal2() {
     document.body.classList.remove("overflow-hidden");
     ErrorModal.value = false;
@@ -429,6 +436,7 @@ function closeModal2() {
             :btnText="btnText"
             :createMode="createMode"
             :postSeo="postSeo"
+            :postUrl="postUrl"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
@@ -445,15 +453,15 @@ function closeModal2() {
                             @input="PostTitle($event.target.innerText)"
                             autofocus
                         >
-                           {{formData.title}}
+                            {{ formData.title }}
                         </h2>
-                         <!-- <input
-                            v-model="formData.title"
-                            autofocus
-                            class="text-48 openInput postTitle block"
-                            placeholder="Add Title"
-                            type="text"
-                        /> -->
+                        <!-- <input
+                           v-model="formData.title"
+                           autofocus
+                           class="text-48 openInput postTitle block"
+                           placeholder="Add Title"
+                           type="text"
+                       /> -->
                         <ValidationError
                             :errors="validationErrors.title"
                         />
@@ -463,10 +471,10 @@ function closeModal2() {
                                     class="text-base-50"
                                     :href="postUrl"
                                 >
-                                    {{ authStore.user.agency_domain}}/{{seoData.post ?? ''}}/<span
-                                        v-if="!editTitle"
-                                        >{{ formData.slug }}</span
-                                    >
+                                    {{ authStore.user.agency_domain }}/{{ seoData.post ?? "" }}/<span
+                                    v-if="!editTitle"
+                                >{{ formData.slug }}</span
+                                >
                                 </a>
                                 <span
                                     v-if="editTitle"
@@ -513,12 +521,18 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
-                            <Editor
+<!--                            <Editor-->
+<!--                                v-if="loaded"-->
+<!--                                :note="formData.description"-->
+<!--                                class=""-->
+<!--                                @save-note="saveNote"-->
+<!--                            />-->
+                            <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
-                                class=""
                                 @save-note="saveNote"
                             />
+
                         </div>
                         <transition
                             enter-active-class="transition ease-out duration-100"
@@ -709,7 +723,7 @@ function closeModal2() {
                                                         >
                                                             <label
                                                                 class="basis-[102px]"
-                                                                >File
+                                                            >File
                                                                 name:</label
                                                             >
                                                             <strong
@@ -725,7 +739,7 @@ function closeModal2() {
                                                         >
                                                             <label
                                                                 class="basis-[102px]"
-                                                                >File
+                                                            >File
                                                                 size:</label
                                                             >
                                                             <strong
@@ -741,7 +755,7 @@ function closeModal2() {
                                                         >
                                                             <label
                                                                 class="basis-[102px]"
-                                                                >Uploaded
+                                                            >Uploaded
                                                                 on:</label
                                                             >
                                                             <strong
@@ -757,7 +771,7 @@ function closeModal2() {
                                                         >
                                                             <label
                                                                 class="basis-[102px]"
-                                                                >Dimensions:</label
+                                                            >Dimensions:</label
                                                             >
                                                             <strong
                                                                 class="flex-1 text-right"
@@ -791,7 +805,7 @@ function closeModal2() {
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                        >File
+                                                                    >File
                                                                         Name</label
                                                                     >
                                                                     <Input
@@ -810,7 +824,7 @@ function closeModal2() {
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                        >Alternative
+                                                                    >Alternative
                                                                         Text</label
                                                                     >
                                                                     <Input
@@ -821,17 +835,15 @@ function closeModal2() {
                                                                             galleryFormData.alt_text
                                                                         "
                                                                     />
-                                                                     <ValidationError
-                                                                :errors="
-                                                                    ValidationErrors.title
-                                                                "
-                                                            />
+                                                                    <ValidationError
+                                                                        :errors="validationErrors.title"
+                                                                    />
                                                                 </div>
                                                                 <div class="">
                                                                     <label
                                                                         for="title"
                                                                         class="text-sm font-medium text-base-100"
-                                                                        >Caption</label
+                                                                    >Caption</label
                                                                     >
 
                                                                     <textarea
@@ -855,7 +867,8 @@ function closeModal2() {
                                                                     <Button
                                                                         classes="py-[7px] px-6 inline-flex"
                                                                         type="submit"
-                                                                        >Update</Button
+                                                                    >Update
+                                                                    </Button
                                                                     >
                                                                 </div>
                                                             </div>
@@ -901,7 +914,7 @@ function closeModal2() {
                                                                 $event,
                                                             )
                                                         "
-                                                        >
+                                                    >
                                                         <div
                                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                                         >
@@ -915,7 +928,7 @@ function closeModal2() {
                                                             >
                                                                 <span
                                                                     class="font-semibold text-primary-100"
-                                                                    >Click to
+                                                                >Click to
                                                                     upload</span
                                                                 >
                                                                 or drag and drop
@@ -995,7 +1008,7 @@ function closeModal2() {
                                         @click="
                                             selectThisImage(galleryFormData)
                                         "
-                                        >Insert
+                                    >Insert
                                     </Button>
                                 </div>
                                 <div

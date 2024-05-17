@@ -169,12 +169,13 @@ class PostController extends Controller
                 ->latest()
                 ->get(),
 
-            'authors' => User::query()
+            'authors'   => User::query()
                 ->select(['id', 'first_name as label', 'slug'])
                 ->whereId(auth()->id())
                 ->where("is_active", true)
                 ->latest()
-                ->get()
+                ->get(),
+            'author_id' => auth()->id()
         ], 'Fetched successfully');
     }
 }

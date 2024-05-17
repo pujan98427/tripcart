@@ -150,13 +150,17 @@ class PageController extends Controller
 
     public function getParentData(Request $request)
     {
+        $pagesQuery = BlogPage::query()
+            ->select(['id', 'title as label', 'slug'])
+            ->whereUserId(auth()->id())
+            ->whereStatus(true)
+            ->latest();
+        if (!is_null($request["slug"])){
+            $pagesQuery->where("slug", "!=", $request["slug"]);
+        }
+
         return ApiResponse::success([
-            'pages' => BlogPage::query()
-                ->select(['id', 'title as label', 'slug'])
-                ->whereUserId(auth()->id())
-                ->whereStatus(true)
-                ->latest()
-                ->get(),
+            'pages' => $pagesQuery->get(),
         ], 'Fetched successfully');
     }
 }

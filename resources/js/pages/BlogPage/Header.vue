@@ -15,6 +15,8 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
+import { useRoute } from "vue-router";
+const route = useRoute();
 
 const expandDropdown = ref<boolean>(false);
 
@@ -45,8 +47,9 @@ const props = defineProps<{
     selectedImage?: object,
     formData?: object,
     validationErrors?: object,
-    btnText?:string
-    createMode?:boolean
+    btnText?:string,
+    createMode?:boolean,
+    pageUrl?:string
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -59,7 +62,11 @@ const emitAfterClickOutside = (event) => {
     }
 };
 onMounted(() => {
-    fetchParentData();
+    if(!props.createMode.value){
+        fetchParentData(route.params.slug);
+    }else{
+        fetchParentData();
+    }
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -69,9 +76,9 @@ onUnmounted(() => {
 
 const pages = ref();
 
-const fetchParentData = () => {
+const fetchParentData = (slug = null) => {
     axios
-        .post("/api/v1/blog-page/get-parent-data")
+        .post("/api/v1/blog-page/get-parent-data", {'slug' : slug})
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
         })
@@ -101,7 +108,10 @@ const fetchParentData = () => {
 
 
         <div class="flex items-center justify-end gap-4">
-            <router-link to="/" class="text-base-100 hover:text-primary-100">
+            <a :href="pageUrl" class="text-base-100 hover:text-primary-100"
+               v-if="!createMode"
+               target="_blank"
+            >
                 <svg
                     width="18"
                     height="17"
@@ -117,7 +127,7 @@ const fetchParentData = () => {
                         stroke-linejoin="round"
                     />
                 </svg>
-            </router-link>
+            </a>
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"

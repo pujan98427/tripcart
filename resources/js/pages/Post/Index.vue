@@ -354,9 +354,8 @@ const fetchSeo = (): void => {
                                     >
                                             <span class="space-x-4">
                                                 <a
-                                                :href="`${authStore.user.agency_domain}/${
-                                                    seoData.post ?? ''
-                                                }/${post.slug}/`"
+                                                :href="`${authStore.user.agency_domain}/${seoData.post ?? ''}/${post.slug}/`"
+                                                target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
                                                     <EyeSvg />

@@ -12,6 +12,13 @@ import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import { ref } from "vue";
 
+class MyImageTool extends ImageTool{
+    removed(){
+        const data = this._data.file.url;
+        console.log("Block data before delete", data);
+    }
+}
+
 interface PropsInterface {
     note?: object;
     placeholder?: string;
@@ -93,12 +100,31 @@ const editor = new EditorJS({
         },
 
         image: {
-            class: ImageTool,
+            class: MyImageTool,
             config: {
                 endpoints: {
-                    byFile: "http://localhost:8008/uploadFile", // Your backend file uploader endpoint
-                    byUrl: "http://localhost:8008/fetchUrl", // Your endpoint that provides uploading by Url
+                    byFile: "http://localhost:8000/api/v1/upload-file", // Your backend file uploader endpoint
+                    byUrl: "http://localhost:8000/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
                 },
+                // uploader: {
+                //     uploadByFile(file) {
+                //         const formData = new FormData();
+                //         formData.append('image', file);
+                //         return fetch('http://localhost:8000/api/v1/upload-file', {
+                //             method: 'POST',
+                //             body: formData,
+                //         })
+                //             .then(response => response.json())
+                //             .then(data => ({
+                //                 success: 1,
+                //                 file: { url: data.location },
+                //             }))
+                //             .catch(error => ({
+                //                 success: 0,
+                //                 message: error.message,
+                //             }));
+                //     }
+                // }
             },
         },
     },

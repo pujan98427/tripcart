@@ -129,10 +129,7 @@ class PageController extends Controller
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Posts'],
-        ];
+
         $page = BlogPage::query()
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
@@ -140,11 +137,15 @@ class PageController extends Controller
         if (!$page){
             abort(404);
         }
+        $breadcrumbs = [
+            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => '#', 'label' => $page->title],
+        ];
 //        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
 //        $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
 
         $description = json_decode($page->description, true);
-        $page->blocks = is_array($description) ? $description["blocks"] : [];
+        $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
         $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
         return view(
             'frontend.pages.show',

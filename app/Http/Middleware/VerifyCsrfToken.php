@@ -12,6 +12,6 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-//        "api/v1/trip/*",
+        "api/v1/upload-file",
     ];
 }

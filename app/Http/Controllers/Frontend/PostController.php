@@ -42,11 +42,7 @@ class PostController extends Controller
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
-            ['url' => '#', 'label' => $slug],
-        ];
+
         $post = Post::query()
             ->with(["author:id,first_name,last_name", "postCategories:id,title"])
             ->whereSlug($slug)
@@ -54,6 +50,12 @@ class PostController extends Controller
         if (!$post){
             abort(404);
         }
+
+        $breadcrumbs = [
+            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
+            ['url' => '#', 'label' => $post->title],
+        ];
         $description = json_decode($post->description, true);
         $post->blocks = is_array($description) ? $description["blocks"] : [];
         $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;

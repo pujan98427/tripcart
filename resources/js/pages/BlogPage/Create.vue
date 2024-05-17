@@ -4,7 +4,7 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import Editor from "@/components/Editor.vue";
-import {onMounted, reactive, ref, watch} from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
@@ -24,7 +24,7 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
-const btnText = ref("Create");
+const btnText = ref("Publish");
 const createMode = ref(true);
 const loaded = ref(false);
 const router = useRouter();
@@ -59,6 +59,8 @@ let seoSelectedImage = ref({
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
+const pageUrl = computed(() => authStore.user.agency_domain +  "/" + formData.value.slug);
+
 
 interface FormDataInterface {
     id: number;
@@ -160,13 +162,18 @@ const fetchBlogPage = (slug: string): void => {
         });
 };
 
-const createPost = (): void => {
+const createPage = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     axios
         .post("/api/v1/blog-pages", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
+            router.push({
+                name: "update-blog-page",
+                params: { slug: formData.value.slug}
+            });
+            createMode.value = false;
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -176,7 +183,7 @@ const createPost = (): void => {
         });
 };
 
-const updatePost = (): void => {
+const updatePage = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     if (
@@ -188,6 +195,7 @@ const updatePost = (): void => {
     axios
         .put(`/api/v1/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            // router.push({ name: "blog-page" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -212,9 +220,9 @@ const saveNote = (note) => {
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal
     if (typeof route.params.slug != "undefined") {
-        updatePost();
+        updatePage();
     } else {
-        createPost();
+        createPage();
     }
 };
 
@@ -382,6 +390,7 @@ function closeModal2() {
             :btnText="btnText"
             :createMode="createMode"
             :pageSeo="pageSeo"
+            :pageUrl="pageUrl"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
