@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ButtonOutline from "@/components/ButtonOutline.vue";
+import Button from "@/components/Button.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Header from "@/components/Header.vue";
@@ -212,7 +212,7 @@ const isAllChecked = computed(() => {
                                     class="max-w-[320px]"
                                     v-model="filters.search_trip"
                                 />
-                                <ButtonOutline
+                                <Button
                                     classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                                     @click="addNewTrips"
                                 >
@@ -220,7 +220,7 @@ const isAllChecked = computed(() => {
                                         <AddSvg />
                                     </span>
                                     Add New Tours
-                                </ButtonOutline>
+                                </Button>
                             </div>
                         </div>
                         <div class="mt-8" v-if="loading">
