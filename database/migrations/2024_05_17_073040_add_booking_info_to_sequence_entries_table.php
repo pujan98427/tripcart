@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('sequence_entries', function (Blueprint $table) {
-            $table->json('booking_info')->nullable();
+            $table->json('booking_info')->nullable()->after('customer_details');
         });
     }
 
