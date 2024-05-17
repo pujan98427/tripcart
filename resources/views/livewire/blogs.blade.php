@@ -49,6 +49,7 @@
                                     <img src="{{ $post->featured_image }}"
                                          class="rounded-t-2xl" alt="" srcset="">
                                         </a>
+                                @else
                                         <div
                                         class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
                                         v-else
