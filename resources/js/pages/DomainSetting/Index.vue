@@ -71,7 +71,6 @@ const getDomain = (): void => {
 };
 
 const testConnection = (): void => {
-    console.log("asdasbdkasjbkds");
     if (agencyData.value.custom_domain) {
         let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
         axios
