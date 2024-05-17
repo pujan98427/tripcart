@@ -183,7 +183,6 @@ const updateDestination = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
-            router.push({ name: "destination" });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

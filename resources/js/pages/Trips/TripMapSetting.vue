@@ -65,11 +65,11 @@ onMounted(() => {
     getGalleryImages();
 });
 
-const saveChangedData = (pushToTripList: boolean) => {
-    createMapSetting(false, pushToTripList);
+const saveChangedData = () => {
+    createMapSetting(false);
 }
 
-const createMapSetting = (showToast = true, pushToTripList): void => {
+const createMapSetting = (showToast = true): void => {
     //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
 
     const form = new FormData();
@@ -96,11 +96,6 @@ const createMapSetting = (showToast = true, pushToTripList): void => {
             if(showToast){
                 emits("saved", "TripFaqSetting");
                 toast.success("Saved successfully");
-            }
-            if(pushToTripList){
-                router.push({
-                    name: 'trips-list'
-                });
             }
         })
         .catch((error: AxiosError) => {

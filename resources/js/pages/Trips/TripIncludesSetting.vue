@@ -38,11 +38,11 @@ const emits = defineEmits<{
     (event: 'saved', menu: string);
 }>();
 
-const saveChangedData = (pushToTripList: boolean) => {
-    createIncludeExcludes(false, pushToTripList);
+const saveChangedData = () => {
+    createIncludeExcludes(false);
 }
 
-const createIncludeExcludes = (showToast = true, pushToTripList): void => {
+const createIncludeExcludes = (showToast = true): void => {
     /*if (!tripStore.isTripSaved) {
       toast.warning('Please save the tour first');
       return;
@@ -59,11 +59,6 @@ const createIncludeExcludes = (showToast = true, pushToTripList): void => {
             if(showToast){
                 emits('saved', 'PriceSetting');
                 toast.success('Saved successfully');
-            }
-            if(pushToTripList){
-                router.push({
-                    name: 'trips-list'
-                });
             }
         })
         .catch((error: AxiosError) => {

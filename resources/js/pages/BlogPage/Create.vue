@@ -167,7 +167,6 @@ const createPost = (): void => {
         .post("/api/v1/blog-pages", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
-            router.push({ name: "blog-page" });
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -189,7 +188,6 @@ const updatePost = (): void => {
     axios
         .put(`/api/v1/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            router.push({ name: "blog-page" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {

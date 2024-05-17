@@ -166,11 +166,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = (pushToTripList: boolean) => {
-    savePricing(false, pushToTripList);
+const saveChangedData = () => {
+    savePricing(false);
 }
 
-function savePricing(showToast = true, pushToTripList): void {
+function savePricing(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -184,11 +184,6 @@ function savePricing(showToast = true, pushToTripList): void {
             if(showToast){
                 emits("saved", "DateSetting");
                 toast.success(response.data.message);
-            }
-            if(pushToTripList){
-                router.push({
-                    name: 'trips-list'
-                });
             }
         })
         .catch((error: AxiosError) => {

@@ -331,11 +331,11 @@ const updateExtraService = () => {
  *  Add Extra Service in Trip
  */
 
-const saveChangedData = (pushToTripList: boolean) => {
-    createTripExtraService(false, pushToTripList);
+const saveChangedData = () => {
+    createTripExtraService(false);
 }
 
-const createTripExtraService = (showToast = true, pushToTripList) => {
+const createTripExtraService = (showToast = true) => {
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
             toast.warning('Please, save trip first');
@@ -353,11 +353,6 @@ const createTripExtraService = (showToast = true, pushToTripList) => {
                 if(showToast){
                     emits('saved', 'TripInfoSetting');
                     toast.success('Created Successfully');
-                }
-                if(pushToTripList){
-                    router.push({
-                        name: 'trips-list'
-                    });
                 }
             })
             .catch((error: AxiosError) => {

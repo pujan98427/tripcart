@@ -291,11 +291,11 @@ const resetValidationErrors = () => {
     };
 };
 
-const saveChangedData = (pushToTripList: boolean) => {
-    updateTrip(false, pushToTripList);
+const saveChangedData = () => {
+    updateTrip(false);
 };
 
-const updateTrip = (showToast = true, pushToTripList): void => {
+const updateTrip = (showToast = true): void => {
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -341,11 +341,6 @@ const updateTrip = (showToast = true, pushToTripList): void => {
             if (showToast) {
                 emits("saved", "ItinerarySetting");
                 toast.success(message);
-            }
-            if (pushToTripList) {
-                router.push({
-                    name: "trips-list",
-                });
             }
         })
         .catch((error: AxiosError) => {

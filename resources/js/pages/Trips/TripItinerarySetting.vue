@@ -189,11 +189,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = (pushToTripList: boolean) => {
-    saveItineraries(false, pushToTripList);
+const saveChangedData = () => {
+    saveItineraries(false);
 }
 
-const saveItineraries = (showToast = true, pushToTripList): void => {
+const saveItineraries = (showToast = true): void => {
     axios
         .post(`/api/v1/trip/${tripSlug}/update-itinerary-title`, {
             itinerary_title: generalTrip.value.itinerary_title,
@@ -208,11 +208,6 @@ const saveItineraries = (showToast = true, pushToTripList): void => {
                     if(showToast){
                         toast.success("Saved successfully");
                         emits("saved", "IncludesSetting");
-                    }
-                    if(pushToTripList){
-                        router.push({
-                            name: 'trips-list'
-                        });
                     }
                 })
                 .catch((error: AxiosError) => {

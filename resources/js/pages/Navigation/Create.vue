@@ -192,9 +192,6 @@ function storeMenu(): void {
         })
         .then((response: AxiosResponse) => {
             toast.success("Menu saved successfully");
-            router.push({
-                name: "navigation",
-            });
         })
         .catch((error: AxiosError) => {
             if (error.response.status === 422) {

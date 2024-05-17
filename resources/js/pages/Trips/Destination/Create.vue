@@ -139,7 +139,6 @@ const createDestination = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
-            router.push({ name: "destination" });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

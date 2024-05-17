@@ -133,7 +133,6 @@ const createPostCategory = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
-            router.push({ name: "post-category" });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

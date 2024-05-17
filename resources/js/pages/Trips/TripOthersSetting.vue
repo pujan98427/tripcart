@@ -27,11 +27,11 @@ const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
 
-const saveChangedData = (pushToTripList: boolean) => {
-    updateOtherInfo(false, pushToTripList);
+const saveChangedData = () => {
+    updateOtherInfo(false);
 }
 
-const updateOtherInfo = (showToast = true, pushToTripList) => {
+const updateOtherInfo = (showToast = true) => {
     if (!tripStore.isTripSaved) {
         toast.warning('Please save the tour first');
         return;
@@ -51,11 +51,6 @@ const updateOtherInfo = (showToast = true, pushToTripList) => {
             if(showToast){
                 saveOthers();
                 toast.success('Saved successfully');
-            }
-            if(pushToTripList){
-                router.push({
-                    name: 'trips-list'
-                });
             }
         })
         .catch((error: AxiosError) => {

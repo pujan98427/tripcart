@@ -148,14 +148,14 @@ function createDate(date: string): void {
     localDate.value = '';
 }
 
-const saveChangedData = (pushToTripList: boolean) => {
-    saveDate(false, pushToTripList);
+const saveChangedData = () => {
+    saveDate(false);
 }
 
 /**
  * Store date
  */
-function saveDate(showToast = true, pushToTripList): void {
+function saveDate(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning('Please, save trip first');
         return;
@@ -172,11 +172,6 @@ function saveDate(showToast = true, pushToTripList): void {
             if(showToast){
                 emits('saved', 'ExtraService');
                 toast.success('Saved successfully');
-            }
-            if(pushToTripList){
-                router.push({
-                    name: 'trips-list'
-                });
             }
         })
         .catch((error: AxiosError) => {

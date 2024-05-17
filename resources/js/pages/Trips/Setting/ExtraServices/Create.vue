@@ -98,7 +98,6 @@ const createExtraService = () => {
             serviceItems: formData.value,
         })
         .then((response: AxiosResponse) => {
-            router.push({ name: "trip-extra-services" });
             toast.success("Created Successfully");
         })
         .catch((error) => {

@@ -175,7 +175,6 @@ const updatePostCategory = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
-            router.push({ name: "post-category" });
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error

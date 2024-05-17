@@ -157,7 +157,6 @@ const createActivity = (): void => {
         .post("/api/v1/trip/activities", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
-            router.push({ name: "activity" });
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -179,7 +178,6 @@ const updateActivity = (): void => {
     axios
         .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            router.push({ name: "activity" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {

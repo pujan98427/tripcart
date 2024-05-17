@@ -174,9 +174,6 @@ function updateMenu(verbose: boolean = true): void {
         .then((response: AxiosResponse) => {
             if (verbose) {
                 toast.success("Menu updated successfully");
-                router.push({
-                    name: "navigation",
-                });
             }
         })
         .catch((error: AxiosError) => {

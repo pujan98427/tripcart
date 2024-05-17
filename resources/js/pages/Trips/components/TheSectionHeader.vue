@@ -76,8 +76,8 @@ function closeSeoModal() {
 
 const emits = defineEmits(['toggleImageModalGeneral', 'updateSelectedImages', 'removeSeoSelectedImage', 'saveChangedData']);
 
-const saveChangedData = (pushToTripList: boolean = false) => {
-    emits('saveChangedData', pushToTripList);
+const saveChangedData = () => {
+    emits('saveChangedData');
 }
 
 const toggleImageModalGeneral = (socialType: string) => {

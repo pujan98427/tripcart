@@ -70,11 +70,11 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = (pushToTripList: boolean) => {
-    save(true, false, pushToTripList);
+const saveChangedData = () => {
+    save(true, false);
 };
 
-function save(canEmit = true, showToast = true, pushToTripList): void {
+function save(canEmit = true, showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -92,11 +92,6 @@ function save(canEmit = true, showToast = true, pushToTripList): void {
                 }
             }
             faqError.value = [];
-            if (pushToTripList) {
-                router.push({
-                    name: "trips-list",
-                });
-            }
         })
         .catch((error) => {
             if (error.response.status === 422) {
