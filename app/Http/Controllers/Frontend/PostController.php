@@ -51,6 +51,9 @@ class PostController extends Controller
             ->with(["author:id,first_name,last_name", "postCategories:id,title"])
             ->whereSlug($slug)
             ->first();
+        if (!$post){
+            abort(404);
+        }
         $description = json_decode($post->description, true);
         $post->blocks = is_array($description) ? $description["blocks"] : [];
         $post->featured_image = $post->galleries ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;

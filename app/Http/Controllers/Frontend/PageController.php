@@ -136,8 +136,10 @@ class PageController extends Controller
         $page = BlogPage::query()
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
-            ->firstOrFail();
-
+            ->first();
+        if (!$page){
+            abort(404);
+        }
 //        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
 //        $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
 
