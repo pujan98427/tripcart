@@ -46,7 +46,7 @@ class EmailTemplateFormattingService
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
             '{booking_details}' => $booking_details,
-            '{tour_booked_date}' => $booking->created_at>format('j M, Y (D)'),
+            '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
             '{tour_end_date}' => $endsOn?$endsOn->format('j M, Y (D)'):null,
             '{site_name}' => $agency?$agency->name:'Excurlo',

@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Services\Email;
+
+use App\Mail\TestSequenceEmailFormat;
+use App\Models\EmailSequenceEmail;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
+
+class TestEmailFormatService
+{
+    /**
+     * Send formatted email
+     *
+     * @param  EmailSequenceEmail  $email
+     * @param  string|null  $testEmail
+     * @return void
+     */
+    public static function sendEmail(EmailSequenceEmail $email, string|null $testEmail): void
+    {
+        $user = User::select(['id', 'first_name', 'last_name', 'email'])->where('id', $email->user_id)->first();
+
+        $formattedEmailContent = static::parsePersonalization($user, $email);
+
+        static::execute($formattedEmailContent, $user, $testEmail);
+    }
+
+    /**
+     * Parse personalization to their meaning
+     *
+     * @param  User  $user
+     * @param  EmailSequenceEmail  $email
+     * @return array
+     */
+    private static function parsePersonalization(User $user, EmailSequenceEmail $email): array
+    {
+        $fillUpTable = [
+            '{tour_name}' => 'Test tour name',
+            '{customer_first_name}' => $user->first_name,
+            '{customer_full_name}' => $user->first_name.' ' . $user->last_name,
+            '{customer_last_name}' => $user->last_name,
+            '{booking_details}' => 'Booking Details',
+            '{tour_booked_date}' => now()->format('j M, Y (D)'),
+            '{tour_start_date}' => now()->addDay()->format('j M, Y (D)'),
+            '{tour_end_date}' => now()->addDays(2)->format('j M, Y (D)'),
+            '{site_name}' => 'Excurlo',
+        ];
+
+        $keyWordsArray = [
+            '{tour_name}',
+            '{customer_first_name}',
+            '{customer_full_name}',
+            '{customer_last_name}',
+            '{booking_details}',
+            '{tour_booked_date}',
+            '{tour_start_date}',
+            '{tour_end_date}',
+            '{site_name}',
+        ];
+
+        $keyWordsPlacementArray = [
+            $fillUpTable['{tour_name}'] ?? 'Tour Name',
+            $fillUpTable['{customer_first_name}'] ?? 'Customer',
+            $fillUpTable['{customer_full_name}'] ?? 'Customer Name',
+            $fillUpTable['{customer_last_name}'] ?? 'Name',
+            $fillUpTable['{booking_details}'] ?? 'Booking Details',
+            $fillUpTable['{tour_booked_date}'],
+            $fillUpTable['{tour_start_date}'],
+            $fillUpTable['{tour_end_date}'],
+            $fillUpTable['{site_name}']??'Excurlo',
+        ];
+
+        $formattedSubject = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->subject
+        );
+
+        $formattedBody = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->body
+        );
+
+        $emailBody = str_ireplace('<p><br></p>', '', $formattedBody);
+
+        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
+    }
+
+    /**
+     * Send email to dedicated client
+     *
+     * @param  array  $formattedEmailContent
+     * @param  User  $coach
+     * @return void
+     */
+    private static function execute(array $formattedEmailContent, User $user, string|null $testEmail): void
+    {
+
+        $basic_info = [
+            'subject' => $formattedEmailContent['formattedSubject'],
+            'body' => $formattedEmailContent['formattedBody'],
+        ];
+
+        $user_name = $user?->first_name . ' ' . $user?->last_name;
+
+        $sender_information = [
+            'user_name' => $user_name,
+            'to_email' => $user?->email,
+            'from_email' => $user?->email,
+        ];
+
+        Mail::to($testEmail ?? $sender_information['to_email'])
+            ->send(new TestSequenceEmailFormat($sender_information, $basic_info));
+    }
+}

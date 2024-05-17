@@ -8,6 +8,8 @@ use App\Response\ApiResponse;
 use App\Models\EmailSequenceEmail;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Email\EmailSequenceResource;
+use App\Services\Email\TestEmailFormatService;
+use Illuminate\Support\Facades\Notification;
 use Spatie\FlareClient\Api;
 
 class EmailNotificationController extends Controller
@@ -53,9 +55,19 @@ class EmailNotificationController extends Controller
         return ApiResponse::successObject($email_notification, 'Email notification created successfully', Response::HTTP_CREATED);
     }
 
-    public function sendTestEmail($notification_id)
+    public function sendTestEmail(Request $request, $notification_id)
     {
-        return ApiResponse::successObject([], 'Test email sent successfully', Response::HTTP_OK);
+        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->first();
+        if (!$notification) {
+            return ApiResponse::error([], 'Email notification not found', Response::HTTP_NOT_FOUND);
+        }else{
+            $testEmail = null;
+            if ($request->has('email') && !empty($request->email)) {
+                $testEmail = $request->email;
+            }
+            TestEmailFormatService::sendEmail($notification, $testEmail);
+            return ApiResponse::successObject([], 'Test email sent successfully', Response::HTTP_OK);
+        }
     }
 
     public function destroy($notification_id)
