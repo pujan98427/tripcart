@@ -71,7 +71,8 @@ const getDomain = (): void => {
 };
 
 const testConnection = (): void => {
-    if (agencyData.value.has_custom_domain && agencyData.value.custom_domain) {
+    console.log("asdasbdkasjbkds");
+    if (agencyData.value.custom_domain) {
         let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
         axios
             .post(`/api/v1/check-connection/`, { url: url })
