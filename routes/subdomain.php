@@ -75,6 +75,9 @@ $domain = env('HOSTING_DOMAIN_URL');
 Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
@@ -116,8 +119,5 @@ Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
 
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
-    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 })->middleware(SubdomainValidation::class);
 }
