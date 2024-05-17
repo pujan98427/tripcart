@@ -6,7 +6,6 @@ use App\Models\TripPriceCategory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Log;
 
 class PriceResurce extends JsonResource
 {
@@ -18,7 +17,6 @@ class PriceResurce extends JsonResource
     public function toArray(Request $request): array
     {
     // To get only active price categories data
-        Log::info($this->provisionPriceCategory());
         if($this->provisionPriceCategory()->status){
             return [
                 'name' => $this->provisionPriceCategory()->label,
@@ -38,6 +36,6 @@ class PriceResurce extends JsonResource
 
     private function provisionPriceCategory(): object
     {
-        return (TripPriceCategory::select(['label', 'slug', 'status'])->where('id', $this->trip_price_category_id)->where('user_id', auth()->id())->first());
+        return (TripPriceCategory::select(['id', 'user_id', 'label', 'slug', 'status'])->where('id', $this->trip_price_category_id)->where('user_id', auth()->id())->first());
     }
 }
