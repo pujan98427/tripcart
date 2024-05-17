@@ -114,7 +114,7 @@ function emitOwner(mailOwner: string) {
                     </span>
                     <span
                         class="  w-2 h-2 rounded-full inline-block "
-                        :class="mailType.identifier == 'trip_reschedule' ? 'bg-base-50 ' : 'bg-alert-green'"
+                        :class="mailType.is_active ? 'bg-alert-green ' : 'bg-alert-red'"
                     ></span>
 
                 </span>

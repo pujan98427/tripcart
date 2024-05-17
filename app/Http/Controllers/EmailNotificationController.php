@@ -42,12 +42,12 @@ class EmailNotificationController extends Controller
             'name' => $reqest->name,
             'subject' => $reqest->subject,
             'body' => $reqest->body,
-            'is_scheduled' => $reqest->is_scheduled?:false,
+            'is_scheduled' => $reqest->is_scheduled,
             'trigger' => TriggerType::BookingConfirmed->value,
             'trigger_timing' => $reqest->trigger_timing?:'after',
             'trigger_duration' => $reqest->trigger_duration?:'1',
             'trigger_unit' => $reqest->trigger_unit?:'minute',
-            'is_active' => $reqest->is_active?:true,
+            'is_active' => $reqest->is_active,
         ]);
         return ApiResponse::successObject($email_notification, 'Email notification created successfully', Response::HTTP_CREATED);
     }
