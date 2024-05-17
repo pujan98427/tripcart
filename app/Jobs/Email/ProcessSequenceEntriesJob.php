@@ -26,7 +26,13 @@ class ProcessSequenceEntriesJob implements ShouldQueue
         public string $resourceType,
         public int $userId,
         public string $customerName,
-        public string $customerEmail
+        public string $customerEmail,
+        public string $paymentProcessor,
+        public string $endsOn,
+        public string $trip,
+        public float $travellerSumAmount,
+        public float $extraServiceSumAmount,
+        public string $currency
     ){}
 
     /**
@@ -51,6 +57,16 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                 [
                     'name' => $this->customerName,
                     'email' => $this->customerEmail
+                ]
+            ),
+            'booking_info'=>json_encode(
+                [
+                    'payment_processor' => $this->paymentProcessor??null,
+                    'ends_on' => $this->endsOn??null,
+                    'trip' => $this->trip??null,
+                    'traveller_sum_amount' => $this->travellerSumAmount??null,
+                    'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
+                    'currency' => $this->currency??null
                 ]
             ),
             'sequence_email_id' => $sequence->id,

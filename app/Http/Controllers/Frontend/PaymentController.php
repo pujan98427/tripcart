@@ -168,7 +168,7 @@ class PaymentController extends Controller
                         $currency
                     )
                 );
-            // ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email);
+            // ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name, $endsOn, $trip, $travellerSumAmount, $extraServiceSumAmount, $currency);
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,

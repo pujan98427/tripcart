@@ -16,6 +16,7 @@ class SequenceEntry extends Model
         'resourceable_type',
         'resourceable_id',
         'customer_details',
+        'booking_info',
         'sequence_email_id',
         'is_pending',
         'is_executed',
@@ -27,7 +28,8 @@ class SequenceEntry extends Model
         'execute_at' => 'datetime',
         'executed_at' => 'datetime',
         'created_at' => 'datetime',
-        'customer_details' => 'json'
+        'customer_details' => 'json',
+        'booking_info' => 'json'
     ];
 
     public function coach()

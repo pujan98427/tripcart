@@ -3,8 +3,14 @@
 namespace App\Services\Email;
 
 use App\Mail\MasterEmailFormat;
+use App\Models\Agency;
+use App\Models\Bookkeeping;
 use App\Models\EmailSequenceEmail;
+use App\Models\ExtraServiceItem;
+use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
+use App\Models\Trip;
+use App\Models\TripPriceCategory;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Mail;
@@ -29,24 +35,21 @@ class EmailTemplateFormattingService
     private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
     {
         $clientName = static::resolveClientName($sequenceEntryInstance);
+        $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
         $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
-        $endsOn = Carbon::parse($booking->starts_at);
+        $endsOn = $booking_details?$booking_details['ends_on']:null;
+        $agency = Agency::where('user_id', $user->id)->first();
 
-        if (strtolower($booking->trip->duration_type) === 'day') {
-            $endsOn->addDays($booking->trip->duration_value_day - 1);
-        } else {
-            $endsOn->addHours($booking->trip->duration_value_day - 1);
-        }
         $fillUpTable = [
             '{tour_name}' => $booking->trip->name,
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
-            '{booking_details}' => $booking,
+            '{booking_details}' => $booking_details,
             '{tour_booked_date}' => $booking->created_at>format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
-            '{tour_end_date}' => $endsOn->format('j M, Y (D)'),
-            '{site_name}' => 'Excurlo',
+            '{tour_end_date}' => $endsOn?$endsOn->format('j M, Y (D)'):null,
+            '{site_name}' => $agency?$agency->name:'Excurlo',
         ];
 
         $keyWordsArray = [
@@ -160,5 +163,35 @@ class EmailTemplateFormattingService
         }
 
         return ['full_name' => $clientFullName, 'first_name' => $split_name['first_name'], 'last_name' => $split_name['last_name']];
+    }
+
+    public static function resolveBookingDetails($sequenceEntryInstance): array
+    {
+        $booking_details = [];
+        $decodedBookingDetails = json_decode($sequenceEntryInstance->booking_details);
+
+        if (!$decodedBookingDetails) {
+            $booking_details = [];
+        }
+        if (property_exists($decodedBookingDetails, 'payment_processor')) {
+            $booking_details['payment_processor'] = $decodedBookingDetails->payment_processor;
+        }
+        if (property_exists($decodedBookingDetails, 'ends_on')) {
+            $booking_details['ends_on'] = $decodedBookingDetails->ends_on;
+        }
+        if (property_exists($decodedBookingDetails, 'trip')) {
+            $booking_details['trip'] = $decodedBookingDetails->trip;
+        }
+        if (property_exists($decodedBookingDetails, 'traveller_sum_amount')) {
+            $booking_details['traveller_sum_amount'] = $decodedBookingDetails->traveller_sum_amount;
+        }
+        if (property_exists($decodedBookingDetails, 'extra_service_sum_amount')) {
+            $booking_details['extra_service_sum_amount'] = $decodedBookingDetails->extra_service_sum_amount;
+        }
+        if (property_exists($decodedBookingDetails, 'currency')) {
+            $booking_details['currency'] = $decodedBookingDetails->currency;
+        }
+
+        return $booking_details;
     }
 }
