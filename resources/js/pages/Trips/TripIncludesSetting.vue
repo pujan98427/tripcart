@@ -109,7 +109,7 @@ onMounted(() => {
                         <div class="flex-1">
                             <Input
                                 type="text"
-                                placeholder=" Includes Title  goes here..."
+                                placeholder="The Cost Includes"
                                 class="w-full"
                                 v-model="includesExcludes.includes_title"
                             />
@@ -167,7 +167,7 @@ onMounted(() => {
                         <div class="flex-1">
                             <Input
                                 type="text"
-                                placeholder=" Excludes Title  goes here..."
+                                placeholder="The Cost Excludes"
                                 class="w-full"
                                 v-model="includesExcludes.excludes_title"
                             />
