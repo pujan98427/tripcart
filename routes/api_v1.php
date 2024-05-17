@@ -224,7 +224,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('email')->group( function() {
         Route::get('/notifications', [EmailNotificationController::class, 'index']);
         Route::post('/notifications', [EmailNotificationController::class, 'store']);
-        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware(['throttle:emailsPerMinute', 'throttle:emailsPerHour']);
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
     });
 });
