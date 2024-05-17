@@ -9,6 +9,7 @@ use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Middleware\SubdomainValidation;
 use App\Models\Agency;
+use App\Models\BlogPage;
 use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
@@ -76,7 +77,6 @@ Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
@@ -114,9 +114,11 @@ Route::group(['domain' => "{account}.$domain"], function () {
         Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
         Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+        Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
     }
 
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
 
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
 })->middleware(SubdomainValidation::class);
