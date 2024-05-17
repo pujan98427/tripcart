@@ -63,7 +63,7 @@ class ActivityController extends Controller
         $site_url = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => "https://$agency->custom_domain", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Activities'],
         ];
         $activity_cache_name = "activities_list_" . $agency->user->slug;

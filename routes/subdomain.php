@@ -27,7 +27,6 @@ if ($agency) {
 //        Route::get('/blog', [PageController::class, 'customDomainBlog'])->name('agency.custom.blog');
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
         Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-        Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
         Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 
 
@@ -62,9 +61,11 @@ if ($agency) {
             Route::get("/$seoTrip", $searchClass);
 
             Route::get("/$seoActivity", [ActivityController::class, 'customDomainIndex']);
+            Route::get("/$seoDestination", [DestinationFrontController::class, 'customDomainIndex']);
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
         }
 
         Route::get('/{destination}', [DestinationFrontController::class, 'customDomainIndex']);
