@@ -116,7 +116,8 @@ Route::group(['domain' => "{account}.$domain"], function () {
     Route::get('/{destination}', [DestinationFrontController::class, 'index']);
 
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-    Route::get('/category', [PostController::class, 'index'])->name('posts.index');
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 })->middleware(SubdomainValidation::class);
 }
