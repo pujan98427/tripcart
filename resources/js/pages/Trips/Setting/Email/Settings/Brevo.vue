@@ -1,11 +1,70 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
-import { ref } from "vue";
-let passwordTypePassword = ref(true, true);
+import ValidationError from "@/components/ValidationError.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { createToaster } from '@/toast';
+import { useDebounceFn } from "@vueuse/core";
+
+const toast = createToaster();
+let passwordTypePassword = ref(true);
+const listids = ref([]);
+
+const props = defineProps({
+    errors:[],
+});
+
+interface BrevoInterface {
+    api_key : string,
+    list_id : string,
+}
+
+const brevo = ref<BrevoInterface>({
+    api_key: '',
+    list_id: '',
+});
+
+
+const emit = defineEmits(['getIntegrationData']);
+
+const getIntegrationData = () => {
+    emit('getIntegrationData', brevo.value);
+}
+
+onMounted(() => {
+    fetchIntegrationData();
+});
+
+const fetchIntegrationData = () => {
+    axios
+    .get('/api/v1/email-settings/brevo')
+    .then((response: AxiosResponse) => {
+        brevo.value = response.data.data.integration;
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while fetching integration");
+    })
+}
+const getBrevoListIds = (api_key) =>{
+    axios
+        .get("/api/v1/email-settings/brevo/brevo-list-ids",{
+            params: {
+                api_key: api_key
+            }
+        })
+        .then((response:AxiosResponse) => {
+            listids.value = response.data;
+        })
+        .catch((error: AxiosError) => {
+            listids.value = [];
+        });
+}
+const debounceFn = useDebounceFn(() => {
+    getIntegrationData();
+    getBrevoListIds(brevo.value.api_key);
+}, 600);
 </script>
 <template>
     <div class="mt-6">
@@ -25,6 +84,8 @@ let passwordTypePassword = ref(true, true);
                             class="w-full"
                             placeholder="xkeysib------"
                             :type="passwordTypePassword ? 'password' : 'text'"
+                            v-model="brevo.api_key"
+                            @keyup="debounceFn"
                         />
                         <span
                         v-if="!passwordTypePassword"
@@ -45,7 +106,7 @@ let passwordTypePassword = ref(true, true);
                         <a href="" class="text-primary-100">Follow this link</a>
                         to get an API Key for Brave
                     </p>
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.api_key:null"/>
                 </div>
             </div>
             <div class="flex items-start flex-col tablet-md:flex-row gap-4">
@@ -54,16 +115,22 @@ let passwordTypePassword = ref(true, true);
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
                     >
-                        Sending Domain
+                        List Id
                     </label>
                 </div>
                 <div class="flex-1">
                     <div class="">
-                        <Input
-                            class="w-full"
-                            placeholder="Domain..."
-                            type="url"
-                        />
+                        <select @change="getIntegrationData" v-model="brevo.list_id" class="rounded px-4 w-full shadow-1 h-11 border border-base-30 text-sm text-base-100 placeholder-base-40">
+                            <option
+                                v-for="(
+                                data, list_index
+                                ) in listids"
+                                :value="list_index"
+                                :key="list_index"
+                            >
+                                {{ data }}
+                            </option>
+                        </select>
                     </div>
                     <p class="text-xs text-base-70 mt-1 leading-[1.7]">
                         Please input the sending domain/subdomain you configured
@@ -73,55 +140,9 @@ let passwordTypePassword = ref(true, true);
                             >Brevo Documentation</a
                         >
                     </p>
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.list_id:null"/>
                 </div>
             </div>
-            <div class="border-t border-base-30"></div>
-            <h3 class="text-xl">Sender Details</h3>
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Name
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="Name here..."
-                        type="url"
-                    />
-
-                    <ValidationError />
-                </div>
-            </div>
-            <div class="flex  flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Email
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="user@travelsaas.com"
-                        type="url"
-                    />
-
-                    <ValidationError />
-                </div>
-            </div>
-        </div>
-        <div class="border-t border-base-30 my-8"></div>
-        <div class="flex gap-4">
-            <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
-            <Button classes="py-2.5 px-6 text-sm" type="submit"> Save Settings </Button>
-
         </div>
     </div>
 </template>

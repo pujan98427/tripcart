@@ -4,7 +4,10 @@ use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\DifficultyController;
+use App\Http\Controllers\EmailIntegrationController;
+use App\Http\Controllers\EmailNotificationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
 use App\Http\Controllers\FileController;
@@ -17,7 +20,9 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
+use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
+use App\Http\Controllers\SmtpController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
@@ -211,6 +216,21 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+
+    Route::prefix('email-settings')->group( function() {
+        Route::get('/', [EmailIntegrationController::class, 'index']);
+        Route::post('/', [EmailIntegrationController::class, 'store']);
+        Route::get('brevo', [BrevoController::class, 'index']);
+        Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
+        Route::get('smtp', [SmtpController::class, 'index']);
+        Route::get('sendgrid', [SendGridController::class, 'index']);
+    });
+    Route::prefix('email')->group( function() {
+        Route::get('/notifications', [EmailNotificationController::class, 'index']);
+        Route::post('/notifications', [EmailNotificationController::class, 'store']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail'])->middleware(['throttle:emailsPerMinute', 'throttle:emailsPerHour']);
+        Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
+    });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

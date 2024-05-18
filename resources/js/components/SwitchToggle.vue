@@ -21,6 +21,14 @@ const emit = defineEmits<{
 watch(switchEnabled, (newValue) => {
     emit("update:modelValue", newValue);
 });
+
+// Watch for changes in the modelValue prop and update the internal state
+watch(
+  () => props.modelValue,
+  (newVal) => {
+    switchEnabled.value = !!newVal;
+  }
+);
 </script>
 
 <template>

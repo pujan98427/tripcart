@@ -28,6 +28,14 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+        //Rate limit for sending testing email in notification sequence
+        RateLimiter::for('emailsPerMinute', function ($request) {
+            return Limit::perMinute(1)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('emailsPerHour', function ($request) {
+            return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
+        });
 
         // Change encrypted paymentId to Model for controller model binding
         Route::bind('paymentId', function ($value) {

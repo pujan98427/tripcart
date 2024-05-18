@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Heading from "@/components/Header.vue";
@@ -9,7 +9,6 @@ import EmailLog from "./Log/Index.vue";
 import { computed } from "vue";
 
 const selectedOption = ref<string>("notification");
-
 // Define the tab navigation options
 const tabNavigation = [
     {
@@ -34,6 +33,7 @@ const selectedTab = computed(() => {
     return tabNavigation.find((tab) => tab.value === selectedOption.value)
         ?.file;
 });
+
 </script>
 <template>
     <layout>

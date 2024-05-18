@@ -56,6 +56,26 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_login_at' => 'datetime'
     ];
 
+    public function emailIntegration()
+    {
+        return $this->hasMany(EmailIntegration::class, 'user_id');
+    }
+
+    public function brevo()
+    {
+        return $this->hasOne(Brevo::class, 'user_id');
+    }
+
+    public function smtp()
+    {
+        return $this->hasOne(Smtp::class, 'user_id');
+    }
+
+    public function sendgrid()
+    {
+        return $this->hasOne(Sendgrid::class, 'user_id');
+    }
+    
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);
@@ -122,5 +142,10 @@ class User extends Authenticatable implements MustVerifyEmail
     public function priceCategories(): HasMany
     {
         return $this->hasMany(TripPriceCategory::class);
+    }
+
+    public function emailSequenceEmails(): HasMany
+    {
+        return $this->hasMany(EmailSequenceEmail::class);
     }
 }

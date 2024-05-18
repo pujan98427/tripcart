@@ -5,6 +5,7 @@ declare(strict_types = 1);
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\Bookkeeping;
@@ -140,33 +141,34 @@ class PaymentController extends Controller
         $currency = $agency->currency;
 
         if ($paymentDetail) {
-            Notification::send(
-                $agency->user,
-                new AdminBookingDetails(
-                    $paymentDetail,
-                    $booking,
-                    $paymentProcessor->name,
-                    $endsOn,
-                    $trip,
-                    $travellerSumAmount,
-                    $extraServiceSumAmount,
-                    $currency
-                )
-            );
-            Notification::route('mail', $booking->travellers->first()->email)
-                ->notify(
-                    new ClientBookingDetails(
-                        $booking->travellers->first()->full_name,
-                        $paymentDetail,
-                        $booking,
-                        $paymentProcessor->name,
-                        $endsOn,
-                        $trip,
-                        $travellerSumAmount,
-                        $extraServiceSumAmount,
-                        $currency
-                    )
-                );
+            // Notification::send(
+            //     $agency->user,
+            //     new AdminBookingDetails(
+            //         $paymentDetail,
+            //         $booking,
+            //         $paymentProcessor->name,
+            //         $endsOn,
+            //         $trip,
+            //         $travellerSumAmount,
+            //         $extraServiceSumAmount,
+            //         $currency
+            //     )
+            // );
+            // Notification::route('mail', $booking->travellers->first()->email)
+            //     ->notify(
+            //         new ClientBookingDetails(
+            //             $booking->travellers->first()->full_name,
+            //             $paymentDetail,
+            //             $booking,
+            //             $paymentProcessor->name,
+            //             $endsOn,
+            //             $trip,
+            //             $travellerSumAmount,
+            //             $extraServiceSumAmount,
+            //             $currency
+            //         )
+            //     );
+            ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $currency);
             return view('frontend.payment.success', [
                 'payment' => $paymentDetail,
                 'booking' => $booking,

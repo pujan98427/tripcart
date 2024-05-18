@@ -1,36 +1,51 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
-import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
-import EyeSvg from '@/svgs/EyeSvg.vue';
-import { ref } from "vue";
-let passwordTypePassword = ref(true, true);
+import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { ref, onMounted } from "vue";
+import { createToaster } from '@/toast';
+
+const toast = createToaster();
+let passwordTypePassword = ref(true);
+interface SendGridInterface{
+    api_key : string,
+}
+
+const sendgrid = ref<SendGridInterface>({
+    api_key: '',
+})
+
+
+const props = defineProps({
+    errors:[],
+});
+
+const emit = defineEmits(['getIntegrationData']);
+
+const getIntegrationData = () => {
+    emit('getIntegrationData', sendgrid.value);
+}
+
+onMounted(() => {
+    fetchIntegrationData();
+});
+
+const fetchIntegrationData = () => {
+    axios
+    .get('/api/v1/email-settings/sendgrid')
+    .then((response: AxiosResponse) => {
+        sendgrid.value = response.data.data.integration;
+    })
+    .catch((error: AxiosError) => {
+        toast.error("Error while fetching integration");
+    })
+}
 </script>
 <template>
     <div class="mt-6">
         <div class="space-y-6">
-            <div class="flex  flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                    SendGrid Username
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <div class="">
-                        <Input
-                            class="w-full"
-                            placeholder="Name here.."
-                            type="text"
-                        />
-                    </div>
-                  
-                    <ValidationError />
-                </div>
-            </div>
             <div class="flex items-start flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
@@ -46,6 +61,7 @@ let passwordTypePassword = ref(true, true);
                             class="w-full"
                             placeholder="***********"
                             :type="passwordTypePassword ? 'password' : 'text'"
+                            v-model="sendgrid.api_key"
                         />
                         <span
                         v-if="!passwordTypePassword"
@@ -66,58 +82,9 @@ let passwordTypePassword = ref(true, true);
                         <a href="" class="text-primary-100">Follow this link</a>
                         to get an API Key for Brave
                     </p>
-                    <ValidationError />
+                    <ValidationError :errors="props.errors?props.errors.api_key:null"/>
                 </div>
             </div>
-            <div class="border-t border-base-30"></div>
-            <h3 class="text-xl">Sender Details</h3>
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Name
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="Name here..."
-                        type="url"
-                    />
-
-                    <ValidationError />
-                </div>
-            </div>
-            <div class="flex items-start flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        From Email
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="user@travelsaas.com"
-                        type="url"
-                    />
-                    <p class="text-xs text-base-70 mt-1 leading-[1.7]">
-                        You should use your domain email address. Avoid using Gmail, Yahoo, etc., to avoid landing your emails in spam.
-                    </p>
-
-                    <ValidationError />
-                </div>
-            </div>
-        </div>
-        <div class="border-t border-base-30 my-8"></div>
-        <div class="flex gap-4">
-            <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
-            <Button classes="py-2.5 px-6 text-sm" type="submit"> Save Settings </Button>
-
         </div>
     </div>
 </template>
