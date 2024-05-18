@@ -13,6 +13,7 @@ use App\Models\Trip;
 use App\Models\TripPriceCategory;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Mail;
 
 class EmailTemplateFormattingService
@@ -45,10 +46,13 @@ class EmailTemplateFormattingService
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
-            '{booking_details}' => 'Booking_details',
+            '{booking_details}' => Blade::render(
+                'mail.booking_details',
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+            ),
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
-            '{tour_end_date}' => $endsOn?$endsOn->format('j M, Y (D)'):null,
+            '{tour_end_date}' => $endsOn?Carbon::parse($endsOn)->format('j M, Y (D)'):null,
             '{site_name}' => $agency?$agency->name:'Excurlo',
         ];
 
@@ -108,10 +112,7 @@ class EmailTemplateFormattingService
                 $innerHTML = htmlspecialchars($matches[0]);
             }
 
-            $uniqueId = $entry->sequence->slug;
-            $trackingLink = route('track_clicks_on_email', ['sequence_id' => $uniqueId, 'url' => $href]);
-
-            return '<a href="' . $trackingLink . '">' . $innerHTML . '</a>';
+            return '<a href="#">' . $innerHTML . '</a>';
         }, $formattedEmailContent['formattedBody']);
 
         $basic_info = [
