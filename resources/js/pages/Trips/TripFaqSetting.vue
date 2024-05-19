@@ -159,7 +159,7 @@ function fetchSavedFaqs(): void {
 
 onMounted(() => {
     if (location.name === "trips-edit") {
-        if (faqs.value[0].title.trim() === "") {
+        if (faqs.value[0] && faqs.value[0].title.trim() === "") {
             fetchSavedFaqs();
         }
     }
