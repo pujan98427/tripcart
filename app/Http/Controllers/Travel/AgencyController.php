@@ -43,7 +43,8 @@ class AgencyController extends Controller
             'user_id' => auth()->id(),
             'title' => $request->title,
             'travel_category_id' => $category->id,
-            'domain' => $domain
+            'domain' => $domain,
+            'currency' => '$' // saving currency as USD in default
         ]);
 
         return ApiResponse::noContent();
