@@ -55,7 +55,7 @@ watch( props, () => {
             --titleFontSize:{{ styles.titleFontSize }};
             --descriptionFontSize:{{styles.descriptionFontSize}};
         }
-        {{ props.layout_settings[3]?props.layout_settings[3].value:'' }}
+        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div  class="mt-10 md:mt-24 relative feature-section">
         <div

@@ -126,7 +126,7 @@ const getDestinationsData = () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.layout_settings[7]?props.layout_settings[7].value:'' }}
+        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative destination-section">
         <h2 class="text-center text-6xl">

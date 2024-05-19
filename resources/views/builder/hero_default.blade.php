@@ -20,9 +20,9 @@
         height: 100%;
     }
 </style>
-@if ($layout_settings && $layout_settings[6] && $layout_settings[6]->value)
+@if ($style_settings && $style_settings[2] && $style_settings[2]->value)
     <style>
-        {{ $layout_settings[6]->value }}
+        {{ $style_settings[2]->value }}
     </style>
 @endif
 <section id="userBlockLayout-{{$componentIndex}}" aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">

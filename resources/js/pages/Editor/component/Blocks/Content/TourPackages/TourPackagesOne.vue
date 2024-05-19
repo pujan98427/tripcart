@@ -216,7 +216,7 @@ function showMoreDestinations(index) {
         {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
             styles.batchBackgroundColor
         }}; }
-        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
+        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <h2 class="text-center text-6xl">

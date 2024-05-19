@@ -1,8 +1,9 @@
-@if ($layout_settings && $layout_settings[7] && $layout_settings[7]->value)
+@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
     <style>
-        {{ $layout_settings[7]->value }}
+        {{ $style_settings[1]->value }}
     </style>
 @endif
+
 
 <div class="m-[var(--section-spacing)] relative destination-section">
     <h2 class="text-center text-6xl">

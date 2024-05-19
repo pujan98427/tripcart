@@ -77,13 +77,6 @@ class BlockSeeder extends Seeder
                         "description" => "Enable this option to show the tour search",
                         "classes"=>'border-b my-4',
                     ],
-                    [
-                        "name"=>"custom_css",
-                        "type"=>"custom_css",
-                        "text" => "Custom CSS",
-                        "value" => null,
-                        "classes"=>'',
-                    ],
                 ]),
                 'style_settings'=>json_encode(
                 [
@@ -108,7 +101,14 @@ class BlockSeeder extends Seeder
                             "description" => ["text" => "Description", "value" => 22, "default"=>22,"name"=>"description"]
                         ],
                         "classes"=>'border-b my-4',
-                    ]
+                    ],
+                    [
+                        "name"=>"custom_css",
+                        "type"=>"custom_css",
+                        "text" => "Custom CSS",
+                        "value" => null,
+                        "classes"=>'',
+                    ],
                 ]),
             ],
             [
@@ -165,13 +165,6 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -202,7 +195,14 @@ class BlockSeeder extends Seeder
                             "value"=>"#FF754C",
                             "default"=>"#FF754C",
                             "classes"=>'border-b my-4',
-                        ]
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
                     ]
                 )
             ],
@@ -327,13 +327,6 @@ class BlockSeeder extends Seeder
                                 ]
                             ]
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]),
                     'style_settings'=>json_encode(
                     [
@@ -346,7 +339,14 @@ class BlockSeeder extends Seeder
                                 "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"feature_description"]
                             ],
                             "classes"=>'border-b my-4',
-                        ]
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
                     ]),
             ],
             [
@@ -412,13 +412,6 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -433,6 +426,13 @@ class BlockSeeder extends Seeder
                                 "ghost" => ["text" => "Ghost", "value" => null],
                             ],
                             "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
                         ],
                     ]
                 )
@@ -498,13 +498,6 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -519,6 +512,13 @@ class BlockSeeder extends Seeder
                                 "ghost" => ["text" => "Ghost", "value" => null],
                             ],
                             "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
                         ],
                     ]
                 )
@@ -578,13 +578,6 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -610,6 +603,13 @@ class BlockSeeder extends Seeder
                                 "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"cta_description"]
                             ],
                             "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
                         ],
                     ]
                 )
@@ -684,13 +684,6 @@ class BlockSeeder extends Seeder
                             "value" => null,
                             "classes"=>'border-b my-4',
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -726,6 +719,13 @@ class BlockSeeder extends Seeder
                                 "description" => ["text" => " Description", "value" => 18, "default"=>18,"name"=>"about_description"]
                             ],
                             "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
                         ],
                     ]
                 )
@@ -774,13 +774,6 @@ class BlockSeeder extends Seeder
                                 ],
                             ]
                         ],
-                        [
-                            "name"=>"custom_css",
-                            "type"=>"custom_css",
-                            "text" => "Custom CSS",
-                            "value" => null,
-                            "classes"=>'border-b my-4',
-                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -792,6 +785,13 @@ class BlockSeeder extends Seeder
                             "options" => [
                                 "title" => ["text" => "Title", "value" => 40, "default"=>40,"name"=>"about_title"],
                             ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
                             "classes"=>'border-b my-4',
                         ],
                     ]

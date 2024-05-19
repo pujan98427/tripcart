@@ -120,7 +120,7 @@ const getActivitiesData = () => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
+        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">

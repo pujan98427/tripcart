@@ -20,9 +20,9 @@
 
 </style>
 
-@if ($layout_settings && $layout_settings[7] && $layout_settings[7]->value)
+@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
     <style>
-        {{ $layout_settings[7]->value }}
+        {{ $style_settings[3]->value }}
     </style>
 @endif
 

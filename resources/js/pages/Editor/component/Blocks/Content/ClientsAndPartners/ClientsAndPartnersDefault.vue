@@ -32,7 +32,7 @@ watch( props, () => {
         #userBlockLayout-{{index}} {
             --titleFontSize:{{ styles.titleFontSize }};
         }
-        {{ props.layout_settings[2]?props.layout_settings[2].value:'' }}
+        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative">
         <div class=" container-1320 mx-auto">

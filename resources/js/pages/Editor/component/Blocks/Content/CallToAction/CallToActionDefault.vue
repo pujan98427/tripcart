@@ -43,7 +43,7 @@ watch(props, () => {
         --titleFontSize:{{ styles.titleFontSize }};
         --descriptionFontSize:{{styles.descriptionFontSize}};
         }
-        {{ props.layout_settings[6]?props.layout_settings[6].value:'' }}
+        {{ props.style_settings[2]?props.style_settings[2].value:'' }}
     </component>
 
     <div  aria-labelledby="cta-section" class="m-[var(--section-spacing)] relative  rounded-[32px] cta "  :alignment="styles.textAlignment">

@@ -6,9 +6,9 @@
     }
 </style>
 
-@if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
     <style>
-        {{ $layout_settings[3]->value }}
+        {{ $style_settings[1]->value }}
     </style>
 @endif
 

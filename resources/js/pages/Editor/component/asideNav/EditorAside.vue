@@ -1228,21 +1228,6 @@ function removeImage(block) {
                                     </div>
                                 </Accordion>
                             </div>
-                            <div class="px-6" v-if="block.type == 'custom_css'">
-                                <label class="text-sm inline-block font-medium">
-                                    {{ block.text }}
-                                </label>
-                                <fieldset class="mt-1.5">
-                                    <textarea
-                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
-                                        v-model="block.value"
-                                        cols="50"
-                                        placeholder="Enter css here"
-                                        :name="block.name"
-                                        v-autoResize
-                                    ></textarea>
-                                </fieldset>
-                            </div>
                             <div
                                 class="border-base-20"
                                 :class="block.classes ? block.classes : ''"
@@ -1370,6 +1355,21 @@ function removeImage(block) {
                                             Close
                                         </button>
                                     </div>
+                                </fieldset>
+                            </div>
+                            <div class="px-6" v-if="block.type == 'custom_css'">
+                                <label class="text-sm inline-block font-medium">
+                                    {{ block.text }}
+                                </label>
+                                <fieldset class="mt-1.5">
+                                    <textarea
+                                        class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
+                                        v-model="block.value"
+                                        cols="50"
+                                        placeholder="Enter css here"
+                                        :name="block.name"
+                                        v-autoResize
+                                    ></textarea>
                                 </fieldset>
                             </div>
                             <div
