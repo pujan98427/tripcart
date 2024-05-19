@@ -80,6 +80,15 @@ function save(canEmit = true, showToast = true): void {
         return;
     }
 
+    // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
+    faqs.value = faqs.value.filter((faq) => {
+        if (faq.type === "faq") {
+            return faq.description && faq.description.blocks.length > 0 && faq.title.length > 0;
+        } else {
+            return faq.title.length > 0;
+        }
+    });
+
     useTrip
         .saveFaq()
         .then((response) => {
