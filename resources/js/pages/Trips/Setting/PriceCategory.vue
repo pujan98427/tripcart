@@ -346,8 +346,6 @@ function orderCategories(): void {
                         </span>
                         Add Price Category
                     </button-outline>
-                    <div class="border-t border-base-20 my-6"></div>
-                    <Button classes="py-[7px] px-6">Save</Button>
                 </div>
             </section>
         </main>
