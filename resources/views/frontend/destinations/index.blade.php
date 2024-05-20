@@ -80,7 +80,7 @@
                             class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href=""
+                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
                                         class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a> </h3>
                                 @if ($destination['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
