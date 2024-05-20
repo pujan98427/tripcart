@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import CheckedSvg from "@/svgs/CheckedSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useRoute, useRouter } from "vue-router";
@@ -470,7 +470,7 @@ function closeModal2() {
                         <ValidationError
                             :errors="validationErrors.title"
                         />
-                        <span class="inline-flex items-center gap-4">
+                        <span class="inline-flex items-center gap-4 mt-4">
                             <span>
                                 <a
                                     class="text-base-50"
@@ -498,16 +498,16 @@ function closeModal2() {
                                             class="cursor-pointer"
                                             @click="editTitle = !editTitle"
                                         >
-                                            <CheckedSvg
-                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"
+                                            <CheckedCircleSvg
+                                                class=" text-alert-green hover:text-alert-green/90"
                                             />
                                         </span>
                                         <span
                                             class="cursor-pointer"
                                             @click="editTitle = !editTitle"
                                         >
-                                            <CrossSvg
-                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"
+                                            <CancelCircleSvg
+                                                class=" text-alert-red hover:text-alert-red/90"
                                             />
                                         </span>
                                     </span>

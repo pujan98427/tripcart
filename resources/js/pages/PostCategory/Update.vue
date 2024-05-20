@@ -13,6 +13,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { useAuthStore } from "@/store/useAuthStore.js";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -23,7 +24,7 @@ import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import RankSvg from "@/svgs/RankSvg.vue";
+
 import CrossSvg from "@/svgs/CrossSvg.vue";
 
 const ErrorModal = ref(false);
@@ -381,7 +382,9 @@ function closeFeaturedImageModal() {
                             @submit.prevent="updatePostCategory"
                         >
                             <div>
-                                <div class="flex items-center justify-between gap-4">
+                                <div
+                                    class="flex items-center justify-between gap-4"
+                                >
                                     <input
                                         v-model="formData.title"
                                         autofocus
@@ -390,7 +393,7 @@ function closeFeaturedImageModal() {
                                         type="text"
                                     />
                                     <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
                                     >
                                         <span>

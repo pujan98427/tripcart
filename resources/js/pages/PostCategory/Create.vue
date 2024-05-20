@@ -9,13 +9,14 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch, reactive } from "vue";
-import {  useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Modal from "@/components/Modal.vue";
@@ -110,7 +111,8 @@ const fetchParentPostCategories = () => {
     axios
         .get("/api/v1/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
-            parentPostCategories.value = response.data.data.parentPostCategories;
+            parentPostCategories.value =
+                response.data.data.parentPostCategories;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -152,7 +154,7 @@ const fetchSeo = (): void => {
 /**
  * Destination image handling
  */
- const originalImageId = ref(null);
+const originalImageId = ref(null);
 
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
@@ -234,7 +236,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 
-
 function selectThisImage(image) {
     selectedImage.value = image;
     imageModal.value = false;
@@ -293,7 +294,7 @@ function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
 
-function closeFeaturedImageModal(){
+function closeFeaturedImageModal() {
     validationErrors.value = [];
     clickedImage.value = null;
     galleryDirective.attachmentDetail = false;
@@ -311,7 +312,9 @@ function closeFeaturedImageModal(){
                     <div class="text-left">
                         <form @submit.prevent="createPostCategory">
                             <div>
-                                <div class="flex items-center justify-between gap-4">
+                                <div
+                                    class="flex items-center justify-between gap-4"
+                                >
                                     <input
                                         v-model="formData.title"
                                         autofocus
@@ -335,60 +338,11 @@ function closeFeaturedImageModal(){
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
                             <div
-                                class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full"
+                                class="flex items-center justify-between gap-4"
                             >
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="email_address"
-                                        class="text-sm font-semibold text-base-100"
-                                        >URL</label
-                                    >
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center">
-                                        <Input
-                                            type="url"
-                                            class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                            :value="`${
-                                                authStore.user.agency_domain
-                                            }/${seoData.post_category ?? ''}/`"
-                                            readonly
-                                        />
-                                        <Input
-                                            type="text"
-                                            class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                            :value="`${formData.slug}/`"
-                                            @change="
-                                                updateSlug($event.target.value)
-                                            "
-                                        />
-                                        <a
-                                            class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                            :href="`${
-                                                authStore.user.agency_domain
-                                            }/${seoData.post_category ?? ''}/${
-                                                formData.slug
-                                            }/`"
-                                            target="_blank"
-                                        >
-                                            <PreviewSvg />
-                                        </a>
-                                    </div>
-
-                                    <div>
-                                        <ValidationError
-                                            :errors="validationErrors.slug"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
                                     <div
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                        v-if="parentPostCategories.length > 0"
+                                        class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -396,14 +350,79 @@ function closeFeaturedImageModal(){
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
+                                                >URL</label
                                             >
-                                                Select Parent
-                                            </label>
                                         </div>
+                                        <div class="flex-1">
+                                            <div class="flex items-center">
+                                                <Input
+                                                    type="url"
+                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                                    :value="`${
+                                                        authStore.user
+                                                            .agency_domain
+                                                    }/${
+                                                        seoData.post_category ??
+                                                        ''
+                                                    }/`"
+                                                    readonly
+                                                />
+                                                <Input
+                                                    type="text"
+                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                    :value="`${formData.slug}/`"
+                                                    @change="
+                                                        updateSlug(
+                                                            $event.target.value,
+                                                        )
+                                                    "
+                                                />
+                                                <a
+                                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                                    :href="`${
+                                                        authStore.user
+                                                            .agency_domain
+                                                    }/${
+                                                        seoData.post_category ??
+                                                        ''
+                                                    }/${formData.slug}/`"
+                                                    target="_blank"
+                                                >
+                                                    <PreviewSvg />
+                                                </a>
+                                            </div>
+
+                                            <div>
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors.slug
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="">
                                         <div
-                                            class="flex items-center gap-1.5 flex-1"
+                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                            v-if="
+                                                parentPostCategories.length > 0
+                                            "
                                         >
-                                            <!-- <select
+                                            <div
+                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Select Parent
+                                                </label>
+                                            </div>
+                                            <div
+                                                class="flex items-center gap-1.5 flex-1"
+                                            >
+                                                <!-- <select
                                                 name="name"
                                                 id="name"
                                                 v-model="formData.parent_id"
@@ -424,41 +443,71 @@ function closeFeaturedImageModal(){
                                                     {{ destination.name }}
                                                 </option>
                                             </select> -->
-                                            <v-select
-                                                class="w-full text-sm"
-                                                v-model="formData.parent_id"
-                                                :options="parentPostCategories"
-                                                clearable
-                                                selectOnTab
-                                                placeholder="Select Parent Post Category"
+                                                <v-select
+                                                    class="w-full text-sm"
+                                                    v-model="formData.parent_id"
+                                                    :options="
+                                                        parentPostCategories
+                                                    "
+                                                    clearable
+                                                    selectOnTab
+                                                    placeholder="Select Parent Post Category"
+                                                >
+                                                    <template v-slot:no-options>
+                                                        <span></span>
+                                                    </template>
+                                                </v-select>
+                                            </div>
+                                        </div>
+
+                                        <div class="">
+                                            <div
+                                                class="inline-flex items-center gap-1.5"
                                             >
-                                                <template v-slot:no-options>
-                                                    <span></span>
-                                                </template>
-                                            </v-select>
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
+                                                >
+                                                    Description
+                                                </label>
+                                            </div>
+                                            <div
+                                                class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
+                                            >
+                                                <Editor
+                                                    :note="formData.description"
+                                                    class=""
+                                                    @save-note="saveNote"
+                                                />
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="">
-                                        <div
-                                            class="inline-flex items-center gap-1.5"
+                                    <div
+                                        class="border-b border-base-20 my-8"
+                                    ></div>
+
+                                    <div class="flex gap-4">
+                                        <Button
+                                            type="submit"
+                                            @click="isDraft = false"
+                                            class="py-[7px] px-6"
                                         >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-100"
+                                            Add
+                                        </Button>
+
+                                        <router-link
+                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                            :to="{
+                                                name: 'post-category',
+                                            }"
+                                        >
+                                            <ButtonOutline
+                                                class="py-[7px] px-6"
                                             >
-                                                Description
-                                            </label>
-                                        </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
-                                        >
-                                            <Editor
-                                                :note="formData.description"
-                                                class=""
-                                                @save-note="saveNote"
-                                            />
-                                        </div>
+                                                Cancel
+                                            </ButtonOutline>
+                                        </router-link>
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -544,29 +593,6 @@ function closeFeaturedImageModal(){
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="border-b border-base-20 my-8"></div>
-
-                            <div class="flex gap-4">
-                                <Button
-                                    type="submit"
-                                    @click="isDraft = false"
-                                    class="py-[7px] px-6"
-                                >
-                                    Add
-                                </Button>
-
-                                <router-link
-                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                    :to="{
-                                        name: 'post-category',
-                                    }"
-                                >
-                                    <ButtonOutline class="py-[7px] px-6">
-                                        Cancel
-                                    </ButtonOutline>
-                                </router-link>
-                            </div>
                         </form>
                         <transition
                             enter-active-class="transition ease-out duration-100"
@@ -643,8 +669,13 @@ function closeFeaturedImageModal(){
                                                             image, key
                                                         ) in images"
                                                         :key="key"
-                                                        class="  h-full w-full cursor-pointer rounded-xl"
-                                                            :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'"
+                                                        class="h-full w-full cursor-pointer rounded-xl"
+                                                        :class="
+                                                            galleryDirective.attachmentDetail &&
+                                                            imageModal
+                                                                ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]'
+                                                                : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'
+                                                        "
                                                     >
                                                         <div
                                                             class="relative rounded-lg"
@@ -710,185 +741,202 @@ function closeFeaturedImageModal(){
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <transition enter-active-class="transition ease-out duration-100"
+                                            <transition
+                                                enter-active-class="transition ease-out duration-100"
                                                 enter-from-class="transform opacity-0 scale-95"
                                                 enter-to-class="transform opacity-100 scale-100"
                                                 leave-active-class="transition ease-in duration-75"
                                                 leave-from-class="transform opacity-100 scale-100"
-                                                leave-to-class="transform opacity-0 scale-95">
-
-                                            <div
-                                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                                                v-if="
-                                                    galleryDirective.attachmentDetail &&
-                                                    imageModal
-                                                "
+                                                leave-to-class="transform opacity-0 scale-95"
                                             >
-                                            <div class="flex items-center justify-between">
-                                                <h4 class="text-lg text-base-90">
-                                                    Details
-                                                </h4>
-                                                <button class="text-alert-red hover:opacity-70 "
-                                                @click="galleryDirective.attachmentDetail = false"
-                                                    >
-                                                    <CrossSvg />
-                                                </button>
-                                            </div>
                                                 <div
-                                                    class="my-4 border-base-30 border-b"
-                                                ></div>
-                                                <div class="space-y-3">
+                                                    class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
+                                                    v-if="
+                                                        galleryDirective.attachmentDetail &&
+                                                        imageModal
+                                                    "
+                                                >
                                                     <div
-                                                        class="flex text-sm justify-between gap-3"
+                                                        class="flex items-center justify-between"
                                                     >
-                                                        <label
-                                                            class="basis-[102px]"
-                                                            >File name:</label
+                                                        <h4
+                                                            class="text-lg text-base-90"
                                                         >
-                                                        <strong
-                                                            class="flex-1 text-right"
-                                                        >
-                                                            {{
-                                                                galleryFormData.title
-                                                            }}</strong
-                                                        >
-                                                    </div>
-                                                    <div
-                                                        class="flex text-sm justify-between gap-3"
-                                                    >
-                                                        <label
-                                                            class="basis-[102px]"
-                                                            >File size:</label
-                                                        >
-                                                        <strong
-                                                            class="flex-1 text-right"
-                                                        >
-                                                            {{
-                                                                galleryFormData.size
-                                                            }}
-                                                        </strong>
-                                                    </div>
-                                                    <div
-                                                        class="flex text-sm justify-between gap-3"
-                                                    >
-                                                        <label
-                                                            class="basis-[102px]"
-                                                            >Uploaded on:</label
-                                                        >
-                                                        <strong
-                                                            class="flex-1 text-right"
-                                                        >
-                                                            {{
-                                                                galleryFormData.created_at
-                                                            }}</strong
-                                                        >
-                                                    </div>
-                                                    <div
-                                                        class="flex text-sm justify-between gap-3"
-                                                    >
-                                                        <label
-                                                            class="basis-[102px]"
-                                                            >Dimensions:</label
-                                                        >
-                                                        <strong
-                                                            class="flex-1 text-right"
-                                                            v-if="
-                                                                galleryFormData.width &&
-                                                                galleryFormData.height
+                                                            Details
+                                                        </h4>
+                                                        <button
+                                                            class="text-alert-red hover:opacity-70"
+                                                            @click="
+                                                                galleryDirective.attachmentDetail = false
                                                             "
                                                         >
-                                                            {{
-                                                                galleryFormData.width
-                                                            }}x
-                                                            {{
-                                                                galleryFormData.height
-                                                            }}
-                                                        </strong>
+                                                            <CrossSvg />
+                                                        </button>
                                                     </div>
-                                                </div>
-                                                <div
-                                                    class="my-6 border-base-30 border-b"
-                                                ></div>
-                                                <form @submit.prevent="updateImageInfo">
-                                                    <div class="">
-                                                        <div class="space-y-4">
-                                                            <div class="">
-                                                                <label
-                                                                    for="title"
-                                                                    class="text-sm font-medium text-base-100"
-                                                                    >File
-                                                                    Name</label
-                                                                >
-                                                                <Input
-                                                                    type="text"
-                                                                    placeholder="Enter Image Alt Text"
-                                                                    class="w-full mt-1.5"
-                                                                    v-model="
-                                                                        galleryFormData.title
-                                                                    "
-                                                                />
-                                                                <ValidationError
-                                                            :errors="
-                                                                validationErrors.title
-                                                            "
-                                                        />
-                                                            </div>
-                                                            <div class="">
-                                                                <label
-                                                                    for="title"
-                                                                    class="text-sm font-medium text-base-100"
-                                                                    >Alternative
-                                                                    Text</label
-                                                                >
-                                                                <Input
-                                                                    type="text"
-                                                                    placeholder="Enter Image Alt Text"
-                                                                    class="w-full mt-1.5"
-                                                                    v-model="
-                                                                        galleryFormData.alt_text
-                                                                    "
-                                                                />
-                                                                <!-- <ValidationError
+                                                    <div
+                                                        class="my-4 border-base-30 border-b"
+                                                    ></div>
+                                                    <div class="space-y-3">
+                                                        <div
+                                                            class="flex text-sm justify-between gap-3"
+                                                        >
+                                                            <label
+                                                                class="basis-[102px]"
+                                                                >File
+                                                                name:</label
+                                                            >
+                                                            <strong
+                                                                class="flex-1 text-right"
+                                                            >
+                                                                {{
+                                                                    galleryFormData.title
+                                                                }}</strong
+                                                            >
+                                                        </div>
+                                                        <div
+                                                            class="flex text-sm justify-between gap-3"
+                                                        >
+                                                            <label
+                                                                class="basis-[102px]"
+                                                                >File
+                                                                size:</label
+                                                            >
+                                                            <strong
+                                                                class="flex-1 text-right"
+                                                            >
+                                                                {{
+                                                                    galleryFormData.size
+                                                                }}
+                                                            </strong>
+                                                        </div>
+                                                        <div
+                                                            class="flex text-sm justify-between gap-3"
+                                                        >
+                                                            <label
+                                                                class="basis-[102px]"
+                                                                >Uploaded
+                                                                on:</label
+                                                            >
+                                                            <strong
+                                                                class="flex-1 text-right"
+                                                            >
+                                                                {{
+                                                                    galleryFormData.created_at
+                                                                }}</strong
+                                                            >
+                                                        </div>
+                                                        <div
+                                                            class="flex text-sm justify-between gap-3"
+                                                        >
+                                                            <label
+                                                                class="basis-[102px]"
+                                                                >Dimensions:</label
+                                                            >
+                                                            <strong
+                                                                class="flex-1 text-right"
+                                                                v-if="
+                                                                    galleryFormData.width &&
+                                                                    galleryFormData.height
+                                                                "
+                                                            >
+                                                                {{
+                                                                    galleryFormData.width
+                                                                }}x
+                                                                {{
+                                                                    galleryFormData.height
+                                                                }}
+                                                            </strong>
+                                                        </div>
+                                                    </div>
+                                                    <div
+                                                        class="my-6 border-base-30 border-b"
+                                                    ></div>
+                                                    <form
+                                                        @submit.prevent="
+                                                            updateImageInfo
+                                                        "
+                                                    >
+                                                        <div class="">
+                                                            <div
+                                                                class="space-y-4"
+                                                            >
+                                                                <div class="">
+                                                                    <label
+                                                                        for="title"
+                                                                        class="text-sm font-medium text-base-100"
+                                                                        >File
+                                                                        Name</label
+                                                                    >
+                                                                    <Input
+                                                                        type="text"
+                                                                        placeholder="Enter Image Alt Text"
+                                                                        class="w-full mt-1.5"
+                                                                        v-model="
+                                                                            galleryFormData.title
+                                                                        "
+                                                                    />
+                                                                    <ValidationError
+                                                                        :errors="
+                                                                            validationErrors.title
+                                                                        "
+                                                                    />
+                                                                </div>
+                                                                <div class="">
+                                                                    <label
+                                                                        for="title"
+                                                                        class="text-sm font-medium text-base-100"
+                                                                        >Alternative
+                                                                        Text</label
+                                                                    >
+                                                                    <Input
+                                                                        type="text"
+                                                                        placeholder="Enter Image Alt Text"
+                                                                        class="w-full mt-1.5"
+                                                                        v-model="
+                                                                            galleryFormData.alt_text
+                                                                        "
+                                                                    />
+                                                                    <!-- <ValidationError
                                                             :errors="
                                                                 ValidationErrors.title
                                                             "
                                                         /> -->
-                                                            </div>
-                                                            <div class="">
-                                                                <label
-                                                                    for="title"
-                                                                    class="text-sm font-medium text-base-100"
-                                                                    >Caption</label
-                                                                >
+                                                                </div>
+                                                                <div class="">
+                                                                    <label
+                                                                        for="title"
+                                                                        class="text-sm font-medium text-base-100"
+                                                                        >Caption</label
+                                                                    >
 
-                                                                <textarea
-                                                                    class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                                    v-model="
-                                                                        galleryFormData.caption
-                                                                    "
-                                                                    cols="50"
-                                                                    placeholder="Enter Image Caption"
-                                                                    v-autoResize
-                                                                ></textarea>
-                                                                <!-- <ValidationError
+                                                                    <textarea
+                                                                        class="mt-1.5 w-full border border-base-30 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                                        v-model="
+                                                                            galleryFormData.caption
+                                                                        "
+                                                                        cols="50"
+                                                                        placeholder="Enter Image Caption"
+                                                                        v-autoResize
+                                                                    ></textarea>
+                                                                    <!-- <ValidationError
                                                             :errors="
                                                                 ValidationErrors.caption
                                                             "
                                                         /> -->
-                                                            </div>
-                                                            <div
-                                                                class="text-right"
-                                                            >
-                                                                <Button
-                                                                    classes="py-[7px] px-6 inline-flex"
-                                                                    type="submit"
-                                                                    >Update</Button
+                                                                </div>
+                                                                <div
+                                                                    class="text-right"
                                                                 >
+                                                                    <Button
+                                                                        classes="py-[7px] px-6 inline-flex"
+                                                                        type="submit"
+                                                                        >Update</Button
+                                                                    >
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </form>
-                                            </div>
+                                                    </form>
+                                                </div>
                                             </transition>
                                         </div>
                                     </template>
@@ -955,7 +1003,6 @@ function closeFeaturedImageModal(){
                                                             ) in imageUrls"
                                                             :key="url"
                                                             class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-
                                                         >
                                                             <div
                                                                 class="relative rounded-lg"
@@ -999,7 +1046,7 @@ function closeFeaturedImageModal(){
                                     </form>
                                 </div>
                                 <div
-                                        class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                                    class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                                     v-if="
                                         galleryDirective.selectedOption ===
                                         'library'
@@ -1008,15 +1055,13 @@ function closeFeaturedImageModal(){
                                     <Button
                                         classes="py-[7px] px-6 inline-flex"
                                         @click="
-                                            selectThisImage(
-                                                galleryFormData,
-                                            )
+                                            selectThisImage(galleryFormData)
                                         "
                                         >Insert
                                     </Button>
                                 </div>
                                 <div
-                                        class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
+                                    class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                                     v-if="
                                         galleryDirective.selectedOption ===
                                             'upload' && imageUrls.length > 0

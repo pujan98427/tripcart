@@ -136,7 +136,7 @@ const fetchParentData = () => {
 
 <template>
     <div
-        class="flex items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
+        class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b"
     >
         <router-link
             :to="{ name: 'post' }"
@@ -160,7 +160,7 @@ const fetchParentData = () => {
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"
-                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
             >
                 <span>
                     <RankSvg/>

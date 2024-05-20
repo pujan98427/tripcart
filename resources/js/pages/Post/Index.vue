@@ -341,8 +341,8 @@ const fetchSeo = (): void => {
                                             >Published</span
                                             >
                                         <span v-else
-                                              class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-red bg-[#E6F5EE]"
-                                        >Non Published</span
+                                              class="inline-block text-xs text-[#F79009] font-medium px-3 py-0.5 rounded-2xl capitalize  bg-[#FFF6EB]"
+                                        >Draft</span
                                         >
                                     </td>
                                     <td
