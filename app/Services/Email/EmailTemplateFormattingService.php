@@ -5,6 +5,7 @@ namespace App\Services\Email;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
 use App\Models\Bookkeeping;
+use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
 use App\Models\ExtraServiceItem;
 use App\Models\PaymentGateway;
@@ -14,6 +15,7 @@ use App\Models\TripPriceCategory;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 
 class EmailTemplateFormattingService
@@ -127,6 +129,18 @@ class EmailTemplateFormattingService
             'to_email' => $client?->email,
             'from_email' => $user?->email,
         ];
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        if ($userIntegration && $userIntegration->integration_type == 'other') {
+            $smtpConfig = $user->smtp;
+            Config::set('mail.mailers.smtp', [
+                'transport' => 'smtp',
+                'host' => $smtpConfig->host,
+                'port' => $smtpConfig->port,
+                'encryption'=>'tls',
+                'username' => $smtpConfig->username,
+                'password' => $smtpConfig->password,
+            ]);
+        }
 
         Mail::to($sender_information['to_email'])
             ->queue(new MasterEmailFormat($sender_information, $basic_info));

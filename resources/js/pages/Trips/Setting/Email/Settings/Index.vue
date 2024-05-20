@@ -17,16 +17,10 @@ const selectedIntegrationData = ref<Array<any>>([]);
 const selectedIntegration = ref({ label: "Custom", identifier: "custom" });
 const IntegrationData = ref([
     { label: "Custom", identifier: "custom" },
-    { label: "Brevo", identifier: "brevo" },
-    { label: "SendGrid", identifier: "sendgrid" },
     { label: "Other", identifier: "other" },
 ]);
 const currentSetting = computed(() => {
     switch (selectedIntegration.value?.identifier) {
-        case "brevo":
-            return Brevo;
-        case "sendgrid":
-            return SendGrid;
         case "other":
             return Other;
         default:
@@ -55,6 +49,7 @@ const emailSettingsValidationErrors = ref<EmailSettingsValidationErrorInterface>
     sender_email : [],
     integration_data : [],
 });
+const integrationValidationErrors = ref({});
 
 onMounted(() => {
     fetchEamilSettings();
@@ -83,15 +78,34 @@ const saveIntegrationData = () => {
     })
     .catch((error: AxiosError) => {
         emailSettingsValidationErrors.value = error.response.data.errors;
+        integrationValidationErrors.value = formatErrorResponse(error.response.data).errors;
         toast.error("Error while saving integration");
     })
 }
+function formatErrorResponse(response) {
+  const formattedErrors = {};
 
+  for (const [key, value] of Object.entries(response.errors)) {
+    const [parent, child] = key.split('.');
+
+    if (!formattedErrors[parent]) {
+      formattedErrors[parent] = {};
+    }
+
+    formattedErrors[parent][child] = value[0];
+  }
+
+  return {
+    message: response.message,
+    errors: formattedErrors
+  };
+}
 const fetchEamilSettings = () => {
     axios
     .get('/api/v1/email-settings')
     .then((response: AxiosResponse) => {
         emailSettings.value = response.data.data.user_detail;
+        selectedIntegration.value = IntegrationData.value.find((integration) => integration.identifier === response.data.data.user_detail.integration_type);
     })
     .catch((error: AxiosError) => {
         toast.error("Error while fetching email settings");
@@ -136,7 +150,7 @@ const fetchEamilSettings = () => {
             leave-to-class="transform opacity-0 scale-95"
             v-if="currentSetting"
         >
-            <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="emailSettingsValidationErrors"/>
+            <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="integrationValidationErrors"/>
         </transition>
 
         <div class="border-t border-base-30 my-6" v-if="selectedIntegration.identifier !== 'custom'" ></div>
