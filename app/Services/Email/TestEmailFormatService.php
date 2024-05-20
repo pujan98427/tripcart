@@ -3,6 +3,7 @@
 namespace App\Services\Email;
 
 use App\Mail\TestSequenceEmailFormat;
+use App\Models\Agency;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;
@@ -37,6 +38,7 @@ class TestEmailFormatService
      */
     private static function parsePersonalization(User $user, EmailSequenceEmail $email): array
     {
+        $agency = Agency::whereUserId($user->id)->first();
         $fillUpTable = [
             '{tour_name}' => 'Test tour name',
             '{customer_first_name}' => $user->first_name,
@@ -48,7 +50,7 @@ class TestEmailFormatService
             '{tour_booked_date}' => now()->format('j M, Y (D)'),
             '{tour_start_date}' => now()->addDay()->format('j M, Y (D)'),
             '{tour_end_date}' => now()->addDays(2)->format('j M, Y (D)'),
-            '{site_name}' => 'Excurlo',
+            '{site_name}' =>$agency?$agency->title:'Excurlo',
         ];
 
         $keyWordsArray = [

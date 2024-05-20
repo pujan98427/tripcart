@@ -55,7 +55,7 @@ class EmailTemplateFormattingService
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
             '{tour_end_date}' => $endsOn?Carbon::parse($endsOn)->format('j M, Y (D)'):null,
-            '{site_name}' => $agency?$agency->name:'Excurlo',
+            '{site_name}' => $agency?$agency->title:'Excurlo',
         ];
 
         $keyWordsArray = [
@@ -130,16 +130,20 @@ class EmailTemplateFormattingService
             'from_email' => $user?->email,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
-        if ($userIntegration && $userIntegration->integration_type == 'other') {
-            $smtpConfig = $user->smtp;
-            Config::set('mail.mailers.smtp', [
-                'transport' => 'smtp',
-                'host' => $smtpConfig->host,
-                'port' => $smtpConfig->port,
-                'encryption'=>'tls',
-                'username' => $smtpConfig->username,
-                'password' => $smtpConfig->password,
-            ]);
+        if ($userIntegration) {
+            $sender_information['from_email'] = $userIntegration->sender_email;
+            $sender_information['user_name'] = $userIntegration->sender_name;
+            if ($userIntegration && $userIntegration->integration_type == 'other') {
+                $smtpConfig = $user->smtp;
+                Config::set('mail.mailers.smtp', [
+                    'transport' => 'smtp',
+                    'host' => $smtpConfig->host,
+                    'port' => $smtpConfig->port,
+                    'encryption'=>'tls',
+                    'username' => $smtpConfig->username,
+                    'password' => $smtpConfig->password,
+                ]);
+            }
         }
 
         Mail::to($sender_information['to_email'])

@@ -78,8 +78,8 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                 'resourceable_id' => $this->resourceId,
                 'customer_details' =>json_encode(
                     [
-                        'name' => $this->customerName,
-                        'email' => $this->customerEmail
+                        'name' => $sequence->type=='admin'?$user->name:$this->customerName,
+                        'email' => $sequence->type=='admin'?$user->email:$this->customerEmail
                     ]
                 ),
                 'booking_info'=>json_encode(
