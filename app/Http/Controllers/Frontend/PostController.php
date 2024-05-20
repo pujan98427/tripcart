@@ -12,16 +12,16 @@ class PostController extends Controller
 {
     public function index(Request $request, string $domain)
     {
-        $agency = Agency::where('domain', $domain)->first();
-        $seo = $agency->user->seo;
-        $url = env('HOSTING_DOMAIN_URL');
-        $site_url = "https://$domain.$url/$seo->activity";
+        $agency              = Agency::where('domain', $domain)->first();
+        $seo                 = $agency->user->seo;
+        $url                 = env('HOSTING_DOMAIN_URL');
+        $site_url            = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
+        $breadcrumbs         = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Posts'],
         ];
-        $posts = Post::filteredPostListByUserId($agency->user_id);
+        $posts               = Post::filteredPostListByUserId($agency->user_id);
 
         return view(
             'frontend.posts.index',
@@ -37,27 +37,28 @@ class PostController extends Controller
 
     public function show(string $domain, $slug)
     {
-        $agency = Agency::where('domain', $domain)->first();
-        $seo = $agency->user->seo;
-        $url = env('HOSTING_DOMAIN_URL');
-        $site_url = "https://$domain.$url/$seo->activity";
+        $agency              = Agency::where('domain', $domain)->first();
+        $seo                 = $agency->user->seo;
+        $url                 = env('HOSTING_DOMAIN_URL');
+        $site_url            = "https://$domain.$url/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $post = Post::query()
             ->with(["author:id,first_name,last_name", "postCategories:id,title"])
             ->whereSlug($slug)
             ->first();
-        if (!$post){
+        if (!$post) {
             abort(404);
         }
 
-        $breadcrumbs = [
+        $breadcrumbs          = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
             ['url' => '#', 'label' => $post->title],
         ];
-        $description = json_decode($post->description, true);
-        $post->blocks = is_array($description) ? $description["blocks"] : [];
+        $description          = json_decode($post->description, true);
+        $post->description = $description;
+        $post->blocks         = is_array($description) ? $description["blocks"] : [];
         $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
 
         return view(
