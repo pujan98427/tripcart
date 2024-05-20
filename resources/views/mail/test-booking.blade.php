@@ -21,48 +21,40 @@
     }
 
     .bg-primary-10 {
-        --tw-bg-opacity: 1;
-        background-color: rgb(242 247 252 / var(--tw-bg-opacity));
+        
+        background-color: rgba(242, 247, 252,1);
     }
     .no-underline {
         text-decoration-line: none;
     }
     .px-4 {
-        padding-left: 1rem
-            /* 16px */
-        ;
+        padding-left: 1rem;
         padding-right: 1rem
-            /* 16px */
+          
         ;
     }
 
     .p-8 {
         padding: 2rem
-            /* 32px */
         ;
     }
 
     .px-6 {
         padding-left: 1.5rem
-            /* 24px */
         ;
         padding-right: 1.5rem
-            /* 24px */
         ;
     }
 
     .py-8 {
         padding-top: 2rem
-            /* 32px */
         ;
         padding-bottom: 2rem
-            /* 32px */
         ;
     }
 
     .p-4 {
         padding: 1rem
-            /* 16px */
         ;
     }
 
@@ -80,35 +72,31 @@
 
     .mt-6 {
         margin-top: 1.5rem
-            /* 24px */
         ;
     }
 
     .mb-8 {
         margin-bottom: 2rem
-            /* 32px */
         ;
     }
 
     .mt-4 {
         margin-top: 1rem
-            /* 16px */
         ;
     }
 
     .mt-5 {
         margin-top: 1.25rem
-            /* 20px */
         ;
     }
     .my-6 {
-        margin-top: 1.5rem/* 24px */;
-        margin-bottom: 1.5rem/* 24px */;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
     }
 
     .mb-6 {
         margin-bottom: 1.5rem
-            /* 24px */
+           
         ;
     }
 
@@ -119,22 +107,22 @@
 
     .my-8 {
         margin-top: 2rem
-            /* 32px */
+            
         ;
         margin-bottom: 2rem
-            /* 32px */
+           
         ;
     }
 
     .mt-1 {
         margin-top: 0.25rem
-            /* 4px */
+           
         ;
     }
 
     .mt-2 {
         margin-top: 0.5rem
-            /* 8px */
+           
         ;
     }
 
@@ -152,7 +140,7 @@
 
     .rounded-2xl {
         border-radius: 1rem
-            /* 16px */
+        
         ;
     }
 
@@ -185,67 +173,47 @@
     }
 
     .text-6xl {
-        font-size: clamp(1.75rem
-                /* 28px */
-                , 0.7896rem
-                /* 12.6336px */
-                + 2.0033vw, 2.5rem
-                /* 40px */
-            );
+        font-size: clamp(1.75rem, 0.7896rem+ 2.0033vw, 2.5rem);
         line-height: 1.4;
     }
 
     .text-2xl {
-        font-size: clamp(1.25rem
-                /* 20px */
-                , calc(1.25rem
-                    /* 20px */
-                    + ((1vw - 7.68px) * 0.1736)), 1.375rem
-                /* 22px */
-            );
+        font-size: clamp(1.25rem, calc(1.25rem+ ((1vw - 7.68px) * 0.1736)), 1.375rem);
         line-height: 1.2;
     }
 
     .text-lg {
         font-size: 1.125rem
-            /* 18px */
+           
         ;
         line-height: 1.6;
     }
 
     .text-xl {
         font-size: 1.25rem
-            /* 20px */
+            
         ;
         line-height: 1.6;
     }
     .mr-3 {
-        margin-right: 0.75rem/* 12px */;
+        margin-right: 0.75rem;
     }
 
     .space-y-4> :not([hidden])~ :not([hidden]) {
-        --tw-space-y-reverse: 0;
-        margin-top: calc(1rem
-                /* 16px */
-                * calc(1 - var(--tw-space-y-reverse)));
-        margin-bottom: calc(1rem
-                /* 16px */
-                * var(--tw-space-y-reverse));
+        margin-top: 1rem
+      
     }
 
     .space-y-6> :not([hidden])~ :not([hidden]) {
-        --tw-space-y-reverse: 0;
-        margin-top: calc(1.5rem
-                /* 24px */
-                * calc(1 - var(--tw-space-y-reverse)));
-        margin-bottom: calc(1.5rem
-                /* 24px */
-                * var(--tw-space-y-reverse));
+      
+        margin-top:1.5rem
+               
+               
+    
     }
     .space-x-6 > :not([hidden]) ~ :not([hidden]) {
-        --tw-space-x-reverse: 0;
-        margin-right: calc(1.5rem/* 24px */ * var(--tw-space-x-reverse));
-        margin-left: calc(1.5rem/* 24px */ * calc(1 - var(--tw-space-x-reverse)));
+       
+        margin-left: 1.5rem ;
     }
     .flex {
         display: flex;
