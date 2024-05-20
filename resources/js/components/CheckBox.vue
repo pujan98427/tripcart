@@ -7,7 +7,7 @@ interface PropsInterface {
 
 const props = defineProps<PropsInterface>();
 
-defineEmits(['update:modelValue']);
+defineEmits(["update:modelValue"]);
 const unique: string = Math.random().toString(36).slice(2);
 </script>
 
@@ -23,7 +23,7 @@ const unique: string = Math.random().toString(36).slice(2);
             />
             <label
                 :for="unique"
-                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
             ></label>
         </span>
         <label

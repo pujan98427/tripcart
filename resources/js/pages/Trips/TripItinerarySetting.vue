@@ -35,7 +35,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
-    upload_in_progress
+    upload_in_progress,
 } = useGalleryFunctions();
 
 const toast = createToaster();
@@ -191,7 +191,7 @@ const emits = defineEmits<{
 
 const saveChangedData = () => {
     saveItineraries(false);
-}
+};
 
 const saveItineraries = (showToast = true): void => {
     axios
@@ -205,7 +205,7 @@ const saveItineraries = (showToast = true): void => {
                     itineraries: itinerariesList.value,
                 })
                 .then((response: AxiosResponse) => {
-                    if(showToast){
+                    if (showToast) {
                         toast.success("Saved successfully");
                         emits("saved", "IncludesSetting");
                     }
@@ -243,7 +243,7 @@ const uploadInGalleryItinerary = () => {
             getGalleryImages();
             validationErrors.value.images = [];
             toast.success("Image uploaded successfully");
-            galleryDirective.selectedOption = 'library';
+            galleryDirective.selectedOption = "library";
         })
         .catch((error) => {
             validationErrors.value.images = error.response.data.errors;
@@ -367,22 +367,24 @@ const closeModal = (closeGallery = null) => {
     }
 };
 
-const previewImagesGallery = ()=>{
+const previewImagesGallery = () => {
     previewImages();
     uploadInGalleryItinerary();
-}
+};
 
-const dropImagesGallery = ($event)=>{
+const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInGalleryItinerary();
-}
+};
 </script>
 
 <template>
     <div class="">
         <form @submit.prevent="saveItineraries">
             <div>
-                <the-section-header @saveChangedData="saveChangedData">Itinerary</the-section-header>
+                <the-section-header @saveChangedData="saveChangedData"
+                    >Itinerary</the-section-header
+                >
                 <div class="border-b border-base-20 my-4"></div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -570,7 +572,7 @@ const dropImagesGallery = ($event)=>{
                                                                         '-' +
                                                                         keyindex
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label
@@ -1053,9 +1055,14 @@ const dropImagesGallery = ($event)=>{
                                         @change="previewImagesGallery"
                                     />
 
-                                    <label for="gallery-upload"  @dragover.prevent="() => {}"
-                                    @dragleave.prevent="() => {}"
-                                    @drop.prevent="dropImagesGallery($event)">
+                                    <label
+                                        for="gallery-upload"
+                                        @dragover.prevent="() => {}"
+                                        @dragleave.prevent="() => {}"
+                                        @drop.prevent="
+                                            dropImagesGallery($event)
+                                        "
+                                    >
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                         >

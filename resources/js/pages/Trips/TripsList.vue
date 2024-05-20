@@ -254,7 +254,7 @@ const isAllChecked = computed(() => {
                                                 />
                                                 <label
                                                     for="checkAllTrips"
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
 
@@ -319,7 +319,7 @@ const isAllChecked = computed(() => {
                                                             />
                                                             <label
                                                                 :for="trip.slug"
-                                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                             ></label>
                                                         </span>
                                                     </span>

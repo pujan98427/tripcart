@@ -572,7 +572,6 @@ const generalDescriptionPercentage = computed(() =>
                                             <span
                                                 class="inline-block ml-4 relative overflow-hidden"
                                             >
-                                                
                                                 <span
                                                     class="space-x-0.5 absolute top-0 left-0 inline-block whitespace-nowrap overflow-hidden"
                                                     :style="{
@@ -1147,7 +1146,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     @change="changeIndex"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxIndex"
                                                 ></label>
                                             </span>
@@ -1182,7 +1181,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     @change="changeNoIndex"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxNoIndex"
                                                 ></label>
                                             </span>
@@ -1216,7 +1215,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     type="checkbox"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxNoFollow"
                                                 ></label>
                                             </span>
@@ -1252,7 +1251,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     type="checkbox"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxNoArchive"
                                                 ></label>
                                             </span>
@@ -1288,7 +1287,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     type="checkbox"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxNoImageIndex"
                                                 ></label>
                                             </span>
@@ -1324,7 +1323,7 @@ const generalDescriptionPercentage = computed(() =>
                                                     type="checkbox"
                                                 />
                                                 <label
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     for="checkboxNoSnippet"
                                                 ></label>
                                             </span>

@@ -1,28 +1,28 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
-import SelectField from '@/components/SelectField.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import Accordion from '@/components/Accordion.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Warning from '@/components/Warning.vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
-import VueDatePicker from '@vuepic/vue-datepicker';
-import '@vuepic/vue-datepicker/dist/main.css';
-import { weeks, months } from '@/helpers/dateProvider.ts';
-import { useTripStore } from '@/store/useTripStore';
-import { createToaster } from '@/toast';
-import { storeToRefs } from 'pinia';
-import duration from '@/config/sellingTypes';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import monthToReadableLabel from '@/helpers/monthProvider';
-import { DateInterface } from '@/helpers/tripDateTypes.ts';
-import TheDiscountModal from '@/pages/Trips/components/TheDiscountModal.vue';
-import {useRoute, useRouter} from 'vue-router';
+import { ref, onMounted } from "vue";
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
+import SelectField from "@/components/SelectField.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Accordion from "@/components/Accordion.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Warning from "@/components/Warning.vue";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import { weeks, months } from "@/helpers/dateProvider.ts";
+import { useTripStore } from "@/store/useTripStore";
+import { createToaster } from "@/toast";
+import { storeToRefs } from "pinia";
+import duration from "@/config/sellingTypes";
+import axios, { AxiosError, AxiosResponse } from "axios";
+import monthToReadableLabel from "@/helpers/monthProvider";
+import { DateInterface } from "@/helpers/tripDateTypes.ts";
+import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
+import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore.js";
 
 const useAuth = useAuthStore();
@@ -31,26 +31,26 @@ const currency = ref([]);
 
 const bufferTime = ref([
     {
-        title: 'Select a time duration',
-        slug: '',
+        title: "Select a time duration",
+        slug: "",
     },
     {
-        title: 'Day(s)',
-        slug: 'day',
+        title: "Day(s)",
+        slug: "day",
     },
     {
-        title: 'Hour(s)',
-        slug: 'hour',
+        title: "Hour(s)",
+        slug: "hour",
     },
 ]);
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 const useTrip = useTripStore();
 const toast = createToaster();
-const localDate = ref<string>('');
+const localDate = ref<string>("");
 const location = useRoute();
 
 interface DateErrorInterface {
@@ -90,8 +90,8 @@ function __formatLocalDate(selectedDate: string): string {
 
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
         2,
-        '0',
-    )}-${String(date.getDate()).padStart(2, '0')}`;
+        "0",
+    )}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
 function datePricingGenerator(): Array<T> {
@@ -104,7 +104,7 @@ function datePricingGenerator(): Array<T> {
             return {
                 for: category.slug,
                 sellingPrice: null,
-                sellingType: 'per_person',
+                sellingType: "per_person",
                 crossedPrice: null,
                 isSellingPriceChanged: false,
                 discounts: [],
@@ -116,7 +116,7 @@ function datePricingGenerator(): Array<T> {
         return {
             for: price?.for,
             sellingPrice: price?.sellingPrice ?? null,
-            sellingType: price?.sellingType ?? 'per_person',
+            sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
             isSellingPriceChanged: false,
             discounts: [],
@@ -131,7 +131,7 @@ function createDate(date: string): void {
         (date) => date.startingDate === selectedDate,
     );
     if (searchIfTheDateIsAlreadySelected.length) {
-        toast.warning('The departure date is already selected');
+        toast.warning("The departure date is already selected");
         return;
     }
 
@@ -140,24 +140,24 @@ function createDate(date: string): void {
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
         pricing: datePricingGenerator(),
         enableRepeat: false,
-        repeatIn: 'daily',
+        repeatIn: "daily",
         repeatSpecific: [],
-        repeatUntil: '',
+        repeatUntil: "",
     });
 
-    localDate.value = '';
+    localDate.value = "";
 }
 
 const saveChangedData = () => {
     saveDate(false);
-}
+};
 
 /**
  * Store date
  */
 function saveDate(showToast = true): void {
     if (!useTrip.isTripSaved) {
-        toast.warning('Please, save trip first');
+        toast.warning("Please, save trip first");
         return;
     }
 
@@ -169,9 +169,9 @@ function saveDate(showToast = true): void {
         })
         .then((response: AxiosResponse) => {
             datesError.value = {};
-            if(showToast){
-                emits('saved', 'ExtraService');
-                toast.success('Saved successfully');
+            if (showToast) {
+                emits("saved", "ExtraService");
+                toast.success("Saved successfully");
             }
         })
         .catch((error: AxiosError) => {
@@ -179,37 +179,37 @@ function saveDate(showToast = true): void {
                 // @ts-expect-error
                 datesError.value = error.response.data.errors;
             }
-            toast.error('Unable to save trip date');
+            toast.error("Unable to save trip date");
         });
 }
 
 function formatSelectedDate(
     selectedDate: Date,
     index: number | string,
-    field: string = 'startingDate',
+    field: string = "startingDate",
 ) {
     dates.value[index][field] = `${selectedDate.getFullYear()}-${String(
         selectedDate.getMonth() + 1,
-    ).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+    ).padStart(2, "0")}-${String(selectedDate.getDate()).padStart(2, "0")}`;
 }
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get("/api/v1/currencies")
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
-            if(useAuth.user.currency != null){
+            if (useAuth.user.currency != null) {
                 currencies.map((data) => {
-                    if(data.symbol === useAuth.user.currency){
-                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                    if (data.symbol === useAuth.user.currency) {
+                        currency.value =
+                            data.code.toUpperCase() + " " + data.symbol;
                     }
                 });
             }
         })
-        .catch((error: AxiosError) => {
-        })
-}
+        .catch((error: AxiosError) => {});
+};
 
 /**
  * Show validation error
@@ -278,7 +278,7 @@ function fetchDates(): void {
             dates.value = response.data.data;
         })
         .catch(() => {
-            toast.error('Unable to fetch the trip dates');
+            toast.error("Unable to fetch the trip dates");
         });
 }
 
@@ -287,7 +287,7 @@ let categoryToObject = {};
 onMounted(() => {
     useTrip.fetchCategories();
     getCurrencies();
-    if (location.name === 'trips-edit') {
+    if (location.name === "trips-edit") {
         fetchDates();
         fetchPriceCategory();
     }
@@ -313,11 +313,11 @@ function fetchPriceCategory(): void {
 function removeDateFromList(index: string | number) {
     const date = dates.value[index];
 
-    if (date.hasOwnProperty('slug') && date.slug.trim() !== '') {
+    if (date.hasOwnProperty("slug") && date.slug.trim() !== "") {
         axios
             .delete(`/api/v1/trip/${useTrip.getOldSlug}/dates/${date.slug}`)
             .then(() => {
-                toast.success('Date deleted successfully');
+                toast.success("Date deleted successfully");
             })
             .catch((error: AxiosError) => {
                 toast.error(error.response.data.message);
@@ -333,7 +333,7 @@ function removeDateFromList(index: string | number) {
  */
 
 const showDiscountModel = ref<boolean>(false);
-const discountModalTitle = ref<string>('Adult - Group Discount');
+const discountModalTitle = ref<string>("Adult - Group Discount");
 const selectedDateIndex = ref<string | number>(0);
 const selectedPriceIndex = ref<string | number>(0);
 
@@ -496,13 +496,14 @@ function priceChange(
     dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged = true;
     return;
 }
-
 </script>
 
 <template>
     <div class="">
         <div class="">
-            <the-section-header @saveChangedData="saveChangedData">Departure Dates</the-section-header>
+            <the-section-header @saveChangedData="saveChangedData"
+                >Departure Dates</the-section-header
+            >
             <div class="border-b border-base-20 my-4"></div>
             <div class="space-y-6">
                 <!-- field -->
@@ -692,57 +693,68 @@ function priceChange(
                                                                 categoryToObject[
                                                                     price.for
                                                                 ]
-                                                            }})  <span v-if="currency.length > 0">({{currency}})</span>
+                                                            }})
+                                                            <span
+                                                                v-if="
+                                                                    currency.length >
+                                                                    0
+                                                                "
+                                                                >({{
+                                                                    currency
+                                                                }})</span
+                                                            >
                                                         </label>
                                                     </div>
                                                     <div class="flex-1">
-                                                    <div
-                                                        class="flex items-center gap-1.5"
-                                                    >
-                                                        <Input
-                                                            type="text"
-                                                            placeholder="250"
-                                                            class="w-full"
-                                                            v-model.number="
-                                                                price.sellingPrice
-                                                            "
-                                                            @change="
-                                                                priceChange(
-                                                                    index,
-                                                                    __index,
-                                                                )
-                                                            "
-                                                            v-optimistic
-                                                            v-numericOnly
-                                                        />
-                                                        <SelectField
-                                                            :lists="duration"
-                                                            valueKey="slug"
-                                                            nameKey="title"
-                                                            class="max-w-[144px] w-full"
-                                                            v-model="
-                                                                price.sellingType
-                                                            "
-                                                            @update:model-value="
-                                                                priceChange(
-                                                                    index,
-                                                                    __index,
-                                                                )
-                                                            "
-                                                        />
-                                                    </div>
+                                                        <div
+                                                            class="flex items-center gap-1.5"
+                                                        >
+                                                            <Input
+                                                                type="text"
+                                                                placeholder="250"
+                                                                class="w-full"
+                                                                v-model.number="
+                                                                    price.sellingPrice
+                                                                "
+                                                                @change="
+                                                                    priceChange(
+                                                                        index,
+                                                                        __index,
+                                                                    )
+                                                                "
+                                                                v-optimistic
+                                                                v-numericOnly
+                                                            />
+                                                            <SelectField
+                                                                :lists="
+                                                                    duration
+                                                                "
+                                                                valueKey="slug"
+                                                                nameKey="title"
+                                                                class="max-w-[144px] w-full"
+                                                                v-model="
+                                                                    price.sellingType
+                                                                "
+                                                                @update:model-value="
+                                                                    priceChange(
+                                                                        index,
+                                                                        __index,
+                                                                    )
+                                                                "
+                                                            />
+                                                        </div>
 
-                                                    <ValidationError
-                                                        :errors="
-                                                        errorPriceMessage(
-                                                            index,
-                                                            __index,
-                                                            'sellingPrice',
-                                                        )
-                                                    "
-                                                    />
-                                                </div>
+                                                        <ValidationError
+                                                            :errors="
+                                                                errorPriceMessage(
+                                                                    index,
+                                                                    __index,
+                                                                    'sellingPrice',
+                                                                )
+                                                            "
+                                                        />
                                                     </div>
+                                                </div>
 
                                                 <ValidationError
                                                     :errors="
@@ -777,7 +789,16 @@ function priceChange(
                                                                         price
                                                                             .for
                                                                     ]
-                                                                }})  <span v-if="currency.length > 0">({{currency}})</span>
+                                                                }})
+                                                                <span
+                                                                    v-if="
+                                                                        currency.length >
+                                                                        0
+                                                                    "
+                                                                    >({{
+                                                                        currency
+                                                                    }})</span
+                                                                >
                                                             </label>
                                                         </div>
                                                         <div
@@ -965,7 +986,7 @@ function priceChange(
                                                                     :for="
                                                                         week.value
                                                                     "
-                                                                    class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label
@@ -1046,7 +1067,7 @@ function priceChange(
                                                                     :for="
                                                                         month.value
                                                                     "
-                                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                                 ></label>
                                                             </span>
                                                             <label

@@ -19,7 +19,7 @@ function toggleModal() {
     logModal.value = !logModal.value;
 }
 function closeModal() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     logModal.value = false;
 }
 </script>
@@ -96,7 +96,7 @@ function closeModal() {
                                 />
                                 <label
                                     for="checkAllEmailslog"
-                                    class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                 ></label>
                             </span>
 
@@ -150,7 +150,7 @@ function closeModal() {
                                         />
                                         <label
                                             for="email-log"
-                                            class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                         ></label>
                                     </span>
                                 </span>
@@ -212,7 +212,7 @@ function closeModal() {
                                     <span
                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                     >
-                                        <button @click="logModal=!logModal">
+                                        <button @click="logModal = !logModal">
                                             <EyeSvg />
                                             <span
                                                 class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -249,84 +249,94 @@ function closeModal() {
 
     <Modal v-if="logModal" title="Email Log" @closeModal="closeModal">
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center ">
+        <div class="flex items-center">
             <div class="flex gap-4 items-center flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">Status:</label>
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >Status:</label
+                >
                 <span
                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
                     >Sent</span
                 >
             </div>
             <div class="flex gap-4 items-center flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">Date-Time:</label>
-                <span
-                    class="text-sm text-base-80 font-medium"
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >Date-Time:</label
+                >
+                <span class="text-sm text-base-80 font-medium"
                     >16 Feb, 2024 3:30PM</span
                 >
             </div>
         </div>
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center ">
-            <div class=" flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">From </label>
-                <p
-                    class="text-sm text-base-80 font-medium"
-                    > Name name@company.com
-                </p
-                >
+        <div class="flex items-center">
+            <div class="flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >From
+                </label>
+                <p class="text-sm text-base-80 font-medium">
+                    Name name@company.com
+                </p>
             </div>
-            <div class="   flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">To:</label>
-                <p
-                    class="text-sm text-base-80 font-medium" 
-                    >
-                    name@company.com
-                     </p
+            <div class="flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >To:</label
+                >
+                <p class="text-sm text-base-80 font-medium">name@company.com</p>
+            </div>
+        </div>
+        <div class="border-t border-base-30 my-4"></div>
+        <div class="flex items-center">
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >Subject:</label
+                >
+                <p class="text-sm text-base-80 font-medium">
+                    Booking Confirmed!
+                </p>
+            </div>
+            <div class="flex gap-4 items-center flex-1">
+                <label for="" class="text-base-80 text-sm font-semibold"
+                    >Mailer:</label
+                >
+                <span class="text-sm text-base-80 font-medium">
+                    TravelSaaS</span
                 >
             </div>
         </div>
         <div class="border-t border-base-30 my-4"></div>
-        <div class="flex items-center ">
-            <div class="flex gap-4 items-center flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">Subject:</label>
-                <p class="text-sm text-base-80 font-medium">Booking Confirmed!</p>
-            </div>
-            <div class="flex gap-4 items-center flex-1">
-                <label for="" class="text-base-80 text-sm font-semibold">Mailer:</label>
-                <span
-                    class="text-sm text-base-80 font-medium"
-                    > TravelSaaS</span
-                >
-            </div>
-        </div>
-        <div class="border-t border-base-30 my-4"></div>
-        <label for="" class="text-base-80 text-sm font-semibold">Email Body:</label>
+        <label for="" class="text-base-80 text-sm font-semibold"
+            >Email Body:</label
+        >
         <div class="border border-base-30 rounded-lg mt-4">
-            <div class="bg-primary-20 rounded-t-lg px-4 py-1.5 font-semibold">Name</div>
-            <p class="px-12 py-1.5 font-medium ">Traveller's Name</p>
-            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Email</div>
-            <p class="px-12 py-1.5 font-medium ">name@company.com</p>
-            <div class="bg-primary-20  px-4 py-1.5 font-semibold">How did you hear about me?</div>
-            <p class="px-12 py-1.5 font-medium ">Google</p>
-            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Subject</div>
-            <p class="px-12 py-1.5 font-medium ">Booking Confirmed!</p>
-            <div class="bg-primary-20  px-4 py-1.5 font-semibold">Subject</div>
-            <p class="px-12 py-1.5 font-medium ">
-                
-                    Traveller's Name
-                    <br />
-                    <br />
-                    We are delighted to confirm your booking for an unforgettable trip to Indonesia! 🎉 Get ready to immerse yourself in the breathtaking beauty, rich culture, and diverse landscapes of this tropical paradise.
-                    <br />
-                    <br />
-                    Warm regards,
-                    <br />
-                    Your Name
-
-                
+            <div class="bg-primary-20 rounded-t-lg px-4 py-1.5 font-semibold">
+                Name
+            </div>
+            <p class="px-12 py-1.5 font-medium">Traveller's Name</p>
+            <div class="bg-primary-20 px-4 py-1.5 font-semibold">Email</div>
+            <p class="px-12 py-1.5 font-medium">name@company.com</p>
+            <div class="bg-primary-20 px-4 py-1.5 font-semibold">
+                How did you hear about me?
+            </div>
+            <p class="px-12 py-1.5 font-medium">Google</p>
+            <div class="bg-primary-20 px-4 py-1.5 font-semibold">Subject</div>
+            <p class="px-12 py-1.5 font-medium">Booking Confirmed!</p>
+            <div class="bg-primary-20 px-4 py-1.5 font-semibold">Subject</div>
+            <p class="px-12 py-1.5 font-medium">
+                Traveller's Name
+                <br />
+                <br />
+                We are delighted to confirm your booking for an unforgettable
+                trip to Indonesia! 🎉 Get ready to immerse yourself in the
+                breathtaking beauty, rich culture, and diverse landscapes of
+                this tropical paradise.
+                <br />
+                <br />
+                Warm regards,
+                <br />
+                Your Name
             </p>
         </div>
-
     </Modal>
 </template>
 

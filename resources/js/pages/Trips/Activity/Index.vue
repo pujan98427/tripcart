@@ -228,7 +228,7 @@ const isAllChecked = computed(() => {
                                                 />
                                                 <label
                                                     for="checkAllActivities"
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
                                             <span
@@ -298,7 +298,7 @@ const isAllChecked = computed(() => {
                                                         />
                                                         <label
                                                             :for="activity.slug"
-                                                            class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                                                            class="rounded border bg-white border-base-20 w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
                                                 </span>

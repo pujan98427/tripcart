@@ -33,7 +33,6 @@ const emptyMessage = ref({
 });
 const seoData = ref<Array<any>>([]);
 
-
 onMounted(() => {
     fetchPages();
     fetchSeo();
@@ -262,7 +261,7 @@ const fetchSeo = (): void => {
                                             />
                                             <label
                                                 for="checkAllBlogPages"
-                                                class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                             ></label>
                                         </span>
 
@@ -315,7 +314,9 @@ const fetchSeo = (): void => {
                                                         type="checkbox"
                                                         :id="page.slug"
                                                         :value="page.slug"
-                                                        v-model="checkedBlogPages"
+                                                        v-model="
+                                                            checkedBlogPages
+                                                        "
                                                     />
                                                     <label
                                                         :for="page.slug"
@@ -342,13 +343,15 @@ const fetchSeo = (): void => {
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
-                                            <span v-if="page.published"
+                                            <span
+                                                v-if="page.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
                                                 >Published</span
                                             >
-                                            <span v-else
-                                                  class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-red bg-[#E6F5EE]"
-                                            >Non Published</span
+                                            <span
+                                                v-else
+                                                class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-red bg-[#E6F5EE]"
+                                                >Non Published</span
                                             >
                                         </td>
                                         <td class="px-6 py-4 text-sm">

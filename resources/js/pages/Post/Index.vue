@@ -256,7 +256,7 @@ const fetchSeo = (): void => {
                                        />
                                             <label
                                                 for="checkAllPosts"
-                                                class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                             ></label>
                                         </span>
 

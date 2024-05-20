@@ -4,7 +4,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import { onMounted, ref, reactive,watch } from "vue";
+import { onMounted, ref, reactive, watch } from "vue";
 import CheckBox from "@/components/CheckBox.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
@@ -43,7 +43,7 @@ const {
     removeUploadedImage,
     uploadInGallery,
     imageDrop,
-    upload_in_progress
+    upload_in_progress,
 } = useGalleryFunctions();
 const loading = ref(true);
 const ErrorModal = ref(false);
@@ -189,10 +189,10 @@ const gallery_search = ref("");
 
 const getGalleryImages = () => {
     axios
-        .get("/api/v1/gallery/get-uploaded-images-for-gallery",{
+        .get("/api/v1/gallery/get-uploaded-images-for-gallery", {
             params: {
-                query: gallery_search.value
-            }
+                query: gallery_search.value,
+            },
         })
         .then((response) => {
             images.value = response.data.data;
@@ -293,8 +293,7 @@ const mediaLayout = reactive<mediaLayoutInterface>({
 const handleMediaBulk = () => {
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
     checkedImages.value = [];
-    
-}
+};
 /**
  * Copies the URL to the clipboard.
  */
@@ -305,26 +304,25 @@ function copyUrl() {
     toast.success("URL Copied");
 }
 
-const previewImagesGallery = ()=>{
+const previewImagesGallery = () => {
     previewImages();
     uploadInGalleryIndex();
-}
-const handleListLayout = ()=>{
+};
+const handleListLayout = () => {
     cancelDeleteSelected();
     mediaLayout.grid = false;
     mediaLayout.bulkSelect = false;
     mediaLayout.list = true;
-}
-const handleGridLayout = ()=>{
+};
+const handleGridLayout = () => {
     mediaLayout.grid = true;
     mediaLayout.list = false;
-}
+};
 
-const dropImagesGallery = ($event)=>{
+const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInGalleryIndex();
-}
-
+};
 </script>
 
 <template>
@@ -350,17 +348,20 @@ const dropImagesGallery = ($event)=>{
                     <div class="border-b border-base-30 mt-6 mb-4"></div>
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <SearchField class="lg:!w-[320px]" v-model="gallery_search"/>
+                            <SearchField
+                                class="lg:!w-[320px]"
+                                v-model="gallery_search"
+                            />
                         </div>
                         <div class="flex items-center gap-3">
                             <ButtonOutline
                                 class="w-11 h-11 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="
                                     mediaLayout.list
-                                    ? 'text-primary-100 border-primary-100 '
+                                        ? 'text-primary-100 border-primary-100 '
                                         : ''
                                 "
-                                @click=" handleListLayout"
+                                @click="handleListLayout"
                             >
                                 <ListSvg />
                             </ButtonOutline>
@@ -417,7 +418,7 @@ const dropImagesGallery = ($event)=>{
                                                 />
                                                 <label
                                                     for="checkAllGallery"
-                                                    class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
 
@@ -478,7 +479,7 @@ const dropImagesGallery = ($event)=>{
                                                             "
                                                         />
                                                         <label
-                                                            class="rounded-lg border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                             :for="
                                                                 image.id +
                                                                 '-' +
@@ -554,7 +555,10 @@ const dropImagesGallery = ($event)=>{
                                                     <span
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                     >
-                                                        <a :href="image.path" download="image.jpg">
+                                                        <a
+                                                            :href="image.path"
+                                                            download="image.jpg"
+                                                        >
                                                             <DownloadSvg />
                                                             <span
                                                                 class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -611,16 +615,15 @@ const dropImagesGallery = ($event)=>{
                         <!-- //grid layout -->
                         <div class="" v-if="mediaLayout.grid">
                             <ul
-                                class="flex flex-wrap gap-4 mt-6 "
+                                class="flex flex-wrap gap-4 mt-6"
                                 v-if="images.length > 0"
                             >
-                           
                                 <li
                                     v-for="(image, key) in images"
                                     :key="key"
                                     class="flex-[1_0_calc(100%_/_7)] max-w-[165px] h-full w-full cursor-pointer rounded-xl"
                                 >
-                                    <div class="relative  rounded-lg">
+                                    <div class="relative rounded-lg">
                                         <div
                                             v-if="mediaLayout.bulkSelect"
                                             class="absolute top-0 right-0 left-0 bottom-0 z-10"
@@ -636,7 +639,6 @@ const dropImagesGallery = ($event)=>{
                                                 :for="image.id + '-' + key"
                                                 class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
                                             ></label>
-                                           
                                         </div>
                                         <div
                                             class="before:content-[''] before:block before:pt-[70%] rounded-lg"
@@ -740,8 +742,7 @@ const dropImagesGallery = ($event)=>{
                     >
                         <div class="my-4 border-t border-base-20"></div>
                         <div class="flex gap-5">
-                            <div class="flex-1 h-full" >
-
+                            <div class="flex-1 h-full">
                                 <figure class="">
                                     <img
                                         :src="formData.path"
@@ -749,31 +750,42 @@ const dropImagesGallery = ($event)=>{
                                         class="rounded-lg max-h-[630px] mx-auto"
                                     />
                                 </figure>
-                                <fieldset class="mt-6 flex items-center gap-4" >
-                                    <label class="basis-[59px] font-medium text-sm whitespace-nowrap">File URL:</label>
-                                    <Input type="url" id="galleryUrl" readonly v-model="formData.path" class="text-sm text-base-50 bg-base-20 flex-1" />
-                                    <ButtonOutlinePrimary class="py-[7px] px-6 whitespace-nowrap" @click="copyUrl"> Copy URL </ButtonOutlinePrimary>
-
+                                <fieldset class="mt-6 flex items-center gap-4">
+                                    <label
+                                        class="basis-[59px] font-medium text-sm whitespace-nowrap"
+                                        >File URL:</label
+                                    >
+                                    <Input
+                                        type="url"
+                                        id="galleryUrl"
+                                        readonly
+                                        v-model="formData.path"
+                                        class="text-sm text-base-50 bg-base-20 flex-1"
+                                    />
+                                    <ButtonOutlinePrimary
+                                        class="py-[7px] px-6 whitespace-nowrap"
+                                        @click="copyUrl"
+                                    >
+                                        Copy URL
+                                    </ButtonOutlinePrimary>
                                 </fieldset>
                                 <div class="my-6 border-base-30 border-b"></div>
                                 <div class="text-center">
                                     <a
                                         :href="formData.path"
                                         download="image.jpg"
-                                        class="underline-offset-4 text-sm  hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
+                                        class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
                                     >
                                         Download file
                                     </a>
                                     <button
-                                            @click="
-                                                deleteThisImageFromGallery(
-                                                    imageId,
-                                                )
-                                            "
-                                            class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-alert-red hover:text-alert-red-100/90 ml-4 pl-4 border-l border-base-30"
-                                        >
+                                        @click="
+                                            deleteThisImageFromGallery(imageId)
+                                        "
+                                        class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-alert-red hover:text-alert-red-100/90 ml-4 pl-4 border-l border-base-30"
+                                    >
                                         Delete permanently
-                                        </button>
+                                    </button>
                                 </div>
                             </div>
                             <div
@@ -782,7 +794,9 @@ const dropImagesGallery = ($event)=>{
                                 <h4 class="text-lg text-base-90">Details</h4>
                                 <div class="my-4 border-base-30 border-b"></div>
                                 <div class="space-y-3">
-                                    <div class="flex text-sm justify-between gap-3">
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
+                                    >
                                         <label class="basis-[102px]"
                                             >File name:</label
                                         >
@@ -790,7 +804,9 @@ const dropImagesGallery = ($event)=>{
                                             {{ formData.title }}</strong
                                         >
                                     </div>
-                                    <div class="flex text-sm justify-between gap-3">
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
+                                    >
                                         <label class="basis-[102px]"
                                             >File size:</label
                                         >
@@ -798,20 +814,31 @@ const dropImagesGallery = ($event)=>{
                                             {{ formData.size }}</strong
                                         >
                                     </div>
-                                    <div class="flex text-sm justify-between gap-3">
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
+                                    >
                                         <label class="basis-[102px]"
                                             >Uploaded on:</label
                                         >
-                                        <strong class="flex-1 text-right ">
+                                        <strong class="flex-1 text-right">
                                             {{ formData.created_at }}</strong
                                         >
                                     </div>
-                                    <div class="flex text-sm justify-between gap-3">
+                                    <div
+                                        class="flex text-sm justify-between gap-3"
+                                    >
                                         <label class="basis-[102px]"
                                             >Dimensions:</label
                                         >
-                                        <strong class="flex-1 text-right" v-if="formData.width && formData.height">
-                                            {{ formData.width }} x {{ formData.height }}</strong
+                                        <strong
+                                            class="flex-1 text-right"
+                                            v-if="
+                                                formData.width &&
+                                                formData.height
+                                            "
+                                        >
+                                            {{ formData.width }} x
+                                            {{ formData.height }}</strong
                                         >
                                     </div>
                                 </div>
@@ -862,19 +889,25 @@ const dropImagesGallery = ($event)=>{
                                                     >Caption</label
                                                 >
 
-                                                    <textarea class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]" v-model="formData.caption" cols="50"  placeholder="Enter Image Caption" v-autoResize></textarea>
-                                                    <ValidationError
-                                                        :errors="
-                                                            ValidationErrors.caption
-                                                        "
-                                                    />
+                                                <textarea
+                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                                                    v-model="formData.caption"
+                                                    cols="50"
+                                                    placeholder="Enter Image Caption"
+                                                    v-autoResize
+                                                ></textarea>
+                                                <ValidationError
+                                                    :errors="
+                                                        ValidationErrors.caption
+                                                    "
+                                                />
                                             </div>
                                             <div class="text-right">
-                                            <Button
-                                                classes="py-[7px] px-6 inline-flex"
-                                                type="submit"
-                                                >Update</Button
-                                            >
+                                                <Button
+                                                    classes="py-[7px] px-6 inline-flex"
+                                                    type="submit"
+                                                    >Update</Button
+                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -915,7 +948,9 @@ const dropImagesGallery = ($event)=>{
                                         for="gallery-upload"
                                         @dragover.prevent="() => {}"
                                         @dragleave.prevent="() => {}"
-                                        @drop.prevent="dropImagesGallery($event)"
+                                        @drop.prevent="
+                                            dropImagesGallery($event)
+                                        "
                                     >
                                         <div
                                             class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full"
@@ -948,7 +983,9 @@ const dropImagesGallery = ($event)=>{
                                             <div
                                                 class="relative flex items-center gap-16"
                                             >
-                                                <div class="flex items-center gap-4">
+                                                <div
+                                                    class="flex items-center gap-4"
+                                                >
                                                     <figure class="w-8 h-8">
                                                         <img
                                                             :src="url"
@@ -956,10 +993,17 @@ const dropImagesGallery = ($event)=>{
                                                             class="rounded-full w-full h-full object-cover text-sm"
                                                         />
                                                     </figure>
-                                                    <h3>{{ filesArray[index].name }}</h3>
-
+                                                    <h3>
+                                                        {{
+                                                            filesArray[index]
+                                                                .name
+                                                        }}
+                                                    </h3>
                                                 </div>
-                                                <div v-if="upload_in_progress" class="h-2 flex-1 w-full bg-primary-100 rounded-lg"></div>
+                                                <div
+                                                    v-if="upload_in_progress"
+                                                    class="h-2 flex-1 w-full bg-primary-100 rounded-lg"
+                                                ></div>
                                             </div>
                                         </li>
                                     </ul>

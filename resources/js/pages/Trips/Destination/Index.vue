@@ -178,7 +178,7 @@ function paginationData(pagination_param, page_no) {
                         class="flex items-center justify-between"
                         v-if="destinations"
                     >
-                    <h2 class="text-3xl inline-flex items-center gap-2">
+                        <h2 class="text-3xl inline-flex items-center gap-2">
                             Destinations
                             <span
                                 class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"
@@ -223,7 +223,7 @@ function paginationData(pagination_param, page_no) {
                                                 class="inline-flex items-center"
                                             >
                                                 <input
-                                                    class="hidden select-all-checkbox "
+                                                    class="hidden select-all-checkbox"
                                                     type="checkbox"
                                                     id="checkAllDestination"
                                                     :checked="isAllChecked"
@@ -234,7 +234,7 @@ function paginationData(pagination_param, page_no) {
                                                 />
                                                 <label
                                                     for="checkAllDestination"
-                                                    class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
 
@@ -308,7 +308,7 @@ function paginationData(pagination_param, page_no) {
                                                             :for="
                                                                 destination.slug
                                                             "
-                                                            class="rounded-md border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                         ></label>
                                                     </span>
                                                 </span>
