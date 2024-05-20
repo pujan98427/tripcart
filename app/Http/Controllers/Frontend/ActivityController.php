@@ -37,7 +37,13 @@ class ActivityController extends Controller
                 ]
             );
         } else {
-            $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+            $activities = TripActivity::where('user_id', $agency->user->id)
+                            ->with([
+                                'galleries',
+                                'trips' => function ($query) {
+                                    $query->where('is_active', 1);
+                                }
+                            ])->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
             Cache::put($activity_cache_name, $formatted_activities->resolve());
             return view(
@@ -80,7 +86,13 @@ class ActivityController extends Controller
                 ]
             );
         } else {
-            $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
+            $activities = TripActivity::where('user_id', $agency->user->id)
+                            ->with([
+                                'galleries',
+                                'trips' => function ($query) {
+                                    $query->where('is_active', 1);
+                                }
+                            ])->get();
             $formatted_activities = ActivityIndexResource::collection($activities);
             Cache::put($activity_cache_name, $formatted_activities->resolve());
             return view(

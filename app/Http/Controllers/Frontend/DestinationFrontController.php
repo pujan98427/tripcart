@@ -55,7 +55,10 @@ class DestinationFrontController extends Controller
             $destinations = DB::table('trip_destinations')
                 ->where('trip_destinations.user_id', $agency->user->id)
                 ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
-                ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+                ->leftJoin('trips', function ($join) {
+                    $join->on('trip_destination_trip.trip_id', '=', 'trips.id')
+                        ->where('trips.is_active', '=', 1);
+                })
                 ->leftJoin('galleryables', function ($join) {
                     $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
                         ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
@@ -125,7 +128,10 @@ class DestinationFrontController extends Controller
             $destinations = DB::table('trip_destinations')
                 ->where('trip_destinations.user_id', $agency->user->id)
                 ->leftJoin('trip_destination_trip', 'trip_destinations.id', '=', 'trip_destination_trip.trip_destination_id')
-                ->leftJoin('trips', 'trip_destination_trip.trip_id', '=', 'trips.id')
+                ->leftJoin('trips', function ($join) {
+                    $join->on('trip_destination_trip.trip_id', '=', 'trips.id')
+                        ->where('trips.is_active', '=', 1);
+                })
                 ->leftJoin('galleryables', function ($join) {
                     $join->on('trip_destinations.id', '=', 'galleryables.galleryable_id')
                         ->where('galleryables.galleryable_type', '=', 'App\Models\TripDestination');
