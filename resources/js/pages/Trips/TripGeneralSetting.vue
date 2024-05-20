@@ -1049,7 +1049,7 @@ const dropImagesGallery = ($event) => {
                             <v-select
                                 v-model="generalTrip.difficulty_level"
                                 :options="difficultyLevelsData"
-                                class="w-full text-sm"
+                                class="w-full text-sm min-w-[230px]"
                                 clearable
                                 placeholder="Select difficulty level"
                                 selectOnTab
