@@ -305,14 +305,9 @@ const dropImagesGallery = ($event)=>{
                             <Input
                                 type="text"
                                 class="w-full"
-                                placeholder="Title goes here..."
+                                placeholder="Map"
                                 v-model="map.title"
                             />
-                            <p class="text-base-50 text-xs mt-1">
-                                Enter the section title for the the Map section.
-                                The section title will be displayed in the Map
-                                Tab.
-                            </p>
                             <ValidationError :errors="validationError.title" />
                         </div>
                     </div>
