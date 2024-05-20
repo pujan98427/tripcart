@@ -5,6 +5,7 @@ namespace App\Models;
 use App\QueryFilters\SearchBlogPage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Routing\Pipeline;
 
@@ -23,6 +24,11 @@ class BlogPage extends Model
         return $this->belongsTo(BlogPage::class, 'parent_id');
     }
 
+    public function author(): BelongsTo
+    {
+        return $this->belongsTo(User::class, "author_id");
+    }
+
 
     public function galleries(): MorphToMany
     {
@@ -33,7 +39,7 @@ class BlogPage extends Model
     {
         $pages = BlogPage::query()
             ->with('galleries')
-            ->select(['id', 'title', 'slug', 'status', 'published', 'description', 'created_at'])
+            ->select(['id', 'title', 'slug', 'status', 'published', 'author_id', 'published_on', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 

@@ -30,6 +30,7 @@ const route = useRoute();
 const btnText = ref("Publish");
 const createMode = ref(true);
 const loaded = ref(false);
+const parentSlug = ref(null);
 const router = useRouter();
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
@@ -62,8 +63,19 @@ let seoSelectedImage = ref({
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-const pageUrl = computed(() => authStore.user.agency_domain +  "/" + formData.value.slug);
+// const pageUrl = computed(() => authStore.user.agency_domain +  "/" + formData.value.slug);
 
+const pageUrl = computed(() => {
+    const { agency_domain } = authStore.user;
+    const { slug } = formData.value;
+    const parentSlugValue = parentSlug.value;
+
+    if (parentSlugValue) {
+        return `${agency_domain}/${parentSlugValue}/${slug}`;
+    } else {
+        return `${agency_domain}/${slug}`;
+    }
+});
 
 interface FormDataInterface {
     id: number;
@@ -74,6 +86,7 @@ interface FormDataInterface {
     description: object;
     gallery_id: string;
     parent_id: number;
+    published_on: string;
 }
 
 interface ValidationErrorsInterface {
@@ -82,6 +95,32 @@ interface ValidationErrorsInterface {
     parent_id?: Array<string>;
     images?: Array<string>;
 }
+
+
+const defaultPublishedDate = () => {
+    // Get today's date
+    let today = new Date();
+
+    // Extract day, month, and year
+    let day = today.getDate();
+    let month = today.toLocaleString("default", { month: "long" });
+    let year = today.getFullYear();
+
+    // Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
+    let daySuffix = "";
+    if (day === 1 || day === 21 || day === 31) {
+        daySuffix = "st";
+    } else if (day === 2 || day === 22) {
+        daySuffix = "nd";
+    } else if (day === 3 || day === 23) {
+        daySuffix = "rd";
+    } else {
+        daySuffix = "th";
+    }
+
+    // Format the date
+    return day + daySuffix + " " + month + " " + year;
+};
 
 
 const formData = ref<FormDataInterface>({
@@ -93,6 +132,7 @@ const formData = ref<FormDataInterface>({
     description: {},
     gallery_id: "",
     parent_id: null,
+    published_on: defaultPublishedDate()
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -148,6 +188,7 @@ const fetchBlogPage = (slug: string): void => {
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.page;
             loaded.value = true;
+            parentSlug.value = response.data.data.parentSlug;
             if (response.data.data.page.image_id) {
                 const imageId = response.data.data.page.image_id;
                 selectedImage.value = {
@@ -424,56 +465,63 @@ function closeModal2() {
                         <ValidationError
                             :errors="validationErrors.title"
                         />
-<!--                        <span class="inline-flex items-center gap-4">-->
-<!--                            <span>-->
-<!--                                <a-->
-<!--                                    class="text-base-50"-->
-<!--                                    :href="pageUrl"-->
-<!--                                >-->
-<!--                                    {{ authStore.user.agency_domain }}/<span-->
-<!--                                    v-if="!editTitle"-->
-<!--                                >{{ formData.slug }}</span-->
-<!--                                >-->
-<!--                                </a>-->
-<!--                                <span-->
-<!--                                    v-if="editTitle"-->
-<!--                                    class="inline-flex gap-4 ml-2"-->
-<!--                                >-->
-<!--                                    <input-->
-<!--                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"-->
-<!--                                        v-model="formData.slug"-->
-<!--                                        type="text"-->
-<!--                                    />-->
-<!--                                    <span-->
-<!--                                        class="inline-flex gap-4 items-center"-->
-<!--                                    >-->
-<!--                                        <span-->
-<!--                                            class="cursor-pointer"-->
-<!--                                            @click="editTitle = !editTitle"-->
-<!--                                        >-->
-<!--                                            <CheckedSvg-->
-<!--                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"-->
-<!--                                            />-->
-<!--                                        </span>-->
-<!--                                        <span-->
-<!--                                            class="cursor-pointer"-->
-<!--                                            @click="editTitle = !editTitle"-->
-<!--                                        >-->
-<!--                                            <CrossSvg-->
-<!--                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"-->
-<!--                                            />-->
-<!--                                        </span>-->
-<!--                                    </span>-->
-<!--                                </span>-->
-<!--                            </span>-->
-<!--                            <span-->
-<!--                                class="text-base-50 hover:text-primary-100 cursor-pointer"-->
-<!--                                v-if="!editTitle"-->
-<!--                                @click="editTitle = !editTitle"-->
-<!--                            >-->
-<!--                                <EditSvg />-->
-<!--                            </span>-->
-<!--                        </span>-->
+                        <span class="inline-flex items-center gap-4">
+                            <span>
+                                <a
+                                    class="text-base-50"
+                                    :href="pageUrl"
+                                >
+                                    {{ authStore.user.agency_domain }}/<span
+                                    v-if="parentSlug"
+                                >{{ parentSlug }}</span>
+                                    /<span
+                                    v-if="!editTitle"
+                                >{{ formData.slug }}</span>
+                                </a>
+                                <span
+                                    v-if="editTitle"
+                                    class="inline-flex gap-4 ml-2"
+                                >
+                                    <input
+                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
+                                        v-model="formData.slug"
+                                        type="text"
+                                    />
+                                    <span
+                                        class="inline-flex gap-4 items-center"
+                                    >
+                                        <span
+                                            class="cursor-pointer"
+                                            @click="editTitle = !editTitle"
+                                        >
+                                            <CheckedSvg
+                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"
+                                            />
+                                        </span>
+                                        <span
+                                            class="cursor-pointer"
+                                            @click="editTitle = !editTitle"
+                                        >
+                                            <CrossSvg
+                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"
+                                            />
+                                        </span>
+                                    </span>
+                                </span>
+                            </span>
+                            <span
+                                class="text-base-50 hover:text-primary-100 cursor-pointer"
+                                v-if="!editTitle"
+                                @click="editTitle = !editTitle"
+                            >
+                                <EditSvg />
+                            </span>
+                        </span>
+                        <ValidationError
+                            :errors="validationErrors.slug"
+                        />
+                        <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
+                            this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
 <!--                            <Editor-->
 <!--                                v-if="loaded"-->

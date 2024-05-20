@@ -50,5 +50,5 @@ Route::prefix('local/{account}')->group(function () {
 
     Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
     Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
-    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
+    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
 })->middleware(SubdomainValidation::class);

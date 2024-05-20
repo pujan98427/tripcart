@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Blog;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
-use App\Http\Resources\Post\PostResource;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
 use App\Models\Post;
@@ -29,8 +28,10 @@ class PageController extends Controller
 
     public function store(PageRequest $request): JsonResponse
     {
-        $validatedData            = $request->validated();
-        $validatedData["user_id"] = auth()->id();
+        $validatedData                 = $request->validated();
+        $validatedData["user_id"]      = auth()->id();
+        $validatedData["author_id"]    = auth()->id();
+        $validatedData["published_on"] = now();
         try {
             DB::beginTransaction();
             $page = BlogPage::create($validatedData);
@@ -59,14 +60,15 @@ class PageController extends Controller
 
     public function show(string $slug): JsonResponse
     {
+        $page = BlogPage::query()
+            ->with('galleries')
+            ->whereSlug($slug)
+            ->whereUserId(auth()->id())
+            ->first();
+
         return ApiResponse::success([
-            'page' => new PageResource(
-                BlogPage::query()
-                    ->with('galleries')
-                    ->whereSlug($slug)
-                    ->whereUserId(auth()->id())
-                    ->first()
-            ),
+            'page'       => new PageResource($page),
+            'parentSlug' => $page->parent?->slug,
         ]);
     }
 
@@ -128,9 +130,9 @@ class PageController extends Controller
             try {
                 DB::beginTransaction();
                 $page = $oldBlogPage->replicate()->fill([
-                    "title" => $oldBlogPage->title. " Copy",
-                    "slug" => Str::slugify(BlogPage::class, $oldBlogPage->title),
-                    "published" => false
+                    "title"     => $oldBlogPage->title." Copy",
+                    "slug"      => Str::slugify(BlogPage::class, $oldBlogPage->title),
+                    "published" => false,
                 ]);
                 $page->save();
 
@@ -157,7 +159,7 @@ class PageController extends Controller
             ->whereUserId(auth()->id())
             ->whereStatus(true)
             ->latest();
-        if (!is_null($request["slug"])){
+        if (!is_null($request["slug"])) {
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }
 

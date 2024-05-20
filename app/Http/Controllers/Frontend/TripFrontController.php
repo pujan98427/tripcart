@@ -7,6 +7,7 @@ use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
 use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
 use App\Models\Agency;
+use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Seo;
 use App\Models\Trip;
@@ -22,6 +23,11 @@ class TripFrontController extends Controller
 
     public function tripDetail(Request $request, $domain, $trip_url, $slug)
     {
+        if (BlogPage::whereSlug($slug)->first()){
+            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
+//            return redirect()->route("trip_and_blog.show", ["slug" => $slug, "trip" => $trip_url, "account" => $domain]);
+        }
+
         $domain = $request->route('account');
 
         $agency = Agency::with([
