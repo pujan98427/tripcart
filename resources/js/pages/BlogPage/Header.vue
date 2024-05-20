@@ -131,7 +131,7 @@ const fetchParentData = (slug = null) => {
 
 <template>
     <div
-        class="flex items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
+        class="flex bg-white items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
         <router-link
             :to="{ name: 'blog-page' }"
