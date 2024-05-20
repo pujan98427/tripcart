@@ -240,7 +240,6 @@ const updatePost = (): void => {
     axios
         .put(`/api/v1/posts/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            // router.push({ name: "post" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -475,6 +474,7 @@ function closeModal2() {
                             <span>
                                 <a
                                     class="text-base-50"
+                                    target="_blank"
                                     :href="postUrl"
                                 >
                                     {{ authStore.user.agency_domain }}/<span
@@ -530,6 +530,7 @@ function closeModal2() {
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
+                                :fileUplodUrl="authStore.user.agency_domain"
                                 @save-note="saveNote"
                             />
 

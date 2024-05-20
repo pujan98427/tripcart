@@ -166,7 +166,7 @@ const model = shallowRef([
             },
 
             {
-                label: "Post",
+                label: "Posts",
                 icon:  PinSvg,
                 items: [
 
@@ -181,7 +181,7 @@ const model = shallowRef([
                         to: "/post/create",
                     },
                     {
-                        label: "Post Category",
+                        label: "Categories",
                         icon: false,
                         to: "/post-category",
                     },

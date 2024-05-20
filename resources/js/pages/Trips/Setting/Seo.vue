@@ -445,7 +445,7 @@ const finalUrl = computed<string>(() => {
                                             for="post_category"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            Post</label
+                                            Blog Listing Page</label
                                         >
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
@@ -485,59 +485,6 @@ const finalUrl = computed<string>(() => {
                                             :errors="
                                                 validationErrors.post
                                             "
-                                        />
-                                    </div>
-                                </div>
-
-                                <!--Page-->
-                                <div
-                                    class="flex flex-col tablet-md:flex-row gap-4"
-                                >
-                                    <div
-                                        class="basis-[248px] inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            for="post_category"
-                                            class="text-sm font-semibold text-base-100"
-                                        >
-                                            Page</label
-                                        >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
-                                    </div>
-
-                                    <div
-                                        class="flex-1 flex items-center gap-1.5"
-                                    >
-                                        <div class="flex items-center flex-1">
-                                            <Input
-                                                type="url"
-                                                class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                :value="`${finalUrl}/`"
-                                                readonly
-                                            />
-                                            <Input
-                                                type="text"
-                                                placeholder="permalink of trip"
-                                                :value="`${seoData.page}/`"
-                                                @change="updateSeoTrip('page', $event.target.value)"
-                                                class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                            />
-                                        </div>
-
-                                        <a
-                                            class="text-base-50 hover:text-primary-100"
-                                            :href="`${finalUrl}/${
-                                                seoData.page ?? ''
-                                            }/`"
-                                            target="_blank"
-                                        >
-                                            <PreviewSvg />
-                                        </a>
-
-                                        <ValidationError
-                                            :errors="validationErrors.page"
                                         />
                                     </div>
                                 </div>

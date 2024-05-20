@@ -64,7 +64,7 @@ if ($agency) {
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
-            Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+            Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
         }
 
 
@@ -114,7 +114,7 @@ if ($agency) {
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
-            Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+            Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
         }
 
         Route::get('/{destination}', [DestinationFrontController::class, 'index']);

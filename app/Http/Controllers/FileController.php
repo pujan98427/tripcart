@@ -18,6 +18,11 @@ class FileController extends Controller
         $fileStorePath = $file->storeAs('public/images/editorjs', $fileNameToStore);
         $imagePreviewPath = 'storage/images/editorjs/' . $fileNameToStore;
 
+
+//        $fileStorePath = public_path('storage' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . "editorjs");
+//        $file->storeAs($fileStorePath, $fileNameToStore);
+//        $imagePreviewPath =  public_path('storage' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . "editorjs". DIRECTORY_SEPARATOR. $fileNameToStore);
+
         $res = [
             'success' => 1,
             'file'    => (object)[

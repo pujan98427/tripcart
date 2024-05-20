@@ -40,7 +40,6 @@
 {{--                    class="rounded-[32px]" alt="" srcset="">--}}
             @endif
         </figure>
-
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
         @include('frontend.partials.editor_content', ['editorData' => $page->blocks])

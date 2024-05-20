@@ -286,9 +286,16 @@ const fetchParentData = () => {
                                         <span></span>
                                     </template>
                                 </v-select>
-                                   <ValidationError
-                                       :errors="validationErrors.post_category_id"
-                                   />
+                               <ValidationError
+                                   :errors="validationErrors.post_category_id"
+                               />
+                                <a
+                                    class="text-sm text-blue-500 mt-2"
+                                    href="/post-category/create"
+                                    target="_blank"
+                                >
+                                    Add New Category
+                                </a>
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
                             <fieldset>

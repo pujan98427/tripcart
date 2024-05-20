@@ -199,7 +199,6 @@ const updatePage = (): void => {
     axios
         .put(`/api/v1/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
-            // router.push({ name: "blog-page" });
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {

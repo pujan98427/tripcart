@@ -529,7 +529,7 @@ function closeFeaturedImageModal(){
                                                 </Button>
 
                                                 <button
-                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
                                                     type="button"
                                                     @click="
                                                         removeImageFromGallery(

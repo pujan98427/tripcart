@@ -79,7 +79,7 @@ class PageController extends Controller
             ],
             [
                 'url'   => null,
-                'label' => "Blogs",
+                'label' => "Blog",
             ],
         ];
         $paginated_posts = Post::with(["galleries", "postCategories:id,title"])->paginate(config('travel-sass.search_per_page'));;

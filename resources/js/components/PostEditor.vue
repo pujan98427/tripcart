@@ -22,6 +22,7 @@ class MyImageTool extends ImageTool{
 interface PropsInterface {
     note?: object;
     placeholder?: string;
+    fileUplodUrl?:string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -103,8 +104,8 @@ const editor = new EditorJS({
             class: MyImageTool,
             config: {
                 endpoints: {
-                    byFile: "http://localhost:8000/api/v1/upload-file", // Your backend file uploader endpoint
-                    byUrl: "http://localhost:8000/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
+                    byFile: props.fileUplodUrl+"/api/v1/upload-file", // Your backend file uploader endpoint
+                    byUrl: props.fileUplodUrl+"/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
                 },
                 // uploader: {
                 //     uploadByFile(file) {
