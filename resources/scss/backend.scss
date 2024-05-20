@@ -8,7 +8,6 @@ h6 {
     @apply text-base-100;
 }
 
-
 // login form
 .custom-shadow {
     position: relative;
@@ -41,7 +40,6 @@ h6 {
         transform-origin: right;
         -webkit-transform: skewY(-10.5deg);
         transform: skewY(-10.5deg);
-
     }
 }
 
@@ -57,21 +55,16 @@ p {
     a {
         @apply underline underline-offset-4;
 
-
         &:hover {
             @apply underline-offset-[6px];
         }
-
     }
 }
-
-
 
 //dashboard aside
 .d-menu-list-item {
     &.active {
-        >a {
-
+        > a {
             @apply text-primary-100;
         }
 
@@ -89,7 +82,7 @@ p {
 
 .d-menu-list-content {
     &:not(.open) .d-menu-toggle {
-        transform: rotate(180deg)
+        transform: rotate(180deg);
     }
 
     &.open {
@@ -102,8 +95,10 @@ code {
 }
 
 .drop-shadow-9 {
-    filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.1),
-            0px 60px 50px -30px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(
+        0px 0px 10px rgba(0, 0, 0, 0.1),
+        0px 60px 50px -30px rgba(0, 0, 0, 0.2)
+    );
 }
 
 #app {
@@ -121,25 +116,28 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     width: 100%;
     .slider-connects,
     .slider-connect,
-    .slider-origin{
+    .slider-origin {
         transition: transform 200ms ease;
     }
 }
 
 .slider-base {
-    --slider-connect-bg: var(--travelSaas-rangeColor, #2A85FF);
-    --slider-bg: #E5E5E5;
-    --slider-tooltip-bg: var(--travelSaas-rangeColor, #2A85FF);
+    --slider-connect-bg: var(--travelSaas-rangeColor, #2a85ff);
+    --slider-bg: #e5e5e5;
+    --slider-tooltip-bg: var(--travelSaas-rangeColor, #2a85ff);
 
     .slider-handle {
         --slider-handle-height: 24px;
         --slider-handle-width: 24px;
-        box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+        box-shadow:
+            0px 4px 8px -2px rgba(16, 24, 40, 0.1),
             0px 2px 4px -2px rgba(16, 24, 40, 0.06);
-        --slider-handle-border: 1.5px solid var(--travelSaas-rangecolor, #2A85FF);
+        --slider-handle-border: 1.5px solid
+            var(--travelSaas-rangecolor, #2a85ff);
 
         &:focus {
-            box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1),
+            box-shadow:
+                0px 4px 8px -2px rgba(16, 24, 40, 0.1),
                 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
         }
     }
@@ -178,14 +176,14 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply rounded-full;
     }
 
-    >button {
+    > button {
         @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-dark bg-white cursor-pointer text-base-40 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
     }
 }
 
 // v select
 .v-select {
-    --vs-controls-color: #7D89AF;
+    --vs-controls-color: #7d89af;
 
     .vs__open-indicator {
         --vs-controls-size: 0.75;
@@ -193,20 +191,22 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .vs__dropdown-toggle {
-    --vs-dropdown-option--active-bg: #2A85FF;
-    --vs-border-color: #DCDFEA;
-    --vs-search-input-placeholder-color: #B9C0D4;
+    --vs-dropdown-option--active-bg: #2a85ff;
+    --vs-border-color: #dcdfea;
+    --vs-search-input-placeholder-color: #b9c0d4;
     --vs-border-radius: 8px;
 }
 
 .vs--open .vs__dropdown-toggle {
-    border-bottom-color: #DCDFEA !important;
+    border-bottom-color: #dcdfea !important;
     --vs-border-radius: 8px;
     border-bottom-left-radius: var(--vs-border-radius) !important;
     border-bottom-right-radius: var(--vs-border-radius) !important;
     border-radius: var(--vs-border-radius) !important;
     outline: 1px solid #2a85ff;
-    box-shadow: 0px 0px 0px 4px #DCEAFC, 0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
+    box-shadow:
+        0px 0px 0px 4px #dceafc,
+        0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
 }
 
 .vs__dropdown-toggle {
@@ -225,7 +225,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 4px 0 !important;
     box-shadow: none;
 }
-.vs__dropdown-toggle .vs__search::placeholder{
+.vs__dropdown-toggle .vs__search::placeholder {
     @apply text-sm;
 }
 
@@ -236,16 +236,15 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     outline: none !important;
     box-shadow: none !important;
     font-size: inherit !important;
- 
 }
 .vs__search,
-.dp__input{
+.dp__input {
     min-height: 44px;
 }
 
 .vs__selected {
     --vs-border-radius: 8px;
-    --vs-selected-bg: #EFF1F5;
+    --vs-selected-bg: #eff1f5;
     --vs-selected-color: #111322;
     border: 0 !important;
     padding: 3px 8px !important;
@@ -259,7 +258,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     &:hover {
         .vs__deselect {
             --vs-controls-color: #fff;
-
         }
     }
 }
@@ -267,7 +265,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .vs--multiple {
     .vs__selected {
         @apply hover:text-white;
-
     }
 }
 
@@ -283,8 +280,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .vs__dropdown-menu {
-    --vs-dropdown-option--active-bg: #2A85FF;
-    --vs-border-color: #EAECF0;
+    --vs-dropdown-option--active-bg: #2a85ff;
+    --vs-border-color: #eaecf0;
     --vs-border-radius: 8px;
     border: 1px solid var(--vs-border-color);
     top: calc(100% + 3px) !important;
@@ -312,7 +309,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
 .ce-toolbar__content {
     max-width: 100%;
-
 }
 
 .ce-block__content {
@@ -323,7 +319,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     right: 100%;
 }
 
-
 @keyframes customizer-pointer {
     from {
         opacity: 0;
@@ -332,7 +327,6 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     to {
         opacity: 1;
     }
-
 }
 
 // slide up animation
@@ -357,4 +351,12 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
 .slide-up-move {
     transition: transform 0.5s ease-out;
+}
+
+// quill editor
+.ql-toolbar.ql-snow {
+    border-radius: 8px 8px 0 0 !important;
+}
+.ql-container.ql-snow {
+    border-radius: 0 0 8px 8px !important;
 }

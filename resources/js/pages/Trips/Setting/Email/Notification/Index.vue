@@ -294,7 +294,7 @@ const deleteEmail = ()=>{
                         >Copied</span
                     >
                     <select
-                        class="inline-block py-1.5 border border-dark text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
+                        class="inline-block py-1.5 mb-2 text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
                         id="smart_tag_for_subject"
                         @change="
                             addSmartTag(
@@ -451,7 +451,7 @@ const deleteEmail = ()=>{
                             >Copied</span
                         >
                         <select
-                            class="inline-block py-1.5 border-dark border rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"
+                            class="inline-block py-1.5  rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"
                             @change="
                                 addSmartTagQuill(
                                     (
@@ -476,14 +476,14 @@ const deleteEmail = ()=>{
                         </select>
                     </div>
                 </div>
-                <div class="border-b border-base-30 mt-4"></div>
-                <div class="mt-6">
+                
+                <div class="mt-4">
                     <QuillEditor
                         id="editorquill"
                         theme="snow"
                         toolbar="essential"
                         content-type="html"
-                        style="min-height: 400px"
+                        style="min-height: 400px;font-size:14px !important;     font-family: inherit;"
                         v-model:content="
                             notification.body
                         "
@@ -494,12 +494,11 @@ const deleteEmail = ()=>{
                             notificationErrors.body ?? []
                         "
                 />
-                <div class="border-b border-base-30 mt-6"></div>
             </div>
             <!-- field -->
-            <Button class="py-2 px-6" @click="saveNotification">Save</Button>
+            <Button class="py-2 px-6 mt-6" @click="saveNotification">Save</Button>
         </div>
     </div>
 </template>
 
-<style scoped></style>
+
