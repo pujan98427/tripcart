@@ -287,9 +287,9 @@ let categoryToObject = {};
 onMounted(() => {
     useTrip.fetchCategories();
     getCurrencies();
-    fetchPriceCategory();
     if (location.name === 'trips-edit') {
         fetchDates();
+        fetchPriceCategory();
     }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
