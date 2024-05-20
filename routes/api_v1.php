@@ -223,6 +223,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::prefix('email-settings')->group(function () {
     Route::get('/', [EmailIntegrationController::class, 'index']);
     Route::post('/', [EmailIntegrationController::class, 'store']);
+    Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig']);
     Route::get('brevo', [BrevoController::class, 'index']);
     Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
     Route::get('smtp', [SmtpController::class, 'index']);

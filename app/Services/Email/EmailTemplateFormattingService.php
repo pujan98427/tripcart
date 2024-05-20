@@ -114,7 +114,7 @@ class EmailTemplateFormattingService
                 $innerHTML = htmlspecialchars($matches[0]);
             }
 
-            return '<a href="#">' . $innerHTML . '</a>';
+            return $innerHTML;
         }, $formattedEmailContent['formattedBody']);
 
         $basic_info = [
@@ -143,7 +143,7 @@ class EmailTemplateFormattingService
         }
 
         Mail::to($sender_information['to_email'])
-            ->queue(new MasterEmailFormat($sender_information, $basic_info));
+            ->send(new MasterEmailFormat($sender_information, $basic_info));
     }
 
     private static function split_name($name): array

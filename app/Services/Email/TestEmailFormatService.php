@@ -6,6 +6,7 @@ use App\Mail\TestSequenceEmailFormat;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 
@@ -41,7 +42,9 @@ class TestEmailFormatService
             '{customer_first_name}' => $user->first_name,
             '{customer_full_name}' => $user->first_name.' ' . $user->last_name,
             '{customer_last_name}' => $user->last_name,
-            '{booking_details}' => 'Booking Details',
+            '{booking_details}' => Blade::render(
+                'mail.test-booking-details'
+            ),
             '{tour_booked_date}' => now()->format('j M, Y (D)'),
             '{tour_start_date}' => now()->addDay()->format('j M, Y (D)'),
             '{tour_end_date}' => now()->addDays(2)->format('j M, Y (D)'),

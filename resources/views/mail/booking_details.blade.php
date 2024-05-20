@@ -43,7 +43,7 @@
     <div class="flex  ">
         <p class="text-base-70 w-2/4 leading-[1.5] flex">
             <span class=" mr-3 ">
-                <img src='https://travel-saas.codewingsaas.com/images/calendar-date.png' alt="" srcset="">
+                <img src='{{ asset("images/calendar-date.png") }}' alt="" srcset="">
             </span>
             Date of Booking:
         </p>
@@ -52,7 +52,7 @@
     <div class="flex  justify-between">
         <p class="text-base-70 w-2/4 leading-[1.5] flex">
             <span class="  mr-3">
-              <img src='https://travel-saas.codewingsaas.com/images/receipt-check.png' alt="" srcset="">
+              <img src='{{ asset("images/receipt-check.png") }}' alt="" srcset="">
             </span>
             Total:
         </p>
@@ -61,7 +61,7 @@
     <div class="flex  justify-between">
         <p class="text-base-70 w-2/4 leading-[1.5] ">
             <span class="  mr-3">
-              <img src='https://travel-saas.codewingsaas.com/images/credit-card-02.png' alt="" srcset="">
+              <img src='{{ asset("images/credit-card-02.png") }}' alt="" srcset="">
             </span>
             Payment Method:
         </p>
@@ -79,7 +79,7 @@
     </div>
     <div class="text-right">
         <span class="inline-block text-[rgb(var(--primary-color-100))]">
-          <img src='https://travel-saas.codewingsaas.com/images/arrow-right.png' alt="" srcset="">
+          <img src='{{ asset('images/arrow-right.png') }}' alt="" srcset="">
         </span>
     </div>
     <div class="w-2/4 text-right">

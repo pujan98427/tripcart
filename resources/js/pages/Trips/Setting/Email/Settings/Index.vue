@@ -14,9 +14,9 @@ import { createToaster } from '@/toast';
 
 const toast = createToaster();
 const selectedIntegrationData = ref<Array<any>>([]);
-const selectedIntegration = ref({ label: "Custom", identifier: "custom" });
+const selectedIntegration = ref({ label: "Trip Cart Managed Email Service", identifier: "custom" });
 const IntegrationData = ref([
-    { label: "Custom", identifier: "custom" },
+    { label: "Trip Cart Managed Email Service", identifier: "custom" },
     { label: "Other", identifier: "other" },
 ]);
 const currentSetting = computed(() => {
@@ -112,6 +112,14 @@ const fetchEamilSettings = () => {
     })
 }
 
+const testConnection =  ()=>{
+    axios.post(`/api/v1/email-settings/test-email-config`)
+    .then((response: AxiosResponse) => {
+        toast.success("Connection Successful");
+    }).catch((error: AxiosError) => {
+        toast.error("Test Connection Failed");
+    })
+};
 </script>
 <template>
     <div class="mt-6">
@@ -203,7 +211,7 @@ const fetchEamilSettings = () => {
 
             <div class="border-t border-base-30 my-8"></div>
             <div class="flex gap-4">
-                <ButtonOutline class="py-2.5 px-6 text-sm"> Test Connection </ButtonOutline>
+                <ButtonOutline class="py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection"> Test Connection </ButtonOutline>
                 <Button classes="py-2.5 px-6 text-sm" type="submit" @click="saveIntegrationData"> Save Settings </Button>
 
             </div>

@@ -342,27 +342,6 @@ const deleteEmail = ()=>{
                 </div>
             </div>
             <!-- field -->
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        Trigger
-                    </label>
-                </div>
-                <div class="flex-1">
-                    <v-select
-                        clearable
-                        class="max-w-[234px] w-full mb-1 text-sm"
-                        placeholder="Booking Confirmation"
-                        disable
-                        selectOnTab
-                    >
-                    </v-select>
-                </div>
-            </div>
-            <!-- field -->
             <div class="flex items-center gap-4" v-if="! notification.is_default">
                 <div class="basis-[200px]">
                     <label
