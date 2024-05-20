@@ -73,7 +73,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError :errors="props.errors?props.errors.host:null"/>
+                    <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.host ?[props.errors.integration_data.host] :null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -96,7 +96,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError :errors="props.errors?props.errors.port:null"/>
+                    <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.port ?[props.errors.integration_data.port]:null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -119,7 +119,7 @@ const fetchIntegrationData = () => {
                         />
                     </div>
                   
-                    <ValidationError :errors="props.errors?props.errors.username:null"/>
+                    <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.username?[props.errors.integration_data.username]:null"/>
                 </div>
             </div>
             <div class="flex items-center flex-col tablet-md:flex-row gap-4">
@@ -156,7 +156,7 @@ const fetchIntegrationData = () => {
                                 </span>
                     </div>
                  
-                    <ValidationError :errors="props.errors?props.errors.password:null"/>
+                    <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.password ?[props.errors.integration_data.password]:null"/>
                 </div>
             </div>
         </div>

@@ -50,14 +50,8 @@ class EmailIntegrationRequest extends FormRequest
                 ];
                 break;
         }
-        $integration_data = [];
-        foreach ($customRules as $key=>$rule) {
-            if (str_contains($key, 'integration_data')) {
-                $key = explode('.', $key)[1];
-                $integration_data[$key] = $rule;
-            }
-        }
-        $finalRules = array_merge($defaultRules, $integration_data);
+        $finalRules = array_merge($defaultRules, $customRules);
+
         return $finalRules;
     }
     

@@ -53,7 +53,7 @@ class DateController extends Controller
 
         $trip->save();
 
-        $categoryArray = TripPriceCategory::get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();

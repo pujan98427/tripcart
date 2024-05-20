@@ -10,7 +10,7 @@ class EmailIntegrationController extends Controller
 {
     public function index()
     {
-        $userIntegration = EmailIntegration::select(['sender_name', 'sender_email'])->where('user_id', auth()->id())->first();
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', auth()->id())->first();
 
         if(!$userIntegration){
             return ApiResponse::error([],"Integration not found");
@@ -23,7 +23,6 @@ class EmailIntegrationController extends Controller
     {
         $emailIntegration = EmailIntegration::updateOrCreate([
             'user_id' => auth()->id(),
-            'integration_type' => $request->integration_type,
                 ],[
             'user_id' => auth()->id(),
             'integration_type' => $request->integration_type,
@@ -57,6 +56,8 @@ class EmailIntegrationController extends Controller
                 'user_id' => auth()->id(),
                 'api_key' => $request->integration_data['api_key'],
             ]);
+        }elseif($request->integration_type == 'custom'){
+            return ApiResponse::success([], "Saved Successfully");
         }else{
             auth()->user()->brevo()->updateOrCreate([
                 'user_id' => auth()->id(),

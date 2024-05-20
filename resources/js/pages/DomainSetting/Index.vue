@@ -154,6 +154,7 @@ function SaveCustomDomain() {
 
                                     <a
                                         :href="siteDomain"
+                                        target="_blank"
                                         class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
                                     >
                                         Preview
