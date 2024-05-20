@@ -318,7 +318,7 @@ function closeFeaturedImageModal() {
                                     <h1 class="text-3xl">Add New Category</h1>
 
                                     <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
                                     >
                                         <span>
@@ -332,7 +332,7 @@ function closeFeaturedImageModal() {
                                 />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
-                            <div class="flex justify-between gap-4 mt-6">
+                            <div class="flex justify-between gap-10 mt-6">
                                 <div class="space-y-6 flex-1">
                                     <div
                                         class="flex flex-col tablet-md:flex-row gap-4 w-full"

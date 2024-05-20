@@ -408,7 +408,7 @@ function closeFeaturedImageModal() {
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
                             <div
-                                class="flex flex-col tablet-md:flex-row gap-4 w-full mt-6"
+                                class="flex flex-col tablet-md:flex-row gap-10 w-full mt-6"
                             >
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
