@@ -1018,7 +1018,7 @@
 
         function calculateSavingPercentage(firstPrice, SecondPrice) {
             if (firstPrice && SecondPrice) {
-                return parseInt(((firstPrice - SecondPrice) / firstPrice) * 100);
+                return Math.ceil(((firstPrice - SecondPrice) / firstPrice) * 100);
             }
             return 0;
         }
