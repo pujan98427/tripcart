@@ -315,13 +315,8 @@ function closeFeaturedImageModal() {
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
-                                    <input
-                                        v-model="formData.title"
-                                        autofocus
-                                        class="text-2xl openInput text-base-100 font-medium p-1 w-full"
-                                        placeholder="Post Category"
-                                        type="text"
-                                    />
+                                    <h1 class="text-3xl">Add New Category</h1>
+
                                     <button
                                         class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
                                         @click.prevent="toggleSeoModal"
@@ -337,12 +332,10 @@ function closeFeaturedImageModal() {
                                 />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
-                            <div
-                                class="flex items-center justify-between gap-4"
-                            >
+                            <div class="flex justify-between gap-4 mt-6">
                                 <div class="space-y-6 flex-1">
                                     <div
-                                        class="flex flex-col mt-6 tablet-md:flex-row gap-4 w-full"
+                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -354,43 +347,13 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <Input
-                                                    type="url"
-                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.post_category ??
-                                                        ''
-                                                    }/`"
-                                                    readonly
-                                                />
-                                                <Input
-                                                    type="text"
-                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    :value="`${formData.slug}/`"
-                                                    @change="
-                                                        updateSlug(
-                                                            $event.target.value,
-                                                        )
-                                                    "
-                                                />
-                                                <a
-                                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                    :href="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.post_category ??
-                                                        ''
-                                                    }/${formData.slug}/`"
-                                                    target="_blank"
-                                                >
-                                                    <PreviewSvg />
-                                                </a>
-                                            </div>
+                                            <Input
+                                                v-model="formData.title"
+                                                autofocus
+                                                class="text-base-100 w-full"
+                                                placeholder="Category Title"
+                                                type="text"
+                                            />
 
                                             <div>
                                                 <ValidationError
@@ -402,27 +365,24 @@ function closeFeaturedImageModal() {
                                         </div>
                                     </div>
 
-                                    <div class="">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                        v-if="parentPostCategories.length > 0"
+                                    >
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
-                                            v-if="
-                                                parentPostCategories.length > 0
-                                            "
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
                                         >
-                                            <div
-                                                class="basis-[248px] inline-flex items-center gap-1.5"
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-100"
                                             >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-100"
-                                                >
-                                                    Select Parent
-                                                </label>
-                                            </div>
-                                            <div
-                                                class="flex items-center gap-1.5 flex-1"
-                                            >
-                                                <!-- <select
+                                                Select Parent
+                                            </label>
+                                        </div>
+                                        <div
+                                            class="flex items-center gap-1.5 flex-1"
+                                        >
+                                            <!-- <select
                                                 name="name"
                                                 id="name"
                                                 v-model="formData.parent_id"
@@ -443,49 +403,44 @@ function closeFeaturedImageModal() {
                                                     {{ destination.name }}
                                                 </option>
                                             </select> -->
-                                                <v-select
-                                                    class="w-full text-sm"
-                                                    v-model="formData.parent_id"
-                                                    :options="
-                                                        parentPostCategories
-                                                    "
-                                                    clearable
-                                                    selectOnTab
-                                                    placeholder="Select Parent Post Category"
-                                                >
-                                                    <template v-slot:no-options>
-                                                        <span></span>
-                                                    </template>
-                                                </v-select>
-                                            </div>
-                                        </div>
-
-                                        <div class="">
-                                            <div
-                                                class="inline-flex items-center gap-1.5"
+                                            <v-select
+                                                class="w-full text-sm"
+                                                v-model="formData.parent_id"
+                                                :options="parentPostCategories"
+                                                clearable
+                                                selectOnTab
+                                                placeholder="Select Parent Post Category"
                                             >
-                                                <label
-                                                    for="email_address"
-                                                    class="text-sm font-semibold text-base-100"
-                                                >
-                                                    Description
-                                                </label>
-                                            </div>
-                                            <div
-                                                class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
-                                            >
-                                                <Editor
-                                                    :note="formData.description"
-                                                    class=""
-                                                    @save-note="saveNote"
-                                                />
-                                            </div>
+                                                <template v-slot:no-options>
+                                                    <span></span>
+                                                </template>
+                                            </v-select>
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="border-b border-base-20 my-8"
-                                    ></div>
+                                    <div class="">
+                                        <div
+                                            class="inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                for="email_address"
+                                                class="text-sm font-semibold text-base-100"
+                                            >
+                                                Description
+                                            </label>
+                                        </div>
+                                        <div
+                                            class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
+                                        >
+                                            <Editor
+                                                :note="formData.description"
+                                                class=""
+                                                @save-note="saveNote"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="border-b border-base-20"></div>
 
                                     <div class="flex gap-4">
                                         <Button
@@ -496,7 +451,7 @@ function closeFeaturedImageModal() {
                                             Add
                                         </Button>
 
-                                        <router-link
+                                        <!-- <router-link
                                             class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
                                             :to="{
                                                 name: 'post-category',
@@ -507,7 +462,7 @@ function closeFeaturedImageModal() {
                                             >
                                                 Cancel
                                             </ButtonOutline>
-                                        </router-link>
+                                        </router-link> -->
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
