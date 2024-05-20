@@ -47,8 +47,9 @@
             </div>
             </span>
         </div>
+        @if ($post->featured_image)
         <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
-            @if ($post->featured_image)
+            
                 <img
                     src="{{ $post->featured_image }}"
                     class="rounded-[32px] mx-auto" alt="" srcset="">
@@ -56,11 +57,11 @@
                     <img
                         src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
                         class="rounded-[32px]" alt="" srcset=""> --}}
+                      </figure>
             @endif
-        </figure>
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content text-lg">
         @include('frontend.partials.editor_content', ['editorData' => $post->blocks])
 {{--        <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
     </div>
