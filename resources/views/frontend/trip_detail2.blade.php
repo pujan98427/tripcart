@@ -98,17 +98,17 @@
                         </section>
                     @endif
 
-                    <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
-                        @if ($itineraries && count($itineraries))
+                    @if ($itineraries && count($itineraries))
+                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'" :itineraries="$itineraries" />
-                        @endif
-                    </section>
+                        </section>
+                    @endif
 
-                    <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-20">
-                        @if ($includeExcludes)
+                    @if ($includeExcludes)
+                        <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
-                        @endif
-                    </section>
+                        </section>
+                    @endif
 
                     @if ($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
@@ -116,21 +116,21 @@
                         </section>
                     @endif
 
-                    <section id="map" class="lg:mb-16 mb-8 scroll-mt-20">
-                        @if ($map)
+                    @if ($map)
+                        <section id="map" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:trip-map :map="$map" />
-                        @endif
-                    </section>
-                    <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
-                        @if ($faqs && count($faqs))
+                        </section>
+                    @endif
+                    @if ($faqs && count($faqs))
+                        <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
                             <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
-                        @endif
-                    </section>
-                    <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-20">
-                        @if ($other_info)
+                        </section>
+                    @endif
+                    @if ($other_info)
+                        <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-20">
                             <x-overview :content="$other_info" title=""/>
-                        @endif
-                    </section>
+                        </section>
+                    @endif
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
