@@ -696,6 +696,19 @@ function removeImage(block) {
                                     />
                                 </fieldset>
                             </div>
+                            <div class="px-6" v-if="block.type == 'url'">
+                                <label class="text-sm inline-block font-medium">
+                                    {{ block.text }}
+                                </label>
+                                <fieldset class="mt-1.5">
+                                    <Input
+                                        v-model="block.value"
+                                        placeholder="Enter text here"
+                                        type="url"
+                                        :name="block.name"
+                                    />
+                                </fieldset>
+                            </div>
                             <div
                                 class="px-6"
                                 v-if="block.type == 'description'"
