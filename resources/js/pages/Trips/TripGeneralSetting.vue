@@ -696,7 +696,7 @@ const dropImagesGallery = ($event) => {
                     <Input
                         v-model="generalTrip.name"
                         class="w-full"
-                        placeholder="Title goes here..."
+                        placeholder="Tour name"
                         type="string"
                     />
                     <ValidationError :errors="validationErrors.name" />
