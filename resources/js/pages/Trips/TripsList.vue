@@ -366,7 +366,7 @@ const isAllChecked = computed(() => {
                                                 </td>
                                                 <td class="px-6 py-4 text-sm" v-else>
                                                     <span
-                                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-danger-500 bg-red-200"
+                                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-danger-500 bg-red-100"
                                                         >Draft</span
                                                     >
                                                 </td>
