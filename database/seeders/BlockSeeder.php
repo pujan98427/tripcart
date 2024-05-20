@@ -63,7 +63,7 @@ class BlockSeeder extends Seeder
                         "classes"=>'my-2',
                     ],
                     [
-                        "type"=>"text",
+                        "type"=>"url",
                         "name"=>"button_url",
                         "text" => "Button URL",
                         "value" => null,
@@ -159,7 +159,7 @@ class BlockSeeder extends Seeder
                             "classes"=>'my-2',
                         ],
                         [
-                            "type"=>"text",
+                            "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
                             "value" => null,
@@ -406,7 +406,7 @@ class BlockSeeder extends Seeder
                             "classes"=>'my-2',
                         ],
                         [
-                            "type"=>"text",
+                            "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
                             "value" => null,
@@ -492,7 +492,7 @@ class BlockSeeder extends Seeder
                             "classes"=>'my-2',
                         ],
                         [
-                            "type"=>"text",
+                            "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
                             "value" => null,
@@ -572,7 +572,7 @@ class BlockSeeder extends Seeder
                             "classes"=>'my-2',
                         ],
                         [
-                            "type"=>"text",
+                            "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
                             "value" => null,
@@ -678,7 +678,7 @@ class BlockSeeder extends Seeder
                             "classes"=>'my-2',
                         ],
                         [
-                            "type"=>"text",
+                            "type"=>"url",
                             "name"=>"button_url",
                             "text" => "Button URL",
                             "value" => null,

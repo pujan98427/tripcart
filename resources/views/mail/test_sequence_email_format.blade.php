@@ -312,8 +312,8 @@
             }
 
             .py-2\.5 {
-                padding-top: 0.625rem /* 10px */;
-                padding-bottom: 0.625rem /* 10px */;
+                padding-top: 0.625rem;
+                padding-bottom: 0.625rem;
             }
 
             .font-medium {
@@ -450,7 +450,7 @@
                                     cellspacing="0"
                                     style="
                                         border: hidden !important;
-                                        font-size: 14px;
+                                        font-size: 12px;
                                     "
                                 >
                                     <p
