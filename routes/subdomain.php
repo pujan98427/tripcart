@@ -118,7 +118,7 @@ if ($agency) {
         }
 
         Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-        Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
+        Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
 
         Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
     })->middleware(SubdomainValidation::class);
