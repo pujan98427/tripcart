@@ -38,10 +38,10 @@ class PostCategoryController extends Controller
             ],
         ];
         $paginated_categories = PostCategory::with(["galleries"])->paginate(config('travel-sass.search_per_page'));;
-        $categories = collect($paginated_categories->items())->map(function ($post) {
+        $categories = collect($paginated_categories->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return $post;
         });
@@ -65,14 +65,14 @@ class PostCategoryController extends Controller
         }
         $breadcrumbs = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => $category->title],
+            ['url' => route("archive.index", $domain), 'label' => "Archives"],
         ];
 //        $category->blocks = $category->description ? json_decode($category->description, true)["blocks"] : [];
 //        $category->featured_image = $category->galleries ? GalleryService::getFullImagePath($category->galleries->first()->image) : null;
 
         $description = json_decode($category->description, true);
         $category->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
-        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePath($category->galleries->first()->image) : null;
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $agency->user_id) : null;
         return view(
             'frontend.categories.show',
             [

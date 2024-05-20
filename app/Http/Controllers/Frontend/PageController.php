@@ -91,7 +91,7 @@ class PageController extends Controller
             return $post;
         });
 
-        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts','paginated_posts' ));
+        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 
     public function customDomainBlog(Request $request): View|RedirectResponse
@@ -135,7 +135,7 @@ class PageController extends Controller
             ->whereSlug($slug)
             ->first();
 
-        if ($page){
+        if ($page) {
             $breadcrumbs = [
                 ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => '#', 'label' => $page->title],
@@ -143,7 +143,7 @@ class PageController extends Controller
 
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
-            $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
+            $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
             return view(
                 'frontend.pages.show',
                 [
@@ -154,9 +154,9 @@ class PageController extends Controller
                     'navigations'         => $agency->navigationMenuProvider(),
                 ]
             );
-        }else{
+        } else {
             $post = Post::query()
-                ->with(["author:id,first_name,last_name", "postCategories:id,title"])
+                ->with(["author:id,first_name,last_name", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
                 ->first();
 
@@ -164,15 +164,15 @@ class PageController extends Controller
                 abort(404);
             }
 
-            $breadcrumbs          = [
+            $breadcrumbs = [
                 ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
                 ['url' => '#', 'label' => $post->title],
             ];
-            $description          = json_decode($post->description, true);
+            $description = json_decode($post->description, true);
             $post->description = $description;
-            $post->blocks         = is_array($description) ? $description["blocks"] : [];
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
+            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(
                 'frontend.posts.show',
@@ -181,6 +181,7 @@ class PageController extends Controller
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
+                    'domain'              => $domain,
                     'navigations'         => $agency->navigationMenuProvider(),
                 ]
             );

@@ -47,12 +47,13 @@
                                 @if ($category->featured_image)
                                 <a href="{{ route("archive.show", ["account" => $domain, "slug" => $category->slug]) }}">
                                     <img src="{{ $category->featured_image }}"
+                                         width="100%"
                                          class="rounded-t-2xl" alt="" srcset="">
                                         </a>
                                 @else
                                         <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
-                                        v-else
+                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
+                                        style="aspect-ratio: 13.5 / 9"
                                     ></div>
                                 @endif
                             </figure>

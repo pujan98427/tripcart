@@ -47,12 +47,13 @@
                                 @if ($post->featured_image)
                                 <a href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}">
                                     <img src="{{ $post->featured_image }}"
+                                         width="100%"
                                          class="rounded-t-2xl" alt="" srcset="">
                                         </a>
                                 @else
-                                        <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
-                                        v-else
+                                    <div
+                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
+                                        style="aspect-ratio: 13.5 / 9"
                                     ></div>
                                 @endif
                             </figure>
