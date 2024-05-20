@@ -406,7 +406,7 @@ function SaveCustomDomain() {
                                     </div>
                                 </div>
                                 <ButtonOutline
-                                    class="px-4 py-[7px]"
+                                    class="px-4 py-[7px] text-sm"
                                     @click="testConnection"
                                 >
                                     <span>
