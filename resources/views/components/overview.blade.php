@@ -1,9 +1,9 @@
 @props([
-'title' => 'Overview',
-'content' => ''
+    "title" => "Overview",
+    "content" => "",
 ])
 <style>
-    .overview ul{
+    /* .overview ul{
         list-style: none;
     }
     .overview :is(ul,ol) li{
@@ -34,15 +34,15 @@
         position: absolute;
         top:16px;
         left: 0;
-       
+
     }
     @media(min-width:767px){
         .overview  ul li::before{
             top:10px;
         }
-    }
+    } */
 </style>
-<h2 class="text-5xl mb-4">{{$title}}</h2>
+<h2 class="text-5xl mb-4">{{ $title }}</h2>
 <div class="space-y-4 overview editor-content">
     <x-editor-description :content="$content" />
 </div>
