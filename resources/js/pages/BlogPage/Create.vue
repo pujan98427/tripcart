@@ -20,6 +20,9 @@ import Button from "@/components/Button.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import PostEditor from "@/components/PostEditor.vue";
+
+
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -174,6 +177,7 @@ const createPage = (): void => {
                 params: { slug: formData.value.slug}
             });
             createMode.value = false;
+            btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
             if (error.response?.status === 422) {
@@ -423,36 +427,61 @@ function closeModal2() {
                         />
 <!--                        <span class="inline-flex items-center gap-4">-->
 <!--                            <span>-->
-<!--                                <span v-if="editTitle" class="inline-flex gap-4 ml-2">-->
-<!--&lt;!&ndash;                                    <span&ndash;&gt;-->
-<!--&lt;!&ndash;                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"&ndash;&gt;-->
-<!--&lt;!&ndash;                                        :contenteditable="true">slug</span>&ndash;&gt;-->
+<!--                                <a-->
+<!--                                    class="text-base-50"-->
+<!--                                    :href="pageUrl"-->
+<!--                                >-->
+<!--                                    {{ authStore.user.agency_domain }}/<span-->
+<!--                                    v-if="!editTitle"-->
+<!--                                >{{ formData.slug }}</span-->
+<!--                                >-->
+<!--                                </a>-->
+<!--                                <span-->
+<!--                                    v-if="editTitle"-->
+<!--                                    class="inline-flex gap-4 ml-2"-->
+<!--                                >-->
 <!--                                    <input-->
 <!--                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"-->
-<!--                                        :contenteditable="true"-->
 <!--                                        v-model="formData.slug"-->
 <!--                                        type="text"-->
+<!--                                    />-->
+<!--                                    <span-->
+<!--                                        class="inline-flex gap-4 items-center"-->
 <!--                                    >-->
-<!--                                    <span class="inline-flex gap-4 items-center ">-->
-<!--                                        <span class="cursor-pointer" @click="editTitle = !editTitle">-->
-<!--                                            <CheckedSvg class="w-4 h-4  text-alert-green hover:text-alert-green/90" />-->
-
+<!--                                        <span-->
+<!--                                            class="cursor-pointer"-->
+<!--                                            @click="editTitle = !editTitle"-->
+<!--                                        >-->
+<!--                                            <CheckedSvg-->
+<!--                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"-->
+<!--                                            />-->
 <!--                                        </span>-->
-<!--                                        <span class="cursor-pointer" @click="editTitle = !editTitle">-->
-<!--                                            <CrossSvg class="w-4 h-4 text-alert-red hover:text-alert-red/90" />-->
+<!--                                        <span-->
+<!--                                            class="cursor-pointer"-->
+<!--                                            @click="editTitle = !editTitle"-->
+<!--                                        >-->
+<!--                                            <CrossSvg-->
+<!--                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"-->
+<!--                                            />-->
 <!--                                        </span>-->
 <!--                                    </span>-->
 <!--                                </span>-->
 <!--                            </span>-->
-<!--                            <span class="text-base-50 hover:text-primary-100 cursor-pointer"-->
-<!--                                  v-if="!editTitle"-->
-<!--                                  @click="editTitle = !editTitle"-->
+<!--                            <span-->
+<!--                                class="text-base-50 hover:text-primary-100 cursor-pointer"-->
+<!--                                v-if="!editTitle"-->
+<!--                                @click="editTitle = !editTitle"-->
 <!--                            >-->
 <!--                                <EditSvg />-->
 <!--                            </span>-->
 <!--                        </span>-->
                         <div class="mt-14">
-                            <Editor
+<!--                            <Editor-->
+<!--                                v-if="loaded"-->
+<!--                                :note="formData.description"-->
+<!--                                @save-note="saveNote"-->
+<!--                            />-->
+                            <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
                                 @save-note="saveNote"

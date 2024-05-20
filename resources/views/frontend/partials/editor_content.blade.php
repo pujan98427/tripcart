@@ -2,6 +2,9 @@
     <div class="editorjs-content">
         @foreach($editorData as $block)
             @switch($block['type'])
+                @case('paragraph')
+                    <p>{!! $block['data']['text'] !!}</p>
+                    @break
                 @case('header')
                 <h{{$block["data"]["level"]}}>{{ $block['data']['text'] }}</h{{$block["data"]["level"]}}>
                 @break

@@ -3,7 +3,6 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import Editor from "@/components/Editor.vue";
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { useRoute, useRouter } from "vue-router";
@@ -22,13 +21,13 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
 
+const router = useRouter();
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
 const createMode = ref(true);
 const loaded = ref(false);
-const router = useRouter();
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
@@ -178,7 +177,7 @@ watch(
     }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain + "/" + seoData.value.post + "/" + formData.value.slug);
+const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug);
 
 
 const fetchPost = (slug: string): void => {
@@ -212,6 +211,13 @@ const createPost = (): void => {
         .post("/api/v1/posts", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
+            router.push({
+                name: "update-post",
+                params: { slug: formData.value.slug}
+            });
+            createMode.value = false;
+
+            btnText.value = "Update";
             // router.push({ name: "post" });
         })
         .catch((error: AxiosError) => {
@@ -268,7 +274,7 @@ const submitForm = (publishedVal) => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/delete-post-category-image`, {
+            .post(`/api/v1/delete-post-image`, {
                 image_id: id,
                 slug: slug.value
             })
@@ -471,7 +477,7 @@ function closeModal2() {
                                     class="text-base-50"
                                     :href="postUrl"
                                 >
-                                    {{ authStore.user.agency_domain }}/{{ seoData.post ?? "" }}/<span
+                                    {{ authStore.user.agency_domain }}/<span
                                     v-if="!editTitle"
                                 >{{ formData.slug }}</span
                                 >
@@ -521,12 +527,6 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
-<!--                            <Editor-->
-<!--                                v-if="loaded"-->
-<!--                                :note="formData.description"-->
-<!--                                class=""-->
-<!--                                @save-note="saveNote"-->
-<!--                            />-->
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"

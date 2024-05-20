@@ -216,7 +216,7 @@ const fetchSeo = (): void => {
                         <h2
                             class="inline-flex text-2xl text-base-90 items-center gap-2"
                         >
-                            All Blog Pages
+                            Pages
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">

@@ -9,6 +9,8 @@ use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Middleware\SubdomainValidation;
 use App\Livewire\Search;
+use App\Models\Agency;
+use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,11 +22,8 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('local/{account}')->group(function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
-    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
     Route::get('/archive', [Postcategorycontroller::class, 'index'])->name('archive.index');
     Route::get('/archive/{slug}', [Postcategorycontroller::class, 'show'])->name('archive.show');
-    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
 
     Route::get('search', Search::class);
 
@@ -38,6 +37,18 @@ Route::prefix('local/{account}')->group(function () {
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });
 
-    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+//    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+    //SEO dynamic routing
+    $account = request()->segment(2);
+    $agency = Agency::whereDomain($account)->first();
+    if (!$agency) {
+        return redirect(env('APP_URL'));
+    }
+    $seo = Seo::whereUserId($agency->user_id)->first();
+
+    $seoDestination = $seo->destination;
+
+    Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
+    Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail']);
 })->middleware(SubdomainValidation::class);

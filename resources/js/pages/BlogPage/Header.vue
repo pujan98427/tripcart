@@ -4,7 +4,6 @@ import Button from "@/components/Button.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import KidStarSvg from "@/svgs/KidStarSvg.vue";
 import UserSvg from "@/svgs/UserSvg.vue";
-import CategorySvg from "@/svgs/CategorySvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
@@ -16,6 +15,12 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
 import { useRoute } from "vue-router";
+import { useRouter } from "vue-router";
+import { createToaster } from "@/toast";
+import DeleteModal from "@/components/DeleteModal.vue";
+
+const toast = createToaster();
+const router = useRouter();
 const route = useRoute();
 
 const expandDropdown = ref<boolean>(false);
@@ -25,6 +30,42 @@ function showDropdown() {
 }
 
 const emits = defineEmits(["toggleImageModalPost", "removeImageFromGallery", "submit", "toggleSeoModal"]);
+
+
+
+// Delete
+const showDeleteModal = ref(false);
+const deleteSlug = ref("");
+
+const toggleDeleteModal = (slug: string): void => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteSlug.value = slug;
+};
+
+
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+};
+const confirmDelete = (): void => {
+    showDeleteModal.value = false;
+    deletePage(deleteSlug.value);
+
+};
+
+const deletePage = (slug: string): void => {
+    axios
+        .delete(`/api/v1/blog-pages/${slug}`)
+        .then((response: AxiosResponse) => {
+            router.push({ name: "blog-page" });
+            toast.success("Deleted successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
+// end delete
+
 
 const toggleImageModal = () => {
     return emits("toggleImageModalPost");
@@ -47,9 +88,9 @@ const props = defineProps<{
     selectedImage?: object,
     formData?: object,
     validationErrors?: object,
-    btnText?:string,
-    createMode?:boolean,
-    pageUrl?:string
+    btnText?: string,
+    createMode?: boolean,
+    pageUrl?: string
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -62,9 +103,9 @@ const emitAfterClickOutside = (event) => {
     }
 };
 onMounted(() => {
-    if(!props.createMode.value){
+    if (!props.createMode.value) {
         fetchParentData(route.params.slug);
-    }else{
+    } else {
         fetchParentData();
     }
     window.addEventListener("click", emitAfterClickOutside, false);
@@ -78,7 +119,7 @@ const pages = ref();
 
 const fetchParentData = (slug = null) => {
     axios
-        .post("/api/v1/blog-page/get-parent-data", {'slug' : slug})
+        .post("/api/v1/blog-page/get-parent-data", { "slug": slug })
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
         })
@@ -98,12 +139,12 @@ const fetchParentData = (slug = null) => {
 
 
         <router-link
-            :to="{ name: 'dashboard' }"
+            :to="{ name: 'blog-page' }"
             class="flex items-center gap-3 text-base-100 hover:text-primary-100">
                 <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
                     <ArrowLeftSvg />
                 </span>
-            <strong class="font-semibold">Go Back</strong>
+            <strong class="font-semibold text-sm">Go Back</strong>
         </router-link>
 
 
@@ -218,14 +259,14 @@ const fetchParentData = (slug = null) => {
                                         class="mt-4 flex items-center justify-center gap-4"
                                     >
                                         <Button
-                                            class="py-[7px] px-6"
+                                            class="py-[7px] px-6 text-sm"
                                             @click="toggleImageModal"
                                         >
                                             Replace
                                         </Button>
 
                                         <button
-                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                            class="text-sm group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
                                             type="button"
                                             @click="removeImageFromGallery(props.selectedImage.id)"
                                         >
@@ -260,12 +301,16 @@ const fetchParentData = (slug = null) => {
                                         :errors="validationErrors.parent_id"
                                     />
                             </fieldset>
-                         <div v-if="btnText.value == 'Update'">
+                         <div v-if="btnText == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>
-                            <button class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
+                            <button
+                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
+                                @click="toggleDeleteModal(formData.slug)"
+                            >
                                 <DeleteSvg class="text-alert-red" />
                                 Delete
                             </button>
+
                          </div>
 
                         </div>
@@ -274,6 +319,11 @@ const fetchParentData = (slug = null) => {
             </span>
         </div>
     </div>
+    <DeleteModal
+        v-if="showDeleteModal"
+        @confirmDelete="confirmDelete"
+        @cancelDelete="cancelDelete"
+    />
 </template>
 
 <style scoped>

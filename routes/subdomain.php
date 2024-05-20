@@ -9,7 +9,6 @@ use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\TripFrontController;
 use App\Http\Middleware\SubdomainValidation;
 use App\Models\Agency;
-use App\Models\BlogPage;
 use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
@@ -19,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 $url = request()->getHttpHost();
-$agency = Agency::where('custom_domain',"https://$url")->first();
+$agency = Agency::where('custom_domain', "https://$url")->first();
 if ($agency) {
     $domain = "$agency->custom_domain";
     Route::group(['domain' => "$domain"], function () {
@@ -68,60 +67,59 @@ if ($agency) {
             Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
         }
 
-        Route::get('/{destination}', [DestinationFrontController::class, 'customDomainIndex']);
 
         Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
     })->middleware(SubdomainValidation::class);
-}else{
-$domain = env('HOSTING_DOMAIN_URL');
-Route::group(['domain' => "{account}.$domain"], function () {
-    Route::get('/', [PageController::class, 'index'])->name('agency.home');
-    Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
-    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
+} else {
+    $domain = env('HOSTING_DOMAIN_URL');
+    Route::group(['domain' => "{account}.$domain"], function () {
+        Route::get('/', [PageController::class, 'index'])->name('agency.home');
+        Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+        Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+        Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
 
-    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-    Route::post('/checkout', [CheckoutController::class, 'store']);
+        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+        Route::post('/checkout', [CheckoutController::class, 'store']);
 
-    Route::prefix('payments')->group(function () {
-        Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
-        Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
-        Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
-        Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
-    });
+        Route::prefix('payments')->group(function () {
+            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
+            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+            Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
+            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+        });
 
 
-    if (!app()->runningInConsole()) {
-        //SEO dynamic routing
-        $account = join('.', explode('.', $_SERVER['HTTP_HOST'], -2));
+        if (!app()->runningInConsole()) {
+            //SEO dynamic routing
+            $account = join('.', explode('.', $_SERVER['HTTP_HOST'], -2));
 
-        $agency = Agency::whereDomain($account)->first();
+            $agency = Agency::whereDomain($account)->first();
 
-        if (!$agency) {
-            return redirect(env('APP_URL'));
+            if (!$agency) {
+                return redirect(env('APP_URL'));
+            }
+
+            $seo = Seo::whereUserId($agency->user_id)->first();
+
+            $seoTrip = $seo->trip;
+            $seoDestination = $seo->destination;
+            $seoActivity = $seo->activity;
+
+            $searchClass = "App\Livewire\Search";
+
+            Route::get("/$seoTrip", $searchClass);
+
+            Route::get("/$seoActivity", [ActivityController::class, 'index']);
+            Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
+            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
+
+            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
         }
 
-        $seo = Seo::whereUserId($agency->user_id)->first();
-
-        $seoTrip = $seo->trip;
-        $seoDestination = $seo->destination;
-        $seoActivity = $seo->activity;
-
-        $searchClass = "App\Livewire\Search";
-
-        Route::get("/$seoTrip", $searchClass);
-
-        Route::get("/$seoActivity", [ActivityController::class, 'index']);
-        Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
-        Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
-
-        Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+        Route::get('/{destination}', [DestinationFrontController::class, 'index']);
         Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
-    }
 
-    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-    Route::get('{slug}', [PageController::class, 'show'])->name('pages.show');
-
-    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-})->middleware(SubdomainValidation::class);
+        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
+    })->middleware(SubdomainValidation::class);
 }

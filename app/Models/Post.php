@@ -50,7 +50,7 @@ class Post extends Model
     {
         $posts = Post::query()
             ->with('galleries')
-            ->select(['id', 'title', 'published_on', 'slug', 'status', 'description', 'created_at'])
+            ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 

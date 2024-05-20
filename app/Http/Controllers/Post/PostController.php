@@ -134,7 +134,9 @@ class PostController extends Controller
             try {
                 DB::beginTransaction();
                 $post = $oldPost->replicate()->fill([
-                    "slug" => Str::slugify(Post::class, $oldPost->title)
+                    "title" => $oldPost->title. " Copy",
+                    "slug"      => Str::slugify(Post::class, $oldPost->title),
+                    "published" => false
                 ]);
                 $post->save();
                 if ($oldPost->authors) {

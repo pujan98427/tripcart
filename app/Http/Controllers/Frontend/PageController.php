@@ -134,29 +134,57 @@ class PageController extends Controller
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
             ->first();
-        if (!$page){
-            abort(404);
-        }
-        $breadcrumbs = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => $page->title],
-        ];
-//        $page->blocks = $page->description ? json_decode($page->description, true)["blocks"] : [];
-//        $page->featured_image = $page->galleries ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
 
-        $description = json_decode($page->description, true);
-        $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
-        $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
-        return view(
-            'frontend.pages.show',
-            [
-                'page'                => $page,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'site_url'            => $site_url,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
+        if ($page){
+            $breadcrumbs = [
+                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => '#', 'label' => $page->title],
+            ];
+
+            $description = json_decode($page->description, true);
+            $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
+            $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePath($page->galleries->first()->image) : null;
+            return view(
+                'frontend.pages.show',
+                [
+                    'page'                => $page,
+                    'breadcrumbs'         => $breadcrumbs,
+                    'breadcrumb_settings' => $breadcrumb_settings,
+                    'site_url'            => $site_url,
+                    'navigations'         => $agency->navigationMenuProvider(),
+                ]
+            );
+        }else{
+            $post = Post::query()
+                ->with(["author:id,first_name,last_name", "postCategories:id,title"])
+                ->whereSlug($slug)
+                ->first();
+
+            if (!$post) {
+                abort(404);
+            }
+
+            $breadcrumbs          = [
+                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
+                ['url' => '#', 'label' => $post->title],
+            ];
+            $description          = json_decode($post->description, true);
+            $post->description = $description;
+            $post->blocks         = is_array($description) ? $description["blocks"] : [];
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
+
+            return view(
+                'frontend.posts.show',
+                [
+                    'post'                => $post,
+                    'breadcrumbs'         => $breadcrumbs,
+                    'breadcrumb_settings' => $breadcrumb_settings,
+                    'site_url'            => $site_url,
+                    'navigations'         => $agency->navigationMenuProvider(),
+                ]
+            );
+        }
     }
 
 }

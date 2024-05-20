@@ -17,24 +17,56 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import DeleteModal from "@/components/DeleteModal.vue";
+import { useRouter } from "vue-router";
+import { createToaster } from "@/toast";
 
 const expandDropdown = ref<boolean>(false);
+const toast = createToaster();
+const router = useRouter();
 
 function showDropdown() {
     expandDropdown.value = true;
 }
-const showDeleteModal = ref(false);
-const deleteSlug = ref("");
 
 const emits = defineEmits(["toggleImageModalPost", "removeImageFromGallery", "submit", "toggleSeoModal"]);
 
-const toggleImageModal = () => {
-    return emits("toggleImageModalPost");
-};
+
+// Delete
+const showDeleteModal = ref(false);
+const deleteSlug = ref("");
 
 const toggleDeleteModal = (slug: string): void => {
     showDeleteModal.value = !showDeleteModal.value;
     deleteSlug.value = slug;
+};
+
+
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+};
+const confirmDelete = (): void => {
+    showDeleteModal.value = false;
+    deletePost(deleteSlug.value);
+};
+
+const deletePost = (slug: string): void => {
+    axios
+        .delete(`/api/v1/posts/${slug}`)
+        .then((response: AxiosResponse) => {
+            // fetchPosts();
+            router.push({ name: "post" });
+            toast.success("Deleted successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
+// end delete
+
+
+const toggleImageModal = () => {
+    return emits("toggleImageModalPost");
 };
 
 const toggleSeoModal = () => {
@@ -68,27 +100,10 @@ const emitAfterClickOutside = (event) => {
         expandDropdown.value = false;
     }
 };
-const cancelDelete = (): void => {
-    showDeleteModal.value = false;
-};
-const confirmDelete = (): void => {
-    showDeleteModal.value = false;
-    deletePost(deleteSlug.value);
 
-};
 
-const deletePost = (slug: string): void => {
-    axios
-        .delete(`/api/v1/posts/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success("Deleted successfully");
-            fetchPosts();
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
+
+
 
 onMounted(() => {
     fetchParentData();
@@ -129,13 +144,14 @@ const fetchParentData = () => {
                 <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
                     <ArrowLeftSvg/>
                 </span>
-            <strong class="font-semibold">Go Back</strong>
+            <strong class="font-semibold text-sm">Go Back</strong>
         </router-link>
 
 
         <div class="flex items-center justify-end gap-4">
             <a
                 :href="postUrl"
+                v-if="!createMode"
                 target="_blank"
                class="text-base-100 hover:text-primary-100"
             >
@@ -144,7 +160,7 @@ const fetchParentData = () => {
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"
-                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded-lg inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
+                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[6px]"
             >
                 <span>
                     <RankSvg/>
@@ -158,7 +174,7 @@ const fetchParentData = () => {
                 Draft
             </ButtonOutlinePrimary>
             <Button
-                classes="py-[11px]  inline-flex   px-6  text-sm"
+                classes="py-[11px] inline-flex px-6 text-sm"
                 @click="submit(true)"
             >
                 {{ btnText }}
@@ -231,14 +247,14 @@ const fetchParentData = () => {
                                         class="mt-4 flex items-center justify-center gap-4"
                                     >
                                         <Button
-                                            class="py-[7px] px-6"
+                                            class="py-[7px] px-6 text-sm"
                                             @click="toggleImageModal"
                                         >
                                             Replace
                                         </Button>
 
                                         <button
-                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6 text-sm"
                                             type="button"
                                             @click="removeImageFromGallery(props.selectedImage.id)"
                                         >
@@ -300,24 +316,12 @@ const fetchParentData = () => {
                          <div v-if="btnText == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>
                             <button
-
-                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
-                                <DeleteSvg class="text-alert-red"/>
+                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
+                                @click="toggleDeleteModal(formData.slug)"
+                            >
+                                <DeleteSvg class="text-alert-red" />
                                 Delete
-                                <span
-                                    class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                    @click="toggleDeleteModal(post.slug)"
-                                >
-                                                    <DeleteSvg class="text-alert-red" />
-                                                    <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                    >
-                                                        <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                        ></span>
-                                                        Delete
-                                                    </span>
-                                                </span>
+
                             </button>
 
                          </div>

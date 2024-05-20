@@ -43,34 +43,8 @@
 
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
-        @foreach($page->blocks as $block)
-            @switch($block['type'])
-                @case('paragraph')
-                    <p>{!! $block['data']['text'] !!}</p>
-                    @break
-                @case('header')
-                    <h{{$block["data"]["level"]}}>{{ $block['data']['text'] }}</h{{$block["data"]["level"]}}>
-                    @break
-                @case('list')
-                    @if ($block["data"]["style"] == "ordered")
-                        <ol>
-                            @foreach($block["data"]["items"] as $item)
-                                <li>{{ $item }}</li>
-                            @endforeach
-                        </ol>
-                    @else
-                        <ul>
-                            @foreach($block["data"]["items"] as $item)
-                                <li>{{ $item }}</li>
-                            @endforeach
-                        </ul>
-                    @endif
-                    @break
-                    {{--Todo add remaining cases likes of images --}}
-                @default
-                    {{-- Do nothing --}}
-            @endswitch
-        @endforeach
+        @include('frontend.partials.editor_content', ['editorData' => $page->blocks])
+
     </div>
 
 @endsection

@@ -128,7 +128,9 @@ class PageController extends Controller
             try {
                 DB::beginTransaction();
                 $page = $oldBlogPage->replicate()->fill([
+                    "title" => $oldBlogPage->title. " Copy",
                     "slug" => Str::slugify(BlogPage::class, $oldBlogPage->title),
+                    "published" => false
                 ]);
                 $page->save();
 

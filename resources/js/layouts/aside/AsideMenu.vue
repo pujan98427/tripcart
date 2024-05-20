@@ -148,11 +148,11 @@ const model = shallowRef([
             },
 
             {
-                label: "Page",
+                label: "Pages",
                 icon:  FileCheckSvg,
                 items: [
                     {
-                        label: "All Page",
+                        label: "All Pages",
                         icon: false,
                         to: "/blog-page",
                     },
