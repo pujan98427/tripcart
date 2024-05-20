@@ -16,17 +16,25 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const expandDropdown = ref<boolean>(false);
 
 function showDropdown() {
     expandDropdown.value = true;
 }
+const showDeleteModal = ref(false);
+const deleteSlug = ref("");
 
 const emits = defineEmits(["toggleImageModalPost", "removeImageFromGallery", "submit", "toggleSeoModal"]);
 
 const toggleImageModal = () => {
     return emits("toggleImageModalPost");
+};
+
+const toggleDeleteModal = (slug: string): void => {
+    showDeleteModal.value = !showDeleteModal.value;
+    deleteSlug.value = slug;
 };
 
 const toggleSeoModal = () => {
@@ -60,6 +68,28 @@ const emitAfterClickOutside = (event) => {
         expandDropdown.value = false;
     }
 };
+const cancelDelete = (): void => {
+    showDeleteModal.value = false;
+};
+const confirmDelete = (): void => {
+    showDeleteModal.value = false;
+    deletePost(deleteSlug.value);
+
+};
+
+const deletePost = (slug: string): void => {
+    axios
+        .delete(`/api/v1/posts/${slug}`)
+        .then((response: AxiosResponse) => {
+            toast.success("Deleted successfully");
+            fetchPosts();
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
+
 onMounted(() => {
     fetchParentData();
     window.addEventListener("click", emitAfterClickOutside, false);
@@ -267,13 +297,29 @@ const fetchParentData = () => {
                                     </template>
                                 </v-select>
                             </fieldset>
-                         <div v-if="btnText.value == 'Update'">
+                         <div v-if="btnText == 'Update'">
                             <div class="border-b border-base-20 my-4"></div>
                             <button
+
                                 class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red">
                                 <DeleteSvg class="text-alert-red"/>
                                 Delete
+                                <span
+                                    class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                    @click="toggleDeleteModal(post.slug)"
+                                >
+                                                    <DeleteSvg class="text-alert-red" />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
+                                                    </span>
+                                                </span>
                             </button>
+
                          </div>
 
                         </div>
@@ -282,6 +328,11 @@ const fetchParentData = () => {
             </span>
         </div>
     </div>
+    <DeleteModal
+        v-if="showDeleteModal"
+        @confirmDelete="confirmDelete"
+        @cancelDelete="cancelDelete"
+    />
 </template>
 
 <style scoped>

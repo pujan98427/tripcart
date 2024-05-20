@@ -404,11 +404,7 @@ const fetchSeo = (): void => {
 
                                                 <span
                                                     class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                    @click="
-                                                            toggleDeleteModal(
-                                                                post.slug,
-                                                            )
-                                                        "
+                                                    @click="toggleDeleteModal(post.slug)"
                                                 >
                                                     <DeleteSvg />
                                                     <span
