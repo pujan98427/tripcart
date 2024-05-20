@@ -12,7 +12,9 @@
                 @case('list')
                 <{{ $block['data']['style'] == 'ordered' ? 'ol' : 'ul' }} class="editorjs-list">
                 @foreach($block['data']['items'] as $item)
+                @if(is_string($item))
                     <li class="mb-2">{{ $item }}</li>
+                @endif
                 @endforeach
                 </{{ $block['data']['style'] == 'ordered' ? 'ol' : 'ul' }}>
                 @break
