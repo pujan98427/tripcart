@@ -28,10 +28,6 @@
         <strong class="w-2/4 ">Total Price</strong>
         <strong class="w-2/4 text-right">US$1400</strong>
     </div>
-    <div class="flex  text-lg px-4">
-        <strong class="w-2/4 ">Deposit Today:</strong>
-        <strong class="w-2/4 text-right">US$ 1,200</strong>
-    </div>
 </div>
 <hr class="mt-6 mb-8">
 
@@ -74,7 +70,6 @@
     <div class="w-2/4 ">
         <span class="text-base-70 ">Starts on:</span>
         <strong class="mt-2  block">25th April 2024</strong>
-        
     </div>
     <div class="text-right">
         <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -117,5 +112,4 @@
             </div>
         </div>
     </div>
-
 </div>
