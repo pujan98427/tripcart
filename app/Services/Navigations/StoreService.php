@@ -28,6 +28,11 @@ class StoreService
             $paths = $this->explodeGid($item['gid']);
             $isCollection = count($paths) < 3;
 
+            // Remove existing page link if custom link is available
+            if(isset($item['custom_link']) AND !blank($item['custom_link'])) {
+                $item['link'] = null;
+            }
+
             $menu = AgencyNavigationMenu::create(
                 array_merge(
                     [
@@ -37,7 +42,8 @@ class StoreService
                         'general_id' => $item['gid'],
                         'initial_slug' => $item['link'],
                         'has_children' => $hasChildren > 0,
-                        'is_collection' => $isCollection
+                        'is_collection' => $isCollection,
+                        'custom_link' => $item['custom_link'] ?? null
                     ],
                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                 )
@@ -49,6 +55,10 @@ class StoreService
                     $paths = $this->explodeGid($secondMenu['gid']);
                     $isCollection = count($paths) < 3;
 
+                    if(isset($secondMenu['custom_link']) AND !blank($secondMenu['custom_link'])) {
+                        $secondMenu['link'] = null;
+                    }
+
                     $secondMenuLink = AgencyNavigationMenu::create(
                         array_merge(
                             [
@@ -58,7 +68,8 @@ class StoreService
                                 'general_id' => $secondMenu['gid'],
                                 'initial_slug' => $secondMenu['link'],
                                 'has_children' => $hasChildren > 0,
-                                'is_collection' => $isCollection
+                                'is_collection' => $isCollection,
+                                'custom_link' => $secondMenu['custom_link'] ?? null
                             ],
                             $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                         )
@@ -70,6 +81,10 @@ class StoreService
                             $paths = $this->explodeGid($lastMenu['gid']);
                             $isCollection = count($paths) < 3;
 
+                            if(isset($lastMenu['custom_link']) AND !blank($lastMenu['custom_link'])) {
+                                $lastMenu['link'] = null;
+                            }
+
                             AgencyNavigationMenu::create(
                                 array_merge(
                                     [
@@ -79,7 +94,8 @@ class StoreService
                                         'general_id' => $lastMenu['gid'],
                                         'initial_slug' => $lastMenu['link'],
                                         'has_children' => $hasChildren > 0,
-                                        'is_collection' => $isCollection
+                                        'is_collection' => $isCollection,
+                                        'custom_link' => $lastMenu['custom_link'] ?? null
                                     ],
                                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                                 )
@@ -88,7 +104,9 @@ class StoreService
                     }
                 }
             }
+
         }
+
     }
 
     /**

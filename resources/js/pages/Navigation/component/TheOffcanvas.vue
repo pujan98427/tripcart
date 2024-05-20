@@ -5,24 +5,21 @@ import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { ref, computed } from "vue";
-
-interface AvailableMenuItems {
-    label: string;
-    link?: string;
-    gid: string;
-    links?: Array<Omit<AvailableMenuItems, "links">>;
-}
+import { ref, computed, onMounted } from "vue";
 
 interface PropsInterface {
-    menuItems?: Array<AvailableMenuItems>;
+    menuItems?: Array<MenuItemType>;
     name: string;
-    link: string;
+    link: string|null;
+    custom_link: string|null;
 }
+
+const isCustomLink = ref<boolean>(false);
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "",
     link: "",
+    custom_link: "",
     gid: "",
 });
 
@@ -32,16 +29,22 @@ const emits = defineEmits<{
     (e: "close"): void;
     (e: "update:name", value: string): void;
     (e: "update:link", value: string): void;
+    (e: "update:custom_link", value: string): void;
     (e: "update:gid", value: string): void;
     (e: "save"): void;
 }>();
-
-function updateFromDropDown(option: AvailableMenuItems): void {
+onMounted(() => {
+    if(props.custom_link){
+        isCustomLink.value = true;
+    }
+});
+function updateFromDropDown(option: MenuItemType): void {
     if (props.name.trim() === "") {
         emits("update:name", option.label);
     }
     emits("update:gid", option.gid);
     emits("update:link", option.link);
+    emits("update:custom_link", option.custom_link);
 }
 
 const processedMenus = computed(() => {
@@ -51,6 +54,7 @@ const processedMenus = computed(() => {
         items.push({
             label: i.label,
             link: i.link,
+            custom_link: i.custom_link,
             selectable: !i.hasOwnProperty("links"),
             gid: !i.hasOwnProperty("links") ? i.gid : "",
         });
@@ -60,6 +64,7 @@ const processedMenus = computed(() => {
                 items.push({
                     label: l.hasOwnProperty('hasParent') ? l.hasParent ? '-  ' + l.label : l.label : l.label,
                     link: l.link,
+                    custom_link: l.custom_link,
                     selectable: true,
                     gid: l.gid,
                 });
@@ -71,7 +76,7 @@ const processedMenus = computed(() => {
 });
 
 const disableSave = computed<boolean>(() => {
-    if (props.name.trim() !== "" && props.link.trim() !== "") {
+    if (props.name.trim() !== "" && (props.link !== "" || props.custom_link !== "")) {
         return false;
     }
 
@@ -81,10 +86,50 @@ const disableSave = computed<boolean>(() => {
 
 <template>
     <Offcanvas title="Add menu item" @close="emits('close')">
-        <div class="px-4 mt-6">
-            <label class="font-medium text-sm" for="">Page</label>
+{{props.custom_link}}
+        <div class="px-4 mt-4">
+            <label class="font-medium text-sm" for="">Menu Title</label>
+            <Input
+                class="mt-1.5"
+                type="text"
+                placeholder="Enter menu title"
+                :value="props.name"
+                @input="emits('update:name', $event.target.value)"
+            />
+        </div>
+
+        <div class="px-6">
+            <div class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1">
+                <span class="block flex-1">
+                    <input id="container-width"
+                           :value="false"
+                           v-model="isCustomLink"
+                           checked class="hidden peer"
+                           type="radio"/>
+                    <label class="gap-2 py-2 inline-block rounded-lg cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                           for="container-width">
+                        Page Link
+                    </label>
+                </span>
+                <span class="block flex-1">
+                    <input id="container-full"
+                           :value="true"
+                           v-model="isCustomLink"
+                           class="hidden peer"
+                           type="radio"
+                    />
+                    <label class="inline-block gap-2 py-2 rounded-lg cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 ease-in-out px-4 w-full text-center"
+                           for="container-full"
+                    >
+                        Custom Link
+                    </label>
+                </span>
+            </div>
+        </div>
+        <div class="px-4 mt-4" v-if="!isCustomLink">
+            <label class="font-medium text-sm" for="">Page Link</label>
             <v-select
-                class="w-full text-sm"
+                class="w-full text-sm mt-1"
                 :options="processedMenus"
                 clearable
                 selectOnTab
@@ -99,31 +144,22 @@ const disableSave = computed<boolean>(() => {
                 </template>
             </v-select>
         </div>
-        <div class="px-4 mt-4">
-            <label class="font-medium text-sm" for="">Name</label>
+        <div class="px-4 mt-4" v-else>
+            <label class="font-medium text-sm" for="">Custom Link</label>
             <Input
                 class="mt-1.5"
                 type="text"
-                placeholder="Enter Name"
-                :value="props.name"
-                @input="emits('update:name', $event.target.value)"
+                placeholder="https://example.com/link"
+                :value="props.custom_link"
+                @input="emits('update:custom_link', $event.target.value)"
             />
         </div>
+
         <div class="fixed bottom-0 w-full">
             <div class="border-b border-base-30 mb-4"></div>
             <div class="px-4 flex items-center justify-between mb-4">
-                <Button
-                    class="px-6 py-2"
-                    @button-clicked="emits('save')"
-                    :disabled="disableSave"
-                >
-                    Save</Button
-                >
-                <ButtonOutline
-                    class="px-6 py-2"
-                    @button-clicked="emits('close')"
-                    >Cancel
-                </ButtonOutline>
+                <Button class="px-6 py-2" @button-clicked="emits('save')" :disabled="disableSave">Save</Button>
+                <ButtonOutline class="px-6 py-2" @button-clicked="emits('close')">Cancel</ButtonOutline>
             </div>
         </div>
     </Offcanvas>

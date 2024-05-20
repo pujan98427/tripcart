@@ -19,32 +19,16 @@ const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
 );
 
-interface AvailableMenuItems {
-    label: string;
-    link: string;
-    gid: string;
-    links?: Array<AvailableMenuItems>;
-}
-
-const availableMenuItem = ref<Array<AvailableMenuItems>>([]);
+const availableMenuItem = ref<Array<MenuItemType>>([]);
 const toast = createToaster();
-const router = useRouter();
 const location = useRoute();
 const menuSlug = location.params.slug;
 
-interface MenuItemsInterface {
-    name: string;
-    link?: string;
-    gid?: string;
-    links?: Array<MenuItemsInterface>;
-}
-
 const menuTitle = ref<string>("");
-const menuItems = ref<Array<MenuItemsInterface>>([]);
+const menuItems = ref<Array<MenuItemType>>([]);
 
 function fetchAvailableMenuItems(): void {
-    axios
-        .get("/api/v1/navigations/lists")
+    axios.get("/api/v1/navigations/lists")
         .then((response: AxiosResponse) => {
             availableMenuItem.value = response.data;
         })
@@ -86,6 +70,7 @@ function closeOffcanvas(): void {
     newMenu.value = {
         name: "",
         link: "",
+        custom_link: "",
         gid: "",
     };
 
@@ -104,15 +89,10 @@ const computedMenuTitle = computed<string>(() => {
  * Adding new menu item
  */
 
-interface NewMenuInterface {
-    name: string;
-    link: string;
-    gid: string;
-}
-
-const newMenu = ref<NewMenuInterface>({
+const newMenu = ref<MenuItemType>({
     name: "",
     link: "",
+    custom_link: "",
     gid: "",
 });
 
@@ -123,38 +103,31 @@ function saveNewMenu(): void {
         menuItems.value.push({
             name: newMenu.value.name,
             link: newMenu.value.link,
+            custom_link: newMenu.value.custom_link,
             gid: newMenu.value.gid,
             links: [],
         });
     } else {
         if (updateItemIndex.value.length === 1) {
+
             menuItems.value[updateItemIndex.value[0]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].custom_link = newMenu.value.custom_link;
             menuItems.value[updateItemIndex.value[0]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 2) {
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].name = newMenu.value.name;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].gid = newMenu.value.gid;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].name = newMenu.value.name;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].custom_link = newMenu.value.custom_link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 3) {
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].name = newMenu.value.name;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].name = newMenu.value.name;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
 
@@ -202,6 +175,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
             link: menuItems.value[arrayIndexes[0]].link,
+            custom_link: menuItems.value[arrayIndexes[0]].custom_link,
             gid: menuItems.value[arrayIndexes[0]].gid,
         };
     }
@@ -218,13 +192,13 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].name,
+                ].name,
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].link,
+                ].link,
             gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].gid,
+                ].gid,
         };
     }
 
@@ -254,14 +228,8 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[200px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                    >Title</label
-                                >
+                            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">Title</label>
                             </div>
                             <div class="flex-1">
                                 <Input
@@ -277,9 +245,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                     <div class="border-b border-base-20 my-6"></div>
                     <div class="max-w-[860px] ml-auto">
                         <div class="border border-base-20 rounded-lg">
-                            <div
-                                class="flex items-center border-b border-base-20 bg-base-10 text-sm font-medium justify-between"
-                            >
+                            <div class="flex items-center border-b border-base-20 bg-base-10 text-sm font-medium justify-between">
                                 <div class="px-6 py-3 flex items-center gap-2">
                                     Menu Items
                                 </div>
@@ -288,9 +254,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                             <template v-if="menuItems.length">
                                 <the-nested-draggable
                                     v-model="menuItems"
-                                    @on-update="
-                                        (value) => updateImplementation(value)
-                                    "
+                                    @on-update="(value) => updateImplementation(value)"
                                 />
                             </template>
                         </div>
@@ -304,9 +268,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                         </ButtonOutline>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button class="px-6 py-2" @button-clicked="updateMenu"
-                        >Update</Button
-                    >
+                    <Button class="px-6 py-2" @button-clicked="updateMenu">Update</Button>
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">
@@ -315,6 +277,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                         @close="closeOffcanvas"
                         v-model:name="newMenu.name"
                         v-model:link="newMenu.link"
+                        v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
                         @save="saveNewMenu"

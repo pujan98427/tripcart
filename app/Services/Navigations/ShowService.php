@@ -167,15 +167,18 @@ class ShowService
             $navigations[] = [
                 'name' => $menu->name,
                 'gid' => $menu->general_id,
-                'link' => $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug),
+                'custom_link' => $menu->custom_link,
+                'link' => $menu->initial_slug ? $this->nullToSlugChanger($this->slugged[md5($menu->resource_type . '-' . $menu->resource_id)], $menu->initial_slug): null,
                 'links' => $menu->submenus->map(function ($secondMenu) {
                     return [
                         'name' => $secondMenu->name,
                         'gid' => $secondMenu->general_id,
-                        'link' => $this->nullToSlugChanger($this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)], $secondMenu->initial_slug),
+                        'custom_link' => $secondMenu->custom_link,
+                        'link' => $secondMenu->initial_slug ? $this->nullToSlugChanger($this->slugged[md5($secondMenu->resource_type . '-' . $secondMenu->resource_id)], $secondMenu->initial_slug): null,
                         'links' => $secondMenu->submenus->map(function ($lastMenu) {
                             return [
                                 'name' => $lastMenu->name,
+                                'custom_link' => $lastMenu->custom_link,
                                 'gid' => $lastMenu->general_id,
                                 'link' => $this->nullToSlugChanger($this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)], $lastMenu->initial_slug),
                                 'links' => []
@@ -185,7 +188,6 @@ class ShowService
                 }),
             ];
         });
-
         return $navigations;
     }
 
@@ -204,6 +206,7 @@ class ShowService
             $navigations[] = [
                 'name' => $menu->name,
                 'gid' => $menu->general_id,
+                'custom_link' => $menu->custom_link,
                 'link' => $this->linkProvider($menu, $linkService, $homePath),
                 'links' => $menu->submenus->map(function ($secondMenu) use ($linkService, $homePath) {
                     return [

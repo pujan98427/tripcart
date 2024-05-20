@@ -10,18 +10,13 @@ import { createToaster } from "@/toast";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
-interface NavigationInterface {
-    slug: string;
-    name: string;
-    links: string;
-}
-
-const navigations = ref<Array<NavigationInterface>>([]);
+const navigations = ref<Array<NavigationType>>([]);
 const toast = createToaster();
 
+onMounted(fetchMenu);
+
 function fetchMenu(): void {
-    axios
-        .get("/api/v1/navigations")
+    axios.get("/api/v1/navigations")
         .then((response: AxiosResponse) => {
             navigations.value = response.data.data;
         })
@@ -29,8 +24,6 @@ function fetchMenu(): void {
             toast.error("Unable to fetch the navigation menu");
         });
 }
-
-onMounted(fetchMenu);
 
 function deleteNavigation(slug: string | number): void {
     axios
@@ -43,6 +36,7 @@ function deleteNavigation(slug: string | number): void {
             toast.error("Unable to delete navigation menu.");
         });
 }
+
 </script>
 
 <template>
