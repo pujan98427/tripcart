@@ -5,7 +5,7 @@ namespace App\Services\Email;
 use Carbon\Carbon;
 use DateTime;
 
-class DelayDatetimeService
+class DelayDateTimeService
 {
     public static string $timestamp = '';
 
@@ -144,9 +144,9 @@ class DelayDatetimeService
      *
      * @param string $startTime
      * @param string $endTime
-     * @return DelayDatetimeService
+     * @return DelayDateTimeService
      */
-    public static function setTimeFrame(string $startTime, string $endTime): DelayDatetimeService
+    public static function setTimeFrame(string $startTime, string $endTime): DelayDateTimeService
     {
         static::$startTime = self::parseToContinentalTime($startTime);
         static::$endTime = self::parseToContinentalTime($endTime);
