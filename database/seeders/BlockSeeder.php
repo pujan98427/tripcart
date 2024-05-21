@@ -22,7 +22,53 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Footer',
                 'type' => 'footer',
-                'identifier' => 'footer'
+                'identifier' => 'footer',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"textarea",
+                            "text" => "Footer Copyright",
+                            "name"=>"footer_copyright",
+                            "value"=>'Copyright © 2015-{current_year}',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_payment_gateways",
+                            "text" => "Show Payment Gateways",
+                            "value" => true,
+                            "description" => "Enable this option to show the available payment gateways",
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Background Color",
+                            "name"=>"background_color",
+                            "value"=>"#101F37",
+                            "default"=>"#101F37",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Text Color",
+                            "name"=>"text_color",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
             ],
             [
                 'name' => 'Hero',
