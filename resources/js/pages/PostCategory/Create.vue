@@ -315,7 +315,13 @@ function closeFeaturedImageModal() {
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
-                                    <h1 class="text-3xl">Add New Category</h1>
+                                <input
+                                        v-model="formData.title"
+                                        autofocus
+                                        class="text-3xl openInput text-base-100 font-medium p-1 w-full"
+                                        placeholder="Category Title"
+                                        type="text"
+                                    />
 
                                     <button
                                     class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
@@ -347,13 +353,15 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            <Input
-                                                v-model="formData.title"
-                                                autofocus
-                                                class="text-base-100 w-full"
-                                                placeholder="Category Title"
-                                                type="text"
-                                            />
+                                            
+                                        <Input
+                                            :value="`${formData.slug}/`"
+                                            @change="
+                                                updateSlug($event.target.value)
+                                            "
+                                            class=" flex-1 "
+                                            type="text"
+                                        />
 
                                             <div>
                                                 <ValidationError
