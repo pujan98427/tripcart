@@ -66,7 +66,7 @@ if ($agency) {
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
-            Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
+            Route::get('{slug}', [PageController::class, 'customDomainShow'])->name('page.show');
         }
 
 
