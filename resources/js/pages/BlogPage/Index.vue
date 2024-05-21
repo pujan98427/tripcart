@@ -226,7 +226,7 @@ const fetchSeo = (): void => {
 
                             <router-link
                                 :to="{ name: 'blog-page-create' }"
-                                class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                                class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                             >
                                 <span class="inline-flex" @click="addBlogPage">
                                     <AddSvg />
