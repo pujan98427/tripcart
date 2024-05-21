@@ -44,11 +44,6 @@ class CounterComponent extends Component
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
         }
-        //  else{
-        //     $this->travellerCount++;
-        //     $this->dispatch('update-traveller-count-component', $this->title);
-        //     $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
-        // }
     }
 
     public function subNum(): void
@@ -59,11 +54,6 @@ class CounterComponent extends Component
                 $this->dispatch('update-traveller-count-component', $this->title, 'sub');
                 $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
             } 
-            // else{
-            //     $this->travellerCount--;
-            //     $this->dispatch('update-traveller-count-component', $this->title, 'sub');
-            //     $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
-            // }
         }
     }
 }
