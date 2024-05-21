@@ -529,6 +529,7 @@ function closeModal2() {
                                 v-if="loaded"
                                 :note="formData.description"
                                 @save-note="saveNote"
+                                :fileUplodUrl="authStore.user.agency_domain"
                             />
                         </div>
                         <transition

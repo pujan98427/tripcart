@@ -19,20 +19,11 @@ const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
 );
 
-interface AvailableMenuItems {
-    label: string;
-    link: string;
-    gid: string;
-    links?: Array<Omit<AvailableMenuItems, "links">>;
-}
-
-const availableMenuItem = ref<Array<AvailableMenuItems>>([]);
+const availableMenuItem = ref<Array<MenuItemType>>([]);
 const toast = createToaster();
-const router = useRouter();
 
 function fetchAvailableMenuItems(): void {
-    axios
-        .get("/api/v1/navigations/lists")
+    axios.get("/api/v1/navigations/lists")
         .then((response: AxiosResponse) => {
             availableMenuItem.value = response.data;
         })
@@ -43,15 +34,8 @@ function fetchAvailableMenuItems(): void {
 
 onMounted(fetchAvailableMenuItems);
 
-interface MenuItemsInterface {
-    name: string;
-    link?: string;
-    gid: string;
-    links?: Array<MenuItemsInterface>;
-}
-
 const menuTitle = ref<string>("");
-const menuItems = ref<Array<MenuItemsInterface>>([]);
+const menuItems = ref<Array<MenuItemType>>([]);
 
 /**
  * Menu off canvas
@@ -69,6 +53,7 @@ function closeOffcanvas(): void {
     newMenu.value = {
         name: "",
         link: "",
+        custom_link: "",
         gid: "",
     };
 
@@ -84,18 +69,13 @@ const computedMenuTitle = computed<string>(() => {
 });
 
 /**
- * Adding new menu item
- */
+  * Adding new menu item
+  */
 
-interface NewMenuInterface {
-    name: string;
-    link: string;
-    gid: string;
-}
-
-const newMenu = ref<NewMenuInterface>({
+const newMenu = ref<MenuItemType>({
     name: "",
     link: "",
+    custom_link: "",
     gid: "",
 });
 
@@ -167,15 +147,9 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
 
     if (arrayIndexes.length === 3) {
         newMenu.value = {
-            name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
-                arrayIndexes[2]
-            ].name,
-            link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
-                arrayIndexes[2]
-            ].link,
-            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
-                arrayIndexes[2]
-            ].gid,
+            name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].name,
+            link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].link,
+            gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[arrayIndexes[2]].gid,
         };
     }
 
@@ -269,9 +243,7 @@ function errorMessage(
                             <template v-if="menuItems.length">
                                 <the-nested-draggable
                                     v-model="menuItems"
-                                    @on-update="
-                                        (value) => updateImplementation(value)
-                                    "
+                                    @on-update="(value) => updateImplementation(value)"
                                 />
                             </template>
                             <div

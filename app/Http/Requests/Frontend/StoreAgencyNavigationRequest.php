@@ -25,16 +25,16 @@ class StoreAgencyNavigationRequest extends FormRequest
             'name' => ['required', 'string', 'min:2', 'max:55'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.name' => ['required', 'string', 'min:2', 'max:75'],
-            'items.*.link' => ['required', 'string', 'min:1', 'max:145'],
-            'items.*.gid' => ['required', 'string', 'min:2', 'max:225'],
+            'items.*.link' => ['nullable', 'string', 'min:1', 'max:145'],
+            'items.*.gid' => ['nullable', 'string', 'min:2', 'max:225'],
             'items.*.links' => ['array', 'min:0', 'max: 25'],
             'items.*.links.*.name' => ['required', 'string', 'min:2', 'max:75'],
-            'items.*.links.*.link' => ['required', 'string', 'min:1', 'max:145'],
-            'items.*.links.*.gid' => ['required', 'string', 'min:2', 'max:225'],
+            'items.*.links.*.link' => ['nullable', 'string', 'min:1', 'max:145'],
+            'items.*.links.*.gid' => ['nullable', 'string', 'min:2', 'max:225'],
             'items.*.links.*.links' => ['array', 'min:0', 'max: 25'],
             'items.*.links.*.links.*.name' => ['required', 'string', 'min:2', 'max:75'],
-            'items.*.links.*.links.*.link' => ['required', 'string', 'min:1', 'max:145'],
-            'items.*.links.*.links.*.gid' => ['required', 'string', 'min:2', 'max:225'],
+            'items.*.links.*.links.*.link' => ['nullable', 'string', 'min:1', 'max:145'],
+            'items.*.links.*.links.*.gid' => ['nullable', 'string', 'min:2', 'max:225'],
         ];
     }
 

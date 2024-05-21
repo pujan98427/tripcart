@@ -14,67 +14,66 @@ import TheNestedDraggable from "./component/TheNestedDraggable.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import { useRouter, useRoute } from "vue-router";
+import NavigationService from "@/services/NavigationService.ts";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
 );
 
-interface AvailableMenuItems {
-    label: string;
-    link: string;
-    gid: string;
-    links?: Array<AvailableMenuItems>;
-}
-
-const availableMenuItem = ref<Array<AvailableMenuItems>>([]);
+const availableMenuItem = ref<Array<MenuItemType>>([]);
 const toast = createToaster();
-const router = useRouter();
 const location = useRoute();
 const menuSlug = location.params.slug;
 
-interface MenuItemsInterface {
-    name: string;
-    link?: string;
-    gid?: string;
-    links?: Array<MenuItemsInterface>;
-}
-
 const menuTitle = ref<string>("");
-const menuItems = ref<Array<MenuItemsInterface>>([]);
+const menuItems = ref<Array<MenuItemType>>([]);
 
-function fetchAvailableMenuItems(): void {
-    axios
-        .get("/api/v1/navigations/lists")
-        .then((response: AxiosResponse) => {
-            availableMenuItem.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch items please save your seo first.");
-        });
-}
+const updateItemIndex = ref<Array<number | string> | false>(false);
+const menuError = ref({});
 
-function fetchMenu(): void {
-    axios
-        .get(`/api/v1/navigations/${menuSlug}`)
-        .then((response: AxiosResponse) => {
-            menuTitle.value = response.data.name;
-            menuItems.value = response.data.items;
-        })
-        .catch((error: AxiosError) => {
-            console.log(error);
-        });
-}
+const toggleMenuEntry = ref(false);
+
+const newMenu = ref<MenuItemType>({
+    name: "",
+    link: "",
+    custom_link: "",
+    gid: "",
+});
 
 onMounted(() => {
     fetchAvailableMenuItems();
     fetchMenu();
 });
 
+const computedMenuTitle = computed<string>(() => {
+    if (menuTitle.value.trim() === "") {
+        return "Add Menu";
+    }
+    return menuTitle.value;
+});
+
+async function fetchAvailableMenuItems(): Promise<void> {
+    try{
+        const response = await NavigationService.getNavigationList();
+        availableMenuItem.value = response.data;
+    }catch (e){
+        toast.error("Unable to fetch items please save your seo first.");
+    }
+}
+
+async function fetchMenu(): Promise<void> {
+    try{
+        const response = await NavigationService.getMenuBySlug(menuSlug);
+        menuTitle.value = response.data.name;
+        menuItems.value = response.data.items;
+    }catch (e){
+        toast.error("Unable to fetch items.");
+    }
+}
+
 /**
  * Menu off canvas
  */
-const toggleMenuEntry = ref(false);
-
 function toggleMenu() {
     if (!toggleMenuEntry.value) {
         updateItemIndex.value = false;
@@ -86,75 +85,46 @@ function closeOffcanvas(): void {
     newMenu.value = {
         name: "",
         link: "",
+        custom_link: "",
         gid: "",
     };
-
     toggleMenuEntry.value = false;
 }
 
-const computedMenuTitle = computed<string>(() => {
-    if (menuTitle.value.trim() === "") {
-        return "Add Menu";
-    }
-
-    return menuTitle.value;
-});
 
 /**
  * Adding new menu item
  */
-
-interface NewMenuInterface {
-    name: string;
-    link: string;
-    gid: string;
-}
-
-const newMenu = ref<NewMenuInterface>({
-    name: "",
-    link: "",
-    gid: "",
-});
-
-const updateItemIndex = ref<Array<number | string> | false>(false);
-
 function saveNewMenu(): void {
     if (updateItemIndex.value === false) {
         menuItems.value.push({
             name: newMenu.value.name,
             link: newMenu.value.link,
+            custom_link: newMenu.value.custom_link,
             gid: newMenu.value.gid,
             links: [],
         });
     } else {
         if (updateItemIndex.value.length === 1) {
+
             menuItems.value[updateItemIndex.value[0]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].custom_link = newMenu.value.custom_link;
             menuItems.value[updateItemIndex.value[0]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 2) {
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].name = newMenu.value.name;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].gid = newMenu.value.gid;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].name = newMenu.value.name;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].custom_link = newMenu.value.custom_link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 3) {
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].name = newMenu.value.name;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[
-                updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].name = newMenu.value.name;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
 
@@ -163,32 +133,23 @@ function saveNewMenu(): void {
     closeOffcanvas();
 }
 
-const menuError = ref({});
-
-function updateMenu(verbose: boolean = true): void {
-    axios
-        .put(`/api/v1/navigations/${menuSlug}`, {
+async function updateMenu(verbose: boolean = true): void {
+    try{
+        const formData = {
             name: menuTitle.value,
-            items: menuItems.value,
-        })
-        .then((response: AxiosResponse) => {
-            if (verbose) {
-                toast.success("Menu updated successfully");
-            }
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                menuError.value = error.response.data.errors;
-            }
-            toast.error("Unable to store menu.");
-        });
+            items: menuItems.value
+        };
+        const response = await NavigationService.updateMenu(menuSlug, formData);
+        toast.success("Menu updated successfully");
+    }catch (error){
+        if (error.response.status === 422) {
+            menuError.value = error.response.data.errors;
+        }
+        toast.error("Unable to store menu.");
+    }
 }
 
-function errorMessage(
-    index: number | string,
-    field: string,
-): Array<string | null> {
+function errorMessage(index: number | string, field: string,): Array<string | null> {
     if (menuError.value[`items.${index}.${field}`]) {
         return menuError.value[`items.${index}.${field}`];
     }
@@ -202,6 +163,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
             link: menuItems.value[arrayIndexes[0]].link,
+            custom_link: menuItems.value[arrayIndexes[0]].custom_link,
             gid: menuItems.value[arrayIndexes[0]].gid,
         };
     }
@@ -218,18 +180,19 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].name,
+                ].name,
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].link,
+                ].link,
             gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
-            ].gid,
+                ].gid,
         };
     }
 
     toggleMenuEntry.value = true;
 }
+
 </script>
 
 <template>
@@ -254,14 +217,8 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[200px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                    >Title</label
-                                >
+                            <div class="basis-[200px] inline-flex items-center gap-1.5">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">Title</label>
                             </div>
                             <div class="flex-1">
                                 <Input
@@ -277,9 +234,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                     <div class="border-b border-base-20 my-6"></div>
                     <div class="max-w-[860px] ml-auto">
                         <div class="border border-base-20 rounded-lg">
-                            <div
-                                class="flex items-center border-b border-base-20 bg-base-10 text-sm font-medium justify-between"
-                            >
+                            <div class="flex items-center border-b border-base-20 bg-base-10 text-sm font-medium justify-between">
                                 <div class="px-6 py-3 flex items-center gap-2">
                                     Menu Items
                                 </div>
@@ -288,9 +243,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                             <template v-if="menuItems.length">
                                 <the-nested-draggable
                                     v-model="menuItems"
-                                    @on-update="
-                                        (value) => updateImplementation(value)
-                                    "
+                                    @on-update="(value) => updateImplementation(value)"
                                 />
                             </template>
                         </div>
@@ -304,9 +257,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                         </ButtonOutline>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button class="px-6 py-2" @button-clicked="updateMenu"
-                        >Update</Button
-                    >
+                    <Button class="px-6 py-2" @button-clicked="updateMenu">Update</Button>
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">
@@ -315,6 +266,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
                         @close="closeOffcanvas"
                         v-model:name="newMenu.name"
                         v-model:link="newMenu.link"
+                        v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
                         @save="saveNewMenu"

@@ -6,7 +6,7 @@ use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;
 use App\Models\SequenceEntry;
-use App\Services\Email\DelayDatetimeService;
+use App\Services\Email\DelayDateTimeService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -64,11 +64,11 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         $time = now();
                         break;
                 }
-                $time = DelayDatetimeService::timestamp($time)
+                $time = DelayDateTimeService::timestamp($time)
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
             }else{
-                $time = DelayDatetimeService::timestamp($time)
+                $time = DelayDateTimeService::timestamp($time)
                         ->specifyTime(2)
                         ->generate('minutes');
             }

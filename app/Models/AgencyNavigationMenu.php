@@ -22,7 +22,8 @@ class AgencyNavigationMenu extends Model
         'has_children',
         'is_collection',
         'resource_type',
-        'resource_id'
+        'resource_id',
+        'custom_link',
     ];
 
     public function navigation(): BelongsTo
