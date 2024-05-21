@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
 
 class CounterComponent extends Component
@@ -9,14 +10,22 @@ class CounterComponent extends Component
     public $title = '';
     public int $travellerCount = 0;
 
+    public ?int $max_pax = null;
     public ?int $categoryId = null;
 
     public bool $isInitialCategory = false;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory): void
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices): void
     {
+        $this->max_pax = null;
         $this->categoryId = $categoryId;
         $this->title = $title;
+        foreach ($tripPrices as $price) {
+            if($this->categoryId == $price->trip_price_category_id){
+                $this->max_pax = $price->max_pax;
+                break;
+            }
+        }
         if($isInitialCategory){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
@@ -30,17 +39,31 @@ class CounterComponent extends Component
 
     public function addNum(): void
     {
-        $this->travellerCount++;
-        $this->dispatch('update-traveller-count-component', $this->title);
-        $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
+        if($this->max_pax === null || $this->travellerCount < $this->max_pax){
+            $this->travellerCount++;
+            $this->dispatch('update-traveller-count-component', $this->title);
+            $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
+        }
+        //  else{
+        //     $this->travellerCount++;
+        //     $this->dispatch('update-traveller-count-component', $this->title);
+        //     $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
+        // }
     }
 
     public function subNum(): void
     {
-        if ($this->travellerCount > 0) {
-            $this->travellerCount--;
-            $this->dispatch('update-traveller-count-component', $this->title, 'sub');
-            $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
+        if($this->travellerCount > 0){
+            if ($this->max_pax === null || $this->travellerCount <= $this->max_pax) {
+                $this->travellerCount--;
+                $this->dispatch('update-traveller-count-component', $this->title, 'sub');
+                $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
+            } 
+            // else{
+            //     $this->travellerCount--;
+            //     $this->dispatch('update-traveller-count-component', $this->title, 'sub');
+            //     $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
+            // }
         }
     }
 }
