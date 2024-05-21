@@ -82,7 +82,6 @@ const disableSave = computed<boolean>(() => {
 
 <template>
     <Offcanvas title="Add menu item" @close="emits('close')">
-        {{props.custom_link}}
         <div class="px-4 mt-4">
             <label class="font-medium text-sm" for="">Menu Title</label>
             <Input

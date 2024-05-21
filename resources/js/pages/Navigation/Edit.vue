@@ -28,32 +28,52 @@ const menuSlug = location.params.slug;
 const menuTitle = ref<string>("");
 const menuItems = ref<Array<MenuItemType>>([]);
 
-function fetchAvailableMenuItems(): void {
-    axios.get("/api/v1/navigations/lists")
-        .then((response: AxiosResponse) => {
-            availableMenuItem.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch items please save your seo first.");
-        });
-}
+const updateItemIndex = ref<Array<number | string> | false>(false);
+const menuError = ref({});
 
-async function fetchMenu(): void {
-    const response = await NavigationService.getMenuBySlug(menuSlug);
-    menuTitle.value = response.data.name;
-    menuItems.value = response.data.items;
-}
+const toggleMenuEntry = ref(false);
+
+const newMenu = ref<MenuItemType>({
+    name: "",
+    link: "",
+    custom_link: "",
+    gid: "",
+});
 
 onMounted(() => {
     fetchAvailableMenuItems();
     fetchMenu();
 });
 
+const computedMenuTitle = computed<string>(() => {
+    if (menuTitle.value.trim() === "") {
+        return "Add Menu";
+    }
+    return menuTitle.value;
+});
+
+async function fetchAvailableMenuItems(): Promise<void> {
+    try{
+        const response = await NavigationService.getNavigationList();
+        availableMenuItem.value = response.data;
+    }catch (e){
+        toast.error("Unable to fetch items please save your seo first.");
+    }
+}
+
+async function fetchMenu(): Promise<void> {
+    try{
+        const response = await NavigationService.getMenuBySlug(menuSlug);
+        menuTitle.value = response.data.name;
+        menuItems.value = response.data.items;
+    }catch (e){
+        toast.error("Unable to fetch items.");
+    }
+}
+
 /**
  * Menu off canvas
  */
-const toggleMenuEntry = ref(false);
-
 function toggleMenu() {
     if (!toggleMenuEntry.value) {
         updateItemIndex.value = false;
@@ -68,31 +88,13 @@ function closeOffcanvas(): void {
         custom_link: "",
         gid: "",
     };
-
     toggleMenuEntry.value = false;
 }
 
-const computedMenuTitle = computed<string>(() => {
-    if (menuTitle.value.trim() === "") {
-        return "Add Menu";
-    }
-
-    return menuTitle.value;
-});
 
 /**
  * Adding new menu item
  */
-
-const newMenu = ref<MenuItemType>({
-    name: "",
-    link: "",
-    custom_link: "",
-    gid: "",
-});
-
-const updateItemIndex = ref<Array<number | string> | false>(false);
-
 function saveNewMenu(): void {
     if (updateItemIndex.value === false) {
         menuItems.value.push({
@@ -131,32 +133,23 @@ function saveNewMenu(): void {
     closeOffcanvas();
 }
 
-const menuError = ref({});
-
-function updateMenu(verbose: boolean = true): void {
-    axios
-        .put(`/api/v1/navigations/${menuSlug}`, {
+async function updateMenu(verbose: boolean = true): void {
+    try{
+        const formData = {
             name: menuTitle.value,
-            items: menuItems.value,
-        })
-        .then((response: AxiosResponse) => {
-            if (verbose) {
-                toast.success("Menu updated successfully");
-            }
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                menuError.value = error.response.data.errors;
-            }
-            toast.error("Unable to store menu.");
-        });
+            items: menuItems.value
+        };
+        const response = await NavigationService.updateMenu(menuSlug, formData);
+        toast.success("Menu updated successfully");
+    }catch (error){
+        if (error.response.status === 422) {
+            menuError.value = error.response.data.errors;
+        }
+        toast.error("Unable to store menu.");
+    }
 }
 
-function errorMessage(
-    index: number | string,
-    field: string,
-): Array<string | null> {
+function errorMessage(index: number | string, field: string,): Array<string | null> {
     if (menuError.value[`items.${index}.${field}`]) {
         return menuError.value[`items.${index}.${field}`];
     }
@@ -199,6 +192,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
 
     toggleMenuEntry.value = true;
 }
+
 </script>
 
 <template>

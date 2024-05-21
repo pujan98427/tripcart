@@ -6,11 +6,19 @@ export default {
         return Api().get("/navigations");
     },
 
+    getNavigationList: function() {
+        return Api().get("/navigations/lists");
+    },
+
     getMenuBySlug: function(slug) {
         return Api().get(`/navigations/${slug}`);
     },
 
+    updateMenu: function(slug, formData) {
+        return Api().put(`/navigations/${slug}`, formData);
+    },
+
     deleteMenu: function(slug) {
-        return Api().delete(`/api/v1/navigations/${slug}`);
+        return Api().delete(`/navigations/${slug}`);
     }
 };

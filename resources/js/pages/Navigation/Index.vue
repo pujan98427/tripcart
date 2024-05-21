@@ -16,7 +16,7 @@ const toast = createToaster();
 
 onMounted(fetchMenu);
 
-async function fetchMenu(): void {
+async function fetchMenu(): Promise<void> {
     try{
         const response: AxiosResponse = await NavigationService.getMenu();
         navigations.value = response.data.data;
@@ -25,7 +25,7 @@ async function fetchMenu(): void {
     }
 }
 
-async function deleteNavigation(slug: string | number): void {
+async function deleteNavigation(slug: string | number): Promise<void> {
     try{
         const response: AxiosResponse = await NavigationService.deleteMenu(slug);
         toast.success("Navigation menu deleted successfully");
