@@ -26,10 +26,10 @@ if ($agency) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
 //        Route::get('/blog', [PageController::class, 'customDomainBlog'])->name('agency.custom.blog');
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
-        Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-        Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-        Route::get('/archive', [Postcategorycontroller::class, 'index'])->name('archive.index');
-        Route::get('/archive/{slug}', [Postcategorycontroller::class, 'show'])->name('archive.show');
+        Route::get('/posts', [PostController::class, 'customDomainIndex'])->name('posts.index');
+        Route::get('/blog/{slug}', [PostController::class, 'customDomainShow'])->name('posts.show');
+        Route::get('/archive', [PostCategoryController::class, 'customDomainIndex'])->name('archive.index');
+        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);
