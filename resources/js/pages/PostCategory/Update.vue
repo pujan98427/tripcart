@@ -388,8 +388,8 @@ function closeFeaturedImageModal() {
                                     <input
                                         v-model="formData.title"
                                         autofocus
-                                        class="text-2xl openInput text-base-100 font-medium p-1 w-full"
-                                        placeholder="Post Category"
+                                        class="text-3xl openInput text-base-100 font-medium p-1 w-full"
+                                        placeholder="Category Title"
                                         type="text"
                                     />
                                     <button
@@ -407,58 +407,41 @@ function closeFeaturedImageModal() {
                                 />
                             </div>
                             <div class="border-b border-base-20 pt-4"></div>
-                            <div
-                                class="flex flex-col tablet-md:flex-row gap-10 w-full mt-6"
-                            >
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        class="text-sm font-semibold text-base-100"
-                                        for="email_address"
-                                        >URL</label
-                                    >
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center">
-                                        <Input
-                                            :value="`${
-                                                authStore.user.agency_domain
-                                            }/${seoData.post_category ?? ''}/`"
-                                            class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                            readonly
-                                            type="url"
-                                        />
-
-                                        <Input
-                                            :value="`${formData.slug}/`"
-                                            @change="
-                                                updateSlug($event.target.value)
-                                            "
-                                            class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                            type="text"
-                                        />
-                                        <a
-                                            :href="`${
-                                                authStore.user.agency_domain
-                                            }/${seoData.post_category ?? ''}/${
-                                                formData.slug
-                                            }/`"
-                                            class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                            target="_blank"
-                                        >
-                                            <PreviewSvg />
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <ValidationError
-                                            :errors="validationErrors.slug"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
                             <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-10 w-full"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="email_address"
+                                                >URL</label
+                                            >
+                                        </div>
+                                        <div class="flex-1">
+                                            <Input
+                                                :value="`${formData.slug}/`"
+                                                @change="
+                                                    updateSlug(
+                                                        $event.target.value,
+                                                    )
+                                                "
+                                                class=" "
+                                                type="text"
+                                            />
+                                            <div>
+                                                <ValidationError
+                                                    :errors="
+                                                        validationErrors.slug
+                                                    "
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div
                                         v-if="!isParentPostCategory"
                                         class="flex flex-col tablet-md:flex-row gap-4"
@@ -512,6 +495,31 @@ function closeFeaturedImageModal() {
                                             />
                                             <!--                                             // TODO: to be updated-->
                                         </div>
+                                    </div>
+
+                                    <div
+                                        class="border-b border-base-20 my-8"
+                                    ></div>
+
+                                    <div class="flex gap-4">
+                                        <Button
+                                            class="py-[7px] px-6"
+                                            type="submit"
+                                            @click="isPostCategoryDraft = false"
+                                        >
+                                            Update
+                                        </Button>
+
+                                        <!-- <router-link
+                                    :to="{
+                                        name: 'post-category',
+                                    }"
+                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                >
+                                    <ButtonOutline class="py-[7px] px-6">
+                                        Cancel
+                                    </ButtonOutline>
+                                </router-link> -->
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -595,29 +603,6 @@ function closeFeaturedImageModal() {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="border-b border-base-20 my-8"></div>
-
-                            <div class="flex gap-4">
-                                <Button
-                                    class="py-[7px] px-6"
-                                    type="submit"
-                                    @click="isPostCategoryDraft = false"
-                                >
-                                    Update
-                                </Button>
-
-                                <!-- <router-link
-                                    :to="{
-                                        name: 'post-category',
-                                    }"
-                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                >
-                                    <ButtonOutline class="py-[7px] px-6">
-                                        Cancel
-                                    </ButtonOutline>
-                                </router-link> -->
                             </div>
                         </form>
                     </div>
