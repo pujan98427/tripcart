@@ -24,7 +24,7 @@ class PostCategoryRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
             'parent_id' => ['nullable'],
         ];
     }

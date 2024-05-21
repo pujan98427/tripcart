@@ -12,6 +12,13 @@
             --section-spacing: 96px 0 0 0;
         }
     }
+    .ce-block__content {
+        position: relative;
+        max-width: none;
+        margin: 0 auto;
+        -webkit-transition: background-color .15s ease;
+        transition: background-color .15s ease;
+    }
 </style>
 @section('content')
     <div class="shadow-11">
@@ -49,7 +56,7 @@
         </div>
         @if ($post->featured_image)
         <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
-            
+
                 <img
                     src="{{ $post->featured_image }}"
                     class="rounded-[32px] mx-auto" alt="" srcset="">
@@ -62,9 +69,13 @@
 
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content text-lg">
-        @include('frontend.partials.editor_content', ['editorData' => $post->blocks])
+        <div id="editorjs"></div>
+        <textarea type="hidden" id="blocks" name="blocks" hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
+
+{{--        @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
 {{--        <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
     </div>
 
 @endsection
+@vite('resources/js/editor.js')
 

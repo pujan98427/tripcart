@@ -178,6 +178,7 @@ const fetchParentData = (slug = null) => {
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                :disabled="!formData.published"
                 @click="submit(false)"
             >
                 Draft
@@ -186,7 +187,7 @@ const fetchParentData = (slug = null) => {
                 classes="py-[11px]  inline-flex   px-6  text-sm"
                 @click="submit(true)"
             >
-                {{ btnText }}
+                {{ formData.published ? btnText : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"

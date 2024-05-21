@@ -12,6 +12,13 @@
             --section-spacing: 96px 0 0 0;
         }
     }
+    .ce-block__content {
+        position: relative;
+        max-width: none;
+        margin: 0 auto;
+        -webkit-transition: background-color .15s ease;
+        transition: background-color .15s ease;
+    }
 </style>
 @section('content')
     <div class="shadow-11">
@@ -61,9 +68,13 @@
 
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
-        @include('frontend.partials.editor_content', ['editorData' => $category->blocks])
+        <div id="editorjs"></div>
+        <textarea type="hidden" id="blocks" name="blocks" hidden>{{ old('blocks', $category->description ?? '') }}</textarea>
+
+        {{--        @include('frontend.partials.editor_content', ['editorData' => $category->blocks])--}}
         {{--        <editor-js-read-only :editor-data="{{ json_encode($category->blocks) }}"></editor-js-read-only>--}}
     </div>
 
 @endsection
+@vite('resources/js/editor.js')
 
