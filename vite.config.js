@@ -14,7 +14,7 @@ export default defineConfig({
             },
         }),
         laravel({
-            input: ['resources/scss/app.scss','resources/scss/backend.scss', 'resources/scss/frontend.scss','resources/scss/font-awesome.scss', 'resources/js/app.js','resources/js/oauth-message.js','resources/js/livewire.js'],
+            input: ['resources/scss/app.scss','resources/scss/backend.scss', 'resources/scss/frontend.scss','resources/scss/font-awesome.scss', 'resources/js/app.js','resources/js/oauth-message.js','resources/js/livewire.js','resources/js/editor.js'],
             refresh: true,
         }),
     ],
