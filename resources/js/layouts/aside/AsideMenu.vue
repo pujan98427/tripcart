@@ -119,7 +119,7 @@ const model = shallowRef([
             {
                 label: "Account Setting",
                 icon: SettingSvg,
-                to: "/account",
+                to: "/account/personal-info",
             },
         ],
     },

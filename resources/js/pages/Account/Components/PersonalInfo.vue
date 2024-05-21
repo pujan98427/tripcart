@@ -1,8 +1,5 @@
 <script setup>
 
-import EyeSvg from "@/svgs/EyeSvg.vue";
-import Input from "@/components/Input.vue";
-import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
 </script>
 
 <template>
@@ -14,8 +11,9 @@ import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
                     <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Profile Picture</div>
                     <div class="flex-1 flex flex-col md:flex-row">
                         <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex border border-gray-200 rounded">
-                                <img class="w-10 h-10 rounded-full" src="/images/avatar.png" alt="Rounded avatar">
+                            <div class="my-2 p-1 bg-white flex rounded">
+                                <img class="w-20 h-20 rounded-full" src="/images/avatar.png" alt="Rounded avatar">
+                                <button class="rounded-lg border shadow-1 cursor-pointer hover:bg-transparent py-[7px] px-8 mt-8 ml-4 border-primary-100 hover:text-primary-100">Change Avatar</button>
                             </div>
                         </div>
                     </div>
@@ -31,7 +29,7 @@ import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
                     </div>
                 </div>
 
-                <div class="flex flex-col md:flex-row  border-gray-200 mb-4">
+                <div class="flex flex-col md:flex-row border-gray-200 mb-4">
                     <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Full Name</div>
                     <div class="flex-1 flex flex-col md:flex-row">
                         <div class="w-full flex-1 mx-2">
