@@ -91,7 +91,7 @@ class DestinationFrontController extends Controller
         }
     }
 
-    public function customDomainIndex(Request $request, $destination_url)
+    public function customDomainIndex(Request $request)
     {
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
