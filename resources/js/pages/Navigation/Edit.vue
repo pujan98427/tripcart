@@ -14,6 +14,7 @@ import TheNestedDraggable from "./component/TheNestedDraggable.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import { useRouter, useRoute } from "vue-router";
+import NavigationService from "@/services/NavigationService.ts";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
@@ -37,16 +38,10 @@ function fetchAvailableMenuItems(): void {
         });
 }
 
-function fetchMenu(): void {
-    axios
-        .get(`/api/v1/navigations/${menuSlug}`)
-        .then((response: AxiosResponse) => {
-            menuTitle.value = response.data.name;
-            menuItems.value = response.data.items;
-        })
-        .catch((error: AxiosError) => {
-            console.log(error);
-        });
+async function fetchMenu(): void {
+    const response = await NavigationService.getMenuBySlug(menuSlug);
+    menuTitle.value = response.data.name;
+    menuItems.value = response.data.items;
 }
 
 onMounted(() => {

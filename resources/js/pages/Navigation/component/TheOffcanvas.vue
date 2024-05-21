@@ -76,17 +76,13 @@ const processedMenus = computed(() => {
 });
 
 const disableSave = computed<boolean>(() => {
-    if (props.name.trim() !== "" && (props.link !== "" || props.custom_link !== "")) {
-        return false;
-    }
-
-    return true;
+    return !(props.name.trim() !== "" && (props.link !== "" || props.custom_link !== ""));
 });
 </script>
 
 <template>
     <Offcanvas title="Add menu item" @close="emits('close')">
-{{props.custom_link}}
+        {{props.custom_link}}
         <div class="px-4 mt-4">
             <label class="font-medium text-sm" for="">Menu Title</label>
             <Input
