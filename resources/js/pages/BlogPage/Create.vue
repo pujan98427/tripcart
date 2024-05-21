@@ -70,7 +70,7 @@ const pageUrl = computed(() => {
     const { slug } = formData.value;
     const parentSlugValue = parentSlug.value;
 
-    if (parentSlugValue) {
+    if (parentSlugValue != null) {
         return `${agency_domain}/${parentSlugValue}/${slug}`;
     } else {
         return `${agency_domain}/${slug}`;
@@ -471,12 +471,9 @@ function closeModal2() {
                                     class="text-base-50"
                                     :href="pageUrl"
                                 >
-                                    {{ authStore.user.agency_domain }}/<span
-                                    v-if="parentSlug"
-                                >{{ parentSlug }}</span>
-                                    /<span
-                                    v-if="!editTitle"
-                                >{{ formData.slug }}</span>
+                                    {{ authStore.user.agency_domain }}/
+                                    <span v-if="parentSlug">{{ parentSlug }}/</span>
+                                    <span v-if="!editTitle">{{ formData.slug }}</span>
                                 </a>
                                 <span
                                     v-if="editTitle"
