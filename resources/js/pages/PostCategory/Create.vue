@@ -353,12 +353,10 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            
+
                                         <Input
                                             :value="`${formData.slug}/`"
-                                            @change="
-                                                updateSlug($event.target.value)
-                                            "
+                                            @change="updateSlug($event.target.value)"
                                             class=" flex-1 "
                                             type="text"
                                         />

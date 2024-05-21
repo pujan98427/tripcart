@@ -134,7 +134,7 @@ class PostController extends Controller
             try {
                 DB::beginTransaction();
                 $post = $oldPost->replicate()->fill([
-                    "title" => $oldPost->title. " Copy",
+                    "title"     => $oldPost->title . " Copy",
                     "slug"      => Str::slugify(Post::class, $oldPost->title),
                     "published" => false
                 ]);
@@ -171,13 +171,14 @@ class PostController extends Controller
                 ->latest()
                 ->get(),
 
-            'authors'   => User::query()
+            'authors'       => User::query()
                 ->select(['id', 'first_name as label', 'slug'])
                 ->whereId(auth()->id())
                 ->where("is_active", true)
                 ->latest()
                 ->get(),
-            'author_id' => auth()->id()
+            'author_id'     => auth()->id(),
+            'fileUploadUrl' => url("/"),
         ], 'Fetched successfully');
     }
 }

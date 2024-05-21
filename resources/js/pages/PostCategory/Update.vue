@@ -176,6 +176,7 @@ const updatePostCategory = (): void => {
     })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
+            routeSlug.value = formData.value.slug;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
