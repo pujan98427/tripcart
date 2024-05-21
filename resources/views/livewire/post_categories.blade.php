@@ -26,7 +26,7 @@
         <div
             class="header-bg"
             style="
-                background-image: url({{ $category->featured_image }});
+                background-image: url({{ $categories->first()->featured_image ?? "" }});
                 background-blend-mode: overlay;
             "
         >
