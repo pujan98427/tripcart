@@ -97,8 +97,10 @@ const model = shallowRef([
                     </ul>
                 </div>
             </aside>
-            <section class="pl-[298px]">
+            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
+                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                 <router-view/>
+                </div>
             </section>
         </main>
     </Layout>

@@ -1,72 +1,244 @@
 <script setup>
+import { ref } from "vue";
+import Input from "@/components/Input.vue";
+import SelectField from "@/components/SelectField.vue";
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
+const timeZone = ref([
+    {
+        title: "Select TimeZone",
+        slug: "",
+    },
+    {
+        title: " Pacific Standard Time (PST) UTC−08:00",
+        slug: "UTC−08:00",
+    },
+    {
+        title: " Pacific Standard Time (PST) UTC−08:00",
+        slug: "UTC−08:00",
+    },
+]);
 </script>
 
 <template>
-    <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
-        <div class="ml-auto mr-auto">
-            <form class="text-left shadow-3 bg-white p-8 rounded-2xl">
+    <div class=" ">
+        <h2 class="text-3xl text-base-90">Profile</h2>
 
-                <div class="flex flex-col md:flex-row  border-gray-200 mb-4">
-                    <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Profile Picture</div>
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex rounded">
-                                <img class="w-20 h-20 rounded-full" src="/images/avatar.png" alt="Rounded avatar">
-                                <button class="rounded-lg border shadow-1 cursor-pointer hover:bg-transparent py-[7px] px-8 mt-8 ml-4 border-primary-100 hover:text-primary-100">Change Avatar</button>
-                            </div>
-                        </div>
+        <p class="text-base-70 text-sm mt-2">
+            Manage settings for your personal profile.
+        </p>
+        <div
+            class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"
+        ></div>
+        <form class="space-y-6">
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Profile Picture</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <div class="flex items-center gap-4">
+                        <img
+                            class="w-20 h-20 rounded-full"
+                            src="/images/avatar.png"
+                            alt="Rounded avatar"
+                        />
+                        <ButtonOutline class="px-6 py-3 text-sm"
+                            >Upload Avatar</ButtonOutline
+                        >
                     </div>
                 </div>
-
-                <div class="flex flex-col md:flex-row  border-gray-200 mb-4">
-                    <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Username</div>
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex border border-gray-200 rounded">
-                                <input placeholder="First Name" class="p-1 px-2 appearance-none outline-none w-full text-gray-800 "> </div>
-                        </div>
+            </div>
+            <!-- form field -->
+            <div class="flex flex-col md:items-center md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Username</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <Input type="text" class="" placeholder="Username" />
+                </div>
+            </div>
+            <!-- form field -->
+            <div class="flex flex-col md:items-center md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Full Name</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <Input type="text" placeholder="Name here..." />
+                </div>
+            </div>
+            <!-- form field -->
+            <div class="flex flex-col md:items-center md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Email</label
+                    >
+                </div>
+                <div class="flex-1">
+                    <Input type="url" placeholder="Email" />
+                </div>
+            </div>
+            <!-- form field -->
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Bio</label
+                    >
+                </div>
+                <div class="flex-1 5">
+                    <textarea
+                        v-autoResize
+                        rows="2"
+                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                        placeholder="Your bio here..."
+                    >
+                    </textarea>
+                </div>
+            </div>
+            <!-- form field -->
+            <div class="flex md:items-center flex-col md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Timezone</label
+                    >
+                </div>
+                <div class="flex-1 5">
+                    <SelectField
+                        :lists="timeZone"
+                        valueKey="slug"
+                        nameKey="title"
+                        v-model="timeZone.title"
+                        class=""
+                    />
+                </div>
+            </div>
+            <!-- form field -->
+            <div class="flex flex-col md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Social Media Profiles</label
+                    >
+                </div>
+                <div class="flex-1 space-y-4">
+                    <div class=" ">
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                        >
+                            Facebook</label
+                        >
+                        <Input
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                    </div>
+                    <div class=" ">
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                        >
+                            Linkedin</label
+                        >
+                        <Input
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                    </div>
+                    <div class=" ">
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                        >
+                            Instagram</label
+                        >
+                        <Input
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                    </div>
+                    <div class=" ">
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                        >
+                            Twitter(X)
+                        </label>
+                        <Input
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                    </div>
+                    <div class=" ">
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                        >
+                            Youtube
+                        </label>
+                        <Input
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
                     </div>
                 </div>
+            </div>
+            <!-- form field -->
+            <div class="border-t border-base-30 pb-2"></div>
 
-                <div class="flex flex-col md:flex-row border-gray-200 mb-4">
-                    <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Full Name</div>
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex border border-gray-200 rounded">
-                                <input placeholder="First Name" class="p-1 px-2 appearance-none outline-none w-full text-gray-800 "> </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col md:flex-row  border-gray-200 mb-4">
-                    <div class="w-64 font-semibold h-6 mx-2 mt-3 text-gray-800">Email</div>
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex border border-gray-200 rounded">
-                                <input placeholder="First Name" class="p-1 px-2 appearance-none outline-none w-full text-gray-800 "> </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col md:flex-row  border-gray-200 mb-4">
-                    <div class="w-64 font-bold h-6 mx-2 text-gray-800">Bio</div>
-                    <div class="flex-1 flex flex-col md:flex-row">
-                        <div class="w-full flex-1 mx-2">
-                            <div class="my-2 p-1 bg-white flex border border-gray-200 rounded">
-                                <textarea name="" id="" cols="30" rows="7"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button type="submit" class="rounded-lg border shadow-1 inline-block align-middle cursor-pointer text-white hover:bg-transparent py-[7px] px-8 mt-8 border-primary-100 bg-primary-100 hover:text-primary-100">
-                    Update
-                </button>
-            </form>
+            <Button type="submit" class="px-6 py-1.5"> Update </Button>
+        </form>
+        <div
+            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8"
+        >
+            <div class="">
+                <h3 class="text-alert-red tex-lg">Danger Zone</h3>
+                <p class="text-sm text-base-70 mt-2">
+                    Be Careful. Account deletion cannot be undone.
+                </p>
+            </div>
+            <ButtonOutline
+                class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red"
+            >
+                <span class="text-alert-red group-hover:text-inherit"
+                    ><DeleteSvg
+                /></span>
+                Delete Account</ButtonOutline
+            >
         </div>
-    </section>
+    </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

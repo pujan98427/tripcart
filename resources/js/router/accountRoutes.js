@@ -49,6 +49,13 @@ export default [
                 meta: {
                     title: "Team Management",
                 },
+            },{
+                path: "/account/team-members/create",
+                name: "team-management-create",
+                component: importFromComponentDir("Components", "TeamMemberCreate"),
+                meta: {
+                    title: "Team Management",
+                },
             },
             {
                 path: "/account/plans",
