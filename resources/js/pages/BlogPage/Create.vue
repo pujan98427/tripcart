@@ -20,12 +20,14 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
+const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const parentSlug = ref(null);
@@ -61,8 +63,6 @@ let seoSelectedImage = ref({
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-
-// const pageUrl = computed(() => authStore.user.agency_domain +  "/" + formData.value.slug);
 
 const pageUrl = computed(() => {
     const { agency_domain } = authStore.user;
@@ -146,10 +146,12 @@ onMounted(() => {
     fetchSeo();
     getGalleryImages();
     if (typeof slug.value != "undefined") {
+        fetchParentData(slug.value);
         fetchBlogPage(slug.value);
         btnText.value = "Update";
         createMode.value = false;
     } else {
+        fetchParentData()
         loaded.value = true;
     }
 });
@@ -267,6 +269,21 @@ const submitForm = (publishedVal) => {
     } else {
         createPage();
     }
+};
+
+const pages = ref();
+
+const fetchParentData = (slug = null) => {
+    axios
+        .post("/api/v1/blog-page/get-parent-data", { slug: slug })
+        .then((response: AxiosResponse) => {
+            pages.value = response.data.data.pages;
+            fileUploadUrl.value = response.data.data.fileUploadUrl;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
 };
 
 const removeImageFromGallery = (id): void => {
@@ -428,7 +445,9 @@ function closeModal2() {
 
 </script>
 <template>
-    <div class="bg-white min-h-full">
+    <TableLoader v-if="!loaded"/>
+
+    <div v-else class="bg-white min-h-full">
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -437,6 +456,7 @@ function closeModal2() {
             :createMode="createMode"
             :pageSeo="pageSeo"
             :pageUrl="pageUrl"
+            :pages="pages"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
@@ -520,16 +540,11 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
-                            <!--                            <Editor-->
-                            <!--                                v-if="loaded"-->
-                            <!--                                :note="formData.description"-->
-                            <!--                                @save-note="saveNote"-->
-                            <!--                            />-->
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
+                                :fileUploadUrl="fileUploadUrl"
                                 @save-note="saveNote"
-                                :fileUplodUrl="authStore.user.agency_domain"
                             />
                         </div>
                         <transition

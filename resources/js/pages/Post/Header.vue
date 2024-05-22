@@ -92,6 +92,8 @@ const props = defineProps<{
     btnText?: string
     createMode?: boolean
     postUrl?: string
+    authors?:[],
+    postCategories?:[]
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -105,7 +107,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onMounted(() => {
-    fetchParentData();
+    console.log("header view", props.formData.author_id);
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -113,22 +115,9 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
-const postCategories = ref();
-const authors = ref();
 
-const fetchParentData = () => {
-    axios
-        .post("/post/get-parent-data")
-        .then((response: AxiosResponse) => {
-            postCategories.value = response.data.data.postCategories;
-            authors.value = response.data.data.authors;
-            props.formData.author_id = response.data.data.author_id;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
+
+
 </script>
 
 <template>

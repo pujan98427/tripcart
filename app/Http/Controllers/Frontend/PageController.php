@@ -60,41 +60,6 @@ class PageController extends Controller
         return $this->renderPage($request, $domain, PageType::HOME);
     }
 
-    public function blog(Request $request, string $domain): View|RedirectResponse
-    {
-        $domain = $request->route('account');
-        $agency = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
-            ]),
-        ])->where('domain', $domain)->first();
-        $navigations = $agency->navigationMenuProvider();
-        $seo = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage('', $agency);
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
-            [
-                'url'   => $home_page_url,
-                'label' => $seo->homepage_label ?: 'Home',
-            ],
-            [
-                'url'   => null,
-                'label' => "Blog",
-            ],
-        ];
-
-        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])->whereUserId($agency->user_id)->latest()->paginate(config('travel-sass.search_per_page'));;
-        $posts = collect($paginated_posts->items())->map(function ($post) {
-            $description = json_decode($post->description, true);
-            $post->blocks = is_array($description) ? $description["blocks"] : [];
-            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
-
-            return $post;
-        });
-
-        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
-    }
-
     public function customDomainBlog(Request $request): View|RedirectResponse
     {
         $url = request()->getHttpHost();
@@ -134,6 +99,7 @@ class PageController extends Controller
         $page = BlogPage::query()
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
+            ->wherePublished(true)
             ->first();
 
         if ($page) {
@@ -159,6 +125,7 @@ class PageController extends Controller
             $post = Post::query()
                 ->with(["author:id,first_name,last_name", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
+                ->wherePublished(true)
                 ->first();
 
             if (!$post) {

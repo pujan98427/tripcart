@@ -16,6 +16,13 @@
     .header-bg {
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
+    .ce-block__content {
+        position: relative;
+        max-width: none;
+        margin: 0 auto;
+        -webkit-transition: background-color .15s ease;
+        transition: background-color .15s ease;
+    }
 </style>
 @section("content")
     <div class="shadow-11">
@@ -54,7 +61,7 @@
     --}}
     {{--
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
-        
+
         <h1 class="text-6xl">{{ $page->title }}</h1>
         <div
         class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
@@ -66,7 +73,7 @@
         <span>
         Updated on {{ $page->updated_at->format("M d, Y") }}
         </span>
-        
+
         </div>
         </span>
         </div>
@@ -82,13 +89,17 @@
         />
         @endif
         </figure>
-        
+
         </div>
     --}}
     <div
         class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content text-lg"
     >
-        @include('frontend.partials.editor_content', ['editorData' => $page->blocks])
+{{--        @include('frontend.partials.editor_content', ['editorData' => $page->blocks])--}}
+        <div id="editorjs"></div>
+        <textarea type="hidden" id="blocks" name="blocks" hidden>{{ old('blocks', $page->description ?? '') }}</textarea>
+
         {{-- <editor-js-read-only :editor-data="{{ json_encode($page->blocks) }}"></editor-js-read-only> --}}
     </div>
 @endsection
+@vite('resources/js/editor.js')

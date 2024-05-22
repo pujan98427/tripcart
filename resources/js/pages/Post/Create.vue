@@ -20,12 +20,14 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
+const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const toast = createToaster();
@@ -56,6 +58,24 @@ let seoSelectedImage = ref({
     facebook: null,
     twitter: null
 });
+
+const postCategories = ref();
+const authors = ref();
+
+const fetchParentData = () => {
+    axios
+        .post("/api/v1/post/get-parent-data")
+        .then((response: AxiosResponse) => {
+            postCategories.value = response.data.data.postCategories;
+            authors.value = response.data.data.authors;
+            formData.value.author_id = response.data.data.author_id;
+            fileUploadUrl.value = response.data.data.fileUploadUrl;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
 
 function toggleSeoModal() {
     postSeo.value = !postSeo.value;
@@ -116,7 +136,7 @@ const formData = ref<FormDataInterface>({
     published: false,
     description: "",
     gallery_id: "",
-    author_id: null,
+    author_id: "",
     post_category_id: [],
     published_on: defaultPublishedDate()
 });
@@ -134,12 +154,12 @@ onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
     getGalleryImages();
+    fetchParentData();
     if (typeof slug.value != "undefined") {
         fetchPost(slug.value);
         btnText.value = "Update";
         createMode.value = false;
     } else {
-        formData.author_id;
         loaded.value = true;
     }
 });
@@ -434,7 +454,8 @@ function closeModal2() {
 }
 </script>
 <template>
-    <div class="bg-white min-h-full">
+    <TableLoader v-if="!loaded"/>
+    <div v-else class="bg-white min-h-full">
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -443,6 +464,8 @@ function closeModal2() {
             :createMode="createMode"
             :postSeo="postSeo"
             :postUrl="postUrl"
+            :authors="authors"
+            :postCategories="postCategories"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
@@ -528,7 +551,7 @@ function closeModal2() {
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
-                                :fileUplodUrl="authStore.user.agency_domain"
+                                :fileUploadUrl="fileUploadUrl"
                                 @save-note="saveNote"
                             />
 

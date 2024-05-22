@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Frontend\AuthorController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Frontend\DestinationFrontController;
 use App\Http\Controllers\Frontend\PageController;
@@ -21,8 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('local/{account}')->group(function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
-    Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
+    Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
     Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
+    Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('search', Search::class);
 

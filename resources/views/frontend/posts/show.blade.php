@@ -43,8 +43,9 @@
             <div
                 class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
+
                     <span>
-                        Written by: {{ $post->author->first_name . ' '. $post->author->last_name }}
+                        Written by: <a class="url author text-blue-500" href="{{ route("author.index", ["account" => $domain, "username" => $post->author->username ?? $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '. $post->author->last_name) }}</a>
                     </span>
                 @endif
                 <span>

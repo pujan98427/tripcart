@@ -11,10 +11,14 @@ import ImageTool from "@editorjs/image";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import { ref } from "vue";
+import axios from "axios";
 
 class MyImageTool extends ImageTool{
     removed(){
-        const data = this._data.file.url;
+        const imageUrl = this._data.file.url;
+        axios.post(props.fileUploadUrl+"/api/v1/delete-file", {imageUrl : imageUrl}).then((response) => {
+
+        })
         console.log("Block data before delete", data);
     }
 }
@@ -22,7 +26,7 @@ class MyImageTool extends ImageTool{
 interface PropsInterface {
     note?: object;
     placeholder?: string;
-    fileUplodUrl?:string;
+    fileUploadUrl?:string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -104,14 +108,14 @@ const editor = new EditorJS({
             class: MyImageTool,
             config: {
                 endpoints: {
-                    byFile: props.fileUplodUrl+"/upload-file", // Your backend file uploader endpoint
-                    byUrl: props.fileUplodUrl+"/fetchUrl", // Your endpoint that provides uploading by Url
+                    byFile: props.fileUploadUrl+"/api/v1/upload-file", // Your backend file uploader endpoint
+                    byUrl: props.fileUploadUrl+"/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
                 },
                 // uploader: {
                 //     uploadByFile(file) {
                 //         const formData = new FormData();
                 //         formData.append('image', file);
-                //         return fetch('http://localhost:8000/upload-file', {
+                //         return fetch('http://localhost:8000/api/v1/upload-file', {
                 //             method: 'POST',
                 //             body: formData,
                 //         })
@@ -143,7 +147,7 @@ const getTrimmedText = (text) => {
     if (typeof text !== 'string') {
         return text;
     }
-    text = text.replace(/&nbsp;/g, "");
+    //text = text.replace(/&nbsp;/g, "");
     return text.trim();
 };
 function processNestedItems(obj) {
