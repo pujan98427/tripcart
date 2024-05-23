@@ -28,7 +28,6 @@ if ($agency) {
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
         Route::get('/posts', [PostController::class, 'customDomainIndex'])->name('posts.index');
         Route::get('/blog/{slug}', [PostController::class, 'customDomainShow'])->name('posts.show');
-        Route::get('/archive', [PostCategoryController::class, 'customDomainIndex'])->name('archive.index');
         Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
@@ -79,7 +78,7 @@ if ($agency) {
         Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
         Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
         Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-        Route::get('/archive', [Postcategorycontroller::class, 'index'])->name('archive.index');
+        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
         Route::get('/archive/{slug}', [Postcategorycontroller::class, 'show'])->name('archive.show');
 
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');

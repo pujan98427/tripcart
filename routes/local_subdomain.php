@@ -22,8 +22,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('local/{account}')->group(function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PageController::class, 'blog'])->name('agency.blog');
-    Route::get('/archive', [Postcategorycontroller::class, 'index'])->name('archive.index');
-    Route::get('/archive/{slug}', [Postcategorycontroller::class, 'show'])->name('archive.show');
+    Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
 
     Route::get('search', Search::class);
 

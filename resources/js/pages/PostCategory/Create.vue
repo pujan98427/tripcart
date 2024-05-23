@@ -353,6 +353,7 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
+<<<<<<< HEAD
                                             <Input
                                                 :value="`${formData.slug}/`"
                                                 @change="
@@ -363,6 +364,15 @@ function closeFeaturedImageModal() {
                                                 class="flex-1"
                                                 type="text"
                                             />
+=======
+
+                                        <Input
+                                            :value="`${formData.slug}/`"
+                                            @change="updateSlug($event.target.value)"
+                                            class=" flex-1 "
+                                            type="text"
+                                        />
+>>>>>>> 8720b3f43bdbd4d1f0c11212de681ab3fb1aa53c
 
                                             <div>
                                                 <ValidationError

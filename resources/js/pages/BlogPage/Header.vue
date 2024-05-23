@@ -178,7 +178,7 @@ const fetchParentData = (slug = null) => {
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="!formData.published"
+                :disabled="!formData.published && !createMode"
                 @click="submit(false)"
             >
                 Draft

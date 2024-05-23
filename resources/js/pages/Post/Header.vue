@@ -44,6 +44,7 @@ const toggleDeleteModal = (slug: string): void => {
     deleteSlug.value = slug;
 };
 
+
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
@@ -83,13 +84,14 @@ const submit = (published) => {
     return emits("submit", published);
 };
 
+
 const props = defineProps<{
-    selectedImage?: object;
-    formData?: object;
-    validationErrors?: object;
-    btnText?: string;
-    createMode?: boolean;
-    postUrl?: string;
+    selectedImage?: object,
+    formData?: object,
+    validationErrors?: object,
+    btnText?: string
+    createMode?: boolean
+    postUrl?: string
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -165,7 +167,7 @@ const fetchParentData = () => {
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="submit(false)"
-                :disabled="!formData.published"
+                :disabled="!formData.published && !createMode"
             >
                 Draft
             </ButtonOutlinePrimary>
@@ -273,14 +275,12 @@ const fetchParentData = () => {
                                 <v-select
                                     :options="postCategories"
                                     clearable
-                                    class="w-full mt-2 text-sm"
-                                    placeholder="select category"
+                                    class=" w-full mt-2 text-sm"
+                                    placeholder="Select Category"
                                     selectOnTab
                                     multiple
                                     v-model="formData.post_category_id"
-                                    :reduce="
-                                        (post_category) => post_category.id
-                                    "
+                                    :reduce="(post_category) => post_category.id"
                                 >
                                     <template v-slot:no-options>
                                         <span></span>
@@ -310,8 +310,8 @@ const fetchParentData = () => {
                                     :options="authors"
                                     v-model="formData.author_id"
                                     clearable
-                                    class="w-full mt-2 text-sm"
-                                    placeholder="select author"
+                                    class=" w-full mt-2 text-sm"
+                                    placeholder="Select Author"
                                     selectOnTab
                                     :reduce="(author) => author.id"
                                 >
@@ -344,7 +344,9 @@ const fetchParentData = () => {
 </template>
 
 <style scoped>
+
 .showSetting {
+
     max-height: 1500px !important;
     transition: max-height 200ms ease-in-out;
     animation-iteration-count: infinite;
@@ -358,4 +360,5 @@ const fetchParentData = () => {
     animation-iteration-count: infinite;
     animation-direction: alternate;
 }
+
 </style>
