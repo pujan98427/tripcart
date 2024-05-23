@@ -5,7 +5,6 @@ interface ButtonProps {
     buttonType?: "button" | "submit" | "reset";
     grow?: boolean;
     classes?: string;
-    IsFrontEndWheel?: boolean;
     danger?: boolean;
 }
 
@@ -13,7 +12,6 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     buttonType: "button",
     grow: false,
     classes: "",
-    IsFrontEndWheel: false,
     danger: false,
 });
 
@@ -48,7 +46,7 @@ const emitElseSubmit = () => {
 <template>
     <button
         :type="props.buttonType"
-        class="group relative overflow-hidden rounded border font-medium transition-all"
+        class="group relative rounded overflow-hidden text-sm border font-medium transition-all px-6 py-2.5"
         :class="classes"
         @click="emitElseSubmit"
     >

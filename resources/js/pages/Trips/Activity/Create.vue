@@ -401,78 +401,66 @@ function closeFeaturedImageModal() {
             <AsideMenu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div class="text-right mb-4">
-                        <button
-                            class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                            @click.prevent="toggleSeoModal"
-                        >
-                            <span>
-                                <RankSvg />
-                            </span>
-                            SEO
-                        </button>
-                    </div>
+                    <div class="text-right mb-4"></div>
                     <form v-if="loaded" @submit.prevent="getFormName">
                         <div>
-                            <input
-                                v-model="formData.name"
-                                autofocus
-                                class="text-4xl text-base-100 openInput font-medium p-1 w-full"
-                                placeholder="Activity Name"
-                                type="text"
-                            />
+                            <div
+                                class="flex items-center justify-between gap-4"
+                            >
+                                <input
+                                    v-model="formData.name"
+                                    autofocus
+                                    class="text-3xl text-base-100 openInput font-medium p-1 w-full"
+                                    placeholder="Activity Name"
+                                    type="text"
+                                />
+                                <button
+                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                    @click.prevent="toggleSeoModal"
+                                >
+                                    <span>
+                                        <RankSvg />
+                                    </span>
+                                    SEO
+                                </button>
+                            </div>
+
                             <ValidationError :errors="validationErrors.name" />
                         </div>
-                        <div class="border-b border-base-20 pt-4 mb-6"></div>
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 w-full"
-                        >
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    class="text-sm font-semibold text-base-100"
-                                    for="email_address"
-                                    >URL</label
+                        <div class="border-b border-base-20 my-6"></div>
+                        <div class="flex gap-6">
+                            <div class="flex-1 space-y-6">
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                 >
-                            </div>
-                            <div class="flex-1">
-                                <div class="flex items-center">
-                                    <Input
-                                        :value="`${
-                                            authStore.user.agency_domain
-                                        }/${seoData.activity ?? ''}/`"
-                                        class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        readonly
-                                        type="url"
-                                    />
-                                    <Input
-                                        :value="`${formData.slug}/`"
-                                        @change="
-                                            updateSlug($event.target.value)
-                                        "
-                                        class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                        type="text"
-                                    />
-                                    <a
-                                        :href="`${
-                                            authStore.user.agency_domain
-                                        }/${seoData.activity ?? ''}/${
-                                            formData.slug
-                                        }/`"
-                                        class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                        target="_blank"
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
-                                        <PreviewSvg />
-                                    </a>
+                                        <label
+                                            class="text-sm font-semibold text-base-100"
+                                            for="email_address"
+                                            >URL</label
+                                        >
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center">
+                                            <Input
+                                                :value="`${formData.slug}`"
+                                                @change="
+                                                    updateSlug(
+                                                        $event.target.value,
+                                                    )
+                                                "
+                                                class=""
+                                                type="text"
+                                            />
+                                        </div>
+                                        <ValidationError
+                                            :errors="validationErrors.slug"
+                                        />
+                                    </div>
                                 </div>
-                                <ValidationError
-                                    :errors="validationErrors.slug"
-                                />
-                            </div>
-                        </div>
-                        <div class="flex gap-8 mt-6">
-                            <div class="space-y-6 flex-1">
+
                                 <div class="w-full">
                                     <!-- field  -->
                                     <div class="">
@@ -497,93 +485,109 @@ function closeFeaturedImageModal() {
                                         />
                                     </div>
                                 </div>
+
+                                <div class="border-b border-base-20"></div>
+
+                                <div class="flex gap-4 pt-2">
+                                    <Button
+                                        class="py-2.5 px-6"
+                                        type="submit"
+                                        @click="formData.is_active = true"
+                                    >
+                                        {{ btnText }}
+                                    </Button>
+                                </div>
                             </div>
+
                             <div class="max-w-[352px] w-full">
                                 <!-- field  -->
                                 <div class="">
-                                    <div
-                                        class="inline-flex items-center gap-1.5"
-                                    >
-                                        <label
-                                            class="text-sm font-semibold text-base-100"
-                                            for="email_address"
-                                        >
-                                            Featured Image</label
-                                        >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
-                                    </div>
-                                    <div class="mt-1">
-                                        <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                            @click="
-                                                toggleImageModalActivity(null)
-                                            "
-                                        >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
+                                    <div class="max-w-[352px] w-full">
+                                        <!-- field  -->
+                                        <div class="">
+                                            <div
+                                                class="inline-flex items-center gap-1.5"
                                             >
-                                                <UploadSvg />
-                                            </span>
-                                            <p class="text-sm">
-                                                <span
-                                                    class="font-semibold text-primary-100"
-                                                    >Open Image Gallery</span
+                                                <label
+                                                    for="email_address"
+                                                    class="text-sm font-semibold text-base-100"
                                                 >
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div
-                                        class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                    >
-                                        <div
-                                            v-if="selectedImage"
-                                            class="w-[82px] h-[58px] group mx-auto relative"
-                                        >
-                                            <img
-                                                :src="selectedImage.path"
-                                                class="rounded-md w-full h-full object-cover"
-                                            />
-                                            <button
-                                                class="bg-white opacity-0 group-hover:opacity-100 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                type="button"
-                                                @click="
-                                                    removeSelectedImageActivity(
-                                                        selectedImage.id,
-                                                    )
-                                                "
+                                                    Featured Image</label
+                                                >
+                                                <span
+                                                    class="inline-block text-base-50"
+                                                >
+                                                    <HelpToolSvg />
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="mt-1"
+                                                v-if="!selectedImage"
                                             >
-                                                <DeleteSvg />
-                                            </button>
+                                                <div
+                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                    @click="
+                                                        toggleImageModalActivity(
+                                                            null,
+                                                        )
+                                                    "
+                                                >
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
+                                                    >
+                                                        <UploadSvg />
+                                                    </span>
+                                                    <p class="text-sm">
+                                                        <spanP
+                                                            class="font-semibold text-primary-100"
+                                                            >Open Image
+                                                            Gallery</spanP
+                                                        >
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-2">
+                                                <div
+                                                    v-if="selectedImage"
+                                                    class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                >
+                                                    <img
+                                                        :src="
+                                                            selectedImage.path
+                                                        "
+                                                        class="rounded-lg w-full h-full object-cover"
+                                                    />
+                                                </div>
+                                                <div
+                                                    class="mt-4 flex items-center justify-center gap-4"
+                                                    v-if="selectedImage"
+                                                >
+                                                    <Button
+                                                        @click="
+                                                            toggleImageModalActivity(
+                                                                null,
+                                                            )
+                                                        "
+                                                    >
+                                                        Replace
+                                                    </Button>
+
+                                                    <Button
+                                                        :danger="true"
+                                                        @click="
+                                                            removeSelectedImageActivity(
+                                                                selectedImage.id,
+                                                            )
+                                                        "
+                                                        >Delete</Button
+                                                    >
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="border-b border-base-20 my-8"></div>
-
-                        <div class="flex gap-4">
-                            <Button
-                                class="py-[7px] px-6"
-                                type="submit"
-                                @click="formData.is_active = true"
-                            >
-                                {{ btnText }}
-                            </Button>
-
-                            <router-link
-                                :to="{
-                                    name: 'activity',
-                                }"
-                                class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                            >
-                                <ButtonOutline class="py-[7px] px-6">
-                                    Cancel
-                                </ButtonOutline>
-                            </router-link>
                         </div>
                     </form>
                 </div>
