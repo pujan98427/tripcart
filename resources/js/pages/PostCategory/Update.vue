@@ -394,7 +394,7 @@ function closeFeaturedImageModal() {
                                         type="text"
                                     />
                                     <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded-lg text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
                                     >
                                         <span>
@@ -424,12 +424,13 @@ function closeFeaturedImageModal() {
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                :value="`${formData.slug}/`"
+                                                :value="`${formData.slug}`"
                                                 @change="
                                                     updateSlug(
                                                         $event.target.value,
                                                     )
                                                 "
+                                                placeholder="url "
                                                 class=" "
                                                 type="text"
                                             />
@@ -510,17 +511,6 @@ function closeFeaturedImageModal() {
                                         >
                                             Update
                                         </Button>
-
-                                        <!-- <router-link
-                                    :to="{
-                                        name: 'post-category',
-                                    }"
-                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                >
-                                    <ButtonOutline class="py-[7px] px-6">
-                                        Cancel
-                                    </ButtonOutline>
-                                </router-link> -->
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -589,8 +579,8 @@ function closeFeaturedImageModal() {
                                                     Replace
                                                 </Button>
 
-                                                <button
-                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-2.5 px-6"
+                                                <Button
+                                                    :danger="true"
                                                     type="button"
                                                     @click="
                                                         removeImageFromGallery(
@@ -599,7 +589,7 @@ function closeFeaturedImageModal() {
                                                     "
                                                 >
                                                     Delete
-                                                </button>
+                                                </Button>
                                             </div>
                                         </div>
                                     </div>

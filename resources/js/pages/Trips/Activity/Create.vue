@@ -488,9 +488,8 @@ function closeFeaturedImageModal() {
 
                                 <div class="border-b border-base-20"></div>
 
-                                <div class="flex gap-4 pt-2">
+                                <div class="pt-2">
                                     <Button
-                                        class="py-2.5 px-6"
                                         type="submit"
                                         @click="formData.is_active = true"
                                     >
