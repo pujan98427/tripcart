@@ -65,7 +65,7 @@ class AuthController extends Controller
     public function uploadAvatar(Request $request): JsonResponse
     {
         $request->validate([
-            'avatar' => 'required|image'
+            'avatar' => 'required'
         ]);
 
         try{
@@ -90,16 +90,16 @@ class AuthController extends Controller
     public function updateProfile(Request $request): JsonResponse
     {
         $request->validate([
-            'username' => 'required',
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'required',
-            'bio' => 'required',
-            'timezone' => 'required',
-            'facebook' => 'required',
-            'linkedin' => 'required',
-            'twitter' => 'required',
-            'youtube' => 'required',
+            'username' => 'required|string',
+            'first_name' => 'required|string',
+            'last_name' => 'nullable|string',
+            'email' => 'required|string',
+            'bio' => 'nullable|string',
+            'timezone' => 'nullable|string',
+            'facebook' => 'nullable|string',
+            'linkedin' => 'nullable|string',
+            'twitter' => 'nullable|string',
+            'youtube' => 'nullable|string',
         ]);
 
         try{

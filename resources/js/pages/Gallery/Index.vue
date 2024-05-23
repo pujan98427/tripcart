@@ -36,6 +36,7 @@ const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const { fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery, imageDrop, upload_in_progress} = useGalleryFunctions();
 
+
 const loading = ref(true);
 const ErrorModal = ref(false);
 const imageId = ref(null);

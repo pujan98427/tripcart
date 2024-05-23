@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Button from "@/components/Button.vue";
@@ -9,13 +9,14 @@ import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
+import { Image } from "@/services/gallery/types.ts";
 
 const store = useGalleryStore();
 const imageModal = ref(false);
 const imageId = ref(null);
 const props = defineProps(["title", "fullHeight"]);
 const imageUrls = ref([]);
-const selectedImage = ref(null);
+const selectedImage = ref<Image>(null);
 function openDialog() {
     imageModal.value = true;
 }
@@ -47,7 +48,7 @@ function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
 const clickedImage = ref(null);
-const galleryFormData = ref({
+const galleryFormData = ref<Image>({
     id: null,
     title: "",
     caption: "",
