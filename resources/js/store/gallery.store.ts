@@ -22,7 +22,7 @@ export const useGalleryStore = defineStore("gallery", {
             }
         },
 
-        async dispatchGetGalleryImages(filter:string|null) {
+        async dispatchGetGalleryImages(filter:string|null = '') {
             const response = await getGalleryImages(filter);
             if (response) {
                 this.galleryImages = response.data.data;

@@ -1,16 +1,17 @@
 <script setup>
-
 import GoBackButton from "@/pages/Trips/nav/GoBackButton.vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import { useRouter } from "vue-router";
-import { shallowRef } from "vue";
+import { onMounted, shallowRef } from "vue";
 import BillingSvg from "@/svgs/BillingSvg.vue";
 import SubMenuItem from "@/components/SubMenuItem.vue";
 import UserEditSvg from "@/svgs/UserEditSvg.vue";
 import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
+import { useGalleryStore } from "@/store/gallery.store.ts";
 
+const store = useGalleryStore();
 const router = useRouter();
 
 const model = shallowRef([
@@ -72,6 +73,14 @@ const model = shallowRef([
         ],
     },
 ]);
+
+async function initData() {
+    await store.dispatchGetGalleryImages();
+}
+
+onMounted(() => {
+    initData();
+});
 </script>
 
 <template>
@@ -87,11 +96,7 @@ const model = shallowRef([
                     </div>
                     <ul class="pb-10 d-menu-list mx-4">
                         <template v-for="(item, i) in model" :key="item">
-                            <sub-menu-item
-                                v-if="!item.separator"
-                                :index="i"
-                                :item="item"
-                            ></sub-menu-item>
+                            <sub-menu-item v-if="!item.separator" :index="i" :item="item"></sub-menu-item>
                             <li v-if="item.separator" class="menu-separator"></li>
                         </template>
                     </ul>
