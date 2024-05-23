@@ -12,36 +12,32 @@ import Subdued from "@/components/Subdued.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import TheNestedDraggable from "./component/TheNestedDraggable.vue";
 import { createToaster } from "@/toast";
-import { useRouter, useRoute } from "vue-router";
-import NavigationService from "@/services/NavigationService.ts";
+import { useRoute } from "vue-router";
+import {getMenuBySlug, updateMenuItem, getNavigationList} from '@/services/navigation'
+import { MenuItem } from "@/services/navigation/types.ts";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
 );
 
-const availableMenuItem = ref<Array<MenuItemType>>([]);
+const availableMenuItem = ref<Array<MenuItem>>([]);
 const toast = createToaster();
 const location = useRoute();
 const menuSlug = location.params.slug;
 
 const menuTitle = ref<string>("");
-const menuItems = ref<Array<MenuItemType>>([]);
+const menuItems = ref<Array<MenuItem>>([]);
 
 const updateItemIndex = ref<Array<number | string> | false>(false);
 const menuError = ref({});
 
 const toggleMenuEntry = ref(false);
 
-const newMenu = ref<MenuItemType>({
+const newMenu = ref<MenuItem>({
     name: "",
     link: "",
     custom_link: "",
     gid: "",
-});
-
-onMounted(() => {
-    fetchAvailableMenuItems();
-    fetchMenu();
 });
 
 const computedMenuTitle = computed<string>(() => {
@@ -53,7 +49,7 @@ const computedMenuTitle = computed<string>(() => {
 
 async function fetchAvailableMenuItems(): Promise<void> {
     try{
-        const response = await NavigationService.getNavigationList();
+        const response = await getNavigationList();
         availableMenuItem.value = response.data;
     }catch (e){
         toast.error("Unable to fetch items please save your seo first.");
@@ -62,7 +58,7 @@ async function fetchAvailableMenuItems(): Promise<void> {
 
 async function fetchMenu(): Promise<void> {
     try{
-        const response = await NavigationService.getMenuBySlug(menuSlug);
+        const response = await getMenuBySlug(menuSlug);
         menuTitle.value = response.data.name;
         menuItems.value = response.data.items;
     }catch (e){
@@ -138,7 +134,7 @@ async function updateMenu(verbose: boolean = true): void {
             name: menuTitle.value,
             items: menuItems.value
         };
-        const response = await NavigationService.updateMenu(menuSlug, formData);
+        const response = await updateMenuItem(menuSlug, formData);
         toast.success("Menu updated successfully");
     }catch (error){
         if (error.response.status === 422) {
@@ -191,6 +187,11 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
 
     toggleMenuEntry.value = true;
 }
+
+onMounted(() => {
+    fetchAvailableMenuItems();
+    fetchMenu();
+});
 
 </script>
 

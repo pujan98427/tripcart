@@ -5,31 +5,32 @@ import Header from "@/components/Header.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
-import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import NavigationService from "@/services/NavigationService.ts";
+import {getMenu, deleteMenu} from "@/services/navigation";
+import { Navigation } from "@/services/navigation/types.ts";
 
-const navigations = ref<Array<NavigationType>>([]);
+const navigations = ref<Array<Navigation>>([]);
 const toast = createToaster();
 
 onMounted(fetchMenu);
 
-async function fetchMenu(): Promise<void> {
+async function fetchMenu() {
     try{
-        const response: AxiosResponse = await NavigationService.getMenu();
+        const response = await getMenu();
         navigations.value = response.data.data;
     }catch (e){
         toast.error("Unable to fetch the navigation menu");
     }
 }
 
-async function deleteNavigation(slug: string | number): Promise<void> {
+async function deleteNavigation(slug){
     try{
-        const response: AxiosResponse = await NavigationService.deleteMenu(slug);
-        toast.success("Navigation menu deleted successfully");
-        fetchMenu();
+        const response = await deleteMenu(slug);
+        if (response){
+            toast.success("Navigation menu deleted successfully");
+            await fetchMenu();
+        }
     }catch (e){
         toast.error("Unable to delete navigation menu.");
     }
