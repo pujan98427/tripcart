@@ -1,10 +1,13 @@
 <script setup>
 import { ref } from "vue";
 import Input from "@/components/Input.vue";
+import InputDelete from "@/components/InputDelete.vue";
 import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+
+const deleteAccount = ref(false);
 
 const timeZone = ref([
     {
@@ -20,6 +23,9 @@ const timeZone = ref([
         slug: "UTC−08:00",
     },
 ]);
+const cancelDelete = () => {
+    deleteAccount.value = false;
+};
 </script>
 
 <template>
@@ -72,15 +78,31 @@ const timeZone = ref([
             <!-- form field -->
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label
-                        for="trip"
-                        class="text-sm font-semibold text-base-100"
-                    >
+                    <label class="text-sm font-semibold text-base-100">
                         Full Name</label
                     >
                 </div>
-                <div class="flex-1">
-                    <Input type="text" placeholder="Name here..." />
+                <div class="flex-1 flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <label class="text-sm font-medium text-base-100">
+                            Full Name</label
+                        >
+                        <Input
+                            type="text"
+                            class="mt-1.5"
+                            placeholder="Fist Name here..."
+                        />
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-sm font-medium text-base-100">
+                            Last Name</label
+                        >
+                        <Input
+                            type="text"
+                            class="mt-1.5"
+                            placeholder="Last Name here..."
+                        />
+                    </div>
                 </div>
             </div>
             <!-- form field -->
@@ -231,6 +253,7 @@ const timeZone = ref([
             </div>
             <ButtonOutline
                 class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red"
+                @click="deleteAccount = true"
             >
                 <span class="text-alert-red group-hover:text-inherit"
                     ><DeleteSvg
@@ -239,6 +262,11 @@ const timeZone = ref([
             >
         </div>
     </div>
+    <InputDelete
+        v-if="deleteAccount"
+        @confirmDelete="confirmDelete"
+        @cancelDelete="cancelDelete"
+    />
 </template>
 
 <style scoped></style>
