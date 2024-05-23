@@ -11,7 +11,6 @@ import Button from "@/components/Button.vue";
 import Subdued from "@/components/Subdued.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import TheNestedDraggable from "./component/TheNestedDraggable.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import { useRouter, useRoute } from "vue-router";
 import NavigationService from "@/services/NavigationService.ts";
