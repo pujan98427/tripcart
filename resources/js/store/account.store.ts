@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import { updateProfile, checkUsername } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
-import type { Image } from "../services/gallery/types";
 import { Country, Timezone } from "../services/other/types";
 export const useAccountStore = defineStore("account", {
     state: () => ({
@@ -13,7 +12,8 @@ export const useAccountStore = defineStore("account", {
     },
     actions: {
         async dispatchGetCountries() {
-            return await getCountries();
+            const response = await getCountries();
+            this.countries = response.data.data;
         },
         async dispatchGetTimezones() {
             const response = await getTimezones();
