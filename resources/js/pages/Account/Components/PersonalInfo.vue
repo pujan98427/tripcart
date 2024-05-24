@@ -253,7 +253,7 @@ async function updateProfile(){
             <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1.5" v-if="profileSubmitting"/> Update </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1" v-if="profileSubmitting"/> Update </Button>
         </form>
         <div class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
             <div class="">
