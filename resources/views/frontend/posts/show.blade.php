@@ -45,7 +45,7 @@
                 @if ($post->author)
 
                     <span>
-                        Written by: <a class="url author text-blue-500" href="{{ route("author.index", ["account" => $domain, "username" => $post->author->username ?? $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '. $post->author->last_name) }}</a>
+                        Written by: <a class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]" href="{{ route("author.index", ["account" => $domain, "username" => $post->author->username ?? $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '. $post->author->last_name) }}</a>
                     </span>
                 @endif
                 <span>

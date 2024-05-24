@@ -25,10 +25,7 @@
     <div class="">
         <div
             class="header-bg"
-            style="
-                background-image: url({{ $category->featured_image ?? "" }});
-                background-blend-mode: overlay;
-            "
+            style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)),url( $category->featured_image );  " : "" }}"
         >
             <div class="container-1320 mx-auto pt-6">
                 @if ($breadcrumb_settings["enabled"])

@@ -11,7 +11,7 @@
         }
     }
     .header-bg {
-        background: url(/images/background.png) lightgray 50% / cover no-repeat;
+        background: url(/images/background.png) 50% / cover no-repeat;
     }
 </style>
 
@@ -23,13 +23,7 @@
     @livewire('header', ['navigations' => $navigations])
 
     <div class="">
-        <div
-            class="header-bg"
-            style="
-                background-image: url({{ $author->featured_image ?? "" }});
-                background-blend-mode: overlay;
-            "
-        >
+        <div class="header-bg">
             <div class="container-1320 mx-auto pt-6">
                 @if ($breadcrumb_settings["enabled"])
                     <livewire:bread-crumb
@@ -39,9 +33,62 @@
                 @endif
             </div>
             <div
-                class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
+                class="w-[min(calc(100%_-_32px),_1098px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-6xl text-center">{{ $author->username ?? $author->first_name }}</h1>
+                <div class="flex gap-8 w-full">
+                    <figure class="max-w-[200px] max-h-[200px] overflow-hidden">
+                        <img
+                            class="w-full h-full object-cover rounded-full"
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                            alt=""
+                        />
+                    </figure>
+                    <div class="flex-1">
+                        <h1 class="text-[28px] md:text-[48px]">
+                            {{ $author->username ?? $author->first_name }}
+                        </h1>
+                        <p class="mt-4">
+                            Emily Summers is a travel enthusiast and freelance
+                            writer based in Vancouver, Canada. She explores new
+                            cultures and uncovers hidden gems worldwide,
+                            inspiring others to embrace adventure through her
+                            writing. When not traveling, Emily enjoys hiking,
+                            cooking, and reading.
+                        </p>
+                        <div class="flex items-center gap-2 mt-6">
+                            <a
+                                href=""
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.FacebookSvg />
+                            </a>
+                            <a
+                                href=""
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.TwitterSvg />
+                            </a>
+                            <a
+                                href=""
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.LinkedInSvg />
+                            </a>
+                            <a
+                                href=""
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.YoutubeSvg />
+                            </a>
+                            <a
+                                href=""
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                            >
+                                <x-svgs.InstagramSvg />
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
