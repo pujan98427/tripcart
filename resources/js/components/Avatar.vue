@@ -3,7 +3,7 @@ import axios, { AxiosResponse, AxiosError } from 'axios';
 import DropdownCard from './DropdownCard.vue';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
-import { useAuthStore } from '@/store/useAuthStore.js';
+import { useAuthStore } from '@/store/useAuthStore';
 
 const router = useRouter();
 

@@ -23,7 +23,7 @@ import Modal from "@/components/Modal.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 const ErrorModal = ref(false);
 const imageId = ref(null);
@@ -353,7 +353,7 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            
+
                                         <Input
                                             :value="`${formData.slug}/`"
                                             @change="

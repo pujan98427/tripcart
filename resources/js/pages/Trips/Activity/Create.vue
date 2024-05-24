@@ -19,7 +19,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import RankSvg from "@/svgs/RankSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { reactive } from "vue";
@@ -732,13 +732,13 @@ function closeFeaturedImageModal(){
                                         <h4 class="text-lg text-base-90">
                                             Details
                                         </h4>
-                                        <button class="text-alert-red hover:opacity-70 " 
+                                        <button class="text-alert-red hover:opacity-70 "
                                         @click="galleryDirective.attachmentDetail = false"
                                             >
                                             <CrossSvg />
                                         </button>
                                     </div>
-                                       
+
                                         <div
                                             class="my-4 border-base-30 border-b"
                                         ></div>

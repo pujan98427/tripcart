@@ -23,7 +23,7 @@ import monthToReadableLabel from "@/helpers/monthProvider";
 import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const useAuth = useAuthStore();
 const router = useRouter();

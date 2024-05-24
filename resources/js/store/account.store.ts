@@ -1,17 +1,29 @@
 import { defineStore } from "pinia";
-import { updateProfile, uploadAvatar } from "../services/account";
+import { updateProfile, checkUsername } from "../services/account";
+import { getCountries, getTimezones } from "../services/other";
+import type { Image } from "../services/gallery/types";
+import { Country, Timezone } from "../services/other/types";
 export const useAccountStore = defineStore("account", {
     state: () => ({
+        timezones: [] as Timezone[],
+        countries: [] as Country[],
     }),
     getters: {
 
     },
     actions: {
-        async dispatchUpdateProfile(formData) {
-            await updateProfile(formData);
+        async dispatchGetCountries() {
+            return await getCountries();
         },
-        async dispatchUploadAvatar(formData) {
-            await uploadAvatar(formData);
+        async dispatchGetTimezones() {
+            const response = await getTimezones();
+            this.timezones = response.data.data;
+        },
+        async dispatchUpdateProfile(formData) {
+            return await updateProfile(formData);
+        },
+        async dispatchCheckUsername(formData) {
+            return await checkUsername(formData);
         },
     },
 });

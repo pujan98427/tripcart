@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('timezones', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('text')->nullable();
+            $table->string('value');
             $table->string('abbr')->nullable();
             $table->string('offset')->nullable();
             $table->string('isdst')->nullable();
-            $table->string('text')->nullable();
             $table->json('utc')->nullable();
         });
     }

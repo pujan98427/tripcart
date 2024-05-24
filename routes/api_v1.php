@@ -52,6 +52,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/countries', [\App\Http\Controllers\CountryColtroller::class, 'getCountries']);
+Route::get('/timezones', [\App\Http\Controllers\CountryColtroller::class, 'getTimezones']);
 Route::post('/upload-file', [FileController::class, 'upload']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
 

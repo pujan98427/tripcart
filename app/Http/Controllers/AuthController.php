@@ -8,6 +8,7 @@ use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
 use App\Models\User;
+use App\Services\GalleryService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -50,15 +51,15 @@ class AuthController extends Controller
         ]);
 
         try {
-            if (User::where('username', $request->username)->exists()) {
-                return ApiResponse::error([], 'Username is already taken.', 400);
+            if (User::where('username', $request->username)->where('id', '<>', auth()->user()->id)->exists()) {
+                return ApiResponse::error([], 'Username is already taken.', 200);
             }
 
-            return ApiResponse::success([], 'Available', 200);
+            return ApiResponse::success([], 'Username is available', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
-            return ApiResponse::error([], $exception->getMessage(), 200);
+            return ApiResponse::error([], $exception->getMessage(), 500);
         }
     }
 
@@ -92,10 +93,9 @@ class AuthController extends Controller
         $request->validate([
             'username' => 'required|string',
             'first_name' => 'required|string',
-            'last_name' => 'nullable|string',
-            'email' => 'required|string',
+            'last_name' => 'required|string',
             'bio' => 'nullable|string',
-            'timezone' => 'nullable|string',
+            'timezone_id' => 'nullable|integer',
             'facebook' => 'nullable|string',
             'linkedin' => 'nullable|string',
             'twitter' => 'nullable|string',
@@ -108,16 +108,17 @@ class AuthController extends Controller
             $authUser->username = $request->username;
             $authUser->first_name = $request->first_name;
             $authUser->last_name = $request->last_name;
-            $authUser->email = $request->email;
             $authUser->bio = $request->bio;
-            $authUser->timezone = $request->timezone;
-            $authUser->facebook = $request->facebook;
-            $authUser->linkedin = $request->linkedin;
-            $authUser->twitter = $request->twitter;
-            $authUser->youtube = $request->youtube;
+            $authUser->timezone_id = $request->timezone_id;
+            $authUser->facebook_link = $request->facebook_link;
+            $authUser->instagram_link = $request->instagram_link;
+            $authUser->linkedin_link = $request->linkedin_link;
+            $authUser->twitter_link = $request->twitter_link;
+            $authUser->youtube_link = $request->youtube_link;
+            $authUser->avatar = $request->avatar;
             $authUser->save();
 
-            return ApiResponse::success([], 'Profile  uploaded successfully.', 200);
+            return ApiResponse::success([], 'Profile uploaded successfully.', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();

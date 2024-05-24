@@ -22,7 +22,7 @@ import Modal from "@/components/Modal.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 const ErrorModal = ref(false);
 const imageId = ref(null);
@@ -687,7 +687,7 @@ const dropImagesGallery = ($event)=>{
                                                 <h4 class="text-lg text-base-90">
                                                     Details
                                                 </h4>
-                                                <button class="text-alert-red hover:opacity-70 " 
+                                                <button class="text-alert-red hover:opacity-70 "
                                                 @click="galleryDirective.attachmentDetail = false"
                                                     >
                                                     <CrossSvg />
@@ -918,7 +918,7 @@ const dropImagesGallery = ($event)=>{
                                                             ) in imageUrls"
                                                             :key="url"
                                                             class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-                                                            
+
                                                         >
                                                             <div
                                                                 class="relative rounded-lg"

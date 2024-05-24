@@ -1,19 +1,31 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Input from "@/components/Input.vue";
 import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import { Profile } from "@/services/account/types.ts";
+import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import { useAuthStore } from "@/store/useAuthStore";
+import { createToaster } from "@/toast";
+import { useDebounceFn } from "@vueuse/core";
+import CheckedSvg from "@/svgs/CheckedSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import vSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
 
+const authStore = useAuthStore();
 const store = useAccountStore();
+const toast = createToaster();
+
 const profile = ref<Profile>({
     id: 0,
-    timezone: "",
+    timezone_id: "",
     twitterLink: "",
     username: "",
     avatar: "",
@@ -26,6 +38,11 @@ const profile = ref<Profile>({
     youtubeLink: "",
     linkedinLink: ""
 });
+const validationErrors = ref<UpdateProfileValidation>();
+const usernameLoading = ref(false);
+const usernameResponseMessage = ref(null);
+const usernameAvailable = ref(false);
+const profileSubmitting = ref(false);
 
 const timeZone = ref([
     {
@@ -44,38 +61,60 @@ const timeZone = ref([
 
 const avatar = ref<Image>(null);
 
-async function fileSelection(file: Image) {
-    avatar.value = file;
-    const formData = new FormData();
-    formData.append('avatar', avatar.value);
+const checkUsernameDf = useDebounceFn(() => {
+    checkUsername();
+}, 500)
+async function checkUsername(){
+    if(!profile.value.username) {
+        usernameResponseMessage.value = null;
+        usernameAvailable.value = false;
+        return;
+    }
+    usernameLoading.value = true;
+    usernameResponseMessage.value = null;
     try{
-        await store.dispatchUploadAvatar(formData)
-        toast.success("Avatar uploaded successfully");
+        const formData = {
+            username: profile.value.username
+        };
+        const response = await store.dispatchCheckUsername(formData)
+        if(response.data.status === 'success'){
+            usernameResponseMessage.value = response.data.message;
+            usernameAvailable.value = true;
+        }else{
+            usernameResponseMessage.value = response.data.message;
+            usernameAvailable.value = false;
+        }
     }catch (error){
-        // ValidationErrors.value = error.response.data.errors;
-        toast.error("Unable to update image info.");
+        toast.error("something went wrong.");
+    }finally {
+        usernameLoading.value = false;
     }
 }
+async function fileSelection(file: Image) {
+    profile.value.avatar = file.path;
+}
+
+onMounted(() => {
+    store.dispatchGetCountries();
+    store.dispatchGetTimezones();
+    profile.value = authStore.user;
+})
 
 async function updateProfile(){
-        const formData = {
-            username: profile.value.username,
-            first_name: profile.value.firstName,
-            last_name: profile.value.lastName,
-            email: profile.value.email,
-            bio: profile.value.bio,
-            timezone: profile.value.timezone,
-            facebook: profile.value.facebookLink,
-            linkedin: profile.value.linkedinLink,
-            twitter: profile.value.twitterLink,
-            youtube: profile.value.youtubeLink,
-        }
+    profileSubmitting.value = true;
     try{
-        await store.dispatchUpdateProfile(formData)
-        toast.success("Image Info updated successfully");
+        const formData = {...profile.value}
+        const response = await store.dispatchUpdateProfile(formData);
+        validationErrors.value = '';
+        usernameLoading.value = false;
+        usernameResponseMessage.value = null;
+        usernameAvailable.value = false;
+        toast.success(response.data.message);
     }catch (error){
-        // ValidationErrors.value = error.response.data.errors;
-        toast.error("Unable to update image info.");
+        validationErrors.value = error.response.data.errors;
+        toast.error(error.response.data.message);
+    }finally {
+        profileSubmitting.value = false;
     }
 }
 </script>
@@ -87,6 +126,7 @@ async function updateProfile(){
         <p class="text-base-70 text-sm mt-2">
             Manage settings for your personal profile.
         </p>
+<!--        <pre>{{authStore.user}}</pre>-->
         <div class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"></div>
         <form class="space-y-6" @submit.prevent="updateProfile">
             <div class="flex flex-col md:flex-row gap-4">
@@ -95,7 +135,7 @@ async function updateProfile(){
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img v-if="avatar" class="w-20 h-20 rounded-full" :src="avatar.path" alt="Rounded avatar" />
+                        <img v-if="profile.avatar" class="w-20 h-20 rounded-full object-cover" :src="profile.avatar" alt="Rounded avatar" />
                         <img v-else class="w-20 h-20 rounded-full" src="/images/avatar.png" alt="Rounded avatar" />
                         <ButtonOutline class="px-6 py-3 text-sm" @click.prevent="$refs.selectAvatar.openDialog()">Upload Avatar</ButtonOutline>
                     </div>
@@ -107,16 +147,30 @@ async function updateProfile(){
                     <label for="trip" class="text-sm font-semibold text-base-100">Username</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.username" type="text" class="" placeholder="Username"/>
+                    <Input v-model="profile.username" type="text" class="" placeholder="Username" @input="checkUsernameDf"/>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.username" />
+                    <small v-if="usernameLoading" class="flex mt-1"><spinner-svg1 class="mr-1 mt-0.5" v-if="!profileSubmitting"/>Checking...</small>
+                    <small v-if="usernameResponseMessage && usernameAvailable" class="flex text-green-700 mt-1"><span><checked-svg class="mr-1 mt-0.5 h-5"/></span>{{ usernameResponseMessage }}</small>
+                    <small v-if="usernameResponseMessage && !usernameAvailable" class="flex text-red-500 mt-1"><span><cross-svg class="mr-1 mt-0.5 h-5"/></span>{{ usernameResponseMessage }}</small>
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Full Name</label>
+                    <label for="trip" class="text-sm font-semibold text-base-100">First Name</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.firstName" type="text" placeholder="Name here..."/>
+                    <Input v-model="profile.first_name" type="text" placeholder="Name here..."/>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.first_name" />
+                </div>
+            </div>
+            <div class="flex flex-col md:items-center md:flex-row gap-4">
+                <div class="basis-[248px]">
+                    <label for="trip" class="text-sm font-semibold text-base-100">Last Name</label>
+                </div>
+                <div class="flex-1">
+                    <Input v-model="profile.last_name" type="text" placeholder="Name here..."/>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.last_name" />
                 </div>
             </div>
             <!-- form field -->
@@ -125,7 +179,9 @@ async function updateProfile(){
                     <label for="trip" class="text-sm font-semibold text-base-100">Email</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.email" type="url" placeholder="Email" />
+                    <Input v-model="profile.email" type="email" placeholder="Email" :disabled="profile.email_verified"/>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.email" />
+                    <small v-if="profile.email_verified" class="flex text-green-700 mt-1"><span><checked-svg class="mr-2 h-5"/></span>Email verified</small>
                 </div>
             </div>
             <!-- form field -->
@@ -137,6 +193,7 @@ async function updateProfile(){
                     <textarea v-model="profile.bio" v-autoResize rows="2"
                               class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
                               placeholder="Your bio here..."></textarea>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.bio" />
                 </div>
             </div>
             <!-- form field -->
@@ -145,7 +202,19 @@ async function updateProfile(){
                     <label for="trip" class="text-sm font-semibold text-base-100">Timezone</label>
                 </div>
                 <div class="flex-1 5">
-                    <SelectField v-model="profile.timezone" :lists="timeZone" value-key="slug" name-key="title" class="" />
+                    <v-select
+                        class="w-full text-sm mt-1"
+                        :options="store.timezones"
+                        clearable
+                        label="text"
+                        placeholder="Select timezone"
+                        v-model="profile.timezone_id"
+                        :reduce="timezone => timezone.id">
+                        <template v-slot:option="option">
+                            <span>{{ option.text }}</span>
+                        </template>
+                    </v-select>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.timezone" />
                 </div>
             </div>
             <!-- form field -->
@@ -156,30 +225,35 @@ async function updateProfile(){
                 <div class="flex-1 space-y-4">
                     <div class=" ">
                         <label for="trip" class="text-sm font-medium text-base-90">Facebook</label>
-                        <Input v-model="profile.facebookLink" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <Input v-model="profile.facebook_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <ValidationError v-if="validationErrors" :errors="validationErrors.facebook_link" />
                     </div>
-                    <div class=" ">
+                    <div class="">
                         <label for="trip" class="text-sm font-medium text-base-90">Linkedin</label>
-                        <Input v-model="profile.linkedinLink" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <Input v-model="profile.linkedin_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <ValidationError v-if="validationErrors" :errors="validationErrors.linkedin_link" />
                     </div>
                     <div class=" ">
                         <label for="trip" class="text-sm font-medium text-base-90">Instagram</label>
-                        <Input v-model="profile.instagramLink" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <Input v-model="profile.instagram_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <ValidationError v-if="validationErrors" :errors="validationErrors.instagram_link" />
                     </div>
                     <div class=" ">
                         <label for="trip" class="text-sm font-medium text-base-90">Twitter(X)</label>
-                        <Input v-model="profile.twitterLink" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <Input v-model="profile.twitter_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <ValidationError v-if="validationErrors" :errors="validationErrors.twitter_link" />
                     </div>
                     <div class=" ">
                         <label for="trip" class="text-sm font-medium text-base-90">Youtube</label>
-                        <Input v-model="profile.youtubeLink" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <Input v-model="profile.youtube_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
+                        <ValidationError v-if="validationErrors" :errors="validationErrors.youtube_link" />
                     </div>
                 </div>
             </div>
             <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5"> Update </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1.5" v-if="profileSubmitting"/> Update </Button>
         </form>
         <div class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
             <div class="">

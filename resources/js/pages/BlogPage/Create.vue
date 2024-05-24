@@ -9,7 +9,7 @@ import axios, {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
-import {useAuthStore} from "@/store/useAuthStore.js";
+import {useAuthStore} from "@/store/useAuthStore";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";

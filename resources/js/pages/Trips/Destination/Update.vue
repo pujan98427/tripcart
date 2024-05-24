@@ -10,7 +10,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import ErrorSvg from "@/svgs/EmailErrorSvg.vue";
@@ -768,7 +768,7 @@ function closeFeaturedImageModal(){
                                                 <h4 class="text-lg text-base-90">
                                                     Details
                                                 </h4>
-                                                <button class="text-alert-red hover:opacity-70 " 
+                                                <button class="text-alert-red hover:opacity-70 "
                                                 @click="galleryDirective.attachmentDetail = false"
                                                     >
                                                     <CrossSvg />

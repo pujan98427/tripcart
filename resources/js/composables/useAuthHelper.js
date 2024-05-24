@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useRoute, useRouter } from "vue-router";
 
 export default function useAuthHelper() {

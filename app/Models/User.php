@@ -75,7 +75,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasOne(Sendgrid::class, 'user_id');
     }
-    
+
     public function trips(): HasMany
     {
         return $this->hasMany(Trip::class);
@@ -147,5 +147,15 @@ class User extends Authenticatable implements MustVerifyEmail
     public function emailSequenceEmails(): HasMany
     {
         return $this->hasMany(EmailSequenceEmail::class);
+    }
+
+    public function avatar(): \Illuminate\Database\Eloquent\Relations\MorphOne
+    {
+        return $this->morphOne(Galleryable::class, 'galleryable');
+    }
+
+    public function timezone()
+    {
+        return $this->belongsTo(Timezone::class);
     }
 }

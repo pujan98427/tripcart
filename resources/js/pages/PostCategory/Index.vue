@@ -9,7 +9,7 @@ import Pagination from "@/components/Pagination.vue";
 import SearchField from "@/components/SearchField.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";

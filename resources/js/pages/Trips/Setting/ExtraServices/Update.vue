@@ -13,7 +13,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const toast = createToaster();
 const route = useRoute();

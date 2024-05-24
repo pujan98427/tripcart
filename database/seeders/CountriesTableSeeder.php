@@ -273,7 +273,7 @@ class CountriesTableSeeder extends Seeder
             $country->iso3 = $value['iso3'];
             $country->iso2 = $value['iso2'];
             $country->numeric_code = $value['numeric_code'];
-            $country->phone_code = $value['phonecode'];
+            $country->phone_code = $value['phone_code'];
             $country->capital = $value['capital'];
             $country->currency = $value['currency'];
             $country->currency_name = $value['currency_name'];
