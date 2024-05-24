@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onBeforeMount, watch } from "vue";
 import { useRoute } from "vue-router";
-import {useLayout} from "@/layouts/aside/components/composables/layout.js";
+import { useLayout } from "@/layouts/aside/components/composables/layout.js";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 const route = useRoute();
@@ -85,33 +85,40 @@ const checkActiveRoute = (item) => {
 </script>
 
 <template>
-    <li class="d-menu-list-content relative cursor-pointer font-semibold text-sm text-base-70 hyphen"
-        :class="{'layout-root-menuitem': root,'active-menuitem ': isActiveMenu}">
-        <div v-if="root && item.visible !== false"
-             class="layout-menuitem-root-text"
-             :class="item.label ? 'px-3 py-0 pt-4 text-[#7D89AF] ' : 'hidden'">
+    <li
+        class="d-menu-list-content relative cursor-pointer font-medium text-sm text-base-80 hyphen"
+        :class="{
+            'layout-root-menuitem': root,
+            'active-menuitem ': isActiveMenu,
+        }"
+    >
+        <div
+            v-if="root && item.visible !== false"
+            class="layout-menuitem-root-text inline-flex items-center"
+            :class="item.label ? 'px-3 py-3  text-base-50 ' : 'hidden'"
+        >
             <span class="inline-flex items-center">
                 <template v-if="item.icon">
-                    <item.icon class="text-base-50 group-hover:text-primary-100" />
+                    <item.icon class="" />
                 </template>
                 <span class="layout-menuitem-text ml-3">{{ item.label }}</span>
             </span>
         </div>
         <router-link
-            class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
+            class="flex items-center gap-4 ml-5 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:bg-black/[0.06] group"
             v-if="item.to && !item.items && item.visible !== false"
             @click="itemClick($event, item, index)"
             :class="[
                 item.class,
                 {
-                    'active-route bg-primary-10 text-primary-100':
-                        checkActiveRoute(item),
+                    'active-route bg-black/[0.06] ': checkActiveRoute(item),
                 },
             ]"
             tabindex="0"
-            :to="item.to">
+            :to="item.to"
+        >
             <span class="inline-flex items-center gap-3">
-                <span class="layout-menuitem-text ml-8">{{ item.label }}</span>
+                <span class="layout-menuitem-text ml-2">{{ item.label }}</span>
             </span>
             <span
                 class="d-menu-toggle layout-submenu-toggler absolute right-0 top-1.5 text-base-100 hover:text-inherit"
@@ -119,7 +126,8 @@ const checkActiveRoute = (item) => {
                     item.class,
                     { ' text-primary-100': checkActiveRoute(item) },
                 ]"
-                v-if="item.items">
+                v-if="item.items"
+            >
                 <ChevronDownSvg />
             </span>
         </router-link>
@@ -131,7 +139,8 @@ const checkActiveRoute = (item) => {
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
             v-if="item.items && item.visible !== false"
-            name="layout-submenu">
+            name="layout-submenu"
+        >
             <ul v-show="root ? true : isActiveMenu" class="layout-submenu">
                 <sub-menu-item
                     v-for="(child, i) in item.items"
@@ -139,7 +148,8 @@ const checkActiveRoute = (item) => {
                     :index="i"
                     :item="child"
                     :parentItemKey="itemKey"
-                    :root="false"></sub-menu-item>
+                    :root="false"
+                ></sub-menu-item>
             </ul>
         </transition>
     </li>
@@ -173,8 +183,7 @@ const checkActiveRoute = (item) => {
 .d-menu-list .layout-submenu :has(.router-link-exact-active) {
     display: block !important;
 }
-.layout-submenu.show{
-
+.layout-submenu.show {
     overflow-y: hidden;
     max-height: 1500px !important;
     transition: max-height 200ms ease-in-out;
