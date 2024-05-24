@@ -146,6 +146,13 @@ class BlockSeeder extends Seeder
                                     "value" => null,
                                     "classes"=>'my-2',
                                 ],
+                                'linkedin'=>[
+                                    "type"=>"url",
+                                    "name"=>"linkedin_url",
+                                    "text" => "LinkedIn",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
                                 'youtube'=>[
                                     "type"=>"url",
                                     "name"=>"youtube_url",

@@ -72,6 +72,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('currency', [AgencyController::class, 'saveCurrency']);
   Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
   Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
+  Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
   Route::apiResource('navigations', AgencyNavigationController::class);
   Route::get('trips/all-trips', [TripController::class, 'allTrips']);
   Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
