@@ -112,7 +112,7 @@ watch(
 
 const fetchParentDestinations = () => {
     axios
-        .get("/api/v1/trip/get-parent-destinations")
+        .get("/trip/get-parent-destinations")
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations;
         })
@@ -132,7 +132,7 @@ const createDestination = (): void => {
 
     axios({
         method: "POST",
-        url: "/api/v1/trip/destinations",
+        url: "/trip/destinations",
         data: form,
     })
         .then((response: AxiosResponse) => {
@@ -146,7 +146,7 @@ const createDestination = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -257,7 +257,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

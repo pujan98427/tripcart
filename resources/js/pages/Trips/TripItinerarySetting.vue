@@ -83,7 +83,7 @@ const tempSelectedImages = ref([]);
 
 const fetchTripItineraries = (): void => {
     axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-itineraries`)
+        .get(`/trip/${tripSlug}/get-trip-itineraries`)
         .then((response: AxiosResponse) => {
             const res = response.data.data.trip_itineraries;
             if (res.length === 0) {
@@ -108,7 +108,7 @@ const fetchTripItineraries = (): void => {
 
 const fetchMeals = () => {
     axios
-        .get("/api/v1/trip/get-meal-list")
+        .get("/trip/get-meal-list")
         .then((response: AxiosResponse) => {
             mealList.value = response.data.data.meals;
         })
@@ -195,12 +195,12 @@ const saveChangedData = () => {
 
 const saveItineraries = (showToast = true): void => {
     axios
-        .post(`/api/v1/trip/${tripSlug}/update-itinerary-title`, {
+        .post(`/trip/${tripSlug}/update-itinerary-title`, {
             itinerary_title: generalTrip.value.itinerary_title,
         })
         .then((response: AxiosResponse) => {
             axios
-                .post(`/api/v1/trip/${tripSlug}/itineraries`, {
+                .post(`/trip/${tripSlug}/itineraries`, {
                     itineraries_title: generalTrip.value.itinerary_title,
                     itineraries: itinerariesList.value,
                 })
@@ -336,7 +336,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

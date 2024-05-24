@@ -119,7 +119,7 @@ watch(
 
 const fetchParentDestinations = (): void => {
     axios
-        .get("/api/v1/trip/get-parent-destinations")
+        .get("/trip/get-parent-destinations")
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations.map(
                 (_destination) => _destination.label,
@@ -134,7 +134,7 @@ const fetchParentDestinations = (): void => {
 const fetchSingleDestination = (): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/trip/destinations/${routeSlug.value}`)
+        .get(`/trip/destinations/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             loaded.value = true;
             formData.value = response.data.data.destination;
@@ -173,7 +173,7 @@ const updateDestination = (): void => {
 
     axios({
         method: "POST",
-        url: `/api/v1/trip/destinations/${routeSlug.value}`,
+        url: `/trip/destinations/${routeSlug.value}`,
         data: form,
     })
         .then((response: AxiosResponse) => {
@@ -187,7 +187,7 @@ const updateDestination = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -203,7 +203,7 @@ const originalImageId = ref(null);
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/trip/delete-destination-image`, {
+            .post(`/trip/delete-destination-image`, {
                 image_id: id,
                 slug: routeSlug.value,
             })
@@ -345,7 +345,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

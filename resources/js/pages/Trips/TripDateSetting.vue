@@ -162,7 +162,7 @@ function saveDate(showToast = true): void {
     }
 
     axios
-        .post(`/api/v1/trip/${useTrip.getOldSlug}/dates`, {
+        .post(`/trip/${useTrip.getOldSlug}/dates`, {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: dates.value,
@@ -195,7 +195,7 @@ function formatSelectedDate(
 
 const getCurrencies = () => {
     axios
-        .get("/api/v1/currencies")
+        .get("/currencies")
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -273,7 +273,7 @@ function warningIfRepeatDateExceeds(
 
 function fetchDates(): void {
     axios
-        .get(`/api/v1/trip/${useTrip.getOldSlug}/dates`)
+        .get(`/trip/${useTrip.getOldSlug}/dates`)
         .then((response: AxiosResponse) => {
             dates.value = response.data.data;
         })
@@ -298,7 +298,7 @@ onMounted(() => {
 
 function fetchPriceCategory(): void {
     axios
-        .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
+        .get(`/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             useTrip.pricing = response.data.data;
         })
@@ -315,7 +315,7 @@ function removeDateFromList(index: string | number) {
 
     if (date.hasOwnProperty("slug") && date.slug.trim() !== "") {
         axios
-            .delete(`/api/v1/trip/${useTrip.getOldSlug}/dates/${date.slug}`)
+            .delete(`/trip/${useTrip.getOldSlug}/dates/${date.slug}`)
             .then(() => {
                 toast.success("Date deleted successfully");
             })

@@ -28,7 +28,7 @@ onMounted(() => {
 
 const getNavigations = () => {
     axios
-        .get("/api/v1/navigations/lists")
+        .get("/navigations/lists")
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
         })
@@ -39,7 +39,7 @@ const getNavigations = () => {
 
 const getNavigationLists = () => {
     axios
-        .get("/api/v1/navigations")
+        .get("/navigations")
         .then((response: AxiosResponse) => {
             navigationLists.value = response.data.data;
         })
@@ -74,7 +74,7 @@ const getNavigationLists = () => {
                             <p>email@domain.com</p>
                         </div>
                     </div>
-                    
+
                     <div class="">
                         <h1 class="text-5xl">
                             <a class="inline-block" href="#">
@@ -88,7 +88,7 @@ const getNavigationLists = () => {
                             </a>
                         </h1>
                     </div>
-                  
+
                     <div class="flex items-center gap-8">
                         <div class="flex items-center gap-8 text-lg">
                             <a
@@ -135,7 +135,7 @@ const getNavigationLists = () => {
                     aria-label="Global"
                     class="flex items-center justify-center "
                 >
-                 
+
                     <div class="flex lg:hidden">
                         <button
                             class="-m-2.5 inline-flex items-center justify-center rounded-lg p-2.5 text-base-100"
@@ -243,7 +243,7 @@ const getNavigationLists = () => {
                                 </li>
                             </ul>
                         </div>
-                       
+
                     </div>
                 </nav>
             </div>

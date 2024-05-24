@@ -41,7 +41,7 @@ const props = defineProps({
 
 function savedAsPublished(): void {
     axios
-        .post(`/api/v1/trip/${useTrip.getOldSlug}/publish`)
+        .post(`/trip/${useTrip.getOldSlug}/publish`)
         .then((response: AxiosResponse) => {
             useTrip.generalTrip.is_active = 1;
             toast.success("Tour published successfully");
@@ -54,7 +54,7 @@ function savedAsPublished(): void {
 
 function savedAsDraft(): void {
     axios
-        .post(`/api/v1/trip/${useTrip.getOldSlug}/draft`)
+        .post(`/trip/${useTrip.getOldSlug}/draft`)
         .then((response: AxiosResponse) => {
             useTrip.generalTrip.is_active = 0;
             toast.success("Tour saved as draft");

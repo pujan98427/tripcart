@@ -40,7 +40,7 @@ const emptyMessage = ref({
 const fetchTripList = (): void => {
     loading.value = true;
     axios
-        .get("/api/v1/trips", { params: filters.value })
+        .get("/trips", { params: filters.value })
         .then((response: AxiosResponse) => {
             if (
                 filters.value.page != 1 &&
@@ -113,7 +113,7 @@ function paginationData(pagination_param, page_no) {
 
 const deleteTrip = (tripSlug): void => {
     axios
-        .post(`/api/v1/trips/${tripSlug}/force-delete`)
+        .post(`/trips/${tripSlug}/force-delete`)
         .then((response: AxiosResponse) => {
             fetchTripList();
             toast.success("Deleted Successfully !");
@@ -125,7 +125,7 @@ const deleteTrip = (tripSlug): void => {
 
 const cloneTrip = (tripSlug) => {
     axios
-        .post(`/api/v1/trips/${tripSlug}/clone`)
+        .post(`/trips/${tripSlug}/clone`)
         .then((response: AxiosResponse) => {
             fetchTripList();
             toast.success("Cloned Successfully !");
@@ -168,7 +168,7 @@ const cancelDelete = (): void => {
 
 const deleteSelected = () => {
     axios
-        .post("/api/v1/trips/delete-selected-trips", {
+        .post("/trips/delete-selected-trips", {
             trip_slugs: checkedTrips.value,
         })
         .then(() => {

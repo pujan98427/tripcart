@@ -24,7 +24,7 @@ onMounted(() => {
 
 const getSavedCurrency = () => {
     axios
-        .get('/api/v1/saved-currency')
+        .get('/saved-currency')
         .then((response: AxiosResponse) => {
             savedCurrency.value = response.data.data.currency;
             if(savedCurrency.value != null){
@@ -40,7 +40,7 @@ const getSavedCurrency = () => {
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get('/currencies')
         .then((response: AxiosResponse) => {
             currencies.value = response.data;
             getSavedCurrency();
@@ -51,7 +51,7 @@ const getCurrencies = () => {
 
 const saveCurrency = () => {
     axios
-        .post('/api/v1/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
+        .post('/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
         .then((response: AxiosResponse) => {
             authStore.user.currency = savedCurrency.value.symbol;
             toast.success(response.data.message);

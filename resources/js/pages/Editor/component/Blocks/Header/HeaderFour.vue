@@ -41,7 +41,7 @@ onMounted(() => {
 
 const getNavigations = () => {
     axios
-        .get("/api/v1/navigations/lists")
+        .get("/navigations/lists")
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
         })
@@ -52,7 +52,7 @@ const getNavigations = () => {
 
 const getNavigationLists = () => {
     axios
-        .get("/api/v1/navigations")
+        .get("/navigations")
         .then((response: AxiosResponse) => {
             navigationLists.value = response.data.data;
         })
@@ -63,8 +63,8 @@ const getNavigationLists = () => {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }} { 
-            --bottomBackgroundColor:{{ styles.bottomBackgroundColor}}; 
+        #userBlockLayout-{{ index }} {
+            --bottomBackgroundColor:{{ styles.bottomBackgroundColor}};
             --navigationTextColor: {{ styles.navigationTextColor }};
             --topHeaderTextColor: {{ styles.topTextColor }};
             --topHeaderIconColor: {{ styles.topIconColor }}; }
@@ -92,7 +92,7 @@ const getNavigationLists = () => {
                         <div
                             class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                         >
-                            
+
                         <div
                             class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
                         >
@@ -150,7 +150,7 @@ const getNavigationLists = () => {
                     aria-label="Global"
                     class="flex items-center justify-between "
                 >
-            
+
                     <div class="flex lg:hidden">
                         <button
                             class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"

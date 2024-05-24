@@ -112,7 +112,7 @@ For getting the list of all currencies
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get('/currencies')
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -134,7 +134,7 @@ const getCurrencies = () => {
 
 const fetchTripExtraService = () => {
     axios
-        .get(`/api/v1/trip-extra-service/${routeSlug.value}`)
+        .get(`/trip-extra-service/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             selectExtraServices.value = response.data.data.extraServices.map(
                 (data) => ({ label: data.title, slug: data.slug }),
@@ -150,7 +150,7 @@ const fetchTripExtraService = () => {
 
 const fetchExtraService = () => {
     axios
-        .get('/api/v1/extra-services-parent')
+        .get('/extra-services-parent')
         .then((response: AxiosResponse) => {
             extraService.value = response.data.data.extraServices.map(
                 (data) => ({ label: data.title, slug: data.slug }),
@@ -162,7 +162,7 @@ const fetchExtraService = () => {
 
 const fetchExtraServiceWithItems = (value) => {
     axios
-        .get(`/api/v1/extra-services-with-items/${value}`)
+        .get(`/extra-services-with-items/${value}`)
         .then((response: AxiosResponse) => {
             extraServiceWithItems.value = response.data.data;
             if (extraServiceWithItems.value.extraServices.length > 0) {
@@ -216,7 +216,7 @@ const createExtraService = () => {
     extraServiceItemValidationErrors.value = [];
 
     axios
-        .post('/api/v1/extra-services', {
+        .post('/extra-services', {
             title: formExtraServiceTitle.value.title,
             serviceItems: formData.value,
         })
@@ -272,7 +272,7 @@ const deleteServiceItem = (index) => {
 
 const fetchSingleExtraService = (slug) => {
     axios
-        .get(`/api/v1/single-extra-service/${slug}`)
+        .get(`/single-extra-service/${slug}`)
         .then((response: AxiosResponse) => {
             singleExtraService.value = response.data;
         })
@@ -309,7 +309,7 @@ const updateExtraService = () => {
     }
 
     axios
-        .put(`/api/v1/extra-services/${singleExtraService.value.slug}`, {
+        .put(`/extra-services/${singleExtraService.value.slug}`, {
             title: singleExtraService.value.title,
             serviceItems: singleExtraService.value.extra_service_items,
         })
@@ -345,7 +345,7 @@ const createTripExtraService = (showToast = true) => {
     if (selectExtraServices.value.length) {
         axios
             .post(
-                `/api/v1/trip-extra-service/${
+                `/trip-extra-service/${
                     useTrip.getOldSlug
                 }/${selectExtraServices.value.map((data) => data.slug)}`,
             )
@@ -361,7 +361,7 @@ const createTripExtraService = (showToast = true) => {
     }else{
         axios
             .post(
-                `/api/v1/clear-trip-extra-service/${
+                `/clear-trip-extra-service/${
                     useTrip.getOldSlug
                 }`,
             )

@@ -23,7 +23,7 @@ onMounted(() => {
 
 const getNavigations = (() => {
     axios
-        .get('/api/v1/navigations/lists')
+        .get('/navigations/lists')
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
         })
@@ -34,7 +34,7 @@ const getNavigations = (() => {
 
 const getNavigationLists = (() => {
     axios
-        .get('/api/v1/navigations')
+        .get('/navigations')
         .then((response: AxiosResponse) => {
             navigationLists.value = response.data.data;
         })

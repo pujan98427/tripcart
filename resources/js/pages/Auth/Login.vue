@@ -97,7 +97,7 @@ const authLogin = (provider) => {
         .get("/sanctum/csrf-cookie")
         .then((response) => {
             axios
-                .get(`/api/v1/oauth/${provider}`)
+                .get(`/oauth/${provider}`)
                 .then((response) => {
                     // @ts-expect-error
                     popupWindow.location.href = response.data.url;

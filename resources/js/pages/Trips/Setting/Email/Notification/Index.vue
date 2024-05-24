@@ -75,7 +75,7 @@ const notificationErrors = ref<Array<NotificationError>>([]);
 
 const getNotifications = ()=>{
     isLoading.value = true;
-    axios.get('/api/v1/email/notifications')
+    axios.get('/email/notifications')
     .then((response: AxiosResponse) => {
         notifications.value = response.data.data;
         notification.value = notifications.value.admin_email_notifications[0];
@@ -137,7 +137,7 @@ const addNotification = ()=>{
 };
 const saveNotification = ()=>{
     notificationErrors.value = [];
-    axios.post('/api/v1/email/notifications', notification.value)
+    axios.post('/email/notifications', notification.value)
     .then((response: AxiosResponse) => {
         notification.value = response.data.data;
         if (notificationType.value === "admin") {
@@ -153,7 +153,7 @@ const saveNotification = ()=>{
 };
 
 const sendTestEmail = ()=>{
-    axios.post(`/api/v1/email/notifications/${notification.value.id}/send-test-email`)
+    axios.post(`/email/notifications/${notification.value.id}/send-test-email`)
     .then((response: AxiosResponse) => {
         toast.success("Test email sent successfully");
     }).catch((error: AxiosError) => {
@@ -162,7 +162,7 @@ const sendTestEmail = ()=>{
 };
 
 const deleteEmail = ()=>{
-    axios.delete(`/api/v1/email/notifications/${notification.value.id}`)
+    axios.delete(`/email/notifications/${notification.value.id}`)
     .then((response: AxiosResponse) => {
         if (notificationType.value === "admin") {
             notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1);
@@ -194,7 +194,7 @@ const deleteEmail = ()=>{
         </div>
         <div class="flex-1 space-y-6 pb-24" v-if="notification">
             <div class="flex items-center justify-between">
-                
+
 
                 <div class="flex items-center gap-4">
                     <div class="basis-[200px]">
@@ -257,7 +257,7 @@ const deleteEmail = ()=>{
 
                             </div>
 
-                            
+
                         </DropdownCard>
                     </transition>
                 </span>
@@ -455,7 +455,7 @@ const deleteEmail = ()=>{
                         </select>
                     </div>
                 </div>
-                
+
                 <div class="mt-4">
                     <QuillEditor
                         id="editorquill"

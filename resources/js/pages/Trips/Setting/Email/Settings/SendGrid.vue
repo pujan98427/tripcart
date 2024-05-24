@@ -34,7 +34,7 @@ onMounted(() => {
 
 const fetchIntegrationData = () => {
     axios
-    .get('/api/v1/email-settings/sendgrid')
+    .get('/email-settings/sendgrid')
     .then((response: AxiosResponse) => {
         sendgrid.value = response.data.data.integration;
     })
@@ -90,4 +90,3 @@ const fetchIntegrationData = () => {
 </template>
 
 <style scoped></style>
- 

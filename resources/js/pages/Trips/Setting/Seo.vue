@@ -87,7 +87,7 @@ const validationErrors = ref<validationErrorInterface>({
 const fetchSeo = (): void => {
     isSeoDataFetched.value = false;
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
             isSeoDataFetched.value = true;
@@ -102,7 +102,7 @@ onMounted(fetchSeo);
 
 const updateSeo = (): void => {
     axios
-        .put("/api/v1/seo", seoData.value)
+        .put("/seo", seoData.value)
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
         })

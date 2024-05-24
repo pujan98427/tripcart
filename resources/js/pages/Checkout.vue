@@ -61,7 +61,7 @@ function showSuccessfulInfo() {
 
 const fetchPaymentGateways = (): void => {
     axios
-        .get('/api/v1/user-payment-gateways')
+        .get('/user-payment-gateways')
         .then((response: AxiosResponse) => {
             paymentGateways.value = response.data.data;
         })
@@ -79,7 +79,7 @@ const confirmBooking = (): void => {
         formData.value['paymentType'] = paymentType.value;
         formData.value['amount'] = amount.value;
         axios
-            .post('/api/v1/payments/book', { ...formData.value })
+            .post('/payments/book', { ...formData.value })
             .then((response: AxiosResponse) => {
                 redirectLink.value = response.data.data.link;
 

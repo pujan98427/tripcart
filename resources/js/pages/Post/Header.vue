@@ -55,7 +55,7 @@ const confirmDelete = (): void => {
 
 const deletePost = (slug: string): void => {
     axios
-        .delete(`/api/v1/posts/${slug}`)
+        .delete(`/posts/${slug}`)
         .then((response: AxiosResponse) => {
             // fetchPosts();
             router.push({ name: "post" });
@@ -118,7 +118,7 @@ const authors = ref();
 
 const fetchParentData = () => {
     axios
-        .post("/api/v1/post/get-parent-data")
+        .post("/post/get-parent-data")
         .then((response: AxiosResponse) => {
             postCategories.value = response.data.data.postCategories;
             authors.value = response.data.data.authors;

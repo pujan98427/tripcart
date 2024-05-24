@@ -75,7 +75,7 @@ const {
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get('/currencies')
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -109,7 +109,7 @@ function populatePriceAndDiscount(): void {
 
 function fetchPriceCategory(): void {
     axios
-        .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
+        .get(`/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
 

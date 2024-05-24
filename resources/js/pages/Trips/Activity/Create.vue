@@ -131,7 +131,7 @@ watch(
 const fetchActivity = (slug: string): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/trip/activities/${slug}`)
+        .get(`/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.activity;
             loaded.value = true;
@@ -154,7 +154,7 @@ const createActivity = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     axios
-        .post("/api/v1/trip/activities", { ...formData.value })
+        .post("/trip/activities", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
         })
@@ -176,7 +176,7 @@ const updateActivity = (): void => {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
     axios
-        .put(`/api/v1/trip/activities/${slug.value}`, { ...formData.value })
+        .put(`/trip/activities/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
         })
@@ -188,7 +188,7 @@ const updateActivity = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -221,7 +221,7 @@ const removeUploadedImageActivity = (index): void => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/trip/delete-activity-image`, {
+            .post(`/trip/delete-activity-image`, {
                 image_id: id,
                 slug: slug.value,
             })
@@ -359,7 +359,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

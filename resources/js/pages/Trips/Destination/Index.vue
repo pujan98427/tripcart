@@ -41,7 +41,7 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchDestinations = (): void => {
     axios
-        .get("/api/v1/trip/destinations", { params: filters.value })
+        .get("/trip/destinations", { params: filters.value })
         .then((response: AxiosResponse) => {
             if (response.data.data.length < 1 && filters.value.page > 1) {
                 filters.value.page = filters.value.page - 1;
@@ -61,7 +61,7 @@ const fetchDestinations = (): void => {
 
 const deleteDestination = (slug: string): void => {
     axios
-        .delete(`/api/v1/trip/destinations/${slug}`)
+        .delete(`/trip/destinations/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
             fetchDestinations();
@@ -89,7 +89,7 @@ const confirmDelete = (): void => {
 
 const deleteSelected = (): void => {
     axios
-        .post("/api/v1/trip/delete-selected-destinations", {
+        .post("/trip/delete-selected-destinations", {
             destination_slugs: checkedDestination.value,
         })
         .then(() => {

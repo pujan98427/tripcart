@@ -174,7 +174,7 @@ const tempSelectedImages = ref([]);
 
 const fetchTripData = () => {
     axios
-        .get(`/api/v1/trips/${generalTrip.value.slug}`)
+        .get(`/trips/${generalTrip.value.slug}`)
         .then((response: AxiosResponse) => {
             showDescription.value = true;
             generalTrip.value = response.data.data.trip;
@@ -195,7 +195,7 @@ watchEffect(() => {
 
 const getDurations = () => {
     axios
-        .get("/api/v1/get-durations")
+        .get("/get-durations")
         .then((response: AxiosResponse) => {
             duration.value = response.data.data.durations;
         })
@@ -206,7 +206,7 @@ const getDurations = () => {
 
 const getActivities = () => {
     axios
-        .get("/api/v1/get-trip-activities")
+        .get("/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
         })
@@ -217,7 +217,7 @@ const getActivities = () => {
 
 const getDifficultyLevels = () => {
     axios
-        .get("/api/v1/get-difficulty-level")
+        .get("/get-difficulty-level")
         .then((response: AxiosResponse) => {
             difficultyLevelsData.value = response.data.data.difficulties;
         })
@@ -231,7 +231,7 @@ const saveDifficulty = (difficulty) => {
 };
 const getParentAndChildDestinations = (): void => {
     axios
-        .get("/api/v1/trip/get-parent-and-child-destinations")
+        .get("/trip/get-parent-and-child-destinations")
         .then((response) => {
             savedDestinations.value = response.data;
         })
@@ -242,7 +242,7 @@ const getParentAndChildDestinations = (): void => {
 
 function createInitialTrip(): void {
     axios
-        .get("/api/v1/trip/default")
+        .get("/trip/default")
         .then((response: AxiosResponse) => {
             // @ts-expect-error
             showDescription.value = true;
@@ -255,7 +255,7 @@ function createInitialTrip(): void {
 
 const checkIfTripExists = (slug) => {
     axios
-        .get(`/api/v1/trip/check-if-trip-exists/${slug ?? ""}`)
+        .get(`/trip/check-if-trip-exists/${slug ?? ""}`)
         .then((response: AxiosResponse) => {
             if (response.status === 200) {
                 router.push({
@@ -326,7 +326,7 @@ const updateTrip = (showToast = true): void => {
 
     axios({
         method: "POST",
-        url: `/api/v1/trips/${tripStore.getOldSlug}`,
+        url: `/trips/${tripStore.getOldSlug}`,
         data: form,
     })
         .then((response: AxiosResponse) => {
@@ -439,7 +439,7 @@ const updateSelectedImages = (image, socialType = null): void => {
 
 const fetchParentDestinations = () => {
     axios
-        .get("/api/v1/trip/get-parent-destinations")
+        .get("/trip/get-parent-destinations")
         .then((response: AxiosResponse) => {
             parentDestinations.value = response.data.data.destinations;
         })
@@ -456,7 +456,7 @@ const removeImage = (index) => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -470,7 +470,7 @@ const createDestination = (): void => {
 
     axios({
         method: "POST",
-        url: "/api/v1/trip/destinations",
+        url: "/trip/destinations",
         data: form,
         headers: { "Content-Type": "multipart/form-data" },
     })
@@ -497,7 +497,7 @@ const createActivity = (): void => {
 
     axios({
         method: "POST",
-        url: "/api/v1/trip/activities",
+        url: "/trip/activities",
         data: form,
         headers: { "Content-Type": "multipart/form-data" },
     })
@@ -633,7 +633,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

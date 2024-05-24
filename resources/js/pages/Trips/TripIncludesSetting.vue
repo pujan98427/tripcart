@@ -49,7 +49,7 @@ const createIncludeExcludes = (showToast = true): void => {
   }*/
 
     axios
-        .post(`/api/v1/trip/${tripSlug}/includes-excludes`, {
+        .post(`/trip/${tripSlug}/includes-excludes`, {
             includes_title: includesExcludes.value.includes_title,
             includes_list: includesExcludes.value.includes_list,
             excludes_title: includesExcludes.value.excludes_title,
@@ -69,7 +69,7 @@ const createIncludeExcludes = (showToast = true): void => {
 
 const getIncludesExcludes = (): void => {
     axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`)
+        .get(`/trip/${tripSlug}/get-trip-include-exclude`)
         .then((response: AxiosResponse) => {
             showdescription.value = true;
             const res = response.data.data.includes_excludes;

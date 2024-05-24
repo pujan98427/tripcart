@@ -64,7 +64,7 @@ function sortCategories(__categories: Array<CategoryInterface>): void {
  */
 function fetchPriceCategories(): void {
     axios
-        .get("/api/v1/travel/price-categories")
+        .get("/travel/price-categories")
         .then((response: AxiosResponse) => {
             sortCategories(response.data.data);
             isLoading.value = false;
@@ -110,7 +110,7 @@ function removeNewCategory(): void {
 
 function saveNewCategory(): void {
     axios
-        .post("/api/v1/travel/price-categories", newCategory.value)
+        .post("/travel/price-categories", newCategory.value)
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             newCategory.value.name = false;
@@ -127,7 +127,7 @@ function saveNewCategory(): void {
 
 function updateCategory(slug: string, condition: string = "status"): void {
     axios
-        .put(`/api/v1/travel/price-categories/${slug}?change=${condition}`)
+        .put(`/travel/price-categories/${slug}?change=${condition}`)
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             fetchPriceCategories();
@@ -142,7 +142,7 @@ function updateCategory(slug: string, condition: string = "status"): void {
 
 function deleteCategory(slug: string): void {
     axios
-        .delete(`/api/v1/travel/price-categories/${slug}`)
+        .delete(`/travel/price-categories/${slug}`)
         .then((response: AxiosResponse) => {
             fetchPriceCategories();
             toast.success("Deleted successfully");

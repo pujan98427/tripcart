@@ -34,7 +34,7 @@ onMounted(() => {
 });
 const updateStatus = (slug) => {
     axios
-        .post(`/api/v1/extra-services/${slug}/update-status`)
+        .post(`/extra-services/${slug}/update-status`)
         .then((response) => {
             toast.success("Status updated");
         })
@@ -44,7 +44,7 @@ const updateStatus = (slug) => {
 };
 const fetchExtraServices = () => {
     axios
-        .get("/api/v1/extra-services")
+        .get("/extra-services")
         .then((response) => {
             extraService.value = response.data.data;
         })
@@ -56,7 +56,7 @@ const fetchExtraServices = () => {
 
 const deleteExtraService = () => {
     axios
-        .delete(`/api/v1/extra-service/${serviceSlug.value}`)
+        .delete(`/extra-service/${serviceSlug.value}`)
         .then((response) => {
             extraService.value.splice(serviceIndex.value, 1);
             showModal.value = false;

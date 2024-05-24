@@ -88,7 +88,7 @@ const createMapSetting = (showToast = true): void => {
 
     axios({
         method: "POST",
-        url: `/api/v1/trip/${tripSlug}/update-trip-map`,
+        url: `/trip/${tripSlug}/update-trip-map`,
         data: form,
         headers: { "Content-Type": "multipart/form-data" },
     })
@@ -106,7 +106,7 @@ const createMapSetting = (showToast = true): void => {
 
 const fetchTripMap = (): void => {
     axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-map`)
+        .get(`/trip/${tripSlug}/get-trip-map`)
         .then((response: AxiosResponse) => {
             const res = response.data.data.map;
             if (res !== null) {
@@ -161,7 +161,7 @@ const uploadInGalleryMap = (): void => {
 const removeImageFromGallery = (id) => {
     if (map.value.originalImageId && map.value.originalImageId == id) {
         axios
-            .post(`/api/v1/trip/${tripSlug}/delete-map-image`, {
+            .post(`/trip/${tripSlug}/delete-map-image`, {
                 image_id: id,
                 map_id: map.value.id,
             })
@@ -253,7 +253,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

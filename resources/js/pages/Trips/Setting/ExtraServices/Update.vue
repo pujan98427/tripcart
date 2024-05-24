@@ -50,7 +50,7 @@ const addExtraService = (): void => {
 
 const getCurrencies = () => {
     axios
-        .get("/api/v1/currencies")
+        .get("/currencies")
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -68,7 +68,7 @@ const getCurrencies = () => {
 
 const fetchSingleExtraService = () => {
     axios
-        .get(`/api/v1/single-extra-service/${routeSlug.value}`)
+        .get(`/single-extra-service/${routeSlug.value}`)
         .then((response) => {
             extraService.value = response.data;
         })
@@ -79,7 +79,7 @@ const updateExtraServiceItem = () => {
     extraServiceItemValidationErrors.value = [];
 
     axios
-        .put(`/api/v1/extra-services/${extraService.value.slug}`, {
+        .put(`/extra-services/${extraService.value.slug}`, {
             title: extraService.value.title,
             serviceItems: extraService.value.extra_service_items,
         })
@@ -95,7 +95,7 @@ const updateExtraServiceItem = () => {
 const deleteServiceItem = (index, slug = null) => {
     if (slug) {
         axios
-            .delete(`/api/v1/extra-services-item/${slug}`)
+            .delete(`/extra-services-item/${slug}`)
             .then((response: AxiosResponse) => {
                 extraService.value.extra_service_items.splice(index, 1);
                 toast.success("Deleted Successfully");

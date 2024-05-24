@@ -40,7 +40,7 @@ const updateOtherInfo = (showToast = true) => {
     form.append('other_info', JSON.stringify(generalTrip.value.other_info));
     axios({
         method: 'POST',
-        url: `/api/v1/trips/${tripStore.getOldSlug}/store_other_info`,
+        url: `/trips/${tripStore.getOldSlug}/store_other_info`,
         data: form,
     })
         .then((response: AxiosResponse) => {

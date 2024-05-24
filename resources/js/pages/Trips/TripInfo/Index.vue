@@ -40,7 +40,7 @@ onMounted(() => {
 
 const fetchTripInfos = (): void => {
     axios
-        .get("/api/v1/trip/trip-infos")
+        .get("/trip/trip-infos")
         .then((response: AxiosResponse) => {
             tripinfos.value = response.data.data;
         })
@@ -55,7 +55,7 @@ const fetchTripInfos = (): void => {
 const deleteTripInfo = (slug: string, index?: number): void => {
     if (slug) {
         axios
-            .delete(`/api/v1/trip/trip-infos/${slug}`)
+            .delete(`/trip/trip-infos/${slug}`)
             .then((response: AxiosResponse) => {
                 toast.success("Deleted successfully");
                 fetchTripInfos();
@@ -70,7 +70,7 @@ const deleteTripInfo = (slug: string, index?: number): void => {
 const saveInfo = (): void => {
     infoError.value = [];
     axios
-        .post(`/api/v1/trip/trip-infos`, { infos: tripinfos.value })
+        .post(`/trip/trip-infos`, { infos: tripinfos.value })
         .then((response: AxiosResponse) => {
             toast.success("Saved successfully");
             fetchTripInfos();

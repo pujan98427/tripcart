@@ -41,7 +41,7 @@ onMounted(() => {
 
 const getNavigations = () => {
     axios
-        .get("/api/v1/navigations/lists")
+        .get("/navigations/lists")
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
         })
@@ -52,7 +52,7 @@ const getNavigations = () => {
 
 const getNavigationLists = () => {
     axios
-        .get("/api/v1/navigations")
+        .get("/navigations")
         .then((response: AxiosResponse) => {
             navigationLists.value = response.data.data;
         })
@@ -63,10 +63,10 @@ const getNavigationLists = () => {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }} { 
-            --bottomBackgroundColor:{{ styles.bottomBackgroundColor}}; 
+        #userBlockLayout-{{ index }} {
+            --bottomBackgroundColor:{{ styles.bottomBackgroundColor}};
             --navigationTextColor: {{ styles.navigationTextColor }};
-            --topHeaderIconColor: {{ styles.topIconColor }}; 
+            --topHeaderIconColor: {{ styles.topIconColor }};
             --topHeaderTextColor: {{ styles.topTextColor }}; }
     </component>
     <header class="relative">
