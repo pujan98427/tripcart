@@ -360,7 +360,7 @@ const dropImagesGallery = ($event)=>{
                         </div>
 
                         <div class="flex-1">
-                            <div class="flex-1">
+                           <div class="flex-1">
                                 <!-- field  -->
                                 <div class="">
                                     <div
@@ -374,6 +374,7 @@ const dropImagesGallery = ($event)=>{
                                         <div
                                             class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                             @click="toggleImageModalMap"
+                                            v-if="!map.selectedImage"
                                         >
                                             <span
                                                 class="inline-block text-center text-primary-100"
@@ -393,23 +394,44 @@ const dropImagesGallery = ($event)=>{
                             <div class="mt-4">
                                 <div
                                     v-if="map.selectedImage"
-                                    class="w-[82px] h-[58px] group mx-auto relative"
+                                    class="w-full h-[200px] group mx-auto relative"
                                 >
-                                    <img
-                                        class="rounded-lg w-full h-full object-cover"
-                                        :src="map.selectedImage.path"
-                                    />
-                                    <button
-                                        type="button"
-                                        @click="
-                                            removeImageFromGallery(
-                                                map.selectedImage.id,
-                                            )
-                                        "
-                                        class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                    >
-                                        <DeleteSvg />
-                                    </button>
+                                    <div class="">
+                                        <div class="mt-2">
+                                            <div
+                                                v-if="map.selectedImage"
+                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                            >
+                                                <img
+                                                    :src="map.selectedImage.path"
+                                                    class="rounded-lg w-full h-full object-cover"
+                                                />
+                                            </div>
+                                            <div
+                                                class="mt-4 flex items-center justify-center gap-4"
+                                                v-if="map.selectedImage"
+                                            >
+                                                <Button
+                                                    class="py-[7px] px-6"
+                                                    @click="toggleImageModalMap"
+                                                >
+                                                    Replace
+                                                </Button>
+
+                                                <button
+                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                    type="button"
+                                                    @click="
+                                                        removeImageFromGallery(
+                                                            map.selectedImage.id,
+                                                        )
+                                                    "
+                                                >
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

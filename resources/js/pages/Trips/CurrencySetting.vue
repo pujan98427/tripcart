@@ -6,7 +6,7 @@ import Layout from "@/layouts/Layout.vue";
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import VSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 import { createToaster } from '@/toast';

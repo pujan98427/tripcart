@@ -61,7 +61,7 @@ export default function useGalleryFunctions() {
 
             axios({
                 method: "POST",
-                url: "/api/v1/gallery/upload-image",
+                url: "/gallery/upload-image",
                 data: imageFormData,
                 headers: { "Content-Type": "multipart/form-data" },
             })

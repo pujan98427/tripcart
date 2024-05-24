@@ -11,9 +11,8 @@ import Button from "@/components/Button.vue";
 import TheNestedDraggable from "./component/TheNestedDraggable.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Subdued from "@/components/Subdued.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
-import { useRouter } from "vue-router";
+import { getNavigationList, saveMenu } from "@/services/navigation";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
@@ -22,14 +21,13 @@ const asyncOffcanvas = defineAsyncComponent(
 const availableMenuItem = ref<Array<MenuItemType>>([]);
 const toast = createToaster();
 
-function fetchAvailableMenuItems(): void {
-    axios.get("/api/v1/navigations/lists")
-        .then((response: AxiosResponse) => {
-            availableMenuItem.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch items please save your seo first.");
-        });
+async function fetchAvailableMenuItems() {
+    try{
+        const response = await getNavigationList();
+        availableMenuItem.value = response.data;
+    }catch (e){
+        toast.error("Unable to fetch items please save your seo first.");
+    }
 }
 
 onMounted(fetchAvailableMenuItems);
@@ -69,8 +67,8 @@ const computedMenuTitle = computed<string>(() => {
 });
 
 /**
-  * Adding new menu item
-  */
+ * Adding new menu item
+ */
 
 const newMenu = ref<MenuItemType>({
     name: "",
@@ -99,25 +97,25 @@ function saveNewMenu(): void {
         if (updateItemIndex.value.length === 2) {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].name = newMenu.value.name;
+                ].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].link = newMenu.value.link;
+                ].link = newMenu.value.link;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].gid = newMenu.value.gid;
+                ].gid = newMenu.value.gid;
         }
 
         if (updateItemIndex.value.length === 3) {
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].name = newMenu.value.name;
+                ].links[updateItemIndex.value[2]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].link = newMenu.value.link;
+                ].links[updateItemIndex.value[2]].link = newMenu.value.link;
             menuItems.value[updateItemIndex.value[0]].links[
                 updateItemIndex.value[1]
-            ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
+                ].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
 
@@ -158,22 +156,17 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
 
 const menuError = ref({});
 
-function storeMenu(): void {
-    axios
-        .post("/api/v1/navigations", {
+async function storeMenu(): void {
+    try{
+        const formData = {
             name: menuTitle.value,
             items: menuItems.value,
-        })
-        .then((response: AxiosResponse) => {
-            toast.success("Menu saved successfully");
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                menuError.value = error.response.data.errors;
-            }
-            toast.error("Unable to store menu.");
-        });
+        };
+        const response = await saveMenu(formData);
+        toast.success("Menu saved successfully");
+    }catch (e){
+        toast.error("Unable to fetch items please save your seo first.");
+    }
 }
 
 function errorMessage(
@@ -215,7 +208,7 @@ function errorMessage(
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                    >Title</label
+                                >Title</label
                                 >
                             </div>
                             <div class="flex-1">
@@ -263,7 +256,7 @@ function errorMessage(
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
                     <Button class="px-6 py-2" @button-clicked="storeMenu"
-                        >Save</Button
+                    >Save</Button
                     >
                 </div>
                 <!-- translate-x-full -->

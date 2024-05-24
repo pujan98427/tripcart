@@ -2,12 +2,15 @@ import { computed, ref } from "vue";
 
 import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
-
+import { fetchUserData } from "@/services/account/index.ts";
+import { Profile } from "@/services/account/types.ts";
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
-    const user = ref({
+    const user = ref<Profile>({
         name: "",
+        first_name: "",
+        last_name: "",
         email: "",
         email_verified: false,
         avatar: "",
@@ -40,44 +43,36 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         return user.value.avatar;
     });
 
-    const fetchUser = () => {
+    const fetchUser = async () => {
         fetched.value = true;
-        // eslint-disable-next-line no-undef
-        axios
-            .get("/api/v1/user")
-            .then((res) => {
-                const deciphered = decipher(
-                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                    res.data.data.signature,
-                );
-                if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                    user.value = res.data.data;
-                    authenticated.value = true;
-                }
-            })
-            .catch(() => {});
+        const response = await fetchUserData();
+        const deciphered = decipher(
+            import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+            response.data.data.signature,
+        );
+        if (["travel_admin", "travel_agent"].includes(deciphered)) {
+            user.value = response.data.data;
+            authenticated.value = true;
+        }
     };
 
-    const getUser = () => {
+    const getUser =  () => {
         return new Promise((resolve, reject) => {
-            // eslint-disable-next-line no-undef
-            axios
-                .get("/api/v1/user")
-                .then((response) => {
-                    const deciphered = decipher(
-                        import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                        response.data.data.signature,
-                    );
-                    if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                        user.value = response.data.data;
-                        authenticated.value = true;
-                        fetched.value = true;
-                    }
-                    resolve(user);
-                })
-                .catch((error) => {
-                    reject(error);
-                });
+            const response = fetchUserData();
+            try{
+                const deciphered = decipher(
+                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                    response.data.data.signature,
+                );
+                if (["travel_admin", "travel_agent"].includes(deciphered)) {
+                    user.value = response.data.data;
+                    authenticated.value = true;
+                    fetched.value = true;
+                }
+                resolve(user);
+            }catch (error){
+                reject(error);
+            }
         });
     };
 

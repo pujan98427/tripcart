@@ -45,7 +45,7 @@
 
         </div>
         <div class="max-[575px]:order-2">
-            <livewire:counter-component :category-id="$category->id" :title="$category->label" :is-initial-category="$isFirstCategory"/>
+            <livewire:counter-component :trip-prices="$tripPrices" :category-id="$category->id" :title="$category->label" :is-initial-category="$isFirstCategory"/>
 
         </div>
     </div>

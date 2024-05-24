@@ -2,6 +2,7 @@
 
 namespace App\Response;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -10,13 +11,13 @@ class ApiResponse
     /**
      * Generate a successful JSON response.
      *
-     * @param array|null $data The data to be included in the response.
+     * @param array|Collection|null $data The data to be included in the response.
      * @param string|null $message The message to be included in the response.
      * @param int $statusCode The HTTP status code of the response.
      * @return JsonResponse
      */
     public static function success(
-        array|null $data = [],
+        array|Collection|null $data = [],
         string $message = null,
         int $statusCode = Response::HTTP_OK
     ): JsonResponse {

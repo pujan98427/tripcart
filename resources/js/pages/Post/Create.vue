@@ -8,7 +8,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
 import { createToaster } from "@/toast";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -215,6 +215,7 @@ const createPost = (): void => {
                 name: "update-post",
                 params: { slug: formData.value.slug}
             });
+            slug.value = formData.value.slug;
             createMode.value = false;
 
             btnText.value = "Update";
@@ -477,10 +478,7 @@ function closeModal2() {
                                     target="_blank"
                                     :href="postUrl"
                                 >
-                                    {{ authStore.user.agency_domain }}/<span
-                                    v-if="!editTitle"
-                                >{{ formData.slug }}</span
-                                >
+                                    {{ postUrl}}
                                 </a>
                                 <span
                                     v-if="editTitle"
@@ -1067,7 +1065,6 @@ function closeModal2() {
                 </div>
                 <PageSeoSetting
                     v-if="postSeo"
-                    :description="formData.description"
                     :page-id="formData.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"

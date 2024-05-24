@@ -32,14 +32,19 @@ class GalleryController extends Controller
 
     public function getImagesForGallery(Request $request)
     {
-        return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at'])
-            ->where(function($q) use($request){
-                $q->where('title','like','%' . $request['query'] . '%')
-                ->orWhere('alt_text','like','%' . $request['query'] . '%')
-                ->orWhere('caption','like','%' . $request['query'] . '%');
-            })->where('user_id', auth()->id())->get()
-        );
+        $filter = $request->filter;
+        $query = Gallery::query();
+        $query->select(['id', 'image','caption','title','alt_text','width','height','size','created_at']);
+        $query->where('user_id', auth()->id());
+        if (!blank($filter)){
+            $query->where(function($q) use($filter){
+                $q->where('title','like','%' . $filter . '%')
+                    ->orWhere('alt_text','like','%' . $filter . '%')
+                    ->orWhere('caption','like','%' . $filter . '%');
+            });
+        }
+        $result = $query->get();
+        return GalleryResource::collection($result);
     }
 
     public function deleteImage($id): JsonResponse

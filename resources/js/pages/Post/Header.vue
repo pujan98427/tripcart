@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {onMounted, onUnmounted, ref, watch} from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import KidStarSvg from "@/svgs/KidStarSvg.vue";
@@ -15,7 +15,7 @@ import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
@@ -28,8 +28,12 @@ function showDropdown() {
     expandDropdown.value = true;
 }
 
-const emits = defineEmits(["toggleImageModalPost", "removeImageFromGallery", "submit", "toggleSeoModal"]);
-
+const emits = defineEmits([
+    "toggleImageModalPost",
+    "removeImageFromGallery",
+    "submit",
+    "toggleSeoModal",
+]);
 
 // Delete
 const showDeleteModal = ref(false);
@@ -63,7 +67,6 @@ const deletePost = (slug: string): void => {
         });
 };
 // end delete
-
 
 const toggleImageModal = () => {
     return emits("toggleImageModalPost");
@@ -101,10 +104,6 @@ const emitAfterClickOutside = (event) => {
     }
 };
 
-
-
-
-
 onMounted(() => {
     fetchParentData();
     window.addEventListener("click", emitAfterClickOutside, false);
@@ -130,8 +129,6 @@ const fetchParentData = () => {
             toast.error(error.response.data.message);
         });
 };
-
-
 </script>
 
 <template>
@@ -140,20 +137,20 @@ const fetchParentData = () => {
     >
         <router-link
             :to="{ name: 'post' }"
-            class="flex items-center gap-3 text-base-100 hover:text-primary-100">
-                <span class="bg-[#F1F1F1]   p-3 rounded-xl ">
-                    <ArrowLeftSvg/>
-                </span>
+            class="flex items-center gap-3 text-base-100 hover:text-primary-100"
+        >
+            <span class="bg-[#F1F1F1] p-3 rounded-xl">
+                <ArrowLeftSvg />
+            </span>
             <strong class="font-semibold text-sm">Go Back</strong>
         </router-link>
-
 
         <div class="flex items-center justify-end gap-4">
             <a
                 :href="postUrl"
                 v-if="!createMode"
                 target="_blank"
-               class="text-base-100 hover:text-primary-100"
+                class="text-base-100 hover:text-primary-100"
             >
                 <PreviewSvg />
             </a>
@@ -163,14 +160,14 @@ const fetchParentData = () => {
                 class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
             >
                 <span>
-                    <RankSvg/>
+                    <RankSvg />
                 </span>
                 SEO
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="submit(false)"
-                :disabled="!formData.published"
+                :disabled="!formData.published && !createMode"
             >
                 Draft
             </ButtonOutlinePrimary>
@@ -188,7 +185,7 @@ const fetchParentData = () => {
                     class="text-base-50 postSettingIcon cursor-pointer"
                     :class="expandDropdown ? 'text-primary-100' : ''"
                 >
-                    <SettingSvg/>
+                    <SettingSvg />
                 </span>
                 <transition
                     enter-active-class="transition ease-out duration-100"
@@ -201,18 +198,16 @@ const fetchParentData = () => {
                     <DropdownCard
                         v-if="expandDropdown"
                         :left="true"
-                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4   transition-[max-height] duration-10000 ease-in-out "
+                        class="min-w-[295px] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out"
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >
-                        <div
-                            class="post-sidebar"
-                        >
+                        <div class="post-sidebar">
                             <fieldset>
                                 <label
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <KidStarSvg class="text-base-50"/>
+                                    <KidStarSvg class="text-base-50" />
                                     Featured image
                                 </label>
                                 <div class="mt-1" v-if="!props.selectedImage">
@@ -223,12 +218,12 @@ const fetchParentData = () => {
                                         <span
                                             class="inline-block text-center text-primary-100"
                                         >
-                                            <UploadSvg/>
+                                            <UploadSvg />
                                         </span>
                                         <p class="text-sm">
                                             <span
                                                 class="font-semibold text-primary-100"
-                                            >Open Image Gallery</span
+                                                >Open Image Gallery</span
                                             >
                                         </p>
                                     </div>
@@ -255,9 +250,13 @@ const fetchParentData = () => {
                                         </Button>
 
                                         <button
-                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded-lg border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6 text-sm"
+                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6 text-sm"
                                             type="button"
-                                            @click="removeImageFromGallery(props.selectedImage.id)"
+                                            @click="
+                                                removeImageFromGallery(
+                                                    props.selectedImage.id,
+                                                )
+                                            "
                                         >
                                             Delete
                                         </button>
@@ -270,14 +269,14 @@ const fetchParentData = () => {
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <CategorySvg class="text-base-50"/>
+                                    <CategorySvg class="text-base-50" />
                                     Categories
                                 </label>
                                 <v-select
                                     :options="postCategories"
                                     clearable
                                     class=" w-full mt-2 text-sm"
-                                    placeholder="select category"
+                                    placeholder="Select Category"
                                     selectOnTab
                                     multiple
                                     v-model="formData.post_category_id"
@@ -287,9 +286,9 @@ const fetchParentData = () => {
                                         <span></span>
                                     </template>
                                 </v-select>
-                               <ValidationError
-                                   :errors="validationErrors.post_category_id"
-                               />
+                                <ValidationError
+                                    :errors="validationErrors.post_category_id"
+                                />
                                 <a
                                     class="text-sm text-blue-500 mt-2"
                                     href="/post-category/create"
@@ -304,7 +303,7 @@ const fetchParentData = () => {
                                     class="text-sm inline-flex gap-3 font-semibold text-base-100"
                                     for=""
                                 >
-                                    <UserSvg class="text-base-50"/>
+                                    <UserSvg class="text-base-50" />
                                     Author
                                 </label>
                                 <v-select
@@ -312,7 +311,7 @@ const fetchParentData = () => {
                                     v-model="formData.author_id"
                                     clearable
                                     class=" w-full mt-2 text-sm"
-                                    placeholder="select author"
+                                    placeholder="Select Author"
                                     selectOnTab
                                     :reduce="(author) => author.id"
                                 >
@@ -321,19 +320,16 @@ const fetchParentData = () => {
                                     </template>
                                 </v-select>
                             </fieldset>
-                         <div v-if="btnText == 'Update'">
-                            <div class="border-b border-base-20 my-4"></div>
-                            <button
-                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
-                                @click="toggleDeleteModal(formData.slug)"
-                            >
-                                <DeleteSvg class="text-alert-red" />
-                                Delete
-
-                            </button>
-
-                         </div>
-
+                            <div v-if="btnText == 'Update'">
+                                <div class="border-b border-base-20 my-4"></div>
+                                <button
+                                    class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
+                                    @click="toggleDeleteModal(formData.slug)"
+                                >
+                                    <DeleteSvg class="text-alert-red" />
+                                    Delete
+                                </button>
+                            </div>
                         </div>
                     </DropdownCard>
                 </transition>
