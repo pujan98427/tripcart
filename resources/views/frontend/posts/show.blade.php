@@ -35,7 +35,7 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("archive.show", ["account" => $domain, "slug" => $postCategory->slug]) }}"
+                <a href="{{ route("category.index", ["account" => $domain, "slug" => $postCategory->slug]) }}"
                    class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
             @endforeach
         </span>

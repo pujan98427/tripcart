@@ -5,6 +5,8 @@ interface ButtonProps {
     buttonType?: "button" | "submit" | "reset";
     grow?: boolean;
     classes?: string;
+    danger?: boolean;
+    outline?: boolean;
     disabled?: boolean;
 }
 
@@ -12,6 +14,8 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     buttonType: "button",
     grow: false,
     classes: "",
+    danger: false,
+    outline: false,
     disabled: false,
 });
 
@@ -20,6 +24,17 @@ const classes = computed<string>(() => {
     if (props.grow) {
         className = `${className} w-full`;
     }
+    if (props.danger || props.outline) {
+        if (props.danger) {
+            className = `${className} bg-alert-red text-white border-alert-red   hover:border-[#cf2323] hover:bg-[#cf2323] `;
+        }
+        if (props.outline) {
+            className = `${className} text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100`;
+        }
+    } else {
+        className = `${className} text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100`;
+    }
+
     if (props.classes) {
         className = `${className} ${props.classes}`;
     }
@@ -40,7 +55,7 @@ const emitElseSubmit = (): void => {
 <template>
     <button
         :type="props.buttonType"
-        class="group rounded border text-white border-primary-100 bg-primary-100 font-medium transition-all hover:bg-white hover:text-primary-100"
+        class="group rounded px-6 py-2.5 text-sm border font-medium transition-all"
         :class="classes"
         @click="emitElseSubmit"
         :disabled="props.disabled"

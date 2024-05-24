@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
@@ -10,7 +9,6 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
 import axios, { AxiosError, AxiosResponse } from "axios";
@@ -315,7 +313,7 @@ function closeFeaturedImageModal() {
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
-                                <input
+                                    <input
                                         v-model="formData.title"
                                         autofocus
                                         class="text-3xl openInput text-base-100 font-medium p-1 w-full"
@@ -324,7 +322,7 @@ function closeFeaturedImageModal() {
                                     />
 
                                     <button
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
                                     >
                                         <span>
@@ -353,15 +351,16 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-
-                                        <Input
-                                            :value="`${formData.slug}/`"
-                                            @change="
-                                                updateSlug($event.target.value)
-                                            "
-                                            class=" flex-1 "
-                                            type="text"
-                                        />
+                                            <Input
+                                                :value="`${formData.slug}`"
+                                                @change="
+                                                    updateSlug(
+                                                        $event.target.value,
+                                                    )
+                                                "
+                                                class="flex-1"
+                                                type="text"
+                                            />
 
                                             <div>
                                                 <ValidationError
@@ -390,27 +389,6 @@ function closeFeaturedImageModal() {
                                         <div
                                             class="flex items-center gap-1.5 flex-1"
                                         >
-                                            <!-- <select
-                                                name="name"
-                                                id="name"
-                                                v-model="formData.parent_id"
-                                                class="w-1/2 border border-base-20 p-3 rounded-lg max-h-11"
-                                            >
-                                                <option disabled>
-                                                    __Select Parent
-                                                    Destination__
-                                                </option>
-                                                <option
-                                                    :value="destination.name"
-                                                    v-for="(
-                                                        destination, index
-                                                    ) in parentPostCategories"
-                                                    :key="index"
-                                                    class="py-2"
-                                                >
-                                                    {{ destination.name }}
-                                                </option>
-                                            </select> -->
                                             <v-select
                                                 class="w-full text-sm"
                                                 v-model="formData.parent_id"
@@ -450,27 +428,14 @@ function closeFeaturedImageModal() {
 
                                     <div class="border-b border-base-20"></div>
 
-                                    <div class="flex gap-4">
+                                    <div class="flex gap-4 pt-2">
                                         <Button
                                             type="submit"
                                             @click="isDraft = false"
-                                            class="py-[7px] px-6"
+                                            class="py-2.5 px-6"
                                         >
                                             Add
                                         </Button>
-
-                                        <!-- <router-link
-                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                            :to="{
-                                                name: 'post-category',
-                                            }"
-                                        >
-                                            <ButtonOutline
-                                                class="py-[7px] px-6"
-                                            >
-                                                Cancel
-                                            </ButtonOutline>
-                                        </router-link> -->
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -530,7 +495,6 @@ function closeFeaturedImageModal() {
                                                 v-if="selectedImage"
                                             >
                                                 <Button
-                                                    class="py-[7px] px-6"
                                                     @click="
                                                         toggleImageModalDestination(
                                                             null,
@@ -540,8 +504,8 @@ function closeFeaturedImageModal() {
                                                     Replace
                                                 </Button>
 
-                                                <button
-                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                <Button
+                                                    :danger="true"
                                                     type="button"
                                                     @click="
                                                         removeImageFromGallery(
@@ -550,7 +514,7 @@ function closeFeaturedImageModal() {
                                                     "
                                                 >
                                                     Delete
-                                                </button>
+                                                </Button>
                                             </div>
                                         </div>
                                     </div>

@@ -82,7 +82,8 @@ class PageController extends Controller
                 'label' => "Blog",
             ],
         ];
-        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])->paginate(config('travel-sass.search_per_page'));;
+
+        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])->whereUserId($agency->user_id)->latest()->paginate(config('travel-sass.search_per_page'));;
         $posts = collect($paginated_posts->items())->map(function ($post) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];

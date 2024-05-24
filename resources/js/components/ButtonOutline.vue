@@ -12,7 +12,6 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     buttonType: "button",
     grow: false,
     classes: "",
-    IsFrontEndWheel: false,
 });
 
 const classes = computed<string>(() => {
@@ -39,7 +38,7 @@ const emitElseSubmit = () => {
 <template>
     <button
         :type="props.buttonType"
-        class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100"
+        class="group relative overflow-hidden text-sm px-6 py-2.5 inline-flex shadow-1 items-center gap-2 rounded border text-base-70 border-base-30 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100"
         :class="classes"
         @click="emitElseSubmit"
     >
