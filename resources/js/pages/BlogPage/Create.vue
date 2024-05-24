@@ -182,7 +182,7 @@ watch(
 const fetchBlogPage = (slug: string): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/blog-pages/${slug}`)
+        .get(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.page;
             loaded.value = true;
@@ -208,7 +208,7 @@ const createPage = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     axios
-        .post("/api/v1/blog-pages", { ...formData.value })
+        .post("/blog-pages", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
             router.push({
@@ -237,7 +237,7 @@ const updatePage = (): void => {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
     axios
-        .put(`/api/v1/blog-pages/${slug.value}`, { ...formData.value })
+        .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
         })
@@ -249,7 +249,7 @@ const updatePage = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -272,7 +272,7 @@ const submitForm = (publishedVal) => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/delete-blog-page-image`, {
+            .post(`/delete-blog-page-image`, {
                 image_id: id,
                 slug: slug.value
             })
@@ -392,7 +392,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value
         )
         .then((response: AxiosResponse) => {

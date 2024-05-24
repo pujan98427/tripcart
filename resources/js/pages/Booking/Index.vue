@@ -44,7 +44,7 @@ const emptyMessage = ref({
 function fetchBookings(): void {
     isLoading.value = true;
     axios
-        .get("/api/v1/bookings", {params: filters.value})
+        .get("/bookings", {params: filters.value})
         .then((response: AxiosResponse) => {
             bookings.value = response.data;
             if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_booking.length > 0){

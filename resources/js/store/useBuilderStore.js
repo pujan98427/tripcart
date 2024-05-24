@@ -64,7 +64,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             }
 
             axios
-                .delete(`/api/v1/user-page-blocks/${userBlockId}`)
+                .delete(`/user-page-blocks/${userBlockId}`)
                 .then(() => {
                     this.userBlockLayouts = this.userBlockLayouts.filter(
                         (block, __index) => index !== __index,
@@ -87,7 +87,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         fetchPages() {
             axios
-                .get("/api/v1/pages")
+                .get("/pages")
                 .then((response) => {
                     this.pages = response.data.data;
 
@@ -103,7 +103,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         fetchBlocks() {
             axios
-                .get("/api/v1/blocks")
+                .get("/blocks")
                 .then((response) => {
                     this.loader= true;
                     this.blocks = response.data.data;
@@ -117,7 +117,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         },
         fetchUserPageBlocks(pageId) {
             axios
-                .get(`/api/v1/user-page-blocks/${pageId}`)
+                .get(`/user-page-blocks/${pageId}`)
                 .then((response) => {
                     this.loader= true;
                     this.userBlockLayouts = response.data.data;
@@ -138,7 +138,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 "user_block_layouts": this.userBlockLayouts
             };
             axios
-                .post(`/api/v1/user-page-blocks/${this.selectedPageId}`, {...formData})
+                .post(`/user-page-blocks/${this.selectedPageId}`, {...formData})
                 .then((response) => {
                     toast.success("Page saved successfully");
                 })

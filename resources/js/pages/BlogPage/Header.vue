@@ -55,7 +55,7 @@ const confirmDelete = (): void => {
 
 const deletePage = (slug: string): void => {
     axios
-        .delete(`/api/v1/blog-pages/${slug}`)
+        .delete(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             router.push({ name: "blog-page" });
             toast.success("Deleted successfully");
@@ -118,7 +118,7 @@ const pages = ref();
 
 const fetchParentData = (slug = null) => {
     axios
-        .post("/api/v1/blog-page/get-parent-data", { slug: slug })
+        .post("/blog-page/get-parent-data", { slug: slug })
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
         })

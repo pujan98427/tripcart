@@ -104,14 +104,14 @@ const editor = new EditorJS({
             class: MyImageTool,
             config: {
                 endpoints: {
-                    byFile: props.fileUplodUrl+"/api/v1/upload-file", // Your backend file uploader endpoint
-                    byUrl: props.fileUplodUrl+"/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
+                    byFile: props.fileUplodUrl+"/upload-file", // Your backend file uploader endpoint
+                    byUrl: props.fileUplodUrl+"/fetchUrl", // Your endpoint that provides uploading by Url
                 },
                 // uploader: {
                 //     uploadByFile(file) {
                 //         const formData = new FormData();
                 //         formData.append('image', file);
-                //         return fetch('http://localhost:8000/api/v1/upload-file', {
+                //         return fetch('http://localhost:8000/upload-file', {
                 //             method: 'POST',
                 //             body: formData,
                 //         })

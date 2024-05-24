@@ -46,7 +46,7 @@ onMounted(() => {
 });
 const updateDomain = (): void => {
     axios
-        .put("/api/v1/domain", agencyData.value)
+        .put("/domain", agencyData.value)
         .then((response: AxiosResponse) => {
             is_saved.value = !is_saved.value;
             toast.success("Updated successfully");
@@ -59,7 +59,7 @@ const updateDomain = (): void => {
 };
 const getDomain = (): void => {
     axios
-        .get("/api/v1/domain")
+        .get("/domain")
         .then((response: AxiosResponse) => {
             agencyData.value = response.data.data;
             agencyData.value.has_sub_domain = true;
@@ -74,7 +74,7 @@ const testConnection = (): void => {
     if (agencyData.value.custom_domain) {
         let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
         axios
-            .post(`/api/v1/check-connection/`, { url: url })
+            .post(`/check-connection/`, { url: url })
             .then((response: AxiosResponse) => {
                 connectionStatus.value = true;
             })

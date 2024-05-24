@@ -116,7 +116,7 @@ watch(
 
 const fetchParentPostCategory = (): void => {
     axios
-        .get("/api/v1/post-category/get-parent-post-categories")
+        .get("/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
             parentCategories.value =
                 response.data.data.parentPostCategories.map(
@@ -132,7 +132,7 @@ const fetchParentPostCategory = (): void => {
 const fetchSinglePostCategory = (): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/post-categories/${routeSlug.value}`)
+        .get(`/post-categories/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             loaded.value = true;
             formData.value = response.data.data.postCategory;
@@ -171,7 +171,7 @@ const updatePostCategory = (): void => {
 
     axios({
         method: "POST",
-        url: `/api/v1/post-categories/${routeSlug.value}`,
+        url: `/post-categories/${routeSlug.value}`,
         data: form,
     })
         .then((response: AxiosResponse) => {
@@ -186,7 +186,7 @@ const updatePostCategory = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -202,7 +202,7 @@ const originalImageId = ref(null);
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/delete-post-category-image`, {
+            .post(`/delete-post-category-image`, {
                 image_id: id,
                 slug: routeSlug.value,
             })
@@ -344,7 +344,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {

@@ -139,7 +139,7 @@ onMounted(() => {
 
 const getTrips = (): void => {
     axios
-        .get("/api/v1/trips/all-trips")
+        .get("/trips/all-trips")
         .then((response: AxiosResponse) => {
             tripsData.value = response.data.data.trips;
         })
@@ -150,7 +150,7 @@ const getTrips = (): void => {
 };
 const getDestinations = (): void => {
     axios
-        .get("/api/v1/trip/destinations/all-destinations")
+        .get("/trip/destinations/all-destinations")
         .then((response: AxiosResponse) => {
             destinationsData.value = response.data.data.destinations;
         })
@@ -161,7 +161,7 @@ const getDestinations = (): void => {
 };
 const getActivities = (): void => {
     axios
-        .get("/api/v1/get-trip-activities")
+        .get("/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
         })
@@ -375,7 +375,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {
@@ -1696,7 +1696,7 @@ function removeImage(block) {
                                     @dragleave.prevent="() => {}"
                                     @drop.prevent="dropImagesGallery($event)"
                                 >
-                                    
+
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                     >

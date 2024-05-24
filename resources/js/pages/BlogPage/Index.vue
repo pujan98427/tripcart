@@ -42,7 +42,7 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchPages = (): void => {
     axios
-        .get("/api/v1/blog-pages", { params: filters.value })
+        .get("/blog-pages", { params: filters.value })
         .then((response: AxiosResponse) => {
             // if (response.data.data.length < 1 && filters.value.page > 1) {
             //     filters.value.page = filters.value.page - 1;
@@ -80,7 +80,7 @@ const fetchPages = (): void => {
 
 const deleteBlogPages = (slug: string): void => {
     axios
-        .delete(`/api/v1/blog-pages/${slug}`)
+        .delete(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
             fetchPages();
@@ -108,7 +108,7 @@ const confirmDelete = (): void => {
 
 const deleteSelected = (): void => {
     axios
-        .post("/api/v1/delete-selected-blog-pages", {
+        .post("/delete-selected-blog-pages", {
             blog_page_slugs: checkedBlogPages.value,
         })
         .then(() => {
@@ -126,7 +126,7 @@ const cancelDelete = (): void => {
 
 const clonePage = (slug): void => {
     axios
-        .post("/api/v1/blog-page/clone", { slug })
+        .post("/blog-page/clone", { slug })
         .then(() => {
             fetchPages();
             toast.success("Cloned successfully");
@@ -197,7 +197,7 @@ function paginationData(pagination_param, page_no) {
 }
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })

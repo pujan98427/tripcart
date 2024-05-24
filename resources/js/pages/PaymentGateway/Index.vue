@@ -47,7 +47,7 @@ onMounted(() => {
 });
 const fetchPaymentGateways = (): void => {
     axios
-        .get('/api/v1/payment-gateways')
+        .get('/payment-gateways')
         .then((response: AxiosResponse) => {
             paymentGateways.value = response.data;
         })
@@ -61,7 +61,7 @@ const fetchPaymentGateways = (): void => {
 };
 const sendRequestPayment = (): void => {
     axios
-        .post(`/api/v1/payment-gateways/send-request`, { ...formData.value })
+        .post(`/payment-gateways/send-request`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             formData.value = {

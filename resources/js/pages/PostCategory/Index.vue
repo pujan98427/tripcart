@@ -42,7 +42,7 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchPostCategories = (): void => {
     axios
-        .get("/api/v1/post-categories", { params: filters.value })
+        .get("/post-categories", { params: filters.value })
         .then((response: AxiosResponse) => {
             if (response.data.data.length < 1 && filters.value.page > 1) {
                 filters.value.page = filters.value.page - 1;
@@ -61,7 +61,7 @@ const fetchPostCategories = (): void => {
 
 const deletePostCategories = (slug: string): void => {
     axios
-        .delete(`/api/v1/post-categories/${slug}`)
+        .delete(`/post-categories/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
             fetchPostCategories();
@@ -89,7 +89,7 @@ const confirmDelete = (): void => {
 
 const deleteSelected = (): void => {
     axios
-        .post("/api/v1/delete-selected-post-categories", {
+        .post("/delete-selected-post-categories", {
             post_category_slugs: checkedPostCategories.value,
         })
         .then(() => {
