@@ -9,11 +9,11 @@ const router = useRouter();
 
 <template>
     <div>
-        <Layout>
+        <div class="bg-white min-h-full">
             <Header />
             <main class="">
                 <div
-                    class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+                    class="aside-overlay w-[265px] bg-base-10 h-screen fixed top-0 z-[1] left-0 bottom-0"
                 ></div>
                 <AsideMenu />
                 <section
@@ -26,7 +26,7 @@ const router = useRouter();
                     </div>
                 </section>
             </main>
-        </Layout>
+        </div>
     </div>
 </template>
 
