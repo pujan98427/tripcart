@@ -14,7 +14,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import AddSvg from "@/svgs/AddSvg.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const router = useRouter();
 const toast = createToaster();

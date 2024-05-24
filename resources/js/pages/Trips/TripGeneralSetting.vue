@@ -9,7 +9,7 @@ import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import SelectField from "@/components/SelectField.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";

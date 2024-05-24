@@ -23,7 +23,10 @@ class InitialUserResource extends JsonResource
         $agency = Agency::where('user_id', $this->id)->first();
 
         return [
+            'username' => $this->username,
             'name' => $this->first_name . ' ' . $this->last_name,
+            'first_name' => $this->first_name,
+            'last_name' => $this->last_name,
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
             'avatar' => $this->avatarable($this->avatar),
@@ -33,7 +36,15 @@ class InitialUserResource extends JsonResource
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
-            'agency_domain' => $this->useAgencyHomePage('', $agency)
+            'agency_domain' => $this->useAgencyHomePage('', $agency),
+            'bio' => $this->bio,
+            'facebook_link' => $this->facebook_link,
+            'instagram_link' => $this->instagram_link,
+            'twitter_link' => $this->twitter_link,
+            'linkedin_link' => $this->linkedin_link,
+            'youtube_link' => $this->youtube_link,
+            'timezone_id' => $this->timezone_id,
+            'timezone' => $this->timezone,
         ];
     }
 

@@ -19,7 +19,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import RankSvg from "@/svgs/RankSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { reactive } from "vue";

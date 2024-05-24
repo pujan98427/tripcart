@@ -4,6 +4,7 @@ import {
 } from "@/composables/useRouteImporter.js";
 
 import tripRoutes from "./tripRoutes.js";
+import accountRoutes from "./accountRoutes.js";
 
 let routes = [
     {
@@ -70,7 +71,7 @@ let routes = [
             auth: true,
         },
     },
-   
+
 
     {
         path: "/checkout",
@@ -265,6 +266,6 @@ let routes = [
     },
 ];
 
-routes = [...routes, ...tripRoutes];
+routes = [...routes, ...tripRoutes, ...accountRoutes];
 
 export default routes;

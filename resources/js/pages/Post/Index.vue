@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import layout from "@/layouts/Layout.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
 import EditSvg from "@/svgs/EditSvg.vue";

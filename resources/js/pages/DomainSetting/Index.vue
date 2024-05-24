@@ -4,7 +4,7 @@ import ButtonOutline from "@/components/ButtonOutline.vue";
 import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import ToolTip from "@/components/ToolTip.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
@@ -139,7 +139,7 @@ function SaveCustomDomain() {
                                     <ToolTip>this is tooltip</ToolTip>
                                 </span>
                             </div>
-                         
+
                             <div class="flex-1 flex items-center gap-3">
                                 <div
                                     class="relative flex-1 transition-all duration-200 ease-in-out"
@@ -250,7 +250,7 @@ function SaveCustomDomain() {
                                 </div>
 
                                 <!-- <transition name="slide" >
-                                    
+
                                     <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
                                 </transition> -->
                                 <transition

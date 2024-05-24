@@ -16,6 +16,7 @@ import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import { shallowRef } from "vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
 
 const model = shallowRef([
     {
@@ -114,6 +115,11 @@ const model = shallowRef([
                 label: "Currency",
                 icon: DashboardSvg,
                 to: "/tour/currency",
+            },
+            {
+                label: "Account Setting",
+                icon: SettingSvg,
+                to: "/account/personal-info",
             },
         ],
     },

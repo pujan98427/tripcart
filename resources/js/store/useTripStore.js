@@ -2,7 +2,7 @@ import { computed, ref } from "vue";
 
 import axios from "axios";
 import { defineStore } from "pinia";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export const useTripStore = defineStore("useTripStore", () => {
     /**

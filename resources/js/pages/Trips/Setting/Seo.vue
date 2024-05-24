@@ -16,7 +16,7 @@ import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
 
 const authStore = useAuthStore();
