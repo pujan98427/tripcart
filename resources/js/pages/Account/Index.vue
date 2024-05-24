@@ -13,7 +13,7 @@ import SubMenuItem from "@/pages/Account/Components/AcountAside/SubMenuItem.vue"
 
 const store = useGalleryStore();
 const router = useRouter();
-// /test againb
+// /test againbs
 const model = shallowRef([
     {
         label: "Account Setting",
