@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import {
     updateProfile,
     checkUsername,
-    getAgencyProfile, updateAgencyProfile, updatePassword
+    getAgencyProfile, updateAgencyProfile, updatePassword, deleteAgencyProfile
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
@@ -41,6 +41,10 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchChangePassword(formData) {
             return await updatePassword(formData);
+        },
+
+        async dispatchDeleteAgencyProfile(formData) {
+            return await deleteAgencyProfile(formData);
         },
     },
 });

@@ -29,3 +29,8 @@ export async function updatePassword(formData)
 {
     return await Api().post("/auth/password-change", formData);
 }
+
+export async function deleteAgencyProfile(formData)
+{
+    return await Api().post("/auth/delete-agency-account", formData);
+}

@@ -119,17 +119,19 @@ class AuthController extends Controller
     public function deleteAccount(Request $request): JsonResponse
     {
         $request->validate([
-            'security_text' => 'required|string'
+            'security_key' => 'required|string'
         ]);
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
         try{
-            if ($request->security_text === $agency->title) {
+            if ($request->security_key === $agency->title) {
                 //delete account
+                $user = User::findOrFail($authUser->id);
+                $user->delete();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
-            return ApiResponse::error([], 'Security text mismatch.', 200);
+            return ApiResponse::error([], 'Security text mismatch.', 422);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();

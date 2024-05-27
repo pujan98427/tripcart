@@ -47,7 +47,6 @@ async function saveAgencyProfile(){
 }
 
 onMounted(async () => {
-    await store.dispatchGetAgencyProfile();
     companyProfile.value = store.companyProfile;
     await getCountryCode(null,companyProfile.value.phone_code)
 });
