@@ -132,7 +132,7 @@ onMounted(() => {
                             </button>
                         </div>
                         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                            This action<strong class="font-bold">cannot</strong> be undone.
+                            This action <strong class="font-bold">cannot</strong> be undone.
                             <span class="block sm:inline">Something seriously bad happened.</span>
                         </div>
                         <p class="mt-4 text-sm">
@@ -176,7 +176,7 @@ onMounted(() => {
                     <label for="trip" class="text-sm font-semibold text-base-100">Username</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.username" type="text" class="" placeholder="Username" @input="checkUsernameDf"/>
+                    <Input v-model="profile.username" type="text" class="" placeholder="Enter username" @input="checkUsernameDf"/>
                     <ValidationError v-if="validationErrors" :errors="validationErrors.username" />
                     <small v-if="usernameLoading" class="flex mt-1"><spinner-svg1 class="mr-1 mt-0.5" v-if="!profileSubmitting"/>Checking...</small>
                     <small v-if="usernameResponseMessage && usernameAvailable" class="flex text-green-700 mt-1"><span><checked-svg class="mr-1 mt-0.5 h-5"/></span>{{ usernameResponseMessage }}</small>
@@ -189,7 +189,7 @@ onMounted(() => {
                     <label for="trip" class="text-sm font-semibold text-base-100">First Name</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.first_name" type="text" placeholder="Name here..."/>
+                    <Input v-model="profile.first_name" type="text" placeholder="Enter first name"/>
                     <ValidationError v-if="validationErrors" :errors="validationErrors.first_name" />
                 </div>
             </div>
@@ -198,7 +198,7 @@ onMounted(() => {
                     <label for="trip" class="text-sm font-semibold text-base-100">Last Name</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.last_name" type="text" placeholder="Name here..."/>
+                    <Input v-model="profile.last_name" type="text" placeholder="Enter last name"/>
                     <ValidationError v-if="validationErrors" :errors="validationErrors.last_name" />
                 </div>
             </div>
@@ -208,7 +208,7 @@ onMounted(() => {
                     <label for="trip" class="text-sm font-semibold text-base-100">Email</label>
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.email" type="email" placeholder="Email" :disabled="profile.email_verified"/>
+                    <Input v-model="profile.email" type="email" placeholder="Enter email address" :disabled="profile.email_verified"/>
                     <ValidationError v-if="validationErrors" :errors="validationErrors.email" />
                     <small v-if="profile.email_verified" class="flex text-green-700 mt-1"><span><checked-svg class="mr-2 h-5"/></span>Email verified</small>
                 </div>
@@ -221,7 +221,7 @@ onMounted(() => {
                 <div class="flex-1 5">
                     <textarea v-model="profile.bio" v-autoResize rows="2"
                               class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
-                              placeholder="Your bio here..."></textarea>
+                              placeholder="Enter your bio here..."></textarea>
                     <ValidationError v-if="validationErrors" :errors="validationErrors.bio" />
                 </div>
             </div>
