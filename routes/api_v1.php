@@ -65,7 +65,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('check-username', [AuthController::class, 'checkUsername']);
     Route::post('upload-avatar', [AuthController::class, 'uploadAvatar']);
     Route::post('update-profile', [AuthController::class, 'updateProfile']);
-    Route::post('delete-account', [AuthController::class, 'deleteAccount']);
+    Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
+    Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
+    Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
     Route::post('add-users', [AuthController::class, 'storeAgencyUser']);
     Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
     Route::delete('delete-user/{user_id}', [AuthController::class, 'deleteAgencyUser']);

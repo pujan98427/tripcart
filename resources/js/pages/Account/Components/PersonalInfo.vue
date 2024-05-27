@@ -18,52 +18,26 @@ import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import DeleteModal from "@/components/DeleteModal.vue";
 
 const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 
-const profile = ref<Profile>(<Profile>{
-    id: 0,
-    timezone_id: 0,
-    username: "",
-    avatar: "",
-    first_name: "",
-    last_name: "",
-    email: "",
-    bio: "",
-    facebook_link: "",
-    instagram_link: "",
-    twitter_link: "",
-    linkedin_link: "",
-    youtube_link: ""
-});
+const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>();
 const usernameLoading = ref(false);
 const usernameResponseMessage = ref(null);
 const usernameAvailable = ref(false);
 const profileSubmitting = ref(false);
-
-const timeZone = ref([
-    {
-        title: "Select TimeZone",
-        slug: "",
-    },
-    {
-        title: " Pacific Standard Time (PST) UTC−08:00",
-        slug: "UTC−08:00",
-    },
-    {
-        title: " Pacific Standard Time (PST) UTC−08:00",
-        slug: "UTC−08:00",
-    },
-]);
-
-const avatar = ref<Image>(null);
+const deleteSubmitting = ref(false);
+const showDeleteModal = ref(false);
+const securityKey = ref("");
 
 const checkUsernameDf = useDebounceFn(() => {
     checkUsername();
 }, 500)
+
 async function checkUsername(){
     if(!profile.value.username) {
         usernameResponseMessage.value = null;
@@ -90,15 +64,10 @@ async function checkUsername(){
         usernameLoading.value = false;
     }
 }
+
 async function fileSelection(file: Image) {
     profile.value.avatar = file.path;
 }
-
-onMounted(() => {
-    store.dispatchGetCountries();
-    store.dispatchGetTimezones();
-    profile.value = authStore.user;
-})
 
 async function updateProfile(){
     profileSubmitting.value = true;
@@ -117,16 +86,76 @@ async function updateProfile(){
         profileSubmitting.value = false;
     }
 }
+
+const toggleDeleteModal = (): void => {
+    showDeleteModal.value = !showDeleteModal.value;
+};
+const confirmDelete = async (): void => {
+    deleteSubmitting.value = true;
+    try {
+        const formData = {
+            security_key: securityKey.value
+        }
+        const response  = await store.dispatchDeleteAgencyProfile(formData)
+        if (response){
+            toast.success(response.data.message);
+            window.location.href = '/';
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        deleteSubmitting.value = false;
+    }
+};
+
+onMounted(() => {
+    profile.value = authStore.user;
+})
 </script>
 
 <template>
     <div class=" ">
+
+        <!--Delete Modal-->
+        <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0" v-if="showDeleteModal">
+            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30" @click.prevent="toggleDeleteModal"></div>
+            <div class="flex justify-center items-center h-full w-full p-4">
+                <div class="z-1 w-full max-w-[631px]">
+                    <!-- 504 -->
+                    <div class="bg-white relative rounded-2xl p-8">
+                        <div class="flex items-center justify-between pb-4">
+                            <h2 class="text-xl text-base-100">
+                                Are you sure you want to delete?
+                            </h2>
+                            <button class="text-alert-red hover:opacity-70" @click.prevent="toggleDeleteModal">
+                                <CrossSvg />
+                            </button>
+                        </div>
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                            This action<strong class="font-bold">cannot</strong> be undone.
+                            <span class="block sm:inline">Something seriously bad happened.</span>
+                        </div>
+                        <p class="mt-4 text-sm">
+                            This will permanently delete your website. Please type <strong class="font-bold">{{ store.companyProfile.title }}</strong> in the box to confirm.
+                        </p>
+                        <Input type="text" class="mt-4" :placeholder="store.companyProfile.title" v-model="securityKey"/>
+
+                        <div class="flex items-center justify-end mt-6 space-x-4">
+                            <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">
+                                <spinner-svg1 class="mr-1 mt-1" v-if="deleteSubmitting"/>  <span>I Understand, Delete My Account</span>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
         <select-file ref="selectAvatar" title="Select Avatar" :full-height="true" @file-selected="fileSelection"/>
         <h2 class="text-3xl text-base-90">Profile</h2>
         <p class="text-base-70 text-sm mt-2">
             Manage settings for your personal profile.
         </p>
-<!--        <pre>{{authStore.user}}</pre>-->
         <div class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"></div>
         <form class="space-y-6" @submit.prevent="updateProfile">
             <div class="flex flex-col md:flex-row gap-4">
@@ -262,7 +291,7 @@ async function updateProfile(){
                     Be Careful. Account deletion cannot be undone.
                 </p>
             </div>
-            <ButtonOutline class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red">
+            <ButtonOutline @click.prevent="toggleDeleteModal" class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red">
                 <span class="text-alert-red group-hover:text-inherit"><DeleteSvg /></span>
                 Delete Account
             </ButtonOutline>
