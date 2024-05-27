@@ -2,10 +2,12 @@
 
 namespace App\Services\Email;
 
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\TestSequenceEmailFormat;
 use App\Models\Agency;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
+use App\Models\EmailSequenceGlobal;
 use App\Models\User;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Config;
@@ -23,10 +25,16 @@ class TestEmailFormatService
     public static function sendEmail(EmailSequenceEmail $email, string|null $testEmail): void
     {
         $user = User::select(['id', 'first_name', 'last_name', 'email'])->where('id', $email->user_id)->first();
+        //get email header and footer template
+        if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->first()) {
+            $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+        }else{
+            $globalEmailSequence = null;
+        }
 
         $formattedEmailContent = static::parsePersonalization($user, $email);
 
-        static::execute($formattedEmailContent, $user, $testEmail);
+        static::execute($formattedEmailContent, $user, $testEmail, $globalEmailSequence?->resolve());
     }
 
     /**
@@ -101,7 +109,7 @@ class TestEmailFormatService
      * @param  User  $coach
      * @return void
      */
-    private static function execute(array $formattedEmailContent, User $user, string|null $testEmail): void
+    private static function execute(array $formattedEmailContent, User $user, string|null $testEmail, $emailSequenceGlobal): void
     {
 
         $basic_info = [
@@ -109,12 +117,18 @@ class TestEmailFormatService
             'body' => $formattedEmailContent['formattedBody'],
         ];
 
+        $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
+        $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
         $user_name = $user?->first_name . ' ' . $user?->last_name;
 
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $user?->email,
             'from_email' => $user?->email,
+        ];
+        $email_header_footer_setting = [
+            'header_image' => $headerImage,
+            'footer_note' => $footerNote,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {
@@ -130,6 +144,6 @@ class TestEmailFormatService
         }
 
         Mail::to($testEmail ?? $sender_information['to_email'])
-            ->send(new TestSequenceEmailFormat($sender_information, $basic_info));
+            ->send(new TestSequenceEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
     }
 }

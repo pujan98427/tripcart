@@ -23,8 +23,9 @@ class TestSequenceEmailFormat extends Mailable
      *
      * @return void
      */
-    public function __construct($sender_information, $basic_info)
+    public function __construct($email_header_footer_setting, $sender_information, $basic_info)
     {
+        $this->email_header_footer_setting = $email_header_footer_setting;
         $this->sender_information = $sender_information;
         $this->basic_info = $basic_info;
     }

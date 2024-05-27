@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
+use App\Http\Resources\Navigation\ListResource;
 use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
 use App\Models\TripDestination;
@@ -146,5 +147,13 @@ class AgencyNavigationController extends Controller
         Cache::forget($agency->domain . '__default_of_many_menu');
 
         return response()->json([], 204);
+    }
+
+    public function getNavigationLists()
+    {
+        $navigations = AgencyNavigation::where('agency_id', auth()->user()->agency->id)
+            ->get();
+
+        return ListResource::collection($navigations);
     }
 }

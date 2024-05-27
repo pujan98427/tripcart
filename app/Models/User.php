@@ -149,6 +149,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(EmailSequenceEmail::class);
     }
 
+    public function emailSequenceGlobals(): HasOne
+    {
+        return $this->hasOne(EmailSequenceGlobal::class);
+    }
+
     public function avatar(): \Illuminate\Database\Eloquent\Relations\MorphOne
     {
         return $this->morphOne(Galleryable::class, 'galleryable');
