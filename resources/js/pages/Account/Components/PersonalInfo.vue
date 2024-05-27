@@ -23,43 +23,12 @@ const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 
-const profile = ref<Profile>(<Profile>{
-    id: 0,
-    timezone_id: 0,
-    username: "",
-    avatar: "",
-    first_name: "",
-    last_name: "",
-    email: "",
-    bio: "",
-    facebook_link: "",
-    instagram_link: "",
-    twitter_link: "",
-    linkedin_link: "",
-    youtube_link: ""
-});
+const profile = ref<Profile>(<Profile>{});
 const validationErrors = ref<UpdateProfileValidation>();
 const usernameLoading = ref(false);
 const usernameResponseMessage = ref(null);
 const usernameAvailable = ref(false);
 const profileSubmitting = ref(false);
-
-const timeZone = ref([
-    {
-        title: "Select TimeZone",
-        slug: "",
-    },
-    {
-        title: " Pacific Standard Time (PST) UTC−08:00",
-        slug: "UTC−08:00",
-    },
-    {
-        title: " Pacific Standard Time (PST) UTC−08:00",
-        slug: "UTC−08:00",
-    },
-]);
-
-const avatar = ref<Image>(null);
 
 const checkUsernameDf = useDebounceFn(() => {
     checkUsername();
@@ -95,8 +64,6 @@ async function fileSelection(file: Image) {
 }
 
 onMounted(() => {
-    store.dispatchGetCountries();
-    store.dispatchGetTimezones();
     profile.value = authStore.user;
 })
 

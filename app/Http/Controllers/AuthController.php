@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserType;
+use App\Http\Requests\Account\UpdateAgencyProfileRequest;
+use App\Http\Requests\Account\UpdateProfileRequest;
+use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
 use App\Models\User;
-use App\Services\GalleryService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -88,20 +90,8 @@ class AuthController extends Controller
         }
     }
 
-    public function updateProfile(Request $request): JsonResponse
+    public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
-        $request->validate([
-            'username' => 'required|string',
-            'first_name' => 'required|string',
-            'last_name' => 'required|string',
-            'bio' => 'nullable|string',
-            'timezone_id' => 'nullable|integer',
-            'facebook' => 'nullable|string',
-            'linkedin' => 'nullable|string',
-            'twitter' => 'nullable|string',
-            'youtube' => 'nullable|string',
-        ]);
-
         try{
             $authUser = auth()->user();
 
@@ -147,30 +137,32 @@ class AuthController extends Controller
         }
     }
 
-    public function updateAgency(Request $request): JsonResponse
+    public function getAgencyProfile(): JsonResponse
     {
-        $request->validate([
-            'title' => 'required|string',
-            'phone_number' => 'required|string',
-            'address1' => 'required|string',
-            'address2' => 'required|string',
-            'city' => 'required|string',
-            'country' => 'required|string',
-            'zipcode' => 'required|string',
-        ]);
+        $authUser = auth()->user();
+        $agency = new AgencyResource($authUser->agency);
+        return ApiResponse::successObject($agency, 'success', 200);
+    }
+
+    public function updateAgencyProfile(UpdateAgencyProfileRequest $request): JsonResponse
+    {
+        DB::beginTransaction();
         try{
             $authUser = auth()->user();
             $agency = $authUser->agency;
             $agency->title = $request->title;
+            $agency->phone_code = $request->phone_code;
             $agency->phone_number = $request->phone_number;
             $agency->address1 = $request->address1;
             $agency->address2 = $request->address2;
             $agency->city = $request->city;
-            $agency->country = $request->country;
+            $agency->state = $request->state;
+            $agency->country_id = $request->country_id;
             $agency->zipcode = $request->zipcode;
             $agency->save();
 
-            return ApiResponse::success([], 'Account deleted successfully.', 200);
+            DB::commit();
+            return ApiResponse::success([], 'Agency profile updated successfully.', 200);
         }catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
@@ -237,7 +229,7 @@ class AuthController extends Controller
             }
             $result = $query->paginate($perPage);
             $users = new UserPaginatedResource($result);
-            return ApiResponse::success($users, 'success', 200);
+            return ApiResponse::successObject($users, 'success', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);

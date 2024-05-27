@@ -10,8 +10,10 @@ import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import SubMenuItem from "@/pages/Account/Components/AcountAside/SubMenuItem.vue";
+import { useAccountStore } from "@/store/account.store";
 
 const store = useGalleryStore();
+const accountStore = useAccountStore();
 const router = useRouter();
 
 const model = shallowRef([
@@ -76,6 +78,8 @@ const model = shallowRef([
 
 async function initData() {
     await store.dispatchGetGalleryImages();
+    accountStore.dispatchGetCountries();
+    accountStore.dispatchGetTimezones();
 }
 
 onMounted(() => {

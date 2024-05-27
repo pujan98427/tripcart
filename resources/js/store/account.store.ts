@@ -1,11 +1,17 @@
 import { defineStore } from "pinia";
-import { updateProfile, checkUsername } from "../services/account";
+import {
+    updateProfile,
+    checkUsername,
+    getAgencyProfile, updateAgencyProfile
+} from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
+import { Agency } from "../services/account/types";
 export const useAccountStore = defineStore("account", {
     state: () => ({
         timezones: [] as Timezone[],
         countries: [] as Country[],
+        companyProfile: [] as Agency[],
     }),
     getters: {
 
@@ -24,6 +30,14 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchCheckUsername(formData) {
             return await checkUsername(formData);
+        },
+
+        async dispatchUpdateAgencyProfile(formData: Agency) {
+            return await updateAgencyProfile(formData);
+        },
+        async dispatchGetAgencyProfile() {
+            const response =  await getAgencyProfile();
+            this.companyProfile = response.data.data;
         },
     },
 });

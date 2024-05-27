@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Http\Resources\User;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class AgencyResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            "id" => $this->id,
+            "user_id" => $this->user_id,
+            "title" => $this->title,
+            "description" => $this->description,
+            "travel_category_id" => $this->travel_category_id,
+            "has_custom_domain" => $this->has_custom_domain,
+            "domain" => $this->domain,
+            "currency" => $this->currency,
+            "custom_domain" => $this->custom_domain,
+            "address1" => $this->address1,
+            "address2" => $this->address2,
+            "city" => $this->city,
+            "state" => $this->state,
+            "zipcode" => $this->zipcode,
+            "phone_code" => $this->phone_code,
+            "phone_number" => $this->phone_number,
+            "country_id" => $this->country_id,
+        ];
+    }
+}
