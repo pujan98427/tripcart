@@ -34,3 +34,13 @@ export async function deleteAgencyProfile(formData)
 {
     return await Api().post("/auth/delete-agency-account", formData);
 }
+
+export async function getAgencyUsers(filter, perPage)
+{
+    return await Api().get("/auth/list-users?filter="+filter+"&perPage="+perPage);
+}
+
+export async function addAgencyUsers(formData)
+{
+    return await Api().post("/auth/add-user", formData);
+}

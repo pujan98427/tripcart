@@ -1,39 +1,51 @@
-<script setup>
-import { ref } from "vue";
+<script setup lang="ts">
+import { onMounted, PropType, ref } from "vue";
 import Input from "@/components/Input.vue";
-import SelectField from "@/components/SelectField.vue";
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import UserCheckSvg from "@/svgs/UserCheckSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
+import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
+import { useAccountStore } from "@/store/account.store.ts";
+import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
-const countryCode = ref([
-    {
-        code: "+977 ",
-        slug: "nepal",
+const toast = createToaster();
+const store = useAccountStore();
+
+defineProps({
+    user: {
+        type: Object as PropType<Profile>,
+        required: false
     },
-    {
-        code: " +91",
-        slug: "India",
-    },
-]);
-const countryList = ref([
-    {
-        name: "Nepal ",
-        slug: "nepal",
-    },
-    {
-        name: " India",
-        slug: "India",
-    },
-    {
-        name: " India",
-        slug: "India",
-    },
-]);
+})
+
+const userData = ref<Profile>(<Profile>{});
+const validationErrors = ref();
+const submitting = ref(false);
+
+async function storeUser(){
+    submitting.value = true;
+    try{
+        const formData = userData.value;
+        const response = await store.dispatchAddAgencyUsers(formData);
+        if(response){
+            toast.success(response.data.message);
+            userData.value = <Profile>{}
+        }
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+        toast.error(error.response.data.message);
+    }finally {
+        submitting.value = false;
+    }
+}
+
+onMounted(() => {
+
+});
 </script>
 
 <template>
@@ -43,60 +55,28 @@ const countryList = ref([
         <p class="text-base-70 text-sm mt-2">
             New user account creation and site access.
         </p>
-        <div
-            class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"
-        ></div>
-        <form class="space-y-6">
+        <div class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"></div>
+        <form class="space-y-6" @submit.prevent="storeUser">
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label
-                        for="trip"
-                        class="text-sm font-semibold text-base-60"
-                    >
-                        Basic Information</label
-                    >
+                    <label for="trip" class="text-sm font-semibold text-base-60">Basic Information</label>
                 </div>
-                <div
-                    class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl"
-                >
+                <div class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl">
                     <div class="">
-                        <label
-                            for="trip"
-                            class="text-sm font-medium text-base-100"
-                        >
-                            Full Name</label
-                        >
-                        <Input
-                            type="text"
-                            class="mt-1.5"
-                            placeholder="Name here..."
-                        />
+                        <label for="trip" class="text-sm font-medium text-base-100">First Name</label>
+                        <Input v-model="userData.first_name" type="text" class="mt-1.5" placeholder="Enter first name" />
                     </div>
                     <div class="">
-                        <label
-                            for="trip"
-                            class="text-sm font-medium text-base-100"
-                        >
-                            Email</label
-                        >
-                        <Input
-                            type="url"
-                            class="mt-1.5"
-                            placeholder="Email Address..."
-                        />
+                        <label for="trip" class="text-sm font-medium text-base-100">Last Name</label>
+                        <Input v-model="userData.last_name" type="text" class="mt-1.5" placeholder="Enter last name" />
                     </div>
                     <div class="">
-                        <label
-                            for="trip"
-                            class="text-sm font-medium text-base-100"
-                        >
-                            Designation (Optional)</label
-                        >
-                        <Input
-                            type="text"
-                            class="mt-1.5"
-                            placeholder="Tour Manager"
-                        />
+                        <label for="trip" class="text-sm font-medium text-base-100">Email</label>
+                        <Input v-model="userData.email" type="email" class="mt-1.5" placeholder="Enter email address" />
+                    </div>
+                    <div class="">
+                        <label for="trip" class="text-sm font-medium text-base-100">Designation (Optional)</label>
+                        <Input v-model="userData.designation" type="text" class="mt-1.5" placeholder="Enter designation" />
                     </div>
                 </div>
             </div>
@@ -107,84 +87,53 @@ const countryList = ref([
 
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label
-                        for="trip"
-                        class="text-sm font-semibold text-base-60"
-                    >
-                        Permissions</label
-                    >
+                    <label for="trip" class="text-sm font-semibold text-base-60">Permissions</label>
                 </div>
-                <div
-                    class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl"
-                >
+                <div class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl">
                     <div class="">
                         <div class="flex items-center justify-between">
-                            <label
-                                for="trip"
-                                class="text-sm inline-flex gap-2 font-medium text-base-100"
-                            >
+                            <label for="trip" class="text-sm inline-flex gap-2 font-medium text-base-100">
                                 <span class="text-base-50">
                                     <UserCheckSvg />
                                 </span>
-                                Allow Admin Access</label
-                            >
+                                Allow Admin Access</label>
                             <SwitchToggle />
                         </div>
 
-                        <div
-                            class="bg-primary-10 rounded-lg text-sm text-base-80 mt-4 px-4 py-2.5"
-                        >
+                        <div class="bg-primary-10 rounded-lg text-sm text-base-80 mt-4 px-4 py-2.5">
                             Enabling this access will provide your team member
                             full access to your site.
                         </div>
                     </div>
                     <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50">
-                                <TripSvg />
-                            </span>
-                            Manage Tours</label
-                        >
+                        <label for="trip" class="text-sm inline-flex gap-2 font-medium text-base-100">
+                            <span class="text-base-50"><TripSvg /></span>
+                            Manage Tours
+                        </label>
                         <SwitchToggle />
                     </div>
                     <div class="border-t border-base-30"></div>
                     <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50">
-                                <PinSvg />
-                            </span>
-                            Manage Posts</label
-                        >
+                        <label for="trip" class="text-sm inline-flex gap-2 font-medium text-base-100">
+                            <span class="text-base-50"><PinSvg /></span>
+                            Manage Posts
+                        </label>
                         <SwitchToggle />
                     </div>
                     <div class="border-t border-base-30"></div>
                     <div class="flex items-center justify-between">
-                        <label
-                            for="trip"
-                            class="text-sm inline-flex gap-2 font-medium text-base-100"
-                        >
-                            <span class="text-base-50">
-                                <FileSvg />
-                            </span>
-                            Manage Pages</label
-                        >
+                        <label for="trip" class="text-sm inline-flex gap-2 font-medium text-base-100">
+                            <span class="text-base-50"><FileSvg /></span>
+                            Manage Pages
+                        </label>
                         <SwitchToggle />
                     </div>
                 </div>
             </div>
 
-            <!-- form field -->
-
-            <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5"> Add New User </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"> <spinner-svg1 class="mr-1 mt-1" v-if="submitting"/> Add New User </Button>
         </form>
     </div>
 </template>

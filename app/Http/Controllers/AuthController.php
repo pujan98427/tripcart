@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\UserType;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
+use App\Http\Requests\AgencyUserRequest;
 use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Response\ApiResponse;
@@ -18,6 +19,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -171,14 +173,10 @@ class AuthController extends Controller
         }
     }
 
-    public function storeAgencyUser(Request $request): JsonResponse
+    public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
         $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'required',
-            'designation' => 'nullable',
-            'permission' => 'array'
+
         ]);
 
         DB::beginTransaction();
@@ -191,12 +189,13 @@ class AuthController extends Controller
             }else{
                 $user = new User();
             }
+            $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
             $user->last_name = $request->last_name;
             $user->email = $request->email;
             $user->designation = $request->designation;
             $user->agency_id = $agency->id;
-            $user->user_type = UserType::TRAVELADMIN;
+            $user->user_type = UserType::TRAVELAGENT;
             $user->password = Hash::make('tripcart');
             $user->save();
 

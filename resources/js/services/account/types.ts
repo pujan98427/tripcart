@@ -21,6 +21,9 @@ export type Profile = {
     linkedin_link: string;
     youtube_link: string;
     timezone_id: number;
+    designation: string;
+    created_at: string;
+    updated_at: string;
 }
 
 export type UpdateProfileValidation = {
