@@ -12,7 +12,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
@@ -20,6 +20,8 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
+import { usePageStore } from "@/store/page.store.ts";
+import Api from "@/services/Api.ts";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -32,6 +34,7 @@ const emptyMessage = ref({
     title: "No pages available",
 });
 const seoData = ref<Array<any>>([]);
+const store = usePageStore();
 
 onMounted(() => {
     fetchPages();
@@ -40,46 +43,38 @@ onMounted(() => {
 const debounceFn = useDebounceFn(() => {
     fetchPages();
 }, 500);
-const fetchPages = (): void => {
-    axios
-        .get("/blog-pages", { params: filters.value })
-        .then((response: AxiosResponse) => {
-            // if (response.data.data.length < 1 && filters.value.page > 1) {
-            //     filters.value.page = filters.value.page - 1;
-            // } else {
-            //     pages.value = response.data;
-            // }
-            pages.value = response.data;
-
-            if (
-                filters.value.page != 1 &&
-                response.data.data.length < 1 &&
-                filters.value.search_blog_page.length > 0
-            ) {
-                loading.value = true;
-                filters.value.page = 1;
-            } else {
-                filters.value.page = response.data.meta.current_page;
-                loading.value = false;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
+const fetchPages = async(): void => {
+    try{
+        const response = await store.dispatchGetPages({ params: filters.value });
+        pages.value = response.data;
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_blog_page.length > 0
+        ) {
+            loading.value = true;
+            filters.value.page = 1;
+        } else {
+            filters.value.page = response.data.meta.current_page;
             loading.value = false;
-            if (
-                pages.value.data.length < 1 &&
-                filters.value.search_blog_page.length > 0
-            ) {
-                emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
-            }
-        });
+        }
+
+        loading.value = false;
+        if (
+            response.data.data.length < 1 &&
+            filters.value.search_blog_page.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
+
+
 };
 
 const deleteBlogPages = (slug: string): void => {
-    axios
+    Api()
         .delete(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
@@ -107,7 +102,7 @@ const confirmDelete = (): void => {
 };
 
 const deleteSelected = (): void => {
-    axios
+    Api()
         .post("/delete-selected-blog-pages", {
             blog_page_slugs: checkedBlogPages.value,
         })
@@ -125,7 +120,7 @@ const cancelDelete = (): void => {
 };
 
 const clonePage = (slug): void => {
-    axios
+    Api()
         .post("/blog-page/clone", { slug })
         .then(() => {
             fetchPages();
@@ -196,7 +191,7 @@ function paginationData(pagination_param, page_no) {
     }
 }
 const fetchSeo = (): void => {
-    axios
+    Api()
         .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;

@@ -13,7 +13,7 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
@@ -21,6 +21,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
+import Api from "@/services/Api.ts";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -41,7 +42,7 @@ const debounceFn = useDebounceFn(() => {
     fetchPosts();
 }, 500);
 const fetchPosts = (): void => {
-    axios
+    Api()
         .get("/posts", { params: filters.value })
         .then((response: AxiosResponse) => {
             // if (response.data.data.length < 1 && filters.value.page > 1) {
@@ -79,7 +80,7 @@ const fetchPosts = (): void => {
 };
 
 const deletePostCategories = (slug: string): void => {
-    axios
+    Api()
         .delete(`/posts/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
@@ -107,7 +108,7 @@ const confirmDelete = (): void => {
 };
 
 const deleteSelected = (): void => {
-    axios
+    Api()
         .post("/delete-selected-posts", {
             post_slugs: checkedPosts.value,
         })
@@ -125,7 +126,7 @@ const cancelDelete = (): void => {
 };
 
 const clonePost = (slug): void => {
-    axios
+    Api()
         .post("/post/clone", { slug })
         .then(() => {
             fetchPosts();
@@ -196,7 +197,7 @@ function paginationData(pagination_param, page_no) {
     }
 }
 const fetchSeo = (): void => {
-    axios
+    Api()
         .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;

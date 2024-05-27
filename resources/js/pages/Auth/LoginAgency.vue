@@ -37,7 +37,7 @@ const agencyError = ref<AgencyErrorInterface>({});
 
 function storeAgency(): void {
     axios
-        .post('/travel/agency', {
+        .post('/api/v1/travel/agency', {
             title: agency.value.name,
             category: agency.value.category,
         })
@@ -63,7 +63,7 @@ const categories = ref<Array<TravelCategoryInterface>>([]);
 
 async function fetchCategories() {
     try {
-        const response = await axios.get('/travel/categories');
+        const response = await axios.get('api/v1/travel/categories');
         categories.value = response.data.data;
         categories.value.unshift({
             title: 'Select a category',
