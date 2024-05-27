@@ -127,7 +127,7 @@ onMounted(() => {
                             <h2 class="text-xl text-base-100">
                                 Are you sure you want to delete?
                             </h2>
-                            <button class="text-alert-red hover:opacity-70" @click="emits('cancelDelete')">
+                            <button class="text-alert-red hover:opacity-70" @click.prevent="toggleDeleteModal">
                                 <CrossSvg />
                             </button>
                         </div>
@@ -141,7 +141,7 @@ onMounted(() => {
                         <Input type="text" class="mt-4" :placeholder="store.companyProfile.title" v-model="securityKey"/>
 
                         <div class="flex items-center justify-end mt-6 space-x-4">
-                            <Button class="w-full flex" :danger="true" @click="confirmDelete">
+                            <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">
                                 <spinner-svg1 class="mr-1 mt-1" v-if="deleteSubmitting"/>  <span>I Understand, Delete My Account</span>
                             </Button>
                         </div>
