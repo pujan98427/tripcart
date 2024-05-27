@@ -148,4 +148,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(EmailSequenceEmail::class);
     }
+
+    public function emailSequenceGlobals(): HasOne
+    {
+        return $this->hasOne(EmailSequenceGlobal::class);
+    }
 }
