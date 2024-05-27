@@ -3,12 +3,13 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
-import { computed, onMounted, reactive, ref, watch } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { useRoute, useRouter } from "vue-router";
-import { debounce } from "lodash";
-import { createToaster } from "@/toast";
-import { useAuthStore } from "@/store/useAuthStore";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import {computed, onMounted, reactive, ref, watch} from "vue";
+import axios, {AxiosError, AxiosResponse} from "axios";
+import {useRoute, useRouter} from "vue-router";
+import {debounce} from "lodash";
+import {createToaster} from "@/toast";
+import {useAuthStore} from "@/store/useAuthStore.js";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -35,7 +36,7 @@ const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
 const postSeo = ref(false);
 let seoSocialType = ref(null);
-const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
+const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} =
     useImageModal();
 const {
     selectedImage,
@@ -61,6 +62,67 @@ let seoSelectedImage = ref({
 
 const postCategories = ref();
 const authors = ref();
+
+
+const newPostCategoryModal = ref(false);
+
+interface createPostCategoryInterface {
+    title?: string;
+    parent_id?: string | number | null;
+}
+
+interface postCategoryValidationErrorsInterface {
+    title: Array<string>;
+}
+
+const postCategoryFormData = ref<createPostCategoryInterface>({
+    title: "",
+    parent_id: "",
+});
+
+const postCategoryValidationErrors = ref<postCategoryValidationErrorsInterface>({
+    title: [],
+});
+
+
+function toggleCategoryModal() {
+    newPostCategoryModal.value = !newPostCategoryModal.value;
+}
+
+function closePostCategoryModal() {
+    document.body.classList.remove("overflow-hidden");
+    newPostCategoryModal.value = false;
+}
+
+const createPostCategory = (): void => {
+    const form = new FormData();
+    form.append("title", postCategoryFormData.value.title);
+    form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
+
+    axios({
+        method: "POST",
+        url: "/api/v1/post-categories",
+        data: form,
+        headers: {"Content-Type": "multipart/form-data"},
+    })
+        .then((response: AxiosResponse) => {
+            newPostCategoryModal.value = false;
+            postCategoryFormData.value = {
+                title: "",
+                parent_id: "",
+            };
+            fetchParentData();
+            // getParentAndChildDestinations();
+            // fetchParentDestinations();
+            // generalTrip.value.destinations.push(response.data.data.label);
+            toast.success("Created successfully");
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            destinationValidationErrors.value = error.response.data.errors;
+        });
+};
+
 
 const fetchParentData = () => {
     axios
@@ -109,7 +171,7 @@ const defaultPublishedDate = () => {
 
     // Extract day, month, and year
     let day = today.getDate();
-    let month = today.toLocaleString("default", { month: "long" });
+    let month = today.toLocaleString("default", {month: "long"});
     let year = today.getFullYear();
 
     // Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
@@ -233,7 +295,7 @@ const createPost = (): void => {
             toast.success("Created successfully");
             router.push({
                 name: "update-post",
-                params: { slug: formData.value.slug}
+                params: {slug: formData.value.slug}
             });
             slug.value = formData.value.slug;
             createMode.value = false;
@@ -470,6 +532,7 @@ function closeModal2() {
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
             @removeImageFromGallery="removeImageFromGallery"
+            @toggleCategoryModalPost="toggleCategoryModal"
         />
         <main>
             <section class="">
@@ -501,7 +564,7 @@ function closeModal2() {
                                     target="_blank"
                                     :href="postUrl"
                                 >
-                                    {{ postUrl}}
+                                    {{ postUrl }}
                                 </a>
                                 <span
                                     v-if="editTitle"
@@ -539,7 +602,7 @@ function closeModal2() {
                                 v-if="!editTitle"
                                 @click="editTitle = !editTitle"
                             >
-                                <EditSvg />
+                                <EditSvg/>
                             </span>
                         </span>
                         <ValidationError
@@ -733,7 +796,7 @@ function closeModal2() {
                                                                 galleryDirective.attachmentDetail = false
                                                             "
                                                         >
-                                                            <CrossSvg />
+                                                            <CrossSvg/>
                                                         </button>
                                                     </div>
                                                     <div
@@ -943,7 +1006,7 @@ function closeModal2() {
                                                             <span
                                                                 class="inline-block text-center text-primary-100"
                                                             >
-                                                                <UploadSvg />
+                                                                <UploadSvg/>
                                                             </span>
                                                             <p
                                                                 class="text-sm mt-3"
@@ -989,7 +1052,7 @@ function closeModal2() {
                                                                         )
                                                                     "
                                                                 >
-                                                                    <DeleteSvg />
+                                                                    <DeleteSvg/>
                                                                 </button>
                                                                 <div
                                                                     class="before:content-[''] before:block before:pt-[70%] rounded-lg"
@@ -1066,7 +1129,7 @@ function closeModal2() {
                                     <span
                                         class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
                                     >
-                                        <DeleteAlertSvg />
+                                        <DeleteAlertSvg/>
                                     </span>
                                     <ul class="mt-6 space-y-3 inline-block">
                                         <li
@@ -1084,6 +1147,82 @@ function closeModal2() {
                                 </div>
                             </Modal>
                         </template>
+                        <transition
+                            enter-active-class="transition ease-out duration-100"
+                            enter-from-class="transform opacity-0 scale-95"
+                            enter-to-class="transform opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75"
+                            leave-from-class="transform opacity-100 scale-100"
+                            leave-to-class="transform opacity-0 scale-95"
+                        >
+                            <Modal
+                                v-if="newPostCategoryModal"
+                                :max-height="'max-height-auto'"
+                                :overflow-true="'overflow-y-hidden'"
+                                title="Add New Post Category"
+                                @closeModal="closePostCategoryModal"
+                            >
+                                <form @submit.prevent="createPostCategory">
+                                    <div class="mt-4 border-t border-base-20"></div>
+                                    <div class="space-y-4 mt-8">
+                                        <!-- field -->
+                                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                                            <div
+                                                class="basis-[200px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    class="text-sm font-semibold text-base-100"
+                                                    for="name"
+                                                >
+                                                    Title</label
+                                                >
+                                            </div>
+                                            <div class="flex-1">
+                                                <Input
+                                                    v-model="postCategoryFormData.title"
+                                                    class="w-full"
+                                                    placeholder="Enter title"
+                                                    type="text"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <!-- field -->
+                                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                                            <div
+                                                class="basis-[200px] inline-flex items-center gap-1.5"
+                                            >
+                                                <label
+                                                    class="text-sm font-semibold text-base-100"
+                                                    for="parent_dest"
+                                                >
+                                                    Select Parent</label
+                                                >
+                                            </div>
+                                            <div class="flex items-center gap-1.5 flex-1">
+                                                <v-select
+                                                    v-model="postCategoryFormData.parent_id"
+                                                    :options="postCategories"
+                                                    class="w-full"
+                                                    clearable
+                                                    placeholder="Select Parent Destination"
+                                                    selectOnTab
+                                                >
+                                                    <template v-slot:no-options>
+                                                        <span></span>
+                                                    </template>
+                                                </v-select>
+                                            </div>
+                                        </div>
+
+                                        <div class="">
+                                            <Button class="px-6 py-2" type="submit"> Add</Button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </Modal>
+                        </transition>
+
                     </div>
                 </div>
                 <PageSeoSetting

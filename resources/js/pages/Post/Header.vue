@@ -33,6 +33,7 @@ const emits = defineEmits([
     "removeImageFromGallery",
     "submit",
     "toggleSeoModal",
+    "toggleCategoryModalPost",
 ]);
 
 // Delete
@@ -72,6 +73,11 @@ const toggleImageModal = () => {
     return emits("toggleImageModalPost");
 };
 
+const toggleCategoryModal = () => {
+    return emits("toggleCategoryModalPost");
+};
+
+
 const toggleSeoModal = () => {
     return emits("toggleSeoModal");
 };
@@ -107,7 +113,6 @@ const emitAfterClickOutside = (event) => {
 };
 
 onMounted(() => {
-    console.log("header view", props.formData.author_id);
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -274,17 +279,24 @@ onUnmounted(() => {
                                     <template v-slot:no-options>
                                         <span></span>
                                     </template>
+                                    <template #list-footer>
+                                    <div
+                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
+                                    >
+                                        <button
+                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            type="button"
+                                            @click="toggleCategoryModal"
+                                        >
+                                            Add New Post Category
+                                        </button>
+                                    </div>
+                                </template>
                                 </v-select>
                                 <ValidationError
                                     :errors="validationErrors.post_category_id"
                                 />
-                                <a
-                                    class="text-sm text-blue-500 mt-2"
-                                    href="/post-category/create"
-                                    target="_blank"
-                                >
-                                    Add New Category
-                                </a>
+
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
                             <fieldset>

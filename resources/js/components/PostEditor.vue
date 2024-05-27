@@ -111,25 +111,6 @@ const editor = new EditorJS({
                     byFile: props.fileUploadUrl+"/api/v1/upload-file", // Your backend file uploader endpoint
                     byUrl: props.fileUploadUrl+"/api/v1/fetchUrl", // Your endpoint that provides uploading by Url
                 },
-                // uploader: {
-                //     uploadByFile(file) {
-                //         const formData = new FormData();
-                //         formData.append('image', file);
-                //         return fetch('http://localhost:8000/api/v1/upload-file', {
-                //             method: 'POST',
-                //             body: formData,
-                //         })
-                //             .then(response => response.json())
-                //             .then(data => ({
-                //                 success: 1,
-                //                 file: { url: data.location },
-                //             }))
-                //             .catch(error => ({
-                //                 success: 0,
-                //                 message: error.message,
-                //             }));
-                //     }
-                // }
             },
         },
     },

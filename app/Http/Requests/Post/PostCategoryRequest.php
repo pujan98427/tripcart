@@ -22,10 +22,10 @@ class PostCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255'],
+            'title'       => ['required', 'string', 'max:255'],
+            'slug'        => ['sometimes', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'parent_id' => ['nullable'],
+            'parent_id'   => ['nullable'],
         ];
     }
 }
