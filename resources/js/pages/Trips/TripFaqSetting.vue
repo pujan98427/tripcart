@@ -144,7 +144,7 @@ function saveDescription(index: number | string, data: object): void {
 
 function fetchSavedFaqs(): void {
     axios
-        .get(`/api/v1/trip/${useTrip.getOldSlug}/faqs`)
+        .get(`/trip/${useTrip.getOldSlug}/faqs`)
         .then((response: AxiosResponse) => {
             let savedFaqs = response.data.faqs;
             faqTitle.value = response.data.title;

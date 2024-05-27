@@ -121,7 +121,7 @@ const infoValidationErrors = ref<infoValidationErrorsInterface>({
 const createTripInfo = (): void => {
     infoValidationErrors.value = [];
     axios
-        .post(`/api/v1/trip/create-trip-infos/${useTrip.getOldSlug}`, {
+        .post(`/trip/create-trip-infos/${useTrip.getOldSlug}`, {
             ...newInfo.value,
         })
         .then((response: AxiosResponse) => {

@@ -2,12 +2,14 @@ import { computed, ref } from "vue";
 
 import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
-
+import { Profile } from "@/services/account/types.ts";
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
-    const user = ref({
+    const user = ref<Profile>({
         name: "",
+        first_name: "",
+        last_name: "",
         email: "",
         email_verified: false,
         avatar: "",

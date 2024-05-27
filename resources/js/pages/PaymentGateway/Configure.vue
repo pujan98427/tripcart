@@ -35,7 +35,7 @@ onMounted(() => {
 const fetchConfigurations = (): void => {
   paymentGatewayType.value = route.params.paymentGatewayType;
   axios
-    .get(`/api/v1/user-payment-gateway-credentials/${paymentGatewayType.value}`)
+    .get(`/user-payment-gateway-credentials/${paymentGatewayType.value}`)
     .then((response: AxiosResponse) => {
       configurations.value = response.data;
       loading.value = false;
@@ -58,7 +58,7 @@ const saveConfiguration = (): void => {
   });
 
   axios
-    .post(`/api/v1/user-payment-gateway-credentials/${paymentGatewayType.value}`, { ...formData.value })
+    .post(`/user-payment-gateway-credentials/${paymentGatewayType.value}`, { ...formData.value })
     .then((response: AxiosResponse) => {
       toast.success(response.data.message);
       validationErrors.value = {};
@@ -74,7 +74,7 @@ const saveConfiguration = (): void => {
 
 const deleteConfiguration = (): void => {
   axios
-    .delete(`/api/v1/user-payment-gateway-credentials/${paymentGatewayType.value}`)
+    .delete(`/user-payment-gateway-credentials/${paymentGatewayType.value}`)
     .then((response: AxiosResponse) => {
       toast.success('Payment gateway configuration deleted successfully');
       fetchConfigurations();

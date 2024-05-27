@@ -2,7 +2,7 @@ import { computed, ref } from "vue";
 
 import axios from "axios";
 import { defineStore } from "pinia";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export const useTripStore = defineStore("useTripStore", () => {
     /**
@@ -126,7 +126,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function saveFaq() {
         return new Promise((resolve, reject) => {
             axios
-                .post(`/api/v1/trip/${oldSlug.value}/faqs`, {
+                .post(`/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
                     title: faqTitle.value,
                 })
@@ -143,7 +143,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function savePricing() {
         return new Promise((resolve, reject) => {
             axios
-                .post(`/api/v1/trip/${oldSlug.value}/prices`, {
+                .post(`/trip/${oldSlug.value}/prices`, {
                     pricing: pricing.value.filter((p) => p.sellingPrice),
                 })
                 .then((response) => resolve(response))
@@ -174,7 +174,7 @@ export const useTripStore = defineStore("useTripStore", () => {
 
     function fetchInfos() {
         axios
-            .get(`/api/v1/trip/${oldSlug.value}/get-trip-info`)
+            .get(`/trip/${oldSlug.value}/get-trip-info`)
             .then((response) => {
                 infos.value = response.data.data;
             });
@@ -183,7 +183,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function saveInfo() {
         return new Promise((resolve, reject) => {
             try {
-                axios.post(`/api/v1/trip/${oldSlug.value}/save-trip-info`, {
+                axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
                     infos: infos.value,
                 });
 
@@ -275,7 +275,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     function fetchCategories(immediate = false) {
         if (immediate || priceCategories.value.length < 1) {
             axios
-                .get("/api/v1/travel/swift/price-categories")
+                .get("/travel/swift/price-categories")
                 .then((response) => {
                     priceCategories.value = response.data.data;
                 })

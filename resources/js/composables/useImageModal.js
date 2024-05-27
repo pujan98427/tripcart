@@ -19,7 +19,7 @@ export default function useImageModal() {
 
     const getGalleryImages = () => {
         axios
-            .get('/api/v1/gallery/get-uploaded-images')
+            .get('/gallery/get-uploaded-images')
             .then((response) => {
                 images.value = response.data.data;
             })

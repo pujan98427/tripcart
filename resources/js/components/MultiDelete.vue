@@ -1,6 +1,5 @@
 <script setup>
 import Button from "./Button.vue";
-import ButtonOutline from "./ButtonOutline.vue";
 
 const props = defineProps({
     imageIds: Array,
@@ -17,14 +16,12 @@ const emits = defineEmits(["deleteClicked", "deleteCancelled"]);
                 }}
                 Selected</span
             >
-            <Button class="py-[7px] px-6" @click="$emit('deleteClicked')">
+            <Button :danger="true" @click="$emit('deleteClicked')">
                 Delete
             </Button>
-            <ButtonOutline
-                class="py-[7px] px-6"
-                @click="$emit('deleteCancelled')"
-                >Cancel</ButtonOutline
-            >
+            <Button :outline="true" @click="$emit('deleteCancelled')">
+                Cancel
+            </Button>
         </div>
     </div>
 </template>

@@ -52,7 +52,10 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+Route::get('/countries', [\App\Http\Controllers\CountryColtroller::class, 'getCountries']);
+Route::get('/timezones', [\App\Http\Controllers\CountryColtroller::class, 'getTimezones']);
 Route::post('/upload-file', [FileController::class, 'upload']);
+Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -60,6 +63,15 @@ Route::middleware('auth:sanctum')->group(function () {
 
   Route::prefix('auth')->group(function () {
     Route::post('password-change', [AuthController::class, 'changePassword']);
+    Route::post('check-username', [AuthController::class, 'checkUsername']);
+    Route::post('upload-avatar', [AuthController::class, 'uploadAvatar']);
+    Route::post('update-profile', [AuthController::class, 'updateProfile']);
+    Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
+    Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
+    Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
+    Route::post('add-users', [AuthController::class, 'storeAgencyUser']);
+    Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
+    Route::delete('delete-user/{user_id}', [AuthController::class, 'deleteAgencyUser']);
   });
 
   Route::prefix('travel')->group(function () {

@@ -28,9 +28,9 @@ class PageController extends Controller
 
     public function store(PageRequest $request): JsonResponse
     {
-        $validatedData                 = $request->validated();
-        $validatedData["user_id"]      = auth()->id();
-        $validatedData["author_id"]    = auth()->id();
+        $validatedData = $request->validated();
+        $validatedData["user_id"] = auth()->id();
+        $validatedData["author_id"] = auth()->id();
         $validatedData["published_on"] = now();
         try {
             DB::beginTransaction();
@@ -39,7 +39,7 @@ class PageController extends Controller
             if ($request->filled('gallery_id')) {
                 GalleryService::storeGalleryAssociations($request->gallery_id, $page->id, BlogPage::class);
             }
-            Cache::forget("posts_list_".auth()->user()->slug);
+            Cache::forget("posts_list_" . auth()->user()->slug);
 
             DB::commit();
 
@@ -74,7 +74,7 @@ class PageController extends Controller
 
     public function update(PageRequest $request, string $slug): JsonResponse
     {
-        $blogPage      = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->first();
+        $blogPage = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->first();
         $validatedData = $request->validated();
 
         $blogPage->update($validatedData);
@@ -108,7 +108,7 @@ class PageController extends Controller
         if ($galleryableId = BlogPage::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
-        Cache::forget("pages_list_".auth()->user()->slug);
+        Cache::forget("pages_list_" . auth()->user()->slug);
 
         ApiResponse::noContent();
     }
@@ -116,7 +116,7 @@ class PageController extends Controller
     public function deleteSelectedPages(Request $request): void
     {
         BlogPage::whereUserId(auth()->id())->whereIn('slug', $request->blog_page_slugs)->delete();
-        Cache::forget("blog_pages_list_".auth()->user()->slug);
+        Cache::forget("blog_pages_list_" . auth()->user()->slug);
         foreach ($request->blog_page_slugs as $page_slug) {
             Cache::forget($page_slug);
         }
@@ -130,7 +130,7 @@ class PageController extends Controller
             try {
                 DB::beginTransaction();
                 $page = $oldBlogPage->replicate()->fill([
-                    "title"     => $oldBlogPage->title." Copy",
+                    "title"     => $oldBlogPage->title . " Copy",
                     "slug"      => Str::slugify(BlogPage::class, $oldBlogPage->title),
                     "published" => false,
                 ]);
@@ -164,7 +164,8 @@ class PageController extends Controller
         }
 
         return ApiResponse::success([
-            'pages' => $pagesQuery->get(),
+            'pages'         => $pagesQuery->get(),
+            'fileUploadUrl' => url("/"),
         ], 'Fetched successfully');
     }
 }

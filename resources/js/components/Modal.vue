@@ -7,12 +7,12 @@ const props = defineProps({
     },
     maxWidth: {
         type: String,
-        default:'',
+        default:"",
         required: false,
     },
     maxHeight: {
         type: String,
-        default:'',
+        default:"",
         required: false,
     },
     fullHeight: {
@@ -22,7 +22,7 @@ const props = defineProps({
     },
     overflowTrue: {
         type: String,
-        default:'',
+        default:"",
         required: false,
     }
 
@@ -41,7 +41,7 @@ const close = () => {
                 @click.prevent="close"></div>
             <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)]  "
             :class="[props.maxWidth == '' ? 'max-w-[824px]' : props.maxWidth, props.overflowTrue=='' ? 'overflow-y-auto' : props.maxWidth, props.fullHeight==true ? 'h-full':'']">
-                <div class="bg-white relative rounded-2xl p-8 " 
+                <div class="bg-white relative rounded-2xl p-8 "
                     :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
                     >
                     <h3 class="text-xl" v-if="props.title">

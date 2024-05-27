@@ -41,7 +41,7 @@ interface EmailSettingsValidationErrorInterface {
 
 const emailSettings = ref<EmailSettingsInterface>({
     sender_name : "",
-    sender_email : "", 
+    sender_email : "",
 });
 
 const emailSettingsValidationErrors = ref<EmailSettingsValidationErrorInterface>({
@@ -66,7 +66,7 @@ const saveIntegrationData = () => {
         integration_data : [],
     };
     axios
-    .post(`/api/v1/email-settings`, {
+    .post(`/email-settings`, {
             integration_type: selectedIntegration.value.identifier ?? 'custom',
             sender_name: emailSettings.value.sender_name,
             sender_email: emailSettings.value.sender_email,
@@ -102,7 +102,7 @@ function formatErrorResponse(response) {
 }
 const fetchEamilSettings = () => {
     axios
-    .get('/api/v1/email-settings')
+    .get('/email-settings')
     .then((response: AxiosResponse) => {
         emailSettings.value = response.data.data.user_detail;
         selectedIntegration.value = IntegrationData.value.find((integration) => integration.identifier === response.data.data.user_detail.integration_type);
@@ -113,7 +113,7 @@ const fetchEamilSettings = () => {
 }
 
 const testConnection =  ()=>{
-    axios.post(`/api/v1/email-settings/test-email-config`)
+    axios.post(`/email-settings/test-email-config`)
     .then((response: AxiosResponse) => {
         toast.success("Connection Successful");
     }).catch((error: AxiosError) => {

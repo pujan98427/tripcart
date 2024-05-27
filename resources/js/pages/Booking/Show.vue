@@ -74,7 +74,7 @@ const booking = ref<Booking>({
 
 function fetchBooking(): void {
     axios
-        .get(`/api/v1/bookings/${location.params.slug}`)
+        .get(`/bookings/${location.params.slug}`)
         .then((response: AxiosResponse) => {
             booking.value = response.data.data;
         })

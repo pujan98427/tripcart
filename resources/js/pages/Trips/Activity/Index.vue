@@ -35,7 +35,7 @@ onMounted(() => {
 
 const fetchActivities = (): void => {
     axios
-        .get("/api/v1/trip/activities", { params: filters.value })
+        .get("/trip/activities", { params: filters.value })
         .then((response: AxiosResponse) => {
             if (response.data.data.length < 1 && filters.value.page > 1) {
                 filters.value.page = filters.value.page - 1;
@@ -54,7 +54,7 @@ const fetchActivities = (): void => {
 
 const deleteActivity = (slug: string): void => {
     axios
-        .delete(`/api/v1/trip/activities/${slug}`)
+        .delete(`/trip/activities/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
             fetchActivities();
@@ -127,7 +127,7 @@ const confirmDelete = (): void => {
 
 const deleteSelected = () => {
     axios
-        .post("/api/v1/trip/delete-selected-activities", {
+        .post("/trip/delete-selected-activities", {
             activity_slugs: checkedActivities.value,
         })
         .then(() => {

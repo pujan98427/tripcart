@@ -224,7 +224,7 @@ export default [
     {
         path: "/media",
         name: "media",
-        component: importFromTripsDir("Gallery", "Index"),
+        component: import("../pages/Gallery/Index.vue"),
         meta: {
             title: "Media",
         },

@@ -191,7 +191,7 @@ onMounted(() => {
 
 const getTripsData = () => {
     axios
-        .post("/api/v1/trips/trips-page-builder", {
+        .post("/trips/trips-page-builder", {
             layout_settings: props.layout_settings,
         })
         .then((response) => {

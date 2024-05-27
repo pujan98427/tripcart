@@ -3,13 +3,12 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import Editor from "@/components/Editor.vue";
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import axios, {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
-import {useAuthStore} from "@/store/useAuthStore.js";
+import {useAuthStore} from "@/store/useAuthStore";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -21,13 +20,14 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
-
+import TableLoader from "@/components/TableLoader.vue";
 
 
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
+const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const parentSlug = ref(null);
@@ -53,17 +53,16 @@ const ErrorModal = ref(false);
 const originalImageId = ref(null);
 const galleryDirective = reactive({
     attachmentDetail: false,
-    selectedOption: "library",
+    selectedOption: "library"
 });
 let seoSelectedImage = ref({
     facebook: null,
-    twitter: null,
+    twitter: null
 });
 
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-// const pageUrl = computed(() => authStore.user.agency_domain +  "/" + formData.value.slug);
 
 const pageUrl = computed(() => {
     const { agency_domain } = authStore.user;
@@ -139,7 +138,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
     description: [],
     parent_id: [],
-    images : []
+    images: []
 });
 
 onMounted(() => {
@@ -147,10 +146,12 @@ onMounted(() => {
     fetchSeo();
     getGalleryImages();
     if (typeof slug.value != "undefined") {
+        fetchParentData(slug.value);
         fetchBlogPage(slug.value);
         btnText.value = "Update";
         createMode.value = false;
     } else {
+        fetchParentData()
         loaded.value = true;
     }
 });
@@ -162,7 +163,6 @@ const generateSlug = (name) => {
         .replace(/\s+/g, "-")
         .replace(/[^a-z0-9-]/g, "");
 };
-
 
 
 watch(
@@ -184,7 +184,7 @@ watch(
 const fetchBlogPage = (slug: string): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/blog-pages/${slug}`)
+        .get(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.page;
             loaded.value = true;
@@ -210,14 +210,15 @@ const createPage = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     axios
-        .post("/api/v1/blog-pages", { ...formData.value })
+        .post("/blog-pages", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
             router.push({
                 name: "update-blog-page",
-                params: { slug: formData.value.slug}
+                params: { slug: formData.value.slug }
             });
             createMode.value = false;
+            slug.value = formData.value.slug;
             btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
@@ -238,7 +239,7 @@ const updatePage = (): void => {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
     axios
-        .put(`/api/v1/blog-pages/${slug.value}`, { ...formData.value })
+        .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
         })
@@ -250,7 +251,7 @@ const updatePage = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -262,7 +263,7 @@ const saveNote = (note) => {
 };
 
 const submitForm = (publishedVal) => {
-    formData.value.published = publishedVal
+    formData.value.published = publishedVal;
     if (typeof route.params.slug != "undefined") {
         updatePage();
     } else {
@@ -270,12 +271,27 @@ const submitForm = (publishedVal) => {
     }
 };
 
+const pages = ref();
+
+const fetchParentData = (slug = null) => {
+    axios
+        .post("/api/v1/blog-page/get-parent-data", { slug: slug })
+        .then((response: AxiosResponse) => {
+            pages.value = response.data.data.pages;
+            fileUploadUrl.value = response.data.data.fileUploadUrl;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+};
+
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/delete-blog-page-image`, {
+            .post(`/delete-blog-page-image`, {
                 image_id: id,
-                slug: slug.value,
+                slug: slug.value
             })
             .then((response: AxiosResponse) => {
                 originalImageId.value = "";
@@ -337,6 +353,7 @@ interface galleryFormDataInterface {
     path: string;
     created_at: string;
 }
+
 const galleryFormData = ref<galleryFormDataInterface>({
     id: null,
     title: "",
@@ -346,7 +363,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     width: "",
     size: "",
     path: "",
-    created_at: "",
+    created_at: ""
 });
 
 function selectThisImage(image, socialType = null) {
@@ -366,7 +383,7 @@ function selectThisImage(image, socialType = null) {
             width: "",
             size: "",
             path: "",
-            created_at: "",
+            created_at: ""
         };
     }
 }
@@ -392,8 +409,8 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
+            `/gallery/update-image-info/${imageId.value}`,
+            galleryFormData.value
         )
         .then((response: AxiosResponse) => {
             getGalleryImages();
@@ -404,10 +421,12 @@ const updateImageInfo = (): void => {
             validationErrors.value = error.response.data.errors;
         });
 };
-function PageTitle(text){
+
+function PageTitle(text) {
     formData.value.title = text;
 
 }
+
 function handleTabChange(event) {
     galleryDirective.selectedOption = event.target.value;
 }
@@ -426,7 +445,9 @@ function closeModal2() {
 
 </script>
 <template>
-    <div class="bg-white min-h-full">
+    <TableLoader v-if="!loaded"/>
+
+    <div v-else class="bg-white min-h-full">
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -435,6 +456,7 @@ function closeModal2() {
             :createMode="createMode"
             :pageSeo="pageSeo"
             :pageUrl="pageUrl"
+            :pages="pages"
             @submit="submitForm"
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
@@ -453,7 +475,7 @@ function closeModal2() {
                             @input="PageTitle($event.target.innerText)"
                             autofocus
                         >
-                           {{formData.title}}
+                            {{ formData.title }}
                         </h2>
                         <!-- <input
                             v-model="formData.title"
@@ -471,9 +493,7 @@ function closeModal2() {
                                     class="text-base-50"
                                     :href="pageUrl"
                                 >
-                                    {{ authStore.user.agency_domain }}/
-                                    <span v-if="parentSlug">{{ parentSlug }}/</span>
-                                    <span v-if="!editTitle">{{ formData.slug }}</span>
+                                    {{ pageUrl }}
                                 </a>
                                 <span
                                     v-if="editTitle"
@@ -520,16 +540,11 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="mt-14">
-<!--                            <Editor-->
-<!--                                v-if="loaded"-->
-<!--                                :note="formData.description"-->
-<!--                                @save-note="saveNote"-->
-<!--                            />-->
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"
+                                :fileUploadUrl="fileUploadUrl"
                                 @save-note="saveNote"
-                                :fileUplodUrl="authStore.user.agency_domain"
                             />
                         </div>
                         <transition
@@ -689,7 +704,7 @@ function closeModal2() {
                                                             <strong
                                                                 class="flex-1 text-right"
                                                             >
-                                                                {{galleryFormData.title}}
+                                                                {{ galleryFormData.title }}
                                                             </strong>
                                                         </div>
                                                         <div
@@ -702,7 +717,7 @@ function closeModal2() {
                                                             <strong
                                                                 class="flex-1 text-right"
                                                             >
-                                                                {{galleryFormData.size}}
+                                                                {{ galleryFormData.size }}
                                                             </strong>
                                                         </div>
                                                         <div
@@ -715,7 +730,7 @@ function closeModal2() {
                                                             <strong
                                                                 class="flex-1 text-right"
                                                             >
-                                                                {{galleryFormData.created_at}}
+                                                                {{ galleryFormData.created_at }}
                                                             </strong
                                                             >
                                                         </div>
@@ -818,7 +833,8 @@ function closeModal2() {
                                                                     <Button
                                                                         classes="py-[7px] px-6 inline-flex"
                                                                         type="submit"
-                                                                    >Update</Button
+                                                                    >Update
+                                                                    </Button
                                                                     >
                                                                 </div>
                                                             </div>
@@ -1007,7 +1023,6 @@ function closeModal2() {
                 </div>
                 <PageSeoSetting
                     v-if="pageSeo"
-                    :description="formData.description"
                     :page-id="formData.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"

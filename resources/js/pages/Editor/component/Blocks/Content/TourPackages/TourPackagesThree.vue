@@ -145,7 +145,7 @@ onMounted(() => {
 });
 
 const getTripsData = () => {
-    axios.post('/api/v1/trips/trips-page-builder',{layout_settings:props.layout_settings})
+    axios.post('/trips/trips-page-builder',{layout_settings:props.layout_settings})
         .then((response) => {
             tripsData.value = response.data.trips;
             currency.value = response.data.currency;

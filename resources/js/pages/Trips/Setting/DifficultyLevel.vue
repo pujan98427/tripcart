@@ -59,7 +59,7 @@ onMounted(() => {
 
 const fetchDifficulyLevels = (): void => {
     axios
-        .get("/api/v1/difficulty-levels")
+        .get("/difficulty-levels")
         .then((response) => {
             difficultyLevelDatas.value = response.data.data;
         })
@@ -73,7 +73,7 @@ const deleteDifficultyLevel = (index, slug = null): void => {
     difficultyLevelDatas.value.splice(index, 1);
     if (slug) {
         axios
-            .delete(`/api/v1/difficulty-levels/${slug}`)
+            .delete(`/difficulty-levels/${slug}`)
             .then((response: AxiosResponse) => {
                 toast.success("Deleted successfully");
             })
@@ -86,7 +86,7 @@ const deleteDifficultyLevel = (index, slug = null): void => {
 const storeDifficultyLevel = (): void => {
     difficultyError.value = [];
     axios
-        .post(`/api/v1/difficulty-levels`, {
+        .post(`/difficulty-levels`, {
             difficulty_levels: difficultyLevelDatas.value,
         })
         .then((response: AxiosResponse) => {

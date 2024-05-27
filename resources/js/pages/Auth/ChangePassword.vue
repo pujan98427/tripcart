@@ -47,7 +47,7 @@ const passError = ref<PasswordErrorInterface>({
 
 function changePassword(): void {
     axios
-        .post(`/api/v1/auth/password-change`, pass.value)
+        .post(`/auth/password-change`, pass.value)
         .then((response: AxiosResponse) => {
             window.alert("Password changed");
             pass.value = {
@@ -101,7 +101,7 @@ function changePassword(): void {
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!oldPasswordTypePassword"
                                             @click="oldPasswordTypePassword = !oldPasswordTypePassword">
                                             <EyeSvg class="stroke-base-50 w-5 "  />
-                                            
+
                                 </span>
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer " @click="oldPasswordTypePassword = !oldPasswordTypePassword"  v-else >
                                     <EyeOffSvg class="stroke-base-50 w-5 " />
@@ -138,7 +138,7 @@ function changePassword(): void {
                             <div
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
-                              
+
                                 <div class="relative">
                                     <Input
                                     class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-100 placeholder-base-100"
@@ -148,11 +148,11 @@ function changePassword(): void {
                                     name="new password"
                                     v-model="pass.new_password"
                                 />
-                             
+
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!passwordTypePassword"
                                 @click="passwordTypePassword = !passwordTypePassword">
                                             <EyeSvg class="stroke-base-50 w-5 "  />
-                                            
+
                                 </span>
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer "  @click="passwordTypePassword = !passwordTypePassword"  v-else >
                                     <EyeOffSvg class="stroke-base-50 w-5 " />
@@ -189,7 +189,7 @@ function changePassword(): void {
                             <div
                                 class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full"
                             >
-                               
+
                                 <div class="relative">
                                     <Input
                                     class="rounded-lg py-2.5 px-4 shadow-1 h-11 border border-dark w-full text-sm text-base-100 placeholder-base-100"
@@ -202,12 +202,12 @@ function changePassword(): void {
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer "  v-if="!confirmTypePassword"
                                 @click="confirmTypePassword = !confirmTypePassword">
                                             <EyeSvg class="stroke-base-50 w-5 "  />
-                                            
+
                                 </span>
                                 <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer "  @click="confirmTypePassword = !confirmTypePassword"  v-else >
                                     <EyeOffSvg class="stroke-base-50 w-5 " />
                                 </span>
-                                
+
                             </div>
                                 <div
                                     class="space-y-2"

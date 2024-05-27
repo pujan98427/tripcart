@@ -18,14 +18,14 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 // });
 // const tripGallery = () => {
 //     axios
-//         .get('/api/v1/trip/gallery')
+//         .get('/trip/gallery')
 //         .then(response=>{
 //             // console.log(response.data);
 //         })
 // }
 </script>
 <template>
-   
+
         <div class="mt-10 md:mt-24 relative">
             <div
                 class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto"

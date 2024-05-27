@@ -16,7 +16,7 @@
 </style>
 
 @section("title")
-    Archives
+    {{ $category->title }}
 @endsection
 
 @section("content")
@@ -25,10 +25,7 @@
     <div class="">
         <div
             class="header-bg"
-            style="
-                background-image: url({{ $categories->first()->featured_image ?? "" }});
-                background-blend-mode: overlay;
-            "
+            style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)),url( $category->featured_image );  " : "" }}"
         >
             <div class="container-1320 mx-auto pt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -41,7 +38,7 @@
             <div
                 class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-6xl text-center">Archive</h1>
+                <h1 class="text-6xl text-center">{{ $category->title }}</h1>
             </div>
         </div>
 
@@ -50,15 +47,15 @@
             <div
                 class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
             >
-                @foreach ($categories as $category)
+                @foreach ($posts as $post)
                     <div>
                         <figure>
-                            @if ($category->featured_image)
+                            @if ($post->featured_image)
                                 <a
-                                    href="{{ route("archive.show", ["account" => $domain, "slug" => $category->slug]) }}"
+                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
                                 >
                                     <img
-                                        src="{{ $category->featured_image }}"
+                                        src="{{ $post->featured_image }}"
                                         width="100%"
                                         class="rounded-t-2xl"
                                         alt=""
@@ -77,21 +74,21 @@
                         >
                             {{-- <div class=""> --}}
                             {{-- <span class="inline-flex items-center gap-2"> --}}
-                            {{-- @foreach ($category->postCategories as $categoryCategory) --}}
-                            {{-- <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $categoryCategory->title }}</a> --}}
+                            {{-- @foreach ($post->postCategories as $postCategory) --}}
+                            {{-- <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a> --}}
                             {{-- @endforeach --}}
                             {{-- </span> --}}
                             {{-- </div> --}}
                             <h2 class="text-xl mt-4">
                                 <a
-                                    href="{{ route("archive.show", ["account" => $domain, "slug" => $category->slug]) }}"
+                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
-                                    {{ $category->title }}
+                                    {{ $post->title }}
                                 </a>
                             </h2>
                             <p class="mt-2 text-lg">
-                                @foreach ($category->blocks as $block)
+                                @foreach ($post->blocks as $block)
                                     @switch($block["type"])
                                         @case("paragraph")
                                             <p>
@@ -109,7 +106,7 @@
                                 @endforeach
                             </p>
                             <a
-                                href="{{ route("archive.show", ["account" => $domain, "slug" => $category->slug]) }}"
+                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
                                 class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
                                 Read more
@@ -140,7 +137,7 @@
 
             <div class="mt-8">
                 {{-- {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }} --}}
-                {{ $paginated_categories->onEachSide(1)->links() }}
+                {{ $paginated_posts->onEachSide(1)->links() }}
             </div>
         </div>
     </div>

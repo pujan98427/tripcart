@@ -35,7 +35,7 @@ const emit = defineEmits<{
 }>();
 const saveDifficulty = () => {
     axios
-        .post(`/api/v1/difficulty-levels/store`, { ...formData.value })
+        .post(`/difficulty-levels/store`, { ...formData.value })
         .then((response: AxiosResponse) => {
             emit('save-modal', response.data.data.difficulty);
             emit('closeModal');

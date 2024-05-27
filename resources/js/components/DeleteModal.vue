@@ -1,5 +1,6 @@
 <script setup>
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import Button from "./Button.vue";
 
 const props = defineProps({
     title: {
@@ -8,43 +9,42 @@ const props = defineProps({
     },
 });
 const emits = defineEmits(["cancelDelete", "confirmDelete"]);
-
 </script>
 
 <template>
     <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0">
         <div
             class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30"
+            @click="emits('cancelDelete')"
         ></div>
         <div class="flex justify-center items-center h-full w-full p-4">
-            <div
-                class="z-1 w-full max-w-[504px]">
+            <div class="z-1 w-full max-w-[631px]">
                 <!-- 504 -->
                 <div class="bg-white relative rounded-2xl p-8">
-                  <span class="inline-block p-2.5  rounded-full text-red-500 bg-red-200  pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                    <DeleteAlertSvg />
-                  </span>
-                    <h2 class="text-2xl text-base-100 mt-6">
-                        Delete this item
-                    </h2>
-                    <p class="mt-2 text-sm">
-                        Are you sure you want to delete this item? This action
-                        cannot be undone.
-                    </p>
-
-                    <div class="mt-6 space-x-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-xl text-base-100">
+                            Are you sure you want to delete?
+                        </h2>
                         <button
-                            class="rounded-lg py-3.5 px-10 text-center border shadow-1 border-base-30 bg-white cursor-pointer text-base-200 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white"
+                            class="text-alert-red hover:opacity-70"
                             @click="emits('cancelDelete')"
                         >
-                            No, Cancel
+                            <CrossSvg />
                         </button>
-                        <button
-                            class="rounded-lg py-3.5 px-10 border shadow-1 bg-transparent text-alert-red border-alert-red cursor-pointer font-semibold text-alert-red hover:bg-alert-red text-center hover:text-white"
-                            @click="emits('confirmDelete')"
+                    </div>
+                    <p class="mt-2 text-sm">
+                        This action <b>CANNOT</b> be undone. This will
+                        permanently delete this from your site.
+                    </p>
+
+                    <div class="flex items-center justify-end mt-6 space-x-4">
+                        <Button :danger="true" @click="emits('confirmDelete')">
+                            Delete</Button
                         >
-                            Yes, Delete
-                        </button>
+
+                        <Button :outline="true" @click="emits('cancelDelete')">
+                            Cancel
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -52,7 +52,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
     </div>
 </template>
 <style scoped>
-.pulse-primary{
+.pulse-primary {
     -webkit-animation: pulse-shadow-primary 1.5s infinite;
 }
 @keyframes pulse-shadow-primary {
@@ -67,20 +67,19 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
         -ms-transform: scale(1);
         -webkit-transform: scale(1);
         transform: scale(1);
-        box-shadow: 0 0 0 20px #F3FAFA;
+        box-shadow: 0 0 0 20px #f3fafa;
     }
     100% {
         -moz-transform: scale(0.9);
         -ms-transform: scale(0.9);
         -webkit-transform: scale(0.9);
         transform: scale(0.9);
-        box-shadow: 0 0 0 0 #E9F5F5;
+        box-shadow: 0 0 0 0 #e9f5f5;
     }
 }
-.pulse-alert{
+.pulse-alert {
     -webkit-animation: pulse-shadow-alert 1.5s infinite;
 }
-
 
 @keyframes pulse-shadow-alert {
     0% {

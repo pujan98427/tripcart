@@ -3,7 +3,7 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import layout from "@/layouts/Layout.vue";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -42,7 +42,7 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const fetchPages = (): void => {
     axios
-        .get("/api/v1/blog-pages", { params: filters.value })
+        .get("/blog-pages", { params: filters.value })
         .then((response: AxiosResponse) => {
             // if (response.data.data.length < 1 && filters.value.page > 1) {
             //     filters.value.page = filters.value.page - 1;
@@ -80,7 +80,7 @@ const fetchPages = (): void => {
 
 const deleteBlogPages = (slug: string): void => {
     axios
-        .delete(`/api/v1/blog-pages/${slug}`)
+        .delete(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
             fetchPages();
@@ -108,7 +108,7 @@ const confirmDelete = (): void => {
 
 const deleteSelected = (): void => {
     axios
-        .post("/api/v1/delete-selected-blog-pages", {
+        .post("/delete-selected-blog-pages", {
             blog_page_slugs: checkedBlogPages.value,
         })
         .then(() => {
@@ -126,7 +126,7 @@ const cancelDelete = (): void => {
 
 const clonePage = (slug): void => {
     axios
-        .post("/api/v1/blog-page/clone", { slug })
+        .post("/blog-page/clone", { slug })
         .then(() => {
             fetchPages();
             toast.success("Cloned successfully");
@@ -197,7 +197,7 @@ function paginationData(pagination_param, page_no) {
 }
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -226,7 +226,7 @@ const fetchSeo = (): void => {
 
                             <router-link
                                 :to="{ name: 'blog-page-create' }"
-                                class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                                class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
                             >
                                 <span class="inline-flex" @click="addBlogPage">
                                     <AddSvg />

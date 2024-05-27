@@ -109,7 +109,7 @@ onMounted(() => {
     getActivitiesData();
 });
 const getActivitiesData = () => {
-    axios.post('/api/v1/trip/activities-page-builder',{layout_settings:props.layout_settings,count:6})
+    axios.post('/trip/activities-page-builder',{layout_settings:props.layout_settings,count:6})
         .then((response) => {
             activitiesData.value = response.data.data;
         })

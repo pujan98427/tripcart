@@ -17,7 +17,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import {useRoute, useRouter} from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -75,7 +75,7 @@ const {
 
 const getCurrencies = () => {
     axios
-        .get('/api/v1/currencies')
+        .get('/currencies')
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -109,10 +109,10 @@ function populatePriceAndDiscount(): void {
 
 function fetchPriceCategory(): void {
     axios
-        .get(`/api/v1/trip/${useTrip.getOldSlug}/prices`)
+        .get(`/trip/${useTrip.getOldSlug}/prices`)
         .then((response: AxiosResponse) => {
             pricing.value = response.data.data;
-            
+
             // removing the index of pricing categories which are not active
             pricing.value = pricing.value.filter(obj => Object.keys(obj).length > 0);
 

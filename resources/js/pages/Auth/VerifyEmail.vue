@@ -4,7 +4,7 @@ import Card from "@/components/auth/Card.vue";
 import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 

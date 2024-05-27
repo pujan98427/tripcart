@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
@@ -31,5 +32,14 @@ class FileController extends Controller
         ];
 
         return response()->json($res);
+    }
+
+    public function delete(Request $request)
+    {
+        $imageUrl = explode("/", $request["imageUrl"]);
+        $imageName = $imageUrl[(count($imageUrl) -1)];
+        Storage::delete("public/images/editorjs/".$imageName);
+
+        return response()->json("file deleted successfully");
     }
 }

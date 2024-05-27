@@ -14,7 +14,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import AddSvg from "@/svgs/AddSvg.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 
 const router = useRouter();
 const toast = createToaster();
@@ -73,7 +73,7 @@ const addExtraService = (): void => {
 
 const getCurrencies = () => {
     axios
-        .get("/api/v1/currencies")
+        .get("/currencies")
         .then((response: AxiosResponse) => {
             let currencies = response.data;
 
@@ -93,7 +93,7 @@ const createExtraService = () => {
     extraServiceItemValidationErrors.value = [];
 
     axios
-        .post("/api/v1/extra-services", {
+        .post("/extra-services", {
             title: extraService.value.title,
             serviceItems: formData.value,
         })

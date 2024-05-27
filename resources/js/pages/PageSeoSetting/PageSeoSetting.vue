@@ -157,7 +157,7 @@ onMounted(() => {
 
 const fetchSeoSetting = (): void => {
     axios
-        .get(`/api/v1/page-seo-settings/${props.pageId}/${props.pageType}`)
+        .get(`/page-seo-settings/${props.pageId}/${props.pageType}`)
         .then((response: AxiosResponse) => {
             if (!response.data.data) {
                 pageDescription = "";
@@ -188,7 +188,7 @@ const fetchSocialSeoSetting = (): void => {
     const socialType = selectedOption.value.toLowerCase();
     axios
         .get(
-            `/api/v1/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`,
+            `/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`,
         )
         .then((response: AxiosResponse) => {
             console.log(response);
@@ -234,7 +234,7 @@ const saveGeneralSeoSetting = (): void => {
     generalFormData.index = formData.value.index;
 
     axios
-        .post(`/api/v1/page-seo-settings`, { ...generalFormData })
+        .post(`/page-seo-settings`, { ...generalFormData })
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             validationErrors.value = {};
@@ -261,7 +261,7 @@ const saveAdvancedSeoSetting = (): void => {
     advancedFormData.no_snippet = formData.value.no_snippet;
 
     axios
-        .post(`/api/v1/page-seo-settings`, { ...advancedFormData })
+        .post(`/page-seo-settings`, { ...advancedFormData })
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             validationErrors.value = {};
@@ -287,7 +287,7 @@ const saveSocialSeoSetting = (): void => {
     }
 
     axios
-        .post(`/api/v1/page-social-seo-settings`, { ...socialData })
+        .post(`/page-social-seo-settings`, { ...socialData })
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             socialValidationErrors.value[socialType] = {};
@@ -311,7 +311,7 @@ const removeSocialImage = (socialId: number) => {
     }
 
     axios
-        .delete(`/api/v1/page-social-seo-settings/${socialId}`)
+        .delete(`/page-social-seo-settings/${socialId}`)
         .then((response: AxiosResponse) => {
             toast.success(response.data.message);
             removeSeoSelectedImage();

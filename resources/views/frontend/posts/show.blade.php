@@ -35,7 +35,7 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("archive.show", ["account" => $domain, "slug" => $postCategory->slug]) }}"
+                <a href="{{ route("category.index", ["account" => $domain, "slug" => $postCategory->slug]) }}"
                    class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
             @endforeach
         </span>
@@ -43,8 +43,9 @@
             <div
                 class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
+
                     <span>
-                        Written by: {{ $post->author->first_name . ' '. $post->author->last_name }}
+                        Written by: <a class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]" href="{{ route("author.index", ["account" => $domain, "username" => $post->author->username ?? $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '. $post->author->last_name) }}</a>
                     </span>
                 @endif
                 <span>

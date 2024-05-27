@@ -116,7 +116,7 @@ onMounted(() => {
     getDestinationsData();
 });
 const getDestinationsData = () => {
-    axios.post('/api/v1/trip/destinations-page-builder',{layout_settings:props.layout_settings,count:4})
+    axios.post('/trip/destinations-page-builder',{layout_settings:props.layout_settings,count:4})
         .then((response) => {
             destinationsData.value = response.data.data;
         })

@@ -10,7 +10,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import { useAuthStore } from "@/store/useAuthStore.js";
+import { useAuthStore } from "@/store/useAuthStore";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
@@ -116,7 +116,7 @@ watch(
 
 const fetchParentPostCategory = (): void => {
     axios
-        .get("/api/v1/post-category/get-parent-post-categories")
+        .get("/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
             parentCategories.value =
                 response.data.data.parentPostCategories.map(
@@ -132,7 +132,7 @@ const fetchParentPostCategory = (): void => {
 const fetchSinglePostCategory = (): void => {
     loaded.value = false;
     axios
-        .get(`/api/v1/post-categories/${routeSlug.value}`)
+        .get(`/post-categories/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             loaded.value = true;
             formData.value = response.data.data.postCategory;
@@ -171,11 +171,12 @@ const updatePostCategory = (): void => {
 
     axios({
         method: "POST",
-        url: `/api/v1/post-categories/${routeSlug.value}`,
+        url: `/post-categories/${routeSlug.value}`,
         data: form,
     })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
+            routeSlug.value = formData.value.slug;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -185,7 +186,7 @@ const updatePostCategory = (): void => {
 
 const fetchSeo = (): void => {
     axios
-        .get("/api/v1/get-seo")
+        .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
         })
@@ -201,7 +202,7 @@ const originalImageId = ref(null);
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/delete-post-category-image`, {
+            .post(`/delete-post-category-image`, {
                 image_id: id,
                 slug: routeSlug.value,
             })
@@ -343,7 +344,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {
@@ -423,12 +424,13 @@ function closeFeaturedImageModal() {
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                :value="`${formData.slug}/`"
+                                                :value="`${formData.slug}`"
                                                 @change="
                                                     updateSlug(
                                                         $event.target.value,
                                                     )
                                                 "
+                                                placeholder="url "
                                                 class=" "
                                                 type="text"
                                             />
@@ -503,23 +505,12 @@ function closeFeaturedImageModal() {
 
                                     <div class="flex gap-4">
                                         <Button
-                                            class="py-[7px] px-6"
+                                            class="py-2.5 px-6"
                                             type="submit"
                                             @click="isPostCategoryDraft = false"
                                         >
                                             Update
                                         </Button>
-
-                                        <!-- <router-link
-                                    :to="{
-                                        name: 'post-category',
-                                    }"
-                                    class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                >
-                                    <ButtonOutline class="py-[7px] px-6">
-                                        Cancel
-                                    </ButtonOutline>
-                                </router-link> -->
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -578,7 +569,7 @@ function closeFeaturedImageModal() {
                                                 v-if="selectedImage"
                                             >
                                                 <Button
-                                                    class="py-[7px] px-6"
+                                                    class="py-2.5 px-6"
                                                     @click="
                                                         toggleImageModalDestination(
                                                             null,
@@ -588,8 +579,8 @@ function closeFeaturedImageModal() {
                                                     Replace
                                                 </Button>
 
-                                                <button
-                                                    class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                <Button
+                                                    :danger="true"
                                                     type="button"
                                                     @click="
                                                         removeImageFromGallery(
@@ -598,7 +589,7 @@ function closeFeaturedImageModal() {
                                                     "
                                                 >
                                                     Delete
-                                                </button>
+                                                </Button>
                                             </div>
                                         </div>
                                     </div>

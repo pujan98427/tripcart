@@ -39,7 +39,7 @@ onMounted(() => {
 
 const fetchIntegrationData = () => {
     axios
-    .get('/api/v1/email-settings/brevo')
+    .get('/email-settings/brevo')
     .then((response: AxiosResponse) => {
         brevo.value = response.data.data.integration;
     })
@@ -49,7 +49,7 @@ const fetchIntegrationData = () => {
 }
 const getBrevoListIds = (api_key) =>{
     axios
-        .get("/api/v1/email-settings/brevo/brevo-list-ids",{
+        .get("/email-settings/brevo/brevo-list-ids",{
             params: {
                 api_key: api_key
             }

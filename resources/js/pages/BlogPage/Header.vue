@@ -14,14 +14,12 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
-import { useRoute } from "vue-router";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import DeleteModal from "@/components/DeleteModal.vue";
 
 const toast = createToaster();
 const router = useRouter();
-const route = useRoute();
 
 const expandDropdown = ref<boolean>(false);
 
@@ -55,7 +53,7 @@ const confirmDelete = (): void => {
 
 const deletePage = (slug: string): void => {
     axios
-        .delete(`/api/v1/blog-pages/${slug}`)
+        .delete(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             router.push({ name: "blog-page" });
             toast.success("Deleted successfully");
@@ -90,6 +88,7 @@ const props = defineProps<{
     btnText?: string;
     createMode?: boolean;
     pageUrl?: string;
+    pages?:[];
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -102,11 +101,6 @@ const emitAfterClickOutside = (event) => {
     }
 };
 onMounted(() => {
-    if (!props.createMode.value) {
-        fetchParentData(route.params.slug);
-    } else {
-        fetchParentData();
-    }
     window.addEventListener("click", emitAfterClickOutside, false);
 });
 
@@ -114,19 +108,7 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 
-const pages = ref();
 
-const fetchParentData = (slug = null) => {
-    axios
-        .post("/api/v1/blog-page/get-parent-data", { slug: slug })
-        .then((response: AxiosResponse) => {
-            pages.value = response.data.data.pages;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
 </script>
 
 <template>
@@ -178,7 +160,7 @@ const fetchParentData = (slug = null) => {
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="!formData.published"
+                :disabled="!formData.published && !createMode"
                 @click="submit(false)"
             >
                 Draft

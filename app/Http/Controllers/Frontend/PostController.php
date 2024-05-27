@@ -6,134 +6,54 @@ use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
 use App\Services\GalleryService;
+use App\Traits\AgencyHomePage;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PostController extends Controller
 {
-    public function index(Request $request, string $domain)
+    use AgencyHomePage;
+    public function blog(Request $request, string $domain): View|RedirectResponse
     {
-        $agency              = Agency::where('domain', $domain)->first();
-        $seo                 = $agency->user->seo;
-        $url                 = env('HOSTING_DOMAIN_URL');
-        $site_url            = "https://$domain.$url/$seo->activity";
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs         = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Posts'],
-        ];
-        $posts               = Post::filteredPostListByUserId($agency->user_id);
-
-        return view(
-            'frontend.posts.index',
-            [
-                'posts'               => $posts,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'site_url'            => $site_url,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
-    }
-
-    public function show(string $domain, $slug)
-    {
-        $agency              = Agency::where('domain', $domain)->first();
-        $seo                 = $agency->user->seo;
-        $url                 = env('HOSTING_DOMAIN_URL');
-        $site_url            = "https://$domain.$url/$seo->activity";
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-
-        $post = Post::query()
-            ->with(["author:id,first_name,last_name", "postCategories:id,title"])
-            ->whereSlug($slug)
-            ->first();
-        if (!$post) {
-            abort(404);
+        $domain = $request->route('account');
+        $agency = Agency::with([
+            'defaultOfManyMenu' => fn($q) => $q->with([
+                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
+            ]),
+        ])->where('domain', $domain)->first();
+        if (is_null($agency)){
+            $url = request()->getHttpHost();
+            $agency = Agency::where('custom_domain', "https://$url")->first();
         }
-
-        $breadcrumbs          = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
-            ['url' => '#', 'label' => $post->title],
-        ];
-        $description          = json_decode($post->description, true);
-        $post->description = $description;
-        $post->blocks         = is_array($description) ? $description["blocks"] : [];
-        $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
-
-        return view(
-            'frontend.posts.show',
-            [
-                'post'                => $post,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'site_url'            => $site_url,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
-    }
-    public function customDomainIndex(Request $request)
-    {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain', "https://$url")->first();
-        $domain = $agency->domain;
-        $seo                 = $agency->user->seo;
+        $navigations = $agency->navigationMenuProvider();
+        $seo = $agency->user->seo;
         $home_page_url = $this->useAgencyHomePage('', $agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs         = [
-            ['url' => $home_page_url, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => 'Posts'],
-        ];
-        $posts               = Post::filteredPostListByUserId($agency->user_id);
-
-        return view(
-            'frontend.posts.index',
+        $breadcrumbs = [
             [
-                'posts'               => $posts,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'site_url'            => $home_page_url,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
-    }
-
-    public function customDomainShow($slug)
-    {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain', "https://$url")->first();
-        $domain = $agency->domain;
-        $seo                 = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage('', $agency);
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-
-        $post = Post::query()
-            ->with(["author:id,first_name,last_name", "postCategories:id,title"])
-            ->whereSlug($slug)
-            ->first();
-        if (!$post) {
-            abort(404);
-        }
-
-        $breadcrumbs          = [
-            ['url' => "$home_page_url", 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
-            ['url' => '#', 'label' => $post->title],
-        ];
-        $description          = json_decode($post->description, true);
-        $post->description = $description;
-        $post->blocks         = is_array($description) ? $description["blocks"] : [];
-        $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
-
-        return view(
-            'frontend.posts.show',
+                'url'   => $home_page_url,
+                'label' => $seo->homepage_label ?: 'Home',
+            ],
             [
-                'post'                => $post,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'site_url'            => $home_page_url,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
+                'url'   => null,
+                'label' => "Blog",
+            ],
+        ];
+
+        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])
+            ->whereUserId($agency->user_id)
+            ->wherePublished(true)
+            ->latest()
+            ->paginate(config('travel-sass.search_per_page'));;
+        $posts = collect($paginated_posts->items())->map(function ($post) {
+            $description = json_decode($post->description, true);
+            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
+
+            return $post;
+        });
+
+        return view('livewire.blogs', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'posts', 'paginated_posts'));
     }
 }

@@ -40,7 +40,7 @@ onMounted(() => {
 
 const fetchIntegrationData = () => {
     axios
-    .get('/api/v1/email-settings/smtp')
+    .get('/email-settings/smtp')
     .then((response: AxiosResponse) => {
         smtp.value = response.data.data.integration;
     })
@@ -72,7 +72,7 @@ const fetchIntegrationData = () => {
                             @change="getIntegrationData"
                         />
                     </div>
-                  
+
                     <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.host ?[props.errors.integration_data.host] :null"/>
                 </div>
             </div>
@@ -95,7 +95,7 @@ const fetchIntegrationData = () => {
                             @change="getIntegrationData"
                         />
                     </div>
-                  
+
                     <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.port ?[props.errors.integration_data.port]:null"/>
                 </div>
             </div>
@@ -118,7 +118,7 @@ const fetchIntegrationData = () => {
                             @change="getIntegrationData"
                         />
                     </div>
-                  
+
                     <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.username?[props.errors.integration_data.username]:null"/>
                 </div>
             </div>
@@ -155,7 +155,7 @@ const fetchIntegrationData = () => {
                                     <EyeOffSvg class="stroke-base-50 w-5" />
                                 </span>
                     </div>
-                 
+
                     <ValidationError :errors="props.errors.integration_data && props.errors.integration_data.password ?[props.errors.integration_data.password]:null"/>
                 </div>
             </div>
@@ -164,4 +164,3 @@ const fetchIntegrationData = () => {
 </template>
 
 <style scoped></style>
- 
