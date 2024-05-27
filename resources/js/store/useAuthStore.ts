@@ -43,36 +43,44 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         return user.value.avatar;
     });
 
-    const fetchUser = async () => {
+    const fetchUser = () => {
         fetched.value = true;
-        const response = await fetchUserData();
-        const deciphered = decipher(
-            import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-            response.data.data.signature,
-        );
-        if (["travel_admin", "travel_agent"].includes(deciphered)) {
-            user.value = response.data.data;
-            authenticated.value = true;
-        }
-    };
-
-    const getUser =  () => {
-        return new Promise((resolve, reject) => {
-            const response = fetchUserData();
-            try{
+        // eslint-disable-next-line no-undef
+        axios
+            .get("/api/v1/user")
+            .then((res) => {
                 const deciphered = decipher(
                     import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                    response.data.data.signature,
+                    res.data.data.signature,
                 );
                 if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                    user.value = response.data.data;
+                    user.value = res.data.data;
                     authenticated.value = true;
-                    fetched.value = true;
                 }
-                resolve(user);
-            }catch (error){
-                reject(error);
-            }
+            })
+            .catch(() => {});
+    };
+
+    const getUser = () => {
+        return new Promise((resolve, reject) => {
+            // eslint-disable-next-line no-undef
+            axios
+                .get("/api/v1/user")
+                .then((response) => {
+                    const deciphered = decipher(
+                        import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                        response.data.data.signature,
+                    );
+                    if (["travel_admin", "travel_agent"].includes(deciphered)) {
+                        user.value = response.data.data;
+                        authenticated.value = true;
+                        fetched.value = true;
+                    }
+                    resolve(user);
+                })
+                .catch((error) => {
+                    reject(error);
+                });
         });
     };
 
