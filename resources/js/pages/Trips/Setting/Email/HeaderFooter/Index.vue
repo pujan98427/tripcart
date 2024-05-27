@@ -11,6 +11,7 @@ import { createToaster } from '@/toast';
 import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
 
 const toast = createToaster();
 interface EmailGlobal {
