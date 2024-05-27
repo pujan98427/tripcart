@@ -24,3 +24,8 @@ export async function checkUsername(formData)
 {
     return await Api().post("/auth/check-username", formData);
 }
+
+export async function updatePassword(formData)
+{
+    return await Api().post("/auth/password-change", formData);
+}

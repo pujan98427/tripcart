@@ -38,7 +38,7 @@ class AuthController extends Controller
             $user->password = Hash::make($request->new_password);
             $user->save();
 
-            return ApiResponse::noContent();
+            return ApiResponse::success([], 'Password changed successfully.', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();

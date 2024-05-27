@@ -71,3 +71,9 @@ export type UpdateAgencyValidation = {
     state: string|null;
     zipcode: string|null;
 }
+
+export type PasswordUpdate = {
+    old_password: string;
+    new_password: string;
+    new_password_confirmation: string;
+}
