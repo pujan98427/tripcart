@@ -16,7 +16,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -26,6 +26,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import Api from "@/services/Api.ts";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -115,7 +116,7 @@ watch(
 );
 
 const fetchParentPostCategory = (): void => {
-    axios
+    Api()
         .get("/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
             parentCategories.value =
@@ -131,7 +132,7 @@ const fetchParentPostCategory = (): void => {
 
 const fetchSinglePostCategory = (): void => {
     loaded.value = false;
-    axios
+    Api()
         .get(`/post-categories/${routeSlug.value}`)
         .then((response: AxiosResponse) => {
             loaded.value = true;
@@ -169,7 +170,7 @@ const updatePostCategory = (): void => {
         form.append("previous_image_id", originalImageId.value ?? "");
     }
 
-    axios({
+    Api()({
         method: "POST",
         url: `/post-categories/${routeSlug.value}`,
         data: form,
@@ -185,7 +186,7 @@ const updatePostCategory = (): void => {
 };
 
 const fetchSeo = (): void => {
-    axios
+    Api()
         .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
@@ -201,7 +202,7 @@ const originalImageId = ref(null);
 
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
+        Api()
             .post(`/delete-post-category-image`, {
                 image_id: id,
                 slug: routeSlug.value,
@@ -342,7 +343,7 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 const updateImageInfo = (): void => {
-    axios
+    Api()
         .put(
             `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,

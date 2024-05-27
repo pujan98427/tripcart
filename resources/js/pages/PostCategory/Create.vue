@@ -11,7 +11,7 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -23,6 +23,7 @@ import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import Api from "@/services/Api.ts";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -106,7 +107,7 @@ watch(
 );
 
 const fetchParentPostCategories = () => {
-    axios
+    Api()
         .get("/post-category/get-parent-post-categories")
         .then((response: AxiosResponse) => {
             parentPostCategories.value =
@@ -126,7 +127,7 @@ const createPostCategory = (): void => {
     form.append("parent_id", formData.value.parent_id.id ?? "");
     form.append("gallery_id", selectedImage.value?.id ?? "");
 
-    axios({
+    Api()({
         method: "POST",
         url: "/post-categories",
         data: form,
@@ -141,7 +142,7 @@ const createPostCategory = (): void => {
 };
 
 const fetchSeo = (): void => {
-    axios
+    Api()
         .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
@@ -156,7 +157,7 @@ const originalImageId = ref(null);
 
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
+        Api()
             .post(`/delete-post-category-image`, {
                 image_id: id,
                 slug: routeSlug.value,
@@ -272,7 +273,7 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 const updateImageInfo = (): void => {
-    axios
+    Api()
         .put(
             `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
