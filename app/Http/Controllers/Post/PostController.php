@@ -105,6 +105,7 @@ class PostController extends Controller
             $post->delete();
         }
         return ApiResponse::noContent();
+//        what i actually need is when user clicks on image tool of editor js instead of opening image upload window just append the image with as it was uploaded with default tool and you do not need to check if image is available or not as image is always available
     }
 
     public function deletePostImage(Request $request): void
