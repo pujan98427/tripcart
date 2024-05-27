@@ -24,7 +24,6 @@ class EmailSequenceGlobalController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'footer_note' => 'nullable|string',
         ]);
 
@@ -42,7 +41,7 @@ class EmailSequenceGlobalController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $email_sequence_global->id, EmailSequenceGlobal::class);
         }
 
-        return ApiResponse::successObject($email_sequence_global, 'Email sequence global updated successfully');
+        return ApiResponse::successObject(new EmailSequenceGlobalResource($email_sequence_global), 'Email sequence global updated successfully');
     }
     public function deleteHeaderImage(Request $request): void
     {

@@ -87,6 +87,7 @@ const storeSequenceGlobal = ()=>{
     axios
         .post("/api/v1/email/global", emailGlobal.value)
         .then((response:AxiosResponse) => {
+            originalImageId.value = response.data.data.image_id;
             toast.success(response.data.message);
         })
         .catch((error:AxiosError) => {
