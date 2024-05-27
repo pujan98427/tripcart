@@ -23,20 +23,20 @@ const authStore = useAuthStore();
 const store = useAccountStore();
 const toast = createToaster();
 
-const profile = ref<Profile>({
+const profile = ref<Profile>(<Profile>{
     id: 0,
-    timezone_id: "",
-    twitterLink: "",
+    timezone_id: 0,
     username: "",
     avatar: "",
-    firstName: "",
-    lastName: "",
+    first_name: "",
+    last_name: "",
     email: "",
     bio: "",
-    facebookLink: "",
-    instagramLink: "",
-    youtubeLink: "",
-    linkedinLink: ""
+    facebook_link: "",
+    instagram_link: "",
+    twitter_link: "",
+    linkedin_link: "",
+    youtube_link: ""
 });
 const validationErrors = ref<UpdateProfileValidation>();
 const usernameLoading = ref(false);
@@ -105,7 +105,7 @@ async function updateProfile(){
     try{
         const formData = {...profile.value}
         const response = await store.dispatchUpdateProfile(formData);
-        validationErrors.value = '';
+        validationErrors.value = "";
         usernameLoading.value = false;
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;

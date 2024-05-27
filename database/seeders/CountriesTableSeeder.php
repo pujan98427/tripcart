@@ -285,6 +285,9 @@ class CountriesTableSeeder extends Seeder
             $country->latitude = $value['latitude'];
             $country->longitude = $value['longitude'];
             $country->status = $value['status'];
+            $country->flag_emoji = $value['flag_emoji'];
+            $country->unicode = $value['unicode'];
+            $country->flag_image = $value['flag_image'];
             $country->save();
         }
     }
