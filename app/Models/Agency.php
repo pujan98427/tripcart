@@ -100,4 +100,27 @@ class Agency extends Model
             ];
         });
     }
+
+    // Define the scope to handle both cases
+    public function scopeFilterByDomain($query)
+    {
+        $domain = domainName();
+        return $query->when(isDomain(), function ($query) use ($domain) {
+            return $query->whenDomainPresent($domain);
+        }, function ($query) use ($domain) {
+            return $query->whenDomainNotPresent($domain);
+        });
+    }
+
+    // Define the query scope for when domain is present
+    public function scopeWhenDomainPresent($query, $domain)
+    {
+        return $query->where('domain', $domain);
+    }
+
+    // Define the query scope for when domain is not present
+    public function scopeWhenDomainNotPresent($query, $domain)
+    {
+        return $query->where('custom_domain', 'like', "%$domain%");
+    }
 }

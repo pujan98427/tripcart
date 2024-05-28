@@ -19,11 +19,9 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-$url = request()->getHttpHost();
-$agency = Agency::where('custom_domain', "https://$url")->first();
-if ($agency) {
-    $domain = "$agency->custom_domain";
-    Route::group(['domain' => "$domain"], function () {
+
+if ($agency = agency()) {
+    Route::group(['middleware' => 'sub-domain'], function () use ($agency) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
         Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
         Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
@@ -39,17 +37,7 @@ if ($agency) {
         });
 
         if (!app()->runningInConsole()) {
-            //SEO dynamic routing
-            $domain = request()->getHttpHost();
-
-            $agency = Agency::whereCustomDomain("https://$domain")->first();
-
-            if (!$agency) {
-                return redirect(env('APP_URL'));
-            }
-
             $seo = Seo::whereUserId($agency->user_id)->first();
-
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
@@ -68,10 +56,9 @@ if ($agency) {
 
 
         Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
-    })->middleware(SubdomainValidation::class);
+    });
 } else {
-    $domain = env('HOSTING_DOMAIN_URL');
-    Route::group(['domain' => "{account}.$domain"], function () {
+    Route::group(['middleware' => 'sub-domain'], function () {
         Route::get('/', [PageController::class, 'index'])->name('agency.home');
         Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
         Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
@@ -122,5 +109,5 @@ if ($agency) {
         Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
 
         Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-    })->middleware(SubdomainValidation::class);
+    });
 }

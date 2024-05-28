@@ -1,8 +1,52 @@
 <?php
 
+use App\Models\Agency;
+
+if (!function_exists('hostOrigin')) {
+    function hostOrigin()
+    {
+        return request()->getSchemeAndHttpHost();
+    }
+}
+
 if (!function_exists('domain')) {
     function domain()
     {
-        return 'travel.saas.prod';
+        $host = hostOrigin();
+        $protocols = array("http://", "https://");
+        return $host = str_replace($protocols, "", $host);
+    }
+}
+
+if (!function_exists('domainName')) {
+    function domainName()
+    {
+        $domaineExploded = explode('.', domain());
+        return count($domaineExploded) === 3 ? $domaineExploded[0] : domain();
+    }
+}
+if (!function_exists('isDomain')) {
+    function isDomain()
+    {
+        return count(explode('.', domain())) === 3;
+    }
+}
+
+if (!function_exists('agency')) {
+    function agency()
+    {
+        return Agency::filterByDomain()->first();
+    }
+}
+if (!function_exists('agencyDomain')) {
+    function agencyDomain($agency = [])
+    {
+        if (!$agency) {
+            $agency =  Agency::filterByDomain()->first();
+        }
+        if ($agency) {
+            return $agency->domain ?? str_replace(array("http://", "https://"), "", $agency->custom_domain);
+        }
+        return domainName();
     }
 }
