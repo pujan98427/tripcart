@@ -45,7 +45,7 @@
                         <div>
                             <figure>
                                 @if ($post->featured_image)
-                                <a href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}">
+                                <a href="{{ route("page.show", ["slug" => $post->slug]) }}">
                                     <img src="{{ $post->featured_image }}"
                                          width="100%"
                                          class="rounded-t-2xl" alt="" srcset="">
@@ -66,7 +66,7 @@
                                     </span>
                                 </div>
                                 <h2 class="text-xl mt-4 ">
-                                    <a href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                                    <a href="{{ route("page.show", ["slug" => $post->slug]) }}"
                                         class="hover:text-[rgb(var(--primary-color-100))]">
                                         {{ $post->title }}
                                     </a>
@@ -86,7 +86,7 @@
                                         @endif
                                     @endforeach
                                 </p>
-                                <a href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                                <a href="{{ route("page.show", ["slug" => $post->slug]) }}"
                                     class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
                                     Read more <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
