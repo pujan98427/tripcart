@@ -24,7 +24,7 @@ class Footer extends Component
             })
             ->first();
 
-        $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
+        $settings = isset($userPageBlock->settings)?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         $this->copyrightMessage = $layout_settings?$layout_settings[0]->value:'';
