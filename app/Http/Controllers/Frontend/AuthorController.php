@@ -17,7 +17,7 @@ class AuthorController extends Controller
 {
     use AgencyHomePage;
 
-    public function index(Request $request, string $domain): View|RedirectResponse
+    public function index(Request $request): View|RedirectResponse
     {
         $username = $request->route('username');
 //        $author = User::whereUsername($username)->orWhere("id", $username)->first();
@@ -25,22 +25,14 @@ class AuthorController extends Controller
         if (!$author) {
             abort(404);
         }
-
-        $domain = $request->route('account');
-        if (is_null($domain)){
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
-            $domain = $agency->domain;
-        }
-
         $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
         $navigations = $agency->navigationMenuProvider();
         $seo = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage('', $agency);
+        $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
             [
@@ -48,7 +40,7 @@ class AuthorController extends Controller
                 'label' => $seo->homepage_label ?: 'Home',
             ],
             [
-                'url'   => route("category.index", ["account" => $domain, "slug" => $author->username ?? $author->id]),
+                'url'   => route("category.index", ["account" => $agency->domain, "slug" => $author->username ?? $author->id]),
                 'label' => $author->username ?? $author->first_name,
             ],
         ];

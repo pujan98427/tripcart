@@ -14,21 +14,20 @@ use Illuminate\View\View;
 class PostController extends Controller
 {
     use AgencyHomePage;
-    public function blog(Request $request, string $domain): View|RedirectResponse
+    public function blog(Request $request): View|RedirectResponse
     {
-        $domain = $request->route('account');
         $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
         if (is_null($agency)){
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
+            $agency = agency();
         }
+        $domain = $agency->domain;
         $navigations = $agency->navigationMenuProvider();
         $seo = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage('', $agency);
+        $home_page_url = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
             [

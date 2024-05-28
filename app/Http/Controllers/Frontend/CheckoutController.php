@@ -31,9 +31,10 @@ class CheckoutController extends Controller
     ) {
     }
 
-    public function index(string $domain, Request $request)
+    public function index(Request $request)
     {
-        $currency = Agency::where('domain', $domain)->first()->currency;
+        $agency = agency();
+        $currency = $agency->currency;
 
         if (
             !$request->query('trip')
@@ -43,7 +44,7 @@ class CheckoutController extends Controller
             return abort(404, 'please provide query string to get');
         }
 
-        $paymentGateways = $this->credentialService->getPaymentGateways($domain);
+        $paymentGateways = $this->credentialService->getPaymentGateways($agency->domain);
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
@@ -99,9 +100,7 @@ class CheckoutController extends Controller
 
     public function customDomainIndex(Request $request)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
+        $agency = agency();
         $currency = $agency->currency;
 
         if (
@@ -112,7 +111,7 @@ class CheckoutController extends Controller
             return abort(404, 'please provide query string to get');
         }
 
-        $paymentGateways = $this->credentialService->getPaymentGateways($domain);
+        $paymentGateways = $this->credentialService->getPaymentGateways($agency->domain);
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
@@ -166,14 +165,14 @@ class CheckoutController extends Controller
         return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency'));
     }
 
-    public function store(string $domain, StoreBookingRequest $request)
+    public function store(StoreBookingRequest $request)
     {
         $request->person = array_map(function ($item) {
             $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
             return $item;
         }, $request->person);
 
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
 
         if (!$agency) {
             // TODO: create a blade file and render
@@ -181,7 +180,7 @@ class CheckoutController extends Controller
         }
 
         $checkoutRoute = $this->checkoutURI(
-            $this->useAgencyHomePage('', $agency),
+            $this->useAgencyHomePage($agency),
             $request->query('trip'),
             $request->query('reference'),
             $request->query('on'),
@@ -201,7 +200,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour does not exist.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -214,7 +213,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour date and date price is not configured.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -227,7 +226,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour departure is invalid.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -243,7 +242,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -254,9 +253,7 @@ class CheckoutController extends Controller
 
     public function customDomainStore(StoreBookingRequest $request)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
+        $agency = agency();
         $request->person = array_map(function ($item) {
             $item['name'] = $item['firstName'] . ' ' . $item['lastName'];
             return $item;
@@ -268,7 +265,7 @@ class CheckoutController extends Controller
         }
 
         $checkoutRoute = $this->checkoutURI(
-            $this->useAgencyHomePage('', $agency),
+            $this->useAgencyHomePage($agency),
             $request->query('trip'),
             $request->query('reference'),
             $request->query('on'),
@@ -288,7 +285,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour does not exist.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -301,7 +298,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour date and date price is not configured.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -314,7 +311,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour departure is invalid.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 
@@ -330,7 +327,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
-                'home' => $this->useAgencyHomePage('', $agency)
+                'home' => $this->useAgencyHomePage($agency)
             ]);
         }
 

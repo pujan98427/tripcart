@@ -33,7 +33,7 @@ class DestinationFrontController extends Controller
 
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$seo->destination";
-        $homeUrl = $this->useAgencyHomePage('', $agency);
+        $homeUrl = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
             ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
@@ -105,7 +105,7 @@ class DestinationFrontController extends Controller
 
         $seo = $agency->user->seo;
 
-        $homeUrl = $this->useAgencyHomePage('', $agency);
+        $homeUrl = $this->useAgencyHomePage($agency);
 
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [

@@ -32,23 +32,20 @@ class PaymentController extends Controller
     {
     }
 
-    public function fail(string $domain): View
+    public function fail(): View
     {
-        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
+        return view('frontend.payment.fail', ['home' => route('agency.home')]);
     }
 
     public function customDomainFail(): View
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
-        return view('frontend.payment.fail', ['home' => route('agency.custom.home', ['account' => $domain])]);
+        return view('frontend.payment.fail', ['home' => route('agency.custom.home')]);
     }
 
-    public function cancel(string $domain, Payment $payment, Request $request): View
+    public function cancel(Payment $payment, Request $request): View
     {
+        $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
-            'account' => $domain,
             'trip' => $payment->booking->user->seo->trip,
             'slug' => $payment->booking->trip->slug
         ]);
@@ -64,16 +61,13 @@ class PaymentController extends Controller
             'payment' => $payment,
             'message' => $message,
             'checkout' => $checkoutURI,
-            'home' => $this->useAgencyHomePage($domain)
+            'home' => $this->useAgencyHomePage()
         ]);
     }
     public function customDomainCancel(Payment $payment, Request $request): View
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
+        $domain = agencyDomain();
         $checkoutURI = route('trip.custom.detail', [
-            'account' => $domain,
             'trip' => $payment->booking->user->seo->trip,
             'slug' => $payment->booking->trip->slug
         ]);
@@ -89,19 +83,19 @@ class PaymentController extends Controller
             'payment' => $payment,
             'message' => $message,
             'checkout' => $checkoutURI,
-            'home' => $this->useAgencyHomePage($domain)
+            'home' => $this->useAgencyHomePage()
         ]);
     }
 
-    public function success(Request $request, string $domain, Payment $payment): View|RedirectResponse
+    public function success(Request $request,  Payment $payment): View|RedirectResponse
     {
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.fail'));
         }
 
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
 
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('user_id', $agency->user_id)
@@ -133,7 +127,7 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            return redirect()->to(route('payments.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.fail'));
         }
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
@@ -153,21 +147,20 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-        return redirect()->to(route('payments.fail', ['account' => $domain]));
+        return redirect()->to(route('payments.fail'));
     }
 
     public function customDomainSuccess(Request $request, Payment $payment): View|RedirectResponse
     {
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {
-            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail'));
         }
 
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
 
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('user_id', $agency->user_id)
@@ -199,7 +192,7 @@ class PaymentController extends Controller
         }
 
         if (!$booking) {
-            return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
+            return redirect()->to(route('payments.custom.fail'));
         }
 
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
@@ -219,6 +212,6 @@ class PaymentController extends Controller
                 'currency' => $currency,
             ]);
         }
-        return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
+        return redirect()->to(route('payments.custom.fail'));
     }
 }

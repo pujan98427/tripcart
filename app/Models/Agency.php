@@ -53,7 +53,7 @@ class Agency extends Model
 
     public function navigationMenuProvider(): array | Collection
     {
-        $linkService = new AgencyNavigationLinksService($this->domain);
+        $linkService = new AgencyNavigationLinksService();
 
         if ($this->defaultOfManyMenu) {
             /**
@@ -67,7 +67,7 @@ class Agency extends Model
                 return $slugService->flatten()
                     ->group()
                     ->slugify($this->user_id)
-                    ->menuForFrontend($linkService, $this->useAgencyHomePage('', $this));
+                    ->menuForFrontend($linkService, $this->useAgencyHomePage($this));
             });
         }
 
@@ -86,15 +86,15 @@ class Agency extends Model
                     'links' => []
                 ], [
                     'name' => 'Tours',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->trip),
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->trip),
                     'links' => []
                 ], [
                     'name' => 'Destinations',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->destination),
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->destination),
                     'links' => []
                 ], [
                     'name' => 'Activities',
-                    'link' => $linkService->urlPath($this->useAgencyHomePage('', $this) . '/' . $seo->activity),
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
                     'links' => []
                 ]
             ];

@@ -107,7 +107,7 @@ class AgencyNavigationController extends Controller
     {
         $seo = auth()->user()->seo;
 
-        $linkService = new AgencyNavigationLinksService(auth()->user()->agency->domain);
+        $linkService = new AgencyNavigationLinksService();
 
         return response()->json([
             [

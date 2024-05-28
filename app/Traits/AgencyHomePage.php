@@ -12,14 +12,13 @@ trait AgencyHomePage
      * account whether to utilize a subdomain in local setup
      * and whether to start using the custom domain.
      *
-     * @param string $domain
      * @param Agency|null $agency
      * @return string
      */
-    public function useAgencyHomePage(string $domain, ?Agency $agency = null): string
+    public function useAgencyHomePage(?Agency $agency = null): string
     {
         if (!$agency) {
-            $agency = Agency::where('domain', $domain)->first();
+            $agency = agency();
         }
 
         if (!$agency) {
@@ -58,14 +57,13 @@ trait AgencyHomePage
      * account whether to utilize a subdomain in local setup
      * and whether to start using the custom domain.
      *
-     * @param string $domain
      * @param Agency|null $agency
      * @return string
      */
-    public static function useStaticAgencyHomePage(string $domain, ?Agency $agency = null): string
+    public static function useStaticAgencyHomePage(?Agency $agency = null): string
     {
         $s = new static();
 
-        return $s->useAgencyHomePage($domain, $agency);
+        return $s->useAgencyHomePage($agency);
     }
 }

@@ -72,9 +72,9 @@ class UserPaymentGatewayCredentialService
         );
     }
 
-    public function getPaymentGateways(string $domain): \Illuminate\Database\Eloquent\Collection
+    public function getPaymentGateways(): \Illuminate\Database\Eloquent\Collection
     {
-        $agency = $this->agencyRepository->findByDomain($domain);
+        $agency = $this->agencyRepository->findByDomain();
         return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
     }
 }
