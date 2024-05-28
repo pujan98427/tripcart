@@ -66,11 +66,11 @@ const getNavigationLists = () => {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }} {
-            --bottomBackgroundColor:{{ styles.bottomBackgroundColor}};
-            --navigationTextColor: {{ styles.navigationTextColor }};
-            --topHeaderIconColor: {{ styles.topIconColor }};
-            --topHeaderTextColor: {{ styles.topTextColor }}; }
+        #userBlockLayout-{{ index }} { --bottomBackgroundColor:{{
+            styles.bottomBackgroundColor
+        }}; --navigationTextColor: {{ styles.navigationTextColor }};
+        --topHeaderIconColor: {{ styles.topIconColor }}; --topHeaderTextColor:
+        {{ styles.topTextColor }}; }
     </component>
     <header class="relative">
         <div class="">
@@ -79,7 +79,7 @@ const getNavigationLists = () => {
                     class="flex items-center justify-between flex-wrap gap-4 py-5"
                 >
                     <!-- logo -->
-                 <SiteTitle />
+                    <SiteTitle />
                     <!-- contact & social icon -->
                     <div
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
