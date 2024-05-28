@@ -5,7 +5,7 @@ import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {computed, onMounted, reactive, ref, watch} from "vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
+import {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
@@ -22,6 +22,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
+import Api from "@/services/Api.ts";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -99,12 +100,7 @@ const createPostCategory = (): void => {
     form.append("title", postCategoryFormData.value.title);
     form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
 
-    axios({
-        method: "POST",
-        url: "/api/v1/post-categories",
-        data: form,
-        headers: {"Content-Type": "multipart/form-data"},
-    })
+    Api().post("/post-categories", form)
         .then((response: AxiosResponse) => {
             newPostCategoryModal.value = false;
             postCategoryFormData.value = {
@@ -112,9 +108,7 @@ const createPostCategory = (): void => {
                 parent_id: "",
             };
             fetchParentData();
-            // getParentAndChildDestinations();
-            // fetchParentDestinations();
-            // generalTrip.value.destinations.push(response.data.data.label);
+            formData.value.post_category_id.push(response.data.data.id);
             toast.success("Created successfully");
         })
         .catch((error: AxiosError) => {
@@ -125,8 +119,8 @@ const createPostCategory = (): void => {
 
 
 const fetchParentData = () => {
-    axios
-        .post("/api/v1/post/get-parent-data")
+    Api()
+        .post("/post/get-parent-data")
         .then((response: AxiosResponse) => {
             postCategories.value = response.data.data.postCategories;
             authors.value = response.data.data.authors;
@@ -264,7 +258,7 @@ const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.val
 
 const fetchPost = (slug: string): void => {
     loaded.value = false;
-    axios
+    Api()
         .get(`/posts/${slug}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.post;
@@ -289,7 +283,7 @@ const fetchPost = (slug: string): void => {
 const createPost = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
-    axios
+    Api()
         .post("/posts", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
@@ -320,7 +314,7 @@ const updatePost = (): void => {
     ) {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
-    axios
+    Api()
         .put(`/posts/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
@@ -332,7 +326,7 @@ const updatePost = (): void => {
 };
 
 const fetchSeo = (): void => {
-    axios
+    Api()
         .get("/get-seo")
         .then((response) => {
             seoData.value = response.data.data;
@@ -355,7 +349,7 @@ const submitForm = (publishedVal) => {
 
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
+        Api()
             .post(`/delete-post-image`, {
                 image_id: id,
                 slug: slug.value
@@ -474,7 +468,7 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 const updateImageInfo = (): void => {
-    axios
+    Api()
         .put(
             `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value
@@ -1188,32 +1182,33 @@ function closeModal2() {
                                         </div>
 
                                         <!-- field -->
-                                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                                            <div
-                                                class="basis-[200px] inline-flex items-center gap-1.5"
-                                            >
-                                                <label
-                                                    class="text-sm font-semibold text-base-100"
-                                                    for="parent_dest"
-                                                >
-                                                    Select Parent</label
-                                                >
-                                            </div>
-                                            <div class="flex items-center gap-1.5 flex-1">
-                                                <v-select
-                                                    v-model="postCategoryFormData.parent_id"
-                                                    :options="postCategories"
-                                                    class="w-full"
-                                                    clearable
-                                                    placeholder="Select Parent Destination"
-                                                    selectOnTab
-                                                >
-                                                    <template v-slot:no-options>
-                                                        <span></span>
-                                                    </template>
-                                                </v-select>
-                                            </div>
-                                        </div>
+<!--                                        <div class="flex flex-col tablet-md:flex-row gap-4">-->
+<!--                                            <div-->
+<!--                                                class="basis-[200px] inline-flex items-center gap-1.5"-->
+<!--                                            >-->
+<!--                                                <label-->
+<!--                                                    class="text-sm font-semibold text-base-100"-->
+<!--                                                    for="parent_dest"-->
+<!--                                                >-->
+<!--                                                    Select Parent</label-->
+<!--                                                >-->
+<!--                                            </div>-->
+<!--                                            <div class="flex items-center gap-1.5 flex-1">-->
+<!--                                                    <v-select-->
+<!--                                                        :options="postCategories"-->
+<!--                                                        clearable-->
+<!--                                                        class=" w-full"-->
+<!--                                                        placeholder="Select Parent Post Category"-->
+<!--                                                        selectOnTab-->
+<!--                                                        v-model="postCategoryFormData.parent_id"-->
+<!--                                                        :reduce="(post_category) => post_category.id"-->
+<!--                                                    >-->
+<!--                                                    <template v-slot:no-options>-->
+<!--                                                        <span></span>-->
+<!--                                                    </template>-->
+<!--                                                </v-select>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
 
                                         <div class="">
                                             <Button class="px-6 py-2" type="submit"> Add</Button>

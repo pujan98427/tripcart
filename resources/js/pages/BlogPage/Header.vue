@@ -12,15 +12,16 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import DeleteModal from "@/components/DeleteModal.vue";
+import { deleteBlogPage } from "@/services/page";
+import { usePageStore } from "@/store/page.store.ts";
 
 const toast = createToaster();
 const router = useRouter();
-
+const store = usePageStore();
 const expandDropdown = ref<boolean>(false);
 
 function showDropdown() {
@@ -48,20 +49,18 @@ const cancelDelete = (): void => {
 };
 const confirmDelete = (): void => {
     showDeleteModal.value = false;
-    deletePage(deleteSlug.value);
+    store.dispatchDeletePage(deleteSlug.value);
 };
 
-const deletePage = (slug: string): void => {
-    axios
-        .delete(`/blog-pages/${slug}`)
-        .then((response: AxiosResponse) => {
-            router.push({ name: "blog-page" });
-            toast.success("Deleted successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const deletePage = async (slug: string): void => {
+    try{
+        const response = await deleteBlogPage(slug)
+        router.push({ name: "blog-page" });
+        toast.success("Deleted successfully");
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
+
 };
 // end delete
 

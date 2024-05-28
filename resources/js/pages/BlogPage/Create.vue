@@ -4,7 +4,6 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import { computed, onMounted, reactive, ref, watch } from "vue";
-import axios, {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
@@ -21,6 +20,8 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
+import { useSeoStore } from "@/store/seo.store.ts";
+import Api from "@/services/Api.ts";
 
 
 const editTitle = ref(false);
@@ -35,6 +36,7 @@ const router = useRouter();
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
+const seoStore = useSeoStore();
 const pageSeo = ref(false);
 let seoSocialType = ref(null);
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -183,7 +185,7 @@ watch(
 
 const fetchBlogPage = (slug: string): void => {
     loaded.value = false;
-    axios
+    Api()
         .get(`/blog-pages/${slug}`)
         .then((response: AxiosResponse) => {
             formData.value = response.data.data.page;
@@ -209,7 +211,7 @@ const fetchBlogPage = (slug: string): void => {
 const createPage = (): void => {
     formData.value.description = JSON.stringify(formData.value.description);
     formData.value.gallery_id = selectedImage.value?.id ?? "";
-    axios
+    Api()
         .post("/blog-pages", { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Created successfully");
@@ -238,7 +240,7 @@ const updatePage = (): void => {
     ) {
         formData.value.previous_image_id = originalImageId.value ?? "";
     }
-    axios
+    Api()
         .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
             toast.success("Updated successfully");
@@ -250,13 +252,7 @@ const updatePage = (): void => {
 };
 
 const fetchSeo = (): void => {
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {
-        });
+    seoData.value = seoStore.seoData;
 };
 const saveNote = (note) => {
     formData.value.description = note;
@@ -274,8 +270,8 @@ const submitForm = (publishedVal) => {
 const pages = ref();
 
 const fetchParentData = (slug = null) => {
-    axios
-        .post("/api/v1/blog-page/get-parent-data", { slug: slug })
+    Api()
+        .post("blog-page/get-parent-data", { slug: slug })
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
             fileUploadUrl.value = response.data.data.fileUploadUrl;
@@ -288,7 +284,7 @@ const fetchParentData = (slug = null) => {
 
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
+        Api()
             .post(`/delete-blog-page-image`, {
                 image_id: id,
                 slug: slug.value
@@ -407,7 +403,7 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 const updateImageInfo = (): void => {
-    axios
+    Api()
         .put(
             `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value

@@ -21,9 +21,10 @@ import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import Api from "@/services/Api.ts";
 
 const toast = createToaster();
 const postCategories = ref<Array<any>>([]);
@@ -41,7 +42,7 @@ const debounceFn = useDebounceFn(() => {
     fetchPostCategories();
 }, 500);
 const fetchPostCategories = (): void => {
-    axios
+    Api()
         .get("/post-categories", { params: filters.value })
         .then((response: AxiosResponse) => {
             if (response.data.data.length < 1 && filters.value.page > 1) {
@@ -60,7 +61,7 @@ const fetchPostCategories = (): void => {
 };
 
 const deletePostCategories = (slug: string): void => {
-    axios
+    Api()
         .delete(`/post-categories/${slug}`)
         .then((response: AxiosResponse) => {
             toast.success("Deleted successfully");
@@ -88,7 +89,7 @@ const confirmDelete = (): void => {
 };
 
 const deleteSelected = (): void => {
-    axios
+    Api()
         .post("/delete-selected-post-categories", {
             post_category_slugs: checkedPostCategories.value,
         })
