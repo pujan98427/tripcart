@@ -21,24 +21,21 @@ class TripFrontController extends Controller
 {
     use AgencyHomePage;
 
-    public function tripDetail(Request $request, $domain, $trip_url, $slug)
+    public function tripDetail(Request $request, $trip_url, $slug)
     {
         if (BlogPage::whereSlug($slug)->first()){
-            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
+            return redirect()->action([PageController::class, "show"], ["slug" => $slug]);
 //            return redirect()->route("trip_and_blog.show", ["slug" => $slug, "trip" => $trip_url, "account" => $domain]);
         }
-
-        $domain = $request->route('account');
 
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
 
         $seo = $agency->user->seo;
         $currency = $agency->currency;
-        $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
@@ -132,19 +129,14 @@ class TripFrontController extends Controller
 
     public function customDomainTripDetail(Request $request, $trip_url, $slug)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
-
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
 
         $seo = $agency->user->seo;
         $currency = $agency->currency;
-        $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {

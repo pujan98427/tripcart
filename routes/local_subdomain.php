@@ -40,8 +40,7 @@ Route::group(['middleware' => 'sub-domain'], function () {
 
     //    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
     //SEO dynamic routing
-    $account = request()->segment(2);
-    $agency = Agency::whereDomain($account)->first();
+    $agency = agency();
     if (!$agency) {
         return redirect(env('APP_URL'));
     }

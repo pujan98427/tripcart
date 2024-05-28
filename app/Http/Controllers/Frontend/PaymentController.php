@@ -152,8 +152,7 @@ class PaymentController extends Controller
 
     public function customDomainSuccess(Request $request, Payment $payment): View|RedirectResponse
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
+        $agency = agency();
         $paymentDetail = $this->paymentService->success($request->toArray(), $payment);
 
         if (!$paymentDetail) {

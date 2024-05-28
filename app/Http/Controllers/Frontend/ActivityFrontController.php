@@ -11,10 +11,9 @@ use Illuminate\Support\Facades\Cache;
 
 class ActivityFrontController extends Controller
 {
-    public function index(Request $request, $domain, $activity_url)
+    public function index(Request $request,$activity_url)
     {
-        $domain = $domain;
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
             $activities = TripActivity::where('user_id', $agency->user->id)->with('galleries', 'trips')->get();
@@ -30,10 +29,9 @@ class ActivityFrontController extends Controller
             abort(404);
         }
     }
-    public function show(Request $request, $domain, $activity_url, $activity_slug)
+    public function show(Request $request, $activity_url, $activity_slug)
     {
-        $domain = $domain;
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
             if (Cache::has($activity_slug)) {

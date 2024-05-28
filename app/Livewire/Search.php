@@ -66,21 +66,11 @@ class Search extends Component
 
     public function mount(): void
     {
-        if (!isset($this->account)) {
-            if (Route::current()->parameter('account')) {
-                $this->account = Route::current()->parameter('account');
-            }else{
-                $url = request()->getHttpHost();
-                $agency = Agency::where('custom_domain',"https://$url")->first();
-                $this->account = $agency->domain;
-            }
-        }
-
         $agency = Agency::with([
             'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $this->account)->first();
+        ])->filterByDomain()->first();
 
         $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;

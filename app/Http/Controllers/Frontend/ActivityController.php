@@ -12,9 +12,10 @@ use Illuminate\Support\Facades\Cache;
 
 class ActivityController extends Controller
 {
-    public function index(Request $request, $domain)
+    public function index(Request $request)
     {
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
+        $domain = $agency->domain;
         $seo = $agency->user->seo;
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$seo->activity";
@@ -60,10 +61,8 @@ class ActivityController extends Controller
     }
     public function customDomainIndex(Request $request)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
+        $agency = agency();
         $domain = $agency->domain;
-
         $seo = $agency->user->seo;
         $url = env('HOSTING_DOMAIN_URL');
         $site_url = "https://$domain.$url/$seo->activity";

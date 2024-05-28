@@ -79,10 +79,7 @@ if ($agency = agency()) {
 
         if (!app()->runningInConsole()) {
             //SEO dynamic routing
-            $account = join('.', explode('.', $_SERVER['HTTP_HOST'], -2));
-
-            $agency = Agency::whereDomain($account)->first();
-
+            $agency = agency();
             if (!$agency) {
                 return redirect(env('APP_URL'));
             }

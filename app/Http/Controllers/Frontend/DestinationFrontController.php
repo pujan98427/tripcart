@@ -21,14 +21,14 @@ class DestinationFrontController extends Controller
 {
     use AgencyHomePage;
 
-    public function index(Request $request, $domain)
+    public function index(Request $request)
     {
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
-
+        ])->filterByDomain()->first();
+        $domain = $agency->domain;
         $seo = $agency->user->seo;
 
         $url = env('HOSTING_DOMAIN_URL');
@@ -93,15 +93,11 @@ class DestinationFrontController extends Controller
 
     public function customDomainIndex(Request $request)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
-
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
 
         $seo = $agency->user->seo;
 
@@ -163,10 +159,10 @@ class DestinationFrontController extends Controller
             ]);
         }
     }
-    public function show(Request $request, $domain, $destination_url, $destintation_slug)
+    public function show(Request $request, $destination_url, $destintation_slug)
     {
-        $domain = $domain;
-        $agency = Agency::where('domain', $domain)->first();
+        $agency = agency();
+        $domain = $agency->domain;
         $seo = $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
@@ -229,8 +225,7 @@ class DestinationFrontController extends Controller
     }
     public function customDomainShow(Request $request, $destination_url, $destintation_slug)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
+        $agency = agency();
         $domain = $agency->domain;
 
         $seo = $agency->user->seo;
