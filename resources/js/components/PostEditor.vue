@@ -35,35 +35,15 @@ class MyImageTool extends ImageTool{
     //
     //     return this.wrapper;
     // }
+    validate(savedData){
+        if (!savedData.url.trim()){
+            return false;
+        }
+
+        return true;
+    }
 }
 
-// class CustomImageTool extends ImageTool {
-//     static get toolbox() {
-//         return {
-//             title: 'Image',
-//             icon: '<svg width="14" height="14"><path d="M12.8 2.8L11.2 1.2C10.5 0.5 9.4 0.5 8.7 1.2L2 7.9V10H4.1L10.8 3.3C11.5 2.6 11.5 1.5 10.8 0.8L9.2 2.4L8.6 1.8L10.2 0.2C10.8 -0.4 11.9 -0.4 12.6 0.2L14.2 1.8C14.8 2.5 14.8 3.6 14.2 4.2L12.6 5.8L12 5.2L13.6 3.6L12.8 2.8ZM5 7L3 9V11H5L7 9L5 7Z" /></svg>'
-//         };
-//     }
-//
-//     constructor({ data, config, api, readOnly }) {
-//         super({ data, config, api, readOnly });
-//         this.config = config || {};
-//     }
-//
-//     render() {
-//         this.data = {
-//             file: {
-//                 url: this.config.defaultImageUrl
-//             },
-//             caption: '',
-//             withBorder: true,
-//             stretched: true,
-//             withBackground: true
-//         };
-//
-//         return super.render();
-//     }
-// }
 
 interface PropsInterface {
     note?: object;

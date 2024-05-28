@@ -38,8 +38,8 @@ class BlogPage extends Model
     public static function filteredBlogPageList()
     {
         $pages = BlogPage::query()
-            ->with('galleries')
-            ->select(['id', 'title', 'slug', 'status', 'published', 'author_id', 'published_on', 'description', 'created_at'])
+            ->with(['galleries', 'parent'])
+            ->select(['id', 'title', 'slug', 'status', 'published', 'parent_id', 'author_id', 'published_on', 'description', 'created_at'])
             ->whereUserId(auth()->id())
             ->latest();
 

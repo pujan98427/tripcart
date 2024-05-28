@@ -114,7 +114,7 @@ class PostController extends Controller
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
         Cache::forget("posts_list_" . auth()->user()->slug);
-
+json_encode();
         ApiResponse::noContent();
     }
 
