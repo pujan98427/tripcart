@@ -86,8 +86,12 @@ const registerSubmit = async (): Promise<void> => {
         axios
             .get('/sanctum/csrf-cookie')
             .then((response: AxiosResponse) => {
-                axios
-                    .post('/register', credentials)
+                axios({
+                        method:'post',
+                        url:'register',
+                        baseURL: '/',
+                        data: credentials,
+                    })
                     .then((res: AxiosResponse) => {
                         router.push({ name: 'verify-email' });
                     })

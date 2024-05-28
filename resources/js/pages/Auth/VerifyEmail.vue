@@ -23,8 +23,12 @@ onMounted(async () => {
 
 const resendVerificationEmail = () => {
     axios.get("/sanctum/csrf-cookie");
-    axios
-        .post("/email/verification-notification")
+    axios(
+        {
+            method:"post",
+            url:"/email/verification-notification",
+            baseURL: "/",
+        })
         .then(() => {
             toast.info(
                 "An email for verification has been sent to you. Check your email.",

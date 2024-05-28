@@ -11,6 +11,7 @@ import { useRouter } from 'vue-router';
 import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
 import { ref } from 'vue';
 import { useAuthStore } from '@/store/useAuthStore';
+import { storeUserAgency, getCategories } from '@/services/auth';
 
 const router = useRouter();
 const useAuth = useAuthStore();
@@ -34,25 +35,19 @@ interface AgencyErrorInterface {
 }
 
 const agencyError = ref<AgencyErrorInterface>({});
-
-function storeAgency(): void {
-    axios
-        .post('/api/v1/travel/agency', {
-            title: agency.value.name,
-            category: agency.value.category,
-        })
-        .then((response: AxiosResponse) => {
-            router.push({
-                name: 'dashboard',
-            });
-            useAuth.fetchUser();
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                agencyError.value = error.response.data.errors;
-            }
+async function storeAgency(){
+    try{
+        const response = await storeUserAgency(agency.value);
+        useAuth.fetchUser();
+        router.push({
+            name: 'dashboard',
         });
+    }catch (error){
+        if (error.response.status === 422) {
+            // @ts-expect-error
+            agencyError.value = error.response.data.errors;
+        }
+    }
 }
 
 /**
@@ -63,7 +58,7 @@ const categories = ref<Array<TravelCategoryInterface>>([]);
 
 async function fetchCategories() {
     try {
-        const response = await axios.get('api/v1/travel/categories');
+        const response = await getCategories();
         categories.value = response.data.data;
         categories.value.unshift({
             title: 'Select a category',
