@@ -51,11 +51,9 @@ if ($agency = agency()) {
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
-            Route::get('{slug}', [PageController::class, 'customDomainShow'])->name('page.show');
+            Route::get("/$seoTrip/{slug}", [PageController::class, 'customDomainShow'])->name('page.show');
+            Route::get("/$seoTrip/{trip}/{slug}", [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
         }
-
-
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
     });
 } else {
     Route::group(['middleware' => 'sub-domain'], function () {
@@ -99,12 +97,9 @@ if ($agency = agency()) {
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
 
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
-            Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
+            Route::get("/$seoTrip/{slug}", [PageController::class, 'show'])->name('page.show');
+            // Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+            Route::get("/$seoTrip/{trip}/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
         }
-
-        Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-        Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
-
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
     });
 }
