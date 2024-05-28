@@ -2,15 +2,13 @@
 import { reactive, computed, watch } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
 import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
 import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-import EditorSelection from "../../Selection/EditorSelection.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import { getNavigation, getNavigationList } from "@/services/editor";
 
 interface PropsInterface {
     name: string;
@@ -39,26 +37,22 @@ onMounted(() => {
     getNavigations();
 });
 
-const getNavigations = () => {
-    axios
-        .get("/navigations/lists")
-        .then((response: AxiosResponse) => {
-            navigations.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
+const getNavigations = async () => {
+    try{
+        const response = await getNavigationList();
+        navigations.value = response.data;
+    }catch (error) {
+        console.log("Unable to fetch items please save your seo first.");
+    }
 };
 
-const getNavigationLists = () => {
-    axios
-        .get("/navigations")
-        .then((response: AxiosResponse) => {
-            navigationLists.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
+const getNavigationLists = async () => {
+    try{
+        const response = await getNavigation();
+        navigations.value = response.data;
+    }catch (error) {
+        console.log("Unable to fetch items please save your seo first.");
+    }
 };
 </script>
 <template>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
-import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -10,13 +9,13 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { onMounted, ref, watchEffect } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import WarningSvg from "@/svgs/WarningSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
+import { updateDomainData, getDomainData, checkDomainConnection } from "@/services/domain";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
@@ -44,45 +43,41 @@ const connectionStatus = ref(null);
 onMounted(() => {
     getDomain();
 });
-const updateDomain = (): void => {
-    axios
-        .put("/domain", agencyData.value)
-        .then((response: AxiosResponse) => {
-            is_saved.value = !is_saved.value;
-            toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status == 422) {
-                toast.error(error.response.data.message);
-            }
-        });
+const updateDomain = async (): void => {
+   try {
+       const response = await updateDomainData(agencyData.value);
+       is_saved.value = !is_saved.value;
+       toast.success("Updated successfully");
+   }catch (error) {
+       if (error.response.status == 422) {
+           toast.error(error.response.data.message);
+       }
+   }
 };
-const getDomain = (): void => {
-    axios
-        .get("/domain")
-        .then((response: AxiosResponse) => {
-            agencyData.value = response.data.data;
-            agencyData.value.has_sub_domain = true;
-            agencyData.value.check_custom_domain = true;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Error while accessing domain information");
-        });
+const getDomain = async (): void => {
+    try {
+        const response = await getDomainData();
+        agencyData.value = response.data.data;
+        agencyData.value.has_sub_domain = true;
+        agencyData.value.check_custom_domain = true;
+    }catch (error) {
+        toast.error("Error while accessing domain information");
+    }
 };
 
-const testConnection = (): void => {
+const testConnection = async (): void => {
     if (agencyData.value.custom_domain) {
-        let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
-        axios
-            .post(`/check-connection/`, { url: url })
-            .then((response: AxiosResponse) => {
-                connectionStatus.value = true;
-            })
-            .catch((error: AxiosError) => {
-                if (error.response.status == 418) {
-                    connectionStatus.value = false;
-                }
-            });
+       try{
+           let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
+           const response = await checkDomainConnection({ url: url });
+           if (response){
+               connectionStatus.value = true;
+           }
+       }catch (error) {
+           if (error.response.status == 418) {
+               connectionStatus.value = false;
+           }
+       }
     }
 };
 

@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-import axios from 'axios';
-import EditorSelection from '../../Selection/EditorSelection.vue';
-import { onMounted, ref } from 'vue';
 
 interface PropsInterface {
     name: string;
@@ -12,17 +9,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     name: 'Default Section',
     index: 0
 });
-
-// onMounted(()=>{
-//     tripGallery();
-// });
-// const tripGallery = () => {
-//     axios
-//         .get('/trip/gallery')
-//         .then(response=>{
-//             // console.log(response.data);
-//         })
-// }
 </script>
 <template>
 
