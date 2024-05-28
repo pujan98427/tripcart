@@ -68,9 +68,15 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
             }else{
-                $time = DelayDateTimeService::timestamp($time)
-                        ->specifyTime(2)
+                if ($sequence->name=="Payment Pending" && $this->paymentProcessor!=="Book Now & Pay Later") {
+                    $time = DelayDateTimeService::timestamp($time)
+                        ->specifyTime(30)
                         ->generate('minutes');
+                }else{
+                    $time = DelayDateTimeService::timestamp($time)
+                        ->specifyTime(1)
+                        ->generate('minute');
+                }
             }
             SequenceEntry::create([
                 'user_id' => $this->userId,
