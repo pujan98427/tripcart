@@ -24,10 +24,9 @@ interface Styles {
     topIconColor: string;
 }
 const styles = reactive<Styles>({
-    topBackgroundColor:"#30374f",
-    topTextColor:"#fff",
-    topIconColor:"#2A85FF",
-
+    topBackgroundColor: "#30374f",
+    topTextColor: "#fff",
+    topIconColor: "#2A85FF",
 });
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
@@ -39,44 +38,45 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 //     // getNavigationLists();
 //     // getNavigations();
 // });
-
-
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{index}} {
-            --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};
-             --topHeaderTextColor: {{ styles.topTextColor}};
-             --topHeaderIconColor: {{ styles.topIconColor}};
-        }
+        #userBlockLayout-{{ index }} { 
+            --topHeaderBackgroundColor:{{
+                styles.topBackgroundColor
+                }}; 
+        --topHeaderTextColor: {{ styles.topTextColor }};
+        --mainHeaderBackgroundColor:{{ styles.topBackgroundColor }};
+        --mainHeaderTextColor: {{ styles.topTextColor }}; }
     </component>
-    <header id="userBlockLayout-{{index }}" class="relative" >
+    <header id="userBlockLayout-{{index }}" class="relative">
         <div class="bg-[var(--topHeaderBackgroundColor)] hidden md:block">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
                     <Contact />
                     <div class="flex items-center gap-8">
-                       <SocialIcon />
-                       <HeaderButton /> 
-                      
+                        <SocialIcon />
+                        <HeaderButton />
                     </div>
                 </div>
             </div>
         </div>
-        <div class="container-1320 mx-auto">
-            <nav
-                aria-label="Global"
-                class="flex items-center justify-between py-4"
-            >
-                <div class="flex lg:flex-1">
-                   <SiteTitle />
-                </div>
-                <Navigation />
-               
-            </nav>
+        <div class="bg-[var(--mainHeaderBackgroundColor)]">
+
+            <div class="container-1320 mx-auto">
+                <nav
+                    aria-label="Global"
+                    class="flex items-center justify-between py-4"
+                >
+                    <div class="flex lg:flex-1">
+                        <SiteTitle />
+                    </div>
+                    <Navigation />
+                </nav>
+            </div>
         </div>
     </header>
 </template>
 <style scoped>
-@import url('./HeaderSass/header.scss');
+@import url("./HeaderSass/header.scss");
 </style>

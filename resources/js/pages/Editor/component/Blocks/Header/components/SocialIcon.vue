@@ -18,28 +18,28 @@ const styles = reactive<Styles>({
 </script>
 <template>
     <component :is="'style'">
-        .trip_cart_Title { --siteTitleColor:{{ styles.siteTitleColor }};
-        --siteTaglineColor: {{ styles.siteTaglineColor }}; --siteTitleFont:
-        {{ styles.siteTitleFont }}; --siteTaglineFont:
-        {{ styles.siteTaglineFont }}; }
+        .header-icon{
+            --headerSocialIcon: {{ styles.headerSocialIcon}};
+
+        }
     </component>
 
-    <div class="flex items-center gap-8 text-lg">
+    <div class="header-icon flex items-center gap-8 text-lg">
         <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
+            class="text-[var(--headerSocialIcon)] hover:text-primary-100 text-sm"
             href=" "
         >
             <FacebookSvgVue />
         </a>
         <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
+            class="text-[var(--headerSocialIcon)] hover:text-primary-100 text-sm"
             href=""
         >
             <TwitterSvgVue />
         </a>
 
         <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100"
+            class="text-[var(--headerSocialIcon)] hover:text-primary-100"
             href=""
         >
             <InstagramSvgVue />
