@@ -11,6 +11,7 @@ import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
 import EditorSelection from "../../Selection/EditorSelection.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import SiteTitle from "./components/SiteTitle.vue";
 
 interface PropsInterface {
     name: string;
@@ -34,8 +35,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const navigations = ref({});
 const navigationLists = ref({});
 onMounted(() => {
-    getNavigationLists();
-    getNavigations();
+    // getNavigationLists();
+    // getNavigations();
 });
 
 const getNavigations = () => {
@@ -151,19 +152,7 @@ const getNavigationLists = () => {
                 class="flex items-center justify-between py-4"
             >
                 <div class="flex lg:flex-1">
-                    <div class="">
-                        <h1 class="text-5xl">
-                            <a class="inline-block" href="#">
-                                <img
-                                    alt="Travel SaaS Logo"
-                                    class="mx-auto w-full"
-                                    height="56"
-                                    src="/images/TravelSassLogoMain.svg"
-                                    width="246"
-                                />
-                            </a>
-                        </h1>
-                    </div>
+                   <SiteTitle />
                 </div>
                 <div class="flex lg:hidden">
                     <button
