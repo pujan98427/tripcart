@@ -24,8 +24,7 @@
         <div id="main ">
             @yield('content')
         </div>
-        <x-footer />
-        
+        @livewire('footer')
     </div>
     @livewireScripts
     @stack('scripts')

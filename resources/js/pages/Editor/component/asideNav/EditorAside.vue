@@ -59,6 +59,7 @@ const imageId = ref(null);
 const toast = createToaster();
 const showRepeater = ref(false);
 const secondaryImage = ref(false);
+const imageIndex = ref(0);
 const repeatorImage = ref(false);
 const repeatorIndex = ref(0);
 const builderStore = useBuilderStore();
@@ -103,6 +104,7 @@ const selectedOption = ref("layout");
 const tripsData = ref({});
 const destinationsData = ref({});
 const activitiesData = ref({});
+const navigationData = ref({});
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
@@ -134,6 +136,7 @@ onMounted(() => {
     getTrips();
     getDestinations();
     getActivities();
+    getNavigations();
     getGalleryImages();
 });
 
@@ -164,6 +167,21 @@ const getActivities = (): void => {
         .get("/get-trip-activities")
         .then((response: AxiosResponse) => {
             activitiesData.value = response.data.data.activities;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            console.log(error);
+        });
+};
+const getNavigations = (): void => {
+    axios
+        .get("/api/v1/navigations/get-navigation-lists")
+        .then((response: AxiosResponse) => {
+            if (response.data.data.length) {
+                navigationData.value = response.data.data;
+            }else{
+                navigationData.value=[{label:'Default',value:'default'}];
+            }
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -319,6 +337,7 @@ const validationError = ref<validationErrorInterface>({
 });
 function toggleGallery(index = 0) {
     repeatorImage.value = false;
+    imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
     imageUrls.value = [];
     validationError.value.image = [];
@@ -421,13 +440,8 @@ function selectThisImage(image) {
             repeatorIndex.value
         ][0].value = image;
     } else {
-        if (secondaryImage.value == true) {
-            builderStore.activeTab.layout_settings[1].options.image.value =
-                image;
-        } else {
-            builderStore.activeTab.layout_settings[0].options.image.value =
-                image;
-        }
+        builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
+            image;
     }
     imageModal.value = false;
     galleryFormData.value = {
@@ -817,6 +831,24 @@ function removeImage(block) {
                                         multiple
                                         v-if="block.value == 'custom'"
                                         placeholder="Select Activities"
+                                        selectOnTab
+                                    >
+                                        <template v-slot:no-options>
+                                            <span></span>
+                                        </template>
+                                    </v-select>
+                                </fieldset>
+                                <fieldset
+                                    class="mt-1.5"
+                                    v-if="block.hasOwnProperty('menu_id')"
+                                >
+                                    <v-select
+                                        v-model="block.menu_id"
+                                        :options="navigationData"
+                                        class="w-full text-sm"
+                                        clearable
+                                        v-if="block.value == 'custom'"
+                                        placeholder="Select Navigation Menu"
                                         selectOnTab
                                     >
                                         <template v-slot:no-options>
@@ -1240,6 +1272,83 @@ function removeImage(block) {
                                         </div>
                                     </div>
                                 </Accordion>
+                            </div>
+                            <div
+                                class="px-6 flex items-center justify-between"
+                                v-if="block.type == 'field_group'"
+                            >
+                                <div class="inline-flex items-center gap-1">
+                                    <span
+                                        class="text-sm inline-block font-medium"
+                                        >{{ block.text }}
+                                    </span>
+                                    <fieldset class="mt-1.5" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
+                                        <div class="px-6">
+                                            <label class="text-sm inline-block font-medium">
+                                                {{ field.text }}
+                                            </label>
+                                            <fieldset class="mt-1.5">
+                                                <Input
+                                                    v-model="field.value"
+                                                    placeholder="Enter text here"
+                                                    type="text"
+                                                    :name="field.name"
+                                                />
+                                            </fieldset>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div
+                                class="px-6 flex items-center justify-between"
+                                v-if="block.type == 'social_network'"
+                            >
+                                <div class="inline-flex items-center gap-1">
+                                    <span
+                                        class="text-sm inline-block font-medium"
+                                        >{{ block.text }}
+                                    </span>
+                                    <fieldset class="mt-1.5">
+                                        <v-select
+                                            v-model="block.value"
+                                            :options="block.options"
+                                            class="w-full text-sm"
+                                            clearable
+                                            multiple
+                                            placeholder="Select option"
+                                            selectOnTab
+                                        >
+                                            <template #selected-option="option">
+                                                <span>{{
+                                                    snakeToTitle(option.label)
+                                                }}</span>
+                                            </template>
+                                            <template #option="option">
+                                                <span>{{
+                                                    snakeToTitle(option.label)
+                                                }}</span>
+                                            </template>
+                                            <template v-slot:no-options>
+                                                <span></span>
+                                            </template>
+                                        </v-select>
+                                    </fieldset>
+                                    <fieldset class="mt-1.5" v-for="(site_url,urlindex) in block.url" :key="urlindex">
+                                        <div class="px-6" v-if="block.value.includes(urlindex)">
+                                            <label class="text-sm inline-block font-medium">
+                                                {{ site_url.text }}
+                                            </label>
+                                            <fieldset class="mt-1.5">
+                                                <Input
+                                                    v-model="site_url.value"
+                                                    placeholder="Enter link"
+                                                    type="url"
+                                                    :name="site_url.name"
+                                                />
+                                            </fieldset>
+                                        </div>
+                                    </fieldset>
+                                </div>
                             </div>
                             <div
                                 class="border-base-20"

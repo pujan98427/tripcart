@@ -390,13 +390,23 @@
                                     rel="noopener noreferrer nofollow"
                                     class="inline-block"
                                 >
+                                @if ($email_header_footer_setting['header_image'] != null)
+                                    <img
+                                        width="auto"
+                                        height="32"
+                                        class=""
+                                        src="{{ $email_header_footer_setting['header_image'] }}"
+                                        alt="Tripcart logo"
+                                    />
+                                @else
                                     <img
                                         width="auto"
                                         height="32"
                                         class=""
                                         src="https://saas.codewingproducts.com/images/TravelSassLogoMain.svg"
-                                        alt="Excurlo logo"
+                                        alt="Tripcart logo"
                                     />
+                                @endif
                                 </a>
                             </h1>
                         </header>
@@ -453,24 +463,11 @@
                                         font-size: 12px;
                                     "
                                 >
-                                    <p
-                                        class="text-center max-w-[470px] mx-auto"
-                                    >
-                                        This is an automated email. You are
-                                        receiving this email because you booked
-                                        a tour on our website.
-                                    </p>
-                                    <p class="text-center">
-                                        © 2024
-                                        <a
-                                            class="text-primary-100"
-                                            style="color: rgba(42, 133, 255, 1)"
-                                            href=""
-                                        >
-                                            Excurlo
-                                        </a>
-                                        . All rights reserved.
-                                    </p>
+                                    @if ($email_header_footer_setting['footer_note'])
+                                        <p class="text-center max-w-[470px] mx-auto">
+                                            {!! $email_header_footer_setting['footer_note'] !!}
+                                        </p>
+                                    @endif
                                 </td>
                             </table>
                         </x-mail::footer>

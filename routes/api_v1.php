@@ -20,6 +20,7 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
+use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -85,6 +86,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('currency', [AgencyController::class, 'saveCurrency']);
   Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
   Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
+  Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
   Route::apiResource('navigations', AgencyNavigationController::class);
   Route::get('trips/all-trips', [TripController::class, 'allTrips']);
   Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
@@ -243,6 +245,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('sendgrid', [SendGridController::class, 'index']);
   });
   Route::prefix('email')->group(function () {
+    Route::prefix('global')->group(function () {
+        Route::get('/', [EmailSequenceGlobalController::class, 'index']);
+        Route::post('/', [EmailSequenceGlobalController::class, 'store']);
+        Route::post('/delete-header-image', [EmailSequenceGlobalController::class, 'deleteHeaderImage']);
+    });
     Route::get('/notifications', [EmailNotificationController::class, 'index']);
     Route::post('/notifications', [EmailNotificationController::class, 'store']);
     Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);

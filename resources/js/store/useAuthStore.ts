@@ -4,6 +4,8 @@ import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
 import { Profile } from "@/services/account/types.ts";
 import axios from "axios";
+import { fetchUserData } from "@/services/account/index.ts";
+
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
@@ -46,44 +48,37 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     const fetchUser = () => {
         fetched.value = true;
         // eslint-disable-next-line no-undef
-        axios
-            .get("/api/v1/user")
-            .then((res) => {
-                const deciphered = decipher(
-                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                    res.data.data.signature,
-                );
-                if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                    user.value = res.data.data;
-                    authenticated.value = true;
-                }
-            })
-            .catch(() => {});
+        fetchData();
     };
 
     const getUser = () => {
         return new Promise((resolve, reject) => {
             // eslint-disable-next-line no-undef
-            axios
-                .get("/api/v1/user")
-                .then((response) => {
-                    const deciphered = decipher(
-                        import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                        response.data.data.signature,
-                    );
-                    if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                        user.value = response.data.data;
-                        authenticated.value = true;
-                        fetched.value = true;
-                    }
-                    resolve(user);
-                })
-                .catch((error) => {
-                    reject(error);
-                });
+            try{
+                fetchData();
+                resolve(user);
+            }catch(error){
+                reject(error);
+            }
+
         });
     };
-
+    async function fetchData() {
+        try{
+            const response = await fetchUserData();
+            const deciphered = decipher(
+                import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                response.data.data.signature,
+            );
+            if (["travel_admin", "travel_agent"].includes(deciphered)) {
+                user.value = response.data.data;
+                authenticated.value = true;
+                fetched.value = true;
+            }
+        }catch (error){
+            console.log(error);
+        }
+    }
     function deAuthenticateUser() {
         authenticated.value = false;
         user.value = {

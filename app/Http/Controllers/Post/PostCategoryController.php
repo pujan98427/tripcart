@@ -54,6 +54,7 @@ class PostCategoryController extends Controller
         Cache::forget("post_category_list_" . auth()->user()->slug);
         return ApiResponse::success([
             'label' => $postCategory->name,
+            'id' => $postCategory->id,
         ], 'Created successfully');
     }
 
