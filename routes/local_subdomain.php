@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('local/{account}')->group(function () {
+Route::group(['middleware' => 'sub-domain'], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
     Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
@@ -38,7 +38,7 @@ Route::prefix('local/{account}')->group(function () {
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });
 
-//    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
+    //    Route::get('/{destination}', [DestinationFrontController::class, 'index']);
     //SEO dynamic routing
     $account = request()->segment(2);
     $agency = Agency::whereDomain($account)->first();
@@ -52,4 +52,4 @@ Route::prefix('local/{account}')->group(function () {
     Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
     Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
-})->middleware(SubdomainValidation::class);
+});
