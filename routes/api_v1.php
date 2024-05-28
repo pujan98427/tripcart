@@ -20,6 +20,7 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
+use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -245,6 +246,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
     Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
   });
+
+  Route::prefix('global-settings')->group(function() {
+    Route::get('/', [GlobalSettingController::class, 'index']);
+    Route::post('/', [GlobalSettingController::class, 'store']);
+  });
+  
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
