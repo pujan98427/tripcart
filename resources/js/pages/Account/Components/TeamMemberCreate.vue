@@ -11,9 +11,12 @@ import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useRoute, useRouter } from "vue-router";
 
 const toast = createToaster();
 const store = useAccountStore();
+const route = useRoute();
+const router = useRouter();
 
 defineProps({
     user: {
@@ -33,7 +36,8 @@ async function storeUser(){
         const response = await store.dispatchAddAgencyUsers(formData);
         if(response){
             toast.success(response.data.message);
-            userData.value = <Profile>{}
+            userData.value = response.data.data;
+            await router.push({ name: 'team-management-edit', params: { id: response.data.data.id } });
         }
     }catch (error) {
         validationErrors.value = error.response.data.errors;
@@ -43,8 +47,10 @@ async function storeUser(){
     }
 }
 
-onMounted(() => {
-
+onMounted(async () => {
+    if(route.params.id){
+        userData.value = await store.getUserById(route.params.id);
+    }
 });
 </script>
 
@@ -133,7 +139,9 @@ onMounted(() => {
 
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"> <spinner-svg1 class="mr-1 mt-1" v-if="submitting"/> Add New User </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"> <spinner-svg1 class="mr-1 mt-1" v-if="submitting"/>
+                <span v-if="route.params.id">Update User</span> <span v-else>Add New User </span>
+            </Button>
         </form>
     </div>
 </template>

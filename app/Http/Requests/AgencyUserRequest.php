@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AgencyUserRequest extends FormRequest
 {
@@ -19,12 +20,12 @@ class AgencyUserRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+    public function rules(FormRequest $request): array
     {
         return [
             'first_name' => 'required',
             'last_name' => 'required',
-            'email' => 'required',
+            'email' => ['required', 'string', 'max:50', Rule::unique('users')->ignore($request->id)],
             'designation' => 'nullable',
             'permission' => 'array|nullable'
         ];

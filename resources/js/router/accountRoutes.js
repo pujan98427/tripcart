@@ -56,6 +56,13 @@ export default [
                 meta: {
                     title: "Team Management",
                 },
+            },{
+                path: "/account/team-members/edit/:id",
+                name: "team-management-edit",
+                component: importFromComponentDir("Components", "TeamMemberCreate"),
+                meta: {
+                    title: "Team Management",
+                },
             },
             {
                 path: "/account/plans",

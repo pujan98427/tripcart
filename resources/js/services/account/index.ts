@@ -44,3 +44,13 @@ export async function addAgencyUsers(formData)
 {
     return await Api().post("/auth/add-user", formData);
 }
+
+export async function getUserById(userId)
+{
+    return await Api().get("/auth/get-user-by-id/"+userId);
+}
+
+export async function deleteAgencyUser(formData)
+{
+    return await Api().post("/auth/delete-agency-user", formData);
+}
