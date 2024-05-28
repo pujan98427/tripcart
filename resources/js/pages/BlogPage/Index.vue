@@ -20,8 +20,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
-import { usePageStore } from "@/store/page.store.ts";
-import Api from "@/services/Api.ts";
+import {getBlogPages, deleteBlogPage, getSeo,deleteSelectedBlogPage, cloneBlogPage} from "@/services/blogpage";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -43,48 +42,17 @@ onMounted(() => {
 const debounceFn = useDebounceFn(() => {
     fetchPages();
 }, 500);
-const fetchPages = async(): void => {
+
+async function deleteBlogPages(slug:string) {
     try{
-        const response = await store.dispatchGetPages({ params: filters.value });
-        pages.value = response.data;
-        if (
-            filters.value.page != 1 &&
-            response.data.data.length < 1 &&
-            filters.value.search_blog_page.length > 0
-        ) {
-            loading.value = true;
-            filters.value.page = 1;
-        } else {
-            filters.value.page = response.data.meta.current_page;
-            loading.value = false;
-        }
-
-        loading.value = false;
-        if (
-            response.data.data.length < 1 &&
-            filters.value.search_blog_page.length > 0
-        ) {
-            emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
-        }
-    }catch (error) {
-        toast.error(error.response.data.message);
+        const response = await deleteBlogPage(slug);
+        toast.success("Deleted successfully");
+        fetchPages();
+    }catch (e){
+        toast.error(e.response.data.message);
     }
+}
 
-
-};
-
-const deleteBlogPages = (slug: string): void => {
-    Api()
-        .delete(`/blog-pages/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success("Deleted successfully");
-            fetchPages();
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
 
 const toggleDeleteModal = (slug: string): void => {
     showDeleteModal.value = !showDeleteModal.value;
@@ -100,36 +68,29 @@ const confirmDelete = (): void => {
         deleteBlogPages(deleteSlug.value);
     }
 };
-
-const deleteSelected = (): void => {
-    Api()
-        .post("/delete-selected-blog-pages", {
-            blog_page_slugs: checkedBlogPages.value,
-        })
-        .then(() => {
-            fetchPages();
-            toast.success("Deleted successfully");
-        })
-        .catch((error) => {
-            toast.error("Unable to delete");
-        });
-};
+async function deleteSelected() {
+    try{
+        const response = await deleteSelectedBlogPage(checkedBlogPages.value);
+        toast.success("Deleted successfully");
+        fetchPages();
+    }catch (e){
+        toast.error("Unable to delete");
+    }
+}
 
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
 
-const clonePage = (slug): void => {
-    Api()
-        .post("/blog-page/clone", { slug })
-        .then(() => {
-            fetchPages();
-            toast.success("Cloned successfully");
-        })
-        .catch(() => {
-            toast.error("Can not clone contact system admin");
-        });
-};
+async function clongPage(slug:string) {
+    try{
+        const response = await cloneBlogPage(slug);
+        fetchPages();
+        toast.success("Cloned successfully");
+    }catch (e){
+        toast.error("Can not clone contact system admin");
+    }
+}
 
 const cancelDeleteSelected = () => {
     checkedBlogPages.value = [];
@@ -190,14 +151,42 @@ function paginationData(pagination_param, page_no) {
             break;
     }
 }
-const fetchSeo = (): void => {
-    Api()
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
-};
+
+async function fetchSeo() {
+    try {
+        const response = await getSeo();
+        seoData.value = response.data.data;
+    } catch (error) {}
+    
+}
+async function fetchPages() {
+    try{
+        const response = await getBlogPages( filters.value);
+        pages.value = response.data;
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_blog_page.length > 0
+        ) {
+            loading.value = true;
+            filters.value.page = 1;
+        } else {
+            filters.value.page = response.data.meta.current_page;
+            loading.value = false;
+        }
+    }catch (e){
+        toast.error(e.response.data.message);
+    }finally
+    {
+        loading.value = false;
+        if (
+            pages.value.data.length < 1 &&
+            filters.value.search_blog_page.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_blog_page} doesn't exist`;
+        }
+    }
+}
 </script>
 <template>
     <layout>
