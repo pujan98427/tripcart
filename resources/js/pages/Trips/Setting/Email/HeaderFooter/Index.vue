@@ -49,7 +49,7 @@ const originalImageId = ref(null);
 onMounted(() => {
     getGalleryImages();
     axios
-        .get("/api/v1/email/global")
+        .get("/email/global")
         .then((response:AxiosResponse) => {
             emailGlobal.value = response.data.data;
             if (response.data.data.image) {
@@ -86,7 +86,7 @@ const storeSequenceGlobal = ()=>{
     }
     emailGlobal.value.gallery_id = selectedImage.value?.id ?? "";
     axios
-        .post("/api/v1/email/global", emailGlobal.value)
+        .post("/email/global", emailGlobal.value)
         .then((response:AxiosResponse) => {
             originalImageId.value = response.data.data.image_id;
             toast.success(response.data.message);
@@ -105,7 +105,7 @@ const removeUploadedImageEmail = (index): void => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/email/global/delete-header-image`, {
+            .post(`/email/global/delete-header-image`, {
                 image_id: id,
             })
             .then((response: AxiosResponse) => {
@@ -203,7 +203,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {
