@@ -234,6 +234,10 @@ function closeFeaturedImageModal(){
     galleryDirective.attachmentDetail = false;
     closeModal();
 }
+const previewImagesGallery = () => {
+    previewImages();
+    uploadInGalleryEmail();
+};
 </script>
 <template>
     <div  v-if="isLoading" class="mt-8">
@@ -612,7 +616,7 @@ function closeFeaturedImageModal(){
                                                     name="gallery-upload"
                                                     style="display: none"
                                                     type="file"
-                                                    @change="previewImages"
+                                                    @change="previewImagesGallery"
                                                 />
 
                                                 <label for="gallery-upload"
@@ -707,19 +711,6 @@ function closeFeaturedImageModal(){
                                         "
                                         >Insert
                                 </Button>
-                            </div>
-                            <div
-                                            class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
-                            v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-
-                                <Button
-
-                                        classes="py-[7px] px-6 "
-                                        type="submit"
-                                        @click="uploadInGalleryEmail"
-                                    >
-                                        Insert
-                                    </Button>
                             </div>
                         </Modal>
         </transition>
