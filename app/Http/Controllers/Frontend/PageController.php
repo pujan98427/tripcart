@@ -31,20 +31,20 @@ class PageController extends Controller
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
-        $subdomain = Agency::with([
+        $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
 
-        if (!$subdomain) {
+        if (!$agency) {
             return Redirect::to(env('APP_URL'));
         }
 
-        $navigations = $subdomain->navigationMenuProvider();
+        $navigations = $agency->navigationMenuProvider();
 
-        $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $subdomain->user_id);
-
+        $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
+        $domain = $agency->domain;
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents'));
     }
 
