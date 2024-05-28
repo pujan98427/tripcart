@@ -121,6 +121,7 @@ class Agency extends Model
     // Define the query scope for when domain is not present
     public function scopeWhenDomainNotPresent($query, $domain)
     {
-        return $query->where('custom_domain', 'like', "%$domain%");
+        return $query->whereRaw("REPLACE(custom_domain, 'http://', '') = ?", [$domain])
+            ->orWhereRaw("REPLACE(custom_domain, 'https://', '') = ?", [$domain]);
     }
 }
