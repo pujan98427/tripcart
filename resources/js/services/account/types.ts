@@ -1,26 +1,30 @@
 export type Profile = {
     id: number|null;
-    username: string;
-    name: string;
-    first_name: string;
-    last_name: string;
-    email: string;
-    email_verified: string;
-    avatar: string;
-    agency_configured: string;
-    signature: string;
-    domain: string;
-    has_custom_domain: string;
-    custom_domain: string;
-    currency: string;
-    agency_domain: string;
-    bio: string;
-    facebook_link: string;
-    instagram_link: string;
-    twitter_link: string;
-    linkedin_link: string;
-    youtube_link: string;
-    timezone_id: number;
+    username: string | null;
+    name: string | null;
+    first_name: string | null;
+    last_name: string | null;
+    email: string | null;
+    email_verified: string | null;
+    avatar: string | null;
+    agency_configured: string | null;
+    signature: string | null;
+    domain: string | null;
+    has_custom_domain: string | null;
+    custom_domain: string | null;
+    currency: string | null;
+    agency_domain: string | null;
+    bio: string | null;
+    facebook_link: string | null;
+    instagram_link: string | null;
+    twitter_link: string | null;
+    linkedin_link: string | null;
+    youtube_link: string | null;
+    timezone_id: number | null;
+    designation: string | null;
+    created_at: string | null;
+    updated_at: string | null;
+    user_type: string | null;
 }
 
 export type UpdateProfileValidation = {

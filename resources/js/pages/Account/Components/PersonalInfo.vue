@@ -18,7 +18,6 @@ import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import DeleteModal from "@/components/DeleteModal.vue";
 
 const authStore = useAuthStore();
 const store = useAccountStore();
@@ -74,7 +73,7 @@ async function updateProfile(){
     try{
         const formData = {...profile.value}
         const response = await store.dispatchUpdateProfile(formData);
-        validationErrors.value = "";
+        validationErrors.value = {};
         usernameLoading.value = false;
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
@@ -90,7 +89,7 @@ async function updateProfile(){
 const toggleDeleteModal = (): void => {
     showDeleteModal.value = !showDeleteModal.value;
 };
-const confirmDelete = async (): void => {
+const confirmDelete = async () => {
     deleteSubmitting.value = true;
     try {
         const formData = {
@@ -284,7 +283,7 @@ onMounted(() => {
 
             <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1" v-if="profileSubmitting"/> Update </Button>
         </form>
-        <div class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
+        <div v-if="authStore && authStore.user?.user_type === 'travel_admin'" class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>
                 <p class="text-sm text-base-70 mt-2">

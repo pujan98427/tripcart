@@ -3,7 +3,9 @@ import { computed, ref } from "vue";
 import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
 import { Profile } from "@/services/account/types.ts";
+import axios from "axios";
 import { fetchUserData } from "@/services/account/index.ts";
+
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);

@@ -123,7 +123,7 @@ const apprehendOAuthSignal = (event) => {
 };
 
 function gotoCreateAccount() {
-    axios.post("/logout");
+    // axios.post("/logout");
     authStore.deAuthenticateUser();
     router.push({ name: "register" });
 }
