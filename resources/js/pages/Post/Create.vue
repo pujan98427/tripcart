@@ -589,6 +589,7 @@ function closeModal2() {
                                 :note="formData.description"
                                 :fileUploadUrl="fileUploadUrl"
                                 @save-note="saveNote"
+                                @toggleImageModalPost="toggleImageModalPost"
                             />
 
                         </div>

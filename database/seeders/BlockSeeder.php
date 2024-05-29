@@ -29,19 +29,20 @@ class BlockSeeder extends Seeder
                             "value"=>'image',
                             "classes"=>'border-b my-4',
                         ],
+                     
                         [
                             "type"=>"text",
                             "name"=>"site_title",
                             "text" => "Site Title",
                             "value" => null,
-                            "classes"=>'my-2',
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"text",
                             "name"=>"site_tagline",
                             "text" => "Site Tagline",
                             "value" => null,
-                            "classes"=>'my-2',
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"switch_toggle",
@@ -208,9 +209,9 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "site_title_font" => ["text" => "Site Title Font", "value" => 26, "default"=>26,"name"=>"site_title"],
-                                "site_tagline_font" => ["text" => "Site Tagline Font", "value" => 14, "default"=>14,"name"=>"site_tagline"],
-                                "navigation_menu_font" => ["text" => "Site Navigation Menu Font", "value" => 16, "default"=>16,"name"=>"site_tagline"]
+                                "site_title_font" => ["text" => " Title ", "value" => 26, "default"=>26,"name"=>"site_title"],
+                                "site_tagline_font" => ["text" => " Tagline ", "value" => 14, "default"=>14,"name"=>"site_tagline"],
+                                "navigation_menu_font" => ["text" => " Navigation Menu ", "value" => 16, "default"=>16,"name"=>"site_tagline"]
                             ],
                             "classes"=>'border-b my-4',
                         ],

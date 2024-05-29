@@ -123,7 +123,7 @@ class PageController extends Controller
             );
         } else {
             $post = Post::query()
-                ->with(["author:id,first_name,last_name", "postCategories:id,title,slug"])
+                ->with(["author:id,first_name,last_name,username", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
                 ->wherePublished(true)
                 ->first();

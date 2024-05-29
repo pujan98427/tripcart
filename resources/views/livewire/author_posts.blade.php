@@ -39,53 +39,57 @@
                     <figure
                         class="max-w-[200px] max-h-[200px] mx-auto overflow-hidden"
                     >
-                        <img
-                            class="w-full h-full object-cover rounded-full"
-                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                            alt=""
-                        />
+                        @if($author->avatar)
+                            <img
+                                class="w-full h-full object-cover rounded-full"
+                                src="{{ $author->avatar }}"
+                                alt=""
+                            />
+                        @else
+                            <img
+                                class="w-full h-full object-cover rounded-full"
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                                alt=""
+                            />
+                        @endif
+
                     </figure>
                     <div class="flex-1 text-center md:text-left">
                         <h1 class="text-[28px] md:text-[48px]">
                             {{ $author->username ?? $author->first_name }}
                         </h1>
                         <p class="mt-4">
-                            Emily Summers is a travel enthusiast and freelance
-                            writer based in Vancouver, Canada. She explores new
-                            cultures and uncovers hidden gems worldwide,
-                            inspiring others to embrace adventure through her
-                            writing. When not traveling, Emily enjoys hiking,
-                            cooking, and reading.
+                            {{ $author->bio }}
                         </p>
                         <div
                             class="flex items-center justify-center md:justify-start gap-2 mt-6"
                         >
                             <a
-                                href=""
+                                href="{{$author->facebook_link}}"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.FacebookSvg />
                             </a>
                             <a
-                                href=""
+                                href="{{$author->twitter_link}}"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.TwitterSvg />
                             </a>
                             <a
-                                href=""
+                                href="{{$author->linkedin_link}}"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.LinkedInSvg />
                             </a>
                             <a
-                                href=""
+                                href="{{$author->facebook_link}}"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.YoutubeSvg />
                             </a>
                             <a
-                                href=""
+                                href="{{$author->instagram_link}}"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.InstagramSvg />

@@ -168,6 +168,7 @@ const getActivities = async (): void => {
         console.log(error);
     }
 };
+
 const getNavigations = async (): void => {
     try{
         const response = await getAllNavigations();
@@ -179,6 +180,7 @@ const getNavigations = async (): void => {
     }catch (error) {
         console.log(error);
     }
+
 };
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
@@ -1259,19 +1261,17 @@ function removeImage(block) {
                                     </div>
                                 </Accordion>
                             </div>
+                            <!--title input field: contact information , header button-->
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-6 "
                                 v-if="block.type == 'field_group'"
                             >
-                                <div class="inline-flex items-center gap-1">
-                                    <span
-                                        class="text-sm inline-block font-medium"
-                                        >{{ block.text }}
-                                    </span>
-                                    <fieldset class="mt-1.5" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
-                                        <div class="px-6">
-                                            <label class="text-sm inline-block font-medium">
-                                                {{ field.text }}
+                                <div class="">
+                                    <label class=" block font-medium">{{ block.text }}</label>
+                                    <div class="mt-4 space-y-4" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
+                                        <div class="">
+                                            <label class="text-sm block font-medium">
+                                                {{ field.text }} 
                                             </label>
                                             <fieldset class="mt-1.5">
                                                 <Input
@@ -1282,18 +1282,17 @@ function removeImage(block) {
                                                 />
                                             </fieldset>
                                         </div>
-                                    </fieldset>
+                                    </div>
                                 </div>
                             </div>
+                            <!-- social_network -->
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-6 "
                                 v-if="block.type == 'social_network'"
                             >
-                                <div class="inline-flex items-center gap-1">
-                                    <span
-                                        class="text-sm inline-block font-medium"
-                                        >{{ block.text }}
-                                    </span>
+                                <div class="">
+                                   
+                                    <label class=" block font-medium" >{{ block.text }}</label>
                                     <fieldset class="mt-1.5">
                                         <v-select
                                             v-model="block.value"
@@ -1319,8 +1318,8 @@ function removeImage(block) {
                                             </template>
                                         </v-select>
                                     </fieldset>
-                                    <fieldset class="mt-1.5" v-for="(site_url,urlindex) in block.url" :key="urlindex">
-                                        <div class="px-6" v-if="block.value.includes(urlindex)">
+                                    <template  v-for="(site_url,urlindex) in block.url" :key="urlindex">
+                                        <div class=" mt-1.5" v-if="block.value.includes(urlindex)">
                                             <label class="text-sm inline-block font-medium">
                                                 {{ site_url.text }}
                                             </label>
@@ -1333,7 +1332,7 @@ function removeImage(block) {
                                                 />
                                             </fieldset>
                                         </div>
-                                    </fieldset>
+                                    </template>
                                 </div>
                             </div>
                             <div

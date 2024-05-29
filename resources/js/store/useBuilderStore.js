@@ -1,7 +1,8 @@
 import { defineStore } from "pinia";
-import axios from "axios";
+
 import { createToaster } from "@/toast/index.js";
 import { ref } from "vue";
+import Api from "@/services/Api.ts";
 
 const toast = createToaster();
 export const useBuilderStore = defineStore("useBuilderStore", {
@@ -63,7 +64,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 return;
             }
 
-            axios
+            Api()
                 .delete(`/user-page-blocks/${userBlockId}`)
                 .then(() => {
                     this.userBlockLayouts = this.userBlockLayouts.filter(
@@ -86,7 +87,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             this.blockType = blockType;
         },
         fetchPages() {
-            axios
+            Api()
                 .get("/pages")
                 .then((response) => {
                     this.pages = response.data.data;
@@ -102,7 +103,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 });
         },
         fetchBlocks() {
-            axios
+            Api()
                 .get("/blocks")
                 .then((response) => {
                     this.loader= true;
@@ -116,7 +117,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 });
         },
         fetchUserPageBlocks(pageId) {
-            axios
+            Api()
                 .get(`/user-page-blocks/${pageId}`)
                 .then((response) => {
                     this.loader= true;
@@ -137,7 +138,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             const formData = {
                 "user_block_layouts": this.userBlockLayouts
             };
-            axios
+            Api()
                 .post(`/user-page-blocks/${this.selectedPageId}`, {...formData})
                 .then((response) => {
                     toast.success("Page saved successfully");

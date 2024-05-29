@@ -19,17 +19,18 @@ class PageResource extends JsonResource
         $firstGallery = $this->galleries()->first();
 
         return [
-            'id'              => $this->id,
-            'title'           => $this->title,
-            'slug'            => $this->slug,
-            'image'           => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
-            'image_id'        => $firstGallery ? $firstGallery->id : null,
-            'status'          => (bool)$this->status,
-            'published'       => (bool)$this->published,
-            'published_on'    => Carbon::parse($this->published_on)->format("jS, M Y"),
-            'description'     => json_decode($this->description),
-            'parent_id'       => $this->parent_id,
-            'created_at'      => $this->created_at->format("d M, Y"),
+            'id'           => $this->id,
+            'title'        => $this->title,
+            'slug'         => $this->slug,
+            'image'        => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image_id'     => $firstGallery ? $firstGallery->id : null,
+            'status'       => (bool)$this->status,
+            'published'    => (bool)$this->published,
+            'published_on' => Carbon::parse($this->published_on)->format("jS, M Y"),
+            'description'  => json_decode($this->description),
+            'parent_id'    => $this->parent_id,
+            'parent_slug'  => $this->parent->slug ?? "",
+            'created_at'   => $this->created_at->format("d M, Y"),
         ];
     }
 }

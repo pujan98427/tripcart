@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Post;
-use App\Models\PostCategory;
 use App\Models\User;
 use App\Services\GalleryService;
 use App\Traits\AgencyHomePage;
@@ -20,8 +19,7 @@ class AuthorController extends Controller
     public function index(Request $request, string $domain): View|RedirectResponse
     {
         $username = $request->route('username');
-//        $author = User::whereUsername($username)->orWhere("id", $username)->first();
-        $author = User::where("id", $username)->first();
+        $author = User::whereUsername($username)->orWhere("id", $username)->first();
         if (!$author) {
             abort(404);
         }

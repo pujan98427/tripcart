@@ -33,7 +33,7 @@ const emptyMessage = ref({
     title: "No pages available",
 });
 const seoData = ref<Array<any>>([]);
-const store = usePageStore();
+// const store = usePageStore();
 
 onMounted(() => {
     fetchPages();
@@ -82,7 +82,7 @@ const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
 
-async function clongPage(slug:string) {
+async function clonePage(slug:string) {
     try{
         const response = await cloneBlogPage(slug);
         fetchPages();
@@ -114,6 +114,7 @@ const checkAllBlogPages = () => {
 const isAllChecked = computed(() => {
     return checkedBlogPages.value.length === pages.value.data?.length;
 });
+
 
 function addBlogPage() {
     router.push({
@@ -157,7 +158,7 @@ async function fetchSeo() {
         const response = await getSeo();
         seoData.value = response.data.data;
     } catch (error) {}
-    
+
 }
 async function fetchPages() {
     try{
@@ -349,7 +350,7 @@ async function fetchPages() {
                                         >
                                             <span class="space-x-4">
                                                 <a
-                                                    :href="`${authStore.user.agency_domain}/${page.slug}/`"
+                                                    :href="`${authStore.user.agency_domain}/${page.parent_slug ? page.parent_slug + '/' : ''}${page.slug}/`"
                                                     target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                 >
