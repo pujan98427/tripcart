@@ -147,11 +147,11 @@ const model = shallowRef([
                 icon: MediaSvg,
                 to: "/media",
             },
-            {
-                label: "Domain Settings",
-                icon: GlobeSvg,
-                to: "/domain-setting",
-            },
+            // {
+            //     label: "Domain Settings",
+            //     icon: GlobeSvg,
+            //     to: "/domain-setting",
+            // },
 
             {
                 label: "Pages",

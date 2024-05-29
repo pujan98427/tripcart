@@ -43,32 +43,32 @@ export type UpdateProfileValidation = {
 }
 
 export type Agency = {
-    id: number|null;
-    user_id: number|null;
-    title: string|null;
-    description: string|null;
-    travel_category_id: number|null;
-    custom_domain: string|null;
-    currency: string|null;
-    domain: string|null;
-    has_custom_domain: boolean|null;
-    country_id: number|null;
-    phone_code: number|null;
-    phone_number: number|null;
-    address1: string|null;
-    address2: string|null;
-    city: string|null;
-    state: string|null;
-    zipcode: string|null;
-    created_at: string|null;
-    updated_at: string|null;
+    id?: number|null;
+    user_id?: number|null;
+    title?: string|null;
+    description?: string|null;
+    travel_category_id?: number|null;
+    custom_domain?: string|null;
+    currency?: string|null;
+    domain?: string|null;
+    has_custom_domain?: boolean|null;
+    country_id?: number|null;
+    phone_code?: string|null;
+    phone_number?: number|null;
+    address1?: string|null;
+    address2?: string|null;
+    city?: string|null;
+    state?: string|null;
+    zipcode?: string|null;
+    created_at?: string|null;
+    updated_at?: string|null;
 }
 
 export type UpdateAgencyValidation = {
     title: string|null;
-    country_id: number|null;
-    phone_code: number|null;
-    phone_number: number|null;
+    country_id: string|null;
+    phone_code: string|null;
+    phone_number: string|null;
     address1: string|null;
     address2: string|null;
     city: string|null;

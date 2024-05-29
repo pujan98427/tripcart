@@ -17,7 +17,7 @@ export const useAccountStore = defineStore("account", {
     state: () => ({
         timezones: [] as Timezone[],
         countries: [] as Country[],
-        companyProfile: [] as Agency[],
+        companyProfile: {} as Agency,
         users: [] as Profile[]
     }),
     getters: {
@@ -25,8 +25,10 @@ export const useAccountStore = defineStore("account", {
     },
     actions: {
         async dispatchGetCountries() {
-            const response = await getCountries();
-            this.countries = response.data.data;
+            if(!this.countries.length){
+                const response = await getCountries();
+                this.countries = response.data.data;
+            }
         },
         async dispatchGetTimezones() {
             const response = await getTimezones();
