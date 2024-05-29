@@ -20,37 +20,39 @@ class GlobalSettingController extends Controller
 
     public function store(GlobalSettingRequest $request)
     {
-        if($request->has('color_settings')){
+        $data = $request->params;
+        if(array_key_exists('color_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
                     ],[
                 'user_id' => auth()->id(),
-                'color_setting' => $request->color_settings ? json_encode($request->color_settings) : null,
+                'color_setting' => $data['color_settings'] ? json_encode($data['color_settings']) : null,
             ]);
         }
-        // for later 
-        if($request->has('typography_settings')){
+        // remaining
+        if(array_key_exists('typography_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
                     ],[
                 'user_id' => auth()->id(),
-                'typography_setting' => $request->typography_settings ? json_encode($request->typography_settings) : null,
+                'typography_setting' => $data['typography_settings'] ? json_encode($data['typography_settings']) : null,
             ]);
         }
-        if($request->has('button_setting')){
+        if(array_key_exists('button_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
                     ],[
                 'user_id' => auth()->id(),
-                'button_setting' => $request->button_setting ? json_encode($request->button_setting) : null,
+                'button_setting' => $data['button_settings'] ? json_encode($data['button_settings']) : null,
             ]);
         }
-        if($request->has('scroll_to_top_settings')){
+//        remaining
+        if(array_key_exists('scroll_to_top_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
                     ],[
                 'user_id' => auth()->id(),
-                'scroll_to_top_setting' => $request->scroll_to_top_settings ? json_encode($request->scroll_to_top_settings) : null,
+                'scroll_to_top_setting' => $data['scroll_to_top_settings'] ? json_encode($data['scroll_to_top_settings']) : null,
             ]);
         }
         return response()->json([

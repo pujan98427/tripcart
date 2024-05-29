@@ -16,20 +16,20 @@ const showSingleSettingTab = ref<boolean>(false);
 const switchGlobalSettingsTab = () =>{
     builderStore.openGlobalSettingTab = !builderStore.openGlobalSettingTab;
     builderStore.showPageSettingTab = !builderStore.showPageSettingTab;
-}
+};
 
 const showSingleSetting = () => {
     showSingleSettingTab.value = ! showSingleSettingTab.value;
-}
+};
 
 const changeeGlobalSettingTab = (tab) => {
     currentSetting.value = tab;
     showSingleSetting();
-}
+};
 </script>
 
 <template>
-    <ul class="space-y-2 px-4 py-6" v-if="!builderStore.openGlobalSettingTab">
+    <ul v-if="!builderStore.openGlobalSettingTab" class="space-y-2 px-4 py-6">
             <li class="flex justify-between items-center cursor-pointer" @click="switchGlobalSettingsTab">
                 <span class="flex justify-start gap-2 items-center">
                     <GlobalSettingSvg />
@@ -52,7 +52,7 @@ const changeeGlobalSettingTab = (tab) => {
         <div class="border-b border-base-30"></div>
         <li class="flex justify-between items-center cursor-pointer p-4" @click="changeeGlobalSettingTab('TypographySetting')">Typography</li>
         <div class="border-b border-base-30"></div>
-        <li class="flex justify-between items-center cursor-pointer p-4" @click="changeeGlobalSettingTab('ButtonSettiing')">Button</li>
+        <li class="flex justify-between items-center cursor-pointer p-4" @click="changeeGlobalSettingTab('ButtonSetting')">Button</li>
         <div class="border-b border-base-30"></div>
         <li class="flex justify-between items-center cursor-pointer p-4" @click="changeeGlobalSettingTab('ScrollToTopSetting')">Scroll To Top</li>
         <div class="border-b border-base-30"></div>
@@ -61,12 +61,12 @@ const changeeGlobalSettingTab = (tab) => {
         <div v-if="currentSetting === 'ColorSetting'">
             <h1 class=" p-4 cursor-pointer flex justify-start" @click="showSingleSetting" ><span class="-rotate-90 inline-block"><ChevronDownSvg /></span>Color Setting</h1>
             <ColorSetting />
-        </div> 
+        </div>
         <div v-else-if="currentSetting === 'TypographySetting'">
             <h1 class=" p-4 cursor-pointer flex justify-start" @click="showSingleSetting" ><span class="-rotate-90 inline-block"><ChevronDownSvg /></span>Typography Setting</h1>
             <TypographySetting />
         </div>
-        <div v-else-if="currentSetting === 'ButtonSettiing'">
+        <div v-else-if="currentSetting === 'ButtonSetting'">
             <h1 class=" p-4 cursor-pointer flex justify-start" @click="showSingleSetting" ><span class="-rotate-90 inline-block"><ChevronDownSvg /></span>Button Setting</h1>
             <ButtonSetting />
         </div>

@@ -14,10 +14,10 @@ class GlobalSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'color_settings' => ['nullable', 'array'],
-            'typography_settings' => ['nullable', 'array'],
-            'button_settings' => ['nullable', 'array'],
-            'scroll_to_top_settings' => ['nullable', 'array'],
+            'params.color_settings' => ['nullable', 'array'],
+            'params.typography_settings' => ['nullable', 'array'],
+            'params.button_settings' => ['nullable', 'array'],
+            'params.scroll_to_top_settings' => ['nullable', 'array'],
         ];
     }
 }

@@ -4,7 +4,7 @@ export async function fetchGlobalSettings()
 {
     return await Api().get("/global-settings");
 }
-export async function storeGlobalSettings(colorSettings)
+export async function storeGlobalSettings(params)
 {
-    return await Api().post("/global-settings", { color_settings: colorSettings.value});
+    return await Api().post("/global-settings", {params});
 }
