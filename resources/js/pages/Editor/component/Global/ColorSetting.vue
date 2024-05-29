@@ -72,7 +72,7 @@ async function getSetting(){
 }
 async function saveSetting(){
     try{
-        const response = await storeGlobalSettings(colorSettings);
+        const response = await storeGlobalSettings({color_settings:colorSettings.value});
         toast.success("Saved successfully");
     }catch(error){
         toast.error("Error while saving color setting");
