@@ -2,12 +2,33 @@
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
+import { storeToRefs } from "pinia";
 import { computed, ref, defineAsyncComponent } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
 import GoBackButton from "./nav/GoBackButton.vue";
 import { deleteTrip } from "@/services/trip";
+import { getSeoData } from "@/services/seo";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
+const { imageModal, images, toggleImageModal, getGalleryImages } =
+    useImageModal();
+const {
+    fileInput,
+    imageUrls,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+    imageDrop,
+    upload_in_progress,
+} = useGalleryFunctions();
+
+const authStore = useAuthStore();
+const tripStore = useTripStore();
+const { generalTrip } = storeToRefs(tripStore);
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
@@ -67,7 +88,15 @@ function showNextComponent(menu: string) {
         showTripUrl.value = false;
     }, 10000);
 }
-
+const seoData = ref<Array<any>>([]);
+const fetchSeo = async (): void => {
+    try{
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (error) {
+        console.log(error)
+    }
+};
 onBeforeRouteLeave(async (to, from, next) => {
     if (to.name === "402") {
         useTrip.$reset();
@@ -120,6 +149,12 @@ const goBack = (): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <the-section-header
+                            :page-id="generalTrip.id ? generalTrip.id : null"
+                            :showPostCategory="false"
+                        >
+                            General
+                    </the-section-header>
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"

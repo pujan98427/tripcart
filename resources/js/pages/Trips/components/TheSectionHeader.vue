@@ -43,6 +43,10 @@ const props = defineProps({
         type: Object,
         default: null,
     },
+    showPostCategory: {
+        type: Boolean,
+        default: true,
+    },
 });
 
 async function savedAsPublished () {
@@ -140,7 +144,7 @@ onUnmounted(() => {
             <!-- :href="postUrl"
                 v-if="!createMode" -->
             <a
-                
+                :href="tripUrl??'#'"
                 target="_blank"
                 class="text-base-100 hover:text-primary-100"
             >
@@ -183,6 +187,7 @@ onUnmounted(() => {
                     <SettingSvg />
                 </span>
                 <transition
+                    v-if="showPostCategory"
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
                     enter-to-class="transform opacity-100 scale-100"

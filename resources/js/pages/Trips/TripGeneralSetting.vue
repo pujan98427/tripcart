@@ -631,19 +631,6 @@ const dropImagesGallery = ($event) => {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header
-                :page-id="generalTrip.id ? generalTrip.id : null"
-                :seoSelectedImage="seoSelectedImage"
-                :trip-url="`${authStore.user.agency_domain}/${
-                    seoData.trip ?? ''
-                }/${generalTrip.slug}/`"
-                @removeSeoSelectedImage="removeSeoSelectedImage"
-                @toggleImageModalGeneral="toggleImageModalGeneral"
-                @updateSelectedImages="updateSelectedImages"
-                @saveChangedData="saveChangedData"
-            >
-                General
-            </the-section-header>
             <div class="border-b border-base-20 pt-4 mb-6"></div>
             <!-- field  -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
