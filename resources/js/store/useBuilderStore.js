@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 import { createToaster } from "@/toast/index.js";
 import { ref } from "vue";
 import Api from "@/services/Api.ts";
+import { deleteUserPageBlock } from "@/services/editor/index.ts";
 
 const toast = createToaster();
 export const useBuilderStore = defineStore("useBuilderStore", {
@@ -55,7 +56,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
             this.style_settings = tab.style_settings;
             this.openSettingTab = !this.openSettingTab;
         },
-        removeContentBlock(index, userBlockId) {
+        async removeContentBlock(index, userBlockId) {
             if(userBlockId === null){
                 this.userBlockLayouts = this.userBlockLayouts.filter(
                     (block, __index) => index !== __index,
@@ -64,20 +65,19 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 return;
             }
 
-            Api()
-                .delete(`/user-page-blocks/${userBlockId}`)
-                .then(() => {
-                    this.userBlockLayouts = this.userBlockLayouts.filter(
-                        (block, __index) => index !== __index,
-                    );
-                    if(this.activeTab.id == userBlockId){
-                        this.openSettingTab = false;
-                    }
-                    toast.success("Block deleted successfully");
-                })
-                .catch((error) => {
-                    toast.error(error.response.data.message);
-                });
+            try{
+                const response = await deleteUserPageBlock(userBlockId);
+                this.userBlockLayouts = this.userBlockLayouts.filter(
+                    (block, __index) => index !== __index,
+                );
+                if(this.activeTab.id == userBlockId){
+                    this.openSettingTab = false;
+                }
+                toast.success("Block deleted successfully");
+            }catch (error) {
+                toast.error(error.response.data.message);
+            }
+           
 
         },
         setSelectedPageId(selectedPageId) {
