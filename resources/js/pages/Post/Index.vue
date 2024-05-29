@@ -13,7 +13,6 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
-import { AxiosError, AxiosResponse } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
@@ -22,6 +21,8 @@ import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Api from "@/services/Api.ts";
+import { copyPost, deleteMultiplePost, deleteSinglePost, getAllPosts } from "@/services/post";
+import { getSeoData } from "@/services/seo";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -41,55 +42,43 @@ onMounted(() => {
 const debounceFn = useDebounceFn(() => {
     fetchPosts();
 }, 500);
-const fetchPosts = (): void => {
-    Api()
-        .get("/posts", { params: filters.value })
-        .then((response: AxiosResponse) => {
-            // if (response.data.data.length < 1 && filters.value.page > 1) {
-            //     filters.value.page = filters.value.page - 1;
-            // } else {
-            //     posts.value = response.data;
-            // }
-            posts.value = response.data;
+const fetchPosts = async () => {
+    try {
+        const response = await getAllPosts({ params: filters.value });
+        posts.value = response.data;
 
-            if (
-                filters.value.page != 1 &&
-                response.data.data.length < 1 &&
-                filters.value.search_post.length > 0
-            ) {
-                loading.value = true;
-                filters.value.page = 1;
-            } else {
-                filters.value.page = response.data.meta.current_page;
-                loading.value = false;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_post.length > 0
+        ) {
+            loading.value = true;
+            filters.value.page = 1;
+        } else {
+            filters.value.page = response.data.meta.current_page;
             loading.value = false;
-            if (
-                posts.value.data.length < 1 &&
-                filters.value.search_post.length > 0
-            ) {
-                emptyMessage.value.title = `${filters.value.search_post} doesn't exist`;
-            }
-        });
+        }
+    }catch (e) {
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+        if (
+            posts.value.data.length < 1 &&
+            filters.value.search_post.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_post} doesn't exist`;
+        }
+    }
 };
 
-const deletePostCategories = (slug: string): void => {
-    Api()
-        .delete(`/posts/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success("Deleted successfully");
-            fetchPosts();
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const deletePost = async (slug: string): void => {
+    try {
+        const response = await deleteSinglePost(slug);
+        toast.success("Deleted successfully");
+        await fetchPosts();
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
 const toggleDeleteModal = (slug: string): void => {
@@ -103,38 +92,32 @@ const confirmDelete = (): void => {
         deleteSelected();
         checkedPosts.value = [];
     } else {
-        deletePostCategories(deleteSlug.value);
+        deletePost(deleteSlug.value);
     }
 };
 
-const deleteSelected = (): void => {
-    Api()
-        .post("/delete-selected-posts", {
-            post_slugs: checkedPosts.value,
-        })
-        .then(() => {
-            fetchPosts();
-            toast.success("Deleted successfully");
-        })
-        .catch((error) => {
-            toast.error("Unable to delete");
-        });
+const deleteSelected = async (): void => {
+    try {
+        const response = await deleteMultiplePost({ post_slugs: checkedPosts.value})
+        await fetchPosts();
+        toast.success("Deleted successfully");
+    }catch (e) {
+        toast.error("Unable to delete");
+    }
 };
 
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
 
-const clonePost = (slug): void => {
-    Api()
-        .post("/post/clone", { slug })
-        .then(() => {
-            fetchPosts();
-            toast.success("Cloned successfully");
-        })
-        .catch(() => {
-            toast.error("Can not clone contact system admin");
-        });
+const clonePost = async (slug): void => {
+    try {
+        await copyPost({ slug });
+        await fetchPosts();
+        toast.success("Cloned successfully");
+    }catch (e) {
+        toast.error("Can not clone contact system admin");
+    }
 };
 
 const cancelDeleteSelected = () => {
@@ -196,13 +179,13 @@ function paginationData(pagination_param, page_no) {
             break;
     }
 }
-const fetchSeo = (): void => {
-    Api()
-        .get("/get-seo")
-        .then((response) => {
+const fetchSeo = async (): void => {
+    try {
+        const response = await getSeoData();
             seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+    }catch (e) {
+        console.log(e.message)
+    }
 };
 </script>
 <template>

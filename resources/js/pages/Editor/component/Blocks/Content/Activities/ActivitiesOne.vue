@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import axios from 'axios';
 import { onMounted, ref, reactive, watch } from 'vue';
+import { getActivity } from "@/services/editor";
 
 interface PropsInterface {
     name: string;
@@ -108,14 +108,13 @@ onMounted(() => {
     }
     getActivitiesData();
 });
-const getActivitiesData = () => {
-    axios.post('/trip/activities-page-builder',{layout_settings:props.layout_settings,count:6})
-        .then((response) => {
-            activitiesData.value = response.data.data;
-        })
-        .catch((error) => {
-            console.log(error);
-        });
+const getActivitiesData = async () => {
+    try{
+        const response = await getActivity({layout_settings:props.layout_settings,count:6});
+        activitiesData.value = response.data.data;
+    }catch (error) {
+        console.log(error);
+    }
 }
 </script>
 <template>

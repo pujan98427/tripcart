@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
@@ -13,9 +12,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -24,6 +21,9 @@ import RankSvg from "@/svgs/RankSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { reactive } from "vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActivityImage} from "@/services/trip";
+import { getSeoData } from "@/services/seo";
+import { updateImageInfo } from "@/services/gallery";
 
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -49,7 +49,7 @@ const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
-const btnText = ref("Create");
+const btnText = ref("Add");
 const createMode = ref(true);
 let seoSelectedImage = ref({
     facebook: null,
@@ -128,71 +128,63 @@ watch(
     }, 600),
 );
 
-const fetchActivity = (slug: string): void => {
-    loaded.value = false;
-    axios
-        .get(`/trip/activities/${slug}`)
-        .then((response: AxiosResponse) => {
-            formData.value = response.data.data.activity;
-            loaded.value = true;
-            if (response.data.data.activity.image_id) {
-                const imageId = response.data.data.activity.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.activity.image,
-                };
-                originalImageId.value = imageId;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error("Unable to fetch data");
-        });
-};
-
-const createActivity = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    axios
-        .post("/trip/activities", { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response.data.errors;
-            }
-        });
-};
-
-const updateActivity = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        formData.value.previous_image_id = originalImageId.value ?? "";
+const fetchActivity = async (slug: string): void => {
+    try {
+        loaded.value = false;
+        const response = await getTripActivity(slug);
+        formData.value = response.data.data.activity;
+        if (response.data.data.activity.image_id) {
+            const imageId = response.data.data.activity.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.activity.image,
+            };
+            originalImageId.value = imageId;
+        }
+    }catch (e) {
+        toast.error("Unable to fetch data");
+    }finally {
+        loaded.value = true;
     }
-    axios
-        .put(`/trip/activities/${slug.value}`, { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
+};
+
+const createActivity = async (): void => {
+    try {
+        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.gallery_id = selectedImage.value?.id ?? "";
+        const response = await createTripActivity({ ...formData.value })
+        toast.success("Created successfully");
+    }catch (error) {
+        if (error.response?.status === 422) {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
-        });
+        }
+    }
 };
 
-const fetchSeo = (): void => {
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+const updateActivity = async (): void => {
+    try {
+        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.gallery_id = selectedImage.value?.id ?? "";
+        if (
+            originalImageId.value &&
+            originalImageId.value != selectedImage.value?.id
+        ) {
+            formData.value.previous_image_id = originalImageId.value ?? "";
+        }
+        const response = await updateTripActivity(slug.value, { ...formData.value })
+        toast.success("Updated successfully");
+
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
+};
+
+const fetchSeo = async (): void => {
+    try {
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (e) {}
 };
 const saveNote = (note) => {
     formData.value.description = note;
@@ -218,22 +210,19 @@ const removeUploadedImageActivity = (index): void => {
     validationErrors.value.images = [];
 };
 
-const removeImageFromGallery = (id): void => {
+const removeImageFromGallery = async (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
-            .post(`/trip/delete-activity-image`, {
+        try {
+            const response = await deleteTripActivityImage({
                 image_id: id,
                 slug: slug.value,
             })
-            .then((response: AxiosResponse) => {
-                removeSelectedImage();
-                originalImageId.value = "";
-                toast.success("Image deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
-            });
+            removeSelectedImage();
+            originalImageId.value = "";
+            toast.success("Image deleted successfully");
+        }catch (e) {
+            toast.error("Unable to delete image");
+        }
     }
     removeSelectedImage();
     validationErrors.value.images = [];
@@ -356,21 +345,15 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            validationErrors.value = [];
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInfoData = async () => {
+    try {
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        validationErrors.value = [];
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const dropImagesGallery = ($event) => {
@@ -439,7 +422,7 @@ function closeFeaturedImageModal() {
                                         <label
                                             class="text-sm font-semibold text-base-100"
                                             for="email_address"
-                                            >URL</label
+                                        >URL</label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -539,7 +522,7 @@ function closeFeaturedImageModal() {
                                                     <p class="text-sm">
                                                         <spanP
                                                             class="font-semibold text-primary-100"
-                                                            >Open Image
+                                                        >Open Image
                                                             Gallery</spanP
                                                         >
                                                     </p>
@@ -579,7 +562,7 @@ function closeFeaturedImageModal() {
                                                                 selectedImage.id,
                                                             )
                                                         "
-                                                        >Delete</Button
+                                                    >Delete</Button
                                                     >
                                                 </div>
                                             </div>
@@ -772,7 +755,7 @@ function closeFeaturedImageModal() {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[102px]"
-                                                        >File name:</label
+                                                    >File name:</label
                                                     >
                                                     <strong
                                                         class="flex-1 text-right"
@@ -786,7 +769,7 @@ function closeFeaturedImageModal() {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[102px]"
-                                                        >File size:</label
+                                                    >File size:</label
                                                     >
                                                     <strong
                                                         class="flex-1 text-right"
@@ -800,7 +783,7 @@ function closeFeaturedImageModal() {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[102px]"
-                                                        >Uploaded on:</label
+                                                    >Uploaded on:</label
                                                     >
                                                     <strong
                                                         class="flex-1 text-right"
@@ -814,7 +797,7 @@ function closeFeaturedImageModal() {
                                                     class="flex text-sm justify-between gap-3"
                                                 >
                                                     <label class="basis-[102px]"
-                                                        >Dimensions:</label
+                                                    >Dimensions:</label
                                                     >
                                                     <strong
                                                         class="flex-1 text-right"
@@ -837,7 +820,7 @@ function closeFeaturedImageModal() {
                                             ></div>
                                             <form
                                                 @submit.prevent="
-                                                    updateImageInfo
+                                                    updateImageInfoData
                                                 "
                                             >
                                                 <div class="">
@@ -846,7 +829,7 @@ function closeFeaturedImageModal() {
                                                             <label
                                                                 for="title"
                                                                 class="text-sm font-medium text-base-100"
-                                                                >File
+                                                            >File
                                                                 Name</label
                                                             >
                                                             <Input
@@ -867,7 +850,7 @@ function closeFeaturedImageModal() {
                                                             <label
                                                                 for="title"
                                                                 class="text-sm font-medium text-base-100"
-                                                                >Alternative
+                                                            >Alternative
                                                                 Text</label
                                                             >
                                                             <Input
@@ -888,7 +871,7 @@ function closeFeaturedImageModal() {
                                                             <label
                                                                 for="title"
                                                                 class="text-sm font-medium text-base-100"
-                                                                >Caption</label
+                                                            >Caption</label
                                                             >
 
                                                             <textarea
@@ -910,7 +893,7 @@ function closeFeaturedImageModal() {
                                                             <Button
                                                                 classes="py-[7px] px-6 inline-flex"
                                                                 type="submit"
-                                                                >Update</Button
+                                                            >Update</Button
                                                             >
                                                         </div>
                                                     </div>
@@ -959,7 +942,7 @@ function closeFeaturedImageModal() {
                                                     <p class="text-sm mt-3">
                                                         <span
                                                             class="font-semibold text-primary-100"
-                                                            >Click to
+                                                        >Click to
                                                             upload</span
                                                         >
                                                         or drag and drop
@@ -1035,7 +1018,7 @@ function closeFeaturedImageModal() {
                                         seoSocialType,
                                     )
                                 "
-                                >Insert
+                            >Insert
                             </Button>
                         </div>
                         <div

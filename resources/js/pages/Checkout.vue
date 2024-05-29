@@ -12,8 +12,8 @@ import 'vue-select/dist/vue-select.css';
 import { useRouter } from 'vue-router';
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/vue';
 import Warning from "@/components/Warning.vue";
-import axios, { AxiosError, AxiosResponse } from 'axios';
 import { createToaster } from '@/toast';
+import { getUserPaymentGateways, saveConfirmBooking } from "@/services/payment";
 
 const amount = ref(null);
 const paymentType = ref(null);
@@ -59,49 +59,44 @@ function showSuccessfulInfo() {
     });
 }
 
-const fetchPaymentGateways = (): void => {
-    axios
-        .get('/user-payment-gateways')
-        .then((response: AxiosResponse) => {
-            paymentGateways.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchPaymentGateways = async (): void => {
+    try {
+        const response = await getUserPaymentGateways();
+        paymentGateways.value = response.data.data;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
-const confirmBooking = (): void => {
-    if (paymentType.value === null || amount.value == null) {
-        toast.error('Please select payment type and enter amount');
-    } else {
-        const formData = ref({});
-        formData.value['paymentType'] = paymentType.value;
-        formData.value['amount'] = amount.value;
-        axios
-            .post('/payments/book', { ...formData.value })
-            .then((response: AxiosResponse) => {
-                redirectLink.value = response.data.data.link;
+const confirmBooking = async (): void => {
+    try {
+        if (paymentType.value === null || amount.value == null) {
+            toast.error('Please select payment type and enter amount');
+        } else {
+            const formData = ref({});
+            formData.value['paymentType'] = paymentType.value;
+            formData.value['amount'] = amount.value;
 
-                const myURL = redirectLink.value;
-                const title = 'Booking payment';
-                const myWidth = 1200;
-                const myHeight = 900;
+            const response = await saveConfirmBooking({ ...formData.value })
+            redirectLink.value = response.data.data.link;
+            const myURL = redirectLink.value;
+            const title = 'Booking payment';
+            const myWidth = 1200;
+            const myHeight = 900;
 
-                const left = (screen.width - myWidth) / 2;
-                const top = (screen.height - myHeight) / 4;
+            const left = (screen.width - myWidth) / 2;
+            const top = (screen.height - myHeight) / 4;
 
-                const paymentWindow = window.open(
-                    myURL,
-                    title,
-                    `toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width=${myWidth}, height=${myHeight}, top=${top}, left=${left}`
-                );
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error(error.response.data.message);
-            });
+            const paymentWindow = window.open(
+                myURL,
+                title,
+                `toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width=${myWidth}, height=${myHeight}, top=${top}, left=${left}`
+            );
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
     }
+
 };
 
 </script>

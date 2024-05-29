@@ -1,0 +1,35 @@
+import Api from "../Api";
+
+export async function getPaymentGateways()
+{
+    return await Api().get("/payment-gateways");
+}
+
+export async function getUserPaymentGateways()
+{
+    return await Api().get("/user-payment-gateways");
+}
+
+export async function savePaymentRequest(formData)
+{
+    return await Api().post("/payment-gateways/send-request", formData);
+}
+export async function getPaymentConfiguration(paymentGatewayType)
+{
+    return await Api().get(`/user-payment-gateway-credentials/${paymentGatewayType}`);
+}
+
+export async function savePaymentConfiguration(paymentGatewayType, formData)
+{
+    return await Api().post(`/user-payment-gateway-credentials/${paymentGatewayType}`, formData);
+}
+
+export async function deletePaymentConfiguration(paymentGatewayType)
+{
+    return await Api().delete(`/user-payment-gateway-credentials/${paymentGatewayType.value}`);
+}
+
+export async function saveConfirmBooking(formData)
+{
+    return await Api().post("/payments/book", formData);
+}
