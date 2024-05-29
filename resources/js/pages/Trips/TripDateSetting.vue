@@ -2,8 +2,6 @@
 import { ref, onMounted } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import SelectField from "@/components/SelectField.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -18,12 +16,12 @@ import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import duration from "@/config/sellingTypes";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
+import { getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
 
 const useAuth = useAuthStore();
 const router = useRouter();
@@ -155,32 +153,28 @@ const saveChangedData = () => {
 /**
  * Store date
  */
-function saveDate(showToast = true): void {
+async function saveDate(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please, save trip first");
         return;
     }
-
-    axios
-        .post(`/trip/${useTrip.getOldSlug}/dates`, {
+    try{
+        const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: dates.value,
-        })
-        .then((response: AxiosResponse) => {
-            datesError.value = {};
-            if (showToast) {
-                emits("saved", "ExtraService");
-                toast.success("Saved successfully");
-            }
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                datesError.value = error.response.data.errors;
-            }
-            toast.error("Unable to save trip date");
         });
+        datesError.value = {};
+        if (showToast) {
+            emits("saved", "ExtraService");
+            toast.success("Saved successfully");
+        }
+    }catch (error) {
+        if (error.response.status === 422) {
+            datesError.value = error.response.data.errors;
+        }
+        toast.error("Unable to save trip date");
+    }
 }
 
 function formatSelectedDate(
@@ -193,22 +187,22 @@ function formatSelectedDate(
     ).padStart(2, "0")}-${String(selectedDate.getDate()).padStart(2, "0")}`;
 }
 
-const getCurrencies = () => {
-    axios
-        .get("/currencies")
-        .then((response: AxiosResponse) => {
-            let currencies = response.data;
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        let currencies = response.data;
 
-            if (useAuth.user.currency != null) {
-                currencies.map((data) => {
-                    if (data.symbol === useAuth.user.currency) {
-                        currency.value =
-                            data.code.toUpperCase() + " " + data.symbol;
-                    }
-                });
-            }
-        })
-        .catch((error: AxiosError) => {});
+        if (useAuth.user.currency != null) {
+            currencies.map((data) => {
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
+                }
+            });
+        }
+    }catch (error) {
+        console.log(error.message)
+    }
 };
 
 /**
@@ -271,15 +265,13 @@ function warningIfRepeatDateExceeds(
     return false;
 }
 
-function fetchDates(): void {
-    axios
-        .get(`/trip/${useTrip.getOldSlug}/dates`)
-        .then((response: AxiosResponse) => {
-            dates.value = response.data.data;
-        })
-        .catch(() => {
-            toast.error("Unable to fetch the trip dates");
-        });
+async function fetchDates() {
+    try{
+        const response = await getTripDate(useTrip.getOldSlug);
+        dates.value = response.data.data;
+    }catch (error) {
+        toast.error("Unable to fetch the trip dates");
+    }
 }
 
 let categoryToObject = {};
@@ -296,33 +288,28 @@ onMounted(() => {
     );
 });
 
-function fetchPriceCategory(): void {
-    axios
-        .get(`/trip/${useTrip.getOldSlug}/prices`)
-        .then((response: AxiosResponse) => {
-            useTrip.pricing = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to load the prices");
-        });
+async function fetchPriceCategory() {
+    try{
+        const response = await getTripPriceCategory(useTrip.getOldSlug);
+        useTrip.pricing = response.data.data;
+    }catch (error) {
+        toast.error("Unable to load the prices");
+    }
 }
 
 /**
  * Remove date
  */
-function removeDateFromList(index: string | number) {
-    const date = dates.value[index];
-
+async function removeDateFromList(index: string | number) {
     if (date.hasOwnProperty("slug") && date.slug.trim() !== "") {
-        axios
-            .delete(`/trip/${useTrip.getOldSlug}/dates/${date.slug}`)
-            .then(() => {
-                toast.success("Date deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                toast.error(error.response.data.message);
-                return;
-            });
+        try{
+            const date = dates.value[index];
+
+            const response = await removeTripDate(useTrip.getOldSlug, date.slug);
+            toast.success("Date deleted successfully");
+        }catch (error) {
+            toast.error(error.response.data.message);
+        }
     }
 
     dates.value = dates.value.filter((date, __index) => index !== __index);

@@ -3,9 +3,9 @@ import Input from "@/components/Input.vue";
 import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { createToaster } from '@/toast';
+import { getSendGridSetting } from "@/services/trip";
 
 const toast = createToaster();
 let passwordTypePassword = ref(true);
@@ -32,15 +32,13 @@ onMounted(() => {
     fetchIntegrationData();
 });
 
-const fetchIntegrationData = () => {
-    axios
-    .get('/email-settings/sendgrid')
-    .then((response: AxiosResponse) => {
+const fetchIntegrationData = async () => {
+    try{
+        const response = await getSendGridSetting();
         sendgrid.value = response.data.data.integration;
-    })
-    .catch((error: AxiosError) => {
+    }catch (e) {
         toast.error("Error while fetching integration");
-    })
+    }
 }
 </script>
 <template>

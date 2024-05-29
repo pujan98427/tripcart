@@ -9,11 +9,11 @@ import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
 import { onMounted, ref } from "vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import {useRouter} from "vue-router";
+import { createTripInfo } from "@/services/trip";
 
 const toast = createToaster();
 const router = useRouter();
@@ -118,22 +118,19 @@ const infoValidationErrors = ref<infoValidationErrorsInterface>({
     name: [],
     icon: [],
 });
-const createTripInfo = (): void => {
-    infoValidationErrors.value = [];
-    axios
-        .post(`/trip/create-trip-infos/${useTrip.getOldSlug}`, {
-            ...newInfo.value,
-        })
-        .then((response: AxiosResponse) => {
-            toast.success("Added successfully");
-            infos.value.push(response.data.data);
-            closeModal();
-            newInfo.value = {};
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Please, validate your data before saving");
-            infoValidationErrors.value = error.response.data.errors;
-        });
+const createTripInformation = async (): void => {
+    try{
+        infoValidationErrors.value = [];
+
+        const response = await createTripInfo(useTrip.getOldSlug, { ...newInfo.value});
+        toast.success("Added successfully");
+        infos.value.push(response.data.data);
+        closeModal();
+        newInfo.value = {};
+    }catch (error) {
+        toast.error("Please, validate your data before saving");
+        infoValidationErrors.value = error.response.data.errors;
+    }
 };
 const globalInfos = ref([
     "duration",
@@ -217,7 +214,7 @@ const globalInfos = ref([
             :overflow-true="'overflow-y-hidden'"
             @closeModal="closeModal"
         >
-            <form @submit.prevent="createTripInfo">
+            <form @submit.prevent="createTripInformation">
                 <div class="mt-4 border-t border-base-20"></div>
                 <div class="space-y-4 mt-8">
                     <!-- field -->

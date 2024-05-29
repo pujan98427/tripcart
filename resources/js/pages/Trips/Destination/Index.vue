@@ -20,6 +20,7 @@ import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import { deleteMultipleDestination, getDestination } from "@/services/trip";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -39,24 +40,20 @@ onMounted(() => {
 const debounceFn = useDebounceFn(() => {
     fetchDestinations();
 }, 500);
-const fetchDestinations = (): void => {
-    axios
-        .get("/trip/destinations", { params: filters.value })
-        .then((response: AxiosResponse) => {
-            if (response.data.data.length < 1 && filters.value.page > 1) {
-                filters.value.page = filters.value.page - 1;
-            } else {
-                destinations.value = response.data;
-                totalDestinations.value = response.data.meta.total;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
-            loading.value = false;
-        });
+const fetchDestinations = async () => {
+    try {
+        const response = await getDestination();
+        if (response.data.data.length < 1 && filters.value.page > 1) {
+            filters.value.page = filters.value.page - 1;
+        } else {
+            destinations.value = response.data;
+            totalDestinations.value = response.data.meta.total;
+        }
+    }catch (error){
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+    }
 };
 
 const deleteDestination = (slug: string): void => {
@@ -87,18 +84,14 @@ const confirmDelete = (): void => {
     }
 };
 
-const deleteSelected = (): void => {
-    axios
-        .post("/trip/delete-selected-destinations", {
-            destination_slugs: checkedDestination.value,
-        })
-        .then(() => {
-            fetchDestinations();
-            toast.success("Deleted successfully");
-        })
-        .catch((error) => {
-            toast.error("Unable to delete");
-        });
+const deleteSelected = async () => {
+    try{
+        await deleteMultipleDestination({destination_slugs: checkedDestination.value});
+        await fetchDestinations();
+        toast.success("Deleted successfully");
+    }catch (error){
+        toast.error("Unable to delete");
+    }
 };
 
 const cancelDelete = (): void => {
@@ -182,7 +175,7 @@ function paginationData(pagination_param, page_no) {
                             Destinations
                             <span
                                 class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10"
-                                >{{ totalDestinations }}
+                            >{{ totalDestinations }}
                                 {{
                                     totalDestinations > 1
                                         ? "destinations"
@@ -215,10 +208,10 @@ function paginationData(pagination_param, page_no) {
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                        >
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                    >
                                             <span
                                                 class="inline-flex items-center"
                                             >
@@ -238,53 +231,53 @@ function paginationData(pagination_param, page_no) {
                                                 ></label>
                                             </span>
 
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1"
-                                                >Destinations
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                        >Destinations
                                                 <span
                                                     class="inline-block transition-all"
                                                 >
                                                     <ArrowDownSvg />
                                                 </span>
                                             </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Description
-                                        </th>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Description
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Status
-                                        </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Status
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
-                                        >
-                                            Trip
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                                    >
+                                        Trip
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template
-                                        v-for="(
+                                <template
+                                    v-for="(
                                             destination, index
                                         ) in destinations.data"
-                                        :key="index"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                     >
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
-                                            >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
@@ -312,9 +305,9 @@ function paginationData(pagination_param, page_no) {
                                                         ></label>
                                                     </span>
                                                 </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
-                                                >
+                                            <span
+                                                class="align-middle pl-8 inline-block mr-3"
+                                            >
                                                     <img
                                                         v-if="destination.image"
                                                         :src="destination.image"
@@ -328,9 +321,9 @@ function paginationData(pagination_param, page_no) {
                                                     />
                                                 </span>
 
-                                                <span
-                                                    class="align-middle inline-block overflow-hidden"
-                                                >
+                                            <span
+                                                class="align-middle inline-block overflow-hidden"
+                                            >
                                                     <router-link
                                                         class="line-clamp-1 hover:text-primary-100"
                                                         :to="{
@@ -347,9 +340,9 @@ function paginationData(pagination_param, page_no) {
                                                         }}{{ destination.name }}
                                                     </router-link>
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                         v-if="
@@ -370,9 +363,9 @@ function paginationData(pagination_param, page_no) {
                                                     />
                                                     <!-- {{ destination.description }} -->
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <span
                                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                     :class="
@@ -389,20 +382,20 @@ function paginationData(pagination_param, page_no) {
                                                             : "Inactive "
                                                     }}
                                                 </span>
-                                            </td>
+                                        </td>
 
-                                            <td
-                                                class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
-                                            >
-                                                {{
-                                                    destination.trips_count > 0
-                                                        ? destination.trips_count
-                                                        : "-"
-                                                }}
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap"
-                                            >
+                                        <td
+                                            class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
+                                        >
+                                            {{
+                                                destination.trips_count > 0
+                                                    ? destination.trips_count
+                                                    : "-"
+                                            }}
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 whitespace-nowrap"
+                                        >
                                                 <span class="space-x-6">
                                                     <router-link
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
@@ -443,9 +436,9 @@ function paginationData(pagination_param, page_no) {
                                                         </span>
                                                     </span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </template>
+                                        </td>
+                                    </tr>
+                                </template>
                                 </tbody>
                                 <transition
                                     enter-active-class="transition ease-out duration-100"

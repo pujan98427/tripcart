@@ -4,13 +4,13 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import Button from "@/components/Button.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
-import VSelect from 'vue-select';
-import 'vue-select/dist/vue-select.css';
-import { createToaster } from '@/toast';
-import TableLoader from '@/components/TableLoader.vue';
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import { createToaster } from "@/toast";
+import TableLoader from "@/components/TableLoader.vue";
+import { getCurrency, getSavedCurrencyData, storeCurrency } from "@/services/trip";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -19,47 +19,45 @@ const savedCurrency = ref([]);
 const showSelect = ref(false);
 
 onMounted(() => {
-        getCurrencies();
-})
+    getCurrencies();
+});
 
-const getSavedCurrency = () => {
-    axios
-        .get('/saved-currency')
-        .then((response: AxiosResponse) => {
-            savedCurrency.value = response.data.data.currency;
-            if(savedCurrency.value != null){
-                currencies.value.map((data) => {
-                    if(data.symbol == savedCurrency.value){
-                        savedCurrency.value = data;
-                    }
-                })
-            }
-            showSelect.value = true;
-        })
-}
+const getSavedCurrency = async () => {
+    try{
+        const response = await getSavedCurrencyData();
+        savedCurrency.value = response.data.data.currency;
+        if(savedCurrency.value != null){
+            currencies.value.map((data) => {
+                if(data.symbol == savedCurrency.value){
+                    savedCurrency.value = data;
+                }
+            });
+        }
+        showSelect.value = true;
+    }catch (error) {
+        console.log(error);
+    }
+};
 
-const getCurrencies = () => {
-    axios
-        .get('/currencies')
-        .then((response: AxiosResponse) => {
-            currencies.value = response.data;
-            getSavedCurrency();
-        })
-        .catch((error: AxiosError) => {
-        })
-}
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        currencies.value = response.data;
+        await getSavedCurrency();
+    }catch (error) {
+        console.log(error.message);
+    }
+};
 
-const saveCurrency = () => {
-    axios
-        .post('/currency', { currency: savedCurrency.value ? savedCurrency.value.symbol : null })
-        .then((response: AxiosResponse) => {
-            authStore.user.currency = savedCurrency.value.symbol;
-            toast.success(response.data.message);
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        })
-}
+const saveCurrency = async () => {
+    try{
+        const response = await storeCurrency({ currency: savedCurrency.value ? savedCurrency.value.symbol : null });
+        authStore.user.currency = savedCurrency.value.symbol;
+        toast.success(response.data.message);
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
+};
 
 </script>
 

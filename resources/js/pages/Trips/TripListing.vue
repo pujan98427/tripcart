@@ -1,37 +1,37 @@
 <script setup >
 import { ref } from "vue";
-import Breadcrumb from './frontend/component/Breadcrumb.vue';
+import Breadcrumb from "./frontend/component/Breadcrumb.vue";
 import Pagination from "@/components/Pagination.vue";
 import TripFilter from "./frontend/component/TripFilter.vue";
 import Header from "./frontend/component/Header.vue";
-import Button from '@/components/Button.vue'
-import ButtonOutline from '@/components/ButtonOutline.vue'
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
 import StarSvg from "@/svgs/StarSvg.vue";
 import FilterSvg from "@/svgs/FilterSvg.vue";
 import CheckedSmallSvg from "@/svgs/CheckedSmallSvg.vue";
-import vSelect from 'vue-select';
-import 'vue-select/dist/vue-select.css';
+import vSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
 const chooseXtraServices = ref([
     {
-        label: 'latest',
+        label: "latest",
     },
     {
-        label: 'Most Reviewed',
+        label: "Most Reviewed",
     },
     {
-        label: 'Departure Dates',
+        label: "Departure Dates",
     },
     {
-        label: 'Low to High',
+        label: "Low to High",
     },
     {
-        label: 'High to Low',
+        label: "High to Low",
     },
     {
-        label: 'A - Z',
+        label: "A - Z",
     },
     {
-        label: 'Z - A',
+        label: "Z - A",
     },
 ]);
 const paginationDummyLinks = ref([1, 2]);
@@ -54,9 +54,10 @@ const paginationDummyLinks = ref([1, 2]);
 
                         <div class="flex items-center justify-between">
                             <h1 class="text-5xl">Discover the Hidden Gems</h1>
-                            <v-select class="w-full hidden lg:block max-w-[260px]" :options="chooseXtraServices" clearable
-                                selectOnTab placeholder="Sort (Popularity)">
-                                <template v-slot:no-options>
+                            <v-select
+class="w-full hidden lg:block max-w-[260px]" :options="chooseXtraServices" clearable
+                                select-on-tab placeholder="Sort (Popularity)">
+                                <template #no-options>
                                     <span></span>
                                 </template>
                             </v-select>
@@ -72,7 +73,8 @@ const paginationDummyLinks = ref([1, 2]);
                                     <FilterSvg />
                                 </span>Filter
                             </ButtonOutline>
-                            <v-select class="w-full  max-w-[260px]" :options="chooseXtraServices" clearable selectOnTab
+                            <v-select
+class="w-full  max-w-[260px]" :options="chooseXtraServices" clearable select-on-tab
                                 placeholder="Sort (Popularity)">
                             </v-select>
                         </div>
@@ -80,7 +82,7 @@ const paginationDummyLinks = ref([1, 2]);
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
                         <p class="text-center lg:text-left lg: mt-6 mt-4 ">480 trips found</p>
                         <div class="mt-4 space-y-6 shadow-2  bg-white py-6 rounded-3xl ">
-                            <div class="bg-white" v-for="items in 3">
+                            <div v-for="items in 3" class="bg-white">
                                 <div class="px-6 ">
                                     <div class="flex md:flex-row flex-col gap-6">
                                         <figure class="relative z-10">
@@ -141,7 +143,7 @@ const paginationDummyLinks = ref([1, 2]);
                                             <div class="">
                                                 <p class="text-sm mt-2">Next Departures</p>
                                                 <ul class="list-none mt-1 text-sm">
-                                                    <li class=" flex items-center gap-1.5" v-for="items in 2">
+                                                    <li v-for="items in 2" class=" flex items-center gap-1.5">
                                                         <span class="text-[#58C27D]">
                                                             <CheckedSmallSvg />
                                                         </span> 02 Jan (10 seats available)
@@ -155,7 +157,8 @@ const paginationDummyLinks = ref([1, 2]);
                             </div>
                         </div>
                         <div class="mt-8">
-                            <Pagination v-if="paginationDummyLinks[0] < paginationDummyLinks[1]
+                            <Pagination
+v-if="paginationDummyLinks[0] < paginationDummyLinks[1]
                                 " :meta="paginationDummyLinks[0]" :links="paginationDummyLinks[1]" />
                         </div>
                     </div>

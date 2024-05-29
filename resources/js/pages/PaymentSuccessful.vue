@@ -1,8 +1,6 @@
 <script setup >
 import { onMounted } from "vue";
 import SiteBranding from "@/components/SiteBranding.vue";
-
-import Button from '@/components/Button.vue';
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 
@@ -94,7 +92,7 @@ onMounted(() => {
 
                     <h3 class="text-lg mb-6">Booking Details:</h3>
                     <div class="space-y-6">
-                        
+
                         <div class="flex  justify-between">
                             <p class="text-base-70 inline-flex items-center gap-3">
                                 <span class="  ">
@@ -181,7 +179,7 @@ onMounted(() => {
                                 <h3 class="">1234-567-890</h3>
                             </div>
                         </div>
-                     
+
                         <div class="space-y-6">
                             <div class="">
                                 <span class="text-base-70 ">Email Address:</span>
@@ -196,7 +194,7 @@ onMounted(() => {
                 </div>
                 <div class="max-w-[603px] mx-auto mt-14">
                     <h2 class="text-3xl mb-4">
-                        Passenger 2: 
+                        Passenger 2:
                     </h2>
                     <div class="border-b border-base-30"></div>
                     <div class="flex  justify-between mt-6">
@@ -210,19 +208,19 @@ onMounted(() => {
                                 <h3 class="">American</h3>
                             </div>
                         </div>
-                     
+
                         <div class="space-y-6">
                             <div class="">
                                 <span class="text-base-70 ">Email Address:</span>
                                 <h3 class="">Mr. Dominic Reynolds </h3>
                             </div>
-                          
+
                         </div>
                     </div>
                 </div>
 
-            
-          
+
+
 
             </div>
         </div>

@@ -1,10 +1,10 @@
 <script setup >
 import { ref } from "vue";
-import Button from '@/components/Button.vue';
-import Input from '@/components/Input.vue';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
-import Slider from '@vueform/slider';
-import '@vueform/slider/themes/default.css';
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import Slider from "@vueform/slider";
+import "@vueform/slider/themes/default.css";
 import CheckBox from "@/components/CheckBox.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 
@@ -31,15 +31,17 @@ const durationRange = ref([20, 70]);
             </div>
             <div class="mt-4">
 
-                <Slider id="title-size" :tooltips="false" v-model="durationRange"></Slider>
+                <Slider id="title-size" v-model="durationRange" :tooltips="false"></Slider>
                 <div class=" flex gap-1 items-center justify-between mt-3">
-                    <Input type="number"
-                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
-                        :inputPadding="true" v-model="durationRange[0]" />
+                    <Input
+v-model="durationRange[0]"
+                        type="number"
+                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :input-padding="true" />
 
-                    <Input type="number"
-                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                        :inputPadding="true" v-model="durationRange[1]" />
+                    <Input
+v-model="durationRange[1]"
+                        type="number"
+                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0" :input-padding="true" />
                 </div>
             </div>
 
@@ -54,7 +56,7 @@ const durationRange = ref([20, 70]);
                 </span>
             </div>
             <div class="mt-4 space-y-6">
-                <div class="flex items-center justify-between" v-for="items in 10">
+                <div v-for="items in 10" class="flex items-center justify-between">
                     <CheckBox label="December, 2023" />
                     <span class="text-base-50">32</span>
                 </div>
@@ -70,15 +72,17 @@ const durationRange = ref([20, 70]);
             </div>
             <div class="mt-4">
 
-                <Slider id="title-size" :tooltips="false" v-model="durationRange"></Slider>
+                <Slider id="title-size" v-model="durationRange" :tooltips="false"></Slider>
                 <div class=" flex gap-1 items-center justify-between mt-3">
-                    <Input type="number"
-                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
-                        :inputPadding="true" v-model="durationRange[0]" />
+                    <Input
+v-model="durationRange[0]"
+                        type="number"
+                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5" :input-padding="true" />
 
-                    <Input type="number"
-                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                        :inputPadding="true" v-model="durationRange[1]" />
+                    <Input
+v-model="durationRange[1]"
+                        type="number"
+                        class="max-w-[56px] max-h-[30px] shadow-8 font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0" :input-padding="true" />
                 </div>
             </div>
 
@@ -93,7 +97,7 @@ const durationRange = ref([20, 70]);
                 </span>
             </div>
             <div class="mt-4 space-y-6">
-                <div class="flex items-center justify-between" v-for="items in 5">
+                <div v-for="items in 5" class="flex items-center justify-between">
                     <CheckBox label="Nepal" />
                     <span class="text-base-50">32</span>
                 </div>
@@ -108,7 +112,7 @@ const durationRange = ref([20, 70]);
                 </span>
             </div>
             <div class="mt-4 space-y-6">
-                <div class="flex items-center justify-between" v-for="items in 5">
+                <div v-for="items in 5" class="flex items-center justify-between">
                     <CheckBox label="Hiking" />
                     <span class="text-base-50">32</span>
                 </div>
@@ -124,7 +128,7 @@ const durationRange = ref([20, 70]);
                 </span>
             </div>
             <div class="mt-4 space-y-6">
-                <div class="flex items-center justify-between" v-for="items in 5">
+                <div v-for="items in 5" class="flex items-center justify-between">
                     <CheckBox label="Medium" />
                     <span class="text-base-50">32</span>
                 </div>

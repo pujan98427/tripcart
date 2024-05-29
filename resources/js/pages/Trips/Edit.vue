@@ -2,9 +2,10 @@
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
-import axios from "axios";
-import { computed, ref } from "vue";
+import { storeToRefs } from "pinia";
+import { computed, onMounted, ref } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";
 import TripFaqSetting from "./TripFaqSetting.vue";
@@ -17,6 +18,25 @@ import TripOthersSetting from "./TripOthersSetting.vue";
 import TripPriceSetting from "./TripPriceSetting.vue";
 import GoBackButton from "./nav/GoBackButton.vue";
 import ExtraServices from "./TripExtraServiceSetting.vue";
+import { getSeoData } from "@/services/seo";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
+import useImageModal from "@/composables/useImageModal.js";
+const { imageModal, images, toggleImageModal, getGalleryImages } =
+    useImageModal();
+const {
+    fileInput,
+    imageUrls,
+    previewImages,
+    removeUploadedImage,
+    uploadInGallery,
+    imageDrop,
+    upload_in_progress,
+} = useGalleryFunctions();
+
+const authStore = useAuthStore();
+const tripStore = useTripStore();
+const { generalTrip } = storeToRefs(tripStore);
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
@@ -54,6 +74,20 @@ const customizeField = computed(() => {
 const selectedMenu = (menu: string) => {
     currentSection.value = menu;
 };
+let seoSocialType = ref(null);
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null,
+});
+const seoData = ref<Array<any>>([]);
+const fetchSeo = async (): void => {
+    try{
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (error) {
+        console.log(error)
+    }
+};
 
 function toggleProfileControl() {
     ProfileControl.value = !ProfileControl.value;
@@ -82,6 +116,18 @@ onBeforeRouteLeave((to, from, next) => {
 const goBack = (): void => {
     router.push({ name: "trips-list" });
 };
+onMounted(() => {
+    fetchSeo();
+});
+const toggleImageModalGeneral = (socialType = null): void => {
+    seoSocialType = socialType;
+    imageUrls.value = [];
+    toggleImageModal();
+};
+const updateSelectedImages = (image, socialType = null): void => {
+    seoSocialType = socialType;
+    seoSelectedImage.value[seoSocialType] = image;
+};
 </script>
 <template>
     <Layout>
@@ -108,6 +154,18 @@ const goBack = (): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <the-section-header
+                            :page-id="generalTrip.id ? generalTrip.id : null"
+                            :seoSelectedImage="seoSelectedImage"
+                            :showPostCategory="false"
+                            :trip-url="`${authStore.user.agency_domain}/${
+                                seoData.trip ?? ''
+                            }/${generalTrip.slug}/`"
+                            @toggleImageModalGeneral="toggleImageModalGeneral"
+                            @updateSelectedImages="updateSelectedImages"
+                        >
+                            General
+                    </the-section-header>
                     <div v-if="customizeField">
                         <transition name="slide-anim" >
                             <component

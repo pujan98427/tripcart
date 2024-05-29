@@ -1,10 +1,10 @@
 <script setup >
 import { ref } from "vue";
 import FsLightbox from "fslightbox-vue/v3";
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import { Pagination } from 'swiper/modules';
+import { Swiper, SwiperSlide } from "swiper/vue";
+import "swiper/css";
+import "swiper/css/pagination";
+import { Pagination } from "swiper/modules";
 
 const toggler = ref(false);
 
@@ -47,7 +47,7 @@ const toggler = ref(false);
         </div>
 
         <div class="block relative lg:hidden  before:content-[''] before:bg-white before:top-[calc(100%_-_24px)]  before:left-0 before:w-full before:absolute  before:rounded-tl-[32px] before:h-8 before:z-[10] before:rounded-tr-[32px]  ">
-            <swiper    
+            <swiper
             :pagination="{
                 type: 'fraction',
             }"
@@ -55,15 +55,15 @@ const toggler = ref(false);
             :modules="[Pagination]"
               class="mySwiper"
         >
-                <swiper-slide 
+                <swiper-slide
                     ><img class="w-full h-full object-cover cursor-pointer"
                             srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w" sizes="(max-width: 600px) 480px,
                         800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy" /></swiper-slide>
-                <swiper-slide 
+                <swiper-slide
                     ><img class="w-full h-full object-cover cursor-pointer"
                             srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w" sizes="(max-width: 600px) 480px,
                         800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy" /></swiper-slide>
-                <swiper-slide 
+                <swiper-slide
                     ><img class="w-full h-full object-cover cursor-pointer"
                             srcset="https://fakeimg.pl/600x400 480w, https://fakeimg.pl/600x400 800w" sizes="(max-width: 600px) 480px,
                         800px" src="https://fakeimg.pl/600x400" alt="Elva dressed as a fairy" /></swiper-slide>

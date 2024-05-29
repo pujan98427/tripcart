@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Heading from "@/components/Header.vue";
@@ -14,9 +13,9 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import StarSvg from "@/svgs/StarSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import TableLoader from "@/components/TableLoader.vue";
+import { deletePriceCategory, getPriceCategory, savePriceCategory, updatePriceCategory } from "@/services/trip";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -62,16 +61,14 @@ function sortCategories(__categories: Array<CategoryInterface>): void {
 /**
  * Fetching
  */
-function fetchPriceCategories(): void {
-    axios
-        .get("/travel/price-categories")
-        .then((response: AxiosResponse) => {
-            sortCategories(response.data.data);
-            isLoading.value = false;
-        })
-        .catch((error: AxiosResponse) => {
-            toast.warning("Unable to fetch price categories");
-        });
+async function fetchPriceCategories(): void {
+    try{
+        const response = await getPriceCategory();
+        sortCategories(response.data.data);
+        isLoading.value = false;
+    }catch (error) {
+        toast.warning("Unable to fetch price categories");
+    }
 }
 
 onMounted(fetchPriceCategories);
@@ -108,48 +105,42 @@ function removeNewCategory(): void {
     newCategory.value.name = false;
 }
 
-function saveNewCategory(): void {
-    axios
-        .post("/travel/price-categories", newCategory.value)
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            newCategory.value.name = false;
-            categoryError.value.name = [];
-            fetchPriceCategories();
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to create price category");
-            if (error.response.status === 422) {
-                categoryError.value = error.response.data.errors;
-            }
-        });
+async function saveNewCategory(): void {
+    try{
+        const response = await savePriceCategory(newCategory.value);
+        toast.success(response.data.message);
+        newCategory.value.name = false;
+        categoryError.value.name = [];
+        fetchPriceCategories();
+    }catch (error) {
+        toast.error("Unable to create price category");
+        if (error.response.status === 422) {
+            categoryError.value = error.response.data.errors;
+        }
+    }
 }
 
-function updateCategory(slug: string, condition: string = "status"): void {
-    axios
-        .put(`/travel/price-categories/${slug}?change=${condition}`)
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
+async function updateCategory(slug: string, condition: string = "status"): void {
+    try{
+        const response = await updatePriceCategory(slug, condition);
+        toast.success(response.data.message);
+        fetchPriceCategories();
+    }catch (error) {
+        toast.error(error.response.data.message);
+        if (["status", "default"].includes(condition)) {
             fetchPriceCategories();
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-            if (["status", "default"].includes(condition)) {
-                fetchPriceCategories();
-            }
-        });
+        }
+    }
 }
 
-function deleteCategory(slug: string): void {
-    axios
-        .delete(`/travel/price-categories/${slug}`)
-        .then((response: AxiosResponse) => {
-            fetchPriceCategories();
-            toast.success("Deleted successfully");
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Deleted successfully");
-        });
+async function deleteCategory(slug: string): void {
+    try{
+        await deletePriceCategory(slug);
+        fetchPriceCategories();
+        toast.success("Deleted successfully");
+    }catch (error) {
+        toast.error("Deleted successfully");
+    }
 }
 
 function orderCategories(): void {

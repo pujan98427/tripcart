@@ -19,6 +19,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import { saveDraftTrip, savePublishTrip } from "@/services/trip";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -42,32 +43,32 @@ const props = defineProps({
         type: Object,
         default: null,
     },
+    showPostCategory: {
+        type: Boolean,
+        default: true,
+    },
 });
 
-function savedAsPublished(): void {
-    axios
-        .post(`/trip/${useTrip.getOldSlug}/publish`)
-        .then((response: AxiosResponse) => {
-            useTrip.generalTrip.is_active = 1;
-            toast.success("Tour published successfully");
-            emits("saveChangedData");
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+async function savedAsPublished () {
+    try {
+        const response = await savePublishTrip(useTrip.getOldSlug);
+        useTrip.generalTrip.is_active = "1";
+        toast.success("Tour published successfully");
+        emits("saveChangedData");
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
 }
 
-function savedAsDraft(): void {
-    axios
-        .post(`/trip/${useTrip.getOldSlug}/draft`)
-        .then((response: AxiosResponse) => {
-            useTrip.generalTrip.is_active = 0;
-            toast.success("Tour saved as draft");
-            emits("saveChangedData", true);
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+async function savedAsDraft() {
+    try {
+        const response = await saveDraftTrip(useTrip.getOldSlug);
+        useTrip.generalTrip.is_active = "0";
+        toast.success("Tour saved as draft");
+        emits("saveChangedData", true);
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
 }
 
 function toggleSeoModal() {
@@ -143,7 +144,7 @@ onUnmounted(() => {
             <!-- :href="postUrl"
                 v-if="!createMode" -->
             <a
-                
+                :href="tripUrl??'#'"
                 target="_blank"
                 class="text-base-100 hover:text-primary-100"
             >
@@ -186,6 +187,7 @@ onUnmounted(() => {
                     <SettingSvg />
                 </span>
                 <transition
+                    v-if="showPostCategory"
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
                     enter-to-class="transform opacity-100 scale-100"

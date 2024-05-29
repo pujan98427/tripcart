@@ -54,4 +54,3 @@ export async function deleteUserPageBlock(userBlockId)
 {
     return await Api().delete(`/user-page-blocks/${userBlockId}`);
 }
-

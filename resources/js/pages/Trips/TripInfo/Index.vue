@@ -10,12 +10,12 @@ import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { deleteTripInformation, getTripInfo, saveTripInfo } from "@/services/trip";
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -38,47 +38,41 @@ onMounted(() => {
     fetchTripInfos();
 });
 
-const fetchTripInfos = (): void => {
-    axios
-        .get("/trip/trip-infos")
-        .then((response: AxiosResponse) => {
-            tripinfos.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
-            loading.value = false;
-        });
+const fetchTripInfos = async (): void => {
+    try{
+        loading.value = true;
+        const response = await getTripInfo();
+        tripinfos.value = response.data.data;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+    }
 };
 
-const deleteTripInfo = (slug: string, index?: number): void => {
+const deleteTripInfo = async (slug: string, index?: number): void => {
     if (slug) {
-        axios
-            .delete(`/trip/trip-infos/${slug}`)
-            .then((response: AxiosResponse) => {
-                toast.success("Deleted successfully");
-                fetchTripInfos();
-            })
-            .catch((error: AxiosError) => {
-                toast.error(error.response.data.message);
-            });
+        try{
+            const response = await deleteTripInformation(slug);
+            toast.success("Deleted successfully");
+            fetchTripInfos();
+        }catch (error) {
+            toast.error(error.response.data.message);
+        }
     } else {
         tripinfos.value.splice(index, 1);
     }
 };
-const saveInfo = (): void => {
-    infoError.value = [];
-    axios
-        .post(`/trip/trip-infos`, { infos: tripinfos.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Saved successfully");
-            fetchTripInfos();
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Please, validate your data before saving");
-            infoError.value = error.response.data.errors;
-        });
+const saveInfo = async (): void => {
+    try{
+        infoError.value = [];
+        const response = await saveTripInfo({ infos: tripinfos.value });
+        toast.success("Saved successfully");
+        fetchTripInfos();
+    }catch (error) {
+        toast.error("Please, validate your data before saving");
+        infoError.value = error.response.data.errors;
+    }
 };
 const addTripInfo = (): void => {
     tripinfos.value.push({

@@ -122,7 +122,7 @@ watch( props, () => {
         </div>
         <div class="container-1320 mx-auto">
             <div
-              
+
                 class="flex items-center justify-between py-5"
             >
                 <SiteTitle
