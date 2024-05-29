@@ -18,6 +18,20 @@ if (!function_exists('domain')) {
     }
 }
 
+if (!function_exists('userDomain')) {
+    function userDomain()
+    {
+        if (auth()->check()) {
+            $agency = auth()->user()->agency;
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                return $agency->custom_domain;
+            }
+            return "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+        }
+        return hostOrigin();
+    }
+}
+
 if (!function_exists('domainName')) {
     function domainName()
     {
