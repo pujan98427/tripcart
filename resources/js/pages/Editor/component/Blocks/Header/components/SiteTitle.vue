@@ -18,17 +18,17 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <div class="trip_cart_Title">
+    <div class="trip_cart_Title" >
+        <a class="inline-block" href="#" v-if="props.site_logo">
+            <img
+                alt="Travel SaaS Logo"
+                class="mx-auto w-full"
+                height="56"
+                :src="props.site_logo"
+                width="246"
+            />
+        </a>
         <h1 class="text-5xl">
-            <a class="inline-block" href="#">
-                <img
-                    alt="Travel SaaS Logo"
-                    class="mx-auto w-full"
-                    height="56"
-                    :src="props.site_logo"
-                    width="246"
-                />
-            </a>
             <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
             v-if="props.show_title">
                 {{ props.site_title }}

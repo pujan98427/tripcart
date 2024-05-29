@@ -18,12 +18,14 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     <component :is="'style'">
        
     </component>
-    <div class="trip_cart_Title">
+    <div class="trip_cart_Title"  v-if="props.email_text || props.contact_text">
         <div
             class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
-        >
+           
+            >
             <div
                 class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                v-if="props.email_text"
             >
                 <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
                     <EmailSvg />
@@ -33,6 +35,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
             <div
                 class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                v-if="props.contact_text"
             >
                 <span
                     class="inline-block align-middle text-[rgb(var(--headerIconColor))]"
