@@ -47,9 +47,7 @@ trait AgencyHomePage
             return $uri;
         }
 
-        return route('agency.home', [
-            'account' => $agency->domain
-        ]);
+        return route('agency.home');
     }
 
     /**
