@@ -69,11 +69,13 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, reactive } from "vue";
+import { ref, onMounted, reactive, watch } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
+import { fetchGlobalSettings} from "@/services/global_setting/index.ts";
+import { globalSetting } from "@/services/global_setting/type.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
 import Modal from "@/components/Modal.vue";
 
@@ -83,8 +85,16 @@ import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.
 
 const builderStore = useBuilderStore();
 
-onMounted(() => {});
+onMounted(() => {
+    getSetting();
+});
 
+const globalSettings = ref<globalSetting>({
+    color_setting: {brand: {title: "", color: "", showColorPicker: false}, heading: {title: "", color: "", showColorPicker: false}, body_text: {title: "", color: "", showColorPicker: false}},
+    buttonSetting: [],
+    typographySetting: [],
+    scrollToTopSetting: [],
+});
 const showDeleteModal = ref(false);
 const toggleCustomizer = ref(true);
 const previousBlockLayoutIndexForSettings = ref(null);
@@ -137,10 +147,76 @@ function handleTabChange(event) {
 function closeModal() {
     imageModal.value = false;
 }
+
+async function getSetting(){
+    try{
+        const response = await fetchGlobalSettings();
+        globalSettings.value = response.data ?? null;
+    }catch(error){
+    }
+}
+
+interface Styles {
+    colorSettings: {
+        brand: {
+            title: string,
+            color: string,
+            showColorPicker: boolean,
+        },
+        heading: {
+            title: string,
+            color: string,
+            showColorPicker: boolean,
+        },
+        body_text: {
+            title: string,
+            color: string,
+            showColorPicker: boolean,
+        }
+    },
+// typography, button, scroll to settings to be added later
+}
+
+const styles = reactive<Styles>({
+    colorSettings: {
+        brand: {
+            title: "",
+            color: globalSettings?.value?.color_setting?.brand?.color ?? "#2A85FF",
+            showColorPicker: false,
+        },
+        heading: {
+            title:"",
+            color: globalSettings?.value?.color_setting?.heading?.color ?? "#000000",
+            showColorPicker: false,
+        },
+        body_text: {
+            title: "",
+            color: globalSettings?.value?.color_setting?.body_text?.color ?? "#000000",
+            showColorPicker: false,
+        }
+    },
+});
+
+watch(globalSettings, (newData) => {
+    if(newData){
+        styles.colorSettings.brand.color = globalSettings?.value?.color_setting?.brand?.color ?? "#2A85FF";
+        styles.colorSettings.heading.color = globalSettings?.value?.color_setting?.heading?.color ?? "#000000";
+        styles.colorSettings.body_text.color = globalSettings?.value?.color_setting?.body_text?.color ?? "#000000";
+    }
+});
+
 </script>
 
 <template>
-    <Layout>
+    <component :is="'style'">
+        :root{
+            --brandColor:{{ styles.colorSettings.brand.color }};
+            --headingColor:{{ styles.colorSettings.heading.color }};
+            --bodyTextColor:{{ styles.colorSettings.body_text.color }};
+        }
+
+    </component>
+    <Layout class="root">
         <Header />
         <main class="">
             <aside
