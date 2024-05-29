@@ -3,7 +3,7 @@ import { reactive, computed, watch, onMounted, ref } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
 import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { getSpecificNavigation } from "@/services/editor";
 const navigations = ref({});
 
 interface PropsInterface {
@@ -13,17 +13,14 @@ interface PropsInterface {
 const props = withDefaults(defineProps<PropsInterface>(), {
     navigation_id: 'default',
 });
-
-const getNavigations = () => {
-    axios
-        .get(`/navigations-details/${props.navigation_id}`)
-        .then((response: AxiosResponse) => {
-            navigations.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
-};
+const getNavigations = async () => {
+    try{
+        const response = await getSpecificNavigation(props.navigation_id);
+        navigations.value = response.data;
+    }catch (error) {
+        console.log(error);
+    }
+}
 
 onMounted(() => {
     getNavigations();
