@@ -5,17 +5,18 @@ import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
 import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 const navigations = ref({});
-const navigationLists = ref({});
 
-interface Styles {
-    headerNavTextColor: String;
+interface PropsInterface {
+    navigation_id: string| number;
 }
-const styles = reactive<Styles>({
-    headerNavTextColor: "48, 55, 79",
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    navigation_id: 'default',
 });
+
 const getNavigations = () => {
     axios
-        .get("/navigations/lists")
+        .get(`/navigations-details/${props.navigation_id}`)
         .then((response: AxiosResponse) => {
             navigations.value = response.data;
         })
@@ -24,26 +25,15 @@ const getNavigations = () => {
         });
 };
 
-const getNavigationLists = () => {
-    axios
-        .get("/navigations")
-        .then((response: AxiosResponse) => {
-            navigationLists.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
-};
 onMounted(() => {
-    // getNavigationLists();
-    // getNavigations();
+    getNavigations();
+});
+
+watch( props, () => {
+    getNavigations();
 });
 </script>
 <template>
-    <component :is="'style'">
-        .header_button{ --header-nav-text-color:{{ styles.headerNavTextColor }};
-        }
-    </component>
     <nav aria-label="Global" class="flex items-center justify-center">
         <div class="flex lg:hidden">
             <button

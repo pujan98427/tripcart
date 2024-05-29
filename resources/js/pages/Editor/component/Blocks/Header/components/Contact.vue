@@ -1,6 +1,18 @@
 <script setup lang="ts">
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
+
+interface PropsInterface {
+    email_text: string;
+    contact_text: string;
+    icon_color: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    email_text: "",
+    contact_text: "",
+    icon_color: "",
+});
 </script>
 <template>
     <component :is="'style'">
@@ -11,23 +23,23 @@ import PhoneSvg from "@/svgs/PhoneSvg.vue";
             class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
         >
             <div
-                class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
+                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
             >
-                <span class="inline-block align-middle text-primary-100">
+                <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
                     <EmailSvg />
                 </span>
-                <p>email@domain.com</p>
+                <p>{{ props.email_text }}</p>
             </div>
 
             <div
-                class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
+                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
             >
                 <span
-                    class="inline-block align-middle text-[var(--topHeaderIconColor)]"
+                    class="inline-block align-middle text-[rgb(var(--headerIconColor))]"
                 >
                     <PhoneSvg />
                 </span>
-                <p>(+12) 123 456 7890</p>
+                <p>{{ props.contact_text }}</p>
             </div>
         </div>
     </div>
