@@ -44,13 +44,13 @@ const replaceToken = (str: string) => {
     <component :is="'style'">
         {{ props.style_settings[2]?props.style_settings[2].value:'' }}
     </component>
-    <footer class=" footer p-[var(--section-spacing)] bottom-0 left-0 right-0 "
+    <footer class=" footer m-[var(--section-spacing)] bottom-0 left-0 right-0 "
     :style="`--bg-color:${props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)'};
         --footer-text-color:${props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)'}`"
     >
         <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))]"
        >
-            <div class="container-1320 mx-auto md:flex md:justify-between md:items-center md:gap-4 md:flex-wrap">
+            <div class="container-1320 mx-auto md:flex  md:items-center md:gap-4 md:flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true))? 'md:justify-between':'md:justify-center'">
                 <p v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
                 <div class="hidden md:flex items-center gap-4 font-semibold" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true)">
                     <span class="">We Accept:</span>

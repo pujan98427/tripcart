@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import axios from 'axios';
 import { ref,reactive, watch, onMounted } from 'vue';
+import { getDestination } from "@/services/editor";
 
 interface PropsInterface {
     name: string;
@@ -115,14 +115,13 @@ onMounted(() => {
     }
     getDestinationsData();
 });
-const getDestinationsData = () => {
-    axios.post('/trip/destinations-page-builder',{layout_settings:props.layout_settings})
-        .then((response) => {
-            destinationsData.value = response.data.data;
-        })
-        .catch((error) => {
-            console.log(error);
-        });
+const getDestinationsData = async () => {
+    try{
+        const response = await getDestination({layout_settings:props.layout_settings});
+        destinationsData.value = response.data.data;
+    }catch (error) {
+        console.log(error);
+    }
 }
 </script>
 <template>

@@ -1,10 +1,6 @@
 <script lang="ts" setup>
 import ListLoader from "@/components/ListLoader.vue";
-import {
-    DeleteSvg,
-    FooterSvg,
-    SettingSvg
-} from "../../helpers/editorAsideSvgImporter";
+import { FooterSvg, SettingSvg } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 const builderStore = useBuilderStore();
@@ -23,7 +19,7 @@ const settingClick = (block) => {
         </div>
         <ul class="space-y-2 px-4 py-6">
             <ListLoader  v-if="builderStore.loader" :single="true" />
-            <template  v-for="(blockLayout, index) in builderStore.userBlockLayouts" v-else :key="blockLayout.id">
+            <template  v-for="(blockLayout) in builderStore.userBlockLayouts" v-else :key="blockLayout.id">
                 <li
                     v-if="blockLayout.block_type === 'footer'"
                     class="flex items-center justify-between text-sm px-2 rounded-lg hover:bg-[#F1F1F1] group relative"
@@ -40,14 +36,14 @@ const settingClick = (block) => {
                         </span>
                     </span>
                 </span>
-               
+
                 <span
                     class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer absolute right-1.5"
                 >
                 <SettingSvg class="hover:text-primary-100" @click="settingClick(blockLayout)" />
                 </span>
                 </li>
-                
+
             </template>
         </ul>
     </div>

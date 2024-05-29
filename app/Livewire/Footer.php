@@ -24,16 +24,16 @@ class Footer extends Component
             })
             ->first();
 
-        $settings = isset($userPageBlock->settings)?json_decode($userPageBlock->settings):null;
+        $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
-        $this->copyrightMessage = $layout_settings?$layout_settings[0]->value:'';
+        $this->copyrightMessage = $layout_settings?$layout_settings[0]->value:null;
         //replace the {current_year} with the current year
         $this->copyrightMessage = str_replace('{current_year}', date('Y'), $this->copyrightMessage);
-        $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:'';
+        $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:null;
         //convert background color from hex to rgb
-        $this->backgroundColor = $style_settings?$this->hexToRgb($style_settings[0]->value):'';
-        $this->textColor = $style_settings?$this->hexToRgb($style_settings[1]->value):'';
+        $this->backgroundColor = $style_settings?$this->hexToRgb($style_settings[0]->value):'rgb(48, 55, 79)';
+        $this->textColor = $style_settings?$this->hexToRgb($style_settings[1]->value):'rgb(255, 255, 255)';
     }
 
     public function render()

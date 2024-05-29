@@ -24,7 +24,6 @@ import Slider from "@vueform/slider";
 import "@vueform/slider/themes/default.css";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import CheckBox from "@/components/CheckBox.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import EditorHeaderAside from "./EditorHeaderAside.vue";
@@ -34,12 +33,11 @@ import IconList from "@/components/IconList.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import ValidationError from "@/components/ValidationError.vue";
 import Modal from "@/components/Modal.vue";
 import { createToaster } from "@/toast";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
+import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations } from "@/services/editor";
 
 //image derivatives
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -140,53 +138,49 @@ onMounted(() => {
     getGalleryImages();
 });
 
-const getTrips = (): void => {
-    axios
-        .get("/trips/all-trips")
-        .then((response: AxiosResponse) => {
+const getTrips = async (): void => {
+    try{
+        const response = await getAllTrips();
+        if (response){
             tripsData.value = response.data.data.trips;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
-const getDestinations = (): void => {
-    axios
-        .get("/trip/destinations/all-destinations")
-        .then((response: AxiosResponse) => {
+const getDestinations = async (): void => {
+    try{
+        const response = await getAllDestinations();
+        if(response){
             destinationsData.value = response.data.data.destinations;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
-const getActivities = (): void => {
-    axios
-        .get("/get-trip-activities")
-        .then((response: AxiosResponse) => {
+const getActivities = async (): void => {
+    try{
+        const response = await getAllActivities();
+        if (response){
             activitiesData.value = response.data.data.activities;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
-const getNavigations = (): void => {
-    axios
-        .get("/api/v1/navigations/get-navigation-lists")
-        .then((response: AxiosResponse) => {
-            if (response.data.data.length) {
-                navigationData.value = response.data.data;
-            }else{
-                navigationData.value=[{label:'Default',value:'default'}];
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
+
+const getNavigations = async (): void => {
+    try{
+        const response = await getAllNavigations();
+        if (response.data.data.length) {
+            navigationData.value = response.data.data;
+        }else{
+            navigationData.value=[{label:'Default',value:'default'}];
+        }
+    }catch (error) {
+        console.log(error);
+    }
+
 };
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
@@ -391,21 +385,15 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toggleImageModal();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInfo = async () => {
+    try{
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toggleImageModal();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 function handleGalleryTabChange(event) {
@@ -1273,19 +1261,17 @@ function removeImage(block) {
                                     </div>
                                 </Accordion>
                             </div>
+                            <!--title input field: contact information , header button-->
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-6 "
                                 v-if="block.type == 'field_group'"
                             >
-                                <div class="inline-flex items-center gap-1">
-                                    <span
-                                        class="text-sm inline-block font-medium"
-                                        >{{ block.text }}
-                                    </span>
-                                    <fieldset class="mt-1.5" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
-                                        <div class="px-6">
-                                            <label class="text-sm inline-block font-medium">
-                                                {{ field.text }}
+                                <div class="">
+                                    <label class=" block font-medium">{{ block.text }}</label>
+                                    <div class="mt-4 space-y-4" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
+                                        <div class="">
+                                            <label class="text-sm block font-medium">
+                                                {{ field.text }} 
                                             </label>
                                             <fieldset class="mt-1.5">
                                                 <Input
@@ -1296,18 +1282,17 @@ function removeImage(block) {
                                                 />
                                             </fieldset>
                                         </div>
-                                    </fieldset>
+                                    </div>
                                 </div>
                             </div>
+                            <!-- social_network -->
                             <div
-                                class="px-6 flex items-center justify-between"
+                                class="px-6 "
                                 v-if="block.type == 'social_network'"
                             >
-                                <div class="inline-flex items-center gap-1">
-                                    <span
-                                        class="text-sm inline-block font-medium"
-                                        >{{ block.text }}
-                                    </span>
+                                <div class="">
+                                   
+                                    <label class=" block font-medium" >{{ block.text }}</label>
                                     <fieldset class="mt-1.5">
                                         <v-select
                                             v-model="block.value"
@@ -1333,8 +1318,8 @@ function removeImage(block) {
                                             </template>
                                         </v-select>
                                     </fieldset>
-                                    <fieldset class="mt-1.5" v-for="(site_url,urlindex) in block.url" :key="urlindex">
-                                        <div class="px-6" v-if="block.value.includes(urlindex)">
+                                    <template  v-for="(site_url,urlindex) in block.url" :key="urlindex">
+                                        <div class=" mt-1.5" v-if="block.value.includes(urlindex)">
                                             <label class="text-sm inline-block font-medium">
                                                 {{ site_url.text }}
                                             </label>
@@ -1347,7 +1332,7 @@ function removeImage(block) {
                                                 />
                                             </fieldset>
                                         </div>
-                                    </fieldset>
+                                    </template>
                                 </div>
                             </div>
                             <div

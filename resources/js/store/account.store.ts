@@ -2,16 +2,23 @@ import { defineStore } from "pinia";
 import {
     updateProfile,
     checkUsername,
-    getAgencyProfile, updateAgencyProfile, updatePassword, deleteAgencyProfile
+    getAgencyProfile,
+    updateAgencyProfile,
+    updatePassword,
+    deleteAgencyProfile,
+    getAgencyUsers,
+    addAgencyUsers,
+    getUserById, deleteAgencyUser
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
-import { Agency } from "../services/account/types";
+import { Agency, PasswordUpdate, Profile } from "../services/account/types";
 export const useAccountStore = defineStore("account", {
     state: () => ({
         timezones: [] as Timezone[],
         countries: [] as Country[],
         companyProfile: [] as Agency[],
+        users: [] as Profile[]
     }),
     getters: {
 
@@ -25,10 +32,10 @@ export const useAccountStore = defineStore("account", {
             const response = await getTimezones();
             this.timezones = response.data.data;
         },
-        async dispatchUpdateProfile(formData) {
+        async dispatchUpdateProfile(formData: Profile) {
             return await updateProfile(formData);
         },
-        async dispatchCheckUsername(formData) {
+        async dispatchCheckUsername(formData: {username:string}) {
             return await checkUsername(formData);
         },
 
@@ -39,12 +46,30 @@ export const useAccountStore = defineStore("account", {
             const response =  await getAgencyProfile();
             this.companyProfile = response.data.data;
         },
-        async dispatchChangePassword(formData) {
+        async dispatchChangePassword(formData: PasswordUpdate) {
             return await updatePassword(formData);
         },
 
-        async dispatchDeleteAgencyProfile(formData) {
+        async dispatchDeleteAgencyProfile(formData:{security_key: string}) {
             return await deleteAgencyProfile(formData);
+        },
+
+        async dispatchGetAgencyUsers(filter:string, perPage:number) {
+             const response = await getAgencyUsers(filter, perPage);
+             this.users = response.data.data.data;
+        },
+
+        async dispatchAddAgencyUsers(formData: Profile) {
+             return await addAgencyUsers(formData);
+        },
+
+        async getUserById(userId) {
+            const response = await getUserById(userId);
+            console.log(response.data.data)
+            return response.data.data;
+        },
+        async dispatchDeleteAgencyUser(userId) {
+            return await deleteAgencyUser(userId);
         },
     },
 });

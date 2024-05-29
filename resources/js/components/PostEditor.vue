@@ -20,8 +20,30 @@ class MyImageTool extends ImageTool{
 
         })
         console.log("Block data before delete", data);
+    };
+    // render() {
+    //     this.wrapper = document.createElement('div');
+    //
+    //     // if (this.data && this.data.url) {
+    //     const image = document.createElement('img');
+    //     image.src = "http://127.0.0.1:8000/storage/user-4-gallery/phXUAjXBi6hvKWV086kOehtqoyquTCXnEOqE2UmY.webp";
+    //     image.classList.add('image-tool__image');
+    //     this.wrapper.appendChild(image);
+    //     // } else {
+    //     //     this.wrapper.innerHTML = 'Image data is not provided!';
+    //     // }
+    //
+    //     return this.wrapper;
+    // }
+    validate(savedData){
+        if (!savedData.url.trim()){
+            return false;
+        }
+
+        return true;
     }
 }
+
 
 interface PropsInterface {
     note?: object;

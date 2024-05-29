@@ -45,6 +45,7 @@ class InitialUserResource extends JsonResource
             'youtube_link' => $this->youtube_link,
             'timezone_id' => $this->timezone_id,
             'timezone' => $this->timezone,
+            'user_type' => $this->user_type,
         ];
     }
 

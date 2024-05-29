@@ -11,7 +11,6 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
-import { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -23,7 +22,8 @@ import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import Api from "@/services/Api.ts";
+import { deletePostCategoryImage, getParentPostCategory, savePostCategory } from "@/services/post";
+import { getSeoData } from "@/services/seo";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -106,48 +106,36 @@ watch(
     }, 600),
 );
 
-const fetchParentPostCategories = () => {
-    Api()
-        .get("/post-category/get-parent-post-categories")
-        .then((response: AxiosResponse) => {
-            parentPostCategories.value =
-                response.data.data.parentPostCategories;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchParentPostCategories = async () => {
+    try {
+        const response = await getParentPostCategory();
+        parentPostCategories.value = response.data.data.parentPostCategories;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
-const createPostCategory = (): void => {
-    const form = new FormData();
-    form.append("title", formData.value.title);
-    form.append("slug", formData.value.slug);
-    form.append("description", JSON.stringify(formData.value.description));
-    form.append("status", isDraft.value ? "0" : "1");
-    form.append("parent_id", formData.value.parent_id.id ?? "");
-    form.append("gallery_id", selectedImage.value?.id ?? "");
+const createPostCategory = async (): void => {
+    try {
+        const form = new FormData();
+        form.append("title", formData.value.title);
+        form.append("slug", formData.value.slug);
+        form.append("description", JSON.stringify(formData.value.description));
+        form.append("status", isDraft.value ? "0" : "1");
+        form.append("parent_id", formData.value.parent_id.id ?? "");
+        form.append("gallery_id", selectedImage.value?.id ?? "");
 
-    Api()({
-        method: "POST",
-        url: "/post-categories",
-        data: form,
-    })
-        .then((response: AxiosResponse) => {
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+        const response = await savePostCategory(form);
+        toast.success("Created successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
-const fetchSeo = (): void => {
-    Api()
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+const fetchSeo = async (): void => {
+    try {
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (e) {}
 };
 
 /**
@@ -155,24 +143,18 @@ const fetchSeo = (): void => {
  */
 const originalImageId = ref(null);
 
-const removeImageFromGallery = (id): void => {
-    if (originalImageId.value && originalImageId.value == id) {
-        Api()
-            .post(`/delete-post-category-image`, {
-                image_id: id,
-                slug: routeSlug.value,
-            })
-            .then((response: AxiosResponse) => {
-                originalImageId.value = "";
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
-            });
+const removeImageFromGallery = async (id): void => {
+    try {
+        if (originalImageId.value && originalImageId.value == id) {
+            const response = await deletePostCategoryImage({ image_id: id, slug: routeSlug.value });
+            originalImageId.value = "";
+            toast.success("Deleted successfully");
+        }
+        removeSelectedImage();
+        validationErrors.value.images = [];
+    }catch (e) {
+        toast.error("Unable to delete image");
     }
-    removeSelectedImage();
-    validationErrors.value.images = [];
 };
 
 const uploadInGalleryCategory = (): void => {
@@ -272,21 +254,15 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    Api()
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toggleImageModal();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInfo = async () => {
+    try {
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toggleImageModal();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 function handleTabChange(event) {

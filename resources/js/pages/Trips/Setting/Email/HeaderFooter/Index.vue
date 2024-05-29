@@ -49,7 +49,7 @@ const originalImageId = ref(null);
 onMounted(() => {
     getGalleryImages();
     axios
-        .get("/api/v1/email/global")
+        .get("/email/global")
         .then((response:AxiosResponse) => {
             emailGlobal.value = response.data.data;
             if (response.data.data.image) {
@@ -86,7 +86,7 @@ const storeSequenceGlobal = ()=>{
     }
     emailGlobal.value.gallery_id = selectedImage.value?.id ?? "";
     axios
-        .post("/api/v1/email/global", emailGlobal.value)
+        .post("/email/global", emailGlobal.value)
         .then((response:AxiosResponse) => {
             originalImageId.value = response.data.data.image_id;
             toast.success(response.data.message);
@@ -105,7 +105,7 @@ const removeUploadedImageEmail = (index): void => {
 const removeImageFromGallery = (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
         axios
-            .post(`/api/v1/email/global/delete-header-image`, {
+            .post(`/email/global/delete-header-image`, {
                 image_id: id,
             })
             .then((response: AxiosResponse) => {
@@ -203,7 +203,7 @@ const toggleAttachmentDetail = (image): void => {
 const updateImageInfo = (): void => {
     axios
         .put(
-            `/api/v1/gallery/update-image-info/${imageId.value}`,
+            `/gallery/update-image-info/${imageId.value}`,
             galleryFormData.value,
         )
         .then((response: AxiosResponse) => {
@@ -234,6 +234,10 @@ function closeFeaturedImageModal(){
     galleryDirective.attachmentDetail = false;
     closeModal();
 }
+const previewImagesGallery = () => {
+    previewImages();
+    uploadInGalleryEmail();
+};
 </script>
 <template>
     <div  v-if="isLoading" class="mt-8">
@@ -612,7 +616,7 @@ function closeFeaturedImageModal(){
                                                     name="gallery-upload"
                                                     style="display: none"
                                                     type="file"
-                                                    @change="previewImages"
+                                                    @change="previewImagesGallery"
                                                 />
 
                                                 <label for="gallery-upload"
@@ -707,19 +711,6 @@ function closeFeaturedImageModal(){
                                         "
                                         >Insert
                                 </Button>
-                            </div>
-                            <div
-                                            class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
-                            v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-
-                                <Button
-
-                                        classes="py-[7px] px-6 "
-                                        type="submit"
-                                        @click="uploadInGalleryEmail"
-                                    >
-                                        Insert
-                                    </Button>
                             </div>
                         </Modal>
         </transition>

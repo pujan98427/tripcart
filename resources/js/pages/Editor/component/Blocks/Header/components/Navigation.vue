@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { reactive, computed, watch, onMounted, ref } from "vue";
+import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
+import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
+import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
+import axios, { AxiosError, AxiosResponse } from "axios";
+const navigations = ref({});
+const navigationLists = ref({});
+
+interface Styles {
+    headerNavTextColor: String;
+}
+const styles = reactive<Styles>({
+    headerNavTextColor: "48, 55, 79",
+});
+const getNavigations = () => {
+    axios
+        .get("/navigations/lists")
+        .then((response: AxiosResponse) => {
+            navigations.value = response.data;
+        })
+        .catch((error: AxiosError) => {
+            console.log("Unable to fetch items please save your seo first.");
+        });
+};
+
+const getNavigationLists = () => {
+    axios
+        .get("/navigations")
+        .then((response: AxiosResponse) => {
+            navigationLists.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            console.log("Unable to fetch items please save your seo first.");
+        });
+};
+onMounted(() => {
+    // getNavigationLists();
+    // getNavigations();
+});
+</script>
+<template>
+    <component :is="'style'">
+        .header_button{ --header-nav-text-color:{{ styles.headerNavTextColor }};
+        }
+    </component>
+    <nav aria-label="Global" class="flex items-center justify-center">
+        <div class="flex lg:hidden">
+            <button
+                class="-m-2.5 inline-flex items-center justify-center rounded-lg p-2.5 text-base-100"
+                type="button"
+            >
+                <span class="sr-only">Open main menu</span>
+                <Bars3IconSvgVue />
+            </button>
+        </div>
+        <div class="hidden lg:flex lg:items-center lg:gap-x-8">
+            <div class="lg:flex lg:gap-x-8">
+                <ul class="lg:flex lg:gap-x-8 desktop-menu">
+                    <li
+                        v-for="(navigation, index) in navigations"
+                        :key="index"
+                        :class="
+                            'relative group' +
+                            (navigation.links && navigation.links.length > 0
+                                ? ' has-children'
+                                : '')
+                        "
+                    >
+                        <a
+                            v-if="
+                                navigation.links && navigation.links.length < 1
+                            "
+                            :href="navigation.link"
+                            class="group-hover:text-primary-100 hover:text-primary-100"
+                            >{{ navigation.label }}</a
+                        >
+                        <span
+                            v-else
+                            class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
+                        >
+                            {{ navigation.label }}
+                            <span
+                                class="inline-block rotate-180 text-[rgb(var( --header-nav-text-color))] group-hover:text-primary-100"
+                            >
+                                <ChevronDownSvgVue />
+                            </span>
+                        </span>
+                        <ul
+                            class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 shadow-8 min-w-[230px]"
+                        >
+                            <li
+                                v-for="(
+                                    secondLevel, levelindex
+                                ) in navigation.links"
+                                :key="levelindex"
+                                :class="
+                                    secondLevel.links &&
+                                    secondLevel.links.length > 0
+                                        ? ' has-children'
+                                        : ''
+                                "
+                                class="relative group"
+                            >
+                                <template
+                                    v-if="
+                                        secondLevel.links &&
+                                        secondLevel.links.length > 0
+                                    "
+                                >
+                                    <a
+                                        :href="secondLevel.link"
+                                        class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
+                                    >
+                                        {{ secondLevel.label }}
+                                        <span
+                                            class="inline-block rotate-90 text-[rgb(var( --header-nav-text-color))]"
+                                        >
+                                            <ChevronDownSvgVue />
+                                        </span>
+                                    </a>
+                                    <ul
+                                        class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
+                                    >
+                                        <li
+                                            v-for="(
+                                                thirdLevel, thirdindex
+                                            ) in secondLevel['links']"
+                                            :key="thirdindex"
+                                            class="relative group"
+                                        >
+                                            <a
+                                                :href="thirdLevel.link"
+                                                class="px-3.5 py-2 block hover:text-primary-100"
+                                                >{{ thirdLevel.label }}</a
+                                            >
+                                        </li>
+                                    </ul>
+                                </template>
+                                <a
+                                    v-else
+                                    :href="secondLevel.link"
+                                    class="px-3.5 py-2 block hover:text-primary-100"
+                                    >{{ secondLevel.label }}</a
+                                >
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</template>
+
+<style scoped></style>

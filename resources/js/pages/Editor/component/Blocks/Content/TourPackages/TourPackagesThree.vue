@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import {onMounted, reactive, ref, watch} from 'vue';
-import axios from "axios";
+import { getTrip } from "@/services/editor";
 
 interface PropsInterface {
     name: string;
@@ -144,18 +144,19 @@ onMounted(() => {
     getTripsData();
 });
 
-const getTripsData = () => {
-    axios.post('/trips/trips-page-builder',{layout_settings:props.layout_settings})
-        .then((response) => {
-            tripsData.value = response.data.trips;
-            currency.value = response.data.currency;
-            tripsData.value.forEach((trip) => {
-                trip.showMoreDestination = false;
-            });
-        })
-        .catch((error) => {
-            console.log(error);
+const getTripsData = async () => {
+    try{
+        const response = await getTrip({
+            layout_settings: props.layout_settings,
         });
+        tripsData.value = response.data.trips;
+        currency.value = response.data.currency;
+        tripsData.value.forEach((trip) => {
+            trip.showMoreDestination = false;
+        });
+    }catch (error) {
+        console.log(error);
+    }
 }
 function showMoreDestinations(index) {
     tripsData.value[index].showMoreDestination = !tripsData.value[index].showMoreDestination;

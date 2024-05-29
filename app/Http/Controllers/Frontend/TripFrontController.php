@@ -24,8 +24,8 @@ class TripFrontController extends Controller
     public function tripDetail(Request $request, $trip_url, $slug)
     {
         if (BlogPage::whereSlug($slug)->first()){
-            return redirect()->action([PageController::class, "show"], ["slug" => $slug]);
-//            return redirect()->route("trip_and_blog.show", ["slug" => $slug, "trip" => $trip_url]);
+            return app(PageController::class)->show($slug);
+//            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
         }
 
         $agency = Agency::with([

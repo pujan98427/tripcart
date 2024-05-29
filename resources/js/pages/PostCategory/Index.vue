@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Header from "@/components/Header.vue";
@@ -21,10 +20,9 @@ import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
-import { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import Api from "@/services/Api.ts";
+import { deleteMultiplePostCategory, deletePostCategory, getPostCategory } from "@/services/post";
 
 const toast = createToaster();
 const postCategories = ref<Array<any>>([]);
@@ -41,36 +39,29 @@ onMounted(() => {
 const debounceFn = useDebounceFn(() => {
     fetchPostCategories();
 }, 500);
-const fetchPostCategories = (): void => {
-    Api()
-        .get("/post-categories", { params: filters.value })
-        .then((response: AxiosResponse) => {
-            if (response.data.data.length < 1 && filters.value.page > 1) {
-                filters.value.page = filters.value.page - 1;
-            } else {
-                postCategories.value = response.data;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
-            loading.value = false;
-        });
+const fetchPostCategories = async () => {
+    try {
+        const response = await getPostCategory({ params: filters.value });
+        if (response.data.data.length < 1 && filters.value.page > 1) {
+            filters.value.page = filters.value.page - 1;
+        } else {
+            postCategories.value = response.data;
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+    }
 };
 
-const deletePostCategories = (slug: string): void => {
-    Api()
-        .delete(`/post-categories/${slug}`)
-        .then((response: AxiosResponse) => {
-            toast.success("Deleted successfully");
-            fetchPostCategories();
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const deletePostCategories = async (slug: string): void => {
+    try {
+        const response = await deletePostCategory(slug);
+        toast.success("Deleted successfully");
+        fetchPostCategories();
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
 const toggleDeleteModal = (slug: string): void => {
@@ -88,18 +79,16 @@ const confirmDelete = (): void => {
     }
 };
 
-const deleteSelected = (): void => {
-    Api()
-        .post("/delete-selected-post-categories", {
+const deleteSelected = async (): void => {
+    try {
+        const response = await deleteMultiplePostCategory({
             post_category_slugs: checkedPostCategories.value,
-        })
-        .then(() => {
-            fetchPostCategories();
-            toast.success("Deleted successfully");
-        })
-        .catch((error) => {
-            toast.error("Unable to delete");
         });
+        await fetchPostCategories();
+        toast.success("Deleted successfully");
+    }catch (e) {
+        toast.error("Unable to delete");
+    }
 };
 
 const cancelDelete = (): void => {

@@ -60,8 +60,12 @@ const loginSubmit = async (): Promise<void> => {
         axios
             .get("/sanctum/csrf-cookie")
             .then((response: AxiosResponse) => {
-                axios
-                    .post("/login", credentials)
+                axios({
+                    method: "post",
+                    url: "/login",
+                    data: credentials,
+                    baseURL: '/',
+                })
                     .then((res: AxiosResponse) => {
                         router.push({ name: "dashboard" });
                         authStore.fetchUser();
@@ -119,7 +123,7 @@ const apprehendOAuthSignal = (event) => {
 };
 
 function gotoCreateAccount() {
-    axios.post("/logout");
+    // axios.post("/logout");
     authStore.deAuthenticateUser();
     router.push({ name: "register" });
 }
