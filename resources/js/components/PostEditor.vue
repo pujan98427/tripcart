@@ -35,13 +35,13 @@ class MyImageTool extends ImageTool{
     //
     //     return this.wrapper;
     // }
-    validate(savedData){
-        if (!savedData.url.trim()){
-            return false;
-        }
-
-        return true;
-    }
+    // validate(savedData){
+    //     if (!savedData.url.trim()){
+    //         return false;
+    //     }
+    //
+    //     return true;
+    // }
 }
 
 

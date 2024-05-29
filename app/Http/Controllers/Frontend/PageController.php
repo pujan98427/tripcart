@@ -81,7 +81,7 @@ class PageController extends Controller
             ],
             [
                 'url'   => null,
-                'label' => "Blogs",
+                'label' => "Blog",
             ],
         ];
 
@@ -134,7 +134,7 @@ class PageController extends Controller
 
             $breadcrumbs = [
                 ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
+                ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Blog'],
                 ['url' => '#', 'label' => $post->title],
             ];
             $description = json_decode($post->description, true);
@@ -201,7 +201,7 @@ class PageController extends Controller
 
             $breadcrumbs = [
                 ['url' => "$home_page_url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Posts'],
+                ['url' => route("agency.blog", $domain), 'label' => $seo->post_label ?: 'Blog'],
                 ['url' => '#', 'label' => $post->title],
             ];
             $description = json_decode($post->description, true);
