@@ -25,6 +25,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
 import { getParent, savePostCategory, getPost, savePost, updatePost, deletePostImage } from "@/services/post";
 import { updateImageInfo } from "@/services/gallery";
+import NewPostEditor from "@/components/NewPostEditor.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -591,6 +592,13 @@ function closeModal2() {
                                 @save-note="saveNote"
                                 @toggleImageModalPost="toggleImageModalPost"
                             />
+
+<!--                            <NewPostEditor-->
+<!--                                v-if="loaded"-->
+<!--                                :note="formData.description"-->
+<!--                                @save-note="saveNote"-->
+<!--                                @toggleImageModalPost="toggleImageModalPost"-->
+<!--                            />-->
 
                         </div>
                         <transition
