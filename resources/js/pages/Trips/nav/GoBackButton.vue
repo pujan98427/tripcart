@@ -1,6 +1,6 @@
 <script setup>
 
-import ArrowLeft from '@/svgs/ArrowLeft.vue';
+import ArrowLeft from "@/svgs/ArrowLeft.vue";
 
 </script>
 

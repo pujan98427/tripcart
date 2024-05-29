@@ -1,17 +1,10 @@
 <script lang="ts" setup>
-import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
-import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
 import { onMounted, ref } from "vue";
-import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
-import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
-import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import { getNavigationList, getNavigation } from "@/services/editor";
 import SocialIcon from "./components/SocialIcon.vue";
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import HeaderButton from "./components/HeaderButton.vue";
-import Navigatio from "./components/Navigatio.vue";
 
 interface PropsInterface {
     name: string;

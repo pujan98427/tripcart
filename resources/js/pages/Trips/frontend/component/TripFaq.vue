@@ -1,7 +1,7 @@
 <script setup >
-import { ref } from 'vue';
-import Accordion from '@/components/Accordion.vue'
-import SwitchToggle from '@/components/SwitchToggle.vue';
+import { ref } from "vue";
+import Accordion from "@/components/Accordion.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 const expandFaq = ref(false);
 </script>
 <template>
@@ -16,7 +16,7 @@ const expandFaq = ref(false);
     <div
         class="space-y-4">
         <template v-for="items in 3">
-            <Accordion class=" relative  " :isActive="expandFaq">
+            <Accordion class=" relative  " :is-active="expandFaq">
                 <template #AccodionTitle>
                     <h3>
                         Is the Everest base camp trek worth it?</h3>

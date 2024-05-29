@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -13,13 +11,13 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import axios, { AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { getTripFaqs } from "@/services/trip";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -142,19 +140,17 @@ function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
 }
 
-function fetchSavedFaqs(): void {
-    axios
-        .get(`/trip/${useTrip.getOldSlug}/faqs`)
-        .then((response: AxiosResponse) => {
-            let savedFaqs = response.data.faqs;
-            faqTitle.value = response.data.title;
-            if (savedFaqs.length) {
-                faqs.value = savedFaqs;
-            }
-        })
-        .catch((error) => {
-            toast.error("Unable to load the faqs");
-        });
+async function fetchSavedFaqs(): void {
+    try{
+        const response = await getTripFaqs(useTrip.getOldSlug);
+        let savedFaqs = response.data.faqs;
+        faqTitle.value = response.data.title;
+        if (savedFaqs.length) {
+            faqs.value = savedFaqs;
+        }
+    }catch (error) {
+        toast.error("Unable to load the faqs");
+    }
 }
 
 onMounted(() => {

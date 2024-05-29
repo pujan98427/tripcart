@@ -10,7 +10,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, ref, watch, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -22,6 +21,9 @@ import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import { getParentDestination, saveDestination } from "@/services/trip";
+import { getSeoData } from "@/services/seo";
+import { updateImageInfo } from "@/services/gallery";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -110,47 +112,36 @@ watch(
     }, 600),
 );
 
-const fetchParentDestinations = () => {
-    axios
-        .get("/trip/get-parent-destinations")
-        .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchParentDestinations = async () => {
+    try {
+        const response = await getParentDestination();
+        parentDestinations.value = response.data.data.destinations;
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
 };
-const createDestination = (): void => {
-    const form = new FormData();
-    form.append("name", formData.value.name);
-    form.append("slug", formData.value.slug);
-    form.append("description", JSON.stringify(formData.value.description));
-    form.append("is_active", isDestinationDraft.value ? "0" : "1");
-    form.append("parent_id", formData.value.parent_id.label ?? "");
-    form.append("gallery_id", selectedImage.value?.id ?? "");
+const createDestination = async () => {
+    try{
+        const form = new FormData();
+        form.append("name", formData.value.name);
+        form.append("slug", formData.value.slug);
+        form.append("description", JSON.stringify(formData.value.description));
+        form.append("is_active", isDestinationDraft.value ? "0" : "1");
+        form.append("parent_id", formData.value.parent_id.label ?? "");
+        form.append("gallery_id", selectedImage.value?.id ?? "");
 
-    axios({
-        method: "POST",
-        url: "/trip/destinations",
-        data: form,
-    })
-        .then((response: AxiosResponse) => {
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+        const response = await saveDestination(form);
+        toast.success("Created successfully");
+    }catch (error){
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
-const fetchSeo = (): void => {
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+const fetchSeo = async () => {
+    try{
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (error){}
 };
 
 /**
@@ -254,21 +245,15 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toggleImageModal();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInformation = async () => {
+    try{
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toggleImageModal();
+        toast.success("Image Info updated successfully");
+    }catch (error){
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 function handleTabChange(event) {
@@ -761,7 +746,7 @@ const dropImagesGallery = ($event) => {
                                                     ></div>
                                                     <form
                                                         @submit.prevent="
-                                                            updateImageInfo
+                                                            updateImageInformation
                                                         "
                                                     >
                                                         <div class="">

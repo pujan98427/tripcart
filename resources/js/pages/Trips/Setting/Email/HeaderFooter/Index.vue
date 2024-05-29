@@ -12,6 +12,7 @@ import Button from "@/components/Button.vue";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import ValidationError from "@/components/ValidationError.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { getGlobalEmail, removeGlobalEmailImage, saveGlobalEmail } from "@/services/trip";
 
 const toast = createToaster();
 interface EmailGlobal {
@@ -46,26 +47,24 @@ const {
 const sequenceGlobalErrors = ref<Array<SequenceGlobalError>>([]);
 const clickedImage = ref(null);
 const originalImageId = ref(null);
-onMounted(() => {
+onMounted(async () => {
     getGalleryImages();
-    axios
-        .get("/email/global")
-        .then((response:AxiosResponse) => {
-            emailGlobal.value = response.data.data;
-            if (response.data.data.image) {
-                const imageId = response.data.data.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.image,
-                };
-                originalImageId.value = imageId;
-            }
-            isLoading.value = false;
-        })
-        .catch((error:AxiosError) => {
-            toast.error(error.response.data.message);
-            isLoading.value = false;
-        });
+    try{
+        const response = await getGlobalEmail();
+        emailGlobal.value = response.data.data;
+        if (response.data.data.image) {
+            const imageId = response.data.data.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.image,
+            };
+            originalImageId.value = imageId;
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        isLoading.value = false;
+    }
 });
 const editorOptions = {
     theme:'snow',
@@ -77,24 +76,20 @@ const editorOptions = {
     },
 };
 
-const storeSequenceGlobal = ()=>{
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        emailGlobal.value.previous_image_id = originalImageId.value ?? "";
+const storeSequenceGlobal = async ()=>{
+    try{
+        if (originalImageId.value && originalImageId.value != selectedImage.value?.id) {
+            emailGlobal.value.previous_image_id = originalImageId.value ?? "";
+        }
+        emailGlobal.value.gallery_id = selectedImage.value?.id ?? "";
+
+        const response = await saveGlobalEmail(emailGlobal.value);
+        originalImageId.value = response.data.data.image_id;
+        toast.success(response.data.message);
+    }catch (error) {
+        sequenceGlobalErrors.value = error.response.data.errors;
+        toast.error(error.response.data.message);
     }
-    emailGlobal.value.gallery_id = selectedImage.value?.id ?? "";
-    axios
-        .post("/email/global", emailGlobal.value)
-        .then((response:AxiosResponse) => {
-            originalImageId.value = response.data.data.image_id;
-            toast.success(response.data.message);
-        })
-        .catch((error:AxiosError) => {
-            sequenceGlobalErrors.value = error.response.data.errors;
-            toast.error(error.response.data.message);
-        });
 };
 
 const removeUploadedImageEmail = (index): void => {
@@ -102,21 +97,18 @@ const removeUploadedImageEmail = (index): void => {
     removeUploadedImage(index);
 };
 
-const removeImageFromGallery = (id): void => {
+const removeImageFromGallery = async (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
-            .post(`/email/global/delete-header-image`, {
+        try{
+            const response = await removeGlobalEmailImage({
                 image_id: id,
-            })
-            .then((response: AxiosResponse) => {
-                removeSelectedImage();
-                originalImageId.value = null;
-                toast.success("Image deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
             });
+            removeSelectedImage();
+            originalImageId.value = null;
+            toast.success("Image deleted successfully");
+        }catch (error) {
+            toast.error("Unable to delete image");
+        }
     }
     removeSelectedImage();
 };
@@ -200,20 +192,14 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInformation = async (): void => {
+    try{
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const dropImagesGallery = ($event)=>{
@@ -462,7 +448,7 @@ const previewImagesGallery = () => {
                                             <h4 class="text-lg text-base-90">
                                                 Details
                                             </h4>
-                                            <button class="text-alert-red hover:opacity-70 " 
+                                            <button class="text-alert-red hover:opacity-70 "
                                             @click="galleryDirective.attachmentDetail = false"
                                                 >
                                                 <CrossSvg />
@@ -533,7 +519,7 @@ const previewImagesGallery = () => {
                                             <div
                                                 class="my-6 border-base-30 border-b"
                                             ></div>
-                                            <form @submit.prevent="updateImageInfo">
+                                            <form @submit.prevent="updateImageInformation">
                                                 <div class="">
                                                     <div class="space-y-4">
                                                         <div class="">

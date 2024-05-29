@@ -6,22 +6,20 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import SearchField from "@/components/SearchField.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
+import { cloneTripData, deleteMultipleTripData, deleteTripData, getTrips } from "@/services/trip";
 
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -37,37 +35,33 @@ const emptyMessage = ref({
     title: "You haven't created any tour yet.",
 });
 
-const fetchTripList = (): void => {
-    loading.value = true;
-    axios
-        .get("/trips", { params: filters.value })
-        .then((response: AxiosResponse) => {
-            if (
-                filters.value.page != 1 &&
-                response.data.data.length < 1 &&
-                filters.value.search_trip.length > 0
-            ) {
-                filters.value.page = 1;
-                loading.value = true;
-            } else {
-                filters.value.page = response.data.meta.current_page;
-                trips.value = response.data;
-                loading.value = false;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
+const fetchTripList = async () => {
+    try{
+        loading.value = true;
+        const response = await getTrips({ params: filters.value });
+        if (
+            filters.value.page != 1 &&
+            response.data.data.length < 1 &&
+            filters.value.search_trip.length > 0
+        ) {
+            filters.value.page = 1;
+            loading.value = true;
+        } else {
+            filters.value.page = response.data.meta.current_page;
+            trips.value = response.data;
             loading.value = false;
-            if (
-                trips.value.data.length < 1 &&
-                filters.value.search_trip.length > 0
-            ) {
-                emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
-            }
-        });
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+        if (
+            trips.value.data.length < 1 &&
+            filters.value.search_trip.length > 0
+        ) {
+            emptyMessage.value.title = `${filters.value.search_trip} doesn't exist`;
+        }
+    }
 };
 
 function addNewTrips() {
@@ -111,28 +105,24 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
-const deleteTrip = (tripSlug): void => {
-    axios
-        .post(`/trips/${tripSlug}/force-delete`)
-        .then((response: AxiosResponse) => {
-            fetchTripList();
-            toast.success("Deleted Successfully !");
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+const deleteTrip = async (tripSlug) => {
+    try{
+        const response = await deleteTripData(tripSlug);
+        await fetchTripList();
+        toast.success("Deleted Successfully !");
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
-const cloneTrip = (tripSlug) => {
-    axios
-        .post(`/trips/${tripSlug}/clone`)
-        .then((response: AxiosResponse) => {
-            fetchTripList();
-            toast.success("Cloned Successfully !");
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+const cloneTrip = async (tripSlug) => {
+    try{
+        const response = await cloneTripData();
+        await fetchTripList();
+        toast.success("Cloned Successfully !");
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
 /*
@@ -166,18 +156,16 @@ const cancelDelete = (): void => {
     show_delete_modal.value = false;
 };
 
-const deleteSelected = () => {
-    axios
-        .post("/trips/delete-selected-trips", {
+const deleteSelected = async () => {
+    try{
+        const response = await deleteMultipleTripData({
             trip_slugs: checkedTrips.value,
-        })
-        .then(() => {
-            fetchTripList();
-            toast.success("Deleted successfully");
-        })
-        .catch((error) => {
-            toast.error("Unable to delete");
         });
+        await fetchTripList();
+        toast.success("Deleted successfully");
+    }catch (error) {
+        toast.error("Unable to delete");
+    }
 };
 
 const checkAllTrips = () => {

@@ -2,25 +2,30 @@
 import Button from '@/components/Button.vue';
 import Modal from '@/components/Modal.vue';
 import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import AddSvg from '@/svgs/AddSvg.vue';
 import { useTripStore } from '@/store/useTripStore.js';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useAuthStore } from "@/store/useAuthStore";
-import { debounce } from 'lodash';
+import { debounce } from "lodash";
 import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import vSelect from 'vue-select';
+import vSelect from "vue-select";
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 import Input from "@/components/Input.vue";
+import {
+    getCurrency,
+    getExtraServiceByParent, getExtraServiceBySlug,
+    getExtraServiceWithItem,
+    getTripExtraService,
+    saveExtraService, updateExtraService
+} from "@/services/trip";
 
 const router = useRouter();
 const route = useRoute();
@@ -110,70 +115,65 @@ const emits = defineEmits<{
 For getting the list of all currencies
  */
 
-const getCurrencies = () => {
-    axios
-        .get('/currencies')
-        .then((response: AxiosResponse) => {
-            let currencies = response.data;
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        let currencies = response.data;
 
-            if(useAuth.user.currency != null){
-                currencies.map((data) => {
-                    if(data.symbol === useAuth.user.currency){
-                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
-                    }
-                });
-            }
-        })
-        .catch((error: AxiosError) => {
-        })
+        if(useAuth.user.currency != null){
+            currencies.map((data) => {
+                if(data.symbol === useAuth.user.currency){
+                    currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                }
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 }
 
 /*
  *    For edit trip page, to fetch trip with it's extra services
  */
 
-const fetchTripExtraService = () => {
-    axios
-        .get(`/trip-extra-service/${routeSlug.value}`)
-        .then((response: AxiosResponse) => {
-            selectExtraServices.value = response.data.data.extraServices.map(
-                (data) => ({ label: data.title, slug: data.slug }),
-            );
-        })
-        .catch((error: AxiosError) => {
-        });
+const fetchTripExtraService = async () => {
+    try{
+        const response = await getTripExtraService(routeSlug.value);
+        selectExtraServices.value = response.data.data.extraServices.map(
+            (data) => ({ label: data.title, slug: data.slug }),
+        );
+    }catch (error) {
+        console.log(error);
+    }
 };
 
 /*
  *    For listing of extra services in vue-select
  */
 
-const fetchExtraService = () => {
-    axios
-        .get('/extra-services-parent')
-        .then((response: AxiosResponse) => {
-            extraService.value = response.data.data.extraServices.map(
-                (data) => ({ label: data.title, slug: data.slug }),
-            );
-        })
-        .catch((error: AxiosError) => {
-        });
+const fetchExtraService = async () => {
+    try{
+        const response = await getExtraServiceByParent();
+        extraService.value = response.data.data.extraServices.map(
+            (data) => ({ label: data.title, slug: data.slug }),
+        );
+    }catch (error) {
+        console.log(error);
+    }
 };
 
-const fetchExtraServiceWithItems = (value) => {
-    axios
-        .get(`/extra-services-with-items/${value}`)
-        .then((response: AxiosResponse) => {
-            extraServiceWithItems.value = response.data.data;
-            if (extraServiceWithItems.value.extraServices.length > 0) {
-                showData.value = true;
-            } else {
-                showData.value = false;
-            }
-        })
-        .catch((error: AxiosError) => {
+const fetchExtraServiceWithItems = async (value) => {
+    try{
+        const response = await getExtraServiceWithItem(value);
+        extraServiceWithItems.value = response.data.data;
+        if (extraServiceWithItems.value.extraServices.length > 0) {
+            showData.value = true;
+        } else {
             showData.value = false;
-        });
+        }
+    }catch (error) {
+        showData.value = false;
+    }
 };
 
 function closeModal() {
@@ -206,7 +206,7 @@ function createExtraServiceModal() {
     showCreateExtraServiceModal.value = !showCreateExtraServiceModal.value;
 }
 
-const createExtraService = () => {
+const createExtraService = async () => {
     if (formExtraServiceTitle.value.title == '') {
         extraServiceValidationErrors.value.title = ['The title is required'];
         return;
@@ -215,42 +215,41 @@ const createExtraService = () => {
     extraServiceValidationErrors.value = [];
     extraServiceItemValidationErrors.value = [];
 
-    axios
-        .post('/extra-services', {
+    try{
+        const response = await saveExtraService({
             title: formExtraServiceTitle.value.title,
             serviceItems: formData.value,
-        })
-        .then((response: AxiosResponse) => {
-            // Added the created value in list of vue-select
-            extraService.value.push({
-                label: response.data.data.extraService.title,
-                slug: response.data.data.extraService.slug,
-            });
-
-            // Added the created value in selected-list extra service
-            selectExtraServices.value.push({
-                label: response.data.data.extraService.title,
-                slug: response.data.data.extraService.slug,
-            });
-
-            // check if there are any selected extra services
-            if (selectExtraServices.value.length > 0) {
-                fetchExtraServiceWithItems(
-                    selectExtraServices.value.map((data) => data.slug),
-                );
-            }
-            extraServiceValidationErrors.value = [];
-            extraServiceItemValidationErrors.value = [];
-            showCreateExtraServiceModal.value = false;
-            formData.value = [];
-            formExtraServiceTitle.value = [];
-            toast.success('Created Successfully');
-        })
-        .catch((error: AxiosError) => {
-            extraServiceValidationErrors.value = [];
-            extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error('Error while creating extra service');
         });
+
+        // Added the created value in list of vue-select
+        extraService.value.push({
+            label: response.data.data.extraService.title,
+            slug: response.data.data.extraService.slug,
+        });
+
+        // Added the created value in selected-list extra service
+        selectExtraServices.value.push({
+            label: response.data.data.extraService.title,
+            slug: response.data.data.extraService.slug,
+        });
+
+        // check if there are any selected extra services
+        if (selectExtraServices.value.length > 0) {
+            fetchExtraServiceWithItems(
+                selectExtraServices.value.map((data) => data.slug),
+            );
+        }
+        extraServiceValidationErrors.value = [];
+        extraServiceItemValidationErrors.value = [];
+        showCreateExtraServiceModal.value = false;
+        formData.value = [];
+        formExtraServiceTitle.value = [];
+        toast.success('Created Successfully');
+    }catch (error) {
+        extraServiceValidationErrors.value = [];
+        extraServiceItemValidationErrors.value = error.response.data.errors;
+        toast.error('Error while creating extra service');
+    }
 };
 
 const addExtraService = (): void => {
@@ -270,14 +269,13 @@ const deleteServiceItem = (index) => {
  * Edit Modal Functions
  */
 
-const fetchSingleExtraService = (slug) => {
-    axios
-        .get(`/single-extra-service/${slug}`)
-        .then((response: AxiosResponse) => {
-            singleExtraService.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-        });
+const fetchSingleExtraService = async (slug) => {
+    try{
+        const response = await getExtraServiceBySlug(slug);
+        singleExtraService.value = response.data;
+    }catch (error) {
+        console.log(error);
+    }
 };
 
 function editModal(slug) {
@@ -300,7 +298,7 @@ const addEditExtraService = (): void => {
 /*
  * Update Extra Service
  */
-const updateExtraService = () => {
+const updateExtraServiceData = async () => {
     editExtraServiceValidationErrors.value =[];
 
     if(singleExtraService.value.title.length < 1){
@@ -308,23 +306,22 @@ const updateExtraService = () => {
         return;
     }
 
-    axios
-        .put(`/extra-services/${singleExtraService.value.slug}`, {
+    try{
+        const formData = {
             title: singleExtraService.value.title,
             serviceItems: singleExtraService.value.extra_service_items,
-        })
-        .then((response: AxiosResponse) => {
-            showEditModal.value = false;
-            editExtraServiceValidationErrors.value =[];
-            fetchExtraServiceWithItems(
-                selectExtraServices.value.map((data) => data.slug),
-            );
-            toast.success('Updated Successfully');
-        })
-        .catch((error: AxiosError) => {
-            editExtraServiceValidationErrors.value = error.response.data.errors;
-            toast.error('Error while creating extra service');
-        });
+        };
+        const response = await updateExtraService(singleExtraService.value.slug, formData);
+        showEditModal.value = false;
+        editExtraServiceValidationErrors.value =[];
+        fetchExtraServiceWithItems(
+            selectExtraServices.value.map((data) => data.slug),
+        );
+        toast.success('Updated Successfully');
+    }catch (error) {
+        editExtraServiceValidationErrors.value = error.response.data.errors;
+        toast.error('Error while creating extra service');
+    }
 };
 
 /*
@@ -344,11 +341,7 @@ const createTripExtraService = (showToast = true) => {
     }
     if (selectExtraServices.value.length) {
         axios
-            .post(
-                `/trip-extra-service/${
-                    useTrip.getOldSlug
-                }/${selectExtraServices.value.map((data) => data.slug)}`,
-            )
+            .post(`/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`)
             .then((response: AxiosResponse) => {
                 if(showToast){
                     emits('saved', 'TripInfoSetting');
@@ -360,10 +353,7 @@ const createTripExtraService = (showToast = true) => {
             });
     }else{
         axios
-            .post(
-                `/clear-trip-extra-service/${
-                    useTrip.getOldSlug
-                }`,
+            .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
             )
             .then((response: AxiosResponse) => {
                 emits('saved', 'TripInfoSetting');
@@ -691,7 +681,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 max-width="max-w-[1139px]"
                                 @close-modal="closeModal"
                             >
-                                <form @submit.prevent="updateExtraService">
+                                <form @submit.prevent="updateExtraServiceData">
                                     <div class="border-t border-base-20 my-6"></div>
                                     <input
                                         type="text"

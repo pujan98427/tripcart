@@ -3,7 +3,6 @@ import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useTripStore } from "@/store/useTripStore";
-import axios from "axios";
 import { computed, ref } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";

@@ -15,10 +15,10 @@ import EasyIconSvg from "@/svgs/EasyIconSvg.vue";
 import HardIconSvg from "@/svgs/HardIconSvg.vue";
 import MediumIconSvg from "@/svgs/MediumIconSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import { getDifficultyLevel, removeDifficultyLevel, saveDifficultyLevel } from "@/services/trip";
 const toast = createToaster();
 const loading = ref(true);
 interface difficultyLevelDataInterface {
@@ -57,45 +57,40 @@ onMounted(() => {
     fetchDifficulyLevels();
 });
 
-const fetchDifficulyLevels = (): void => {
-    axios
-        .get("/difficulty-levels")
-        .then((response) => {
-            difficultyLevelDatas.value = response.data.data;
-        })
-        .catch((error) => {})
-        .finally(() => {
-            loading.value = false;
-        });
-};
-
-const deleteDifficultyLevel = (index, slug = null): void => {
-    difficultyLevelDatas.value.splice(index, 1);
-    if (slug) {
-        axios
-            .delete(`/difficulty-levels/${slug}`)
-            .then((response: AxiosResponse) => {
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                difficultyError.value = error.response.data.errors;
-                toast.error("Error while deleting Difficulty Level");
-            });
+const fetchDifficulyLevels = async (): void => {
+    try{
+        const response = await getDifficultyLevel();
+        difficultyLevelDatas.value = response.data.data;
+    }catch (error) {
+        console.log(error.message);
+    }finally {
+        loading.value = false;
     }
 };
-const storeDifficultyLevel = (): void => {
-    difficultyError.value = [];
-    axios
-        .post(`/difficulty-levels`, {
-            difficulty_levels: difficultyLevelDatas.value,
-        })
-        .then((response: AxiosResponse) => {
-            toast.success("Saved successfully");
-        })
-        .catch((error: AxiosError) => {
+
+const deleteDifficultyLevel = async (index, slug = null): void => {
+    difficultyLevelDatas.value.splice(index, 1);
+    if (slug) {
+        try{
+            await removeDifficultyLevel(slug);
+            toast.success("Deleted successfully");
+        }catch (error) {
             difficultyError.value = error.response.data.errors;
-            toast.error("Error while storing Difficulty Level");
+            toast.error("Error while deleting Difficulty Level");
+        }
+    }
+};
+const storeDifficultyLevel = async (): void => {
+    try{
+        difficultyError.value = [];
+        await saveDifficultyLevel({
+            difficulty_levels: difficultyLevelDatas.value,
         });
+        toast.success("Saved successfully");
+    }catch (error) {
+        difficultyError.value = error.response.data.errors;
+        toast.error("Error while storing Difficulty Level");
+    }
 };
 const addDifficultyLevel = (): void => {
     difficultyLevelDatas.value.push({
