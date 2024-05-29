@@ -20,8 +20,24 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-if ($agency = agency()) {
-    Route::group(['middleware' => 'sub-domain'], function () use ($agency) {
+Route::group(['middleware' => 'sub-domain'], function () {
+    Route::get('/', [PageController::class, 'index'])->name('agency.home');
+    Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
+    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
+    Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
+    Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
+
+    Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store']);
+
+    Route::prefix('payments')->group(function () {
+        Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
+        Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+        Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
+        Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
+    });
+    if ($agency = agency()) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
         Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
         Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
@@ -54,27 +70,7 @@ if ($agency = agency()) {
             Route::get("/app/$seoTrip/{slug}", [PageController::class, 'customDomainShow'])->name('page.show');
             Route::get("/app/$seoTrip/{trip}/{slug}", [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
         }
-    });
-} else {
-    Route::group(['middleware' => 'sub-domain'], function () {
-        Route::get('/', [PageController::class, 'index'])->name('agency.home');
-        Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-        Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-        Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
-        Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
-
-        Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
-        Route::post('/checkout', [CheckoutController::class, 'store']);
-
-        Route::prefix('payments')->group(function () {
-            Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
-            Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
-            Route::post('book', [PaymentController::class, 'book'])->name('payments.book');
-            Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
-        });
-
-
+    } else {
         if (!app()->runningInConsole()) {
             //SEO dynamic routing
             $agency = agency();
@@ -101,5 +97,5 @@ if ($agency = agency()) {
             // Route::get('/{destination}', [DestinationFrontController::class, 'index']);
             Route::get("/app/$seoTrip/{trip}/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
         }
-    });
-}
+    }
+});

@@ -50,3 +50,10 @@ if (!function_exists('agencyDomain')) {
         return domainName();
     }
 }
+if (!function_exists('isDevEnv')) {
+    function isDevEnv()
+    {
+        $domain = domainName();
+        return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
+    }
+}

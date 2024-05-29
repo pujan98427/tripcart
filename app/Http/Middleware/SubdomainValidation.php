@@ -19,6 +19,9 @@ class SubdomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
+        if(isDevEnv()){
+            return $next($request);
+        }
         $available_domains = [];
         if (Cache::has('available_domains')) {
             $available_domains = Cache::get('available_domains');
