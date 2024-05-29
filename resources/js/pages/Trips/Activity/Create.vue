@@ -49,7 +49,7 @@ const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
-const btnText = ref("Create");
+const btnText = ref("Add");
 const createMode = ref(true);
 let seoSelectedImage = ref({
     facebook: null,
