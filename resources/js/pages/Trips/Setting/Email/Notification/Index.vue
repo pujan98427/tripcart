@@ -19,6 +19,7 @@ import smartTags from "@/helpers/emailSmartTags";
 import { useDebounceFn, useClipboard, rand } from "@vueuse/core";
 import { Quill, QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
+import { deleteEmailData, getEmailNotifications, saveEmailNotifications, testEmailSend } from "@/services/trip";
 
 const toast = createToaster();
 
@@ -73,17 +74,18 @@ interface NotificationError {
 }
 const notificationErrors = ref<Array<NotificationError>>([]);
 
-const getNotifications = ()=>{
-    isLoading.value = true;
-    axios.get('/email/notifications')
-    .then((response: AxiosResponse) => {
+const getNotifications = async () => {
+    try {
+        isLoading.value = true;
+        const response = await getEmailNotifications();
         notifications.value = response.data.data;
         notification.value = notifications.value.admin_email_notifications[0];
-    }).catch((error: AxiosError) => {
+    }catch (error) {
         toast.error("Notification fetch failed");
-    }).finally(() => {
+    }finally {
         isLoading.value = false;
-    });
+    }
+
 };
 onMounted(() => {
     getNotifications();
@@ -135,10 +137,10 @@ const addNotification = ()=>{
     }
 
 };
-const saveNotification = ()=>{
-    notificationErrors.value = [];
-    axios.post('/email/notifications', notification.value)
-    .then((response: AxiosResponse) => {
+const saveNotification = async ()=>{
+    try{
+        notificationErrors.value = [];
+        const response = await saveEmailNotifications(notification.value);
         notification.value = response.data.data;
         if (notificationType.value === "admin") {
             notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1,notification.value);
@@ -146,24 +148,24 @@ const saveNotification = ()=>{
             notifications.value.customer_email_notifications.splice(currentEmailIndex.value,1,notification.value);
         }
         toast.success("Notification saved successfully");
-    }).catch((error: AxiosError) => {
+    }catch (error) {
         notificationErrors.value = error.response.data.errors;
         toast.error("Notification save failed");
-    });
+    }
 };
 
-const sendTestEmail = ()=>{
-    axios.post(`/email/notifications/${notification.value.id}/send-test-email`)
-    .then((response: AxiosResponse) => {
+const sendTestEmail = async () => {
+    try {
+        await testEmailSend(notification.value.id);
         toast.success("Test email sent successfully");
-    }).catch((error: AxiosError) => {
+    }catch (error) {
         toast.error("Test email send failed");
-    });
+    }
 };
 
-const deleteEmail = ()=>{
-    axios.delete(`/email/notifications/${notification.value.id}`)
-    .then((response: AxiosResponse) => {
+const deleteEmail = async () => {
+    try {
+        await deleteEmailData(notification.value.id);
         if (notificationType.value === "admin") {
             notifications.value.admin_email_notifications.splice(currentEmailIndex.value,1);
             notification.value = notifications.value.admin_email_notifications[0];
@@ -172,9 +174,10 @@ const deleteEmail = ()=>{
             notification.value = notifications.value.customer_email_notifications[0];
         }
         toast.success("Notification deleted successfully");
-    }).catch((error: AxiosError) => {
+
+    }catch (error) {
         toast.error("Notification delete failed");
-    });
+    }
 };
 </script>
 <template>
@@ -291,7 +294,7 @@ const deleteEmail = ()=>{
                     <span
                         class="text-xs text-base-500"
                         v-if="copied"
-                        >Copied</span
+                    >Copied</span
                     >
                     <select
                         class="inline-block py-1.5 mb-2 text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
@@ -427,7 +430,7 @@ const deleteEmail = ()=>{
                         <span
                             class="text-xs"
                             v-if="copiedForBody"
-                            >Copied</span
+                        >Copied</span
                         >
                         <select
                             class="inline-block py-1.5  rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"

@@ -7,19 +7,17 @@ import { useTripStore } from "@/store/useTripStore";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
 import { onMounted, ref, reactive } from "vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import Modal from "@/components/Modal.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {useRouter} from "vue-router";
+import { deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
+import { updateImageInfo } from "@/services/gallery";
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -69,63 +67,51 @@ const saveChangedData = () => {
     createMapSetting(false);
 }
 
-const createMapSetting = (showToast = true): void => {
-    //if (['', null, undefined].includes(tripSlug)) return toast.error('Please save trip first before saving map');
+const createMapSetting = async (showToast = true): void => {
+    try{
+        const form = new FormData();
+        form.append("_method", "PUT");
+        form.append("title", map.value.title);
+        form.append("iframe", map.value.iframe ?? "");
+        form.append("map_type", map.value.map_type);
+        form.append("gallery_id", map.value.selectedImage?.id ?? "");
 
-    const form = new FormData();
-    form.append("_method", "PUT");
-    form.append("title", map.value.title);
-    form.append("iframe", map.value.iframe ?? "");
-    form.append("map_type", map.value.map_type);
-    form.append("gallery_id", map.value.selectedImage?.id ?? "");
-
-    if (
-        map.value.originalImageId &&
-        map.value.originalImageId != map.value.selectedImage?.id
-    ) {
-        form.append("previous_image_id", map.value.originalImageId ?? "");
+        if (
+            map.value.originalImageId &&
+            map.value.originalImageId != map.value.selectedImage?.id
+        ) {
+            form.append("previous_image_id", map.value.originalImageId ?? "");
+        }
+        const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
+        if(showToast){
+            emits("saved", "TripFaqSetting");
+            toast.success("Saved successfully");
+        }
+    }catch (error) {
+        validationError.value = error.response.data.errors;
     }
-
-    axios({
-        method: "POST",
-        url: `/trip/${tripSlug}/update-trip-map`,
-        data: form,
-        headers: { "Content-Type": "multipart/form-data" },
-    })
-        .then((response: AxiosResponse) => {
-            if(showToast){
-                emits("saved", "TripFaqSetting");
-                toast.success("Saved successfully");
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationError.value = error.response.data.errors;
-        });
 };
 
-const fetchTripMap = (): void => {
-    axios
-        .get(`/trip/${tripSlug}/get-trip-map`)
-        .then((response: AxiosResponse) => {
-            const res = response.data.data.map;
-            if (res !== null) {
-                map.value = response.data.data.map;
+const fetchTripMap = async (): void => {
+    try{
+        const response = await getTripMap(tripSlug);
+        const res = response.data.data.map;
+        if (res !== null) {
+            map.value = response.data.data.map;
 
-                if (response.data.data.map.image_id) {
-                    const imageId = response.data.data.map.image_id;
+            if (response.data.data.map.image_id) {
+                const imageId = response.data.data.map.image_id;
 
-                    map.value.selectedImage = {
-                        id: imageId,
-                        path: response.data.data.map.image,
-                    };
-                    map.value.originalImageId = imageId;
-                }
+                map.value.selectedImage = {
+                    id: imageId,
+                    path: response.data.data.map.image,
+                };
+                map.value.originalImageId = imageId;
             }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-        });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
 
 /**
@@ -158,21 +144,18 @@ const uploadInGalleryMap = (): void => {
         });
 };
 
-const removeImageFromGallery = (id) => {
+const removeImageFromGallery = async (id) => {
     if (map.value.originalImageId && map.value.originalImageId == id) {
-        axios
-            .post(`/trip/${tripSlug}/delete-map-image`, {
+        try{
+            const response = await deleteTripMap(tripSlug, {
                 image_id: id,
                 map_id: map.value.id,
-            })
-            .then((response: AxiosResponse) => {
-                removeSelectedImage();
-                toast.success("Image deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
             });
+            removeSelectedImage();
+            toast.success("Image deleted successfully");
+        }catch (error) {
+            toast.error("Unable to delete image");
+        }
     }
     removeSelectedImage();
     validationError.value.image = [];
@@ -250,21 +233,15 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toggleImageModal();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInformation = async (): void => {
+    try{
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toggleImageModal();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 function handleTabChange(event) {
@@ -649,7 +626,7 @@ const dropImagesGallery = ($event)=>{
                                     </div>
                                 </div>
                                 <div class="my-6 border-base-30 border-b"></div>
-                                <form @submit.prevent="updateImageInfo">
+                                <form @submit.prevent="updateImageInformation">
                                     <div class="">
                                         <div class="space-y-4">
                                             <div class="">

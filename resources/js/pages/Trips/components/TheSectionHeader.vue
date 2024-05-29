@@ -19,6 +19,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import { saveDraftTrip, savePublishTrip } from "@/services/trip";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -44,30 +45,26 @@ const props = defineProps({
     },
 });
 
-function savedAsPublished(): void {
-    axios
-        .post(`/trip/${useTrip.getOldSlug}/publish`)
-        .then((response: AxiosResponse) => {
-            useTrip.generalTrip.is_active = 1;
-            toast.success("Tour published successfully");
-            emits("saveChangedData");
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+async function savedAsPublished () {
+    try {
+        const response = await savePublishTrip(useTrip.getOldSlug);
+        useTrip.generalTrip.is_active = "1";
+        toast.success("Tour published successfully");
+        emits("saveChangedData");
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
 }
 
-function savedAsDraft(): void {
-    axios
-        .post(`/trip/${useTrip.getOldSlug}/draft`)
-        .then((response: AxiosResponse) => {
-            useTrip.generalTrip.is_active = 0;
-            toast.success("Tour saved as draft");
-            emits("saveChangedData", true);
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+async function savedAsDraft() {
+    try {
+        const response = await saveDraftTrip(useTrip.getOldSlug);
+        useTrip.generalTrip.is_active = "0";
+        toast.success("Tour saved as draft");
+        emits("saveChangedData", true);
+    }catch(error){
+        toast.error(error.response.data.message);
+    }
 }
 
 function toggleSeoModal() {

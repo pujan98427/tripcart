@@ -3,11 +3,11 @@ import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useTripStore } from "@/store/useTripStore";
-import axios from "axios";
 import { computed, ref, defineAsyncComponent } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
 import GoBackButton from "./nav/GoBackButton.vue";
+import { deleteTrip } from "@/services/trip";
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
@@ -68,7 +68,7 @@ function showNextComponent(menu: string) {
     }, 10000);
 }
 
-onBeforeRouteLeave((to, from, next) => {
+onBeforeRouteLeave(async (to, from, next) => {
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -81,7 +81,7 @@ onBeforeRouteLeave((to, from, next) => {
                 "The tour has not been saved. Are you sure you want to discard it?",
             );
             if (commandDelete) {
-                axios.delete(`/trips/${useTrip.getOldSlug}`);
+                await deleteTrip(useTrip.getOldSlug);
                 next();
                 useTrip.$reset();
             } else {

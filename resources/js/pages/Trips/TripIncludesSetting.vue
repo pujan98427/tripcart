@@ -2,16 +2,14 @@
 import Input from '@/components/Input.vue';
 import Button from '@/components/Button.vue';
 import { storeToRefs } from 'pinia';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
 import { useTripStore } from '@/store/useTripStore';
 import ValidationError from '@/components/ValidationError.vue';
 import { createToaster } from '@/toast';
 import { onMounted, ref } from 'vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useRouter } from 'vue-router';
 import Editor from '@/components/ListEditor.vue';
 import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
+import { createTripIncludesExcludes, getTripIncludesExcludes } from "@/services/trip";
 
 const toast = createToaster();
 const router = useRouter();
@@ -42,44 +40,34 @@ const saveChangedData = () => {
     createIncludeExcludes(false);
 }
 
-const createIncludeExcludes = (showToast = true): void => {
-    /*if (!tripStore.isTripSaved) {
-      toast.warning('Please save the tour first');
-      return;
-  }*/
-
-    axios
-        .post(`/trip/${tripSlug}/includes-excludes`, {
+const createIncludeExcludes = async (showToast = true): void => {
+    try{
+        const response = await createTripIncludesExcludes(tripSlug,{
             includes_title: includesExcludes.value.includes_title,
             includes_list: includesExcludes.value.includes_list,
             excludes_title: includesExcludes.value.excludes_title,
             excludes_list: includesExcludes.value.excludes_list,
-        })
-        .then((response: AxiosResponse) => {
-            if(showToast){
-                emits('saved', 'PriceSetting');
-                toast.success('Saved successfully');
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationError.value = error.response.data.errors;
         });
+        if(showToast){
+            emits('saved', 'PriceSetting');
+            toast.success('Saved successfully');
+        }
+    }catch (error) {
+        validationError.value = error.response.data.errors;
+    }
 };
 
-const getIncludesExcludes = (): void => {
-    axios
-        .get(`/trip/${tripSlug}/get-trip-include-exclude`)
-        .then((response: AxiosResponse) => {
-            showdescription.value = true;
-            const res = response.data.data.includes_excludes;
-            if (res !== null) {
-                includesExcludes.value = res;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-        });
+const getIncludesExcludes = async (): void => {
+    try{
+        const response = await getTripIncludesExcludes(tripSlug);
+        showdescription.value = true;
+        const res = response.data.data.includes_excludes;
+        if (res !== null) {
+            includesExcludes.value = res;
+        }
+    }catch (error) {
+
+    }
 };
 
 onMounted(() => {

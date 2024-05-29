@@ -8,6 +8,6 @@ export async function getGalleryImages(filter)
 export async function deleteGalleryImages(formData) {
     return await Api().post("/gallery/delete-selected-images", formData);
 }
-export async function updateImageInfo(imageId: number, formData: Image) {
+export async function updateImageInfo(imageId: any, formData: Image) {
     return await Api().put(`/gallery/update-image-info/${imageId}`, formData);
 }

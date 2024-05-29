@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
@@ -18,6 +17,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
+import { getSeoData, updateSeoData } from "@/services/seo";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -84,32 +84,29 @@ const validationErrors = ref<validationErrorInterface>({
     is_faq_schema_enabled: [],
 });
 
-const fetchSeo = (): void => {
-    isSeoDataFetched.value = false;
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-            isSeoDataFetched.value = true;
-        })
-        .catch((error) => {})
-        .finally(() => {
-            loading.value = false;
-        });
+const fetchSeo = async (): void => {
+    try{
+        isSeoDataFetched.value = false;
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+        isSeoDataFetched.value = true;
+    }catch (error) {
+        console.log(error.message);
+    }finally {
+        loading.value = false;
+    }
 };
 
 onMounted(fetchSeo);
 
-const updateSeo = (): void => {
-    axios
-        .put("/seo", seoData.value)
-        .then((response: AxiosResponse) => {
-            toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            validationErrors.value = error.response.data.errors;
-            toast.error("Error while updating SEO");
-        });
+const updateSeo = async (): void => {
+    try{
+        const response = await updateSeoData(seoData.value);
+        toast.success("Updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+        toast.error("Error while updating SEO");
+    }
 };
 
 const generateSlug = (name) => {

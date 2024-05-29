@@ -5,6 +5,11 @@ export async function getSeoData()
     return await Api().get("/get-seo");
 }
 
+export async function updateSeoData(formData)
+{
+    return await Api().put("/seo", formData);
+}
+
 export async function getSeoSetting(pageId, pageType)
 {
     return await Api().get(`/page-seo-settings/${pageId}/${pageType}`);

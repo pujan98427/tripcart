@@ -1,16 +1,6 @@
 <script lang="ts" setup>
-import { reactive, computed, watch } from "vue";
-import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
-import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import { onMounted, ref } from "vue";
-
-import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
-import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
-import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-import EmailSvg from "@/svgs/EmailSvg.vue";
-import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import { reactive } from "vue";
 import { getNavigation, getNavigationList } from "@/services/editor";
-import EditorSelection from "../../Selection/EditorSelection.vue";
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
@@ -37,12 +27,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
 });
-// const navigations = ref({});
-// const navigationLists = ref({});
-// onMounted(() => {
-//     // getNavigationLists();
-//     // getNavigations();
-// });
 
 const getNavigations = async () => {
     try{
@@ -77,8 +61,8 @@ const getNavigationLists = async () => {
                     <Contact />
                     <div class="flex items-center gap-8">
                        <SocialIcon />
-                       <HeaderButton /> 
-                      
+                       <HeaderButton />
+
                     </div>
                 </div>
             </div>
@@ -92,7 +76,7 @@ const getNavigationLists = async () => {
                    <SiteTitle />
                 </div>
                 <Navigation />
-               
+
             </nav>
         </div>
     </header>
