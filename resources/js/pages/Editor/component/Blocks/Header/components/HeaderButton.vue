@@ -13,8 +13,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
     <a
+    v-if="props.button_link"
         class="header_button inline-block group w-full text-[rgb(var(--headerButtonTextColor))] font-medium transition-all  py-3.5 px-6"
-        :href="button_link"
+        :href="props.button_link"
     >
         {{ props.button_text??'Departure Calendar'}}
         <span

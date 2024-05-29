@@ -41,9 +41,11 @@ watch( props, () => {
                 <Bars3IconSvgVue />
             </button>
         </div>
+        
+        
         <div class="hidden lg:flex lg:items-center lg:gap-x-8">
             <div class="lg:flex lg:gap-x-8">
-                <ul class="lg:flex lg:gap-x-8 desktop-menu">
+                <ul class="lg:flex lg:gap-x-8  desktop-menu">
                     <li
                         v-for="(navigation, index) in navigations"
                         :key="index"
@@ -59,16 +61,16 @@ watch( props, () => {
                                 navigation.links && navigation.links.length < 1
                             "
                             :href="navigation.link"
-                            class="group-hover:text-primary-100 hover:text-primary-100"
+                            class="text-[rgb(var(--header-nav-text-color))] group-hover:text-primary-100 hover:text-primary-100 text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))]"
                             >{{ navigation.label }}</a
                         >
                         <span
                             v-else
-                            class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
+                            class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] hover:text-primary-100 cursor-pointer text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))]"
                         >
                             {{ navigation.label }}
                             <span
-                                class="inline-block rotate-180 text-[rgb(var( --header-nav-text-color))] group-hover:text-primary-100"
+                                class="inline-block rotate-180 text-[rgb(var( --header-nav-text-color))]  group-hover:text-primary-100"
                             >
                                 <ChevronDownSvgVue />
                             </span>
@@ -101,7 +103,7 @@ watch( props, () => {
                                     >
                                         {{ secondLevel.label }}
                                         <span
-                                            class="inline-block rotate-90 text-[rgb(var( --header-nav-text-color))]"
+                                            class="inline-block rotate-90 "
                                         >
                                             <ChevronDownSvgVue />
                                         </span>
