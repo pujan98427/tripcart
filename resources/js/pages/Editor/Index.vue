@@ -91,7 +91,7 @@ onMounted(() => {
 
 const globalSettings = ref<globalSetting>({
     color_setting: {brand: {title: "", color: "", showColorPicker: false}, heading: {title: "", color: "", showColorPicker: false}, body_text: {title: "", color: "", showColorPicker: false}},
-    buttonSetting: [],
+    button_setting: [],
     typographySetting: [],
     scrollToTopSetting: [],
 });
@@ -174,7 +174,90 @@ interface Styles {
             showColorPicker: boolean,
         }
     },
-// typography, button, scroll to settings to be added later
+    buttonSetting: {
+        font_size: {
+            type: string,
+            value: number,
+            unit: string,
+        },
+        button_type_settings: {
+            normal: {
+                title: {
+                    type: string,
+                    text: string
+                },
+                isActive: {
+                    type: string,
+                    value: booelan,
+                },
+                text_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                bg_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                border_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                border_radius: {
+                    type: string,
+                    unit: string,
+                    title: string,
+                    top: string,
+                    right: string,
+                    bottom: string,
+                    left: string,
+                }
+            },
+            hover: {
+                title: {
+                    type: string,
+                    text: string
+                },
+                isActive: {
+                    type: string,
+                    value: boolean,
+                },
+                text_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                bg_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                border_color: {
+                    type: string,
+                    title: string,
+                    color: string,
+                    showColorPicker: boolean,
+                },
+                border_radius: {
+                    type: string,
+                    unit: string,
+                    title: string,
+                    top: string,
+                    right: string,
+                    bottom: string,
+                    left: string,
+                }
+            }
+        }
+    },
+// typography, scroll to settings to be added later
 }
 
 const styles = reactive<Styles>({
@@ -195,6 +278,89 @@ const styles = reactive<Styles>({
             showColorPicker: false,
         }
     },
+    buttonSetting: {
+        font_size: {
+            type: globalSettings?.value?.button_setting?.font_size?.type ?? "range",
+            value: globalSettings?.value?.button_setting?.font_size?.value ?? 24,
+            unit: globalSettings?.value?.button_setting?.font_size?.unit ?? "px",
+        },
+        button_type_settings: {
+            normal: {
+                title: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.title?.type ?? "normal",
+                    text: globalSettings?.value?.button_setting?.button_type_settings?.normal?.title?.text ?? "Normal"
+                },
+                isActive: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.isActive?.type ?? "boolean",
+                    value: globalSettings?.value?.button_setting?.button_type_settings?.normal?.isActive?.value ?? true,
+                },
+                text_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.title ?? "Text Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color ?? "#fff",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.showColorPicker ?? false,
+                },
+                bg_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.title ?? "Background Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color ?? "#2A85FF",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.showColorPicker ?? false,
+                },
+                border_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.title ?? "Border Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color ?? "#2A85FF",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.showColorPicker ?? false,
+                },
+                border_radius: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.type ?? "input_radius",
+                    unit: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.title ?? "Border Radius",
+                    top: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.top ?? 8,
+                    right: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.right ?? 8,
+                    bottom: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.bottom ?? 8,
+                    left: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.left ?? 8,
+                }
+            },
+            hover: {
+                title: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.title?.type ?? "hover",
+                    text: globalSettings?.value?.button_setting?.button_type_settings?.hover?.title?.text ?? "Hover"
+                },
+                isActive: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.isActive?.type ??"boolean",
+                    value: globalSettings?.value?.button_setting?.button_type_settings?.hover?.isActive?.value ?? true,
+                },
+                text_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.title ?? "Text Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color ?? "#2A85FF",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.showColorPicker ?? false,
+                },
+                bg_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.title ?? "Background Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color ?? "#fff",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.showColorPicker ?? false,
+                },
+                border_color: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.type ?? "color_picker",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.title ?? "Border Color",
+                    color: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color ?? "#fff",
+                    showColorPicker: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.showColorPicker ?? false,
+                },
+                border_radius: {
+                    type: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.type ?? "input_radius",
+                    unit: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px",
+                    title: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.title ?? "Border Radius",
+                    top: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.top ?? "8",
+                    right: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.right ?? "8",
+                    bottom: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.bottom ?? "8",
+                    left: globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.left ?? "8",
+                }
+            }
+        }
+    },
 });
 
 watch(globalSettings, (newData) => {
@@ -202,6 +368,20 @@ watch(globalSettings, (newData) => {
         styles.colorSettings.brand.color = globalSettings?.value?.color_setting?.brand?.color ?? "#2A85FF";
         styles.colorSettings.heading.color = globalSettings?.value?.color_setting?.heading?.color ?? "#000000";
         styles.colorSettings.body_text.color = globalSettings?.value?.color_setting?.body_text?.color ?? "#000000";
+        styles.buttonSetting.button_type_settings.normal.text_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.text_color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.normal.bg_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.bg_color ?? "#fff";
+        styles.buttonSetting.button_type_settings.normal.border_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.normal.border_radius.top = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.top ?? "8" ;
+        styles.buttonSetting.button_type_settings.normal.border_radius.right = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.right ?? "8";
+        styles.buttonSetting.button_type_settings.normal.border_radius.bottom = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.bottom ?? "8";
+        styles.buttonSetting.button_type_settings.normal.border_radius.left = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.left ?? "8";
+        styles.buttonSetting.button_type_settings.hover.text_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.text_color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.hover.bg_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.bg_color ?? "#fff";
+        styles.buttonSetting.button_type_settings.hover.border_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.hover.border_radius.top = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.top ?? "8";
+        styles.buttonSetting.button_type_settings.hover.border_radius.right = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.right ?? "8";
+        styles.buttonSetting.button_type_settings.hover.border_radius.bottom = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.bottom ?? "8";
+        styles.buttonSetting.button_type_settings.hover.border_radius.left = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.left ?? "8";
     }
 });
 
@@ -213,6 +393,20 @@ watch(globalSettings, (newData) => {
             --brandColor:{{ styles.colorSettings.brand.color }};
             --headingColor:{{ styles.colorSettings.heading.color }};
             --bodyTextColor:{{ styles.colorSettings.body_text.color }};
+            --normalButtonTextColor: {{styles.buttonSetting.button_type_settings.normal.text_color}};
+            --normalButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.normal.bg_color}};
+            --normalButtonBorderColor:{{styles.buttonSetting.button_type_settings.normal.border_color}};
+            --normalButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.normal.border_radius.top}};
+            --normalButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.normal.border_radius.right}};
+            --normalButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.normal.border_radius.bottom}};
+            --normalButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.normal.border_radius.left}};
+            --hoverButtonTextColor: {{styles.buttonSetting.button_type_settings.hover.text_color}};
+            --hoverButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.hover.bg_color}};
+            --hoverButtonBorderColor:{{styles.buttonSetting.button_type_settings.hover.border_color}};
+            --hoverButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.hover.border_radius.top}};
+            --hoverButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.hover.border_radius.right}};
+            --hoverButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.hover.border_radius.bottom}};
+            --hoverButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.hover.border_radius.left}};
         }
 
     </component>
