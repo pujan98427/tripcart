@@ -46,11 +46,10 @@ Posts
         <div
             class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
             @if ($post->author)
-
             <span>
                 Written by: <a
                     class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                    href="{{ route(" author.index", ["account"=> $domain, "username" => $post->author->username ??
+                    href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
                     $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '.
                     $post->author->last_name) }}</a>
             </span>
@@ -113,42 +112,52 @@ Posts
         </div>
     </div>
     {{-- author --}}
+    @if($post->author)
     <div class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-12 flex flex-col md:flex-row gap-4 md:gap-8 w-full">
         <figure >
-            <img class="rounded-full  border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]" src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380" alt="">
+            @if($post->author->bio)
+                <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]" src="{{ $post->author->bio }}" alt="">
+            @else
+                <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]" src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380" alt="">
+            @endif
         </figure>
         <div class="flex-1 text-center md:text-left">
-            <h3 class="text-3xl">Emily Summers</h3>
-            <p class="mt-2 text-lg">Emily Summers is a passionate travel enthusiast and freelance writer based in Vancouver, Canada. With a deep love for exploring new cultures and uncovering hidden gems around the world, Emily is always on the lookout for her next adventure.</p>
+            <h3 class="text-3xl"> {{ $post->author->username ?? $post->author->firstname }}</h3>
+            <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
             <div
             class="flex items-center justify-center md:justify-start gap-2 mt-6"
         >
             <a
-                href=""
+                target="_blank"
+                href="{{ $post->author->facebook_link }}"
                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
             >
                 <x-svgs.FacebookSvg />
             </a>
             <a
-                href=""
+                target="_blank"
+                href="{{ $post->author->twitter_link }}"
                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
             >
                 <x-svgs.TwitterSvg />
             </a>
             <a
-                href=""
+                target="_blank"
+                href="{{ $post->author->linkedin_link }}"
                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
             >
                 <x-svgs.LinkedInSvg />
             </a>
             <a
-                href=""
+                target="_blank"
+                href="{{ $post->author->youtube_link }}"
                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
             >
                 <x-svgs.YoutubeSvg />
             </a>
             <a
-                href=""
+                target="_blank"
+                href="{{ $post->author->instagram_link }}"
                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
             >
                 <x-svgs.InstagramSvg />
@@ -156,11 +165,12 @@ Posts
         </div>
         </div>
     </div>
-
+    @endif
 
 </div>
 <div class="container-1320 mx-auto mt-10 md:mt-24">
         {{-- related posts --}}
+    <h2 class="text-center text-6xl mb-10 md:mb-16">Related Posts</h2>
         <div
         class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] "
     >
@@ -204,9 +214,9 @@ Posts
                         The Ultimate Guide to Travel Engine: Empowering Your Wanderlust
                         </a>
                     </h2>
-                  
+
                     <a
-                       
+
                         class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                     >
                         Read more
