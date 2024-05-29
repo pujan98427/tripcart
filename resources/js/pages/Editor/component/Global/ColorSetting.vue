@@ -1,10 +1,9 @@
 <script lang="ts" setup>
-import { ref, reactive, onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import { fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting/index.ts";
 import ButtonOutline from "@/components/ButtonOutline.vue";
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { createToaster } from '@/toast';
+import { createToaster } from "@/toast";
 
 const toast = createToaster();
 const currentIndex = ref<string>("");
@@ -30,7 +29,7 @@ const defaultColors = [
 
 onMounted(() => {
     getSetting();
-})
+});
 const colorSettings = ref({
     brand: {
         title: "Brand Color",
@@ -51,7 +50,7 @@ const colorSettings = ref({
 
 const changeColor = (colorVal) => {
     colorSettings.value[currentIndex.value].color = colorVal.hex;
-}
+};
 function openSucker(isOpen) {
     console.log(isOpen);
 }
@@ -61,7 +60,7 @@ const showColorPicker = (index) => {
     if(colorSettings.value[index].showColorPicker){
         currentIndex.value = index;
     }
-}
+};
 async function getSetting(){
     try{
         const response = await fetchGlobalSettings();
@@ -83,7 +82,7 @@ async function saveSetting(){
 </script>
 <template>
     <div>
-        <div class="flex justify-between p-4 items-center" v-for="(setting, index) in colorSettings">
+        <div v-for="(setting, index) in colorSettings" class="flex justify-between p-4 items-center">
             <label
                     for="brand_color"
                     class="rounded cursor-pointer"
@@ -95,16 +94,16 @@ async function saveSetting(){
                     @click="showColorPicker(index)"
                 >
                 </span>
-                <div class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute " v-if="setting.showColorPicker">
+                <div v-if="setting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute ">
                     <ColorPicker
                         :color="setting.color"
                         :colors-default="defaultColors"
                         :sucker-area="[]"
                         :sucker-canvas="null"
-                        @openSucker="openSucker"
                         :sucker-hide="!setting.showColorPicker"
                         theme="light"
-                        @changeColor="
+                        @open-sucker="openSucker"
+                        @change-color="
                             changeColor
                         "
                     />
