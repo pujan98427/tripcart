@@ -22,15 +22,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
-const getNavigations = async () => {
-    try{
-        const response = await getNavigationList();
-        navigations.value = response.data;
-    }catch (error) {
-        console.log("Unable to fetch items please save your seo first.");
-    }
-};
-
 //function to convert hex color code to rgb
 const hexToRgb = (hex: string) => {
     if (!hex) {
