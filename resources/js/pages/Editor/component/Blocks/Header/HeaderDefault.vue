@@ -1,19 +1,5 @@
 <script lang="ts" setup>
 import { reactive, computed, watch } from "vue";
-<<<<<<< HEAD
-=======
-import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
-import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import { onMounted, ref } from "vue";
-
-import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
-import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
-import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-import EmailSvg from "@/svgs/EmailSvg.vue";
-import PhoneSvg from "@/svgs/PhoneSvg.vue";
-import { getNavigation, getNavigationList } from "@/services/editor";
-import EditorSelection from "../../Selection/EditorSelection.vue";
->>>>>>> dca2bd613e154d11c51cc9fe6c66457ba918054a
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
@@ -45,7 +31,6 @@ const getNavigations = async () => {
     }
 };
 
-<<<<<<< HEAD
 //function to convert hex color code to rgb
 const hexToRgb = (hex: string) => {
     if (!hex) {
@@ -112,16 +97,6 @@ watch( props, () => {
         styles.buttonBackgroundColor= props.style_settings && props.style_settings[10] && props.style_settings[10].value?hexToRgb(props.style_settings[10].value):hexToRgb(styles.buttonBackgroundColor);
         styles.buttonTextColor= props.style_settings && props.style_settings[11] && props.style_settings[11].value?hexToRgb(props.style_settings[11].value):hexToRgb(styles.buttonTextColor);
     });
-=======
-const getNavigationLists = async () => {
-    try{
-        const response = await getNavigation();
-        navigations.value = response.data;
-    }catch (error) {
-        console.log("Unable to fetch items please save your seo first.");
-    }
-};
->>>>>>> dca2bd613e154d11c51cc9fe6c66457ba918054a
 </script>
 <template>
     <component :is="'style'">
