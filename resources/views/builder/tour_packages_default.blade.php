@@ -35,7 +35,7 @@
                     <div class="bg-[rgba(var(--white-color),1)] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                         <figure class="relative">
                             @if ($trip->defaultImage)
-                            <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}" class="block ">
+                            <a href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}" class="block ">
                                 <img
 
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
@@ -74,7 +74,7 @@
                                     :key="'destinations-' . $trip->destinations" />
                             </div>
                             <h3 class="text-xl mt-2">
-                                <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
+                                <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
                             </h3>
                             <div class="border-t border-[rgba(var(--base-color-20),1)] my-4"></div>
                             <div class="">
