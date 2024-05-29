@@ -51,61 +51,89 @@
         }
     </style>
 @endpush
-
+@section('meta')
+<link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
+@endsection
 <div>
     <div class="bg-base-90 ">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 <div class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3">
-                    <div class="inline-flex items-center gap-2 text-sm text-[rgb(var(--white-color))]">
-                        <span class="inline-block align-middle">
-                            <x-svgs.EmailSvg />
-                            
-                        </span>
-                        <p>email@domain.com</p>
-                    </div>
-                    
-                    <div class="inline-flex items-center gap-2 text-sm  text-[rgb(var(--white-color))]">
-                        <span class="inline-block align-middle"><x-svgs.PhoneSvg />
-                        </span>
-                        <p>(+12) 123 456 7890</p>
-                    </div>
+                    @if ($contact_email)
+                        <div class="inline-flex items-center gap-2 text-sm text-[rgb(var(--white-color))]">
+                            <span class="inline-block align-middle">
+                                <x-svgs.EmailSvg />
+                            </span>
+                            <p>{{ $contact_email }}</p>
+                        </div>
+                    @endif
+                    @if ($contact_phone)
+                        <div class="inline-flex items-center gap-2 text-sm  text-[rgb(var(--white-color))]">
+                            <span class="inline-block align-middle"><x-svgs.PhoneSvg />
+                            </span>
+                            <p>{{ $contact_phone }}</p>
+                        </div>
+                    @endif
                 </div>
                 <div class="flex items-center gap-8">
                     <div class="flex items-center gap-8 text-lg">
-                        <a href=" "
-                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
-                            <x-svgs.FacebookSvg />
-                        </a>
-                        <a href=""
-                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
-                            <x-svgs.TwitterSvg />
-                        </a>
-                      
-                        <a href=""
-                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                            <x-svgs.InstagramSvg />
-                        </a>
-    
+                        @foreach ($social_icons as $social_icon)
+                            @if ($social_icon == 'facebook')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
+                                    <x-svgs.FacebookSvg />
+                                </a>
+                            @elseif ($social_icon == 'twitter')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
+                                    <x-svgs.TwitterSvg />
+                                </a>
+                            @elseif ($social_icon == 'instagram')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.InstagramSvg />
+                                </a>
+                            @elseif ($social_icon == 'linkedin')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.LinkedInSvg />
+                                </a>
+                            @elseif ($social_icon == 'youtube')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.YoutubeSvg />
+                                </a>
+                            @elseif ($social_icon == 'tripadvisor')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.TripadvisorSvg />
+                                </a>
+                            @elseif ($social_icon == 'trustpilot')
+                                <a href="{{ $social_icon_urls->$social_icon->value }}"
+                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
+                                    <x-svgs.TrustpilotSvg />
+                                </a>
+                            @endif
+                        @endforeach
                     </div>
-                    <a href="" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
-                        Departure Calendar  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                                
-                        </span>
-                    </a>
+                    @if ($button_label)
+                        <a href="{{ $button_url }}" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
+                            {{ $button_label }}  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
+                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                            </span>
+                        </a>
+                    @endif
                 </div>
 
             </div>
         </div>
-        
     </div>
     <header class="container-1320 mx-auto">
         <nav class="flex items-center justify-between  py-4 " aria-label="Global">
             <div class="flex lg:flex-1">
-                <livewire:site-branding main />
+                <livewire:site-branding :site_logo="$siteLogo" />
             </div>
             <div class="flex lg:hidden">
                 <button type="button"
@@ -164,13 +192,6 @@
                         @endforeach
                     </ul>
 
-                </div>
-                <div class=" ">
-                    <a href="#"
-                        class="group inline-flex items-center gap-2 text-[rgb(var(--white-color))] rounded-full bg-gradient-custom  font-medium transition-all     px-5 py-3">
-                        Customized Tours
-                        <x-svgs.ArrowLongRightSvg />
-                    </a>
                 </div>
             </div>
         </nav>
@@ -240,13 +261,6 @@
                                     @endforeach
                                 </ul>
                             </div>
-                            <div class="py-6">
-                                <a href="#"
-                                    class="group  inline-flex items-center gap-2 text-[rgb(var(--white-color))] rounded-full bg-gradient-custom    font-medium transition-all     px-5 py-3">
-                                    Customized Tours
-                                    <x-svgs.ArrowLongRightSvg />
-                                </a>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -255,22 +269,3 @@
 
     </header>
 </div>
-
-@push('scripts')
-    <script>
-        // document.addEventListener('handleNavigation', function() {
-        //     setTimeout(() => {
-        //         function isDescendant(parent, child) {
-        //             let node = child.parentNode;
-        //             while (node != null) {
-        //                 if (node === parent) {
-        //                     return true;
-        //                 }
-        //                 node = node.parentNode;
-        //             }
-        //             return false;
-        //         }
-        //     }, 1000);
-        // });
-    </script>
-@endpush

@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\support\Str;
 use App\Services\Navigations\StoreService as NavigationStoreService;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Navigations\FormatService as NavigationFormatService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -155,5 +156,23 @@ class AgencyNavigationController extends Controller
             ->get();
 
         return ListResource::collection($navigations);
+    }
+
+    public function getNavigationById(string $slug, Request $request)
+    {
+        if ($slug === 'default') {
+            return $this->navigation();
+        }
+        $menu = AgencyNavigation::with([
+            'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+        ])
+            ->where('slug', $slug)
+            ->where('agency_id', $request->agency_id?:auth()->user()->agency->id)
+            ->first(['title', 'id']);
+        $showService = new NavigationFormatService($menu->menus);
+
+        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+
+        return response()->json($slugs, 200);
     }
 }

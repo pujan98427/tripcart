@@ -1,48 +1,52 @@
 <script setup lang="ts">
 import { reactive } from "vue";
+import YoutubeSvgVue from "@/svgs/YoutubeSvg.vue";
+import LinkedinSvgVue from "@/svgs/LinkedinSvg.vue";
+import TripadvisorSvgVue from "@/svgs/TripadvisorSvg.vue";
+import TrustpilotSvgVue from "@/svgs/TrustpilotSvg.vue";
 import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
 import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
 import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-interface Styles {
-    siteTitleColor: String;
-    siteTaglineColor: String;
-    siteTitleFont: String;
-    siteTaglineFont: String;
+
+interface PropsInterface {
+    social_icons: Array<string>;
+    urls: Array<string>;
 }
-const styles = reactive<Styles>({
-    siteTitleColor: "#30374f",
-    siteTaglineColor: "#fff",
-    siteTitleFont: "48px",
-    siteTaglineFont: "16px",
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    social_icons: [],
+    urls: [],
 });
+const getComponent = (icon: string) => {
+    switch (icon) {
+        case "youtube":
+            return YoutubeSvgVue;
+        case "linkedin":
+            return LinkedinSvgVue;
+        case "tripadvisor":
+            return TripadvisorSvgVue;
+        case "trustpilot":
+            return TrustpilotSvgVue;
+        case "facebook":
+            return FacebookSvgVue;
+        case "x":
+            return TwitterSvgVue;
+        case "instagram":
+            return InstagramSvgVue;
+        default:
+            return null;
+    }
+};
 </script>
 <template>
-    <component :is="'style'">
-        .trip_cart_Title { --siteTitleColor:{{ styles.siteTitleColor }};
-        --siteTaglineColor: {{ styles.siteTaglineColor }}; --siteTitleFont:
-        {{ styles.siteTitleFont }}; --siteTaglineFont:
-        {{ styles.siteTaglineFont }}; }
-    </component>
 
-    <div class="flex items-center gap-8 text-lg">
+    <div class="header-icon flex items-center gap-8 text-lg" v-if="props.social_icons.length">
         <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
-            href=" "
+            class="text-[rgb(var(--socialIconColor))] hover:text-[rgb(var(--primary-color-100))] text-sm"
+            v-for="(icon,index) in props.social_icons" :key="index"
+            :href="props.urls[icon]?props.urls[icon].value:'#'"
         >
-            <FacebookSvgVue />
-        </a>
-        <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
-            href=""
-        >
-            <TwitterSvgVue />
-        </a>
-
-        <a
-            class="text-[var(--topHeaderTextColor)] hover:text-primary-100"
-            href=""
-        >
-            <InstagramSvgVue />
+           <component :is="getComponent(icon)"/>
         </a>
     </div>
 </template>
