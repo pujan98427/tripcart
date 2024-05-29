@@ -13,7 +13,6 @@ interface PropsInterface {
     layout_settings: Object;
     style_settings: Object;
 }
-
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
@@ -144,5 +143,5 @@ watch( props, () => {
     </header>
 </template>
 <style scoped>
-@import url('./HeaderSass/header.scss');
+@import url("./HeaderSass/header.scss");
 </style>

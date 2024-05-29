@@ -40,7 +40,7 @@ const getComponent = (icon: string) => {
 </script>
 <template>
 
-    <div class="flex items-center gap-8 text-lg">
+    <div class="header-icon flex items-center gap-8 text-lg">
         <a
             class="text-[var(--socialIconColor)] hover:text-primary-100 text-sm"
             v-for="(icon,index) in props.social_icons" :key="index"
