@@ -194,7 +194,7 @@ const saveItineraries = async (showToast = true): void => {
             itinerary_title: generalTrip.value.itinerary_title,
         });
 
-        await updateItineraryTitle(tripSlug, {
+        await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
         });

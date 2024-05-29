@@ -117,7 +117,7 @@ const deleteTrip = async (tripSlug) => {
 
 const cloneTrip = async (tripSlug) => {
     try{
-        const response = await cloneTripData();
+        const response = await cloneTripData(tripSlug);
         await fetchTripList();
         toast.success("Cloned Successfully !");
     }catch (error) {

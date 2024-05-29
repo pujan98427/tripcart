@@ -471,7 +471,7 @@ const createActivity = async (): void => {
     try{
         const form = new FormData();
         form.append("name", activityFormData.value.name);
-        const response = await createTripActivity(form);
+        const response = await createTripActivity(form, {headers: { "Content-Type": "multipart/form-data" }});
         newActivityModal.value = false;
         activityFormData.value = [];
         activitiesData.value.push(response.data.data);

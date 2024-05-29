@@ -68,7 +68,7 @@ const getCurrencies = async () => {
 
 const fetchSingleExtraService = async () => {
     try{
-        const response = await getExtraServiceBySlug();
+        const response = await getExtraServiceBySlug(routeSlug.value);
         extraService.value = response.data;
     }catch (error) {
         console.log(error.message);

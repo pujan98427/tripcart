@@ -1,9 +1,9 @@
 import Api from "../Api";
 
 // TRIP ACTIVITY
-export async function createTripActivity(formData)
+export async function createTripActivity(formData, config=null)
 {
-    return await Api().post("/trip/activities", formData, {headers: { "Content-Type": "multipart/form-data" }});
+    return await Api().post("/trip/activities", formData, config);
 }
 
 export async function updateTripActivity(slug, formData)
@@ -176,9 +176,9 @@ export async function getTripMap(tripSlug)
     return await Api().get(`/trip/${tripSlug}/get-trip-map`);
 }
 
-export async function updateTripMap(tripSlug, formData)
+export async function updateTripMap(tripSlug, formData, config=null)
 {
-    return await Api().post(`/trip/${tripSlug}/update-trip-map`, formData, {headers: { "Content-Type": "multipart/form-data" }});
+    return await Api().post(`/trip/${tripSlug}/update-trip-map`, formData, config);
 }
 
 export async function deleteTripMap(tripSlug, formData)

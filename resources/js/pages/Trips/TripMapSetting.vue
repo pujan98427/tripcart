@@ -82,7 +82,7 @@ const createMapSetting = async (showToast = true): void => {
         ) {
             form.append("previous_image_id", map.value.originalImageId ?? "");
         }
-        const response = await updateTripMap(tripSlug, form);
+        const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
         if(showToast){
             emits("saved", "TripFaqSetting");
             toast.success("Saved successfully");
