@@ -132,12 +132,12 @@ onUnmounted(() => {
     >
         <router-link
             :to="{ name: 'post' }"
-            class="flex items-center gap-3 text-base-100 hover:text-primary-100"
+            class="flex items-center  text-base-100 hover:text-primary-100"
         >
-            <span class="bg-[#F1F1F1] p-3 rounded-xl">
+            <span class="  ">
                 <ArrowLeftSvg />
             </span>
-            <strong class="font-semibold text-sm">Go Back</strong>
+            <h1 class="font-semibold text-xl pl-6 border-l border-base-30 ml-4 max-w-[455px] ">{{ useTrip.generalTrip.name }}</h1>
         </router-link>
 
         <div class="flex items-center justify-end gap-4">

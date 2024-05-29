@@ -90,11 +90,11 @@ function showNextComponent(menu: string) {
 }
 const seoData = ref<Array<any>>([]);
 const fetchSeo = async (): void => {
-    try{
+    try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (error) {
-        console.log(error)
+    } catch (error) {
+        console.log(error);
     }
 };
 onBeforeRouteLeave(async (to, from, next) => {
@@ -126,7 +126,12 @@ const goBack = (): void => {
 </script>
 <template>
     <Layout>
-        <Header />
+        <the-section-header
+            :page-id="generalTrip.id ? generalTrip.id : null"
+            :showPostCategory="false"
+        >
+            General
+        </the-section-header>
         <main class="">
             <div
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
@@ -150,16 +155,16 @@ const goBack = (): void => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <the-section-header
-                            :page-id="generalTrip.id ? generalTrip.id : null"
-                            :showPostCategory="false"
-                        >
-                            General
+                        :page-id="generalTrip.id ? generalTrip.id : null"
+                        :showPostCategory="false"
+                    >
+                        General
                     </the-section-header>
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"
                     >
-                    <transition name="slide-anim" >
+                        <transition name="slide-anim">
                             <component
                                 :is="customizeField"
                                 @saved="showNextComponent"

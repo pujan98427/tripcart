@@ -131,7 +131,18 @@ const updateSelectedImages = (image, socialType = null): void => {
 </script>
 <template>
     <Layout>
-        <Header />
+        <the-section-header
+                            :page-id="generalTrip.id ? generalTrip.id : null"
+                            :seoSelectedImage="seoSelectedImage"
+                            :showPostCategory="false"
+                            :trip-url="`${authStore.user.agency_domain}/${
+                                seoData.trip ?? ''
+                            }/${generalTrip.slug}/`"
+                            @toggleImageModalGeneral="toggleImageModalGeneral"
+                            @updateSelectedImages="updateSelectedImages"
+                        >
+                            General
+                    </the-section-header>
         <main class="">
             <div
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
@@ -154,18 +165,7 @@ const updateSelectedImages = (image, socialType = null): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <the-section-header
-                            :page-id="generalTrip.id ? generalTrip.id : null"
-                            :seoSelectedImage="seoSelectedImage"
-                            :showPostCategory="false"
-                            :trip-url="`${authStore.user.agency_domain}/${
-                                seoData.trip ?? ''
-                            }/${generalTrip.slug}/`"
-                            @toggleImageModalGeneral="toggleImageModalGeneral"
-                            @updateSelectedImages="updateSelectedImages"
-                        >
-                            General
-                    </the-section-header>
+                    
                     <div v-if="customizeField">
                         <transition name="slide-anim" >
                             <component
