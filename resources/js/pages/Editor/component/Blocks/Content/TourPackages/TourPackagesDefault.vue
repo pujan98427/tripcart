@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import axios from "axios";
 import { onMounted, reactive, ref, watch } from "vue";
+import { getTrip } from "@/services/editor";
 
 const showDummyData = ref(true);
 const defaultLayoutSettings = ref([
@@ -167,21 +167,19 @@ onMounted(() => {
     getTripsData();
 });
 
-const getTripsData = () => {
-    axios
-        .post("/trips/trips-page-builder", {
+const getTripsData = async () => {
+    try{
+        const response = await getTrip({
             layout_settings: props.layout_settings,
-        })
-        .then((response) => {
-            tripsData.value = response.data.trips;
-            currency.value = response.data.currency;
-            tripsData.value.forEach((trip) => {
-                trip.showMoreDestination = false;
-            });
-        })
-        .catch((error) => {
-            console.log(error);
         });
+        tripsData.value = response.data.trips;
+        currency.value = response.data.currency;
+        tripsData.value.forEach((trip) => {
+            trip.showMoreDestination = false;
+        });
+    }catch (error) {
+        console.log(error);
+    }
 };
 
 function showMoreDestinations(index) {

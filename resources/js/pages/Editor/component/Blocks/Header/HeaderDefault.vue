@@ -2,17 +2,21 @@
 import { reactive, computed, watch } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 
+import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
+import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
+import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
+import EmailSvg from "@/svgs/EmailSvg.vue";
+import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import { getNavigation, getNavigationList } from "@/services/editor";
 import EditorSelection from "../../Selection/EditorSelection.vue";
-
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
 import HeaderButton from "./components/HeaderButton.vue";
 import Navigation from "./components/Navigation.vue";
+
 
 interface PropsInterface {
     name: string;
@@ -40,7 +44,23 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 //     // getNavigations();
 // });
 
+const getNavigations = async () => {
+    try{
+        const response = await getNavigationList();
+        navigations.value = response.data;
+    }catch (error) {
+        console.log("Unable to fetch items please save your seo first.");
+    }
+};
 
+const getNavigationLists = async () => {
+    try{
+        const response = await getNavigation();
+        navigations.value = response.data;
+    }catch (error) {
+        console.log("Unable to fetch items please save your seo first.");
+    }
+};
 </script>
 <template>
     <component :is="'style'">

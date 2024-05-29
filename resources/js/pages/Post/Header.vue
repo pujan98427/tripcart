@@ -15,10 +15,10 @@ import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
+import { deleteSinglePost } from "@/services/post";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -54,18 +54,14 @@ const confirmDelete = (): void => {
     deletePost(deleteSlug.value);
 };
 
-const deletePost = (slug: string): void => {
-    axios
-        .delete(`/posts/${slug}`)
-        .then((response: AxiosResponse) => {
-            // fetchPosts();
-            router.push({ name: "post" });
-            toast.success("Deleted successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const deletePost = async (slug: string): void => {
+    try {
+        const response = await deleteSinglePost(slug);
+        toast.success("Deleted successfully");
+        await router.push({ name: "post" });
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 // end delete
 

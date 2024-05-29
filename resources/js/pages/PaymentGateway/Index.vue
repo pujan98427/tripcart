@@ -2,7 +2,6 @@
 import Header from '@/components/Header.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Layout from '@/layouts/Layout.vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { createToaster } from '@/toast';
@@ -12,6 +11,7 @@ import Input from '@/components/Input.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import SearchField from '@/components/SearchField.vue';
 import ValidationError from '@/components/ValidationError.vue';
+import { getPaymentGateways, savePaymentRequest } from "@/services/payment";
 
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
@@ -45,45 +45,40 @@ const validationErrors = ref<ValidationErrorsInterface>({
 onMounted(() => {
     fetchPaymentGateways();
 });
-const fetchPaymentGateways = (): void => {
-    axios
-        .get('/payment-gateways')
-        .then((response: AxiosResponse) => {
-            paymentGateways.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        })
-        .finally(() => {
-            loading.value = false;
-        });
+const fetchPaymentGateways = async (): void => {
+    loading.value = true;
+    try{
+        const response = await getPaymentGateways();
+        paymentGateways.value = response.data;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }finally {
+        loading.value = false;
+    }
 };
-const sendRequestPayment = (): void => {
-    axios
-        .post(`/payment-gateways/send-request`, { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            formData.value = {
-                name: null,
-                website: null,
-                message: null
-            };
-            validationErrors.value = {
-                name: [],
-                website: [],
-                message: []
-            };
-            closeModal();
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status !== 422) {
-                toast.error(error.response.data.message);
-            }
-            if (error.response?.status === 422) {
-                validationErrors.value = error.response.data.errors;
-            }
-        });
+const sendRequestPayment = async (): void => {
+    try{
+        const response = await savePaymentRequest({ ...formData.value });
+        toast.success(response.data.message);
+        formData.value = {
+            name: null,
+            website: null,
+            message: null
+        };
+        validationErrors.value = {
+            name: [],
+            website: [],
+            message: []
+        };
+        closeModal();
+    }catch (error) {
+        if (error.response?.status !== 422) {
+            toast.error(error.response.data.message);
+        }
+        if (error.response?.status === 422) {
+            validationErrors.value = error.response.data.errors;
+        }
+    }
 }
 
 const navigation = ref([

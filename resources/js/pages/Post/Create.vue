@@ -23,6 +23,8 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
+import { getParent, savePostCategory, getPost, savePost, updatePost, deletePostImage } from "@/services/post";
+import { updateImageInfo } from "@/services/gallery";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -95,42 +97,38 @@ function closePostCategoryModal() {
     newPostCategoryModal.value = false;
 }
 
-const createPostCategory = (): void => {
-    const form = new FormData();
-    form.append("title", postCategoryFormData.value.title);
-    form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
+const createPostCategory = async (): void => {
+    try{
+        const form = new FormData();
+        form.append("title", postCategoryFormData.value.title);
+        form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
 
-    Api().post("/post-categories", form)
-        .then((response: AxiosResponse) => {
-            newPostCategoryModal.value = false;
-            postCategoryFormData.value = {
-                title: "",
-                parent_id: "",
-            };
-            fetchParentData();
-            formData.value.post_category_id.push(response.data.data.id);
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            destinationValidationErrors.value = error.response.data.errors;
-        });
+        const response = await savePostCategory(form);
+        newPostCategoryModal.value = false;
+        postCategoryFormData.value = {
+            title: "",
+            parent_id: "",
+        };
+        fetchParentData();
+        formData.value.post_category_id.push(response.data.data.id);
+        toast.success("Created successfully");
+    }catch (e) {
+        destinationValidationErrors.value = error.response.data.errors;
+    }
 };
 
 
-const fetchParentData = () => {
-    Api()
-        .post("/post/get-parent-data")
-        .then((response: AxiosResponse) => {
-            postCategories.value = response.data.data.postCategories;
-            authors.value = response.data.data.authors;
-            formData.value.author_id = response.data.data.author_id;
-            fileUploadUrl.value = response.data.data.fileUploadUrl;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchParentData = async () => {
+    try{
+        const response = await getParent();
+        postCategories.value = response.data.data.postCategories;
+        authors.value = response.data.data.authors;
+        formData.value.author_id = response.data.data.author_id;
+        fileUploadUrl.value = response.data.data.fileUploadUrl;
+
+    }catch (e) {
+        toast.error(error.response.data.message);
+    }
 };
 
 function toggleSeoModal() {
@@ -256,73 +254,65 @@ watch(
 const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug);
 
 
-const fetchPost = (slug: string): void => {
+const fetchPost = async (slug: string): void => {
     loaded.value = false;
-    Api()
-        .get(`/posts/${slug}`)
-        .then((response: AxiosResponse) => {
-            formData.value = response.data.data.post;
-            loaded.value = true;
-            if (response.data.data.post.image_id) {
-                const imageId = response.data.data.post.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.post.image
-                };
-                originalImageId.value = imageId;
-            }
-        })
-        .catch((error: AxiosError) => {
-            /**
-             * @ts-expect-error
-             */
-            toast.error("Unable to fetch data");
-        });
-};
-
-const createPost = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    Api()
-        .post("/posts", { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Created successfully");
-            router.push({
-                name: "update-post",
-                params: {slug: formData.value.slug}
-            });
-            slug.value = formData.value.slug;
-            createMode.value = false;
-
-            btnText.value = "Update";
-            // router.push({ name: "post" });
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response.data.errors;
-            }
-        });
-};
-
-const updatePost = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        formData.value.previous_image_id = originalImageId.value ?? "";
+    try{
+        const response = await getPost(slug);
+        formData.value = response.data.data.post;
+        loaded.value = true;
+        if (response.data.data.post.image_id) {
+            const imageId = response.data.data.post.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.post.image
+            };
+            originalImageId.value = imageId;
+        }
+    }catch (e) {
+        toast.error("Unable to fetch data");
+    }finally {
+        loaded.value = false;
     }
-    Api()
-        .put(`/posts/${slug.value}`, { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
+};
+
+const createPost = async (): void => {
+    try{
+        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.gallery_id = selectedImage.value?.id ?? "";
+        const response = await savePost({ ...formData.value });
+        toast.success("Created successfully");
+        router.push({
+            name: "update-post",
+            params: {slug: formData.value.slug}
+        });
+        slug.value = formData.value.slug;
+        createMode.value = false;
+
+        btnText.value = "Update";
+    }catch (e) {
+        if (error.response?.status === 422) {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
-        });
+        }
+    }
+};
+
+const updatePost = async () => {
+    try{
+        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.gallery_id = selectedImage.value?.id ?? "";
+        if (
+            originalImageId.value &&
+            originalImageId.value != selectedImage.value?.id
+        ) {
+            formData.value.previous_image_id = originalImageId.value ?? "";
+        }
+
+        const response = await updatePost(slug.value, { ...formData.value });
+        toast.success("Updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const fetchSeo = (): void => {
@@ -347,24 +337,19 @@ const submitForm = (publishedVal) => {
     }
 };
 
-const removeImageFromGallery = (id): void => {
-    if (originalImageId.value && originalImageId.value == id) {
-        Api()
-            .post(`/delete-post-image`, {
-                image_id: id,
-                slug: slug.value
-            })
-            .then((response: AxiosResponse) => {
-                originalImageId.value = "";
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
-            });
+const removeImageFromGallery = async (id): void => {
+    try{
+        if (originalImageId.value && originalImageId.value == id) {
+            const response = await deletePostImage({ image_id: id, slug: slug.value });
+            originalImageId.value = "";
+            toast.success("Deleted successfully");
+        }
+        removeSelectedImage();
+        validationErrors.value.images = [];
+    }catch (e) {
+        toast.error("Unable to delete image");
     }
-    removeSelectedImage();
-    validationErrors.value.images = [];
+
 };
 
 const removeUploadedImagePostCategory = (index): void => {
@@ -467,20 +452,14 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    Api()
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInformation = async () => {
+    try {
+        const response = await updateImageInfo(imageId.value,  galleryFormData.value);
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const dropImagesGallery = ($event) => {
@@ -874,7 +853,7 @@ function closeModal2() {
                                                     ></div>
                                                     <form
                                                         @submit.prevent="
-                                                            updateImageInfo
+                                                            updateImageInformation
                                                         "
                                                     >
                                                         <div class="">
