@@ -34,15 +34,14 @@ function outsideClicked() {
 const cardId = ref<string>('travel-header-card');
 
 const logoutUser = () => {
-    axios
-        .post('/logout')
-        .then((response: AxiosResponse) => {
-            router.push({
-                name: 'login',
-            });
-            authStore.deAuthenticateUser();
-        })
-        .catch((error: AxiosError) => {
+    axios({
+        method: "post",
+        url: "/logout",
+        baseURL: '/',
+    }).then((response: AxiosResponse) => {
+        router.push({ name: 'login', });
+        authStore.deAuthenticateUser();
+    }).catch((error: AxiosError) => {
         });
 };
 </script>
@@ -67,11 +66,11 @@ const logoutUser = () => {
         </button>
         <!-- drop down -->
         <transition enter-active-class="transition ease-out duration-100"
-                enter-from-class="transform opacity-0 scale-95"
-                enter-to-class="transform opacity-100 scale-100"
-                leave-active-class="transition ease-in duration-75"
-                leave-from-class="transform opacity-100 scale-100"
-                leave-to-class="transform opacity-0 scale-95">
+                    enter-from-class="transform opacity-0 scale-95"
+                    enter-to-class="transform opacity-100 scale-100"
+                    leave-active-class="transition ease-in duration-75"
+                    leave-from-class="transform opacity-100 scale-100"
+                    leave-to-class="transform opacity-0 scale-95">
             <DropdownCard
                 v-if="expandDropdown"
                 :id="cardId"

@@ -6,28 +6,28 @@ use Livewire\Component;
 
 class SiteBranding extends Component
 {
-    public $main;
+    public $site_logo;
     public $location;
 
-    public function mount($main = false, $location = '/login'): void
+    public function mount($site_logo, $location = '/login'): void
     {
-        $this->main = $main;
+        $this->site_logo = $site_logo;
         $this->location = $location;
     }
 
     public function getLogoURLProperty(): string
     {
-        return $this->main ? '/images/TravelSassLogoMain.svg' : '/images/TravelSassLogo.svg';
+        return $this->site_logo;
     }
 
     public function getLogoWidthProperty(): int
     {
-        return $this->main ? 246 : 175;
+        return 246;
     }
 
     public function getLogoHeightProperty(): int
     {
-        return $this->main ? 56 : 40;
+        return 56;
     }
 
     public function render()

@@ -9,11 +9,11 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
+import { deleteExtraServiceItem, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
 
 const toast = createToaster();
 const route = useRoute();
@@ -48,61 +48,56 @@ const addExtraService = (): void => {
     });
 };
 
-const getCurrencies = () => {
-    axios
-        .get("/currencies")
-        .then((response: AxiosResponse) => {
-            let currencies = response.data;
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        let currencies = response.data;
 
-            if (useAuth.user.currency != null) {
-                currencies.map((data) => {
-                    if (data.symbol === useAuth.user.currency) {
-                        currency.value =
-                            data.code.toUpperCase() + " " + data.symbol;
-                    }
-                });
-            }
-        })
-        .catch((error: AxiosError) => {});
+        if (useAuth.user.currency != null) {
+            currencies.map((data) => {
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
+                }
+            });
+        }
+    }catch (error) {
+        console.log(error.message);
+    }
 };
 
-const fetchSingleExtraService = () => {
-    axios
-        .get(`/single-extra-service/${routeSlug.value}`)
-        .then((response) => {
-            extraService.value = response.data;
-        })
-        .catch((error) => {});
+const fetchSingleExtraService = async () => {
+    try{
+        const response = await getExtraServiceBySlug(routeSlug.value);
+        extraService.value = response.data;
+    }catch (error) {
+        console.log(error.message);
+    }
 };
 
-const updateExtraServiceItem = () => {
-    extraServiceItemValidationErrors.value = [];
-
-    axios
-        .put(`/extra-services/${extraService.value.slug}`, {
+const updateExtraServiceItem = async () => {
+    try{
+        extraServiceItemValidationErrors.value = [];
+        await updateExtraService(extraService.value.slug, {
             title: extraService.value.title,
             serviceItems: extraService.value.extra_service_items,
-        })
-        .then((response: AxiosResponse) => {
-            extraServiceItemValidationErrors.value = [];
-            toast.success("Updated Successfully");
-        })
-        .catch((error) => {
-            extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error("Error while creating extra service");
         });
+        extraServiceItemValidationErrors.value = [];
+        toast.success("Updated Successfully");
+    }catch (error) {
+        extraServiceItemValidationErrors.value = error.response.data.errors;
+        toast.error("Error while creating extra service");
+    }
 };
-const deleteServiceItem = (index, slug = null) => {
+const deleteServiceItem = async (index, slug = null) => {
     if (slug) {
-        axios
-            .delete(`/extra-services-item/${slug}`)
-            .then((response: AxiosResponse) => {
-                extraService.value.extra_service_items.splice(index, 1);
-                toast.success("Deleted Successfully");
-            })
-            .catch((error) => {
-                toast.error("Error while deleting extra service item");
-            });
+        try{
+            await deleteExtraServiceItem(slug);
+            extraService.value.extra_service_items.splice(index, 1);
+            toast.success("Deleted Successfully");
+        }catch (error) {
+            toast.error("Error while deleting extra service item");
+        }
     } else {
         extraServiceItemValidationErrors.value = [];
         extraService.value.extra_service_items.splice(index, 1);

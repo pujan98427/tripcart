@@ -10,7 +10,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import useLocalization from "@/composables/useLocalization";
 import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
@@ -18,6 +18,7 @@ import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDis
 import {useRoute, useRouter} from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore";
+import { getCurrency, getTripPriceCategory } from "@/services/trip";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -73,22 +74,21 @@ const {
     pricing: Array<PricingInterface>;
 } = storeToRefs(useTrip);
 
-const getCurrencies = () => {
-    axios
-        .get('/currencies')
-        .then((response: AxiosResponse) => {
-            let currencies = response.data;
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        let currencies = response.data;
 
-            if(useAuth.user.currency != null){
-                currencies.map((data) => {
-                    if(data.symbol === useAuth.user.currency){
-                        currency.value = data.code.toUpperCase() + ' ' + data.symbol;
-                    }
-                });
-            }
-        })
-        .catch((error: AxiosError) => {
-        })
+        if(useAuth.user.currency != null){
+            currencies.map((data) => {
+                if(data.symbol === useAuth.user.currency){
+                    currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                }
+            });
+        }
+    }catch (error) {
+        console.log(error)
+    }
 }
 
 function populatePriceAndDiscount(): void {
@@ -107,43 +107,42 @@ function populatePriceAndDiscount(): void {
     });
 }
 
-function fetchPriceCategory(): void {
-    axios
-        .get(`/trip/${useTrip.getOldSlug}/prices`)
-        .then((response: AxiosResponse) => {
-            pricing.value = response.data.data;
+async function fetchPriceCategory(): void {
+    try{
+        const response = await getTripPriceCategory(useTrip.getOldSlug);
+        pricing.value = response.data.data;
 
-            // removing the index of pricing categories which are not active
-            pricing.value = pricing.value.filter(obj => Object.keys(obj).length > 0);
+        // removing the index of pricing categories which are not active
+        pricing.value = pricing.value.filter(obj => Object.keys(obj).length > 0);
 
-            // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
+        // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
 
-            let pricingSlugs = [];
-            pricing.value.forEach((price) => {
-                pricingSlugs.push(price.for);
-            });
-                useTrip.priceCategories.map((category) => {
-                        if(!pricingSlugs.includes(category.slug)){
-                            pricing.value.push({
-                                name: category.name,
-                                for: category.slug,
-                                sellingPrice: null,
-                                sellingType: "per_person",
-                                crossedPrice: null,
-                                minPax: 1,
-                                maxPax: null,
-                                groupDiscountEnabled: false,
-                                discounts: [],
-                        });
-                    }
-                });
-            if (pricing.value.length < 1) {
-                populatePriceAndDiscount();
-            }
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to load the prices");
+        let pricingSlugs = [];
+        pricing.value.forEach((price) => {
+            pricingSlugs.push(price.for);
         });
+        useTrip.priceCategories.map((category) => {
+            if(!pricingSlugs.includes(category.slug)){
+                pricing.value.push({
+                    name: category.name,
+                    for: category.slug,
+                    sellingPrice: null,
+                    sellingType: "per_person",
+                    crossedPrice: null,
+                    minPax: 1,
+                    maxPax: null,
+                    groupDiscountEnabled: false,
+                    discounts: [],
+                });
+            }
+        });
+        if (pricing.value.length < 1) {
+            populatePriceAndDiscount();
+        }
+
+    }catch (error) {
+        toast.error("Unable to load the prices");
+    }
 }
 
 function fetchPriceCategoryAndCheckIfItIsEditPage(): void {

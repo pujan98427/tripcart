@@ -1,15 +1,14 @@
 <script setup >
 import { onMounted } from "vue";
 import SiteBranding from "@/components/SiteBranding.vue";
-
-import Button from '@/components/Button.vue';
+import Button from "@/components/Button.vue";
 
 
 onMounted(() => {
     let headerHeight = `${document.querySelector(".header").scrollHeight
-        }px`;
+    }px`;
     let footerHeight = `${document.querySelector(".footer").scrollHeight
-        }px`;
+    }px`;
     document.documentElement.style.setProperty(
         "--checkoutHeaderHeight",
         headerHeight

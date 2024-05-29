@@ -3,9 +3,9 @@ import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import ValidationError from "@/components/ValidationError.vue";
 import EyeSvg from '@/svgs/EyeSvg.vue';
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { createToaster } from '@/toast';
+import { getSmtpSetting } from "@/services/trip";
 
 const toast = createToaster();
 let passwordTypePassword = ref(true);
@@ -38,15 +38,13 @@ onMounted(() => {
     fetchIntegrationData();
 });
 
-const fetchIntegrationData = () => {
-    axios
-    .get('/email-settings/smtp')
-    .then((response: AxiosResponse) => {
+const fetchIntegrationData = async () => {
+    try{
+        const response = await getSmtpSetting();
         smtp.value = response.data.data.integration;
-    })
-    .catch((error: AxiosError) => {
+    }catch (e) {
         toast.error("Error while fetching integration");
-    })
+    }
 }
 
 </script>

@@ -1,8 +1,8 @@
 <script setup>
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import GoBackButtton from '@/pages/Trips/nav/GoBackButton.vue';
-import HorizontalDotSvg from '@/svgs/HorizontalDotSvg.vue';
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import GoBackButtton from "@/pages/Trips/nav/GoBackButton.vue";
+import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 </script>
 
 <template>
