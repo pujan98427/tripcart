@@ -243,7 +243,7 @@ const saveNote = (note) => {
             <AsideMenu />
             <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] ml-auto 2xl:mx-auto">
-                    <div class="text-left shadow-3 bg-white p-8">
+                    <div class="text-left  p-8">
                         <h1 class="text-48 text-primary-10">Dashboard</h1>
                         <h1 class="text-6xl text-primary-20">Dashboard</h1>
                         <h2 class="text-5xl text-primary-30">Dashboard</h2>

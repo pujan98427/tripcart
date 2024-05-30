@@ -97,7 +97,7 @@ const activeTab = computed(() => {
         <ul >
             <template v-for="(menu, index) in asideMenus" :key="index">
                 <TripAsideItems
-                    :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-10' : ''"
+                    :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-20' : ''"
                     @click="showProfileMenu(menu.event, index)">
                         <component :is="menu.icon"></component>
                 </TripAsideItems>

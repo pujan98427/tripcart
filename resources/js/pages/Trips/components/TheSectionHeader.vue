@@ -141,7 +141,7 @@ function toggleContentEditable() {
 
 <template>
     <div
-        class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b"
+        class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b border-base-30"
     >
         <div class="flex items-center text-base-100">
             <router-link
