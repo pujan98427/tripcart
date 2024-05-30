@@ -25,7 +25,12 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import { getDestinationBySlug, getParentDestination, patchDestination, removeDestinationImage } from "@/services/trip";
+import {
+    getDestinationBySlug,
+    getParentDestination,
+    patchDestination,
+    removeDestinationImage,
+} from "@/services/trip";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -119,19 +124,19 @@ watch(
 );
 
 const fetchParentDestinations = async (): void => {
-    try{
+    try {
         const response = await getParentDestination();
         parentDestinations.value = response.data.data.destinations.map(
             (_destination) => _destination.label,
         );
-    }catch (error){
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
 const fetchSingleDestination = async (): void => {
     loaded.value = false;
-    try{
+    try {
         const response = await getDestinationBySlug(routeSlug.value);
         formData.value = response.data.data.destination;
         isParentDestination.value =
@@ -144,14 +149,14 @@ const fetchSingleDestination = async (): void => {
             };
             originalImageId.value = imageId;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch data");
-    }finally {
+    } finally {
         loaded.value = true;
     }
 };
 const updateDestination = async (): void => {
-    try{
+    try {
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("name", formData.value.name);
@@ -170,7 +175,7 @@ const updateDestination = async (): void => {
 
         const response = await patchDestination(routeSlug.value, form);
         toast.success("Updated successfully");
-    }catch (error) {
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
 };
@@ -192,14 +197,14 @@ const originalImageId = ref(null);
 
 const removeImageFromGallery = async (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        try{
+        try {
             const response = await removeDestinationImage({
                 image_id: id,
                 slug: routeSlug.value,
             });
             originalImageId.value = "";
             toast.success("Deleted successfully");
-        }catch (error) {
+        } catch (error) {
             toast.error("Unable to delete image");
         }
     }
@@ -330,11 +335,11 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 const updateImageInfo = async (): void => {
-    try{
+    try {
         await updateImageInfo(imageId.value, galleryFormData.value);
         getGalleryImages();
         toast.success("Image Info updated successfully");
-    }catch (error) {
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
 };
@@ -375,15 +380,28 @@ function closeFeaturedImageModal() {
                                     placeholder="Destination Name"
                                     type="text"
                                 />
-                                <button
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                    @click.prevent="toggleSeoModal"
-                                >
-                                    <span>
-                                        <RankSvg />
-                                    </span>
-                                    SEO
-                                </button>
+                                <div class="flex items-center gap-4">
+                                    <a
+                                        :href="`${
+                                            authStore.user.agency_domain
+                                        }/${seoData.destination ?? ''}/${
+                                            formData.slug
+                                        }/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+                                    <button
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        @click.prevent="toggleSeoModal"
+                                    >
+                                        <span>
+                                            <RankSvg />
+                                        </span>
+                                        SEO
+                                    </button>
+                                </div>
                             </div>
                             <ValidationError :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
@@ -398,48 +416,21 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                            >URL</label
+                                                >URL</label
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <Input
-                                                    :value="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.destination ??
-                                                        ''
-                                                    }/`"
-                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    readonly
-                                                    type="url"
-                                                />
+                                            <Input
+                                                :value="`${formData.slug}/`"
+                                                @change="
+                                                    updateSlug(
+                                                        $event.target.value,
+                                                    )
+                                                "
+                                                class=" flex-1 "
+                                                type="text"
+                                            />
 
-                                                <Input
-                                                    :value="`${formData.slug}/`"
-                                                    @change="
-                                                        updateSlug(
-                                                            $event.target.value,
-                                                        )
-                                                    "
-                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    type="text"
-                                                />
-                                                <a
-                                                    :href="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.destination ??
-                                                        ''
-                                                    }/${formData.slug}/`"
-                                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                    target="_blank"
-                                                >
-                                                    <PreviewSvg />
-                                                </a>
-                                            </div>
                                             <div>
                                                 <ValidationError
                                                     :errors="
@@ -550,7 +541,7 @@ function closeFeaturedImageModal() {
                                                 <p class="text-sm">
                                                     <span
                                                         class="font-semibold text-primary-100"
-                                                    >Open Image
+                                                        >Open Image
                                                         Gallery</span
                                                     >
                                                 </p>
@@ -779,7 +770,7 @@ function closeFeaturedImageModal() {
                                                     >
                                                         <label
                                                             class="basis-[102px]"
-                                                        >File name:</label
+                                                            >File name:</label
                                                         >
                                                         <strong
                                                             class="flex-1 text-right"
@@ -794,7 +785,7 @@ function closeFeaturedImageModal() {
                                                     >
                                                         <label
                                                             class="basis-[102px]"
-                                                        >File size:</label
+                                                            >File size:</label
                                                         >
                                                         <strong
                                                             class="flex-1 text-right"
@@ -809,7 +800,7 @@ function closeFeaturedImageModal() {
                                                     >
                                                         <label
                                                             class="basis-[102px]"
-                                                        >Uploaded on:</label
+                                                            >Uploaded on:</label
                                                         >
                                                         <strong
                                                             class="flex-1 text-right"
@@ -824,7 +815,7 @@ function closeFeaturedImageModal() {
                                                     >
                                                         <label
                                                             class="basis-[102px]"
-                                                        >Dimensions:</label
+                                                            >Dimensions:</label
                                                         >
                                                         <strong
                                                             class="flex-1 text-right"
@@ -856,7 +847,7 @@ function closeFeaturedImageModal() {
                                                                 <label
                                                                     for="title"
                                                                     class="text-sm font-medium text-base-100"
-                                                                >File
+                                                                    >File
                                                                     Name</label
                                                                 >
                                                                 <Input
@@ -877,7 +868,7 @@ function closeFeaturedImageModal() {
                                                                 <label
                                                                     for="title"
                                                                     class="text-sm font-medium text-base-100"
-                                                                >Alternative
+                                                                    >Alternative
                                                                     Text</label
                                                                 >
                                                                 <Input
@@ -898,7 +889,7 @@ function closeFeaturedImageModal() {
                                                                 <label
                                                                     for="title"
                                                                     class="text-sm font-medium text-base-100"
-                                                                >Caption</label
+                                                                    >Caption</label
                                                                 >
 
                                                                 <textarea
@@ -922,7 +913,7 @@ function closeFeaturedImageModal() {
                                                                 <Button
                                                                     classes="py-[7px] px-6 inline-flex"
                                                                     type="submit"
-                                                                >Update</Button
+                                                                    >Update</Button
                                                                 >
                                                             </div>
                                                         </div>
@@ -946,7 +937,7 @@ function closeFeaturedImageModal() {
                                                     seoSocialType,
                                                 )
                                             "
-                                        >Insert
+                                            >Insert
                                         </Button>
                                     </div>
                                 </template>
@@ -995,7 +986,7 @@ function closeFeaturedImageModal() {
                                                         <p class="text-sm mt-3">
                                                             <span
                                                                 class="font-semibold text-primary-100"
-                                                            >Click to
+                                                                >Click to
                                                                 upload</span
                                                             >
                                                             or drag and drop
