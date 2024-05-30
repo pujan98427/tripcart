@@ -65,7 +65,7 @@ export async function savePost(formData)
     return await Api().post("/posts", formData);
 }
 
-export async function updatePost(slug, formData)
+export async function modifyPost(slug, formData)
 {
     return await Api().put(`/posts/${slug}`, formData);
 }

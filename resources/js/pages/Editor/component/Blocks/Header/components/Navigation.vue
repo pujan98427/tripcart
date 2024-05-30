@@ -141,4 +141,3 @@ watch( props, () => {
     </nav>
 </template>
 
-<style scoped></style>

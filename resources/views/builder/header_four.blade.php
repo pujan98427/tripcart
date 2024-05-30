@@ -54,7 +54,7 @@
     <div class="hidden md:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
-                <livewire:site-branding main />
+                <livewire:site-branding :site_logo="$siteLogo" />
                 <div class="flex items-center gap-4">
                     <div
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"

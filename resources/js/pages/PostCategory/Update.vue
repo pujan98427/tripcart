@@ -379,15 +379,29 @@ function closeFeaturedImageModal() {
                                         placeholder="Category Title"
                                         type="text"
                                     />
-                                    <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                        @click.prevent="toggleSeoModal"
-                                    >
-                                        <span>
-                                            <RankSvg />
-                                        </span>
-                                        SEO
-                                    </button>
+                                    <div class="flex items-center gap-4">
+                                       
+                                       <a
+                                          :href="`${
+                                              authStore.user.agency_domain
+                                          }/${seoData.post_category ?? ''}/${
+                                              formData.slug
+                                          }/`"
+                                          class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                          target="_blank"
+                                      >
+                                          <PreviewSvg />
+                                      </a> 
+                                      <button
+                                          class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                          @click.prevent="toggleSeoModal"
+                                      >
+                                          <span>
+                                              <RankSvg />
+                                          </span>
+                                          SEO
+                                      </button>
+                                  </div>
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.title"

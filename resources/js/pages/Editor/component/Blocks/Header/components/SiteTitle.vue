@@ -7,6 +7,7 @@ interface PropsInterface {
     site_tagline: string;
     show_title: boolean;
     show_tagline: boolean;
+    centered: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -18,7 +19,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <div class="trip_cart_Title" >
+    <div class="trip_cart_Title" :class="props.centered ? 'text-center':''" >
         <a class="inline-block" href="#" v-if="props.site_logo">
             <img
                 alt="Travel SaaS Logo"
@@ -38,4 +39,4 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     </div>
 </template>
 
-<style scoped></style>
+

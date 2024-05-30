@@ -72,9 +72,9 @@ const model = shallowRef([
 
 <template>
     <aside
-        class="w-[265px] fixed top-0 bg-base-20 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+        class="w-[265px] fixed top-0 bg-base-20 bottom-0 left-0 z-[9998] border-r border-base-30 transition-all duration-300 ease-in-out"
     >
-        <div class="pt-[104px] h-screen overflow-y-auto small-scroll px-6">
+        <div class="pt-[104px] h-screen overflow-y-auto small-scroll  px-6">
             <div class="">
                 <GoBackButton @back="router.push({ name: 'dashboard' })" />
             </div>

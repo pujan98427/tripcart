@@ -147,7 +147,7 @@ const updateSelectedImages = (image, socialType = null): void => {
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
             ></div>
             <aside
-                class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <div class="pt-[104px]">
                     <TripAside

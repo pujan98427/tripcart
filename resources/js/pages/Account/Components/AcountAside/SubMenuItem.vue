@@ -161,7 +161,7 @@ const checkActiveRoute = (item) => {
 }
 
 .active-menuitem > a {
-    @apply text-base-100 bg-primary-10;
+    @apply text-base-100 bg-black/[0.06];
 }
 
 .d-menu-list .layout-submenu .layout-submenu {
