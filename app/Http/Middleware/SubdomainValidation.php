@@ -19,7 +19,7 @@ class SubdomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
-        if(isDevEnv()){
+        if (isDevEnv()) {
             return $next($request);
         }
         $available_domains = [];
@@ -43,7 +43,10 @@ class SubdomainValidation
                 Cache::put('available_domains', $available_domains);
                 return $next($request);
             }
-            return Redirect::to(env('APP_URL'));
+            if (Agency::count()) {
+                return Redirect::to(env('APP_URL'));
+            }
+            return Redirect::to('/login');
         }
     }
 }
