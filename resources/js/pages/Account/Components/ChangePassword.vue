@@ -29,13 +29,13 @@ interface PasswordErrorInterface {
 
 const validationErrors = ref<PasswordErrorInterface>(<PasswordErrorInterface>{});
 
-async function changePassword(): void {
+async function changePassword() {
     submitting.value = true;
     try {
         const response = await store.dispatchChangePassword(password.value)
         if (response) {
             toast.success(response.data.message);
-            password.value = {};
+            password.value = <PasswordUpdate>{};
         }
     }catch (error) {
         if (error.response.status === 422) {

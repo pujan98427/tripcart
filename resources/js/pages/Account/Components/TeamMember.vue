@@ -9,7 +9,7 @@ import { useAccountStore } from "@/store/account.store.js";
 import TableLoader from "@/components/TableLoader.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import { useDebounceFn } from "@vueuse/core";
-import { computed } from "@vue/reactivity";
+import { computed } from "vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
