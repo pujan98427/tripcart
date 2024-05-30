@@ -44,6 +44,9 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isAgencyConfigured = computed(() => {
+        if (localStorage.getItem('isAgencyConfigured')) {
+            return [true,'true'].includes(localStorage.getItem('isAgencyConfigured'));
+        }
         return user.value.agency_configured;
     });
 
@@ -83,13 +86,17 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 localStorage.setItem('isAuthenticated','true');
                 let isVerified = response?.data?.data?.email_verified??false;
                 localStorage.setItem('isVerified',isVerified.toString());
+                let isAgencyConfigured = response?.data?.data?.agency_configured??false;
+                localStorage.setItem('isAgencyConfigured',isAgencyConfigured.toString());
             }else{
                 localStorage.setItem('isAuthenticated','false');
                 localStorage.setItem('isVerified','false');
+                localStorage.setItem('isAgencyConfigured','false');
             }
         }catch (error){
             localStorage.removeItem('isAuthenticated');
             localStorage.removeItem('isVerified');
+            localStorage.removeItem('isAgencyConfigured');
             console.log(error);
         }
     }
@@ -106,6 +113,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         };
         localStorage.removeItem('isAuthenticated');
         localStorage.removeItem('isVerified');
+        localStorage.removeItem('isAgencyConfigured');
     }
 
     return {

@@ -20,12 +20,18 @@ router.beforeEach(async (to, from, next) => {
     if (to.matched.some((route) => route.meta.auth === true)) {
         if (authStore.isAuthenticated) {
             if (!authStore.isVerified) {
-                if (to.name.trim() === "verify-email") {
-                    next();
-                } else {
-                    return false;
+                if (to.name.trim()!='verify-email') {
+                    next({
+                        name: "verify-email"
+                    });
                 }
+                next();
             } else {
+                if (!authStore.isAgencyConfigured && to.name.trim()!='agency-details') {
+                    next({
+                        name: "agency-details"
+                    });
+                }
                 next();
             }
         } else {
