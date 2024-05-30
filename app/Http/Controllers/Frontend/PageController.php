@@ -30,6 +30,10 @@ class PageController extends Controller
 
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
+        if(request()->has('redirect') && request('redirect')=='/verify-email'){
+            return Redirect::to('/dashboard');
+        }
+
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
