@@ -53,82 +53,31 @@
 @endpush
 
 <header class="relative">
-    <div class="">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-6">
-                <div
-                    class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
-                >
-                    <div
-                        class="inline-flex items-center gap-2 text-sm text-[rgb(var(--base-color-90))]"
-                    >
-                        <span class="inline-block align-middle"
-                            >
-                            <x-svgs.PhoneSvg />
-                        </span>
-                        <p>(+12) 123 456 7890</p>
-                    </div>
-                    <div
-                        class="inline-flex items-center gap-2 text-sm text-[rgb(var(--base-color-90))]"
-                    >
-                        <span class="inline-block align-middle">
-                            <x-svgs.EmailSvg />
-                        </span>
-                        <p>email@domain.com</p>
-                    </div>
-                </div>
-                
-                <div class="">
-                    <livewire:site-branding :site_logo="$siteLogo" />
-                </div>
+                @if ($contact_email || $contact_phone)
+                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                @endif
+                @if ($siteLogo || $siteTitle || $siteTagline)
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                @endif
               
                 <div class="flex items-center gap-8">
-                    <div class="flex items-center gap-8 text-lg">
-                        <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100 text-sm"
-                            href=" "
-                        >
-                        <x-svgs.FacebookSvg />
-                        </a>
-                        <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100 text-sm"
-                            href=""
-                        >
-                        <x-svgs.TwitterSvg />
-                        </a>
-
-                        <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100"
-                            href=""
-                        >
-                        <x-svgs.InstagramSvg />
-                        </a>
-                    </div>
-                    <a
-                        class="inline-block group w-full text-white font-medium transition-all bg-gradient-custom py-3.5 px-6 rounded-lg"
-                        href=""
-                    >
-                        Departure Calendar
-                        <span
-                            class="inline-block transition-all ease-in-out ml-2.5 group-hover:ml-3"
-                        >
-                        <svg width="16" height="9" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12.01 3.5H0V5.5H12.01V8.5L16 4.5L12.01 0.5V3.5Z" fill="white"/>
-                        </svg>
-
-                        </span>
-                    </a>
+                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                    @if ($button_label)
+                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                    @endif
                 </div>
             </div>
         </div>
     </div>
-    <div class="border-t border-[rgb(var(--base-color-30))] py-6">
+    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] border-t border-[rgb(var(--base-color-30))] py-6">
         <div class="container-1320 mx-auto">
             <nav
                 aria-label="Global"
                 class="flex items-center justify-center "
             >
-             
                 <div class="flex lg:hidden">
                     <button
                         class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
@@ -271,22 +220,3 @@
 
     </div>
 </header>
-
-@push('scripts')
-    <script>
-        // document.addEventListener('handleNavigation', function() {
-        //     setTimeout(() => {
-        //         function isDescendant(parent, child) {
-        //             let node = child.parentNode;
-        //             while (node != null) {
-        //                 if (node === parent) {
-        //                     return true;
-        //                 }
-        //                 node = node.parentNode;
-        //             }
-        //             return false;
-        //         }
-        //     }, 1000);
-        // });
-    </script>
-@endpush
