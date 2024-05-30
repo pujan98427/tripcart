@@ -631,7 +631,7 @@ function removeImage(block) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="">
+                                    <div class="" v-if="block.allow_opacity">
                                         <label class="text-sm font-medium"
                                             >Overlay opacity</label
                                         >
