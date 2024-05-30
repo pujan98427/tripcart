@@ -92,6 +92,7 @@ interface FormDataInterface {
 
 interface ValidationErrorsInterface {
     title?: Array<string>;
+    slug?: Array<string>;
     description?: Array<string>;
     parent_id?: Array<string>;
     images?: Array<string>;
@@ -138,6 +139,7 @@ const formData = ref<FormDataInterface>({
 
 const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
+    slug: [],
     description: [],
     parent_id: [],
     images: []
@@ -158,8 +160,8 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (name) => {
-    return name
+const generateSlug = (title) => {
+    return title
         .trim()
         .toLowerCase()
         .replace(/\s+/g, "-")
@@ -260,6 +262,7 @@ const saveNote = (note) => {
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
+    validationErrors.value = [];
     if (typeof route.params.slug != "undefined") {
         updatePage();
     } else {

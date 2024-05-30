@@ -24,7 +24,9 @@ class PageRequest extends FormRequest
     {
         return [
             'title'            => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255', Rule::unique("blog_pages")->ignore($this->blog_page, 'slug')],
+            'slug'             => ['required', 'string', 'max:255', Rule::unique("blog_pages")
+                ->where("user_id", auth()->id())
+                ->ignore($this->blog_page, 'slug')],
             'status'           => ['required', 'boolean'],
             'published'        => ['required', 'boolean'],
             'description'      => ['nullable', 'string'],

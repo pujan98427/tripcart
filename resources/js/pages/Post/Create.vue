@@ -330,6 +330,7 @@ const saveNote = (note) => {
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
+    validationErrors.value = [];
     if (typeof route.params.slug != "undefined") {
         updatePost();
     } else {
