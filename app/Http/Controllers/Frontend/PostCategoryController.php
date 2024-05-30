@@ -18,19 +18,23 @@ class PostCategoryController extends Controller
 
     public function index(Request $request, string $domain): View|RedirectResponse
     {
-        $slug = $request->route('slug');
-        $category = PostCategory::whereSlug($slug)->first();
-        if (!$category) {
-            abort(404);
-        }
-        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
-
         $domain = $request->route('account');
         $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->where('domain', $domain)->first();
+
+        $slug = $request->route('slug');
+        $category = PostCategory::query()
+            ->whereSlug($slug)
+            ->whereUserId($agency->user_id)
+            ->first();
+
+        if (!$category) {
+            abort(404);
+        }
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
         if (is_null($domain)) {
             $url = request()->getHttpHost();

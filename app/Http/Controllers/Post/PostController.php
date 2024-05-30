@@ -114,7 +114,7 @@ class PostController extends Controller
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
         Cache::forget("posts_list_" . auth()->user()->slug);
-json_encode();
+
         ApiResponse::noContent();
     }
 
@@ -130,7 +130,10 @@ json_encode();
 
     public function clone(Request $request)
     {
-        $oldPost = Post::whereSlug($request["slug"])->first();
+        $oldPost = Post::query()
+            ->whereUserId(auth()->id())
+            ->whereSlug($request["slug"])
+            ->first();
         if ($oldPost) {
             try {
                 DB::beginTransaction();
