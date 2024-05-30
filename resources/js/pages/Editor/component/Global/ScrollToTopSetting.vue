@@ -1,5 +1,227 @@
+<script lang="ts" setup>
+import {onMounted, ref} from "vue";
+import {ColorPicker} from "vue-color-kit";
+import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
+import { createToaster } from "@/toast";
+import Input from "@/components/Input.vue";
+import Slider from "@vueform/slider";
+import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
+import Button from "@/components/Button.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+
+const toast = createToaster();
+const currentColorSetting = ref<string>("");
+
+const dimensionUnits = ref({
+    px: {
+        type: "px",
+        text: "PX",
+    },
+    em: {
+        type: "em",
+        text: "EM",
+    },
+    rem: {
+        type: "rem",
+        text: "REM",
+    }
+});
+
+
+const scrollToTopSettings = ref({
+    enable_scroll_to_top: {
+        type: "toggle",
+        text: "Enable Scroll To Top",
+        value: true,
+    },
+    bg_color: {
+        type: "color_picker",
+        text: "Background Color",
+        color: "#2A85FF",
+        showColorPicker: false,
+    },
+    size: {
+        type: "slider",
+        text: "Size",
+        value: 20,
+        unit: "px",
+    },
+    right_offset: {
+        type: "slider",
+        text: "Right Offset",
+        value: 40,
+        unit: "px",
+    },
+    bottom_offset: {
+        type: "slider",
+        text: "Bottom Offset",
+        value: 20,
+        unit: "px",
+    },
+});
+
+onMounted(() => {
+    getSetting();
+});
+
+async function getSetting(){
+    try{
+        const response = await fetchGlobalSettings();
+        scrollToTopSettings.value = response.data.scroll_to_top_setting ?? scrollToTopSettings.value;
+    }catch(error){
+    }
+}
+
+async function saveSetting(){
+    try{
+        const response = await storeGlobalSettings({scroll_to_top_settings:scrollToTopSettings.value});
+        toast.success("Saved successfully");
+    }catch(error){
+        toast.error("Error while saving button setting");
+    }
+}
+
+// Color picker related methods
+function openSucker(isOpen) {
+    console.log(isOpen);
+}
+
+const changeColor = (colorVal) => {
+    scrollToTopSettings.value[currentColorSetting.value].color = colorVal.hex;
+};
+
+const showColorPicker = (index) => {
+    scrollToTopSettings.value[index].showColorPicker = !scrollToTopSettings.value[index].showColorPicker;
+    if(scrollToTopSettings.value[index].showColorPicker){
+        currentColorSetting.value = index;
+    }
+};
+
+const defaultColors = [
+    "#96c7fd",
+    "#f3a8b3",
+    "#e0a3ec",
+    "#8ee2e7",
+    "#8be0b4",
+    "#cfde82",
+    "#eee28e",
+    "#f6c780",
+    "#ffa381",
+    "#dbb898",
+    "#de8282",
+    "#a97af4",
+    "#a68656",
+    "#4cb469",
+    "#c98496",
+    "#c7c7c7",
+];
+
+</script>
+
 <template>
-    <div>
-        <h1>This is scroll to top setting</h1>
+    <div class="relative">
+        <div class="">
+            <div v-for="(setting, index) in scrollToTopSettings">
+<!--                    Slider settings  -->
+                <div
+                    v-if="setting.type === 'slider'"
+                    class="px-2 border-b border-base-300"
+                >
+                    <div class="flex justify-between items-center gap">
+                        <label class="text-sm font-medium">{{setting.text}}</label>
+                        <div class="flex justify-between items-center gap-2 text-sm font-medium mt-4">
+                            <div v-for="(unit, index) in dimensionUnits">
+                                <Input
+                                    :id="'size' + unit.type"
+                                    v-model="setting.unit"
+                                    type="radio"
+                                    class="text-center hidden"
+                                    :value="unit.type"
+                                    name="border_radius_unit"
+                                />
+                                <label
+                                    :for="'size' + unit.type"
+                                    class="rounded cursor-pointer"
+                                    :class="setting.unit === unit.type ? 'text-blue-400' : ''"
+                                >{{ unit.text }}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex-1 flex gap-4 items-center my-4"
+                    >
+                        <Slider
+                            v-model="setting.value"
+                            :tooltips="false"
+                            :min="3"
+                            :max="100"
+                            :step="1"
+                        ></Slider>
+                        <div
+                            v-numericOnly
+                            class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                            contenteditable="true"
+                        >
+                            {{ setting.value }}
+                        </div>
+                    </div>
+                </div>
+
+<!--                Color picker settings -->
+
+                <div v-if="setting.type === 'color_picker'" class="relative my-2 px-2 border-b border-base-300">
+                    <div v-if="setting.type === 'color_picker'" class="flex justify-between items-center my-4">
+                        <label
+                            class="rounded cursor-pointer"
+                        >{{  setting.text  }}</label>
+
+                        <span
+                            :style="`background-color: ${setting.color}`"
+                            class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                            @click="showColorPicker(index)"
+                        >
+                        </span>
+                    </div>
+                    <div v-if="setting.type === 'color_picker' && setting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute " >
+                        <ColorPicker
+                            :color="setting.color"
+                            :colors-default="defaultColors"
+                            :sucker-area="[]"
+                            :sucker-canvas="null"
+                            :sucker-hide="setting.type !== 'color_picker' && !setting.showColorPicker"
+                            theme="light"
+                            @open-sucker="openSucker"
+                            @change-color="
+                                    changeColor
+                                "
+                        />
+                        <button
+                            @click="showColorPicker(index)"
+                        >
+                            Close
+                        </button>
+                    </div>
+                </div>
+
+<!--                Toggle settings -->
+
+                <div v-if="setting.type === 'toggle'" class="px-2 border-b border-base-300">
+                    <div class="flex justify-between items-center my-4">
+                        <label
+                            class="rounded cursor-pointer"
+                        >{{  setting.text  }}</label>
+                        <SwitchToggle v-model="setting.value" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mx-6 fixed min-w-[272px] bottom-9">
+            <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
+                <span>
+                    <SaveSettingSvg />
+                </span>
+                Save Settings
+            </Button>
+        </div>
     </div>
 </template>

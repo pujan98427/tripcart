@@ -14,9 +14,9 @@ class GlobalSetting extends Model
         'color_setting',
         'typography_setting',
         'button_setting',
-        'scroll_to_top',
+        'scroll_to_top_setting',
     ];
-    
+
     public function user(){
         return $this->belongsTo(User::class);
     }

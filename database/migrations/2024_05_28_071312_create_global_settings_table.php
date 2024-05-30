@@ -17,7 +17,7 @@ return new class extends Migration
             $table->longText('color_setting')->nullable();
             $table->longText('typography_setting')->nullable();
             $table->longText('button_setting')->nullable();
-            $table->longText('scroll_to_top')->nullable();
+            $table->longText('scroll_to_top_setting')->nullable();
             $table->timestamps();
         });
     }

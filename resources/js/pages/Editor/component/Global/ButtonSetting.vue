@@ -179,7 +179,6 @@ async function getSetting(){
         buttonSettings.value = response.data.button_setting ?? buttonSettings.value;
         buttonSettings.value.button_type_settings.normal.isActive.value = true; // making the normal button type setting active in default
     }catch(error){
-        toast.error("Unable to fetch color settings");
     }
 }
 

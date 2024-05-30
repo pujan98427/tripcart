@@ -67,7 +67,6 @@ async function getSetting(){
         const response = await fetchGlobalSettings();
         colorSettings.value = response.data.color_setting ?? colorSettings.value;
     }catch(error){
-        toast.error("Unable to fetch color settings");
     }
 }
 async function saveSetting(){
