@@ -94,7 +94,7 @@ onMounted(() => {
             <Header />
             <main class="">
                 <div class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"></div>
-                <aside class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out">
+                <aside class="w-[265px] fixed top-0 bg-base-10 bottom-0 left-0 z-[9998] border-r border-base-30 transition-all duration-300 ease-in-out">
                     <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
                         <div class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3">
                             <GoBackButton @back="router.go(-1)" />
@@ -107,7 +107,7 @@ onMounted(() => {
                         </ul>
                     </div>
                 </aside>
-                <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
+                <section class="pl-[265px] flex-1 h-full relative overflow-hidden">
                     <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                         <router-view/>
                     </div>

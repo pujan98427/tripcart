@@ -15,7 +15,7 @@ import useLocalization from "@/composables/useLocalization";
 import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
-import {useRoute, useRouter} from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, getTripPriceCategory } from "@/services/trip";
@@ -39,7 +39,7 @@ interface DiscountInterface {
 }
 
 interface PricingInterface {
-    name: string,
+    name: string;
     for: string;
     sellingPrice?: number;
     sellingType: "per_person" | "per_group";
@@ -75,21 +75,22 @@ const {
 } = storeToRefs(useTrip);
 
 const getCurrencies = async () => {
-    try{
+    try {
         const response = await getCurrency();
         let currencies = response.data;
 
-        if(useAuth.user.currency != null){
+        if (useAuth.user.currency != null) {
             currencies.map((data) => {
-                if(data.symbol === useAuth.user.currency){
-                    currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
                 }
             });
         }
-    }catch (error) {
-        console.log(error)
+    } catch (error) {
+        console.log(error);
     }
-}
+};
 
 function populatePriceAndDiscount(): void {
     useTrip.priceCategories.forEach((category) => {
@@ -108,12 +109,14 @@ function populatePriceAndDiscount(): void {
 }
 
 async function fetchPriceCategory(): void {
-    try{
+    try {
         const response = await getTripPriceCategory(useTrip.getOldSlug);
         pricing.value = response.data.data;
 
         // removing the index of pricing categories which are not active
-        pricing.value = pricing.value.filter(obj => Object.keys(obj).length > 0);
+        pricing.value = pricing.value.filter(
+            (obj) => Object.keys(obj).length > 0,
+        );
 
         // To add empty fields in of the active categories which may have been added or made active after creating specific tour pricing.value
 
@@ -122,7 +125,7 @@ async function fetchPriceCategory(): void {
             pricingSlugs.push(price.for);
         });
         useTrip.priceCategories.map((category) => {
-            if(!pricingSlugs.includes(category.slug)){
+            if (!pricingSlugs.includes(category.slug)) {
                 pricing.value.push({
                     name: category.name,
                     for: category.slug,
@@ -139,8 +142,7 @@ async function fetchPriceCategory(): void {
         if (pricing.value.length < 1) {
             populatePriceAndDiscount();
         }
-
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to load the prices");
     }
 }
@@ -148,7 +150,7 @@ async function fetchPriceCategory(): void {
 function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
     useTrip.fetchCategories();
     if (location.name === "trips-edit") {
-            fetchPriceCategory();
+        fetchPriceCategory();
         return;
     }
     if (!pricing.value.length) {
@@ -167,7 +169,7 @@ const emits = defineEmits<{
 
 const saveChangedData = () => {
     savePricing(false);
-}
+};
 
 function savePricing(showToast = true): void {
     if (!useTrip.isTripSaved) {
@@ -180,7 +182,7 @@ function savePricing(showToast = true): void {
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
-            if(showToast){
+            if (showToast) {
                 emits("saved", "DateSetting");
                 toast.success(response.data.message);
             }
@@ -291,8 +293,6 @@ function errorMessage(
 
 <template>
     <div>
-        <the-section-header @saveChangedData="saveChangedData">{{ t("title") }}</the-section-header>
-        <div class="border-b border-base-20 my-4"></div>
         <div class="space-y-6" v-if="pricing.length">
             <!-- field -->
             <template v-if="useTrip.priceCategories.length">
@@ -319,7 +319,10 @@ function errorMessage(
                                             for="email_address"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            {{ t("selling_price") }} <span v-if="currency.length > 0">({{currency}})</span></label
+                                            {{ t("selling_price") }}
+                                            <span v-if="currency.length > 0"
+                                                >({{ currency }})</span
+                                            ></label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -365,7 +368,10 @@ function errorMessage(
                                         for="email_address"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        {{ t("crossed_price") }} <span v-if="currency.length > 0">({{currency}})</span>
+                                        {{ t("crossed_price") }}
+                                        <span v-if="currency.length > 0"
+                                            >({{ currency }})</span
+                                        >
                                     </label>
                                 </div>
                                 <div class="flex-1">

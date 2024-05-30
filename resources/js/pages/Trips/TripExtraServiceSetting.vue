@@ -387,8 +387,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 </script>
 <template>
     <div>
-        <the-section-header @saveChangedData="saveChangedData">Add-ons</the-section-header>
-        <div class="border-b border-base-20 my-4"></div>
+      
 
         <form @submit.prevent="createTripExtraService">
             <v-select

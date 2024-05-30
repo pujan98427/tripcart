@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref,onUnmounted } from "vue";
+import { onMounted, ref, onUnmounted } from "vue";
 import Button from "@/components/Button.vue";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import FacebookSvg from "@/svgs/FacebookSvg.vue";
@@ -23,6 +23,7 @@ import { saveDraftTrip, savePublishTrip } from "@/services/trip";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
 
 const expandDropdown = ref<boolean>(false);
 let description = ref([]);
@@ -30,6 +31,7 @@ const toast = createToaster();
 const useTrip = useTripStore();
 const route = useRouter();
 const tripSeo = ref(false);
+const toggleTitleContenteditable = ref(false);
 const props = defineProps({
     pageId: {
         type: Number,
@@ -43,15 +45,19 @@ const props = defineProps({
         type: Object,
         default: null,
     },
+    showPostCategory: {
+        type: Boolean,
+        default: true,
+    },
 });
 
-async function savedAsPublished () {
+async function savedAsPublished() {
     try {
         const response = await savePublishTrip(useTrip.getOldSlug);
         useTrip.generalTrip.is_active = "1";
         toast.success("Tour published successfully");
         emits("saveChangedData");
-    }catch(error){
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 }
@@ -62,7 +68,7 @@ async function savedAsDraft() {
         useTrip.generalTrip.is_active = "0";
         toast.success("Tour saved as draft");
         emits("saveChangedData", true);
-    }catch(error){
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 }
@@ -99,7 +105,6 @@ const removeSeoSelectedImage = (socialType = null) => {
     emits("removeSeoSelectedImage", socialType);
 };
 
-
 function showDropdown() {
     expandDropdown.value = true;
 }
@@ -120,34 +125,67 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
+function TripTitle(text) {
+    useTrip.generalTrip.name = text;
+}
+function toggleContentEditable() {
+    toggleTitleContenteditable.value = !toggleTitleContenteditable.value;
+    const tripTitleElement = document.querySelector(".tripTitle");
+    if (tripTitleElement instanceof HTMLElement) {
+        setTimeout(() => {
+            tripTitleElement.focus();
+        }, 0);
+    }
+}
 </script>
 
 <template>
-  <div
-        class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b"
+    <div
+        class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b border-base-30"
     >
-        <router-link
-            :to="{ name: 'post' }"
-            class="flex items-center gap-3 text-base-100 hover:text-primary-100"
-        >
-            <span class="bg-[#F1F1F1] p-3 rounded-xl">
+        <div class="flex items-center text-base-100">
+            <router-link
+                class="hover:text-primary-100"
+                :to="{ name: 'trips-list' }"
+            >
                 <ArrowLeftSvg />
-            </span>
-            <strong class="font-semibold text-sm">Go Back</strong>
-        </router-link>
+            </router-link>
+            <div
+                class="overflow-hidden relative border-l border-base-30 ml-4 pl-6"
+            >
+                <h1
+                    class="font-semibold openInput line-clamp-1 pr-8 text-xl min-w-[16px] max-w-[466px] tripTitle"
+                    :contenteditable="
+                        toggleTitleContenteditable ? 'true' : 'false'
+                    "
+                    @input="TripTitle($event.target.innerText)"
+                >
+                    {{ useTrip.generalTrip.name }}
+                </h1>
+                <button
+                    class="hover:text-primary-100 absolute right-0 top-1.5"
+                    :class="
+                        toggleTitleContenteditable ? 'text-primary-100' : ''
+                    "
+                    @click="toggleContentEditable"
+                >
+                    <EditSvg />
+                </button>
+            </div>
+        </div>
 
         <div class="flex items-center justify-end gap-4">
             <!-- :href="postUrl"
                 v-if="!createMode" -->
             <a
-                
+                :href="tripUrl ?? '#'"
                 target="_blank"
                 class="text-base-100 hover:text-primary-100"
             >
                 <PreviewSvg />
             </a>
             <button
-            v-if="props.pageId"
+                v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
                 class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
             >
@@ -170,7 +208,7 @@ onUnmounted(() => {
                 @button-clicked="savedAsPublished"
                 @saveChangedData="saveChangedData"
             >
-            {{ useTrip.generalTrip.is_active == 1 ? "Save" : "Publish" }}
+                {{ useTrip.generalTrip.is_active == 1 ? "Save" : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
@@ -183,6 +221,7 @@ onUnmounted(() => {
                     <SettingSvg />
                 </span>
                 <transition
+                    v-if="showPostCategory"
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
                     enter-to-class="transform opacity-100 scale-100"
@@ -270,34 +309,35 @@ onUnmounted(() => {
                                 <v-select
                                     :options="postCategories"
                                     clearable
-                                    class=" w-full mt-2 text-sm"
+                                    class="w-full mt-2 text-sm"
                                     placeholder="Select Category"
                                     selectOnTab
                                     multiple
                                     v-model="formData.post_category_id"
-                                    :reduce="(post_category) => post_category.id"
+                                    :reduce="
+                                        (post_category) => post_category.id
+                                    "
                                 >
                                     <template v-slot:no-options>
                                         <span></span>
                                     </template>
                                     <template #list-footer>
-                                    <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
-                                    >
-                                        <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                                            type="button"
-                                            @click="toggleCategoryModal"
+                                        <div
+                                            class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                         >
-                                            Add New Post Category
-                                        </button>
-                                    </div>
-                                </template>
+                                            <button
+                                                class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                                type="button"
+                                                @click="toggleCategoryModal"
+                                            >
+                                                Add New Post Category
+                                            </button>
+                                        </div>
+                                    </template>
                                 </v-select>
                                 <ValidationError
                                     :errors="validationErrors.post_category_id"
                                 />
-
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
                             <fieldset>
@@ -312,7 +352,7 @@ onUnmounted(() => {
                                     :options="authors"
                                     v-model="formData.author_id"
                                     clearable
-                                    class=" w-full mt-2 text-sm"
+                                    class="w-full mt-2 text-sm"
                                     placeholder="Select Author"
                                     selectOnTab
                                     :reduce="(author) => author.id"
@@ -338,8 +378,6 @@ onUnmounted(() => {
             </span>
         </div>
     </div>
-
-
 
     <!-- <div class="flex items-center justify-between">
         <h2 class="text-xl text-base-90 mb-4">
@@ -382,40 +420,8 @@ onUnmounted(() => {
     />
 </template>
 <style>
-.bg-custom {
-    background: linear-gradient(
-        to right,
-        #e33e2b 0%,
-        #f06818 18%,
-        #fff 19%,
-        #fff 19%,
-        #f16b17 20%,
-        #f1a104 38%,
-        #fff 39%,
-        #fff 39%,
-        #f1a404 40%,
-        #d9b507 58%,
-        #fff 59%,
-        #fff 59%,
-        #d4b509 60%,
-        #7bb02c 78%,
-        #fff 79%,
-        #fff 79%,
-        #76ae2e 80%,
-        #2da24c 100%
-    );
-}
-
-.popup-enter-active,
-.popup-leave-active {
-    transition:
-        all 0.2s cubic-bezier(0.5, 0, 0, 1.25),
-        opacity 0.15s ease-out;
-}
-
-.popup-enter,
-.popup-leave-to {
-    opacity: 0;
-    transform: scale(0.1);
+.tripTitle:empty:before {
+    content: "Add Tour title";
+    color: #7d89af;
 }
 </style>

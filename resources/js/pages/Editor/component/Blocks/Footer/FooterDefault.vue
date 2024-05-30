@@ -44,7 +44,7 @@ const replaceToken = (str: string) => {
     <component :is="'style'">
         {{ props.style_settings[2]?props.style_settings[2].value:'' }}
     </component>
-    <footer class=" footer m-[var(--section-spacing)] bottom-0 left-0 right-0 "
+    <footer class=" footer m-[var(--section-spacing)]  "
     :style="`--bg-color:${props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)'};
         --footer-text-color:${props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)'}`"
     >

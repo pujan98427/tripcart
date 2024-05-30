@@ -79,7 +79,7 @@
                 </div>
                 
                 <div class="">
-                    <livewire:site-branding main />
+                    <livewire:site-branding :site_logo="$siteLogo" />
                 </div>
               
                 <div class="flex items-center gap-8">

@@ -1,85 +1,152 @@
 <script lang="ts" setup>
-import { reactive } from "vue";
-import { onMounted, ref } from "vue";
-import { getNavigation, getNavigationList } from "@/services/editor";
+import { reactive, computed, watch } from "vue";
+import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
-import SiteTitle from "./components/SiteTitle.vue";
+import HeaderButton from "./components/HeaderButton.vue";
+import Navigation from "./components/Navigation.vue";
+
 
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Styles {
-    bottomBackgroundColor: string;
-    navigationTextColor: string;
-    topIconColor: string;
-    topTextColor: string;
-}
-const styles = reactive<Styles>({
-    bottomBackgroundColor: "#eff1f5",
-    navigationTextColor: "#30374f",
-    topIconColor: "#2A85FF",
-    topTextColor: "#30374F",
-});
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
-});
-const navigations = ref({});
-const navigationLists = ref({});
-onMounted(() => {
-    getNavigationLists();
-    getNavigations();
+    userBlockId: null,
+    layout_settings: null,
+    style_settings: null,
 });
 
-const getNavigations = async () => {
-    try{
-        const response = await getNavigationList();
-        navigations.value = response.data;
-    }catch (error) {
-        console.log("Unable to fetch items please save your seo first.");
+//function to convert hex color code to rgb
+const hexToRgb = (hex: string) => {
+    if (!hex) {
+        return null;
     }
+    const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+    hex = hex.replace(
+        shorthandRegex,
+        (m, r, g, b) => r + r + g + g + b + b
+    );
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result
+        ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+        : null;
 };
 
-const getNavigationLists = async () => {
-    try{
-        const response = await getNavigation();
-        navigations.value = response.data;
-    }catch (error) {
-        console.log("Unable to fetch items please save your seo first.");
-    }
-};
+interface Styles {
+    siteTitleFont: string;
+    siteTaglineFont: string;
+    siteNavigationMenuFont: string;
+    siteTitleColor: string;
+    siteTaglineColor: string;
+    navigationMenuColor: string;
+    topBackgroundColor: string;
+    topTextColor: string;
+    topIconColor: string;
+    topSocialColor: string;
+    mainBackgroundColor: string;
+    mainBackgroundTextColor: string;
+    buttonBackgroundColor: string;
+    buttonTextColor: string;
+}
+const styles = reactive<Styles>({
+    siteTitleFont: "26px",
+    siteTaglineFont: "14px",
+    siteNavigationMenuFont: "16px",
+    siteTitleColor: "0,0,0",
+    siteTaglineColor: "0,0,0",
+    navigationMenuColor: "0,0,0",
+    topBackgroundColor:"48, 55, 79",
+    topTextColor:"255,255,255",
+    topIconColor:"42, 133, 255",
+    topSocialColor:"217, 217, 217",
+    mainBackgroundColor:"217, 217, 217",
+    mainBackgroundTextColor:"0,0,0",
+    buttonBackgroundColor:"42, 133, 255",
+    buttonTextColor:"255,255,255",
+
+});
+
+watch( props, () => {
+        styles.siteTitleFont = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_title_font'].value+'px':'26px';
+        styles.siteTaglineFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_tagline_font'].value+'px':'14px';
+        styles.siteNavigationMenuFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['navigation_menu_font'].value+'px':'16px';
+        styles.siteTitleColor= props.style_settings && props.style_settings[1] && props.style_settings[1].value?hexToRgb(props.style_settings[1].value):hexToRgb(styles.siteTitleColor);
+        styles.siteTaglineColor= props.style_settings && props.style_settings[2] && props.style_settings[2].value?hexToRgb(props.style_settings[2].value):hexToRgb(styles.siteTaglineColor);
+        styles.navigationMenuColor= props.style_settings && props.style_settings[3] && props.style_settings[3].value?hexToRgb(props.style_settings[3].value):hexToRgb(styles.navigationMenuColor);
+        styles.topBackgroundColor= props.style_settings && props.style_settings[4] && props.style_settings[4].value?hexToRgb(props.style_settings[4].value):hexToRgb(styles.topBackgroundColor);
+        styles.topTextColor= props.style_settings && props.style_settings[5] && props.style_settings[5].value?hexToRgb(props.style_settings[5].value):hexToRgb(styles.topTextColor);
+        styles.topIconColor= props.style_settings && props.style_settings[6] && props.style_settings[6].value?hexToRgb(props.style_settings[6].value):hexToRgb(styles.topIconColor);
+        styles.topSocialColor= props.style_settings && props.style_settings[7] && props.style_settings[7].value?hexToRgb(props.style_settings[7].value):hexToRgb(styles.topSocialColor);
+        styles.mainBackgroundColor= props.style_settings && props.style_settings[8] && props.style_settings[8].value?hexToRgb(props.style_settings[8].value):hexToRgb(styles.mainBackgroundColor);
+        styles.mainBackgroundTextColor= props.style_settings && props.style_settings[9] && props.style_settings[9].value?hexToRgb(props.style_settings[9].value):hexToRgb(styles.mainBackgroundTextColor);
+        styles.buttonBackgroundColor= props.style_settings && props.style_settings[10] && props.style_settings[10].value?hexToRgb(props.style_settings[10].value):hexToRgb(styles.buttonBackgroundColor);
+        styles.buttonTextColor= props.style_settings && props.style_settings[11] && props.style_settings[11].value?hexToRgb(props.style_settings[11].value):hexToRgb(styles.buttonTextColor);
+    });
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }} { --bottomBackgroundColor:{{
-            styles.bottomBackgroundColor
-        }}; --navigationTextColor: {{ styles.navigationTextColor }};
-        --topHeaderIconColor: {{ styles.topIconColor }}; --topHeaderTextColor:
-        {{ styles.topTextColor }}; }
+        #userBlockLayout-{{index}} {
+            --siteTitleFontSize:{{ styles.siteTitleFont }};
+            --siteTaglineFontSize:{{styles.siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{styles.siteNavigationMenuFont}};
+            --siteTitleColor:{{ styles.siteTitleColor }};
+            --siteTaglineColor:{{ styles.siteTaglineColor }};
+            --navigationMenuColor:{{ styles.navigationMenuColor }};
+            --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};
+            --headerIconTextColor: {{ styles.topTextColor}};
+            --headerIconColor: {{ styles.topIconColor}};
+            --headerIconTextColor: {{ styles.topTextColor}};
+            --socialIconColor: {{ styles.topSocialColor}};
+            --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
+            --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
+            --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
+            --headerButtonTextColor:{{ styles.buttonTextColor }};
+        }
+        {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
     <header class="relative">
-        <div class="">
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div
                     class="flex items-center justify-between flex-wrap gap-4 py-5"
                 >
                     <!-- logo -->
-                    <SiteTitle />
+                    <SiteTitle
+                        :centered="false"
+                        :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
+                        :site_title="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
+                        :site_tagline="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
+                        :show_title="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:false"
+                        :show_tagline="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
+                    />
                     <!-- contact & social icon -->
                     <div
                         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
                     >
-                        <Contact />
-                        <SocialIcon />
+                        <Contact :email_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[0].value:'email@domain.com'" :contact_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[1].value:'(+12)1234567890'" />
+                        <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:null" :urls="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].url)?props.layout_settings[9].url:null"/>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="bg-[var(--bottomBackgroundColor)]">
+        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
-                <Navigation />
+                <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
+                :class="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && props.layout_settings[10].fields[1].value)? '':'py-3'"
+                >
+                    <Navigation
+                        :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                    />
+                    <HeaderButton  :button_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:'#'"/>
+
+                </div>
             </div>
         </div>
     </header>

@@ -116,11 +116,11 @@ onMounted(() => {
     <div class=" ">
         <!--Delete Modal-->
         <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0" v-if="showDeleteModal">
-            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30" @click.prevent="toggleDeleteModal"></div>
+            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-90 opacity-50" @click.prevent="toggleDeleteModal"></div>
             <div class="flex justify-center items-center h-full w-full p-4">
                 <div class="z-1 w-full max-w-[631px]">
                     <!-- 504 -->
-                    <div class="bg-white relative rounded-2xl p-8">
+                    <div class="bg-white relative rounded-2xl p-6">
                         <div class="flex items-center justify-between pb-4">
                             <h2 class="text-xl text-base-100">
                                 Are you sure you want to delete?
@@ -129,14 +129,15 @@ onMounted(() => {
                                 <CrossSvg />
                             </button>
                         </div>
-                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                            This action <strong class="font-bold">cannot</strong> be undone.
-                            <span class="block sm:inline">Something seriously bad happened.</span>
-                        </div>
-                        <p class="mt-4 text-sm">
-                            This will permanently delete your website. Please type <strong class="font-bold">{{ store.companyProfile.title }}</strong> in the box to confirm.
+                        <div
+                    class="text-[#C53C32] mt-6 border-y font-medium border-[#F17168] py-3.5 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]"
+                >
+                    This action <span class="font-medium">CANNOT</span>  be undone!
+                </div>
+                        <p class="mt-6 ">
+                            This will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
                         </p>
-                        <Input type="text" class="mt-4" :placeholder="store.companyProfile.title" v-model="securityKey"/>
+                        <Input type="text" class="mt-6 min-h-[56px]" placeholder="Type here..." v-model="securityKey"/>
 
                         <div class="flex items-center justify-end mt-6 space-x-4">
                             <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">

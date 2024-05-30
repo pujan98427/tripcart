@@ -86,13 +86,13 @@ onMounted(async () => {
                         <div class="relative">
                             <Input
                                 v-model="companyProfile.phone_code"
-                                type="text" name="hs-leading-icon" class="max-w-[140px] w-full rounded-r-0 py-3 px-4 ps-11 rounded-lg text-sm "
+                                type="text" name="hs-leading-icon" class="max-w-[108px] w-full !rounded-r-[0] py-3 px-4  rounded-lg text-sm "
                                 placeholder="Code" @keyup="getCountryCode" @keydown="getCountryCode" @keypress="getCountryCode"/>
                             <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4">
                                 <span class="mb-1" v-if="selectedCode && selectedCode.length"> {{ selectedCode[0].flag_emoji }}</span>
                             </div>
                         </div>
-                        <Input v-model="companyProfile.phone_number" type="number" class="-ml-2.5 relative !rounded-l-[0]" placeholder="Enter phone number" />
+                        <Input v-model="companyProfile.phone_number" type="number" class="  !rounded-l-[0]" placeholder="Enter phone number" />
                     </div>
                     <ValidationError :errors="validationErrors.phone_number" />
                 </div>

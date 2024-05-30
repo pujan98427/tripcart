@@ -1,0 +1,24 @@
+<div class="header-icon flex items-center gap-8 text-lg">
+    @foreach ($social_icons as $social_icon)
+        @php
+            $iconMapping = [
+                'facebook' => 'FacebookSvg',
+                'x' => 'TwitterSvg',
+                'instagram' => 'InstagramSvg',
+                'linkedin' => 'LinkedinSvg',
+                'youtube' => 'YoutubeSvg',
+                'tripadvisor' => 'TripadvisorSvg',
+                'trustpilot' => 'TrustpilotSvg'
+            ];
+            $svgComponent = $iconMapping[$social_icon] ?? null;
+        @endphp
+        @if ($svgComponent)
+            <a
+                class="text-[rgb(var(--socialIconColor))] hover:text-[rgb(var(--primary-color-100))] text-sm"
+                href="{{ $social_icon_urls->$social_icon->value }}"
+            >
+                <x-svgs.{{ $svgComponent }} />
+            </a>
+        @endif
+    @endforeach
+</div>

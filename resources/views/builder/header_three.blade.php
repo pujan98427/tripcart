@@ -93,7 +93,7 @@
             class="flex items-center justify-between py-5"
         >
             <div class="flex">
-                <livewire:site-branding main />
+                <livewire:site-branding :site_logo="$siteLogo" />
             </div>
             <div class="flex lg:hidden">
                 <button

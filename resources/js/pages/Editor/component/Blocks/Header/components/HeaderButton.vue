@@ -1,31 +1,28 @@
 <script setup lang="ts">
 import { reactive } from "vue";
-interface Styles {
-    headerBtnTextColor: String;
-    headerBtnBgColor: String;
 
+interface PropsInterface {
+    button_text:string;
+    button_link:string;
+    radius:boolean;
 }
-const styles = reactive<Styles>({
-    headerBtnTextColor: "255,255,255",
-    headerBtnBgColor: "42,133,255",
 
+const props = withDefaults(defineProps<PropsInterface>(), {
+    button_text: "Departure Calendar",
+    button_link: "#",
+    radius:false,
 });
 </script>
 <template>
-    <component :is="'style'">
-        .header_button{
-            --header-btn-text-color:{{ styles.headerBtnTextColor }};
-            --header-btn-bg-color:{{ styles. headerBtnBgColor }};
-        }
-    </component>
-
     <a
-        class="header_button inline-block group w-full text-[rgb(var(--header-btn-text-color))] font-medium transition-all  py-3.5 px-6"
-        href=""
+    v-if="props.button_link"
+        class="header_button inline-block group  text-[rgb(var(--headerButtonTextColor))] font-medium transition-all  py-[11px] px-6"
+        :href="props.button_link"
+        :class="props.radius?'rounded-lg':''"
     >
-        Departure Calendar
+        {{ props.button_text??'Departure Calendar'}}
         <span
-            class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
+            class="inline-block transition-all ease-in-out ml-0 "
         >
             <svg
                 fill="none"
@@ -49,21 +46,21 @@ const styles = reactive<Styles>({
 <style >
 
 .header_button {
-    background: linear-gradient(rgba(0, 0, 0, 0), rgb(var(--header-btn-bg-color))),
+    background: linear-gradient(rgba(0, 0, 0, 0), rgb(var(--headerButtonBackgroundColor))),
         linear-gradient(
-            rgb(var(--header-btn-bg-color)),
-            rgb(var(--header-btn-bg-color))
+            rgb(var(--headerButtonBackgroundColor)),
+            rgb(var(--headerButtonBackgroundColor))
         );
 }
 
 .header_button:hover {
     background: linear-gradient(
             rgba(0, 0, 0, 0.2),
-            rgb(var(--header-btn-bg-color))
+            rgb(var(--headerButtonBackgroundColor))
         ),
         linear-gradient(
-            rgb(var(--header-btn-bg-color)),
-            rgb(var(--header-btn-bg-color))
+            rgb(var(--headerButtonBackgroundColor)),
+            rgb(var(--headerButtonBackgroundColor))
         );
 }
 </style>

@@ -108,7 +108,7 @@ const checkActiveRoute = (item) => {
             {{ item.label }}
         </div>
         <a
-            class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
+            class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
             v-if="(!item.to || item.items) && (item.visible !== false) && can(`${item.permission}`)"
             :href="item.url"
             @click="itemClick($event, item, index)"
@@ -137,13 +137,13 @@ const checkActiveRoute = (item) => {
             </span>
         </a>
         <router-link
-            class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-10 group"
+            class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
             v-if="item.to && !item.items && item.visible !== false"
             @click="itemClick($event, item, index)"
             :class="[
                 item.class,
                 {
-                    'active-route bg-primary-10 text-primary-100':
+                    'active-route bg-primary-20 text-primary-100':
                         checkActiveRoute(item),
                 },
             ]"
@@ -208,7 +208,7 @@ const checkActiveRoute = (item) => {
 }
 
 .active-menuitem > a {
-    @apply text-base-100 bg-primary-10;
+    @apply text-base-100 bg-primary-20;
 }
 
 .d-menu-list .layout-submenu .layout-submenu {

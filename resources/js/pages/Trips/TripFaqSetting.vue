@@ -81,7 +81,11 @@ function save(canEmit = true, showToast = true): void {
     // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
     faqs.value = faqs.value.filter((faq) => {
         if (faq.type === "faq") {
-            return faq.description && faq.description.blocks.length > 0 && faq.title.length > 0;
+            return (
+                faq.description &&
+                faq.description.blocks.length > 0 &&
+                faq.title.length > 0
+            );
         } else {
             return faq.title.length > 0;
         }
@@ -141,14 +145,14 @@ function saveDescription(index: number | string, data: object): void {
 }
 
 async function fetchSavedFaqs(): void {
-    try{
+    try {
         const response = await getTripFaqs(useTrip.getOldSlug);
         let savedFaqs = response.data.faqs;
         faqTitle.value = response.data.title;
         if (savedFaqs.length) {
             faqs.value = savedFaqs;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to load the faqs");
     }
 }
@@ -167,10 +171,6 @@ function deleteFaq(index: number | string): void {
 </script>
 <template>
     <div>
-        <the-section-header @saveChangedData="saveChangedData">{{
-            t("title")
-        }}</the-section-header>
-        <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -339,7 +339,7 @@ function deleteFaq(index: number | string): void {
             {{ t("add_faqs_section") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
+        <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
         </Button>
     </div>

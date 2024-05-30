@@ -90,7 +90,7 @@ onMounted(async () => {
         </p>
         <div class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"></div>
         <form class="space-y-6" @submit.prevent="storeUser">
-            <div class="flex flex-col md:items-center md:flex-row gap-4">
+            <div class="flex flex-col  md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-60">Basic Information</label>
                 </div>
@@ -117,7 +117,8 @@ onMounted(async () => {
             <div class="border-t border-base-30"></div>
 
             <!-- form field -->
-            <div class="flex flex-col md:items-center md:flex-row gap-4">
+            <div class="flex flex-col  md:flex-row gap-4">
+
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-60">Permissions</label>
                 </div>

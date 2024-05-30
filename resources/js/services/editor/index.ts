@@ -45,6 +45,11 @@ export async function getNavigation()
     return await Api().get("/navigations");
 }
 
+export async function getSpecificNavigation(navigation_slug)
+{
+    return await Api().get(`/navigations-details/${navigation_slug}`);
+}
+
 export async function deleteUserPageBlock(userBlockId)
 {
     return await Api().delete(`/user-page-blocks/${userBlockId}`);

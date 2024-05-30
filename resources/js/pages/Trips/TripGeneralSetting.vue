@@ -631,21 +631,7 @@ const dropImagesGallery = ($event) => {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header
-                :page-id="generalTrip.id ? generalTrip.id : null"
-                :seoSelectedImage="seoSelectedImage"
-                :trip-url="`${authStore.user.agency_domain}/${
-                    seoData.trip ?? ''
-                }/${generalTrip.slug}/`"
-                @removeSeoSelectedImage="removeSeoSelectedImage"
-                @toggleImageModalGeneral="toggleImageModalGeneral"
-                @updateSelectedImages="updateSelectedImages"
-                @saveChangedData="saveChangedData"
-            >
-                General
-            </the-section-header>
-            <div class="border-b border-base-20 pt-4 mb-6"></div>
-            <!-- field  -->
+            
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
@@ -1151,7 +1137,7 @@ const dropImagesGallery = ($event) => {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button button-type="submit" classes="py-[7px] px-6 inline-flex mt-8">
+        <Button button-type="submit" classes=" mt-8">
             Save & Continue
         </Button>
     </form>
@@ -1275,7 +1261,7 @@ const dropImagesGallery = ($event) => {
                     </div>
 
                     <div class="flex gap-4">
-                        <Button class="px-6 py-2" type="submit"> Add</Button>
+                        <Button  type="submit"> Add</Button>
                     </div>
                 </div>
             </form>

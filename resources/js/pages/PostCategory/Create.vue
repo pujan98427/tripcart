@@ -24,6 +24,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import { deletePostCategoryImage, getParentPostCategory, savePostCategory } from "@/services/post";
 import { getSeoData } from "@/services/seo";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -275,6 +276,8 @@ function closeFeaturedImageModal() {
     galleryDirective.attachmentDetail = false;
     closeModal();
 }
+
+const requireSeo = ref(false);
 </script>
 
 <template>
@@ -298,6 +301,19 @@ function closeFeaturedImageModal() {
                                         type="text"
                                     />
 
+                                    <div class="flex items-center gap-4" v-if="requireSeo">
+                                       
+                                     <a
+                                        :href="`${
+                                            authStore.user.agency_domain
+                                        }/${seoData.post_category ?? ''}/${
+                                            formData.slug
+                                        }/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a> 
                                     <button
                                         class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"
@@ -307,6 +323,8 @@ function closeFeaturedImageModal() {
                                         </span>
                                         SEO
                                     </button>
+                                </div>
+                                  
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.title"

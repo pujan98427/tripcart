@@ -262,10 +262,7 @@ const dropImagesGallery = ($event)=>{
     <div class="">
         <form @submit.prevent="createMapSetting">
             <div class="">
-                <div class=" ">
-                    <the-section-header @saveChangedData="saveChangedData">Map</the-section-header>
-                    <div class="border-b border-base-20 my-4"></div>
-                </div>
+               
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -415,7 +412,7 @@ const dropImagesGallery = ($event)=>{
                     </div>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
-                <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
+                <Button classes=" mt-8" type="submit">
                     Save & Continue
                 </Button>
             </div>

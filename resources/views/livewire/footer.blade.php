@@ -3,7 +3,7 @@
         {{ $this->style_settings[2]->value }}
     </style>
 @endif
-<footer class=" absolute bottom-0 left-0 right-0 p-[var(--section-spacing)] ">
+<footer class="  m-[var(--section-spacing)] ">
     <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))]"
     style="--bg-color:{{ $this->backgroundColor }};--footer-text-color:{{ $this->textColor }};">
         <div class="md:flex  md:items-center md:gap-4 md:flex-wrap {{ $this->showPaymentGateways && $this->copyrightMessage ? 'md:justify-between' : 'md:justify-center' }}">

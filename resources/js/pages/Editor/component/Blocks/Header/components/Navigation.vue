@@ -3,47 +3,34 @@ import { reactive, computed, watch, onMounted, ref } from "vue";
 import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
 import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
 import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { getSpecificNavigation } from "@/services/editor";
 const navigations = ref({});
-const navigationLists = ref({});
 
-interface Styles {
-    headerNavTextColor: String;
+interface PropsInterface {
+    navigation_id: string| number;
 }
-const styles = reactive<Styles>({
-    headerNavTextColor: "48, 55, 79",
-});
-const getNavigations = () => {
-    axios
-        .get("/navigations/lists")
-        .then((response: AxiosResponse) => {
-            navigations.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
-};
 
-const getNavigationLists = () => {
-    axios
-        .get("/navigations")
-        .then((response: AxiosResponse) => {
-            navigationLists.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
-};
+const props = withDefaults(defineProps<PropsInterface>(), {
+    navigation_id: 'default',
+});
+const getNavigations = async () => {
+    try{
+        const response = await getSpecificNavigation(props.navigation_id);
+        navigations.value = response.data;
+    }catch (error) {
+        console.log(error);
+    }
+}
+
 onMounted(() => {
-    // getNavigationLists();
-    // getNavigations();
+    getNavigations();
+});
+
+watch( props, () => {
+    getNavigations();
 });
 </script>
 <template>
-    <component :is="'style'">
-        .header_button{ --header-nav-text-color:{{ styles.headerNavTextColor }};
-        }
-    </component>
     <nav aria-label="Global" class="flex items-center justify-center">
         <div class="flex lg:hidden">
             <button
@@ -54,9 +41,11 @@ onMounted(() => {
                 <Bars3IconSvgVue />
             </button>
         </div>
+        
+        
         <div class="hidden lg:flex lg:items-center lg:gap-x-8">
             <div class="lg:flex lg:gap-x-8">
-                <ul class="lg:flex lg:gap-x-8 desktop-menu">
+                <ul class="lg:flex lg:gap-x-8  desktop-menu">
                     <li
                         v-for="(navigation, index) in navigations"
                         :key="index"
@@ -72,16 +61,16 @@ onMounted(() => {
                                 navigation.links && navigation.links.length < 1
                             "
                             :href="navigation.link"
-                            class="group-hover:text-primary-100 hover:text-primary-100"
+                            class="text-[rgb(var(--header-nav-text-color))] group-hover:text-primary-100 hover:text-primary-100 text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))]"
                             >{{ navigation.label }}</a
                         >
                         <span
                             v-else
-                            class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
+                            class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] hover:text-primary-100 cursor-pointer text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))]"
                         >
                             {{ navigation.label }}
                             <span
-                                class="inline-block rotate-180 text-[rgb(var( --header-nav-text-color))] group-hover:text-primary-100"
+                                class="inline-block rotate-180 text-[rgb(var( --header-nav-text-color))]  group-hover:text-primary-100"
                             >
                                 <ChevronDownSvgVue />
                             </span>
@@ -114,7 +103,7 @@ onMounted(() => {
                                     >
                                         {{ secondLevel.label }}
                                         <span
-                                            class="inline-block rotate-90 text-[rgb(var( --header-nav-text-color))]"
+                                            class="inline-block rotate-90 "
                                         >
                                             <ChevronDownSvgVue />
                                         </span>
@@ -152,4 +141,3 @@ onMounted(() => {
     </nav>
 </template>
 
-<style scoped></style>
