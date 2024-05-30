@@ -100,5 +100,35 @@ export type globalSetting = {
         }
     };
     typographySetting: Array<string>;
-    scrollToTopSetting: Array<string>;
+    scroll_to_top_setting: {
+        enable_scroll_to_top: {
+            type: "toggle",
+            text: "Enable Scroll To Top",
+            value: true,
+        },
+        bg_color: {
+            type: "color_picker",
+            text: "Background Color",
+            color: "#2A85FF",
+            showColorPicker: false,
+        },
+        size: {
+            type: "slider",
+            text: "Size",
+            value: 20,
+            unit: "px",
+        },
+        right_offset: {
+            type: "slider",
+            text: "Right Offset",
+            value: 40,
+            unit: "px",
+        },
+        bottom_offset: {
+            type: "slider",
+            text: "Bottom Offset",
+            value: 20,
+            unit: "px",
+        },
+    };
 }

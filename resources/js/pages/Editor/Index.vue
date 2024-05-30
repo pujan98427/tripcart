@@ -93,7 +93,7 @@ const globalSettings = ref<globalSetting>({
     color_setting: {brand: {title: "", color: "", showColorPicker: false}, heading: {title: "", color: "", showColorPicker: false}, body_text: {title: "", color: "", showColorPicker: false}},
     button_setting: [],
     typographySetting: [],
-    scrollToTopSetting: [],
+    scroll_to_top_setting: [],
 });
 const showDeleteModal = ref(false);
 const toggleCustomizer = ref(true);
@@ -257,7 +257,38 @@ interface Styles {
             }
         }
     },
-// typography, scroll to settings to be added later
+    scrollToTopSetting: {
+        enable_scroll_to_top: {
+            type: string,
+            text: string,
+            value: true,
+        },
+        bg_color: {
+            type: string,
+            text: string,
+            color: string,
+            showColorPicker: false,
+        },
+        size: {
+            type: string,
+            text: string,
+            value: number,
+            unit: string,
+        },
+        right_offset: {
+            type: string,
+            text: string,
+            value: number,
+            unit: string,
+        },
+        bottom_offset: {
+            type: string,
+            text: string,
+            value: number,
+            unit: string,
+        },
+    }
+// typography to be added later
 }
 
 const styles = reactive<Styles>({
@@ -361,6 +392,37 @@ const styles = reactive<Styles>({
             }
         }
     },
+    scrollToTopSetting: {
+        enable_scroll_to_top: {
+            type: "",
+            text: "",
+            value: globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true,
+        },
+        bg_color: {
+            type: "",
+            text: "",
+            color: globalSettings?.value?.scroll_to_top_setting?.bg_color?.color ?? "#2A85FF",
+            showColorPicker: false,
+        },
+        size: {
+            type: "",
+            text: "",
+            value: globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 56,
+            unit: globalSettings?.value?.scroll_to_top_setting?.size?.unit ?? "px",
+        },
+        right_offset: {
+            type: "",
+            text: "",
+            value: globalSettings?.value?.scroll_to_top_setting?.right_offset?.value ?? 40,
+            unit: globalSettings?.value?.scroll_to_top_setting?.right_offset?.unit ?? "px",
+        },
+        bottom_offset: {
+            type: "",
+            text: "",
+            value: globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.value ?? 20,
+            unit: globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.unit ?? "px",
+        },
+    },
 });
 
 watch(globalSettings, (newData) => {
@@ -383,6 +445,11 @@ watch(globalSettings, (newData) => {
         styles.buttonSetting.button_type_settings.hover.border_radius.right = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.right ?? "8")  + (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
         styles.buttonSetting.button_type_settings.hover.border_radius.bottom = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.bottom ?? "8")  + (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
         styles.buttonSetting.button_type_settings.hover.border_radius.left = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.left ?? "8")  + (styles?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
+        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
+        styles.scrollToTopSetting.bg_color.color = globalSettings?.value?.scroll_to_top_setting?.bg_color?.color ?? "#2A85FF";
+        styles.scrollToTopSetting.size.value = (globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48) + (globalSettings?.value?.scroll_to_top_setting?.size?.unit ?? "px");
+        styles.scrollToTopSetting.right_offset.value = (globalSettings?.value?.scroll_to_top_setting?.right_offset?.value ?? 20) + (globalSettings?.value?.scroll_to_top_setting?.right_offset?.unit ?? "px");
+        styles.scrollToTopSetting.bottom_offset.value = (globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.value ?? 20) + (globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.unit ?? "px");
     }
 });
 
@@ -409,6 +476,11 @@ watch(globalSettings, (newData) => {
             --hoverButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.hover.border_radius.right}};
             --hoverButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.hover.border_radius.bottom}};
             --hoverButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.hover.border_radius.left}};
+            --isScrollToTopButtonEnabled: {{styles.scrollToTopSetting.enable_scroll_to_top.value}};
+            --scrollToTopButtonSize: {{styles.scrollToTopSetting.size.value}};
+            --scrollToTopButtonBackgroundColor: {{styles.scrollToTopSetting.bg_color.color}};
+            --scrollToTopButtonRightOffset: {{styles.scrollToTopSetting.right_offset.value}};
+            --scrollToTopButtonBottomOffset: {{styles.scrollToTopSetting.bottom_offset.value}};
         }
 
     </component>
