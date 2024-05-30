@@ -30,10 +30,7 @@ router.beforeEach(async (to, from, next) => {
             }
         } else {
             next({
-                name: "login",
-                query: {
-                    redirect: to.fullPath
-                }
+                name: "login"
             });
         }
     } else {
