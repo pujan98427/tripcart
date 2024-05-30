@@ -96,19 +96,19 @@ class Header extends Component
             $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
         }
-        if ($this->menu_id === 'default') {
+        if ($this->menu_id === 'default' || $this->menu_id===null) {
             $this->navigations = $navigations;
+        }else{
+            $menu = AgencyNavigation::with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+                ->where('slug', $this->menu_id)
+                ->where('agency_id', $agency->id)
+                ->first(['title', 'id']);
+            $showService = new NavigationShowService($menu->menus);
+            $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+            $this->navigations = $slugs;
         }
-        $menu = AgencyNavigation::with([
-            'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-        ])
-            ->where('slug', $this->menu_id)
-            ->where('agency_id', $agency->id)
-            ->first(['title', 'id']);
-        $showService = new NavigationShowService($menu->menus);
-
-        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
-        $this->navigations = $slugs;
     }
 
     public function toggleMenu()

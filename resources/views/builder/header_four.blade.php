@@ -51,67 +51,26 @@
 @endpush
 
 <header class="relative">
-    <div class="hidden md:block">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden md:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
-                <livewire:site-branding main />
+                @if ($siteLogo || $siteTitle || $siteTagline)
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                @endif
                 <div class="flex items-center gap-4">
-                    <div
-                        class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
-                    >
-                        <div
-                            class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
-                        >
-                            <span
-                                class="inline-block align-middle text-[var(--topHeaderIconColor)]"
-                            >
-                                <x-svgs.PhoneSvg />
-                            </span>
-                            <p>(+12) 123 456 7890</p>
-                        </div>
-                        <div
-                            class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
-                        >
-                            <span
-                                class="inline-block align-middle text-[var(--topHeaderIconColor)]"
-                            >
-                                <x-svgs.EmailSvg />
-                            </span>
-                            <p>email@domain.com</p>
-                        </div>
-                    </div>
+                    @if ($contact_email || $contact_phone)
+                        <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                    @endif
                     <div class="">
-                        <a
-                            class="inline-block group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6"
-                            href=""
-                        >
-                            Departure Calendar
-                            <span
-                                class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
-                            >
-                                <svg
-                                    fill="none"
-                                    height="10"
-                                    viewBox="0 0 14 10"
-                                    width="14"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641"
-                                        stroke="currentcolor"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="1.67"
-                                    ></path>
-                                </svg>
-                            </span>
-                        </a>
+                        @if ($button_label)
+                            <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="bg-[var(--bottomBackgroundColor)]">
+    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <nav aria-label="Global" class="flex items-center justify-between">
                 <div class="flex lg:hidden">
@@ -123,27 +82,59 @@
                         <x-svgs.Bars3IconSvg />
                     </button>
                 </div>
+                <div class="hidden lg:flex lg:items-center lg:gap-x-8">
+                    <div class="lg:flex  lg:gap-x-8 ">
+                        <ul class="lg:flex lg:gap-x-8 desktop-menu">
+                            @foreach ($navigations as $navigation)
+                                <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
+                                    @if (count($navigation['links']) < 1)
+                                        <a href="{{ $navigation['link'] }}"
+                                            class="group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
+                                    @else
+                                        <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                            {{ $navigation['name'] }}
+                                            <span class="inline-block rotate-180 text-base-90 group-hover:text-[rgb(var(--primary-color-100))]">
+                                                <x-svgs.ChevronDownSvg />
+                                            </span>
+                                        </span>
+                                        <ul
+                                            class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px]">
+                                            @foreach ($navigation['links'] as $secondLevel)
+                                                <li
+                                                    class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
+                                                    @if (count($secondLevel['links']) > 0)
+                                                        <a href="{{ $secondLevel['link'] }}"
+                                                            class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]">
+                                                            {{ $secondLevel['name'] }}
+                                                            <span class="inline-block rotate-90 text-base-90">
+                                                                <x-svgs.ChevronDownSvg />
+                                                            </span>
+                                                        </a>
+                                                        <ul
+                                                            class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8  min-w-[230px]">
+                                                            @foreach ($secondLevel['links'] as $thirdLevel)
+                                                                <li class="relative group">
+                                                                    <a href="{{ $thirdLevel['link'] }}"
+                                                                        class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @else
+                                                        <a href="{{ $secondLevel['link'] }}"
+                                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $secondLevel['name'] }}</a>
+                                                    @endif
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
 
+                    </div>
+                </div>
                 <div class="hidden lg:flex items-center gap-8 text-lg">
-                    <a
-                        href=" "
-                        class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm"
-                    >
-                        <x-svgs.FacebookSvg />
-                    </a>
-                    <a
-                        href=""
-                        class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm"
-                    >
-                        <x-svgs.TwitterSvg />
-                    </a>
-
-                    <a
-                        href=""
-                        class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]"
-                    >
-                        <x-svgs.InstagramSvg />
-                    </a>
+                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                 </div>
             </nav>
             @if ($isOpen)
@@ -266,22 +257,3 @@
         </div>
     </div>
 </header>
-
-@push("scripts")
-    <script>
-        // document.addEventListener('handleNavigation', function() {
-        //     setTimeout(() => {
-        //         function isDescendant(parent, child) {
-        //             let node = child.parentNode;
-        //             while (node != null) {
-        //                 if (node === parent) {
-        //                     return true;
-        //                 }
-        //                 node = node.parentNode;
-        //             }
-        //             return false;
-        //         }
-        //     }, 1000);
-        // });
-    </script>
-@endpush
