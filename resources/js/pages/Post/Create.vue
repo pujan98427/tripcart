@@ -5,7 +5,6 @@ import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {computed, onMounted, reactive, ref, watch} from "vue";
-import {AxiosError, AxiosResponse} from "axios";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
@@ -23,7 +22,7 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
-import { getParent, savePostCategory, getPost, savePost, updatePost, deletePostImage } from "@/services/post";
+import { getParent, savePostCategory, getPost, savePost, modifyPost, deletePostImage } from "@/services/post";
 import { updateImageInfo } from "@/services/gallery";
 import NewPostEditor from "@/components/NewPostEditor.vue";
 
@@ -272,7 +271,7 @@ const fetchPost = async (slug: string): void => {
     }catch (e) {
         toast.error("Unable to fetch data");
     }finally {
-        loaded.value = false;
+        loaded.value = true;
     }
 };
 
@@ -309,7 +308,7 @@ const updatePost = async () => {
             formData.value.previous_image_id = originalImageId.value ?? "";
         }
 
-        const response = await updatePost(slug.value, { ...formData.value });
+        const response = await modifyPost(slug.value, { ...formData.value });
         toast.success("Updated successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;

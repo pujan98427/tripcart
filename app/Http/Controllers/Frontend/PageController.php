@@ -128,6 +128,28 @@ class PageController extends Controller
                 ->wherePublished(true)
                 ->first();
 
+            $previousPost = Post::query()
+                ->wherePublished(true)
+                ->where("created_at", "<", $post->created_at)
+                ->latest("created_at")
+                ->first();
+
+            $nextPost = Post::query()
+                ->wherePublished(true)
+                ->where("created_at", ">", $post->created_at)
+                ->oldest("created_at")
+                ->first();
+
+            $relatedPosts = Post::query()
+                ->wherePublished(true)
+                ->whereHas('postCategories', function ($q) use ($post) {
+                    $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
+                })
+                ->where('posts.id', '!=', $post->id)
+                ->latest('created_at')
+                ->limit(3)
+                ->get();
+
             if (!$post) {
                 abort(404);
             }
@@ -146,6 +168,9 @@ class PageController extends Controller
                 'frontend.posts.show',
                 [
                     'post'                => $post,
+                    'previous_post'       => $previousPost,
+                    'next_post'           => $nextPost,
+                    'related_posts'       => $relatedPosts,
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,

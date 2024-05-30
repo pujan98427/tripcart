@@ -50,6 +50,6 @@ Route::prefix('local/{account}')->group(function () {
     $seoDestination = $seo->destination;
 
     Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
-    Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
+    Route::get('{slug}', [PageController::class, 'show'])->name('page.show'); //it works as route for page and post both
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
 })->middleware(SubdomainValidation::class);

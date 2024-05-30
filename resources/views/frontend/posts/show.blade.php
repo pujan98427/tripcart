@@ -1,6 +1,6 @@
 @extends('layouts.master')
 @section('title')
-Posts
+    Posts
 @endsection
 <style>
     :root {
@@ -22,207 +22,231 @@ Posts
     }
 </style>
 @section('content')
-<div class="shadow-11">
-    @livewire('header', ['navigations' => $navigations])
-</div>
-
-<div class=" ">
-    <div class="container-1320 mx-auto pt-6">
-        @if ($breadcrumb_settings['enabled'])
-        <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-        @endif
-
+    <div class="shadow-11">
+        @livewire('header', ['navigations' => $navigations])
     </div>
-    <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
+
+    <div class=" ">
+        <div class="container-1320 mx-auto pt-6">
+            @if ($breadcrumb_settings['enabled'])
+                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+            @endif
+
+        </div>
+        <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
-            <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}"
-                class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm
+                <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}"
+                   class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
         </span>
-        <h1 class="text-6xl">{{ $post->title }}</h1>
-        <div
-            class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
-            @if ($post->author)
-            <span>
+            <h1 class="text-6xl">{{ $post->title }}</h1>
+            <div
+                class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
+                @if ($post->author)
+                    <span>
                 Written by: <a
-                    class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                    href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
+                            class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
+                            href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
                     $post->author->id]) }}">{{ $post->author->username ?? ($post->author->first_name . ' '.
                     $post->author->last_name) }}</a>
             </span>
-            @endif
-            <span>
+                @endif
+                <span>
                 Updated on {{ $post->updated_at->format("M d, Y") }}
             </span>
 
+            </div>
+            </span>
         </div>
-        </span>
+        @if ($post->featured_image)
+            <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
+
+                <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="" srcset="">
+                {{-- @else
+                <img src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
+                    class="rounded-[32px]" alt="" srcset=""> --}}
+            </figure>
+        @endif
+
     </div>
-    @if ($post->featured_image)
-    <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
-
-        <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="" srcset="">
-        {{-- @else
-        <img src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
-            class="rounded-[32px]" alt="" srcset=""> --}}
-    </figure>
-    @endif
-
-</div>
-<div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 ">
-    <div class="editor-content text-lg">
-        <div id="editorjs"></div>
-        <textarea type="hidden" id="blocks" class="hidden" name="blocks" hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
-    </div>
-
-    {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
-    {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
-    {{-- pagination --}}
-    <div class="flex mt-8">
-        <div class=" flex-1 ">
-            <a href="" class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
-                <x-svgs.ArrowLeftSvg  />
-                Previous
-            </a>
-            <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
-            <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] ">
-                <a href="" class="hover:text-[rgb(var(--primary-color-100))]">
-                Into the Wild: A Guide to Wildlife Safaris and Conservation Tourism
-                </a>
-            </h2>
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 ">
+        <div class="editor-content text-lg">
+            <div id="editorjs"></div>
+            <textarea type="hidden" id="blocks" class="hidden" name="blocks"
+                      hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
         </div>
-        <div class="text-right flex-1 ">
-            <a  href="" class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
-                Next
-                <span class="rotate-180">
-                    <x-svgs.ArrowLeftSvg  />
-                </span>
-            </a>
-            <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
-            <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] ml-auto">
-                <a href="" class="hover:text-[rgb(var(--primary-color-100))]">
-                    Capturing Wanderlust: Photography Tips and Tricks for Stunning Shots
 
-                </a>
-
-            </h2>
-        </div>
-    </div>
-    {{-- author --}}
-    @if($post->author)
-    <div class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-12 flex flex-col md:flex-row gap-4 md:gap-8 w-full">
-        <figure >
-            @if($post->author->bio)
-                <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]" src="{{ $post->author->bio }}" alt="">
-            @else
-                <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]" src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380" alt="">
-            @endif
-        </figure>
-        <div class="flex-1 text-center md:text-left">
-            <h3 class="text-3xl"> {{ $post->author->username ?? $post->author->firstname }}</h3>
-            <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
-            <div
-            class="flex items-center justify-center md:justify-start gap-2 mt-6"
-        >
-            <a
-                target="_blank"
-                href="{{ $post->author->facebook_link }}"
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
-            >
-                <x-svgs.FacebookSvg />
-            </a>
-            <a
-                target="_blank"
-                href="{{ $post->author->twitter_link }}"
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
-            >
-                <x-svgs.TwitterSvg />
-            </a>
-            <a
-                target="_blank"
-                href="{{ $post->author->linkedin_link }}"
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
-            >
-                <x-svgs.LinkedInSvg />
-            </a>
-            <a
-                target="_blank"
-                href="{{ $post->author->youtube_link }}"
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
-            >
-                <x-svgs.YoutubeSvg />
-            </a>
-            <a
-                target="_blank"
-                href="{{ $post->author->instagram_link }}"
-                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
-            >
-                <x-svgs.InstagramSvg />
-            </a>
-        </div>
-        </div>
-    </div>
-    @endif
-
-</div>
-<div class="container-1320 mx-auto mt-10 md:mt-24">
-        {{-- related posts --}}
-    <h2 class="text-center text-6xl mb-10 md:mb-16">Related Posts</h2>
-        <div
-        class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] "
-    >
-        {{-- @foreach ($posts as $post) --}}
-            <div>
-                <figure>
-                    {{-- @if () --}}
-                        <a
-                            href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
-                        >
-                            <img
-                                src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
-                                width="100%"
-                                class="rounded-t-2xl"
-                                alt=""
-                                srcset=""
-                            />
-                        </a>
-                    {{-- @else --}}
-                        {{-- <div
-                            class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
-                            style="aspect-ratio: 13.5 / 9"
-                        ></div> --}}
-                    {{-- @endif --}}
-                </figure>
-                <div
-                    class="p-6  border border-[rgb(var(--base-color-30))] rounded-b-2xl"
-                >
-                <div class="">
-                    <span class="inline-flex items-center gap-2">
-                        {{-- @foreach () --}}
-                           <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                        {{-- @endforeach --}}
-                    </span>
-                </div>
-                    <h2 class="text-xl mt-4">
-                        <a
-                            href=""
-                            class="hover:text-[rgb(var(--primary-color-100))]"
-                        >
-                        The Ultimate Guide to Travel Engine: Empowering Your Wanderlust
+        {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
+        {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
+        {{-- pagination --}}
+        <div class="flex mt-8">
+            @if($previous_post)
+                <div class=" flex-1 ">
+                    <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                       class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
+                        <x-svgs.ArrowLeftSvg />
+                        Previous
+                    </a>
+                    <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
+                    <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] ">
+                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                           class="hover:text-[rgb(var(--primary-color-100))]">
+                            {{ $previous_post->title }}
                         </a>
                     </h2>
+                </div>
+            @endif
+            @if($next_post)
+                <div class="text-right flex-1 ">
+                    <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                       class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
+                        Next
+                        <span class="rotate-180">
+                    <x-svgs.ArrowLeftSvg />
+                </span>
+                    </a>
+                    <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
+                    <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] ml-auto">
+                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                           class="hover:text-[rgb(var(--primary-color-100))]">
+                            {{ $next_post->title}}
+                        </a>
 
-                    <a
-
-                        class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
+                    </h2>
+                </div>
+            @endif
+        </div>
+        {{-- author --}}
+        @if($post->author)
+            <div
+                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-12 flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                <figure>
+                    @if($post->author->avatar)
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                             src="{{ $post->author->avatar }}" alt="">
+                    @else
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                             src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
+                             alt="">
+                    @endif
+                </figure>
+                <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-3xl"> {{ $post->author->username ?? $post->author->firstname }}</h3>
+                    <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
+                    <div
+                        class="flex items-center justify-center md:justify-start gap-2 mt-6"
                     >
-                        Read more
-                        <span
-                            class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
+                        <a
+                            target="_blank"
+                            href="{{ $post->author->facebook_link }}"
+                            class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                         >
+                            <x-svgs.FacebookSvg />
+                        </a>
+                        <a
+                            target="_blank"
+                            href="{{ $post->author->twitter_link }}"
+                            class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                        >
+                            <x-svgs.TwitterSvg />
+                        </a>
+                        <a
+                            target="_blank"
+                            href="{{ $post->author->linkedin_link }}"
+                            class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                        >
+                            <x-svgs.LinkedInSvg />
+                        </a>
+                        <a
+                            target="_blank"
+                            href="{{ $post->author->youtube_link }}"
+                            class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                        >
+                            <x-svgs.YoutubeSvg />
+                        </a>
+                        <a
+                            target="_blank"
+                            href="{{ $post->author->instagram_link }}"
+                            class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                        >
+                            <x-svgs.InstagramSvg />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+    </div>
+@if ($related_posts->count())
+    <div class="container-1320 mx-auto mt-10 md:mt-24">
+        {{-- related posts --}}
+        <h2 class="text-center text-6xl mb-10 md:mb-16">Related Posts</h2>
+        <div
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] "
+        >
+            @foreach ($related_posts as $post)
+                <div>
+                    <figure>
+                        <a
+                            target="_blank"
+                            href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                        >
+                            @if ($post->featured_image)
+                                <img
+                                    src="{{ $post->featured_image }}"
+                                    width="100%"
+                                    class="rounded-t-2xl"
+                                    alt=""
+                                    srcset=""
+                                />
+
+                                <img
+                                    src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
+                                    width="100%"
+                                    class="rounded-t-2xl"
+                                    alt=""
+                                    srcset=""
+                                />
+                            @else
+                                <div
+                                    class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
+                                    style="aspect-ratio: 13.5 / 9"
+                                ></div>
+                            @endif
+                        </a>
+                    </figure>
+                    <div
+                        class="p-6  border border-[rgb(var(--base-color-30))] rounded-b-2xl"
+                    >
+                        <div class="">
+                            <span class="inline-flex items-center gap-2">
+                                 @foreach ($post->postCategories as $postCategory)
+                                   <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}"
+                                      class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                 @endforeach
+                            </span>
+                        </div>
+                        <h2 class="text-xl mt-4">
+                            <a
+                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug])}}"
+                                target="_blank"
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                            >
+                                {{ $post->title }}
+                            </a>
+                        </h2>
+
+                        <a
+                            href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                            class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
+                        >
+                            Read more
+                            <span
+                                class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
+                            >
                             <svg
                                 width="14"
                                 height="10"
@@ -239,12 +263,13 @@ Posts
                                 />
                             </svg>
                         </span>
-                    </a>
+                        </a>
+                    </div>
                 </div>
-            </div>
-        {{-- @endforeach --}}
+            @endforeach
+        </div>
     </div>
-</div>
+@endif
 
 @endsection
 @vite('resources/js/editor.js')
