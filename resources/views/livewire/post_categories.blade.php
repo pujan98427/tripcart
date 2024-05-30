@@ -92,9 +92,8 @@
                                     @switch($block["type"])
                                         @case("paragraph")
                                             <p>
-                                                {!! Illuminate\Support\Str::limit($block["data"]["text"], 55) !!}...
+                                                {{ Illuminate\Support\Str::limit($block["data"]["text"], 55) }}...
                                             </p>
-
                                             @break
                                             {{-- Add more cases for other block types --}}
                                         @default

@@ -23,6 +23,7 @@ class PostCategoryController extends Controller
         if (!$category) {
             abort(404);
         }
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
         $domain = $request->route('account');
         $agency = Agency::with([
@@ -31,7 +32,7 @@ class PostCategoryController extends Controller
             ]),
         ])->where('domain', $domain)->first();
 
-        if (is_null($domain)){
+        if (is_null($domain)) {
             $url = request()->getHttpHost();
             $agency = Agency::where('custom_domain', "https://$url")->first();
             $domain = $agency->domain;
@@ -55,8 +56,10 @@ class PostCategoryController extends Controller
             ->whereHas("postCategories", function ($q) use ($category) {
                 $q->where("post_categories.id", $category->id);
             })
+            ->wherePublished(true)
             ->where("user_id", $agency->user_id)
             ->paginate(config('travel-sass.search_per_page'));
+
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];

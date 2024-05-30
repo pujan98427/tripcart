@@ -24,6 +24,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActivityImage} from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import { updateImageInfo } from "@/services/gallery";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -397,15 +398,28 @@ function closeFeaturedImageModal() {
                                     placeholder="Activity Name"
                                     type="text"
                                 />
-                                <button
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                    @click.prevent="toggleSeoModal"
-                                >
-                                    <span>
-                                        <RankSvg />
-                                    </span>
-                                    SEO
-                                </button>
+                                <div class="flex items-center gap-4">
+                                    <a
+                                        :href="`${
+                                            authStore.user.agency_domain
+                                        }/${seoData.activity ?? ''}/${
+                                            formData.slug
+                                        }/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+                                    <button
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        @click.prevent="toggleSeoModal"
+                                    >
+                                        <span>
+                                            <RankSvg />
+                                        </span>
+                                        SEO
+                                    </button>
+                                </div>
                             </div>
 
                             <ValidationError :errors="validationErrors.name" />

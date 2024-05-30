@@ -106,6 +106,7 @@ if ($agency) {
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
+            $seoCategory = $seo->post_category;
 
             $searchClass = "App\Livewire\Search";
 
@@ -114,8 +115,9 @@ if ($agency) {
             Route::get("/$seoActivity", [ActivityController::class, 'index']);
             Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
-
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get("/" . $seoCategory . "/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+
             Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
         }
 

@@ -13,7 +13,6 @@ class ActivityFrontController extends Controller
 {
     public function index(Request $request, $domain, $activity_url)
     {
-        $domain = $domain;
         $agency = Agency::where('domain', $domain)->first();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
