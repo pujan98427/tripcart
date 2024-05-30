@@ -16,10 +16,10 @@ export type globalSetting = {
             showColorPicker: boolean,
         }
     };
-    buttonSetting: {
+    button_setting: {
         font_size: {
             type: string,
-            value: number,
+            value: string,
             unit: string,
         },
         button_type_settings: {
@@ -30,7 +30,7 @@ export type globalSetting = {
                 },
                 isActive: {
                     type: string,
-                    value: booelan,
+                    value: boolean,
                 },
                 text_color: {
                     type: string,
@@ -54,10 +54,10 @@ export type globalSetting = {
                     type: string,
                     unit: string,
                     title: string,
-                    top: number,
-                    right: number,
-                    bottom: number,
-                    left: number,
+                    top: string,
+                    right: string,
+                    bottom: string,
+                    left: string,
                 }
             },
             hover: {
@@ -91,10 +91,10 @@ export type globalSetting = {
                     type: string,
                     unit: string,
                     title: string,
-                    top: number,
-                    right: number,
-                    bottom: number,
-                    left: number,
+                    top: string,
+                    right: string,
+                    bottom: string,
+                    left: string,
                 }
             }
         }
