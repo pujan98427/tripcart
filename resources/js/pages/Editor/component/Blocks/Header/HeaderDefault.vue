@@ -131,7 +131,7 @@ watch( props, () => {
                     aria-label="Global"
                     class="flex items-center justify-between py-4"
                 >
-                    <div class="flex lg:flex-1" v-if=" props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null || props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null || props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null">
+                    <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
                         <SiteTitle
                             :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
                             :site_title="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
