@@ -1,11 +1,12 @@
 <script lang="ts" setup>
 import {onMounted, ref} from "vue";
 import {ColorPicker} from "vue-color-kit";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
 import { createToaster } from "@/toast";
 import Input from "@/components/Input.vue";
 import Slider from "@vueform/slider";
+import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
+import Button from "@/components/Button.vue";
 
 const toast = createToaster();
 const currentButtonType = ref<string>("normal");
@@ -177,7 +178,6 @@ async function getSetting(){
         const response = await fetchGlobalSettings();
         buttonSettings.value = response.data.button_setting ?? buttonSettings.value;
         buttonSettings.value.button_type_settings.normal.isActive.value = true; // making the normal button type setting active in default
-        toast.success("Fetched Successfully");
     }catch(error){
         toast.error("Unable to fetch color settings");
     }
@@ -195,158 +195,168 @@ async function saveSetting(){
 </script>
 
 <template>
-    <div class="p-3">
-        <h2>Button Properties</h2>
-        <div>
-            <div
-            >
-                <div class="flex justify-between items-center gap">
-                    <label for="font_size">Font Size</label>
-                    <div class="flex justify-between items-center gap-2">
-                        <div v-for="(unit, index) in dimensionUnits">
-                            <Input
-                                :id="'font-size' + unit.type"
-                                v-model="buttonSettings.font_size.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                :value="unit.type"
-                                name="border_radius_unit"
-                            />
-                            <label
-                                :for="'font-size' + unit.type"
-                                class="rounded cursor-pointer"
-                                :class="buttonSettings.font_size.unit === unit.type ? 'text-blue-400' : ''"
-                            >{{ unit.text }}</label>
+    <div class="relative">
+        <div class="p-6 ">
+            <label
+                class="text-sm inline-block font-bold"
+            >Button Properties</label>
+            <div>
+                <div
+                >
+                    <div class="flex justify-between items-center gap">
+                        <label class="text-sm font-medium">Font Size</label>
+                        <div class="flex justify-between items-center gap-2 text-sm font-medium mt-4">
+                            <div v-for="(unit, index) in dimensionUnits">
+                                <Input
+                                    :id="'font-size' + unit.type"
+                                    v-model="buttonSettings.font_size.unit"
+                                    type="radio"
+                                    class="text-center hidden"
+                                    :value="unit.type"
+                                    name="border_radius_unit"
+                                />
+                                <label
+                                    :for="'font-size' + unit.type"
+                                    class="rounded cursor-pointer"
+                                    :class="buttonSettings.font_size.unit === unit.type ? 'text-blue-400' : ''"
+                                >{{ unit.text }}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex-1 flex gap-4 items-center my-4"
+                    >
+                        <Slider
+                            v-model="buttonSettings.font_size.value"
+                            :tooltips="false"
+                            :min="3"
+                            :max="100"
+                            :step="1"
+                        ></Slider>
+                        <div
+                            v-numericOnly
+                            class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                            contenteditable="true"
+                        >
+                            {{ buttonSettings.font_size.value }}
                         </div>
                     </div>
                 </div>
-                <div
-                    class="flex-1 flex gap-4 items-center mt-2.5"
-                >
-                    <Slider
-                        v-model="buttonSettings.font_size.value"
-                        :tooltips="false"
-                        :min="3"
-                        :max="100"
-                        :step="1"
-                    ></Slider>
-                    <div
-                        v-numericOnly
-                        class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                        contenteditable="true"
-                    >
-                        {{ buttonSettings.font_size.value }}
-                    </div>
-                </div>
             </div>
-        </div>
-        <fieldset
-            class="mt-4 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
-        >
-            <span
-                v-for="(type, index) in buttonSettings.button_type_settings"
-                :key="index"
-                class="block flex-1"
+            <fieldset
+                class="mt-6 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
             >
-                <span v-if="type.title.type === 'text'">
-                    <input
-                        :id="type.title.text"
-                        v-model="type.isActive.value"
-                        name="button_type"
-                        :value="type.title.text"
-                        class="hidden peer"
-                        type="radio"
-                        :checked="
-                                index === currentButtonType
-                        "
-                    />
-                    <label
-                        :for="index"
-                        class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
-                        @click="switchButtonType(index)"
-                    >
-                        {{ type.title.text }}
-                    </label>
-                </span>
-            </span>
-        </fieldset>
-
-        <div v-for="(typeSetting, index) in buttonSettings.button_type_settings[currentButtonType]" class="relative my-2">
-            <div v-if="typeSetting.type === 'color_picker'" class="flex justify-between items-center">
-                <label
-                    for="brand_color"
-                    class="rounded cursor-pointer"
-                >{{  typeSetting.title  }}</label>
-
                 <span
-                    :style="`background-color: ${typeSetting.color}`"
-                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
-                    @click="showColorPicker(index)"
+                    v-for="(type, index) in buttonSettings.button_type_settings"
+                    :key="index"
+                    class="block flex-1"
                 >
+                    <span v-if="type.title.type === 'text'">
+                        <input
+                            :id="type.title.text"
+                            v-model="type.isActive.value"
+                            name="button_type"
+                            :value="type.title.text"
+                            class="hidden peer"
+                            type="radio"
+                            :checked="
+                                    index === currentButtonType
+                            "
+                        />
+                        <label
+                            :for="index"
+                            class="gap-2 py-2 inline-block rounded-md cursor-pointer text-sm peer-checked:bg-white peer-checked:shadow-17 hover:shadow-17 hover:bg-white transition-all duration-300 w-full text-center ease-in-out px-4"
+                            @click="switchButtonType(index)"
+                        >
+                            {{ type.title.text }}
+                        </label>
+                    </span>
                 </span>
-            </div>
-            <div v-if="typeSetting.type === 'color_picker' && typeSetting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute " >
-                <ColorPicker
-                    :color="typeSetting.color"
-                    :colors-default="defaultColors"
-                    :sucker-area="[]"
-                    :sucker-canvas="null"
-                    :sucker-hide="typeSetting.type !== 'color_picker' && !typeSetting.showColorPicker"
-                    theme="light"
-                    @open-sucker="openSucker"
-                    @change-color="
-                            changeColor
-                        "
-                />
-                <button
-                    @click="showColorPicker(index)"
-                >
-                    Close
-                </button>
-            </div>
+            </fieldset>
 
-            <div v-if="typeSetting.type === 'input_radius'" >
-                <div class="flex justify-between items-center">
+            <div v-for="(typeSetting, index) in buttonSettings.button_type_settings[currentButtonType]" class="relative my-2">
+                <div v-if="typeSetting.type === 'color_picker'" class="flex justify-between items-center my-4">
                     <label
-                        for="border_radius"
+                        for="brand_color"
                         class="rounded cursor-pointer"
                     >{{  typeSetting.title  }}</label>
 
-                    <div class="flex justify-between items-center gap-2">
-                        <div v-for="(unit, index) in dimensionUnits">
-
-                            <Input
-                                :id="'border-radius' + unit.type"
-                                v-model="typeSetting.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                name="border_radius_unit"
-                                :value="unit.type"
-                            />
-                            <label
-                                :for="'border-radius' + unit.type"
-                                class="rounded cursor-pointer"
-                                :class="typeSetting.unit === unit.type ? 'text-blue-400' : ''"
-                            >{{ unit.text }}</label>
-                        </div>
-                    </div>
+                    <span
+                        :style="`background-color: ${typeSetting.color}`"
+                        class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                        @click="showColorPicker(index)"
+                    >
+                    </span>
+                </div>
+                <div v-if="typeSetting.type === 'color_picker' && typeSetting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute " >
+                    <ColorPicker
+                        :color="typeSetting.color"
+                        :colors-default="defaultColors"
+                        :sucker-area="[]"
+                        :sucker-canvas="null"
+                        :sucker-hide="typeSetting.type !== 'color_picker' && !typeSetting.showColorPicker"
+                        theme="light"
+                        @open-sucker="openSucker"
+                        @change-color="
+                                changeColor
+                            "
+                    />
+                    <button
+                        @click="showColorPicker(index)"
+                    >
+                        Close
+                    </button>
                 </div>
 
-                <div class="flex justify-around items-center my-2">
-                    <div class="w-[62px] block text-center gap-1 text-blue-400" v-for="(option, index1) in borderRadiusOptions">
-                        <Input
-                            v-model="typeSetting[index1]"
-                            type="text"
-                            class="text-center border border-blue-300"
-                        />
+                <div v-if="typeSetting.type === 'input_radius'" >
+                    <div class="flex justify-between items-center mt-6">
                         <label
                             for="border_radius"
                             class="rounded cursor-pointer"
-                        >{{option.text}}</label>
+                        >{{  typeSetting.title  }}</label>
+
+                        <div class="flex justify-between items-center gap-2 text-sm font-medium">
+                            <div v-for="(unit, index) in dimensionUnits">
+                                <Input
+                                    :id="'border-radius' + unit.type"
+                                    v-model="typeSetting.unit"
+                                    type="radio"
+                                    class="text-center hidden"
+                                    name="border_radius_unit"
+                                    :value="unit.type"
+                                />
+                                <label
+                                    :for="'border-radius' + unit.type"
+                                    class="rounded cursor-pointer"
+                                    :class="typeSetting.unit === unit.type ? 'text-blue-400' : ''"
+                                >{{ unit.text }}</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-around items-center my-2">
+                        <div class="w-[62px] block text-center gap-1 text-blue-400" v-for="(option, index1) in borderRadiusOptions">
+                            <Input
+                                v-model="typeSetting[index1]"
+                                type="text"
+                                class="text-center border border-blue-300"
+                            />
+                            <label
+                                for="border_radius"
+                                class="rounded cursor-pointer"
+                            >{{option.text}}</label>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <ButtonOutline @click="saveSetting">Save Settings</ButtonOutline>
+        <div class="mx-6 fixed min-w-[272px] bottom-9">
+            <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
+                <span>
+                    <SaveSettingSvg />
+                </span>
+                Save Settings
+            </Button>
+        </div>
     </div>
 </template>

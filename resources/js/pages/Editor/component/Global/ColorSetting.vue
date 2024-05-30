@@ -2,8 +2,9 @@
 import { ref, onMounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import { fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting/index.ts";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import { createToaster } from "@/toast";
+import Button from "@/components/Button.vue";
+import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
 
 const toast = createToaster();
 const currentIndex = ref<string>("");
@@ -65,7 +66,6 @@ async function getSetting(){
     try{
         const response = await fetchGlobalSettings();
         colorSettings.value = response.data.color_setting ?? colorSettings.value;
-        toast.success("Fetched Successfully");
     }catch(error){
         toast.error("Unable to fetch color settings");
     }
@@ -81,20 +81,20 @@ async function saveSetting(){
 
 </script>
 <template>
-    <div>
-        <div v-for="(setting, index) in colorSettings" class="flex justify-between p-4 items-center">
+    <div class="relative">
+        <div v-for="(setting, index) in colorSettings" class="flex items-center justify-between p-4">
             <label
                     for="brand_color"
-                    class="rounded cursor-pointer"
+                    class="text-sm inline-block"
             >{{  setting.title  }}</label>
-            <div class="relative">
+            <div class="relative inline-flex">
                 <span
                     :style="`background-color: ${setting.color}`"
                     class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                     @click="showColorPicker(index)"
                 >
                 </span>
-                <div v-if="setting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute ">
+                <div v-if="setting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]">
                     <ColorPicker
                         :color="setting.color"
                         :colors-default="defaultColors"
@@ -115,6 +115,13 @@ async function saveSetting(){
                 </div>
             </div>
         </div>
-        <ButtonOutline @click="saveSetting">Save Settings</ButtonOutline>
+        <div class="mx-6 fixed min-w-[272px] bottom-9">
+            <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
+                <span>
+                    <SaveSettingSvg />
+                </span>
+                Save Settings
+            </Button>
+        </div>
     </div>
 </template>
