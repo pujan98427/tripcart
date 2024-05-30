@@ -58,64 +58,9 @@
     <div class="bg-base-90 ">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
-                <div class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3">
-                    @if ($contact_email)
-                        <div class="inline-flex items-center gap-2 text-sm text-[rgb(var(--white-color))]">
-                            <span class="inline-block align-middle">
-                                <x-svgs.EmailSvg />
-                            </span>
-                            <p>{{ $contact_email }}</p>
-                        </div>
-                    @endif
-                    @if ($contact_phone)
-                        <div class="inline-flex items-center gap-2 text-sm  text-[rgb(var(--white-color))]">
-                            <span class="inline-block align-middle"><x-svgs.PhoneSvg />
-                            </span>
-                            <p>{{ $contact_phone }}</p>
-                        </div>
-                    @endif
-                </div>
+                <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                 <div class="flex items-center gap-8">
-                    <div class="flex items-center gap-8 text-lg">
-                        @foreach ($social_icons as $social_icon)
-                            @if ($social_icon == 'facebook')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
-                                    <x-svgs.FacebookSvg />
-                                </a>
-                            @elseif ($social_icon == 'twitter')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
-                                    <x-svgs.TwitterSvg />
-                                </a>
-                            @elseif ($social_icon == 'instagram')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                                    <x-svgs.InstagramSvg />
-                                </a>
-                            @elseif ($social_icon == 'linkedin')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                                    <x-svgs.LinkedInSvg />
-                                </a>
-                            @elseif ($social_icon == 'youtube')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                                    <x-svgs.YoutubeSvg />
-                                </a>
-                            @elseif ($social_icon == 'tripadvisor')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                                    <x-svgs.TripadvisorSvg />
-                                </a>
-                            @elseif ($social_icon == 'trustpilot')
-                                <a href="{{ $social_icon_urls->$social_icon->value }}"
-                                    class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))]">
-                                    <x-svgs.TrustpilotSvg />
-                                </a>
-                            @endif
-                        @endforeach
-                    </div>
+                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                     @if ($button_label)
                         <a href="{{ $button_url }}" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
                             {{ $button_label }}  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
