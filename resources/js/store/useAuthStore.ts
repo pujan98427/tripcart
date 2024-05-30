@@ -3,27 +3,12 @@ import { computed, ref } from "vue";
 import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
 import { Profile } from "@/services/account/types.ts";
-import axios from "axios";
 import { fetchUserData } from "@/services/account/index.ts";
 
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
-    const user = ref<Profile>({
-        name: "",
-        first_name: "",
-        last_name: "",
-        email: "",
-        email_verified: false,
-        avatar: "",
-        agency_configured: false,
-        signature: "",
-        domain: "",
-        currency: "",
-        has_custom_domain: false,
-        custom_domain: "",
-        agency_domain: "",
-    });
+    const user = ref<Profile>(<Profile>{});
 
     const isAuthenticated = computed(() => {
         return authenticated.value;
@@ -45,10 +30,10 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         return user.value.avatar;
     });
 
-    const fetchUser = () => {
+    const fetchUser = async () => {
         fetched.value = true;
         // eslint-disable-next-line no-undef
-        fetchData();
+        await fetchData();
     };
 
     const getUser = () => {

@@ -3,9 +3,11 @@
 namespace App\Providers;
 
 // use Illuminate\Support\Facades\Gate;
+use App\Enums\UserType;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -23,6 +25,9 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::before(function ($user, $ability) {
+            return $user->getUserType() == UserType::TRAVELADMIN->value;
+        });
         VerifyEmail::toMailUsing(
             function ($notifiable, $url) {
                 return (new MailMessage)
@@ -32,9 +37,11 @@ class AuthServiceProvider extends ServiceProvider
                     ->line("You’re receiving this email because you recently signed up for a Travel Engine account.")
                     ->line('Confirm your email address get started on TravelEngine by clicking the button below.')
                     ->action('Confirm Email Address', $url)
-                    ->line('If you didn’t register on TravelEngine, there’s nothing to worry about - you can safely ignore it.')
+                    ->line('If you did not register on TravelEngine, there’s nothing to worry about - you can safely ignore it.')
                     ->salutation('— The Travel Engine team');
             }
         );
+
+
     }
 }

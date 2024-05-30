@@ -78,9 +78,9 @@ const model = shallowRef([
 
 async function initData() {
     await store.dispatchGetGalleryImages();
-    await accountStore.dispatchGetAgencyProfile();
-    accountStore.dispatchGetCountries();
-    accountStore.dispatchGetTimezones();
+    // await accountStore.dispatchGetAgencyProfile();
+    await accountStore.dispatchGetCountries();
+    await accountStore.dispatchGetTimezones();
 }
 
 onMounted(() => {
@@ -97,7 +97,7 @@ onMounted(() => {
                 <aside class="w-[265px] fixed top-0 bg-base-10 bottom-0 left-0 z-[9998] border-r border-base-30 transition-all duration-300 ease-in-out">
                     <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
                         <div class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3">
-                            <GoBackButton @back="router.push({ name: 'dashboard' })" >Back</GoBackButton>
+                            <GoBackButton @back="router.go(-1)" />
                         </div>
                         <ul class="pb-10 d-menu-list mx-4">
                             <template v-for="(item, i) in model" :key="item">

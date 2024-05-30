@@ -58,12 +58,12 @@ const fetchPosts = async () => {
             filters.value.page = response.data.meta.current_page;
             loading.value = false;
         }
-    }catch (e) {
+    }catch (error) {
         toast.error(error.response.data.message);
     }finally {
         loading.value = false;
         if (
-            posts.value.data.length < 1 &&
+            posts.value.data?.length < 1 &&
             filters.value.search_post.length > 0
         ) {
             emptyMessage.value.title = `${filters.value.search_post} doesn't exist`;

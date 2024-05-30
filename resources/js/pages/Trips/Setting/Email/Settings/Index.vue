@@ -71,7 +71,7 @@ const saveIntegrationData = async () => {
             integration_data: selectedIntegrationData.value
         });
         toast.success("Saved Successfully");
-    }catch (e) {
+    }catch (error) {
         emailSettingsValidationErrors.value = error.response.data.errors;
         integrationValidationErrors.value = formatErrorResponse(error.response.data).errors;
         toast.error("Error while saving integration");

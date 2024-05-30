@@ -28,11 +28,16 @@ const props = defineProps({
         default: null,
     },
 });
+const permission = ref();
 
+function checkPermission(val){
+    permission.value =  "'"+val+"'";
+}
 const isActiveMenu = ref(false);
 const itemKey = ref(null);
-
 onBeforeMount(() => {
+    // permission.value = props.item.permission;
+    checkPermission(props.item.permission);
     itemKey.value = props.parentItemKey
         ? props.parentItemKey + "-" + props.index
         : String(props.index);
@@ -104,7 +109,7 @@ const checkActiveRoute = (item) => {
         </div>
         <a
             class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
-            v-if="(!item.to || item.items) && item.visible !== false"
+            v-if="(!item.to || item.items) && (item.visible !== false) && can(`${item.permission}`)"
             :href="item.url"
             @click="itemClick($event, item, index)"
             :class="item.class"
@@ -112,7 +117,6 @@ const checkActiveRoute = (item) => {
             tabindex="0"
         >
             <!-- <i :class="item.icon" class="layout-menuitem-icon"></i> -->
-
             <span class="inline-flex items-center gap-3">
                 <template v-if="item.icon">
                     <item.icon
@@ -178,12 +182,12 @@ const checkActiveRoute = (item) => {
                     leave-active-class="transition ease-in duration-100"
                     leave-from-class="transform opacity-100 scale-100"
                     leave-to-class="transform opacity-0 scale-95"
-                
+
             v-if="item.items && item.visible !== false"
             name="layout-submenu"
         >
             <ul v-show="root ? true : isActiveMenu" class="layout-submenu"
-           
+
             >
                 <app-menu-item
                     v-for="(child, i) in item.items"
@@ -227,11 +231,11 @@ const checkActiveRoute = (item) => {
     display: block !important;
 }
 .layout-submenu.show{
-   
+
    overflow-y: hidden;
    max-height: 1500px !important;
    transition: max-height 200ms ease-in-out;
-    animation-iteration-count: infinite; 
+    animation-iteration-count: infinite;
     animation-direction: alternate;
 }
 .layout-submenu.hide {

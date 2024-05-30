@@ -1189,7 +1189,7 @@ function priceChange(
             <div class="border-b border-base-20 mt-6"></div>
             <Button
                 @button-clicked="saveDate"
-                classes="py-[7px] px-6 px-6 mt-8"
+                classes=" mt-8"
             >
                 Save & Continue
             </Button>

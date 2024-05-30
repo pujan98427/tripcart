@@ -1137,7 +1137,7 @@ const dropImagesGallery = ($event) => {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button button-type="submit" classes="py-[7px] px-6 inline-flex mt-8">
+        <Button button-type="submit" classes=" mt-8">
             Save & Continue
         </Button>
     </form>
@@ -1261,7 +1261,7 @@ const dropImagesGallery = ($event) => {
                     </div>
 
                     <div class="flex gap-4">
-                        <Button class="px-6 py-2" type="submit"> Add</Button>
+                        <Button  type="submit"> Add</Button>
                     </div>
                 </div>
             </form>

@@ -339,7 +339,7 @@ function deleteFaq(index: number | string): void {
             {{ t("add_faqs_section") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
+        <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
         </Button>
     </div>

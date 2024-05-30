@@ -185,10 +185,10 @@
         {{-- related posts --}}
         <h2 class="text-center text-6xl mb-10 md:mb-16">Related Posts</h2>
         <div
-            class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] "
+            class="flex justify-center flex-wrap gap-5 md:gap-[22px] "
         >
             @foreach ($related_posts as $post)
-                <div>
+                <div class="md:max-w-[420px] ">
                     <figure>
                         <a
                             target="_blank"
@@ -197,14 +197,6 @@
                             @if ($post->featured_image)
                                 <img
                                     src="{{ $post->featured_image }}"
-                                    width="100%"
-                                    class="rounded-t-2xl"
-                                    alt=""
-                                    srcset=""
-                                />
-
-                                <img
-                                    src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
                                     width="100%"
                                     class="rounded-t-2xl"
                                     alt=""

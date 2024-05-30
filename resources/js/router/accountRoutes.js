@@ -1,3 +1,5 @@
+import { importPageFromDir } from "@/composables/useRouteImporter.js";
+
 function importFromAccountDir(pageName) {
     return () =>
         import(`../pages/Account/${pageName}.vue`).then(
@@ -83,7 +85,7 @@ export default [
             {
                 path: "/account/custom-domain",
                 name: "custom-domain",
-                component: importFromComponentDir("Components", "CustomDomain"),
+                component: () => import("../pages/DomainSetting/Index.vue"),
                 meta: {
                     title: "Custom Domain",
                 },

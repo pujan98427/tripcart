@@ -197,7 +197,7 @@ const globalInfos = ref([
                 Add Tour Info
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[7px] px-6 px-6 mt-8" @click="save">
+            <Button classes=" mt-8" @click="save">
                 Save & Continue
             </Button>
         </div>
