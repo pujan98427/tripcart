@@ -1396,11 +1396,7 @@ function removeImage(block) {
             </div>
         </div>
         <div v-else class="">
-            <h2 class="text-xl px-6 py-4">
-                {{ builderStore.selectedPageName }}
-            </h2>
-            <div class="border-b border-base-20"></div>
-            <div class="pt-6">
+            <div class="">
                 <EditorGlobalSettingAside />
             </div>
             <div v-if="builderStore.showPageSettingTab">
