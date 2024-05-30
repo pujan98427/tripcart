@@ -707,7 +707,7 @@ const dropImagesGallery = ($event) => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <Button classes="py-[7px] px-6 inline-flex" type="submit">
+                <Button classes=" " type="submit">
                     Save & Continue
                 </Button>
             </div>

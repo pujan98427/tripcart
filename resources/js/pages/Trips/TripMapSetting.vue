@@ -412,7 +412,7 @@ const dropImagesGallery = ($event)=>{
                     </div>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
-                <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
+                <Button classes=" mt-8" type="submit">
                     Save & Continue
                 </Button>
             </div>
