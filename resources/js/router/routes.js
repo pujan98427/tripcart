@@ -8,7 +8,7 @@ import accountRoutes from "./accountRoutes.js";
 
 let routes = [
     {
-        path: "/",
+        path: "/login",
         name: "login",
         component: importPageFromDir("Auth", "Login"),
         meta: {
