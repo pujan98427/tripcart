@@ -39,8 +39,10 @@ const logoutUser = () => {
         url: "/logout",
         baseURL: '/',
     }).then((response: AxiosResponse) => {
-        router.push({ name: 'login', });
         authStore.deAuthenticateUser();
+        // Redirect to the login page using window.location
+        window.location.href = '/login';
+        // router.push({ name: 'login'}); // this direct to agency-info after logout 
     }).catch((error: AxiosError) => {
         });
 };

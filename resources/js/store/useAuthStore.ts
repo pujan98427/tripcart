@@ -26,6 +26,9 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isAuthenticated = computed(() => {
+        if (localStorage.getItem('isAuthenticated')) {
+            return [true,'true'].includes(localStorage.getItem('isAuthenticated'));
+        }
         return authenticated.value;
     });
 
@@ -34,6 +37,9 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isVerified = computed(() => {
+        if (localStorage.getItem('isVerified')) {
+            return [true,'true'].includes(localStorage.getItem('isVerified'));
+        }
         return user.value.email_verified;
     });
 
@@ -74,8 +80,16 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 user.value = response.data.data;
                 authenticated.value = true;
                 fetched.value = true;
+                localStorage.setItem('isAuthenticated','true');
+                let isVerified = response?.data?.data?.email_verified??false;
+                localStorage.setItem('isVerified',isVerified.toString());
+            }else{
+                localStorage.setItem('isAuthenticated','false');
+                localStorage.setItem('isVerified','false');
             }
         }catch (error){
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('isVerified');
             console.log(error);
         }
     }
@@ -90,6 +104,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             currency: "",
             agency_domain: "",
         };
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('isVerified');
     }
 
     return {
