@@ -631,8 +631,7 @@ const dropImagesGallery = ($event) => {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <div class="border-b border-base-20 pt-4 mb-6"></div>
-            <!-- field  -->
+            
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label

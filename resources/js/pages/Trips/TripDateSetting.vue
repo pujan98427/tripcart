@@ -488,10 +488,7 @@ function priceChange(
 <template>
     <div class="">
         <div class="">
-            <the-section-header @saveChangedData="saveChangedData"
-                >Departure Dates</the-section-header
-            >
-            <div class="border-b border-base-20 my-4"></div>
+           
             <div class="space-y-6">
                 <!-- field -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">

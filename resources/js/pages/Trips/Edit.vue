@@ -81,11 +81,11 @@ let seoSelectedImage = ref({
 });
 const seoData = ref<Array<any>>([]);
 const fetchSeo = async (): void => {
-    try{
+    try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (error) {
-        console.log(error)
+    } catch (error) {
+        console.log(error);
     }
 };
 
@@ -131,7 +131,17 @@ const updateSelectedImages = (image, socialType = null): void => {
 </script>
 <template>
     <Layout>
-        <Header />
+        <the-section-header
+            :page-id="generalTrip.id ? generalTrip.id : null"
+            :seoSelectedImage="seoSelectedImage"
+            :showPostCategory="false"
+            :trip-url="`${authStore.user.agency_domain}/${seoData.trip ?? ''}/${
+                generalTrip.slug
+            }/`"
+            @toggleImageModalGeneral="toggleImageModalGeneral"
+            @updateSelectedImages="updateSelectedImages"
+        >
+        </the-section-header>
         <main class="">
             <div
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
@@ -140,11 +150,6 @@ const updateSelectedImages = (image, socialType = null): void => {
                 class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <div class="pt-[104px]">
-                    <div
-                        class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3"
-                    >
-                        <GoBackButton @back="goBack" />
-                    </div>
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
@@ -154,20 +159,8 @@ const updateSelectedImages = (image, socialType = null): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <the-section-header
-                            :page-id="generalTrip.id ? generalTrip.id : null"
-                            :seoSelectedImage="seoSelectedImage"
-                            :showPostCategory="false"
-                            :trip-url="`${authStore.user.agency_domain}/${
-                                seoData.trip ?? ''
-                            }/${generalTrip.slug}/`"
-                            @toggleImageModalGeneral="toggleImageModalGeneral"
-                            @updateSelectedImages="updateSelectedImages"
-                        >
-                            General
-                    </the-section-header>
                     <div v-if="customizeField">
-                        <transition name="slide-anim" >
+                        <transition name="slide-anim">
                             <component
                                 :is="customizeField"
                                 @saved="showNextComponent"

@@ -18,7 +18,12 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import { getMeals, getTripItinerary, updateItinerary, updateItineraryTitle } from "@/services/trip";
+import {
+    getMeals,
+    getTripItinerary,
+    updateItinerary,
+    updateItineraryTitle,
+} from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
 
 const { imageModal, images, toggleImageModal, getGalleryImages } =
@@ -79,7 +84,7 @@ const tempSelectedImages = ref([]);
  */
 
 const fetchTripItineraries = async () => {
-    try{
+    try {
         const response = await getTripItinerary(tripSlug);
         const res = response.data.data.trip_itineraries;
         if (res.length === 0) {
@@ -98,16 +103,14 @@ const fetchTripItineraries = async () => {
         } else {
             itinerariesList.value = res;
         }
-    }catch (error) {
-
-    }
+    } catch (error) {}
 };
 
 const fetchMeals = async () => {
-    try{
+    try {
         const response = await getMeals();
         mealList.value = response.data.data.meals;
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch meals");
     }
 };
@@ -189,7 +192,7 @@ const saveChangedData = () => {
 };
 
 const saveItineraries = async (showToast = true): void => {
-    try{
+    try {
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
         });
@@ -203,7 +206,7 @@ const saveItineraries = async (showToast = true): void => {
             toast.success("Saved successfully");
             emits("saved", "IncludesSetting");
         }
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
@@ -320,11 +323,14 @@ const toggleAttachmentDetail = (image): void => {
 };
 
 const updateImageInformation = async (): void => {
-    try{
-        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+    try {
+        const response = await updateImageInfo(
+            imageId.value,
+            galleryFormData.value,
+        );
         getGalleryImages();
         toast.success("Image Info updated successfully");
-    }catch (error) {
+    } catch (error) {
         ValidationErrors.value = error.response.data.errors;
     }
 };
@@ -362,10 +368,6 @@ const dropImagesGallery = ($event) => {
     <div class="">
         <form @submit.prevent="saveItineraries">
             <div>
-                <the-section-header @saveChangedData="saveChangedData"
-                    >Itinerary</the-section-header
-                >
-                <div class="border-b border-base-20 my-4"></div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[150px] inline-flex items-center gap-1.5">
@@ -936,7 +938,9 @@ const dropImagesGallery = ($event) => {
                                     <div
                                         class="my-6 border-base-30 border-b"
                                     ></div>
-                                    <form @submit.prevent="updateImageInformation">
+                                    <form
+                                        @submit.prevent="updateImageInformation"
+                                    >
                                         <div class="">
                                             <div class="space-y-4">
                                                 <div class="">
