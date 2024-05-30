@@ -15,7 +15,7 @@ class Header extends Component
     public $pageToRender="header_default";
     public $isOpen = false;
     public $navigations = [];
-    public $siteLogo = '/images/TravelSassLogoMain.svg';
+    public $siteLogo = null;
     public $siteTitle = 'TravelSass';
     public $siteTagline = 'Awesome Travels';
     public $showSiteTitle = false;
@@ -65,7 +65,7 @@ class Header extends Component
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings) {
-            $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:'/images/TravelSassLogoMain.svg';
+            $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:null;
             $this->siteTitle = $layout_settings && $layout_settings[1]->value?$layout_settings[1]->value:null;
             $this->siteTagline = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
             $this->showSiteTitle = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:false;
