@@ -149,7 +149,7 @@
                         @foreach ($navigations as $navigation)
                             <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
                                 @if (count($navigation['links']) < 1)
-                                    <a href="{{ $navigation['link'] }}"
+                                    <a href="{{ defaultHeaderLink($navigation['link']) }}"
                                         class="group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
                                 @else
                                     <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
@@ -216,7 +216,7 @@
                                         <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}"
                                             @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
                                             @if (count($navigation['links']) < 1)
-                                                <a href="{{ $navigation['link'] }}"
+                                                <a href="{{ defaultHeaderLink($navigation['link']) }}"
                                                     class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
                                             @else
                                                 <span

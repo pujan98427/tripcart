@@ -2,6 +2,16 @@
 
 use App\Models\Agency;
 
+if (!function_exists('defaultHeaderLink')) {
+    function defaultHeaderLink($link = '')
+    {
+        $skipExploreLinks = ['/'];
+        if (!in_array($link, $skipExploreLinks)) {
+            return str_replace('//', '/', "/explore/$link");
+        }
+        return $link;
+    }
+}
 if (!function_exists('hostOrigin')) {
     function hostOrigin()
     {

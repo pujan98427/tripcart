@@ -48,7 +48,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $destinations,
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => $homeUrl . '/' . $seo->destination,
+                'prefixUrl' => $homeUrl . '/explore/' . $seo->destination,
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         } else {
@@ -85,7 +85,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $formatted_destinations->resolve(),
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => $homeUrl . '/' . $seo->destination,
+                'prefixUrl' => $homeUrl . '/explore/' . $seo->destination,
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         }
@@ -117,7 +117,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $destinations,
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => $homeUrl . '/' . $seo->destination,
+                'prefixUrl' => $homeUrl . '/explore/' . $seo->destination,
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         } else {
@@ -154,7 +154,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $formatted_destinations->resolve(),
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => $homeUrl . '/' . $seo->destination,
+                'prefixUrl' => $homeUrl . '/explore/' . $seo->destination,
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         }

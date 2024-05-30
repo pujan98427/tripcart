@@ -48,7 +48,7 @@ Route::group(['middleware' => 'sub-domain'], function () {
 
     $seoDestination = $seo->destination;
 
-    Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
-    Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
-    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
+    Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'index']);
+    Route::get('/explore/{slug}', [PageController::class, 'show'])->name('page.show');
+    Route::get('/explore/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
 });

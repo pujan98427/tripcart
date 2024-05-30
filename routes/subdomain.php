@@ -60,13 +60,13 @@ Route::group(['middleware' => 'sub-domain'], function () {
 
             $searchClass = "App\Livewire\Search";
 
-            Route::get("/$seoTrip", $searchClass);
+            Route::get("/explore/$seoTrip", $searchClass);
 
-            Route::get("/$seoActivity", [ActivityController::class, 'customDomainIndex']);
-            Route::get("/$seoDestination", [DestinationFrontController::class, 'customDomainIndex']);
-            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
+            Route::get("/explore/$seoActivity", [ActivityController::class, 'customDomainIndex']);
+            Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'customDomainIndex']);
+            Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
 
-            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
             Route::get("/explore/{slug}", [PageController::class, 'customDomainShow'])->name('page.show');
             Route::get("/explore/{trip}/{slug}", [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
         }
@@ -86,13 +86,11 @@ Route::group(['middleware' => 'sub-domain'], function () {
 
             $searchClass = "App\Livewire\Search";
 
-            Route::get("/$seoTrip", $searchClass);
-
-            Route::get("/$seoActivity", [ActivityController::class, 'index']);
-            Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
-            Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
-
-            Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get("/explore/$seoTrip", $searchClass);
+            Route::get("/explore/$seoActivity", [ActivityController::class, 'index']);
+            Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'index']);
+            Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
+            Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
             Route::get("/explore/{slug}", [PageController::class, 'show'])->name('page.show');
             // Route::get('/{destination}', [DestinationFrontController::class, 'index']);
             Route::get("/explore/{trip}/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
