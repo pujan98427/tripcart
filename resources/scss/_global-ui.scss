@@ -3,24 +3,13 @@
     padding: 0;
     box-sizing: border-box;
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    @apply font-semibold;
-    @apply text-base-100;
-}
+
 html {
     font-size: 16px;
     @apply scroll-smooth;
 }
 
-body {
-    @apply text-base bg-white font-normal text-base-100;
-    font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
-}
+
 
 .codex-editor ::selection,
 ::selection {

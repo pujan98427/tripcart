@@ -119,65 +119,68 @@ const defaultColors = [
 </script>
 
 <template>
-    <div class="relative">
+    <div class="relative ">
         <div class="">
-            <div v-for="(setting, index) in scrollToTopSettings">
+            <div class=""  v-for="(setting, index) in scrollToTopSettings">
 <!--                    Slider settings  -->
-                <div
-                    v-if="setting.type === 'slider'"
-                    class="px-2 border-b border-base-300"
-                >
-                    <div class="flex justify-between items-center gap">
-                        <label class="text-sm font-medium">{{setting.text}}</label>
-                        <div class="flex justify-between items-center gap-2 text-sm font-medium mt-4">
-                            <div v-for="(unit, index) in dimensionUnits">
-                                <Input
-                                    :id="'size' + unit.type"
-                                    v-model="setting.unit"
-                                    type="radio"
-                                    class="text-center hidden"
-                                    :value="unit.type"
-                                    name="border_radius_unit"
-                                />
-                                <label
-                                    :for="'size' + unit.type"
-                                    class="rounded cursor-pointer"
-                                    :class="setting.unit === unit.type ? 'text-blue-400' : ''"
-                                >{{ unit.text }}</label>
+                
+                    <div
+                        v-if="setting.type === 'slider'"
+                        class="px-6 mt-6"
+                    >
+                        <div class="flex justify-between items-center gap ">
+                            <label class="text-sm ">{{setting.text}}</label>
+                            <div class="flex justify-between items-center gap-2 text-sm  ">
+                                <div v-for="(unit, index) in dimensionUnits">
+                                    <Input
+                                        :id="'size' + unit.type"
+                                        v-model="setting.unit"
+                                        type="radio"
+                                        class="text-center hidden"
+                                        :value="unit.type"
+                                        name="border_radius_unit"
+                                    />
+                                    <label
+                                        :for="'size' + unit.type"
+                                        class="rounded text-xs cursor-pointer"
+                                        :class="setting.unit === unit.type ? 'text-blue-400' : ''"
+                                    >{{ unit.text }}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="flex-1 flex gap-4 items-center mt-4 "
+                        >
+                            <Slider
+                                v-model="setting.value"
+                                :tooltips="false"
+                                :min="3"
+                                :max="100"
+                                :step="1"
+                            ></Slider>
+                            <div
+                                v-numericOnly
+                                class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                                contenteditable="true"
+                            >
+                                {{ setting.value }}
                             </div>
                         </div>
                     </div>
-                    <div
-                        class="flex-1 flex gap-4 items-center my-4"
-                    >
-                        <Slider
-                            v-model="setting.value"
-                            :tooltips="false"
-                            :min="3"
-                            :max="100"
-                            :step="1"
-                        ></Slider>
-                        <div
-                            v-numericOnly
-                            class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="true"
-                        >
-                            {{ setting.value }}
-                        </div>
-                    </div>
-                </div>
+
+               
 
 <!--                Color picker settings -->
 
-                <div v-if="setting.type === 'color_picker'" class="relative my-2 px-2 border-b border-base-300">
-                    <div v-if="setting.type === 'color_picker'" class="flex justify-between items-center my-4">
+                <div v-if="setting.type === 'color_picker'" class="relative  px-6 border-b border-base-30  py-6">
+                    <div v-if="setting.type === 'color_picker'" class="flex justify-between items-center ">
                         <label
-                            class="rounded cursor-pointer"
+                            class="rounded text-sm cursor-pointer"
                         >{{  setting.text  }}</label>
 
                         <span
                             :style="`background-color: ${setting.color}`"
-                            class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                            class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                             @click="showColorPicker(index)"
                         >
                         </span>
@@ -201,14 +204,15 @@ const defaultColors = [
                             Close
                         </button>
                     </div>
+                    
                 </div>
-
+                
 <!--                Toggle settings -->
 
-                <div v-if="setting.type === 'toggle'" class="px-2 border-b border-base-300">
-                    <div class="flex justify-between items-center my-4">
+                <div v-if="setting.type === 'toggle'" class="px-6 py-6 border-b border-base-30">
+                    <div class="flex justify-between items-center ">
                         <label
-                            class="rounded cursor-pointer"
+                            class="rounded text-sm cursor-pointer"
                         >{{  setting.text  }}</label>
                         <SwitchToggle v-model="setting.value" />
                     </div>

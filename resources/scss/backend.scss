@@ -1,3 +1,8 @@
+
+body {
+    @apply text-base bg-white font-normal text-base-100;
+    font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
+}
 h1,
 h2,
 h3,

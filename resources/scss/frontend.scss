@@ -1,27 +1,20 @@
 @import "./abstract";
+body{
 
+}
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    @apply font-semibold;
-    @apply text-[rgb(var(--base-color-100))];
-}
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    @apply font-semibold ;
+    color:rgb(var(--base-color-100)) ;
 }
 
-html {
-    font-size: 16px;
-    @apply scroll-smooth;
-}
 
 body {
-    @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-100))];
+    @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-70))];
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
 

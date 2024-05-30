@@ -458,29 +458,24 @@ watch(globalSettings, (newData) => {
 <template>
     <component :is="'style'">
         :root{
-            --brandColor:{{ styles.colorSettings.brand.color }};
-            --headingColor:{{ styles.colorSettings.heading.color }};
-            --bodyTextColor:{{ styles.colorSettings.body_text.color }};
+            --primary-color-100:{{ styles.colorSettings.brand.color }};
+            --base-color-100:{{ styles.colorSettings.heading.color }};
+            --base-color-80:{{ styles.colorSettings.body_text.color }};
             --buttonFontSize: {{styles.buttonSetting.font_size.value}};
-            --normalButtonTextColor: {{styles.buttonSetting.button_type_settings.normal.text_color.color}};
-            --normalButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.normal.bg_color.color}};
-            --normalButtonBorderColor:{{styles.buttonSetting.button_type_settings.normal.border_color.color}};
-            --normalButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.normal.border_radius.top}};
-            --normalButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.normal.border_radius.right}};
-            --normalButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.normal.border_radius.bottom}};
-            --normalButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.normal.border_radius.left}};
-            --hoverButtonTextColor: {{styles.buttonSetting.button_type_settings.hover.text_color.color}};
-            --hoverButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.hover.bg_color.color}};
-            --hoverButtonBorderColor:{{styles.buttonSetting.button_type_settings.hover.border_color.color}};
-            --hoverButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.hover.border_radius.top}};
-            --hoverButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.hover.border_radius.right}};
-            --hoverButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.hover.border_radius.bottom}};
-            --hoverButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.hover.border_radius.left}};
-            --isScrollToTopButtonEnabled: {{styles.scrollToTopSetting.enable_scroll_to_top.value}};
-            --scrollToTopButtonSize: {{styles.scrollToTopSetting.size.value}};
-            --scrollToTopButtonBackgroundColor: {{styles.scrollToTopSetting.bg_color.color}};
-            --scrollToTopButtonRightOffset: {{styles.scrollToTopSetting.right_offset.value}};
-            --scrollToTopButtonBottomOffset: {{styles.scrollToTopSetting.bottom_offset.value}};
+            --buttonTextColor: {{styles.buttonSetting.button_type_settings.normal.text_color.color}};
+            --buttonBackgroundColor:{{styles.buttonSetting.button_type_settings.normal.bg_color.color}};
+            --buttonBorderColor:{{styles.buttonSetting.button_type_settings.normal.border_color.color}};
+            --buttonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.normal.border_radius.top}};
+            --buttonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.normal.border_radius.right}};
+            --buttonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.normal.border_radius.bottom}};
+            --buttonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.normal.border_radius.left}};
+            --buttonTextColor: {{styles.buttonSetting.button_type_settings.hover.text_color.color}};
+            --buttonHoverBackgroundColor:{{styles.buttonSetting.button_type_settings.hover.bg_color.color}};
+            --buttonHoverBorderColor:{{styles.buttonSetting.button_type_settings.hover.border_color.color}};
+            --buttonHoverBorderRadiusTop:{{styles.buttonSetting.button_type_settings.hover.border_radius.top}};
+            --buttonHoverBorderRadiusRight:{{styles.buttonSetting.button_type_settings.hover.border_radius.right}};
+            --buttonHoverBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.hover.border_radius.bottom}};
+            --buttonHoverBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.hover.border_radius.left}};
         }
 
     </component>
