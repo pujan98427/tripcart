@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
+use App\Http\Resources\Navigation\ListResource;
 use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
 use App\Models\TripDestination;
@@ -14,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\support\Str;
 use App\Services\Navigations\StoreService as NavigationStoreService;
 use App\Services\Navigations\ShowService as NavigationShowService;
+use App\Services\Navigations\FormatService as NavigationFormatService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -146,5 +148,31 @@ class AgencyNavigationController extends Controller
         Cache::forget($agency->domain . '__default_of_many_menu');
 
         return response()->json([], 204);
+    }
+
+    public function getNavigationLists()
+    {
+        $navigations = AgencyNavigation::where('agency_id', auth()->user()->agency->id)
+            ->get();
+
+        return ListResource::collection($navigations);
+    }
+
+    public function getNavigationById(string $slug, Request $request)
+    {
+        if ($slug === 'default') {
+            return $this->navigation();
+        }
+        $menu = AgencyNavigation::with([
+            'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+        ])
+            ->where('slug', $slug)
+            ->where('agency_id', $request->agency_id?:auth()->user()->agency->id)
+            ->first(['title', 'id']);
+        $showService = new NavigationFormatService($menu->menus);
+
+        $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+
+        return response()->json($slugs, 200);
     }
 }

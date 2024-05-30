@@ -8,7 +8,6 @@ import {
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import draggable from "vuedraggable";
-import { onMounted, onUnmounted } from "vue";
 import ListLoader from "@/components/ListLoader.vue";
 
 const builderStore = useBuilderStore();

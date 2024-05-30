@@ -1,291 +1,153 @@
 <script lang="ts" setup>
 import { reactive, computed, watch } from "vue";
-import Bars3IconSvgVue from "@/svgs/Bars3IconSvg.vue";
-import ChevronDownSvgVue from "@/svgs/ChevronDownSvg.vue";
-import ChevronRightSvgVue from "@/svgs/ChevronRightSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
-import { onMounted, ref } from "vue";
-import TwitterSvgVue from "@/svgs/TwitterSvg.vue";
-import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
-import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
-import EditorSelection from "../../Selection/EditorSelection.vue";
-import EmailSvg from "@/svgs/EmailSvg.vue";
-import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import SiteTitle from "./components/SiteTitle.vue";
+import Contact from "./components/Contact.vue";
+import SocialIcon from "./components/SocialIcon.vue";
+import HeaderButton from "./components/HeaderButton.vue";
+import Navigation from "./components/Navigation.vue";
+
 
 interface PropsInterface {
     name: string;
     index: string | number;
+    userBlockId: number;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Styles {
-    topBackgroundColor: string;
-    topTextColor: string;
-    topIconColor: string;
-}
-const styles = reactive<Styles>({
-    topBackgroundColor:"#30374f",
-    topTextColor:"#fff",
-    topIconColor:"#2A85FF",
-
-});
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
-});
-const navigations = ref({});
-const navigationLists = ref({});
-onMounted(() => {
-    getNavigationLists();
-    getNavigations();
+    userBlockId: null,
+    layout_settings: null,
+    style_settings: null,
 });
 
-const getNavigations = () => {
-    axios
-        .get("/navigations/lists")
-        .then((response: AxiosResponse) => {
-            navigations.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
+//function to convert hex color code to rgb
+const hexToRgb = (hex: string) => {
+    if (!hex) {
+        return null;
+    }
+    const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+    hex = hex.replace(
+        shorthandRegex,
+        (m, r, g, b) => r + r + g + g + b + b
+    );
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result
+        ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
+        : null;
 };
 
-const getNavigationLists = () => {
-    axios
-        .get("/navigations")
-        .then((response: AxiosResponse) => {
-            navigationLists.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            console.log("Unable to fetch items please save your seo first.");
-        });
-};
+interface Styles {
+    siteTitleFont: string;
+    siteTaglineFont: string;
+    siteNavigationMenuFont: string;
+    siteTitleColor: string;
+    siteTaglineColor: string;
+    navigationMenuColor: string;
+    topBackgroundColor: string;
+    topTextColor: string;
+    topIconColor: string;
+    topSocialColor: string;
+    mainBackgroundColor: string;
+    mainBackgroundTextColor: string;
+    buttonBackgroundColor: string;
+    buttonTextColor: string;
+}
+const styles = reactive<Styles>({
+    siteTitleFont: "26px",
+    siteTaglineFont: "14px",
+    siteNavigationMenuFont: "16px",
+    siteTitleColor: "0,0,0",
+    siteTaglineColor: "0,0,0",
+    navigationMenuColor: "0,0,0",
+    topBackgroundColor:"48, 55, 79",
+    topTextColor:"255,255,255",
+    topIconColor:"42, 133, 255",
+    topSocialColor:"217, 217, 217",
+    mainBackgroundColor:"217, 217, 217",
+    mainBackgroundTextColor:"0,0,0",
+    buttonBackgroundColor:"42, 133, 255",
+    buttonTextColor:"255,255,255",
+
+});
+
+watch( props, () => {
+        styles.siteTitleFont = props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_title_font'].value+'px':'26px';
+        styles.siteTaglineFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_tagline_font'].value+'px':'14px';
+        styles.siteNavigationMenuFont= props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['navigation_menu_font'].value+'px':'16px';
+        styles.siteTitleColor= props.style_settings && props.style_settings[1] && props.style_settings[1].value?hexToRgb(props.style_settings[1].value):hexToRgb(styles.siteTitleColor);
+        styles.siteTaglineColor= props.style_settings && props.style_settings[2] && props.style_settings[2].value?hexToRgb(props.style_settings[2].value):hexToRgb(styles.siteTaglineColor);
+        styles.navigationMenuColor= props.style_settings && props.style_settings[3] && props.style_settings[3].value?hexToRgb(props.style_settings[3].value):hexToRgb(styles.navigationMenuColor);
+        styles.topBackgroundColor= props.style_settings && props.style_settings[4] && props.style_settings[4].value?hexToRgb(props.style_settings[4].value):hexToRgb(styles.topBackgroundColor);
+        styles.topTextColor= props.style_settings && props.style_settings[5] && props.style_settings[5].value?hexToRgb(props.style_settings[5].value):hexToRgb(styles.topTextColor);
+        styles.topIconColor= props.style_settings && props.style_settings[6] && props.style_settings[6].value?hexToRgb(props.style_settings[6].value):hexToRgb(styles.topIconColor);
+        styles.topSocialColor= props.style_settings && props.style_settings[7] && props.style_settings[7].value?hexToRgb(props.style_settings[7].value):hexToRgb(styles.topSocialColor);
+        styles.mainBackgroundColor= props.style_settings && props.style_settings[8] && props.style_settings[8].value?hexToRgb(props.style_settings[8].value):hexToRgb(styles.mainBackgroundColor);
+        styles.mainBackgroundTextColor= props.style_settings && props.style_settings[9] && props.style_settings[9].value?hexToRgb(props.style_settings[9].value):hexToRgb(styles.mainBackgroundTextColor);
+        styles.buttonBackgroundColor= props.style_settings && props.style_settings[10] && props.style_settings[10].value?hexToRgb(props.style_settings[10].value):hexToRgb(styles.buttonBackgroundColor);
+        styles.buttonTextColor= props.style_settings && props.style_settings[11] && props.style_settings[11].value?hexToRgb(props.style_settings[11].value):hexToRgb(styles.buttonTextColor);
+    });
 </script>
 <template>
     <component :is="'style'">
         #userBlockLayout-{{index}} {
+            --siteTitleFontSize:{{ styles.siteTitleFont }};
+            --siteTaglineFontSize:{{styles.siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{styles.siteNavigationMenuFont}};
+            --siteTitleColor:{{ styles.siteTitleColor }};
+            --siteTaglineColor:{{ styles.siteTaglineColor }};
+            --navigationMenuColor:{{ styles.navigationMenuColor }};
             --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};
-             --topHeaderTextColor: {{ styles.topTextColor}};
-             --topHeaderIconColor: {{ styles.topIconColor}};
+            --headerIconTextColor: {{ styles.topTextColor}};
+            --headerIconColor: {{ styles.topIconColor}};
+            --headerIconTextColor: {{ styles.topTextColor}};
+            --socialIconColor: {{ styles.topSocialColor}};
+            --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
+            --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
+            --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
+            --headerButtonTextColor:{{ styles.buttonTextColor }};
         }
+        {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
     <header id="userBlockLayout-{{index }}" class="relative" >
-        <div class="bg-[var(--topHeaderBackgroundColor)] hidden md:block">
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block"
+        :class="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && props.layout_settings[10].fields[1].value)? '':'py-3'"
+        >
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
-                    <div
-                        class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
-                    >
-                        <div
-                            class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
-                        >
-                            <span class="inline-block align-middle text-primary-100">
-                                <EmailSvg />
-                            </span>
-                            <p>email@domain.com</p>
-                        </div>
-
-                        <div
-                            class="inline-flex items-center gap-2 text-sm text-[var(--topHeaderTextColor)]"
-                        >
-                            <span class="inline-block align-middle text-[var(--topHeaderIconColor)]"
-                                >
-                              <PhoneSvg />
-                            </span>
-                            <p>(+12) 123 456 7890</p>
-                        </div>
-                    </div>
+                    <Contact  :email_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[1].value:null"  />
                     <div class="flex items-center gap-8">
-                        <div class="flex items-center gap-8 text-lg">
-                            <a
-                                class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
-                                href=" "
-                            >
-                                <FacebookSvgVue />
-                            </a>
-                            <a
-                                class="text-[var(--topHeaderTextColor)] hover:text-primary-100 text-sm"
-                                href=""
-                            >
-                                <TwitterSvgVue />
-                            </a>
-
-                            <a
-                                class="text-[var(--topHeaderTextColor)] hover:text-primary-100"
-                                href=""
-                            >
-                                <InstagramSvgVue />
-                            </a>
-                        </div>
-                        <a
-                            class="inline-block group w-full text-white font-medium transition-all bg-gradient-custom py-3.5 px-6"
-                            href=""
-                        >
-                            Departure Calendar
-                            <span
-                                class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
-                            >
-                                <svg
-                                    fill="none"
-                                    height="10"
-                                    viewBox="0 0 14 10"
-                                    width="14"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641"
-                                        stroke="currentcolor"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="1.67"
-                                    ></path>
-                                </svg>
-                            </span>
-                        </a>
+                       <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].value)?props.layout_settings[9].value:null" :urls="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].url)?props.layout_settings[9].url:null"/>
+                       <HeaderButton :button_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:'#'"/>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="container-1320 mx-auto">
-            <nav
-                aria-label="Global"
-                class="flex items-center justify-between py-4"
-            >
-                <div class="flex lg:flex-1">
-                    <div class="">
-                        <h1 class="text-5xl">
-                            <a class="inline-block" href="#">
-                                <img
-                                    alt="Travel SaaS Logo"
-                                    class="mx-auto w-full"
-                                    height="56"
-                                    src="/images/TravelSassLogoMain.svg"
-                                    width="246"
-                                />
-                            </a>
-                        </h1>
+        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
+            <div class="container-1320 mx-auto">
+                <nav
+                    aria-label="Global"
+                    class="flex items-center justify-between py-4"
+                >
+                    <div class="flex lg:flex-1" v-if=" props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null || props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null || props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null">
+                        <SiteTitle
+                            :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
+                            :site_title="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
+                            :site_tagline="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
+                            :show_title="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:false"
+                            :show_tagline="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
+                        />
                     </div>
-                </div>
-                <div class="flex lg:hidden">
-                    <button
-                        class="-m-2.5 inline-flex items-center justify-center rounded-lg p-2.5 text-base-100"
-                        type="button"
-                    >
-                        <span class="sr-only">Open main menu</span>
-                        <Bars3IconSvgVue />
-                    </button>
-                </div>
-                <div class="hidden lg:flex lg:items-center lg:gap-x-8">
-                    <div class="lg:flex lg:gap-x-8">
-                        <ul class="lg:flex lg:gap-x-8 desktop-menu">
-                            <li
-                                v-for="(navigation, index) in navigations"
-                                :key="index"
-                                :class="
-                                    'relative group' +
-                                    (navigation.links &&
-                                    navigation.links.length > 0
-                                        ? ' has-children'
-                                        : '')
-                                "
-                            >
-                                <a
-                                    v-if="
-                                        navigation.links &&
-                                        navigation.links.length < 1
-                                    "
-                                    :href="navigation.link"
-                                    class="group-hover:text-primary-100 hover:text-primary-100"
-                                    >{{ navigation.label }}</a
-                                >
-                                <span
-                                    v-else
-                                    class="inline-flex group items-center gap-2 hover:text-primary-100 cursor-pointer"
-                                >
-                                    {{ navigation.label }}
-                                    <span
-                                        class="inline-block rotate-180 text-base-90 group-hover:text-primary-100"
-                                    >
-                                        <ChevronDownSvgVue />
-                                    </span>
-                                </span>
-                                <ul
-                                    class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-white shadow-8 min-w-[230px]"
-                                >
-                                    <li
-                                        v-for="(
-                                            secondLevel, levelindex
-                                        ) in navigation.links"
-                                        :key="levelindex"
-                                        :class="
-                                            secondLevel.links &&
-                                            secondLevel.links.length > 0
-                                                ? ' has-children'
-                                                : ''
-                                        "
-                                        class="relative group"
-                                    >
-                                        <template
-                                            v-if="
-                                                secondLevel.links &&
-                                                secondLevel.links.length > 0
-                                            "
-                                        >
-                                            <a
-                                                :href="secondLevel.link"
-                                                class="px-3.5 py-2 flex justify-between items-center hover:text-primary-100"
-                                            >
-                                                {{ secondLevel.label }}
-                                                <span
-                                                    class="inline-block rotate-90 text-base-90"
-                                                >
-                                                    <ChevronDownSvgVue />
-                                                </span>
-                                            </a>
-                                            <ul
-                                                class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
-                                            >
-                                                <li
-                                                    v-for="(
-                                                        thirdLevel, thirdindex
-                                                    ) in secondLevel['links']"
-                                                    :key="thirdindex"
-                                                    class="relative group"
-                                                >
-                                                    <a
-                                                        :href="thirdLevel.link"
-                                                        class="px-3.5 py-2 block hover:text-primary-100"
-                                                        >{{
-                                                            thirdLevel.label
-                                                        }}</a
-                                                    >
-                                                </li>
-                                            </ul>
-                                        </template>
-                                        <a
-                                            v-else
-                                            :href="secondLevel.link"
-                                            class="px-3.5 py-2 block hover:text-primary-100"
-                                            >{{ secondLevel.label }}</a
-                                        >
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </div>
-                    <!-- <div class=" ">
-                        <a
-                            class="group inline-flex items-center gap-2 text-white rounded-full bg-gradient-custom font-medium transition-all px-5 py-3"
-                            href="#"
-                        >
-                            Customized Tours
-                            <ChevronRightSvgVue />
-                        </a>
-                    </div> -->
-                </div>
-            </nav>
+                    <Navigation
+                        :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                    />
+                </nav>
+            </div>
         </div>
     </header>
 </template>
 <style scoped>
-@import url('./HeaderSass/header.scss');
+@import url("./HeaderSass/header.scss");
 </style>

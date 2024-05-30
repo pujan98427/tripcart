@@ -5,12 +5,10 @@ import Input from "@/components/Input.vue";
 import { ref, computed, onMounted, watch } from "vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import Brevo from "./Brevo.vue";
-import SendGrid from "./SendGrid.vue";
 import Other from "./Other.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from '@/toast';
+import { getEmailSetting, saveEmailSetting, testEmailConfig } from "@/services/trip";
 
 const toast = createToaster();
 const selectedIntegrationData = ref<Array<any>>([]);
@@ -59,28 +57,25 @@ const getIntegrationData = (data) => {
     selectedIntegrationData.value = data;
 };
 
-const saveIntegrationData = () => {
-    emailSettingsValidationErrors.value = {
-        sender_name : [],
-        sender_email : [],
-        integration_data : [],
-    };
-    axios
-    .post(`/email-settings`, {
+const saveIntegrationData = async () => {
+    try{
+        emailSettingsValidationErrors.value = {
+            sender_name : [],
+            sender_email : [],
+            integration_data : [],
+        };
+        const response = await saveEmailSetting({
             integration_type: selectedIntegration.value.identifier ?? 'custom',
             sender_name: emailSettings.value.sender_name,
             sender_email: emailSettings.value.sender_email,
             integration_data: selectedIntegrationData.value
-        }
-    )
-    .then((response: AxiosResponse) => {
+        });
         toast.success("Saved Successfully");
-    })
-    .catch((error: AxiosError) => {
+    }catch (e) {
         emailSettingsValidationErrors.value = error.response.data.errors;
         integrationValidationErrors.value = formatErrorResponse(error.response.data).errors;
         toast.error("Error while saving integration");
-    })
+    }
 }
 function formatErrorResponse(response) {
   const formattedErrors = {};
@@ -100,25 +95,23 @@ function formatErrorResponse(response) {
     errors: formattedErrors
   };
 }
-const fetchEamilSettings = () => {
-    axios
-    .get('/email-settings')
-    .then((response: AxiosResponse) => {
+const fetchEamilSettings = async () => {
+    try{
+        const response = await getEmailSetting();
         emailSettings.value = response.data.data.user_detail;
         selectedIntegration.value = IntegrationData.value.find((integration) => integration.identifier === response.data.data.user_detail.integration_type);
-    })
-    .catch((error: AxiosError) => {
+    }catch (e) {
         toast.error("Error while fetching email settings");
-    })
+    }
 }
 
-const testConnection =  ()=>{
-    axios.post(`/email-settings/test-email-config`)
-    .then((response: AxiosResponse) => {
+const testConnection = async () => {
+    try{
+        const response = await testEmailConfig();
         toast.success("Connection Successful");
-    }).catch((error: AxiosError) => {
+    }catch (e) {
         toast.error("Test Connection Failed");
-    })
+    }
 };
 </script>
 <template>

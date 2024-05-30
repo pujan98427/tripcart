@@ -1,7 +1,5 @@
 <script lang="ts" setup>
 import Button from "@/components/Button.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
@@ -11,7 +9,6 @@ import SelectField from "@/components/SelectField.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
-import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
@@ -24,7 +21,6 @@ import "@vueform/slider/themes/default.css";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
 import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -32,6 +28,15 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import {
+    checkTripExists, createTripActivity,
+    getDuration,
+    getParentChildDestination, getParentDestination,
+    getTripActivities,
+    getTripBySlug,
+    getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
+} from "@/services/trip";
+import { getSeoData } from "@/services/seo";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -172,17 +177,15 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
 
 const tempSelectedImages = ref([]);
 
-const fetchTripData = () => {
-    axios
-        .get(`/trips/${generalTrip.value.slug}`)
-        .then((response: AxiosResponse) => {
-            showDescription.value = true;
-            generalTrip.value = response.data.data.trip;
-            tripStore.setOldSlug(generalTrip.value.slug);
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch trip data");
-        });
+const fetchTripData = async () => {
+    try{
+        const response = await getTripBySlug(generalTrip.value.slug);
+        showDescription.value = true;
+        generalTrip.value = response.data.data.trip;
+        tripStore.setOldSlug(generalTrip.value.slug);
+    }catch (error) {
+        toast.error("Unable to fetch trip data");
+    }
 };
 
 watchEffect(() => {
@@ -193,80 +196,69 @@ watchEffect(() => {
     }
 });
 
-const getDurations = () => {
-    axios
-        .get("/get-durations")
-        .then((response: AxiosResponse) => {
-            duration.value = response.data.data.durations;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch durations");
-        });
+const getDurations = async () => {
+    try{
+        const response = await getDuration();
+        duration.value = response.data.data.durations;
+    }catch (error) {
+        toast.error("Unable to fetch durations");
+    }
 };
 
-const getActivities = () => {
-    axios
-        .get("/get-trip-activities")
-        .then((response: AxiosResponse) => {
-            activitiesData.value = response.data.data.activities;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch activities");
-        });
+const getActivities = async () => {
+    try{
+        const response = await getTripActivities();
+        activitiesData.value = response.data.data.activities;
+    }catch (error) {
+        toast.error("Unable to fetch activities");
+    }
 };
 
-const getDifficultyLevels = () => {
-    axios
-        .get("/get-difficulty-level")
-        .then((response: AxiosResponse) => {
-            difficultyLevelsData.value = response.data.data.difficulties;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch difficulty levels");
-        });
+const getDifficultyLevels = async () => {
+    try{
+        const response = await getTripDifficulties();
+        difficultyLevelsData.value = response.data.data.difficulties;
+    }catch (error) {
+        toast.error("Unable to fetch difficulty levels");
+    }
 };
 const saveDifficulty = (difficulty) => {
     difficultyLevelsData.value.push(difficulty);
     generalTrip.value.difficulty_level = difficulty;
 };
-const getParentAndChildDestinations = (): void => {
-    axios
-        .get("/trip/get-parent-and-child-destinations")
-        .then((response) => {
-            savedDestinations.value = response.data;
-        })
-        .catch((error) => {
-            toast.error(error.response.data.message);
-        });
+const getParentAndChildDestinations = async (): void => {
+    try{
+        const response = await getParentChildDestination();
+        savedDestinations.value = response.data;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
-function createInitialTrip(): void {
-    axios
-        .get("/trip/default")
-        .then((response: AxiosResponse) => {
-            // @ts-expect-error
-            showDescription.value = true;
-            tripStore.setOldSlug(response.data.trip.slug);
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to create trip");
-        });
+async function createInitialTrip(): void {
+    try{
+        const response = await saveDefaultTrip();
+        showDescription.value = true;
+        tripStore.setOldSlug(response.data.trip.slug);
+    }catch (error) {
+        toast.error("Unable to create trip");
+    }
 }
 
-const checkIfTripExists = (slug) => {
-    axios
-        .get(`/trip/check-if-trip-exists/${slug ?? ""}`)
-        .then((response: AxiosResponse) => {
-            if (response.status === 200) {
-                router.push({
-                    name: "trips-edit",
-                    params: {
-                        slug: generalTrip.value.slug,
-                    },
-                });
-            }
-        })
-        .catch((error: AxiosError) => {});
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
 
 /**
@@ -295,7 +287,7 @@ const saveChangedData = () => {
     updateTrip(false);
 };
 
-const updateTrip = (showToast = true): void => {
+const updateTrip = async (showToast = true): void => {
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -324,35 +316,29 @@ const updateTrip = (showToast = true): void => {
         );
     }
 
-    axios({
-        method: "POST",
-        url: `/trips/${tripStore.getOldSlug}`,
-        data: form,
-    })
-        .then((response: AxiosResponse) => {
-            const message = tripStore.isInitialTrip
-                ? "Created successfully"
-                : "Updated successfully";
+    try{
+        const response = await updateTripData(tripStore.getOldSlug, form);
+        const message = tripStore.isInitialTrip
+            ? "Created successfully"
+            : "Updated successfully";
 
-            tripStore.setOldSlug(generalTrip.value.slug);
-            tripStore.setInitialTripSaved();
-            tripStore.markTripAsSaved();
-            resetValidationErrors();
-            if (showToast) {
-                emits("saved", "ItinerarySetting");
-                toast.success(message);
-            }
-        })
-        .catch((error: AxiosError) => {
-            if (error.response.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response?.data?.errors;
-            }
-            const errorMessage = tripStore.isInitialTrip
-                ? "Unable to create trip"
-                : "Unable to update trip";
-            toast.error(errorMessage);
-        });
+        tripStore.setOldSlug(generalTrip.value.slug);
+        tripStore.setInitialTripSaved();
+        tripStore.markTripAsSaved();
+        resetValidationErrors();
+        if (showToast) {
+            emits("saved", "ItinerarySetting");
+            toast.success(message);
+        }
+    }catch (error) {
+        if (error.response.status === 422) {
+            validationErrors.value = error.response?.data?.errors;
+        }
+        const errorMessage = tripStore.isInitialTrip
+            ? "Unable to create trip"
+            : "Unable to update trip";
+        toast.error(errorMessage);
+    }
 };
 
 /**
@@ -437,16 +423,13 @@ const updateSelectedImages = (image, socialType = null): void => {
     }
 };
 
-const fetchParentDestinations = () => {
-    axios
-        .get("/trip/get-parent-destinations")
-        .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchParentDestinations = async () => {
+    try{
+        const response = await getParentDestination();
+        parentDestinations.value = response.data.data.destinations;
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
 const removeImage = (index) => {
@@ -454,66 +437,52 @@ const removeImage = (index) => {
     validationErrors.value.images = [];
 };
 
-const fetchSeo = (): void => {
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+const fetchSeo = async (): void => {
+    try{
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (error) {
+        console.log(error)
+    }
 };
 
-const createDestination = (): void => {
-    const form = new FormData();
-    form.append("name", destinationFormData.value.name);
-    form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
+const createDestination = async (): void => {
+    try{
+        const form = new FormData();
+        form.append("name", destinationFormData.value.name);
+        form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
 
-    axios({
-        method: "POST",
-        url: "/trip/destinations",
-        data: form,
-        headers: { "Content-Type": "multipart/form-data" },
-    })
-        .then((response: AxiosResponse) => {
-            newDestinationModal.value = false;
-            destinationFormData.value = {
-                name: "",
-                parent_id: "",
-            };
-            getParentAndChildDestinations();
-            fetchParentDestinations();
-            generalTrip.value.destinations.push(response.data.data.label);
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
+        const response = await saveDestination(form);
+        newDestinationModal.value = false;
+        destinationFormData.value = {
+            name: "",
+            parent_id: "",
+        };
+        getParentAndChildDestinations();
+        await fetchParentDestinations();
+        generalTrip.value.destinations.push(response.data.data.label);
+        toast.success("Created successfully");
+    }catch (error) {
+        destinationValidationErrors.value = error.response.data.errors;
+    }
+};
+
+const createActivity = async (): void => {
+    try{
+        const form = new FormData();
+        form.append("name", activityFormData.value.name);
+        const response = await createTripActivity(form, {headers: { "Content-Type": "multipart/form-data" }});
+        newActivityModal.value = false;
+        activityFormData.value = [];
+        activitiesData.value.push(response.data.data);
+        generalTrip.value.activities.push(response.data.data);
+        toast.success("Created successfully");
+    }catch (error) {
+        if (error.response?.status === 422) {
             // @ts-expect-error
-            destinationValidationErrors.value = error.response.data.errors;
-        });
-};
-
-const createActivity = (): void => {
-    const form = new FormData();
-    form.append("name", activityFormData.value.name);
-
-    axios({
-        method: "POST",
-        url: "/trip/activities",
-        data: form,
-        headers: { "Content-Type": "multipart/form-data" },
-    })
-        .then((response: AxiosResponse) => {
-            newActivityModal.value = false;
-            activityFormData.value = [];
-            activitiesData.value.push(response.data.data);
-            generalTrip.value.activities.push(response.data.data);
-            toast.success("Created successfully");
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                activityValidationErrors.value = error.response.data.errors;
-            }
-        });
+            activityValidationErrors.value = error.response.data.errors;
+        }
+    }
 };
 
 function toggleDestinationModal() {
@@ -630,20 +599,14 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            ValidationErrors.value = error.response.data.errors;
-        });
+const updateImageInformation = async (): void => {
+    try{
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        ValidationErrors.value = error.response.data.errors;
+    }
 };
 const galleryDirective = reactive({
     attachmentDetail: false,
@@ -668,21 +631,7 @@ const dropImagesGallery = ($event) => {
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <the-section-header
-                :page-id="generalTrip.id ? generalTrip.id : null"
-                :seoSelectedImage="seoSelectedImage"
-                :trip-url="`${authStore.user.agency_domain}/${
-                    seoData.trip ?? ''
-                }/${generalTrip.slug}/`"
-                @removeSeoSelectedImage="removeSeoSelectedImage"
-                @toggleImageModalGeneral="toggleImageModalGeneral"
-                @updateSelectedImages="updateSelectedImages"
-                @saveChangedData="saveChangedData"
-            >
-                General
-            </the-section-header>
-            <div class="border-b border-base-20 pt-4 mb-6"></div>
-            <!-- field  -->
+            
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
@@ -708,7 +657,7 @@ const dropImagesGallery = ($event) => {
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
-                        >URL</label
+                    >URL</label
                     >
                 </div>
                 <div class="flex-1">
@@ -751,7 +700,7 @@ const dropImagesGallery = ($event) => {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Duration</label
+                            >Duration</label
                             >
                         </div>
                         <div class="">
@@ -793,7 +742,7 @@ const dropImagesGallery = ($event) => {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Age Range</label
+                            >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -851,7 +800,7 @@ const dropImagesGallery = ($event) => {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Destination</label
+                            >Destination</label
                             >
                         </div>
                         <div class="flex-1 relative">
@@ -878,7 +827,7 @@ const dropImagesGallery = ($event) => {
                                         ) in generalTrip.destinations"
                                         class="bg-base-20 eachDestination rounded-lg group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
-                                        >{{ destination }}
+                                    >{{ destination }}
                                         <FatCrossSvg
                                             class="scale-[0.8] fatCrossSvg text-base-50 group-hover:text-white group-focus:text-white w-3 inline-block"
                                             @click="removeDestination(index)"
@@ -999,7 +948,7 @@ const dropImagesGallery = ($event) => {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Activities</label
+                            >Activities</label
                             >
                         </div>
                         <div class="flex-1">
@@ -1042,7 +991,7 @@ const dropImagesGallery = ($event) => {
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                                >Difficulty Level</label
+                            >Difficulty Level</label
                             >
                         </div>
                         <div class="flex-1">
@@ -1130,7 +1079,7 @@ const dropImagesGallery = ($event) => {
                                 </span>
                                 <p class="text-sm">
                                     <span class="font-semibold text-primary-100"
-                                        >Open Image Gallery</span
+                                    >Open Image Gallery</span
                                     >
                                 </p>
                             </div>
@@ -1188,7 +1137,7 @@ const dropImagesGallery = ($event) => {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button button-type="submit" classes="py-[7px] px-6 inline-flex mt-8">
+        <Button button-type="submit" classes=" mt-8">
             Save & Continue
         </Button>
     </form>
@@ -1312,7 +1261,7 @@ const dropImagesGallery = ($event) => {
                     </div>
 
                     <div class="flex gap-4">
-                        <Button class="px-6 py-2" type="submit"> Add</Button>
+                        <Button  type="submit"> Add</Button>
                     </div>
                 </div>
             </form>
@@ -1511,7 +1460,7 @@ const dropImagesGallery = ($event) => {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[102px]"
-                                            >File name:</label
+                                        >File name:</label
                                         >
                                         <strong class="flex-1 text-right">
                                             {{ galleryFormData.title }}</strong
@@ -1521,7 +1470,7 @@ const dropImagesGallery = ($event) => {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[102px]"
-                                            >File size:</label
+                                        >File size:</label
                                         >
                                         <strong class="flex-1 text-right">
                                             {{ galleryFormData.size }}
@@ -1531,7 +1480,7 @@ const dropImagesGallery = ($event) => {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[102px]"
-                                            >Uploaded on:</label
+                                        >Uploaded on:</label
                                         >
                                         <strong class="flex-1 text-right">
                                             {{
@@ -1543,7 +1492,7 @@ const dropImagesGallery = ($event) => {
                                         class="flex text-sm justify-between gap-3"
                                     >
                                         <label class="basis-[102px]"
-                                            >Dimensions:</label
+                                        >Dimensions:</label
                                         >
                                         <strong
                                             class="flex-1 text-right"
@@ -1558,14 +1507,14 @@ const dropImagesGallery = ($event) => {
                                     </div>
                                 </div>
                                 <div class="my-6 border-base-30 border-b"></div>
-                                <form @submit.prevent="updateImageInfo">
+                                <form @submit.prevent="updateImageInformation">
                                     <div class="">
                                         <div class="space-y-4">
                                             <div class="">
                                                 <label
                                                     for="title"
                                                     class="text-sm font-medium text-base-100"
-                                                    >File Name</label
+                                                >File Name</label
                                                 >
                                                 <Input
                                                     type="text"
@@ -1585,7 +1534,7 @@ const dropImagesGallery = ($event) => {
                                                 <label
                                                     for="title"
                                                     class="text-sm font-medium text-base-100"
-                                                    >Alternative Text</label
+                                                >Alternative Text</label
                                                 >
                                                 <Input
                                                     type="text"
@@ -1605,7 +1554,7 @@ const dropImagesGallery = ($event) => {
                                                 <label
                                                     for="title"
                                                     class="text-sm font-medium text-base-100"
-                                                    >Caption</label
+                                                >Caption</label
                                                 >
 
                                                 <textarea
@@ -1627,7 +1576,7 @@ const dropImagesGallery = ($event) => {
                                                 <Button
                                                     classes="py-[7px] px-6 inline-flex"
                                                     type="submit"
-                                                    >Update</Button
+                                                >Update</Button
                                                 >
                                             </div>
                                         </div>
@@ -1671,7 +1620,7 @@ const dropImagesGallery = ($event) => {
                                         <p class="text-sm mt-3">
                                             <span
                                                 class="font-semibold text-primary-100"
-                                                >Click to upload</span
+                                            >Click to upload</span
                                             >
                                             or drag and drop
                                         </p>
@@ -1732,7 +1681,7 @@ const dropImagesGallery = ($event) => {
                 <Button
                     classes="py-[7px] px-6 inline-flex"
                     @click="closeModal(null)"
-                    >Insert
+                >Insert
                 </Button>
             </div>
         </Modal>

@@ -7,10 +7,10 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { createToaster } from "@/toast";
 import {onMounted, ref, watch} from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import Pagination from "@/components/Pagination.vue";
-import { useDebounceFn } from '@vueuse/core';
+import { useDebounceFn } from "@vueuse/core";
 import EmptyCase from "@/components/EmptyCase.vue";
+import {getBookings} from "@/services/booking";
 
 const toast = createToaster();
 const isLoading = ref(true);
@@ -22,7 +22,7 @@ const debounceFn = useDebounceFn(() => {
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_booking: '',
+    search_booking: "",
 });
 watch(
     filters,
@@ -41,46 +41,45 @@ const emptyMessage = ref({
     title: "No booking data available",
 });
 
-function fetchBookings(): void {
-    isLoading.value = true;
-    axios
-        .get("/bookings", {params: filters.value})
-        .then((response: AxiosResponse) => {
-            bookings.value = response.data;
-            if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_booking.length > 0){
-                isLoading.value = true;
-                filters.value.page = 1;
-            }else{
-                filters.value.page = response.data.meta.current_page;
-                isLoading.value = false;
-            }
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Booking not found");
-        })
-        .finally(() => {
+async function fetchBookings() {
+    try{
+        isLoading.value = true;
+        const response = await getBookings({params: filters.value});
+
+        bookings.value = response.data;
+        if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_booking.length > 0){
+            isLoading.value = true;
+            filters.value.page = 1;
+        }else{
+            filters.value.page = response.data.meta.current_page;
             isLoading.value = false;
-            if(bookings.value.data.length < 1 && filters.value.search_booking.length > 0){
-                emptyMessage.value.title = `${filters.value.search_booking} doesn't exist`;
-            }
-        });
+        }
+
+    }catch (e) {
+        toast.error("Booking not found");
+    }finally {
+        isLoading.value = false;
+        if(bookings.value.data.length < 1 && filters.value.search_booking.length > 0){
+            emptyMessage.value.title = `${filters.value.search_booking} doesn't exist`;
+        }
+    }
 }
 
 onMounted(fetchBookings);
 
 function paginationData(pagination_param, page_no) {
     switch (pagination_param) {
-        case 'prev':
-            filters.value.page = filters.value.page - 1;
-            break;
-        case 'page':
-            filters.value.page = page_no;
-            break;
-        case 'next':
-            filters.value.page = filters.value.page + 1;
-            break;
-        default:
-            break;
+    case "prev":
+        filters.value.page = filters.value.page - 1;
+        break;
+    case "page":
+        filters.value.page = page_no;
+        break;
+    case "next":
+        filters.value.page = filters.value.page + 1;
+        break;
+    default:
+        break;
     }
 }
 </script>
@@ -94,19 +93,19 @@ function paginationData(pagination_param, page_no) {
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>
-                        <SearchField class="max-w-[320px]" v-model="filters.search_booking" />
+                        <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
                     </div>
-                    <div class="mt-8" v-if="isLoading">
+                    <div v-if="isLoading" class="mt-8">
                         <TableLoader />
                     </div>
                     <div v-else>
-                    <div
-                        class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
-                    >
-                        <EmptyCase v-if="bookings.data.length < 1 && !isLoading" :title="emptyMessage.title">
-                        </EmptyCase>
-                        <table class="w-full rounded-lg" v-else>
-                            <thead class="w-full">
+                        <div
+                            class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
+                        >
+                            <EmptyCase v-if="bookings.data.length < 1 && !isLoading" :title="emptyMessage.title">
+                            </EmptyCase>
+                            <table v-else class="w-full rounded-lg">
+                                <thead class="w-full">
                                 <tr
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                 >
@@ -115,7 +114,7 @@ function paginationData(pagination_param, page_no) {
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
-                                            >Booking ID
+                                        >Booking ID
 
                                             <span
                                                 class="inline-block transition-all"
@@ -162,15 +161,11 @@ function paginationData(pagination_param, page_no) {
                                         Status
                                     </th>
                                 </tr>
-                            </thead>
-                            <tbody class="w-full">
-                                <template v-for="booking in bookings.data">
-                                    <tr
-                                        class="rounded-2xl border-b border-light last:border-b-0"
-                                    >
-                                        <td
-                                            class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
-                                        >
+                                </thead>
+                                <tbody class="w-full">
+                                <template v-for="(booking, index) in bookings.data" :key="index">
+                                    <tr class="rounded-2xl border-b border-light last:border-b-0" >
+                                        <td class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
                                             <router-link
                                                 class="align-middle text-primary-100 inline-block overflow-hidden"
                                                 :to="{
@@ -179,45 +174,31 @@ function paginationData(pagination_param, page_no) {
                                                         slug: booking.id,
                                                     },
                                                 }"
-                                                >#{{ booking.id }}</router-link
+                                            >#{{ booking.id }}</router-link
                                             >
                                         </td>
 
-                                        <td
-                                            class="px-6 py-4 whitespace-nowrap text-sm"
-                                        >
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm">
                                             {{ booking.leader }}
                                         </td>
 
-                                        <td
-                                            class="px-6 py-4 text-sm min-w-[200px]"
-                                        >
+                                        <td class="px-6 py-4 text-sm min-w-[200px]">
                                             {{ booking.trip }}
                                         </td>
 
-                                        <td
-                                            class="px-6 py-4 text-sm text-center"
-                                        >
+                                        <td class="px-6 py-4 text-sm text-center">
                                             {{ booking.travelers }}
                                         </td>
-                                        <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
-                                        >
+                                        <td class="px-6 py-4 text-center whitespace-nowrap">
                                             US${{ booking.amount }}
                                         </td>
-                                        <td
-                                            class="px-6 py-4 text-center whitespace-nowrap"
-                                        >
+                                        <td class="px-6 py-4 text-center whitespace-nowrap">
                                             US${{ booking.remaining }}
                                         </td>
-                                        <td
-                                            class="px-6 py-4 text-sm whitespace-nowrap"
-                                        >
+                                        <td class="px-6 py-4 text-sm whitespace-nowrap">
                                             {{ booking.date }}
                                         </td>
-                                        <td
-                                            class="px-6 py-4 text-center text-sm"
-                                        >
+                                        <td class="px-6 py-4 text-center text-sm">
                                             <span
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                 :class="
@@ -232,9 +213,9 @@ function paginationData(pagination_param, page_no) {
                                         </td>
                                     </tr>
                                 </template>
-                            </tbody>
-                        </table>
-                    </div>
+                                </tbody>
+                            </table>
+                        </div>
                         <Pagination
                             v-if="
                                 bookings.meta &&
@@ -243,7 +224,7 @@ function paginationData(pagination_param, page_no) {
                             :meta="bookings.meta"
                             :class="'pb-0'"
                             :links="bookings.links"
-                            @buttonClicked="paginationData"
+                            @button-clicked="paginationData"
                         ></Pagination>
                     </div>
                 </div>

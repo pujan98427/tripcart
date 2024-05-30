@@ -14,11 +14,13 @@ class MasterEmailFormat extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $email_header_footer_setting;
     public $sender_information;
     public $basic_info;
 
-    public function __construct($sender_information, $basic_info)
+    public function __construct($email_header_footer_setting ,$sender_information, $basic_info)
     {
+        $this->email_header_footer_setting = $email_header_footer_setting;
         $this->sender_information = $sender_information;
         $this->basic_info = $basic_info;
     }
@@ -26,7 +28,7 @@ class MasterEmailFormat extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            new Address('notifications@excurlo.com', $this->sender_information['user_name']),
+            new Address('notifications@tripcart.com', $this->sender_information['user_name']),
             replyTo: [
                 new Address($this->sender_information['from_email'], $this->sender_information['user_name']),
             ],

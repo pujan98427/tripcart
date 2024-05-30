@@ -16,13 +16,354 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Header',
                 'type' => 'header',
-                'identifier' => 'header'
+                'identifier' => 'header',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Site Logo",
+                            "name"=>"site_logo",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                     
+                        [
+                            "type"=>"text",
+                            "name"=>"site_title",
+                            "text" => "Site Title",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"site_tagline",
+                            "text" => "Site Tagline",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_site_title",
+                            "text" => "Show Site Title",
+                            "value" => false,
+                            "description" => "Enable this option to show the site title",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_site_tagline",
+                            "text" => "Show Site Tagline",
+                            "value" => false,
+                            "description" => "Enable this option to show the site tagline",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Site Favicon",
+                            "name"=>"site_favicon",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null]
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"Navigation Menu",
+                            "text" => "Choose Navigation Menu",
+                            "value"=>"custom",
+                            "options"=>[
+                                "custom"
+                            ],
+                            "menu_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"sticky_menu",
+                            "text" => "Sticky Menu",
+                            "value" => false,
+                            "description" => "Enable this option to make menu bar sticky",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"field_group",
+                            "text" => "Contact Information",
+                            "name"=>"contact_information",
+                            "fields" => [
+                                [
+                                    "type"=>"text",
+                                    "name"=>"site_email",
+                                    "text" => "Email",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"text",
+                                    "name"=>"site_phone",
+                                    "text" => "Phone Number",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"social_network",
+                            "text" => "Social Network",
+                            "name"=>"header_social_network",
+                            "options" => [
+                                'facebook',
+                                'x',
+                                'instagram',
+                                'linkedin',
+                                'youtube',
+                                'tripadvisor',
+                                'trustpilot',
+                            ],
+                            "value"=>[],
+                            "url" => [
+                                'facebook'=>[
+                                    "type"=>"url",
+                                    "name"=>"facebook_url",
+                                    "text" => "Facebook",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'x'=>[
+                                    "type"=>"url",
+                                    "name"=>"x_url",
+                                    "text" => "X",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'instagram'=>[
+                                    "type"=>"url",
+                                    "name"=>"instagram_url",
+                                    "text" => "Instagram",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'linkedin'=>[
+                                    "type"=>"url",
+                                    "name"=>"linkedin_url",
+                                    "text" => "LinkedIn",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'youtube'=>[
+                                    "type"=>"url",
+                                    "name"=>"youtube_url",
+                                    "text" => "Youtube",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'tripadvisor'=>[
+                                    "type"=>"url",
+                                    "name"=>"tripadvisor_url",
+                                    "text" => "Tripadvisor",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                'trustpilot'=>[
+                                    "type"=>"url",
+                                    "name"=>"trustpilot_url",
+                                    "text" => "Trustpilot",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"field_group",
+                            "text" => "Header Button",
+                            "name"=>"header_button",
+                            "fields" => [
+                                [
+                                    "type"=>"text",
+                                    "name"=>"button_label",
+                                    "text" => "Button Label",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"url",
+                                    "name"=>"button_url",
+                                    "text" => "Button URL",
+                                    "value" => null,
+                                    "classes"=>'border-b my-4',
+                                ],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "site_title_font" => ["text" => " Title ", "value" => 26, "default"=>26,"name"=>"site_title"],
+                                "site_tagline_font" => ["text" => " Tagline ", "value" => 14, "default"=>14,"name"=>"site_tagline"],
+                                "navigation_menu_font" => ["text" => " Navigation Menu ", "value" => 16, "default"=>16,"name"=>"site_tagline"]
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Site Title",
+                            "name"=>"site_title",
+                            "value"=>"#111322",
+                            "default"=>"#111322",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Site Tagline",
+                            "name"=>"site_tagline",
+                            "value"=>"#111322",
+                            "default"=>"#111322",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Navigation Menu",
+                            "name"=>"navigation_menu",
+                            "value"=>"#111322",
+                            "default"=>"#111322",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Top Bar Background",
+                            "name"=>"top_bar_background",
+                            "value"=>"#30374F",
+                            "default"=>"#30374F",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Top Bar Text",
+                            "name"=>"top_bar_text",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Contact Icon",
+                            "name"=>"contact_icon",
+                            "value"=>"#2A85FF",
+                            "default"=>"#2A85FF",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Social Icon",
+                            "name"=>"social_icon",
+                            "value"=>"#D9D9D9",
+                            "default"=>"#D9D9D9",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Main Bar Background",
+                            "name"=>"main_bar_background",
+                            "value"=>"#D9D9D9",
+                            "default"=>"#D9D9D9",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Main Bar Text",
+                            "name"=>"main_bar_text",
+                            "value"=>"#111322",
+                            "default"=>"#111322",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Button Background",
+                            "name"=>"button_background",
+                            "value"=>"#2A85FF",
+                            "default"=>"#2A85FF",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Button Text",
+                            "name"=>"button_text",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
             ],
 
             [
                 'name' => 'Footer',
                 'type' => 'footer',
-                'identifier' => 'footer'
+                'identifier' => 'footer',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"description",
+                            "text" => "Footer Copyright",
+                            "name"=>"footer_copyright",
+                            "value"=>'Copyright © 2015-{current_year}',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_payment_gateways",
+                            "text" => "Show Payment Gateways",
+                            "value" => true,
+                            "description" => "Enable this option to show the available payment gateways",
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Background Color",
+                            "name"=>"background_color",
+                            "value"=>"#101F37",
+                            "default"=>"#101F37",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Text Color",
+                            "name"=>"text_color",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
             ],
             [
                 'name' => 'Hero',

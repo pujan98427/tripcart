@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
@@ -13,13 +11,13 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import axios, { AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { getTripFaqs } from "@/services/trip";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -83,7 +81,11 @@ function save(canEmit = true, showToast = true): void {
     // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
     faqs.value = faqs.value.filter((faq) => {
         if (faq.type === "faq") {
-            return faq.description && faq.description.blocks.length > 0 && faq.title.length > 0;
+            return (
+                faq.description &&
+                faq.description.blocks.length > 0 &&
+                faq.title.length > 0
+            );
         } else {
             return faq.title.length > 0;
         }
@@ -142,19 +144,17 @@ function saveDescription(index: number | string, data: object): void {
     faqs.value[index].description = data;
 }
 
-function fetchSavedFaqs(): void {
-    axios
-        .get(`/trip/${useTrip.getOldSlug}/faqs`)
-        .then((response: AxiosResponse) => {
-            let savedFaqs = response.data.faqs;
-            faqTitle.value = response.data.title;
-            if (savedFaqs.length) {
-                faqs.value = savedFaqs;
-            }
-        })
-        .catch((error) => {
-            toast.error("Unable to load the faqs");
-        });
+async function fetchSavedFaqs(): void {
+    try {
+        const response = await getTripFaqs(useTrip.getOldSlug);
+        let savedFaqs = response.data.faqs;
+        faqTitle.value = response.data.title;
+        if (savedFaqs.length) {
+            faqs.value = savedFaqs;
+        }
+    } catch (error) {
+        toast.error("Unable to load the faqs");
+    }
 }
 
 onMounted(() => {
@@ -171,10 +171,6 @@ function deleteFaq(index: number | string): void {
 </script>
 <template>
     <div>
-        <the-section-header @saveChangedData="saveChangedData">{{
-            t("title")
-        }}</the-section-header>
-        <div class="border-b border-base-20 my-6"></div>
         <div class="space-y-6">
             <!-- field -->
             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -343,7 +339,7 @@ function deleteFaq(index: number | string): void {
             {{ t("add_faqs_section") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
+        <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
         </Button>
     </div>

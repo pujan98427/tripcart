@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserType;
+use App\Http\Requests\Account\UpdateAgencyProfileRequest;
+use App\Http\Requests\Account\UpdateProfileRequest;
+use App\Http\Requests\AgencyUserRequest;
+use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\UserPaginatedResource;
+use App\Http\Resources\User\UserResource;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
 use App\Models\User;
-use App\Services\GalleryService;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,6 +20,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -36,7 +41,7 @@ class AuthController extends Controller
             $user->password = Hash::make($request->new_password);
             $user->save();
 
-            return ApiResponse::noContent();
+            return ApiResponse::success([], 'Password changed successfully.', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
@@ -88,20 +93,8 @@ class AuthController extends Controller
         }
     }
 
-    public function updateProfile(Request $request): JsonResponse
+    public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
-        $request->validate([
-            'username' => 'required|string',
-            'first_name' => 'required|string',
-            'last_name' => 'required|string',
-            'bio' => 'nullable|string',
-            'timezone_id' => 'nullable|integer',
-            'facebook' => 'nullable|string',
-            'linkedin' => 'nullable|string',
-            'twitter' => 'nullable|string',
-            'youtube' => 'nullable|string',
-        ]);
-
         try{
             $authUser = auth()->user();
 
@@ -129,17 +122,19 @@ class AuthController extends Controller
     public function deleteAccount(Request $request): JsonResponse
     {
         $request->validate([
-            'security_text' => 'required|string'
+            'security_key' => 'required|string'
         ]);
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
         try{
-            if ($request->security_text === $agency->title) {
+            if ($request->security_key === $agency->title) {
                 //delete account
+                $user = User::findOrFail($authUser->id);
+                $user->delete();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
-            return ApiResponse::error([], 'Security text mismatch.', 200);
+            return ApiResponse::error([], 'Security text mismatch.', 422);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
@@ -147,46 +142,40 @@ class AuthController extends Controller
         }
     }
 
-    public function updateAgency(Request $request): JsonResponse
+    public function getAgencyProfile(): JsonResponse
     {
-        $request->validate([
-            'title' => 'required|string',
-            'phone_number' => 'required|string',
-            'address1' => 'required|string',
-            'address2' => 'required|string',
-            'city' => 'required|string',
-            'country' => 'required|string',
-            'zipcode' => 'required|string',
-        ]);
+        $authUser = auth()->user();
+        $agency = new AgencyResource($authUser->agency);
+        return ApiResponse::successObject($agency, 'success', 200);
+    }
+
+    public function updateAgencyProfile(UpdateAgencyProfileRequest $request): JsonResponse
+    {
+        DB::beginTransaction();
         try{
             $authUser = auth()->user();
             $agency = $authUser->agency;
             $agency->title = $request->title;
+            $agency->phone_code = $request->phone_code;
             $agency->phone_number = $request->phone_number;
             $agency->address1 = $request->address1;
             $agency->address2 = $request->address2;
             $agency->city = $request->city;
-            $agency->country = $request->country;
+            $agency->state = $request->state;
+            $agency->country_id = $request->country_id;
             $agency->zipcode = $request->zipcode;
             $agency->save();
 
-            return ApiResponse::success([], 'Account deleted successfully.', 200);
+            DB::commit();
+            return ApiResponse::success([], 'Agency profile updated successfully.', 200);
         }catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
 
-    public function storeAgencyUser(Request $request): JsonResponse
+    public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
-        $request->validate([
-            'first_name' => 'required',
-            'last_name' => 'required',
-            'email' => 'required',
-            'designation' => 'nullable',
-            'permission' => 'array'
-        ]);
-
         DB::beginTransaction();
         try{
             $authUser = auth()->user();
@@ -197,20 +186,22 @@ class AuthController extends Controller
             }else{
                 $user = new User();
             }
+            $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
             $user->last_name = $request->last_name;
             $user->email = $request->email;
             $user->designation = $request->designation;
             $user->agency_id = $agency->id;
-            $user->user_type = UserType::TRAVELADMIN;
+            $user->user_type = UserType::TRAVELAGENT;
             $user->password = Hash::make('tripcart');
             $user->save();
 
             // store user permission
 
 
+            $user = new UserResource($user);
             DB::commit();
-            return ApiResponse::success([], 'User added successfully.', 200);
+            return ApiResponse::successObject($user, 'User added successfully.', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
@@ -230,34 +221,57 @@ class AuthController extends Controller
             $query = User::query();
             $query->where('agency_id', $agency->id);
             if (!blank($filter)){
-                $query->where('first_name', 'LIKE', $filter);
-                $query->orWhere('last_name', 'LIKE', $filter);
-                $query->orWhere('email', 'LIKE', $filter);
-                $query->orWhere('phone', 'LIKE', $filter);
+                $query->where('first_name', 'LIKE', '%'.$filter.'%');
+                $query->orWhere('last_name', 'LIKE', '%'.$filter.'%');
             }
             $result = $query->paginate($perPage);
             $users = new UserPaginatedResource($result);
-            return ApiResponse::success($users, 'success', 200);
+            return ApiResponse::successObject($users, 'success', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
 
-    public function deleteAgencyUser($userId): JsonResponse
+    public function getUserById($userId): JsonResponse
     {
         try{
-            if (!is_array($userId)){
-                throw new \Exception('Something went wrong');
-            }
+            $authUser = auth()->user();
+            $agency = $authUser->agency;
 
-            $users = User::whereIn('id', $userId)->get();
-            foreach ($users as $user){
+            $query = User::query();
+            $query->where('id', $userId);
+            $query->where('agency_id', $agency->id);
+            $result = $query->firstOrFail();
+            $user = new UserResource($result);
+
+            return ApiResponse::successObject($user, 'success', 200);
+        }
+        catch (ModelNotFoundException|\Exception $exception){
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function deleteAgencyUser(Request $request): JsonResponse
+    {
+        $input = $request->userId;
+        try{
+            if (is_array($input)){
+                $users = User::whereIn('id', $input)->get();
+                foreach ($users as $user){
+                    if (!blank($user->avatar)){
+                        Storage::delete($user->avatar);
+                    }
+                    $user->delete();
+                }
+            }else{
+                $user = User::findOrFail($input);
                 if (!blank($user->avatar)){
                     Storage::delete($user->avatar);
                 }
                 $user->delete();
             }
+
             return ApiResponse::success([], 'User removed successfully.', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){

@@ -203,9 +203,9 @@ const model = shallowRef([
 
 <template>
     <div
-        class="aside-overlay w-[282px] bg-white fixed top-0 z-[1] left-0 bottom-0"
+        class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"
     ></div>
-    <aside class="d-menu min-w-[282px] w-[282px] bg-white fixed top-0 z-[9998]">
+    <aside class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]">
         <div class="h-screen overflow-y-auto small-scroll">
             <ul class="py-28 pb-10 d-menu-list mx-4">
                 <template v-for="(item, i) in model" :key="item">

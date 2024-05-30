@@ -10,11 +10,11 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
+import { getCurrency, saveExtraService } from "@/services/trip";
 
 const router = useRouter();
 const toast = createToaster();
@@ -71,39 +71,33 @@ const addExtraService = (): void => {
     });
 };
 
-const getCurrencies = () => {
-    axios
-        .get("/currencies")
-        .then((response: AxiosResponse) => {
-            let currencies = response.data;
-
-            if (useAuth.user.currency != null) {
-                currencies.map((data) => {
-                    if (data.symbol === useAuth.user.currency) {
-                        currency.value =
-                            data.code.toUpperCase() + " " + data.symbol;
-                    }
-                });
-            }
-        })
-        .catch((error: AxiosError) => {});
+const getCurrencies = async () => {
+    try{
+        const response = await getCurrency();
+        let currencies = response.data;
+        if (useAuth.user.currency != null) {
+            currencies.map((data) => {
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
+                }
+            });
+        }
+    }catch (e) {}
 };
 
-const createExtraService = () => {
-    extraServiceItemValidationErrors.value = [];
-
-    axios
-        .post("/extra-services", {
+const createExtraService = async () => {
+    try{
+        extraServiceItemValidationErrors.value = [];
+        const response = await saveExtraService({
             title: extraService.value.title,
             serviceItems: formData.value,
-        })
-        .then((response: AxiosResponse) => {
-            toast.success("Created Successfully");
-        })
-        .catch((error) => {
-            extraServiceItemValidationErrors.value = error.response.data.errors;
-            toast.error("Error while creating extra service");
         });
+        toast.success("Created Successfully");
+    }catch (error) {
+        extraServiceItemValidationErrors.value = error.response.data.errors;
+        toast.error("Error while creating extra service");
+    }
 };
 const deleteServiceItem = (index) => {
     extraServiceItemValidationErrors.value = [];
@@ -119,7 +113,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
     ) {
         return extraServiceItemValidationErrors.value[
             `serviceItems.${index}.${field}`
-        ];
+            ];
     }
     return [];
 }
@@ -157,103 +151,103 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                        >
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                    >
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
-                                                >Title
+                                            >Title
                                                 <span class="inline-block">
                                                     <ArrowDownSvg />
                                                 </span>
                                             </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Price
+                                        <span v-if="currency.length > 0"
+                                        >({{ currency }})</span
                                         >
-                                            Price
-                                            <span v-if="currency.length > 0"
-                                                >({{ currency }})</span
-                                            >
-                                        </th>
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Description
-                                        </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Description
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <transition-group name="slide-up" appear>
-                                        <tr
-                                            v-for="(service, index) in formData"
-                                            :key="index"
-                                            class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                <transition-group name="slide-up" appear>
+                                    <tr
+                                        v-for="(service, index) in formData"
+                                        :key="index"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    >
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                         >
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
-                                            >
                                                 <textarea
                                                     placeholder="Title here"
                                                     class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"
                                                     v-model="service.title"
                                                     v-autoResize
                                                 ></textarea>
-                                                <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
-                                                <ValidationError
-                                                    :errors="
+                                            <!-- <div contenteditable="true" v-model="service.title" class="XtraTitle openInput w-full max-w-[300px] text-sm font-medium " placeholder="Title here" ></div>     -->
+                                            <ValidationError
+                                                :errors="
                                                         errorMessage(
                                                             index,
                                                             'title',
                                                         )
                                                     "
-                                                />
-                                            </td>
+                                            />
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
-                                                <input
-                                                    type="text"
-                                                    class="openInput text-sm font-medium"
-                                                    placeholder="250"
-                                                    v-model="service.price"
-                                                    v-numericOnly
-                                                />
-                                                <ValidationError
-                                                    :errors="
+                                        <td class="px-6 py-4 text-sm">
+                                            <input
+                                                type="text"
+                                                class="openInput text-sm font-medium"
+                                                placeholder="250"
+                                                v-model="service.price"
+                                                v-numericOnly
+                                            />
+                                            <ValidationError
+                                                :errors="
                                                         errorMessage(
                                                             index,
                                                             'price',
                                                         )
                                                     "
-                                                />
-                                            </td>
+                                            />
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4 text-sm">
                                                 <textarea
                                                     v-model="
                                                         service.description
                                                     "
                                                     class="w-full border p-2"
                                                 ></textarea>
-                                                <ValidationError
-                                                    :errors="
+                                            <ValidationError
+                                                :errors="
                                                         errorMessage(
                                                             index,
                                                             'description',
                                                         )
                                                     "
-                                                />
-                                            </td>
+                                            />
+                                        </td>
 
-                                            <td class="px-6 py-4">
+                                        <td class="px-6 py-4">
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
@@ -270,9 +264,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         Delete
                                                     </span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </transition-group>
+                                        </td>
+                                    </tr>
+                                </transition-group>
                                 </tbody>
                             </table>
                         </div>

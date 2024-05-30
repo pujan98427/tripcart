@@ -9,20 +9,22 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { storeToRefs } from "pinia";
 import { onMounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import Modal from "@/components/Modal.vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import CheckBox from "@/components/CheckBox.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import {
+    getMeals,
+    getTripItinerary,
+    updateItinerary,
+    updateItineraryTitle,
+} from "@/services/trip";
+import { updateImageInfo } from "@/services/gallery";
 
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
@@ -81,40 +83,36 @@ const tempSelectedImages = ref([]);
  * Mounted hooks
  */
 
-const fetchTripItineraries = (): void => {
-    axios
-        .get(`/trip/${tripSlug}/get-trip-itineraries`)
-        .then((response: AxiosResponse) => {
-            const res = response.data.data.trip_itineraries;
-            if (res.length === 0) {
-                itinerariesList.value = [
-                    {
-                        key: 0,
-                        index: 0,
-                        day: "",
-                        title: "",
-                        description: "",
-                        accommodation: "",
-                        meals: [],
-                        selectedImages: [],
-                    },
-                ];
-            } else {
-                itinerariesList.value = res;
-            }
-        })
-        .catch((error: AxiosError) => {});
+const fetchTripItineraries = async () => {
+    try {
+        const response = await getTripItinerary(tripSlug);
+        const res = response.data.data.trip_itineraries;
+        if (res.length === 0) {
+            itinerariesList.value = [
+                {
+                    key: 0,
+                    index: 0,
+                    day: "",
+                    title: "",
+                    description: "",
+                    accommodation: "",
+                    meals: [],
+                    selectedImages: [],
+                },
+            ];
+        } else {
+            itinerariesList.value = res;
+        }
+    } catch (error) {}
 };
 
-const fetchMeals = () => {
-    axios
-        .get("/trip/get-meal-list")
-        .then((response: AxiosResponse) => {
-            mealList.value = response.data.data.meals;
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to fetch meals");
-        });
+const fetchMeals = async () => {
+    try {
+        const response = await getMeals();
+        mealList.value = response.data.data.meals;
+    } catch (error) {
+        toast.error("Unable to fetch meals");
+    }
 };
 
 onMounted(() => {
@@ -193,34 +191,25 @@ const saveChangedData = () => {
     saveItineraries(false);
 };
 
-const saveItineraries = (showToast = true): void => {
-    axios
-        .post(`/trip/${tripSlug}/update-itinerary-title`, {
+const saveItineraries = async (showToast = true): void => {
+    try {
+        await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
-        })
-        .then((response: AxiosResponse) => {
-            axios
-                .post(`/trip/${tripSlug}/itineraries`, {
-                    itineraries_title: generalTrip.value.itinerary_title,
-                    itineraries: itinerariesList.value,
-                })
-                .then((response: AxiosResponse) => {
-                    if (showToast) {
-                        toast.success("Saved successfully");
-                        emits("saved", "IncludesSetting");
-                    }
-                })
-                .catch((error: AxiosError) => {
-                    toast.error("Unable to save itineraries");
-                    // @ts-expect-error
-                    validationErrors.value = error.response.data.errors;
-                });
-        })
-        .catch((error: AxiosError) => {
-            toast.error("Unable to save itinerary title");
-            // @ts-expect-error
-            validationTitleErrors.value = error.response.data.errors;
         });
+
+        await updateItinerary(tripSlug, {
+            itineraries_title: generalTrip.value.itinerary_title,
+            itineraries: itinerariesList.value,
+        });
+
+        if (showToast) {
+            toast.success("Saved successfully");
+            emits("saved", "IncludesSetting");
+        }
+    } catch (error) {
+        toast.error("Unable to save itineraries");
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const getButtonLabel = (itinerary) => {
@@ -333,20 +322,17 @@ const toggleAttachmentDetail = (image): void => {
     imageId.value = image.id;
 };
 
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
+const updateImageInformation = async (): void => {
+    try {
+        const response = await updateImageInfo(
+            imageId.value,
             galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            ValidationErrors.value = error.response.data.errors;
-        });
+        );
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    } catch (error) {
+        ValidationErrors.value = error.response.data.errors;
+    }
 };
 const galleryDirective = reactive({
     attachmentDetail: false,
@@ -382,10 +368,6 @@ const dropImagesGallery = ($event) => {
     <div class="">
         <form @submit.prevent="saveItineraries">
             <div>
-                <the-section-header @saveChangedData="saveChangedData"
-                    >Itinerary</the-section-header
-                >
-                <div class="border-b border-base-20 my-4"></div>
                 <!-- field  -->
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[150px] inline-flex items-center gap-1.5">
@@ -725,7 +707,7 @@ const dropImagesGallery = ($event) => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <Button classes="py-[7px] px-6 inline-flex" type="submit">
+                <Button classes=" " type="submit">
                     Save & Continue
                 </Button>
             </div>
@@ -956,7 +938,9 @@ const dropImagesGallery = ($event) => {
                                     <div
                                         class="my-6 border-base-30 border-b"
                                     ></div>
-                                    <form @submit.prevent="updateImageInfo">
+                                    <form
+                                        @submit.prevent="updateImageInformation"
+                                    >
                                         <div class="">
                                             <div class="space-y-4">
                                                 <div class="">

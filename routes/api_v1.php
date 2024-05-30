@@ -21,6 +21,7 @@ use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\GlobalSettingController;
+use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -66,10 +67,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('check-username', [AuthController::class, 'checkUsername']);
     Route::post('upload-avatar', [AuthController::class, 'uploadAvatar']);
     Route::post('update-profile', [AuthController::class, 'updateProfile']);
-    Route::post('delete-account', [AuthController::class, 'deleteAccount']);
-    Route::post('add-users', [AuthController::class, 'storeAgencyUser']);
+    Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
+    Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
+    Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
+    Route::post('add-user', [AuthController::class, 'storeAgencyUser']);
     Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
-    Route::delete('delete-user/{user_id}', [AuthController::class, 'deleteAgencyUser']);
+    Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
+    Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
   });
 
   Route::prefix('travel')->group(function () {
@@ -83,6 +87,8 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('currency', [AgencyController::class, 'saveCurrency']);
   Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
   Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
+  Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
+  Route::get('navigations-details/{id}', [AgencyNavigationController::class, 'getNavigationById']);
   Route::apiResource('navigations', AgencyNavigationController::class);
   Route::get('trips/all-trips', [TripController::class, 'allTrips']);
   Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
@@ -241,6 +247,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('sendgrid', [SendGridController::class, 'index']);
   });
   Route::prefix('email')->group(function () {
+    Route::prefix('global')->group(function () {
+        Route::get('/', [EmailSequenceGlobalController::class, 'index']);
+        Route::post('/', [EmailSequenceGlobalController::class, 'store']);
+        Route::post('/delete-header-image', [EmailSequenceGlobalController::class, 'deleteHeaderImage']);
+    });
     Route::get('/notifications', [EmailNotificationController::class, 'index']);
     Route::post('/notifications', [EmailNotificationController::class, 'store']);
     Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
@@ -251,7 +262,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/', [GlobalSettingController::class, 'index']);
     Route::post('/', [GlobalSettingController::class, 'store']);
   });
-  
+
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

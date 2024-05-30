@@ -8,11 +8,11 @@ import TwitterSvg from "@/svgs/TwitterSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import { computed, onMounted, ref } from "vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { createToaster } from "@/toast";
 import { integer } from "@vuelidate/validators";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import { deleteSocialSeo, getSeoSetting, getSocialSeoSetting, saveGeneralSeo, saveSocialSeo } from "@/services/seo";
 
 let pageDescription = "";
 const toast = createToaster();
@@ -155,170 +155,166 @@ onMounted(() => {
     fetchSeoSetting();
 });
 
-const fetchSeoSetting = (): void => {
-    axios
-        .get(`/page-seo-settings/${props.pageId}/${props.pageType}`)
-        .then((response: AxiosResponse) => {
-            if (!response.data.data) {
-                pageDescription = "";
-                if (props.description && props.description.blocks) {
-                    props.description.blocks.forEach(function (block) {
-                        if (block.data.text) {
-                            const text = block.data.text.replace(
-                                /(<([^>]+)>)/gi,
-                                "",
-                            );
-                            pageDescription +=
-                                text.replace(/&nbsp;/g, "") + " ";
-                        }
-                    });
-                }
-                formData.value.description = pageDescription;
-                formData.value.title = props.title;
-            } else {
-                formData.value = response.data.data;
-            }
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
-};
-
-const fetchSocialSeoSetting = (): void => {
-    const socialType = selectedOption.value.toLowerCase();
-    axios
-        .get(
-            `/page-social-seo-settings/${props.pageId}/${props.pageType}/${socialType}`,
-        )
-        .then((response: AxiosResponse) => {
-            console.log(response);
-
-            if (!response.data.data) {
-                pageDescription = "";
-                if (props.description && props.description.blocks) {
-                    props.description.blocks.forEach(function (block) {
+const fetchSeoSetting = async (): void => {
+    try{
+        const response = await getSeoSetting(props.pageId, props.pageType);
+        if (!response.data.data) {
+            pageDescription = "";
+            if (props.description && props.description.blocks) {
+                props.description.blocks.forEach(function (block) {
+                    if (block.data.text) {
                         const text = block.data.text.replace(
                             /(<([^>]+)>)/gi,
                             "",
                         );
-                        pageDescription += text.replace(/&nbsp;/g, "") + " ";
-                    });
-                }
+                        pageDescription +=
+                            text.replace(/&nbsp;/g, "") + " ";
+                    }
+                });
+            }
+            formData.value.description = pageDescription;
+            formData.value.title = props.title;
+        } else {
+            formData.value = response.data.data;
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
+};
 
-                socialFormData.value[socialType].description = pageDescription;
-                socialFormData.value[socialType].title = props.title;
-            } else {
-                socialFormData.value[socialType] = response.data.data;
-                if (socialFormData.value[socialType].image) {
-                    selectSeoImage(
-                        {
-                            id: socialFormData.value[socialType].image_id,
-                            path: socialFormData.value[socialType].image,
-                        },
-                        selectedOption.value.toLowerCase(),
+const fetchSocialSeoSetting = async (): void => {
+    try{
+        const socialType = selectedOption.value.toLowerCase();
+        const response = await getSocialSeoSetting(props.pageId, props.pageType, socialType);
+        if (!response.data.data) {
+            pageDescription = "";
+            if (props.description && props.description.blocks) {
+                props.description.blocks.forEach(function (block) {
+                    const text = block.data.text.replace(
+                        /(<([^>]+)>)/gi,
+                        "",
                     );
-                }
+                    pageDescription += text.replace(/&nbsp;/g, "") + " ";
+                });
             }
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+
+            socialFormData.value[socialType].description = pageDescription;
+            socialFormData.value[socialType].title = props.title;
+        } else {
+            socialFormData.value[socialType] = response.data.data;
+            if (socialFormData.value[socialType].image) {
+                selectSeoImage(
+                    {
+                        id: socialFormData.value[socialType].image_id,
+                        path: socialFormData.value[socialType].image,
+                    },
+                    selectedOption.value.toLowerCase(),
+                );
+            }
+        }
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
-const saveGeneralSeoSetting = (): void => {
-    let generalFormData = {};
-    generalFormData.seoable_id = props.pageId;
-    generalFormData.seoable_type = props.pageType;
-    generalFormData.title = formData.value.title;
-    generalFormData.description = formData.value.description;
-    generalFormData.index = formData.value.index;
+const saveGeneralSeoSetting = async (): void => {
+    try{
+        let generalFormData = {};
+        generalFormData.seoable_id = props.pageId;
+        generalFormData.seoable_type = props.pageType;
+        generalFormData.title = formData.value.title;
+        generalFormData.description = formData.value.description;
+        generalFormData.index = formData.value.index;
 
-    axios
-        .post(`/page-seo-settings`, { ...generalFormData })
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            validationErrors.value = {};
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                toast.error("Please, validate your data before saving");
-                validationErrors.value = error.response.data.errors;
-            }
-            toast.error(error.response.data.message);
-        });
+        const response = await saveGeneralSeo({ ...generalFormData });
+
+        toast.success(response.data.message);
+        validationErrors.value = {};
+    }catch (error) {
+        if (error.response?.status === 422) {
+            toast.error("Please, validate your data before saving");
+            validationErrors.value = error.response.data.errors;
+        }
+        toast.error(error.response.data.message);
+    }
 };
 
-const saveAdvancedSeoSetting = (): void => {
-    let advancedFormData = {};
-    advancedFormData.seoable_id = props.pageId;
-    advancedFormData.seoable_type = props.pageType;
-    advancedFormData.title = formData.value.title;
-    advancedFormData.index = formData.value.index;
-    advancedFormData.no_index = formData.value.no_index;
-    advancedFormData.no_follow = formData.value.no_follow;
-    advancedFormData.no_archive = formData.value.no_archive;
-    advancedFormData.no_image_index = formData.value.no_image_index;
-    advancedFormData.no_snippet = formData.value.no_snippet;
+const saveAdvancedSeoSetting = async (): void => {
+    try{
+        let advancedFormData = {};
+        advancedFormData.seoable_id = props.pageId;
+        advancedFormData.seoable_type = props.pageType;
+        advancedFormData.title = formData.value.title;
+        advancedFormData.index = formData.value.index;
+        advancedFormData.no_index = formData.value.no_index;
+        advancedFormData.no_follow = formData.value.no_follow;
+        advancedFormData.no_archive = formData.value.no_archive;
+        advancedFormData.no_image_index = formData.value.no_image_index;
+        advancedFormData.no_snippet = formData.value.no_snippet;
 
-    axios
-        .post(`/page-seo-settings`, { ...advancedFormData })
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            validationErrors.value = {};
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                toast.error("Please, validate your data before saving");
-                validationErrors.value = error.response.data.errors;
-            }
-        });
+        const response = await saveGeneralSeo({ ...advancedFormData });
+
+        toast.success(response.data.message);
+        validationErrors.value = {};
+    }catch (error) {
+        if (error.response?.status === 422) {
+            toast.error("Please, validate your data before saving");
+            validationErrors.value = error.response.data.errors;
+        }
+    }
 };
 
-const saveSocialSeoSetting = (): void => {
-    const socialType = selectedOption.value.toLowerCase();
-    let socialData = {};
-    socialData.seoable_id = props.pageId;
-    socialData.seoable_type = props.pageType;
-    socialData.type = socialType;
-    socialData.title = socialFormData.value[socialType].title;
-    socialData.description = socialFormData.value[socialType].description;
-    if (props.seoSelectedImage[socialType]) {
-        socialData.gallery_id = props.seoSelectedImage[socialType].id;
+const saveSocialSeoSetting = async (): void => {
+    try{
+        const socialType = selectedOption.value.toLowerCase();
+        let socialData = {};
+        socialData.seoable_id = props.pageId;
+        socialData.seoable_type = props.pageType;
+        socialData.type = socialType;
+        socialData.title = socialFormData.value[socialType].title;
+        socialData.description = socialFormData.value[socialType].description;
+        if (props.seoSelectedImage[socialType]) {
+            socialData.gallery_id = props.seoSelectedImage[socialType].id;
+        }
+
+        const response = await saveSocialSeo({ ...socialData });
+
+        toast.success(response.data.message);
+        socialValidationErrors.value[socialType] = {};
+    }catch (error) {
+        if (error.response?.status === 422) {
+            toast.error("Please, validate your data before saving");
+            socialValidationErrors.value[socialType] =
+                error.response.data.errors;
+        }
+        toast.error(error.response.data.message);
+    }
+};
+
+const removeSocialImage = async (socialId: number) => {
+
+    try{
+        const socialType = selectedOption.value.toLowerCase();
+        if (!socialFormData.value[socialType].image) {
+            removeSeoSelectedImage();
+            toast.success("Image removed successfully");
+            return;
+        }
+
+        const response = await deleteSocialSeo(socialId);
+        toast.success(response.data.message);
+        removeSeoSelectedImage();
+
+    }catch (error) {
+        toast.error("Unable to delete image");
     }
 
-    axios
-        .post(`/page-social-seo-settings`, { ...socialData })
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            socialValidationErrors.value[socialType] = {};
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                toast.error("Please, validate your data before saving");
-                socialValidationErrors.value[socialType] =
-                    error.response.data.errors;
-            }
-            toast.error(error.response.data.message);
-        });
-};
-
-const removeSocialImage = (socialId: number) => {
     const socialType = selectedOption.value.toLowerCase();
     if (!socialFormData.value[socialType].image) {
         removeSeoSelectedImage();
         toast.success("Image removed successfully");
         return;
     }
-
-    axios
-        .delete(`/page-social-seo-settings/${socialId}`)
-        .then((response: AxiosResponse) => {
-            toast.success(response.data.message);
-            removeSeoSelectedImage();
-        })
-        .catch((error) => {
-            toast.error("Unable to delete image");
-        });
 };
 
 function toggleHandler(index) {

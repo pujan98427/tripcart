@@ -25,6 +25,12 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import {
+    getDestinationBySlug,
+    getParentDestination,
+    patchDestination,
+    removeDestinationImage,
+} from "@/services/trip";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -117,72 +123,61 @@ watch(
     }, 600),
 );
 
-const fetchParentDestinations = (): void => {
-    axios
-        .get("/trip/get-parent-destinations")
-        .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations.map(
-                (_destination) => _destination.label,
-            );
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
-
-const fetchSingleDestination = (): void => {
-    loaded.value = false;
-    axios
-        .get(`/trip/destinations/${routeSlug.value}`)
-        .then((response: AxiosResponse) => {
-            loaded.value = true;
-            formData.value = response.data.data.destination;
-            isParentDestination.value =
-                response.data.data.destination.parent_id == null ? true : false;
-            if (response.data.data.destination.image_id) {
-                const imageId = response.data.data.destination.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.destination.image,
-                };
-                originalImageId.value = imageId;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error("Unable to fetch data");
-        });
-};
-const updateDestination = (): void => {
-    const form = new FormData();
-    form.append("_method", "PUT");
-    form.append("name", formData.value.name);
-    form.append("slug", formData.value.slug);
-    form.append("description", JSON.stringify(formData.value.description));
-    form.append("is_active", isDestinationDraft.value ? "0" : "1");
-    form.append("parent_id", formData.value.parent_id ?? "");
-    form.append("gallery_id", selectedImage.value?.id ?? "");
-
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        form.append("previous_image_id", originalImageId.value ?? "");
+const fetchParentDestinations = async (): void => {
+    try {
+        const response = await getParentDestination();
+        parentDestinations.value = response.data.data.destinations.map(
+            (_destination) => _destination.label,
+        );
+    } catch (error) {
+        toast.error(error.response.data.message);
     }
+};
 
-    axios({
-        method: "POST",
-        url: `/trip/destinations/${routeSlug.value}`,
-        data: form,
-    })
-        .then((response: AxiosResponse) => {
-            toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const fetchSingleDestination = async (): void => {
+    loaded.value = false;
+    try {
+        const response = await getDestinationBySlug(routeSlug.value);
+        formData.value = response.data.data.destination;
+        isParentDestination.value =
+            response.data.data.destination.parent_id == null ? true : false;
+        if (response.data.data.destination.image_id) {
+            const imageId = response.data.data.destination.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.destination.image,
+            };
+            originalImageId.value = imageId;
+        }
+    } catch (error) {
+        toast.error("Unable to fetch data");
+    } finally {
+        loaded.value = true;
+    }
+};
+const updateDestination = async (): void => {
+    try {
+        const form = new FormData();
+        form.append("_method", "PUT");
+        form.append("name", formData.value.name);
+        form.append("slug", formData.value.slug);
+        form.append("description", JSON.stringify(formData.value.description));
+        form.append("is_active", isDestinationDraft.value ? "0" : "1");
+        form.append("parent_id", formData.value.parent_id ?? "");
+        form.append("gallery_id", selectedImage.value?.id ?? "");
+
+        if (
+            originalImageId.value &&
+            originalImageId.value != selectedImage.value?.id
+        ) {
+            form.append("previous_image_id", originalImageId.value ?? "");
+        }
+
+        const response = await patchDestination(routeSlug.value, form);
+        toast.success("Updated successfully");
+    } catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 const fetchSeo = (): void => {
@@ -200,21 +195,18 @@ const fetchSeo = (): void => {
 
 const originalImageId = ref(null);
 
-const removeImageFromGallery = (id): void => {
+const removeImageFromGallery = async (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
-            .post(`/trip/delete-destination-image`, {
+        try {
+            const response = await removeDestinationImage({
                 image_id: id,
                 slug: routeSlug.value,
-            })
-            .then((response: AxiosResponse) => {
-                originalImageId.value = "";
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
             });
+            originalImageId.value = "";
+            toast.success("Deleted successfully");
+        } catch (error) {
+            toast.error("Unable to delete image");
+        }
     }
     removeSelectedImage();
     validationErrors.value.images = [];
@@ -342,20 +334,14 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInfo = async (): void => {
+    try {
+        await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    } catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 const dropImagesGallery = ($event) => {
     imageDrop($event);
@@ -394,15 +380,28 @@ function closeFeaturedImageModal() {
                                     placeholder="Destination Name"
                                     type="text"
                                 />
-                                <button
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                    @click.prevent="toggleSeoModal"
-                                >
-                                    <span>
-                                        <RankSvg />
-                                    </span>
-                                    SEO
-                                </button>
+                                <div class="flex items-center gap-4">
+                                    <a
+                                        :href="`${
+                                            authStore.user.agency_domain
+                                        }/${seoData.destination ?? ''}/${
+                                            formData.slug
+                                        }/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+                                    <button
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        @click.prevent="toggleSeoModal"
+                                    >
+                                        <span>
+                                            <RankSvg />
+                                        </span>
+                                        SEO
+                                    </button>
+                                </div>
                             </div>
                             <ValidationError :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
@@ -421,44 +420,17 @@ function closeFeaturedImageModal() {
                                             >
                                         </div>
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <Input
-                                                    :value="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.destination ??
-                                                        ''
-                                                    }/`"
-                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    readonly
-                                                    type="url"
-                                                />
+                                            <Input
+                                                :value="`${formData.slug}/`"
+                                                @change="
+                                                    updateSlug(
+                                                        $event.target.value,
+                                                    )
+                                                "
+                                                class=" flex-1 "
+                                                type="text"
+                                            />
 
-                                                <Input
-                                                    :value="`${formData.slug}/`"
-                                                    @change="
-                                                        updateSlug(
-                                                            $event.target.value,
-                                                        )
-                                                    "
-                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    type="text"
-                                                />
-                                                <a
-                                                    :href="`${
-                                                        authStore.user
-                                                            .agency_domain
-                                                    }/${
-                                                        seoData.destination ??
-                                                        ''
-                                                    }/${formData.slug}/`"
-                                                    class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                                    target="_blank"
-                                                >
-                                                    <PreviewSvg />
-                                                </a>
-                                            </div>
                                             <div>
                                                 <ValidationError
                                                     :errors="

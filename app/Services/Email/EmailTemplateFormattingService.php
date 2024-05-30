@@ -2,11 +2,13 @@
 
 namespace App\Services\Email;
 
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
 use App\Models\Agency;
 use App\Models\Bookkeeping;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceEmail;
+use App\Models\EmailSequenceGlobal;
 use App\Models\ExtraServiceItem;
 use App\Models\PaymentGateway;
 use App\Models\SequenceEntry;
@@ -25,10 +27,16 @@ class EmailTemplateFormattingService
         $customer = json_decode($entry?->customer_details);
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
             $user = User::select(['id', 'first_name', 'last_name', 'email'])->where('id', $entry->user_id)->first();
+
+            if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->first()) {
+                $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+            }else{
+                $globalEmailSequence = null;
+            }
             //get the formatted email after keyword replacement
             $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
 
-            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry);
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
         }
     }
 
@@ -101,7 +109,7 @@ class EmailTemplateFormattingService
         return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
     }
 
-    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry): void
+    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry, $emailSequenceGlobal): void
     {
         $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
             if (str_starts_with($matches[0], '<a')) {
@@ -121,13 +129,18 @@ class EmailTemplateFormattingService
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
         ];
-
+        $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
+        $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
         $user_name = $user?->first_name . ' ' . $user?->last_name;
 
         $sender_information = [
             'user_name' => $user_name,
             'to_email' => $client?->email,
             'from_email' => $user?->email,
+        ];
+        $email_header_footer_setting = [
+            'header_image' => $headerImage,
+            'footer_note' => $footerNote,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
@@ -147,7 +160,7 @@ class EmailTemplateFormattingService
         }
 
         Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat($sender_information, $basic_info));
+            ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
     }
 
     private static function split_name($name): array

@@ -7,6 +7,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
+import {getBookingBySlug} from "@/services/booking";
 
 const location = useRoute();
 const router = useRouter();
@@ -72,16 +73,13 @@ const booking = ref<Booking>({
     },
 });
 
-function fetchBooking(): void {
-    axios
-        .get(`/bookings/${location.params.slug}`)
-        .then((response: AxiosResponse) => {
-            booking.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+async function fetchBooking(): void {
+    try{
+        const response = await getBookingBySlug(location.params.slug);
+        booking.value = response.data.data;
+    }catch (e) {
+        toast.error(error.response.data.message);
+    }
 }
 
 onMounted(fetchBooking);

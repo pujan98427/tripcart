@@ -20,12 +20,11 @@
 </head>
 
 <body class="antialiased ">
-    <div class=" min-h-full  relative pb-[var(--footer-height,80px)]">
+    <div class=" min-h-full  relative ">
         <div id="main ">
             @yield('content')
         </div>
-        <x-footer />
-        
+        @livewire('footer')
     </div>
     @livewireScripts
     @stack('scripts')

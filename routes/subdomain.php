@@ -27,6 +27,7 @@ if ($agency) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
         Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
         Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
+        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);

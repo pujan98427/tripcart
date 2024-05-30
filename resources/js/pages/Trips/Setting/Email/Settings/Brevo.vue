@@ -3,10 +3,10 @@ import Input from "@/components/Input.vue";
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import EyeSvg from '@/svgs/EyeSvg.vue';
 import ValidationError from "@/components/ValidationError.vue";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { ref, onMounted } from "vue";
 import { createToaster } from '@/toast';
 import { useDebounceFn } from "@vueuse/core";
+import { getBrevoList, getIntegration } from "@/services/trip";
 
 const toast = createToaster();
 let passwordTypePassword = ref(true);
@@ -37,29 +37,25 @@ onMounted(() => {
     fetchIntegrationData();
 });
 
-const fetchIntegrationData = () => {
-    axios
-    .get('/email-settings/brevo')
-    .then((response: AxiosResponse) => {
+const fetchIntegrationData = async () => {
+    try {
+        const response = await getIntegration();
         brevo.value = response.data.data.integration;
-    })
-    .catch((error: AxiosError) => {
+    }catch (e) {
         toast.error("Error while fetching integration");
-    })
+    }
 }
 const getBrevoListIds = (api_key) =>{
-    axios
-        .get("/email-settings/brevo/brevo-list-ids",{
+    try{
+        const response = await getBrevoList({
             params: {
                 api_key: api_key
             }
-        })
-        .then((response:AxiosResponse) => {
-            listids.value = response.data;
-        })
-        .catch((error: AxiosError) => {
-            listids.value = [];
         });
+        listids.value = response.data;
+    }catch (e) {
+        listids.value = [];
+    }
 }
 const debounceFn = useDebounceFn(() => {
     getIntegrationData();

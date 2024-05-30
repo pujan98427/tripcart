@@ -1,7 +1,6 @@
 <script setup >
-import { ref } from "vue";
-import Gallery from './frontend/component/Gallery.vue';
-import Breadcrumb from './frontend/component/Breadcrumb.vue';
+import Gallery from "./frontend/component/Gallery.vue";
+import Breadcrumb from "./frontend/component/Breadcrumb.vue";
 import TripDetailNav from "./frontend/component/TripDetailNav.vue";
 import TripDetailOverview from "./frontend/component/TripDetailOverview.vue";
 import TripDetailItinerary from "./frontend/component/TripDetailItinerary.vue";
@@ -11,7 +10,7 @@ import TripMap from "./frontend/component/TripMap.vue";
 import TripFaq from "./frontend/component/TripFaq.vue";
 import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
 import Header from "./frontend/component/Header.vue";
-import Button from '@/components/Button.vue'
+import Button from "@/components/Button.vue";
 
 </script>
 <template>

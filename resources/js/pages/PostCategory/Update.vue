@@ -16,7 +16,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { debounce } from "lodash";
 import { onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -26,6 +26,14 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import Api from "@/services/Api.ts";
+import {
+    deletePostCategoryImage,
+    getParentPostCategory,
+    getSinglePostCategory,
+    updatePostCategoryData
+} from "@/services/post";
+import { getSeoData } from "@/services/seo";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -114,83 +122,70 @@ watch(
     }, 600),
 );
 
-const fetchParentPostCategory = (): void => {
-    axios
-        .get("/post-category/get-parent-post-categories")
-        .then((response: AxiosResponse) => {
-            parentCategories.value =
-                response.data.data.parentPostCategories.map(
-                    (_postCategory) => _postCategory.label,
-                );
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-};
-
-const fetchSinglePostCategory = (): void => {
-    loaded.value = false;
-    axios
-        .get(`/post-categories/${routeSlug.value}`)
-        .then((response: AxiosResponse) => {
-            loaded.value = true;
-            formData.value = response.data.data.postCategory;
-            isParentPostCategory.value =
-                response.data.data.postCategory.parent_id == null;
-            if (response.data.data.postCategory.image_id) {
-                const imageId = response.data.data.postCategory.image_id;
-                selectedImage.value = {
-                    id: imageId,
-                    path: response.data.data.postCategory.image,
-                };
-                originalImageId.value = imageId;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error("Unable to fetch data");
-        });
-};
-const updatePostCategory = (): void => {
-    const form = new FormData();
-    form.append("_method", "PUT");
-    form.append("title", formData.value.title);
-    form.append("slug", formData.value.slug);
-    form.append("description", JSON.stringify(formData.value.description));
-    form.append("stats", isPostCategoryDraft.value ? "0" : "1");
-    form.append("parent_id", formData.value.parent_id ?? "");
-    form.append("gallery_id", selectedImage.value?.id ?? "");
-
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        form.append("previous_image_id", originalImageId.value ?? "");
+const fetchParentPostCategory = async (): void => {
+    try {
+        const response = await getParentPostCategory();
+        parentCategories.value =
+            response.data.data.parentPostCategories.map(
+                (_postCategory) => _postCategory.label,
+            );
+    }catch (error) {
+        toast.error(error.response.data.message);
     }
-
-    axios({
-        method: "POST",
-        url: `/post-categories/${routeSlug.value}`,
-        data: form,
-    })
-        .then((response: AxiosResponse) => {
-            toast.success("Updated successfully");
-            routeSlug.value = formData.value.slug;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
 };
 
-const fetchSeo = (): void => {
-    axios
-        .get("/get-seo")
-        .then((response) => {
-            seoData.value = response.data.data;
-        })
-        .catch((error) => {});
+const fetchSinglePostCategory = async (): void => {
+    try {
+        const response = await getSinglePostCategory(routeSlug.value);
+        formData.value = response.data.data.postCategory;
+        isParentPostCategory.value =
+            response.data.data.postCategory.parent_id == null;
+        if (response.data.data.postCategory.image_id) {
+            const imageId = response.data.data.postCategory.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.postCategory.image,
+            };
+            originalImageId.value = imageId;
+        }
+        loaded.value = true;
+    }catch (e) {
+        toast.error("Unable to fetch data");
+    }
+};
+const updatePostCategory = async (): void => {
+    try {
+        const form = new FormData();
+        form.append("_method", "PUT");
+        form.append("title", formData.value.title);
+        form.append("slug", formData.value.slug);
+        form.append("description", JSON.stringify(formData.value.description));
+        form.append("stats", isPostCategoryDraft.value ? "0" : "1");
+        form.append("parent_id", formData.value.parent_id ?? "");
+        form.append("gallery_id", selectedImage.value?.id ?? "");
+
+        if (
+            originalImageId.value &&
+            originalImageId.value != selectedImage.value?.id
+        ) {
+            form.append("previous_image_id", originalImageId.value ?? "");
+        }
+
+        const response = await updatePostCategoryData(routeSlug.value, form);
+        toast.success("Updated successfully");
+        routeSlug.value = formData.value.slug;
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
+};
+
+const fetchSeo = async (): void => {
+    try {
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (e) {
+        console.log(error.message)
+    }
 };
 
 /**
@@ -199,21 +194,18 @@ const fetchSeo = (): void => {
 
 const originalImageId = ref(null);
 
-const removeImageFromGallery = (id): void => {
+const removeImageFromGallery = async (id): void => {
     if (originalImageId.value && originalImageId.value == id) {
-        axios
-            .post(`/delete-post-category-image`, {
+        try {
+            const response = await deletePostCategoryImage({
                 image_id: id,
                 slug: routeSlug.value,
-            })
-            .then((response: AxiosResponse) => {
-                originalImageId.value = "";
-                toast.success("Deleted successfully");
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error("Unable to delete image");
             });
+            originalImageId.value = "";
+            toast.success("Deleted successfully");
+        }catch (e) {
+            toast.error("Unable to delete image");
+        }
     }
     removeSelectedImage();
     validationErrors.value.images = [];
@@ -341,20 +333,14 @@ const toggleAttachmentDetail = (image): void => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-const updateImageInfo = (): void => {
-    axios
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value,
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+const updateImageInfo = async () => {
+    try {
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
+        getGalleryImages();
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
 };
 
 function handleTabChange(event) {
@@ -393,15 +379,29 @@ function closeFeaturedImageModal() {
                                         placeholder="Category Title"
                                         type="text"
                                     />
-                                    <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                        @click.prevent="toggleSeoModal"
-                                    >
-                                        <span>
-                                            <RankSvg />
-                                        </span>
-                                        SEO
-                                    </button>
+                                    <div class="flex items-center gap-4">
+                                       
+                                       <a
+                                          :href="`${
+                                              authStore.user.agency_domain
+                                          }/${seoData.post_category ?? ''}/${
+                                              formData.slug
+                                          }/`"
+                                          class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                          target="_blank"
+                                      >
+                                          <PreviewSvg />
+                                      </a> 
+                                      <button
+                                          class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                          @click.prevent="toggleSeoModal"
+                                      >
+                                          <span>
+                                              <RankSvg />
+                                          </span>
+                                          SEO
+                                      </button>
+                                  </div>
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.title"
