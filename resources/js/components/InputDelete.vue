@@ -24,10 +24,10 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                 <div
                     class="text-[#C53C32] mt-6 border-y border-[#F17168] py-4 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]"
                 >
-                    This action CANNOT be undone!
+                    This action <span class="font-medium">CANNOT</span>  be undone!
                 </div>
                 <div class="my-6">
-                    <h3 class="text-xl">Are you sure?</h3>
+                   
                     <p class="text-base-80 mt-2">
                         This will permanently delete your website. Please type
                         DELETE in the box to confirm.
