@@ -83,8 +83,8 @@ class PageController extends Controller
         $agency = agency();
         $domain = $agency->domain;
         $seo = $agency->user->seo;
-        $url = env('HOSTING_DOMAIN_URL');
-        $site_url = "https://$domain.$url/$seo->activity";
+        $agencyDomainURL = agencyDomainURL();
+        $site_url = "$agencyDomainURL/explore/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
@@ -95,7 +95,7 @@ class PageController extends Controller
 
         if ($page) {
             $breadcrumbs = [
-                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => '#', 'label' => $page->title],
             ];
 
@@ -124,7 +124,7 @@ class PageController extends Controller
             }
 
             $breadcrumbs = [
-                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => route("agency.blog"), 'label' => $seo->post_label ?: 'Blog'],
                 ['url' => '#', 'label' => $post->title],
             ];

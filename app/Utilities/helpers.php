@@ -74,6 +74,18 @@ if (!function_exists('agencyDomain')) {
         return domainName();
     }
 }
+if (!function_exists('agencyDomainURL')) {
+    function agencyDomainURL($agency = [])
+    {
+        if ($agency = agency()) {
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                return $agency->custom_domain;
+            }
+            return "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+        }
+        return hostOrigin();
+    }
+}
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {

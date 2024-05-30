@@ -28,15 +28,14 @@ class DestinationFrontController extends Controller
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
-        $domain = $agency->domain;
         $seo = $agency->user->seo;
 
-        $url = env('HOSTING_DOMAIN_URL');
-        $site_url = "https://$domain.$url/$seo->destination";
+        $agencyDomainURL = agencyDomainURL();
+        $site_url = "$agencyDomainURL/explore/$seo->destination";
         $homeUrl = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
-            ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Destinations'],
         ];
 
@@ -98,14 +97,14 @@ class DestinationFrontController extends Controller
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
-
+        $agencyDomainURL = agencyDomainURL();
         $seo = $agency->user->seo;
 
         $homeUrl = $this->useAgencyHomePage($agency);
 
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
-            ['url' => "https://$agency->custom_domain", 'label' => $seo->homepage_label ?: 'Home'],
+            ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Destinations'],
         ];
 
@@ -162,7 +161,7 @@ class DestinationFrontController extends Controller
     public function show(Request $request, $destination_url, $destintation_slug)
     {
         $agency = agency();
-        $domain = $agency->domain;
+        $agencyDomainURL = agencyDomainURL();
         $seo = $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
@@ -181,16 +180,16 @@ class DestinationFrontController extends Controller
             if (Cache::has($destintation_slug)) {
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 Cache::put($destination->slug, $destination);
@@ -202,16 +201,16 @@ class DestinationFrontController extends Controller
             if (Cache::has($destintation_slug)) {
                 $activity = Cache::get($destintation_slug);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->activity", 'label' => 'Activities'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
                 $activity = new ActivityIndexResource($activity);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->activity", 'label' => 'Activities'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 Cache::put($activity->slug, $activity);
@@ -226,8 +225,7 @@ class DestinationFrontController extends Controller
     public function customDomainShow(Request $request, $destination_url, $destintation_slug)
     {
         $agency = agency();
-        $domain = $agency->domain;
-
+        $agencyDomainURL = agencyDomainURL();
         $seo = $agency->user->seo;
         //all destinations name in filter
         $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
@@ -246,16 +244,16 @@ class DestinationFrontController extends Controller
             if (Cache::has($destintation_slug)) {
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 Cache::put($destination->slug, $destination);
@@ -267,16 +265,16 @@ class DestinationFrontController extends Controller
             if (Cache::has($destintation_slug)) {
                 $activity = Cache::get($destintation_slug);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->activity", 'label' => 'Activities'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
             } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
                 $activity = new ActivityIndexResource($activity);
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "https://$domain.$url/$seo->activity", 'label' => 'Activities'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 Cache::put($activity->slug, $activity);
