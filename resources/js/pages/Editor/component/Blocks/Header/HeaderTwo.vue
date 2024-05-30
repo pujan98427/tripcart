@@ -101,22 +101,25 @@ watch( props, () => {
             --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};
             --headerIconTextColor: {{ styles.topTextColor}};
             --headerIconColor: {{ styles.topIconColor}};
+            --headerIconTextColor: {{ styles.topTextColor}};
             --socialIconColor: {{ styles.topSocialColor}};
-            --mainBackgroundColor:{{ styles.mainBackgroundColor }};
-            --mainBackgroundTextColor:{{ styles.mainBackgroundTextColor }};
+            --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
+            --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
             --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
             --headerButtonTextColor:{{ styles.buttonTextColor }};
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
     <header class="relative">
-        <div class="">
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div
                     class="flex items-center justify-between flex-wrap gap-4 py-5"
                 >
                     <!-- logo -->
                     <SiteTitle
+                        :centered="false"
                         :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
                         :site_title="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
                         :site_tagline="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
@@ -133,11 +136,17 @@ watch( props, () => {
                 </div>
             </div>
         </div>
-        <div class="bg-[var(--bottomBackgroundColor)]">
+        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
-                <Navigation
-                    :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
-                />
+                <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
+                :class="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && props.layout_settings[10].fields[1].value)? '':'py-3'"
+                >
+                    <Navigation
+                        :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                    />
+                    <HeaderButton  :button_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:'#'"/>
+
+                </div>
             </div>
         </div>
     </header>

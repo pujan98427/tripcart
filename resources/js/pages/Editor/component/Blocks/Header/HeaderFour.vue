@@ -100,19 +100,22 @@ watch( props, () => {
             --topHeaderBackgroundColor:{{ styles.topBackgroundColor }};
             --headerIconTextColor: {{ styles.topTextColor}};
             --headerIconColor: {{ styles.topIconColor}};
+            --headerIconTextColor: {{ styles.topTextColor}};
             --socialIconColor: {{ styles.topSocialColor}};
-            --mainBackgroundColor:{{ styles.mainBackgroundColor }};
-            --mainBackgroundTextColor:{{ styles.mainBackgroundTextColor }};
+            --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
+            --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
             --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
             --headerButtonTextColor:{{ styles.buttonTextColor }};
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
     <header class="relative">
-        <div class="hidden md:block">
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden md:block">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                     <SiteTitle
+                        :centered="false"
                         :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
                         :site_title="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
                         :site_tagline="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
@@ -128,7 +131,7 @@ watch( props, () => {
                 </div>
             </div>
         </div>
-        <div class="bg-[var(--bottomBackgroundColor)]">
+        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div
                     class="flex items-center justify-between "

@@ -48,4 +48,3 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     </div>
 </template>
 
-<style scoped></style>

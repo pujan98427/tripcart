@@ -51,4 +51,3 @@ const getComponent = (icon: string) => {
     </div>
 </template>
 
-<style scoped></style>
