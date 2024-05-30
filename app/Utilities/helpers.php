@@ -77,13 +77,15 @@ if (!function_exists('agencyDomain')) {
 if (!function_exists('agencyDomainURL')) {
     function agencyDomainURL($agency = [])
     {
+        $url = hostOrigin();
         if ($agency = agency()) {
             if ($agency->has_custom_domain == true && $agency->custom_domain) {
-                return $agency->custom_domain;
+                $url =  $agency->custom_domain;
+            } else {
+                $url =  "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
             }
-            return "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
         }
-        return hostOrigin();
+        return $url;
     }
 }
 if (!function_exists('isDevEnv')) {
