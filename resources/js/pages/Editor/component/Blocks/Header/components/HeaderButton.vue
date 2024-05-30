@@ -4,22 +4,25 @@ import { reactive } from "vue";
 interface PropsInterface {
     button_text:string;
     button_link:string;
+    radius:boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     button_text: "Departure Calendar",
     button_link: "#",
+    radius:false,
 });
 </script>
 <template>
     <a
     v-if="props.button_link"
-        class="header_button inline-block group w-full text-[rgb(var(--headerButtonTextColor))] font-medium transition-all  py-3.5 px-6"
+        class="header_button inline-block group  text-[rgb(var(--headerButtonTextColor))] font-medium transition-all  py-[11px] px-6"
         :href="props.button_link"
+        :class="props.radius?'rounded-lg':''"
     >
         {{ props.button_text??'Departure Calendar'}}
         <span
-            class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
+            class="inline-block transition-all ease-in-out ml-0 "
         >
             <svg
                 fill="none"

@@ -57,7 +57,7 @@ class Header extends Component
                 $query->where('identifier','like', '%header%');
             })
             ->first();
-        $this->pageToRender = $userPageBlock->blockLayout->identifier;
+        $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'header_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
@@ -134,7 +134,8 @@ class Header extends Component
                     'mainBackgroundColor'=>$this->mainBackgroundColor,
                     'mainBackgroundTextColor'=>$this->mainBackgroundTextColor,
                     'buttonBackgroundColor'=>$this->buttonBackgroundColor,
-                    'buttonTextColor'=>$this->buttonTextColor
+                    'buttonTextColor'=>$this->buttonTextColor,
+                    'render_page'=>$this->pageToRender,
                 ]
         );
         // return view('livewire.header');

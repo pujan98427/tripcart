@@ -112,6 +112,7 @@ function getPreviewUrl() {
         <div class="flex items-center gap-6">
 
             <a
+                target="_blank"
                 :href="getPreviewUrl()"
                 class=" cursor-pointer relative group"
             >
