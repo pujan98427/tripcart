@@ -89,11 +89,13 @@
                                 <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
                                     @if (count($navigation['links']) < 1)
                                         <a href="{{ $navigation['link'] }}"
-                                            class="group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
+                                            class="group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))] {{ $render_page=='header_four' ? 'px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}"
+                                            >{{ $navigation['name'] }}</a>
                                     @else
-                                        <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer">
+                                        <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer {{ $render_page=='header_four' ? 'px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'hover:text-[rgb(var(--primary-color-100))]' }}">
                                             {{ $navigation['name'] }}
-                                            <span class="inline-block rotate-180 text-base-90 group-hover:text-[rgb(var(--primary-color-100))]">
+                                            <span class="inline-block rotate-180 text-base-90 group-hover:text-[rgb(var(--primary-color-100))] {{ $render_page=='header_four' ? ?' group-hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}">
+                                            >
                                                 <x-svgs.ChevronDownSvg />
                                             </span>
                                         </span>
