@@ -177,7 +177,7 @@ interface Styles {
     buttonSetting: {
         font_size: {
             type: string,
-            value: number,
+            value: string,
             unit: string,
         },
         button_type_settings: {
@@ -188,7 +188,7 @@ interface Styles {
                 },
                 isActive: {
                     type: string,
-                    value: booelan,
+                    value: boolean,
                 },
                 text_color: {
                     type: string,
@@ -281,7 +281,7 @@ const styles = reactive<Styles>({
     buttonSetting: {
         font_size: {
             type: globalSettings?.value?.button_setting?.font_size?.type ?? "range",
-            value: globalSettings?.value?.button_setting?.font_size?.value ?? 24,
+            value: globalSettings?.value?.button_setting?.font_size?.value ?? "24",
             unit: globalSettings?.value?.button_setting?.font_size?.unit ?? "px",
         },
         button_type_settings: {
@@ -316,10 +316,10 @@ const styles = reactive<Styles>({
                     type: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.type ?? "input_radius",
                     unit: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px",
                     title: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.title ?? "Border Radius",
-                    top: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.top ?? 8,
-                    right: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.right ?? 8,
-                    bottom: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.bottom ?? 8,
-                    left: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.left ?? 8,
+                    top: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.top ?? "8",
+                    right: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.right ?? "8",
+                    bottom: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.bottom ?? "8",
+                    left: globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.left ?? "8",
                 }
             },
             hover: {
@@ -368,20 +368,21 @@ watch(globalSettings, (newData) => {
         styles.colorSettings.brand.color = globalSettings?.value?.color_setting?.brand?.color ?? "#2A85FF";
         styles.colorSettings.heading.color = globalSettings?.value?.color_setting?.heading?.color ?? "#000000";
         styles.colorSettings.body_text.color = globalSettings?.value?.color_setting?.body_text?.color ?? "#000000";
-        styles.buttonSetting.button_type_settings.normal.text_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.text_color ?? "#2A85FF";
-        styles.buttonSetting.button_type_settings.normal.bg_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.bg_color ?? "#fff";
-        styles.buttonSetting.button_type_settings.normal.border_color = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_color ?? "#2A85FF";
-        styles.buttonSetting.button_type_settings.normal.border_radius.top = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.top ?? "8" ;
-        styles.buttonSetting.button_type_settings.normal.border_radius.right = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.right ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.bottom = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.bottom ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.left = globalSettings?.value?.buttonSetting?.button_type_settings?.normal?.border_radius?.left ?? "8";
-        styles.buttonSetting.button_type_settings.hover.text_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.text_color ?? "#2A85FF";
-        styles.buttonSetting.button_type_settings.hover.bg_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.bg_color ?? "#fff";
-        styles.buttonSetting.button_type_settings.hover.border_color = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_color ?? "#2A85FF";
-        styles.buttonSetting.button_type_settings.hover.border_radius.top = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.top ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.right = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.right ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.bottom = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.bottom ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.left = globalSettings?.value?.buttonSetting?.button_type_settings?.hover?.border_radius?.left ?? "8";
+        styles.buttonSetting.font_size.value = (globalSettings?.value?.button_setting?.font_size?.value ?? "48") + (globalSettings?.value?.button_setting?.font_size?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.normal.text_color.color = globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color.color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.normal.bg_color.color = globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color.color ?? "#fff";
+        styles.buttonSetting.button_type_settings.normal.border_color.color = globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color.color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.normal.border_radius.top = (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.top ?? "8") + (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.normal.border_radius.right = (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.right ?? "8") + (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.normal.border_radius.bottom = (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.bottom ?? "8") + (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.normal.border_radius.left = (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.left ?? "8") + (globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.hover.text_color.color = globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color.color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.hover.bg_color.color = globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color.color ?? "#fff";
+        styles.buttonSetting.button_type_settings.hover.border_color.color = globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color.color ?? "#2A85FF";
+        styles.buttonSetting.button_type_settings.hover.border_radius.top = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.top ?? "8") +  (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.hover.border_radius.right = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.right ?? "8")  + (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.hover.border_radius.bottom = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.bottom ?? "8")  + (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
+        styles.buttonSetting.button_type_settings.hover.border_radius.left = (globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_radius?.left ?? "8")  + (styles?.button_setting?.button_type_settings?.hover?.border_radius?.unit ?? "px");
     }
 });
 
@@ -393,16 +394,17 @@ watch(globalSettings, (newData) => {
             --brandColor:{{ styles.colorSettings.brand.color }};
             --headingColor:{{ styles.colorSettings.heading.color }};
             --bodyTextColor:{{ styles.colorSettings.body_text.color }};
-            --normalButtonTextColor: {{styles.buttonSetting.button_type_settings.normal.text_color}};
-            --normalButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.normal.bg_color}};
-            --normalButtonBorderColor:{{styles.buttonSetting.button_type_settings.normal.border_color}};
+            --buttonFontSize: {{styles.buttonSetting.font_size.value}};
+            --normalButtonTextColor: {{styles.buttonSetting.button_type_settings.normal.text_color.color}};
+            --normalButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.normal.bg_color.color}};
+            --normalButtonBorderColor:{{styles.buttonSetting.button_type_settings.normal.border_color.color}};
             --normalButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.normal.border_radius.top}};
             --normalButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.normal.border_radius.right}};
             --normalButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.normal.border_radius.bottom}};
             --normalButtonBorderRadiusLeft:{{styles.buttonSetting.button_type_settings.normal.border_radius.left}};
-            --hoverButtonTextColor: {{styles.buttonSetting.button_type_settings.hover.text_color}};
-            --hoverButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.hover.bg_color}};
-            --hoverButtonBorderColor:{{styles.buttonSetting.button_type_settings.hover.border_color}};
+            --hoverButtonTextColor: {{styles.buttonSetting.button_type_settings.hover.text_color.color}};
+            --hoverButtonBackgroundColor:{{styles.buttonSetting.button_type_settings.hover.bg_color.color}};
+            --hoverButtonBorderColor:{{styles.buttonSetting.button_type_settings.hover.border_color.color}};
             --hoverButtonBorderRadiusTop:{{styles.buttonSetting.button_type_settings.hover.border_radius.top}};
             --hoverButtonBorderRadiusRight:{{styles.buttonSetting.button_type_settings.hover.border_radius.right}};
             --hoverButtonBorderRadiusBottom:{{styles.buttonSetting.button_type_settings.hover.border_radius.bottom}};
