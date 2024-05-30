@@ -55,20 +55,17 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
 @endsection
 <div>
+    {{-- {{ $render_page }} --}}
     <div class="bg-base-90 ">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
-                <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                @if ($contact_email || $contact_phone)
+                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                @endif
                 <div class="flex items-center gap-8">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                     @if ($button_label)
-                        <a href="{{ $button_url }}" class="  inline-block group  w-full text-[rgb(var(--white-color))]   font-medium transition-all  bg-gradient-custom   py-3.5 px-6 ">
-                            {{ $button_label }}  <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                                <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    </svg>
-                            </span>
-                        </a>
+                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>
 
@@ -78,7 +75,9 @@
     <header class="container-1320 mx-auto">
         <nav class="flex items-center justify-between  py-4 " aria-label="Global">
             <div class="flex lg:flex-1">
-                <livewire:site-branding :site_logo="$siteLogo" />
+                @if ($siteLogo || $siteTitle || $siteTagline)
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                @endif
             </div>
             <div class="flex lg:hidden">
                 <button type="button"
