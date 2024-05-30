@@ -188,7 +188,7 @@
             class="flex justify-center flex-wrap gap-5 md:gap-[22px] "
         >
             @foreach ($related_posts as $post)
-                <div class="md:max-w-[420px] ">
+                <div class="md:max-w-[420px] w-full ">
                     <figure>
                         <a
                             target="_blank"
