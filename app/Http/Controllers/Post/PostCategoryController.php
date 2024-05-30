@@ -44,7 +44,7 @@ class PostCategoryController extends Controller
     public function store(PostCategoryRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
+//        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
         $validatedData["user_id"] = auth()->id();
         $postCategory = PostCategory::create($validatedData);
 

@@ -25,6 +25,8 @@ import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActi
 import { getSeoData } from "@/services/seo";
 import { updateImageInfo } from "@/services/gallery";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -154,6 +156,8 @@ const createActivity = async (): void => {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await createTripActivity({ ...formData.value })
+        createMode.value = false;
+        btnText.value = "Update";
         toast.success("Created successfully");
     }catch (error) {
         if (error.response?.status === 422) {
@@ -398,7 +402,7 @@ function closeFeaturedImageModal() {
                                     placeholder="Activity Name"
                                     type="text"
                                 />
-                                <div class="flex items-center gap-4">
+                                <div class="flex items-center gap-4" v-if="!createMode">
                                     <a
                                         :href="`${
                                             authStore.user.agency_domain
@@ -511,10 +515,16 @@ function closeFeaturedImageModal() {
                                                     Featured Image</label
                                                 >
                                                 <span
-                                                    class="inline-block text-base-50"
+                                                    class="inline-block group text-base-50 relative"
                                                 >
-                                                    <HelpToolSvg />
-                                                </span>
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                >
+                                            </span>
                                             </div>
                                             <div
                                                 class="mt-1"

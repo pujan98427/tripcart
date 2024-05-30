@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Trip;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class DestinationRequest extends FormRequest
 {
@@ -15,7 +16,9 @@ class DestinationRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['string','min:1'],
+            'slug'             => ['required', 'string', 'max:255', Rule::unique("destinations")
+                ->where("user_id", auth()->id())
+                ->ignore($this->destination, 'slug')],
             'parent_id' => ['nullable'],
             'description' => ['nullable', 'string'],
             'is_active' => ['boolean'],

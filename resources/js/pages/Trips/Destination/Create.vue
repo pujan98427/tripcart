@@ -24,6 +24,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import { getParentDestination, saveDestination } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import { updateImageInfo } from "@/services/gallery";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -131,6 +132,10 @@ const createDestination = async () => {
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         const response = await saveDestination(form);
+        router.push({
+            name: "update-destination",
+            params: { slug: formData.value.slug },
+        });
         toast.success("Created successfully");
     }catch (error){
         validationErrors.value = error.response.data.errors;
@@ -424,9 +429,15 @@ const dropImagesGallery = ($event) => {
                                                 Featured Image</label
                                             >
                                             <span
-                                                class="inline-block text-base-50"
+                                                class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">

@@ -31,6 +31,7 @@ import {
     patchDestination,
     removeDestinationImage,
 } from "@/services/trip";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -519,9 +520,15 @@ function closeFeaturedImageModal() {
                                                 Featured Image</label
                                             >
                                             <span
-                                                class="inline-block text-base-50"
+                                                class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
+                                                      <ToolTip
+                                                          class="max-w-[200px!important]"
+                                                          :centerMode="true"
+                                                      >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                      >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">

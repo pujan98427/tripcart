@@ -2,6 +2,7 @@
 @section('title')
     Posts
 @endsection
+{{--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest/dist/editor.css">--}}
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -19,6 +20,13 @@
         margin: 0 auto;
         -webkit-transition: background-color .15s ease;
         transition: background-color .15s ease;
+    }
+
+    .editorjs {
+        width: 60%;
+        margin-left: 20%;
+        border: 2px solid #f1f3f5;
+        box-sizing: border-box;
     }
 </style>
 @section('content')
