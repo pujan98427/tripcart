@@ -23,8 +23,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('local/{account}')->group(function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
-    Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-    Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('search', Search::class);
 
@@ -50,13 +48,16 @@ Route::prefix('local/{account}')->group(function () {
     $seoDestination = $seo->destination;
     $seoActivity = $seo->activity;
     $seoCategory = $seo->post_category;
+    $seoPost = $seo->post;
     $searchClass = "App\Livewire\Search";
 
+    Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
     Route::get("/$seoActivity", [ActivityController::class, 'index']);
     Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
     Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
     Route::get("/" . $seoCategory . "/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+    Route::get('/'.$seoPost, [PostController::class, 'blog'])->name('agency.blog');
 
     Route::get('{slug}', [PageController::class, 'show'])->name('page.show'); //it works as route for page and post both
     Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");

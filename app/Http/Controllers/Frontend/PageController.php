@@ -128,6 +128,10 @@ class PageController extends Controller
                 ->wherePublished(true)
                 ->first();
 
+            if (!$post) {
+                abort(404);
+            }
+
             $previousPost = Post::query()
                 ->wherePublished(true)
                 ->where("created_at", "<", $post->created_at)
