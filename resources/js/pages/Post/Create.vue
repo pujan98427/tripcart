@@ -112,7 +112,7 @@ const createPostCategory = async (): void => {
         fetchParentData();
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
-    }catch (e) {
+    }catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
 };
@@ -126,7 +126,7 @@ const fetchParentData = async () => {
         formData.value.author_id = response.data.data.author_id;
         fileUploadUrl.value = response.data.data.fileUploadUrl;
 
-    }catch (e) {
+    }catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -268,7 +268,7 @@ const fetchPost = async (slug: string): void => {
             };
             originalImageId.value = imageId;
         }
-    }catch (e) {
+    }catch (error) {
         toast.error("Unable to fetch data");
     }finally {
         loaded.value = false;
@@ -289,7 +289,7 @@ const createPost = async (): void => {
         createMode.value = false;
 
         btnText.value = "Update";
-    }catch (e) {
+    }catch (error) {
         if (error.response?.status === 422) {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
@@ -346,7 +346,7 @@ const removeImageFromGallery = async (id): void => {
         }
         removeSelectedImage();
         validationErrors.value.images = [];
-    }catch (e) {
+    }catch (error) {
         toast.error("Unable to delete image");
     }
 

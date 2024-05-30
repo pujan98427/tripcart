@@ -183,7 +183,7 @@ const fetchSeo = async (): void => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (e) {
+    }catch (error) {
         console.log(error.message)
     }
 };

@@ -26,10 +26,12 @@ const model = shallowRef([
                 icon: DashboardSvg,
                 to: "/dashboard",
                 root: false,
+                permission: "travel_admin | travel_agent",
             },
             {
                 label: "Tour",
                 icon: TripSvg,
+                permission: "travel_admin | manage tours",
                 items: [
                     {
                         label: "All Tours",
@@ -52,12 +54,14 @@ const model = shallowRef([
                 icon: DestinationSvg,
                 to: "/destinations",
                 root: false,
+                permission: "travel_admin | travel_agent"
             },
             {
                 label: "Activities",
                 icon: ActivitiesSvg,
                 to: "/activities",
                 root: false,
+                permission: "travel_admin | travel_agent"
             },
         ],
     },
@@ -67,6 +71,7 @@ const model = shallowRef([
             {
                 label: "Tour Settings",
                 icon: SettingSvg,
+                permission: "travel_admin | manage tours",
                 items: [
                     {
                         label: "SEO",
@@ -105,21 +110,25 @@ const model = shallowRef([
                 label: "Booking",
                 icon: BookingSvg,
                 to: "/bookings",
+                permission: "travel_admin | travel_agent"
             },
             {
                 label: "Navigation",
                 icon: NavigationSvg,
                 to: "/navigations",
+                permission: "travel_admin | travel_agent"
             },
             {
                 label: "Currency",
                 icon: DashboardSvg,
                 to: "/tour/currency",
+                permission: "travel_admin | travel_agent"
             },
             {
                 label: "Account Setting",
                 icon: SettingSvg,
                 to: "/account/personal-info",
+                permission: "travel_admin | travel_agent"
             },
         ],
     },
@@ -131,31 +140,30 @@ const model = shallowRef([
                 label: "Integration",
                 icon: IntegrationSvg,
                 to: "/integration",
+                permission: "travel_admin | travel_agent"
             },
 
             {
                 label: "Appearance",
                 icon: AppearanceSvg,
+                permission: "travel_admin | travel_agent",
             },
             {
                 label: " Builder",
                 icon: BuilderSvg,
                 to: "/editor",
+                permission: "travel_admin |travel_agent",
             },
             {
                 label: "Media",
                 icon: MediaSvg,
                 to: "/media",
+                permission: "travel_admin | travel_agent",
             },
-            // {
-            //     label: "Domain Settings",
-            //     icon: GlobeSvg,
-            //     to: "/domain-setting",
-            // },
-
             {
                 label: "Pages",
                 icon:  FileCheckSvg,
+                permission: "manage pages | travel_admin",
                 items: [
                     {
                         label: "All Pages",
@@ -174,6 +182,7 @@ const model = shallowRef([
             {
                 label: "Posts",
                 icon:  PinSvg,
+                permission: "manage posts | travel_admin",
                 items: [
 
                     {

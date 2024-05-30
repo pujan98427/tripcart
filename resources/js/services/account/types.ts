@@ -5,12 +5,12 @@ export type Profile = {
     first_name: string | null;
     last_name: string | null;
     email: string | null;
-    email_verified: string | null;
+    email_verified: boolean | null;
     avatar: string | null;
-    agency_configured: string | null;
+    agency_configured: boolean | null;
     signature: string | null;
     domain: string | null;
-    has_custom_domain: string | null;
+    has_custom_domain: boolean | null;
     custom_domain: string | null;
     currency: string | null;
     agency_domain: string | null;
@@ -54,7 +54,7 @@ export type Agency = {
     has_custom_domain?: boolean|null;
     country_id?: number|null;
     phone_code?: string|null;
-    phone_number?: number|null;
+    phone_number?: string|null;
     address1?: string|null;
     address2?: string|null;
     city?: string|null;
@@ -80,4 +80,10 @@ export type PasswordUpdate = {
     old_password: string;
     new_password: string;
     new_password_confirmation: string;
+}
+
+export type UserAccess = {
+    manage_posts: boolean,
+    manage_pages: boolean,
+    manage_tours: boolean
 }

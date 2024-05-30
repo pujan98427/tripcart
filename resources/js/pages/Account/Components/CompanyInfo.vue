@@ -29,7 +29,6 @@ async function getCountryCode(e = null, value = null){
     }
 
     selectedCode.value = store.countries.filter(i => input === i.phone_code);
-    console.log(selectedCode.value)
 
     if(selectedCode.value.length){
         companyProfile.value.phone_code = '+'+input;
@@ -40,6 +39,7 @@ async function saveAgencyProfile(){
     try{
         submitting.value = true;
         const response = await store.dispatchUpdateAgencyProfile(companyProfile.value);
+        validationErrors.value = <ValidationError>{};
         toast.success(response.data.message);
     }catch (error){
         validationErrors.value = error.response.data.errors;
@@ -73,7 +73,7 @@ onMounted(async () => {
                 </div>
                 <div class="flex-1">
                     <Input v-model="companyProfile.title" type="text" class="" placeholder="Enter company name"/>
-                    <ValidationError v-if="validationErrors.value" :errors="[validationErrors.title]" />
+                    <ValidationError :errors="validationErrors.title" />
                 </div>
             </div>
 
@@ -93,8 +93,8 @@ onMounted(async () => {
                             </div>
                         </div>
                         <Input v-model="companyProfile.phone_number" type="number" class="-ml-2.5 relative !rounded-l-[0]" placeholder="Enter phone number" />
-                        <ValidationError v-if="validationErrors.value" :errors="[validationErrors.phone_number]" />
                     </div>
+                    <ValidationError :errors="validationErrors.phone_number" />
                 </div>
             </div>
             <!-- form field -->
@@ -107,24 +107,24 @@ onMounted(async () => {
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">Address 1</label>
                             <Input v-model="companyProfile.address1" type="text" class="mt-1.5" placeholder="Enter address" />
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.address1]" />
+                            <ValidationError :errors="validationErrors.address1" />
                         </div>
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">Address 2</label>
                             <Input v-model="companyProfile.address2" type="text" class="mt-1.5" placeholder="Enter address" />
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.address2]" />
+                            <ValidationError :errors="validationErrors.address2" />
                         </div>
                     </div>
                     <div class="flex gap-6">
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">City</label>
                             <Input v-model="companyProfile.city" type="text" class="mt-1.5" placeholder="Enter city name" />
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.city]" />
+                            <ValidationError :errors="validationErrors.city" />
                         </div>
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">State</label>
                             <Input v-model="companyProfile.state" type="text" class="mt-1.5" placeholder="Enter state" />
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.state]" />
+                            <ValidationError :errors="validationErrors.state" />
                         </div>
                     </div>
                     <div class="flex gap-6">
@@ -145,12 +145,12 @@ onMounted(async () => {
                                     <span class="mr-1 mb-1">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
                                 </template>
                             </v-select>
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.country_id]" />
+                            <ValidationError :errors="validationErrors.country_id" />
                         </div>
                         <div class="flex-1 gap-6">
                             <label for="trip" class="text-sm font-medium text-base-90">Zip Code</label>
                             <Input v-model="companyProfile.zipcode" type="text" class="mt-1.5" placeholder="Enter zipcode" />
-                            <ValidationError v-if="validationErrors.value" :errors="[validationErrors.zipcode]" />
+                            <ValidationError :errors="validationErrors.zipcode" />
                         </div>
                     </div>
                 </div>

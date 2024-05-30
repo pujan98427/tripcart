@@ -114,7 +114,6 @@ onMounted(() => {
 
 <template>
     <div class=" ">
-
         <!--Delete Modal-->
         <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0" v-if="showDeleteModal">
             <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30" @click.prevent="toggleDeleteModal"></div>
@@ -283,7 +282,7 @@ onMounted(() => {
 
             <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1" v-if="profileSubmitting"/> Update </Button>
         </form>
-        <div v-if="authStore && authStore.user?.user_type === 'travel_admin'" class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
+        <div v-if="can('travel_admin')" class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>
                 <p class="text-sm text-base-70 mt-2">

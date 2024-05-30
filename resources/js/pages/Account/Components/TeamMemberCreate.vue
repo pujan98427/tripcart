@@ -7,7 +7,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
-import { Profile, UpdateProfileValidation } from "@/services/account/types.ts";
+import { Profile, UpdateProfileValidation, UserAccess } from "@/services/account/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -25,6 +25,9 @@ defineProps({
     },
 })
 
+const adminAccess = ref(false);
+const userAccess = ref<UserAccess>(<UserAccess>{});
+const userResponse = ref();
 const userData = ref<Profile>(<Profile>{});
 const validationErrors = ref();
 const submitting = ref(false);
@@ -32,7 +35,10 @@ const submitting = ref(false);
 async function storeUser(){
     submitting.value = true;
     try{
-        const formData = userData.value;
+        const formData = {
+            ...userData.value,
+            permission: userAccess.value
+        }
         const response = await store.dispatchAddAgencyUsers(formData);
         if(response){
             toast.success(response.data.message);
@@ -47,9 +53,30 @@ async function storeUser(){
     }
 }
 
+function setAdminAccess(value: boolean){
+    adminAccess.value = value;
+    if(value === true){
+        userAccess.value.manage_tours = true;
+        userAccess.value.manage_posts = true;
+        userAccess.value.manage_pages = true;
+    }
+}
+
 onMounted(async () => {
     if(route.params.id){
-        userData.value = await store.getUserById(route.params.id);
+        userResponse.value = await store.getUserById(route.params.id);
+        userData.value = userResponse.value.user;
+
+        let permission = {};
+        await userResponse.value.permission.map(val => {
+            permission[val.name] = true;
+        });
+        userAccess.value = permission;
+        if(userAccess.value.hasOwnProperty('manage_posts') &&
+            userAccess.value.hasOwnProperty('manage_pages') &&
+            userAccess.value.hasOwnProperty('manage_tours')){
+            adminAccess.value = true;
+        }
     }
 });
 </script>
@@ -90,7 +117,6 @@ onMounted(async () => {
             <div class="border-t border-base-30"></div>
 
             <!-- form field -->
-
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-60">Permissions</label>
@@ -103,7 +129,7 @@ onMounted(async () => {
                                     <UserCheckSvg />
                                 </span>
                                 Allow Admin Access</label>
-                            <SwitchToggle />
+                            <SwitchToggle v-model="adminAccess" @update:model-value="setAdminAccess"/>
                         </div>
 
                         <div class="bg-primary-10 rounded-lg text-sm text-base-80 mt-4 px-4 py-2.5">
@@ -116,7 +142,7 @@ onMounted(async () => {
                             <span class="text-base-50"><TripSvg /></span>
                             Manage Tours
                         </label>
-                        <SwitchToggle />
+                        <SwitchToggle v-model="userAccess.manage_tours" :disabled="adminAccess"/>
                     </div>
                     <div class="border-t border-base-30"></div>
                     <div class="flex items-center justify-between">
@@ -124,7 +150,7 @@ onMounted(async () => {
                             <span class="text-base-50"><PinSvg /></span>
                             Manage Posts
                         </label>
-                        <SwitchToggle />
+                        <SwitchToggle v-model="userAccess.manage_posts" :disabled="adminAccess"/>
                     </div>
                     <div class="border-t border-base-30"></div>
                     <div class="flex items-center justify-between">
@@ -132,7 +158,7 @@ onMounted(async () => {
                             <span class="text-base-50"><FileSvg /></span>
                             Manage Pages
                         </label>
-                        <SwitchToggle />
+                        <SwitchToggle v-model="userAccess.manage_pages" :disabled="adminAccess"/>
                     </div>
                 </div>
             </div>
