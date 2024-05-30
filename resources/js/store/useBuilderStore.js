@@ -10,6 +10,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         contentBlocks: ref([]),
         userBlockLayouts: ref([]),
         openSettingTab: false,
+        openGlobalSettingTab: false,
+        showPageSettingTab: true,
         activeTab : null,
         settings : null,
         layout_settings : null,
