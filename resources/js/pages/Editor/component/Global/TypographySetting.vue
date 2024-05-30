@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="relative p-6">
         <h2>Base Font</h2>
 
         <label for="font_family">Font Family</label>

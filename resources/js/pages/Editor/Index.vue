@@ -417,7 +417,7 @@ watch(globalSettings, (newData) => {
         <main class="">
             <aside
                 :class="toggleCustomizer ? 'w-[320px]' : ''"
-                class="fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="fixed top-0 bg-white border-r border-base-30 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <transition
                     enter-active-class="transition ease-out duration-100"

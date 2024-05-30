@@ -81,16 +81,16 @@ async function saveSetting(){
 
 </script>
 <template>
-    <div class="relative">
-        <div v-for="(setting, index) in colorSettings" class="flex items-center justify-between p-4">
+    <div class="relative p-6 [&>*:not(:first-child)]:mt-6">
+        <div v-for="(setting, index) in colorSettings" :key="index" class="flex items-center justify-between ">
             <label
                     for="brand_color"
                     class="text-sm inline-block"
             >{{  setting.title  }}</label>
-            <div class="relative inline-flex">
+            <div class="relative inline-flex ">
                 <span
                     :style="`background-color: ${setting.color}`"
-                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                    class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                     @click="showColorPicker(index)"
                 >
                 </span>
@@ -115,7 +115,7 @@ async function saveSetting(){
                 </div>
             </div>
         </div>
-        <div class="mx-6 fixed min-w-[272px] bottom-9">
+        <div class=" fixed min-w-[272px] bottom-9">
             <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
                 <span>
                     <SaveSettingSvg />
