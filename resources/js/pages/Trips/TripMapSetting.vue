@@ -262,10 +262,7 @@ const dropImagesGallery = ($event)=>{
     <div class="">
         <form @submit.prevent="createMapSetting">
             <div class="">
-                <div class=" ">
-                    <the-section-header @saveChangedData="saveChangedData">Map</the-section-header>
-                    <div class="border-b border-base-20 my-4"></div>
-                </div>
+               
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div

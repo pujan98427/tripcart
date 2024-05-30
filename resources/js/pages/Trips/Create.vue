@@ -140,11 +140,6 @@ const goBack = (): void => {
                 class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
                 <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
-                    <div
-                        class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3"
-                    >
-                        <GoBackButton @back="goBack" />
-                    </div>
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
@@ -154,12 +149,6 @@ const goBack = (): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <the-section-header
-                        :page-id="generalTrip.id ? generalTrip.id : null"
-                        :showPostCategory="false"
-                    >
-                        General
-                    </the-section-header>
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"

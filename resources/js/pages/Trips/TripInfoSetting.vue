@@ -12,7 +12,7 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { onMounted, ref } from "vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
-import {useRouter} from "vue-router";
+import { useRouter } from "vue-router";
 import { createTripInfo } from "@/services/trip";
 
 const toast = createToaster();
@@ -64,7 +64,7 @@ const emits = defineEmits<{
 
 const saveChangedData = () => {
     save(false);
-}
+};
 
 function save(showToast = true): void {
     if (!useTrip.isTripSaved) {
@@ -75,7 +75,7 @@ function save(showToast = true): void {
     useTrip
         .saveInfo()
         .then((response) => {
-            if(showToast){
+            if (showToast) {
                 emits("saved", "TripMapSetting");
                 toast.success("Infos saved successfully");
             }
@@ -119,15 +119,17 @@ const infoValidationErrors = ref<infoValidationErrorsInterface>({
     icon: [],
 });
 const createTripInformation = async (): void => {
-    try{
+    try {
         infoValidationErrors.value = [];
 
-        const response = await createTripInfo(useTrip.getOldSlug, { ...newInfo.value});
+        const response = await createTripInfo(useTrip.getOldSlug, {
+            ...newInfo.value,
+        });
         toast.success("Added successfully");
         infos.value.push(response.data.data);
         closeModal();
         newInfo.value = {};
-    }catch (error) {
+    } catch (error) {
         toast.error("Please, validate your data before saving");
         infoValidationErrors.value = error.response.data.errors;
     }
@@ -144,10 +146,6 @@ const globalInfos = ref([
 <template>
     <div class="">
         <div class=" ">
-            <div class=" ">
-                <the-section-header @saveChangedData="saveChangedData">Tour Info</the-section-header>
-                <div class="border-b border-base-20 my-4"></div>
-            </div>
             <div
                 v-if="infos.length"
                 class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6"
@@ -156,7 +154,9 @@ const globalInfos = ref([
                     class="flex flex-col md:flex-row gap-4 w-full"
                     v-for="(info, index) in infos"
                     :key="index"
-                    :class="globalInfos.indexOf(info.slug) !== -1 ? 'hidden' : ''"
+                    :class="
+                        globalInfos.indexOf(info.slug) !== -1 ? 'hidden' : ''
+                    "
                 >
                     <div
                         class="basis-[180px] xl:basis-[248px] inline-flex items-center gap-1.5"
@@ -201,77 +201,80 @@ const globalInfos = ref([
                 Save & Continue
             </Button>
         </div>
-        <transition enter-active-class="transition ease-out duration-100"
+        <transition
+            enter-active-class="transition ease-out duration-100"
             enter-from-class="transform opacity-0 scale-95"
             enter-to-class="transform opacity-100 scale-100"
             leave-active-class="transition ease-in duration-75"
             leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95">
-        <Modal
-            v-if="newTripInfoModal"
-            title="Add New Trip Info"
-            :max-height="'max-h-auto'"
-            :overflow-true="'overflow-y-hidden'"
-            @closeModal="closeModal"
+            leave-to-class="transform opacity-0 scale-95"
         >
-            <form @submit.prevent="createTripInformation">
-                <div class="mt-4 border-t border-base-20"></div>
-                <div class="space-y-4 mt-8">
-                    <!-- field -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                for="name"
-                                class="text-sm font-semibold text-base-100"
+            <Modal
+                v-if="newTripInfoModal"
+                title="Add New Trip Info"
+                :max-height="'max-h-auto'"
+                :overflow-true="'overflow-y-hidden'"
+                @closeModal="closeModal"
+            >
+                <form @submit.prevent="createTripInformation">
+                    <div class="mt-4 border-t border-base-20"></div>
+                    <div class="space-y-4 mt-8">
+                        <!-- field -->
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
                             >
-                                Name</label
-                            >
+                                <label
+                                    for="name"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Name</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <Input
+                                    type="text"
+                                    class="text-sm font-medium flex-1"
+                                    placeholder="Enter info text"
+                                    v-model="newInfo.name"
+                                    id="name"
+                                />
+                                <ValidationError
+                                    :errors="infoValidationErrors.name"
+                                />
+                            </div>
                         </div>
-                        <div class="flex-1">
-                            <Input
-                                type="text"
-                                class="text-sm font-medium flex-1"
-                                placeholder="Enter info text"
-                                v-model="newInfo.name"
-                                id="name"
-                            />
-                            <ValidationError
-                                :errors="infoValidationErrors.name"
-                            />
+                        <!-- field -->
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="icon"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Icon</label
+                                >
+                            </div>
+                            <div class="flex-1">
+                                <IconList
+                                    class="twelve-cols"
+                                    v-model="newInfo.icon"
+                                    style="--vs-border-radius: 8px"
+                                />
+                                <ValidationError
+                                    :errors="infoValidationErrors.icon"
+                                />
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <Button button-type="submit" class="py-[7px] px-6">
+                                Save</Button
+                            >
                         </div>
                     </div>
-                    <!-- field -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div
-                            class="basis-[248px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                for="icon"
-                                class="text-sm font-semibold text-base-100"
-                            >
-                                Icon</label
-                            >
-                        </div>
-                        <div class="flex-1">
-                            <IconList class="twelve-cols"
-                                v-model="newInfo.icon"
-                                style="--vs-border-radius: 8px"
-                            />
-                            <ValidationError
-                                :errors="infoValidationErrors.icon"
-                            />
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <Button button-type="submit" class="py-[7px] px-6">
-                            Save</Button
-                        >
-                    </div>
-                </div>
-            </form>
-        </Modal>
+                </form>
+            </Modal>
         </transition>
     </div>
 </template>
