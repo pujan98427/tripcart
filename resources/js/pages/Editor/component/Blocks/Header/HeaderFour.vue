@@ -125,7 +125,7 @@ watch( props, () => {
                     <div class="flex items-center gap-4">
                         <Contact :email_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[0].value:'email@domain.com'" :contact_text="(props.layout_settings && props.layout_settings[8] && props.layout_settings[8].fields)?props.layout_settings[8].fields[1].value:'(+12)1234567890'" />
                         <div class="">
-                            <HeaderButton :button_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:'#'"/>
+                            <HeaderButton :radius="true" :button_text="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields)?props.layout_settings[10].fields[1].value:'#'"/>
                         </div>
                     </div>
                 </div>
