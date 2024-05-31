@@ -116,7 +116,7 @@ class BlockSeeder extends Seeder
                             "name"=>"header_social_network",
                             "options" => [
                                 'facebook',
-                                'x',
+                                'twitter(X)',
                                 'instagram',
                                 'linkedin',
                                 'youtube',
@@ -132,10 +132,10 @@ class BlockSeeder extends Seeder
                                     "value" => null,
                                     "classes"=>'my-2',
                                 ],
-                                'x'=>[
+                                'twitter(X)'=>[
                                     "type"=>"url",
                                     "name"=>"x_url",
-                                    "text" => "X",
+                                    "text" => "Twitter(X)",
                                     "value" => null,
                                     "classes"=>'my-2',
                                 ],

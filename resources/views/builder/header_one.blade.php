@@ -95,9 +95,22 @@
                 aria-label="Global"
                class="lg:flex lg:items-center lg:justify-center  "
             >
-                <livewire:header.navigation :navigations="$navigations" />
+            <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
             </nav>
-            <livewire:header.mobile-navigation :mobileNavigations="$navigations"  />
+            <livewire:header.mobile-navigation
+                :mobileNavigations="$navigations"
+                :site_logo="$siteLogo"
+                :site_title="$siteTitle"
+                :site_tagline="$siteTagline"
+                :show_site_title="$showSiteTitle"
+                :show_site_tagline="$showSiteTagline"
+                :contact_email="$contact_email"
+                :contact_phone="$contact_phone"
+                :button_label="$button_label"
+                :button_url="$button_url"
+                :social_icons="$social_icons"
+                :social_icon_urls="$social_icon_urls"
+            />
         </div>
 
     </div>
