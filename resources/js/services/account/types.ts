@@ -65,15 +65,15 @@ export type Agency = {
 }
 
 export type UpdateAgencyValidation = {
-    title: string|null;
-    country_id: string|null;
-    phone_code: string|null;
-    phone_number: string|null;
-    address1: string|null;
-    address2: string|null;
-    city: string|null;
-    state: string|null;
-    zipcode: string|null;
+    title: [];
+    country_id: [];
+    phone_code: [];
+    phone_number: [];
+    address1: [];
+    address2: [];
+    city: [];
+    state: [];
+    zipcode: [];
 }
 
 export type PasswordUpdate = {

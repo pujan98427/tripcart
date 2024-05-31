@@ -60,14 +60,16 @@ async function changePassword() {
                     <label for="trip" class="text-sm font-semibold text-base-100">
                         Current Password<span class="text-alert-red">*</span></label>
                 </div>
-                <div class="flex-1 relative">
-                    <Input v-model="password.old_password" class="w-full" placeholder="********" :type="revelOldPassword ? 'text' : 'password'" />
-                    <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
-                          @click="revelOldPassword = !revelOldPassword">
+                <div class="flex-1">
+                    <div class="relative">
+                        <Input v-model="password.old_password" class="w-full" placeholder="********" :type="revelOldPassword ? 'text' : 'password'" />
+                        <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                              @click="revelOldPassword = !revelOldPassword">
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelOldPassword" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError :errors="validationErrors.old_password" />
+                    </div>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.old_password" />
                 </div>
             </div>
 
@@ -78,14 +80,16 @@ async function changePassword() {
                         New Password<span class="text-alert-red">*</span>
                     </label>
                 </div>
-                <div class="flex-1 relative">
-                    <Input v-model="password.new_password" class="w-full" placeholder="********" :type="revelNewPassword ? 'text' : 'password'" />
-                    <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
-                          @click="revelNewPassword = !revelNewPassword">
+                <div class="flex-1 ">
+                    <div class="relative">
+                        <Input v-model="password.new_password" class="w-full" placeholder="********" :type="revelNewPassword ? 'text' : 'password'" />
+                        <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                              @click="revelNewPassword = !revelNewPassword">
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelNewPassword" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError :errors="validationErrors.new_password" />
+                    </div>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.new_password" />
                 </div>
             </div>
             <!-- form field -->
@@ -94,14 +98,16 @@ async function changePassword() {
                     <label for="trip" class="text-sm font-semibold text-base-100">
                         Confirm New Password<span class="text-alert-red">*</span></label>
                 </div>
-                <div class="flex-1 relative">
-                    <Input v-model="password.new_password_confirmation" class="w-full" placeholder="********" :type="revelNewPasswordC ? 'text' : 'password'" />
-                    <span class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
-                          @click="revelNewPasswordC = !revelNewPasswordC">
+                <div class="flex-1">
+                    <div class="relative">
+                        <Input v-model="password.new_password_confirmation" class="w-full" placeholder="********" :type="revelNewPasswordC ? 'text' : 'password'" />
+                        <span class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                              @click="revelNewPasswordC = !revelNewPasswordC">
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelNewPasswordC" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError :errors="validationErrors.new_password_confirmation" />
+                    </div>
+                    <ValidationError v-if="validationErrors" :errors="validationErrors.new_password_confirmation" />
                 </div>
             </div>
 
