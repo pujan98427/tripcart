@@ -47,10 +47,27 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+        .site-header {
+            --siteTitleFontSize:{{ $siteTitleFont }};
+            --siteTaglineFontSize:{{$siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+            --siteTitleColor:{{ $siteTitleColor }};
+            --siteTaglineColor:{{ $siteTaglineColor }};
+            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+            --headerIconTextColor: {{ $topTextColor}};
+            --headerIconColor: {{ $topIconColor}};
+            --headerIconTextColor: {{ $topTextColor}};
+            --socialIconColor: {{ $topSocialColor}};
+            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+            --header-nav-text-color:{{ $navigationMenuColor }};
+            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+            --headerButtonTextColor:{{ $buttonTextColor }};
+        }
     </style>
 @endpush
 
-<header class="relative">
+<header class="relative site-header">
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden md:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
@@ -63,7 +80,7 @@
                     @endif
                     <div class="">
                         @if ($button_label)
-                            <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                            <livewire:header.button radius="true" :button_label="$button_label" :button_url="$button_url" />
                         @endif
                     </div>
                 </div>
@@ -94,8 +111,7 @@
                                     @else
                                         <span class="inline-flex group items-center gap-2 hover:text-[rgb(var(--primary-color-100))] cursor-pointer {{ $render_page=='header_four' ? 'px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'hover:text-[rgb(var(--primary-color-100))]' }}">
                                             {{ $navigation['name'] }}
-                                            <span class="inline-block rotate-180 text-base-90 group-hover:text-[rgb(var(--primary-color-100))] {{ $render_page=='header_four' ? ?' group-hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}">
-                                            >
+                                            <span class="inline-block rotate-180 text-base-90 group-hover:text-[rgb(var(--primary-color-100))] {{ $render_page=='header_four' ? ' group-hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}">
                                                 <x-svgs.ChevronDownSvg />
                                             </span>
                                         </span>
