@@ -197,14 +197,14 @@ async function saveSetting(){
     <div class="relative">
         <div class="p-6 ">
             <label
-                class="text-sm inline-block font-bold"
+                class="text-sm inline-block font-bold mb-4"
             >Button Properties</label>
             <div>
                 <div
                 >
                     <div class="flex justify-between items-center gap">
                         <label class="text-sm font-medium">Font Size</label>
-                        <div class="flex justify-between items-center gap-2 text-sm font-medium mt-4">
+                        <div class="flex justify-between items-center gap-2 text-sm mt-4">
                             <div v-for="(unit, index) in dimensionUnits">
                                 <Input
                                     :id="'font-size' + unit.type"
@@ -216,7 +216,7 @@ async function saveSetting(){
                                 />
                                 <label
                                     :for="'font-size' + unit.type"
-                                    class="rounded cursor-pointer"
+                                    class="rounded text-xs cursor-pointer"
                                     :class="buttonSettings.font_size.unit === unit.type ? 'text-blue-400' : ''"
                                 >{{ unit.text }}</label>
                             </div>
@@ -273,16 +273,16 @@ async function saveSetting(){
                 </span>
             </fieldset>
 
-            <div v-for="(typeSetting, index) in buttonSettings.button_type_settings[currentButtonType]" class="relative my-2">
+            <div v-for="(typeSetting, index) in buttonSettings.button_type_settings[currentButtonType]" class="relative my-6">
                 <div v-if="typeSetting.type === 'color_picker'" class="flex justify-between items-center my-4">
                     <label
                         for="brand_color"
-                        class="rounded cursor-pointer"
+                        class="rounded text-sm  cursor-pointer"
                     >{{  typeSetting.title  }}</label>
 
                     <span
                         :style="`background-color: ${typeSetting.color}`"
-                        class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                        class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                         @click="showColorPicker(index)"
                     >
                     </span>
@@ -311,10 +311,10 @@ async function saveSetting(){
                     <div class="flex justify-between items-center mt-6">
                         <label
                             for="border_radius"
-                            class="rounded cursor-pointer"
+                            class="rounded cursor-pointer text-sm"
                         >{{  typeSetting.title  }}</label>
 
-                        <div class="flex justify-between items-center gap-2 text-sm font-medium">
+                        <div class="flex justify-between items-center gap-2 text-sm">
                             <div v-for="(unit, index) in dimensionUnits">
                                 <Input
                                     :id="'border-radius' + unit.type"
@@ -326,15 +326,15 @@ async function saveSetting(){
                                 />
                                 <label
                                     :for="'border-radius' + unit.type"
-                                    class="rounded cursor-pointer"
+                                    class="rounded text-xs cursor-pointer"
                                     :class="typeSetting.unit === unit.type ? 'text-blue-400' : ''"
                                 >{{ unit.text }}</label>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex justify-around items-center my-2">
-                        <div class="w-[62px] block text-center gap-1 text-blue-400" v-for="(option, index1) in borderRadiusOptions">
+                    <div class="flex justify-around items-center mt-4 gap-2">
+                        <div class="w-[62px] block text-center gap-1 text-base-300 text-xs" v-for="(option, index1) in borderRadiusOptions">
                             <Input
                                 v-model="typeSetting[index1]"
                                 type="text"
@@ -342,7 +342,7 @@ async function saveSetting(){
                             />
                             <label
                                 for="border_radius"
-                                class="rounded cursor-pointer"
+                                class="rounded block mt-1.5 uppercase cursor-pointer"
                             >{{option.text}}</label>
                         </div>
                     </div>
