@@ -19,8 +19,9 @@ class GalleryController extends Controller
     {
         if ($request->hasfile('images')) {
             GalleryService::storeBlobImages($request);
+            return ApiResponse::success([], 'Files uploaded successfully.');
         }
-        return ApiResponse::noContent();
+        return ApiResponse::error([], 'Could not upload files.');
     }
 
     public function getImages(): AnonymousResourceCollection
