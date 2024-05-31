@@ -93,7 +93,11 @@ const uploadFilesInGallery = async () => {
             imageUrls.value = []
         }
     }catch (error){
-        toast.error(error.response.data.message);
+        if (error.response.status === 413){
+            toast.error('Failed to upload file. File size too large.');
+        }else{
+            toast.error(error.response.data.message);
+        }
     }
 };
 
