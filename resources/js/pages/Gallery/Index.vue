@@ -260,14 +260,15 @@ watch(
                                 @click="handleMediaBulk">
                                 Bulk Select
                             </ButtonOutline>
-                            <ButtonOutline
-                                class="w-11 h-11 flex items-center justify-center !bg-white hover:!text-primary-100"
+                            <Button :outline="true"
+                                class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
                                 @click="handleListLayout">
                                 <ListSvg />
-                            </ButtonOutline>
+                            </Button>
                             <ButtonOutline
-                                class="w-11 h-11 flex items-center justify-center !bg-white hover:!text-primary-100"
+                            :outline="true"
+                                class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
                                 @click="handleGridLayout">
                                 <GridSvg />
