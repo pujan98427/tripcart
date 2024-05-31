@@ -249,8 +249,10 @@ class AuthController extends Controller
                 $query->where('first_name', 'LIKE', '%'.$filter.'%');
                 $query->orWhere('last_name', 'LIKE', '%'.$filter.'%');
             }
-            $result = $query->paginate($perPage);
-            $users = new UserPaginatedResource($result);
+            $result = $query->paginate($perPage)->withQueryString();
+
+            $users = (new UserPaginatedResource($result))->response()->getData(true);
+
             return ApiResponse::successObject($users, 'success', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){

@@ -76,6 +76,13 @@ export type UpdateAgencyValidation = {
     zipcode: [];
 }
 
+export type AgencyUserValidation = {
+    first_name: [];
+    last_name: [];
+    email: [];
+    designation: [];
+}
+
 export type PasswordUpdate = {
     old_password: string;
     new_password: string;
@@ -86,4 +93,10 @@ export type UserAccess = {
     manage_posts: boolean,
     manage_pages: boolean,
     manage_tours: boolean
+}
+
+export type ListRequestPayload = {
+    page: Number,
+    filter: String,
+    perPage: Number
 }

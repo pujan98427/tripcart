@@ -69,7 +69,7 @@ async function changePassword() {
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
                     </div>
-                    <ValidationError v-if="validationErrors" :errors="validationErrors.old_password" />
+                    <ValidationError v-if="validationErrors.old_password" :errors="validationErrors.old_password" />
                 </div>
             </div>
 
@@ -89,7 +89,7 @@ async function changePassword() {
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
                     </div>
-                    <ValidationError v-if="validationErrors" :errors="validationErrors.new_password" />
+                    <ValidationError v-if="validationErrors.new_password" :errors="validationErrors.new_password" />
                 </div>
             </div>
             <!-- form field -->
@@ -107,7 +107,7 @@ async function changePassword() {
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
                     </div>
-                    <ValidationError v-if="validationErrors" :errors="validationErrors.new_password_confirmation" />
+                    <ValidationError v-if="validationErrors.new_password_confirmation" :errors="validationErrors.new_password_confirmation" />
                 </div>
             </div>
 
