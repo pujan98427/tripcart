@@ -1473,7 +1473,7 @@ function removeImage(block) {
                                         class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
                                         v-model="block.value"
                                         cols="50"
-                                        placeholder="Enter css here"
+                                        placeholder="Add css here"
                                         :name="block.name"
                                         v-autoResize
                                     ></textarea>
