@@ -251,7 +251,7 @@ watch(
     }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug);
+const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug+"/");
 
 
 const fetchPost = async (slug: string): void => {

@@ -53,7 +53,7 @@
                         <figure>
                             @if ($post->featured_image)
                                 <a
-                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                                 >
                                     <img
                                         src="{{ $post->featured_image }}"
@@ -76,13 +76,13 @@
                              <div class="">
                              <span class="inline-flex items-center gap-2">
                              @foreach ($post->postCategories as $postCategory)
-                             <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                             <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                              @endforeach
                              </span>
                              </div>
                             <h2 class="text-xl mt-4">
                                 <a
-                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
@@ -94,7 +94,7 @@
                                 @endif
                             </p>
                             <a
-                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}"
+                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                                 class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
                                 Read more

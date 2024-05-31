@@ -72,9 +72,9 @@ const pageUrl = computed(() => {
     const parentSlugValue = parentSlug.value;
 
     if (parentSlugValue != null) {
-        return `${agency_domain}/${parentSlugValue}/${slug}`;
+        return `${agency_domain}/${parentSlugValue}/${slug}/`;
     } else {
-        return `${agency_domain}/${slug}`;
+        return `${agency_domain}/${slug}/`;
     }
 });
 
