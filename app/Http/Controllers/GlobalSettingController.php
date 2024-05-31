@@ -15,6 +15,10 @@ class GlobalSettingController extends Controller
     {
         $globalSetting = GlobalSetting::where('user_id', auth()->id())->first();
 
+        if(!$globalSetting){
+            return ApiResponse::error([], 'Setting not found');
+        }
+
         return response()->json(new GlobalSettingResource($globalSetting));
     }
 
