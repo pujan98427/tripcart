@@ -46,7 +46,7 @@ class PostController extends Controller
             ->wherePublished(true)
             ->latest()
             ->paginate(config('travel-sass.search_per_page'));;
-        $posts = collect($paginated_posts->items())->map(function ($post) {
+        $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
             //            remove html tags and get first 55 characters for short description
