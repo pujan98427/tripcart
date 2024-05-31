@@ -16,8 +16,6 @@ const store = useAccountStore();
 let revelOldPassword = ref(false);
 let revelNewPassword = ref(false);
 let revelNewPasswordC = ref(false);
-let passwordTypePassword = ref(true);
-let confirmTypePassword = ref(true);
 const submitting = ref(false);
 const password = ref<PasswordUpdate>(<PasswordUpdate>{});
 
@@ -69,7 +67,7 @@ async function changePassword() {
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelOldPassword" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError v-if="validationErrors.value" :errors="validationErrors.old_password" />
+                    <ValidationError :errors="validationErrors.old_password" />
                 </div>
             </div>
 
@@ -87,7 +85,7 @@ async function changePassword() {
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelNewPassword" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError v-if="validationErrors.value" :errors="validationErrors.new_password" />
+                    <ValidationError :errors="validationErrors.new_password" />
                 </div>
             </div>
             <!-- form field -->
@@ -103,7 +101,7 @@ async function changePassword() {
                         <EyeSvg class="stroke-base-50 w-5" v-if="revelNewPasswordC" />
                         <EyeOffSvg class="stroke-base-50 w-5" v-else />
                     </span>
-                    <ValidationError v-if="validationErrors.value" :errors="validationErrors.new_password_confirmation" />
+                    <ValidationError :errors="validationErrors.new_password_confirmation" />
                 </div>
             </div>
 
