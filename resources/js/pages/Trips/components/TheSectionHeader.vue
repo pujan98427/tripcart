@@ -266,7 +266,7 @@ function toggleContentEditable() {
                                 <div class="mt-2" v-if="props.selectedImage">
                                     <div
                                         v-if="props.selectedImage"
-                                        class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
+                                        class="group mx-auto relative h-[198px] rounded-lg overflow-hidden"
                                     >
                                         <img
                                             :src="props.selectedImage.path"

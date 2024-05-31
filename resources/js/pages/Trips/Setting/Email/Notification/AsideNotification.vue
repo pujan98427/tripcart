@@ -50,6 +50,7 @@ const addNotification = () => {
 };
 
 function emitOwner(mailOwner: string) {
+    ActiveMailType.value = "";
     return emits("mailOwner", mailOwner);
 }
 </script>

@@ -18,7 +18,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
             @click="emits('cancelDelete')"
         ></div>
         <div class="flex justify-center items-center h-full w-full p-4">
-            <div class="z-1 w-full max-w-[631px]">
+            <div class="z-1 w-full max-w-[465px]">
                 <!-- 504 -->
                 <div class="bg-white relative rounded-2xl p-8">
                     <div class="flex items-center justify-between">
@@ -33,7 +33,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                         </button>
                     </div>
                     <p class="mt-2 text-sm">
-                        This action <b>CANNOT</b> be undone. This will
+                        This action <b class="font-semibold">CANNOT</b> be undone. This will
                         permanently delete this from your site.
                     </p>
 

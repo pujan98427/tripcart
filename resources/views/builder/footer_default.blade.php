@@ -1,10 +1,10 @@
-<footer class=" absolute bottom-0 left-0 right-0 p-[var(--section-spacing)] ">
+<footer class=" footer m-[var(--section-spacing)] ">
     <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))]"
     style="--bg-color:{{ $backgroundColor }};--footer-text-color:{{ $textColor }};">
-        <div class="md:flex  md:items-center md:gap-4 md:flex-wrap {{ $showPaymentGateways && $copyrightMessage ? 'md:justify-between' : 'md:justify-center' }}">
-            <p>{{$copyrightMessage}}</p>
+        <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap {{ $showPaymentGateways && $copyrightMessage ? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between' : 'md:justify-center' }}">
+            <p class='footer-credit'>{{$copyrightMessage}}</p>
             @if ($showPaymentGateways)
-                <div class="hidden md:flex items-center gap-4 font-semibold">
+                <div class="payment-support inline-flex items-center gap-4 justify-center  font-semibold">
                     <span class="">We Accept:</span>
                     <figure class="">
                         <img src="{{ asset('images/payByCard.png') }}" alt="">
