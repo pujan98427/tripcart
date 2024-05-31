@@ -57,7 +57,10 @@ class AuthController extends Controller
         ]);
 
         try {
-            if (User::where('username', $request->username)->where('id', '<>', auth()->user()->id)->exists()) {
+            $authUser = auth()->user();
+            $agency = $authUser->agency;
+
+            if (User::where('username', $request->username)->where('agency_id', $agency->id)->where('id', '<>', auth()->user()->id)->exists()) {
                 return ApiResponse::error([], 'Username is already taken.', 200);
             }
 
@@ -69,6 +72,7 @@ class AuthController extends Controller
         }
     }
 
+    //REMOVE THIS FUNCTION
     public function uploadAvatar(Request $request): JsonResponse
     {
         $request->validate([
