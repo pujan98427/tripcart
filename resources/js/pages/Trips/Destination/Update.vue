@@ -558,7 +558,7 @@ function closeFeaturedImageModal() {
                                         <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
                                             >
                                                 <img
                                                     :src="selectedImage.path"

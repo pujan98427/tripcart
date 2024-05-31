@@ -10,13 +10,94 @@ import Modal from "@/components/Modal.vue";
 import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
+import useGalleryFunctions from "@/composables/useGalleryFunctions";
+import {createToaster} from "@/toast";
+import axios from "axios";
 
+const toast = createToaster();
 const store = useGalleryStore();
 const imageModal = ref(false);
+
+
+const upload_in_progress = ref(false);
+const fileInput = ref(null);
+const growth = ref(0);
+const filesArray = ref([]);
+
 const imageId = ref(null);
 const props = defineProps(["title", "fullHeight"]);
 const imageUrls = ref([]);
 const selectedImage = ref<Image>(null);
+
+const previewImages = () => {
+    upload_in_progress.value = true;
+    const files = fileInput.value.files;
+    growth.value = Math.ceil(100/files.length);
+    imageUrls.value = [];
+    filesArray.value = [];
+
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const imageUrl = URL.createObjectURL(file);
+        imageUrls.value.push(imageUrl);
+        filesArray.value.push(file);
+    }
+};
+
+const removeUploadedImage = (index) => {
+    imageUrls.value.splice(index, 1);
+    filesArray.value.splice(index, 1);
+};
+
+const removeUploadedImageDestination = (index) => {
+    selectedImage.value = null;
+    removeUploadedImage(index);
+    validationErrors.value.images = [];
+};
+
+const uploadInGallery = () => {
+    return new Promise((resolve, reject) => {
+        const imageFormData = new FormData();
+        filesArray.value.forEach((file) => {
+            imageFormData.append("images[]", file);
+        });
+
+        axios({
+            method: "POST",
+            url: "/gallery/upload-image",
+            data: imageFormData,
+            headers: { "Content-Type": "multipart/form-data" },
+        })
+            .then((response) => {
+                imageUrls.value = [];
+                filesArray.value = [];
+                fileInput.value.value = "";
+                upload_in_progress.value = false;
+                resolve(response);
+            })
+            .catch((error) => {
+                reject(error);
+            });
+    });
+};
+
+const uploadFilesInGallery = async () => {
+    try{
+        const formData = { images: filesArray.value}
+        const response = await store.dispatchUploadGalleryImages(formData);
+        if(response){
+            toast.success(response.data.message)
+            galleryDirective.selectedOption = "library";
+            await store.dispatchGetGalleryImages();
+            filesArray.value = []
+            imageUrls.value = []
+        }
+    }catch (error){
+        toast.error(error.response.data.message);
+    }
+};
+
+
 function openDialog() {
     imageModal.value = true;
 }
@@ -63,19 +144,9 @@ const emit = defineEmits(["fileSelected"]);
 function selectThisImage(image) {
     selectedImage.value = image;
     imageModal.value = false;
-    galleryFormData.value = {
-        id: null,
-        title: "",
-        caption: "",
-        alt_text: "",
-        height: "",
-        width: "",
-        size: "",
-        path: "",
-        created_at: "",
-    };
+    galleryFormData.value = <Image>{};
 
-    emit("fileSelected", this.selectedImage);
+    emit("fileSelected", selectedImage.value);
 }
 const toggleAttachmentDetail = (image) => {
     galleryFormData.value.id = image.id;
@@ -236,7 +307,7 @@ function closeFeaturedImageModal(){
                 </div>
             </template>
         </div>
-        <div class="" v-if="galleryDirective.selectedOption === 'upload'">
+        <div v-if="galleryDirective.selectedOption === 'upload'" class="">
             <form>
                 <div class="">
                     <div class="">
@@ -298,12 +369,12 @@ function closeFeaturedImageModal(){
         <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'library'">
             <Button classes="py-[7px] px-6 inline-flex"
-                    @click="selectThisImage(galleryFormData,seoSocialType)">Insert</Button>
+                    @click="selectThisImage(galleryFormData)">Insert</Button>
         </div>
         <div class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-            <Button classes="py-[7px] px-6 " type="submit" @click="uploadInGalleryDestination">
-                Insert
+            <Button classes="py-[7px] px-6 " type="submit" @click="uploadFilesInGallery">
+                Upload
             </Button>
         </div>
     </Modal>
