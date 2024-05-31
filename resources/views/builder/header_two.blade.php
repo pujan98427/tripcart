@@ -49,10 +49,27 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+        .site-header {
+            --siteTitleFontSize:{{ $siteTitleFont }};
+            --siteTaglineFontSize:{{$siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+            --siteTitleColor:{{ $siteTitleColor }};
+            --siteTaglineColor:{{ $siteTaglineColor }};
+            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+            --headerIconTextColor: {{ $topTextColor}};
+            --headerIconColor: {{ $topIconColor}};
+            --headerIconTextColor: {{ $topTextColor}};
+            --socialIconColor: {{ $topSocialColor}};
+            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+            --header-nav-text-color:{{ $navigationMenuColor }};
+            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+            --headerButtonTextColor:{{ $buttonTextColor }};
+        }
     </style>
 @endpush
 
-<header class="relative">
+<header class="relative site-header">
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div
@@ -77,7 +94,6 @@
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{ $button_url?'':'py-3' }}">
-                
                 <div
                     class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
                 >
