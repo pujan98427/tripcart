@@ -159,6 +159,7 @@ const createActivity = async (): void => {
         createMode.value = false;
         btnText.value = "Update";
         toast.success("Created successfully");
+        validationErrors.value = [];
     }catch (error) {
         if (error.response?.status === 422) {
             // @ts-expect-error

@@ -32,6 +32,7 @@ import {
     removeDestinationImage,
 } from "@/services/trip";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -523,12 +524,12 @@ function closeFeaturedImageModal() {
                                                 class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
-                                                      <ToolTip
-                                                          class="max-w-[200px!important]"
-                                                          :centerMode="true"
-                                                      >Recommended image size
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
                                                     425px x 425px</ToolTip
-                                                      >
+                                                >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">

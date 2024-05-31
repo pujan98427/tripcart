@@ -41,7 +41,7 @@ class PostController extends Controller
             ],
         ];
 
-        $paginated_posts = Post::with(["galleries", "postCategories:id,title"])
+        $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
             ->whereUserId($agency->user_id)
             ->wherePublished(true)
             ->latest()
@@ -49,6 +49,8 @@ class PostController extends Controller
         $posts = collect($paginated_posts->items())->map(function ($post) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
+            //            remove html tags and get first 55 characters for short description
+            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePath($post->galleries->first()->image) : null;
 
             return $post;

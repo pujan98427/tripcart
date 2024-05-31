@@ -413,7 +413,7 @@ function closeFeaturedImageModal() {
                             <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
                                     <div
-                                        class="flex flex-col tablet-md:flex-row gap-10 w-full"
+                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"

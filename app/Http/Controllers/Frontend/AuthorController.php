@@ -46,7 +46,11 @@ class AuthorController extends Controller
                 'label' => $seo->homepage_label ?: 'Home',
             ],
             [
-                'url'   => route("category.index", ["account" => $domain, "slug" => $author->username ?? $author->id]),
+                'url'   => route("agency.blog", ["account" => $domain]),
+                'label' => "Blog",
+            ],
+            [
+                'url'   => route("author.index", ["account" => $domain, "username" => $author->username ?? $author->id]),
                 'label' => $author->username ?? $author->first_name,
             ],
         ];
@@ -56,6 +60,8 @@ class AuthorController extends Controller
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
+            //            remove html tags and get first 55 characters for short description
+            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return $post;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ButtonOutline from "@/components/ButtonOutline.vue";
+import Button from "@/components/Button.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Header from "@/components/Header.vue";
@@ -186,7 +186,7 @@ const isAllChecked = computed(() => {
                                 }}
                             </span>
                         </h2>
-                        <ButtonOutline
+                        <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addActivity"
                         >
@@ -194,7 +194,7 @@ const isAllChecked = computed(() => {
                                 <AddSvg />
                             </span>
                             Add New Activity
-                        </ButtonOutline>
+                        </Button>
                     </div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />

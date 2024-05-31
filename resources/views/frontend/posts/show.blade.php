@@ -147,6 +147,7 @@
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6"
                     >
+                        @if ($post->author->facebook_link)
                         <a
                             target="_blank"
                             href="{{ $post->author->facebook_link }}"
@@ -154,6 +155,9 @@
                         >
                             <x-svgs.FacebookSvg />
                         </a>
+                        @endif
+
+                        @if ($post->author->twitter_link)
                         <a
                             target="_blank"
                             href="{{ $post->author->twitter_link }}"
@@ -161,6 +165,9 @@
                         >
                             <x-svgs.TwitterSvg />
                         </a>
+                        @endif
+
+                        @if ($post->author->linkedin_link)
                         <a
                             target="_blank"
                             href="{{ $post->author->linkedin_link }}"
@@ -168,6 +175,9 @@
                         >
                             <x-svgs.LinkedInSvg />
                         </a>
+                        @endif
+
+                        @if ($post->author->youtube_link)
                         <a
                             target="_blank"
                             href="{{ $post->author->youtube_link }}"
@@ -175,6 +185,9 @@
                         >
                             <x-svgs.YoutubeSvg />
                         </a>
+                        @endif
+
+                       @if ($post->author->instagram_link)
                         <a
                             target="_blank"
                             href="{{ $post->author->instagram_link }}"
@@ -182,6 +195,8 @@
                         >
                             <x-svgs.InstagramSvg />
                         </a>
+                       @endif
+
                     </div>
                 </div>
             </div>

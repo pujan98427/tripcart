@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Header from "@/components/Header.vue";
@@ -21,6 +20,7 @@ import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { deleteMultipleDestination, getDestination } from "@/services/trip";
+import Button from "@/components/Button.vue";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -183,15 +183,15 @@ function paginationData(pagination_param, page_no) {
                                 }}</span
                             >
                         </h2>
-                        <ButtonOutline
+                        <Button
                             classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                             @click="addDestination"
                         >
                             <span class="inline-flex">
                                 <AddSvg />
                             </span>
-                            Add New Destinations
-                        </ButtonOutline>
+                            Add New Destination
+                        </Button>
                     </div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
