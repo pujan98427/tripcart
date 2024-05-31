@@ -1,25 +1,26 @@
 <div class="" x-data="{ activeNav: false }">
-    <div class="flex lg:hidden">
+    <div class="flex items-center justify-between py-4 lg:hidden">
         {{-- @if ($siteLogo || $siteTitle || $siteTagline)
         <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
     @endif --}}
+    <div class=""></div>
         <button type="button"
-            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
+            class=" inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] "
             x-on:click="activeNav = !activeNav">
             <span class="sr-only">Open main menu</span>
             <x-svgs.Bars3IconSvg />
         </button>
         
     </div>
-    <div class="lg:hidden transition-all ease-in-out duration-300" :class="activeNav ? 'translate-x-100' : 'translate-x-0'">
-        <div class="fixed inset-0 z-50 bg-base-90/20"></div>
+    <div class="lg:hidden transition-all overflow-y-auto ease-in-out duration-300" :class="activeNav ? 'translate-x-100' : 'translate-x-0'">
+        
         <div
-            class="fixed inset-y-0 right-0 z-[9999] w-full overflow-y-auto bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm  sm:ring-1 sm:ring-gray-900/10" >
+            class="fixed inset-y-0 right-0 z-[9999] w-full  bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm  sm:ring-1 sm:ring-gray-900/10" >
             <div class="flex items-center justify-end">
     
                 <button type="button" class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]" x-on:click="activeNav = !activeNav">
                     <span class="sr-only">Close menu</span>
-                    <x-svgs.CrossSvg aria-hidden="true" />
+                    <x-svgs.CrossSvg aria-hidden="true" /> 
                 </button>
             </div>
             <div class="mt-6 flow-root">
