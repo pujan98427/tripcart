@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { deleteGalleryImages, getGalleryImages, updateImageInfo } from "../services/gallery";
+import { deleteGalleryImages, getGalleryImages, updateImageInfo, uploadGalleryImage } from "../services/gallery";
 import type { Image } from '../services/gallery/types';
 import useImageModal from "@/composables/useImageModal";
 
@@ -14,11 +14,8 @@ export const useGalleryStore = defineStore("gallery", {
         },
     },
     actions: {
-        async dispatchUploadGalleryImages(filter = '') {
-            const response = await getGalleryImages(filter);
-            if (response) {
-                this.galleryImages = response.data.data;
-            }
+        async dispatchUploadGalleryImages(formData) {
+            return await uploadGalleryImage(formData);
         },
 
         async dispatchGetGalleryImages(filter:string|null = '') {
