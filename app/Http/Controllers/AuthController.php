@@ -72,31 +72,6 @@ class AuthController extends Controller
         }
     }
 
-    //REMOVE THIS FUNCTION
-    public function uploadAvatar(Request $request): JsonResponse
-    {
-        $request->validate([
-            'avatar' => 'required'
-        ]);
-
-        try{
-            $authUser = auth()->user();
-
-            $path = $request->file('avatar')->store('avatar', 'public');
-
-            if (!blank($authUser->avatar)) {
-                Storage::delete($authUser->avatar);
-            }
-
-            $authUser->avatar = $path;
-            $authUser->save();
-
-            return ApiResponse::success([], 'Avatar uploaded successfully.', 200);
-        }catch (ModelNotFoundException|\Exception $exception){
-            DB::rollBack();
-            return ApiResponse::error([], $exception->getMessage(), 200);
-        }
-    }
 
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
@@ -249,9 +224,13 @@ class AuthController extends Controller
 
             $query = User::query();
             $query->where('agency_id', $agency->id);
+            $query->where('user_type','<>', UserType::TRAVELADMIN->value);
             if (!blank($filter)){
-                $query->where('first_name', 'LIKE', '%'.$filter.'%');
-                $query->orWhere('last_name', 'LIKE', '%'.$filter.'%');
+                $query->where(function($q) use ($filter) {
+                    $q->orWhere('first_name', 'LIKE', '%'.$filter.'%');
+                    $q->orWhere('last_name', 'LIKE', '%'.$filter.'%');
+                });
+
             }
             $result = $query->paginate($perPage)->withQueryString();
 

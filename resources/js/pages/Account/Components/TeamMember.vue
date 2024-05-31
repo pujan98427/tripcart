@@ -44,7 +44,7 @@ const checkAllUsers = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedUsers.value = store.users.map((user) => user.id);
+        checkedUsers.value = store.users.data.map((user) => user.id);
     } else {
         checkedUsers.value = [];
     }
@@ -112,7 +112,7 @@ watch(
             <TableLoader />
         </div>
         <template v-else>
-            <EmptyCase v-if="store.users.length < 1 && !loading" title="Data not available"/>
+            <EmptyCase v-if="store.users.data.length < 1 && !loading" title="You don't have any users yet"/>
             <div v-else class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
@@ -140,13 +140,18 @@ watch(
                     </tr>
                     </thead>
                     <tbody class="w-full">
+                    <div class="mt-8" v-if="loading">
+                        <TableLoader />
+                    </div>
                     <template v-for="(items, index) in store.users.data" :key="index">
                         <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                             <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                     <span class="inline-flex items-center">
-                                        <input :id="items.id.toString()" v-model="checkedUsers" :value="items.id.toString()" class="hidden simple-checkbox" type="checkbox" />
-                                        <label :for="items.id.toString()" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                        <input :id="items.id.toString()" v-model="checkedUsers" :value="items.id.toString()" class="hidden simple-checkbox"
+                                               v-if="items.user_type !== 'travel_admin'"
+                                               type="checkbox"/>
+                                        <label v-if="items.user_type !== 'travel_admin'" :for="items.id.toString()" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                     </span>
                                 </span>
                                 <span class="inline-block overflow-hidden pl-8">
@@ -167,7 +172,7 @@ watch(
                             </td>
 
                             <td class="px-6 py-4 text-center whitespace-nowrap">
-                        <span class="space-x-4">
+                        <span class="space-x-4" v-if="items.user_type !== 'travel_admin'">
                             <router-link :to="{name: 'team-management-edit', params:{id: items.id}}" class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
                                 <EditSvg />
                                 <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
@@ -188,24 +193,27 @@ watch(
                         </tr>
                     </template>
                     </tbody>
-                    <DeleteModal
-                        v-if="showDeleteModal"
-                        @confirm-delete="confirmDelete"
-                        @cancel-delete="showDeleteModal = false; deleteId = null;"
-                    />
 
-                    <MultiDelete
-                        v-if="checkedUsers.length > 0"
-                        :image-ids="checkedUsers"
-                        @delete-clicked="toggleDeleteModal"
-                        @delete-cancelled="cancelDeleteSelected"
-                    ></MultiDelete>
                 </table>
+                <div class="mt-8">
+                    <laravel-pagination :data="store.users" @change-page="getUsers"/>
+                </div>
             </div>
-            <div class="mt-8">
-                <laravel-pagination :data="store.users" @change-page="getUsers"/>
-            </div>
+
         </template>
+
+        <DeleteModal
+            v-if="showDeleteModal"
+            @confirm-delete="confirmDelete"
+            @cancel-delete="showDeleteModal = false; deleteId = null;"
+        />
+
+        <MultiDelete
+            v-if="checkedUsers.length > 0"
+            :image-ids="checkedUsers"
+            @delete-clicked="toggleDeleteModal"
+            @delete-cancelled="cancelDeleteSelected"
+        ></MultiDelete>
     </div>
 </template>
 
