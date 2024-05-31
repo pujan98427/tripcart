@@ -77,7 +77,7 @@ export async function copyPost(formData)
 
 export async function deletePostImage(formData)
 {
-    return await Api().get("/delete-post-image", formData);
+    return await Api().post("/delete-post-image", formData);
 }
 
 export async function deleteMultiplePost(formData)

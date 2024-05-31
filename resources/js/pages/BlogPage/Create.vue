@@ -178,6 +178,13 @@ watch(
     }, 600)
 );
 
+// watch(
+//     () => formData.value.parent_id,
+//     debounce((parentId) => {
+//             parentSlug.value = pages.value.find((page) => page.id == parentId).slug;
+//     }, 600)
+// );
+
 watch(
     () => formData.value.slug,
     debounce((newTitle) => {
@@ -245,6 +252,7 @@ const updatePage = (): void => {
     Api()
         .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            fetchBlogPage(slug.value);
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
