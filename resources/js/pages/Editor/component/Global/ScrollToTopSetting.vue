@@ -77,7 +77,7 @@ async function saveSetting(){
         const response = await storeGlobalSettings({scroll_to_top_settings:scrollToTopSettings.value});
         toast.success("Saved successfully");
     }catch(error){
-        toast.error("Error while saving button setting");
+        toast.error("Error while saving scroll to top setting");
     }
 }
 
@@ -123,7 +123,7 @@ const defaultColors = [
         <div class="">
             <div class=""  v-for="(setting, index) in scrollToTopSettings">
 <!--                    Slider settings  -->
-                
+
                     <div
                         v-if="setting.type === 'slider'"
                         class="px-6 mt-6"
@@ -168,7 +168,7 @@ const defaultColors = [
                         </div>
                     </div>
 
-               
+
 
 <!--                Color picker settings -->
 
@@ -204,9 +204,9 @@ const defaultColors = [
                             Close
                         </button>
                     </div>
-                    
+
                 </div>
-                
+
 <!--                Toggle settings -->
 
                 <div v-if="setting.type === 'toggle'" class="px-6 py-6 border-b border-base-30">
