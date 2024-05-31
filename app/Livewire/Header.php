@@ -71,7 +71,7 @@ class Header extends Component
             $this->showSiteTitle = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->siteFavicon = $layout_settings && $layout_settings[5]->options && $layout_settings[5]->options->image && $layout_settings[5]->options->image->value?$layout_settings[5]->options->image->value->path:'/images/travelLogo.svg';
-            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id?$layout_settings[6]->menu_id->slug:null;
+            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id && $layout_settings[6]->menu_id->slug?$layout_settings[6]->menu_id->slug:null;
             $this->stickyMenu = $layout_settings && $layout_settings[7]->value?$layout_settings[7]->value:false;
             $this->contact_email = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[0]->value?$layout_settings[8]->fields[0]->value:null;
             $this->contact_phone = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[1]->value?$layout_settings[8]->fields[1]->value:null;
