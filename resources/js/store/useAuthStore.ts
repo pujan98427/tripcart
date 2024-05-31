@@ -89,14 +89,10 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 let isAgencyConfigured = response?.data?.data?.agency_configured??false;
                 localStorage.setItem('isAgencyConfigured',isAgencyConfigured.toString());
             }else{
-                localStorage.setItem('isAuthenticated','false');
-                localStorage.setItem('isVerified','false');
-                localStorage.setItem('isAgencyConfigured','false');
+                clearAuthLocalStates();
             }
         }catch (error){
-            localStorage.removeItem('isAuthenticated');
-            localStorage.removeItem('isVerified');
-            localStorage.removeItem('isAgencyConfigured');
+            clearAuthLocalStates();
             console.log(error);
         }
     }
@@ -111,6 +107,10 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             currency: "",
             agency_domain: "",
         };
+        clearAuthLocalStates();
+    }
+
+    function clearAuthLocalStates(){
         localStorage.removeItem('isAuthenticated');
         localStorage.removeItem('isVerified');
         localStorage.removeItem('isAgencyConfigured');

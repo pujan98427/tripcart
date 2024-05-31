@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
-
+import { decipher } from "@/helpers/decipherhelper.js";
 import routes from "./routes";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -30,6 +30,10 @@ router.beforeEach(async (to, from, next) => {
                 if (!authStore.isAgencyConfigured && to.name.trim()!='agency-details') {
                     next({
                         name: "agency-details"
+                    });
+                }else if(authStore.isAgencyConfigured && to.name.trim()=='agency-details'){
+                    next({
+                        name: "dashboard"
                     });
                 }
                 next();
