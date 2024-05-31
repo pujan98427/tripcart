@@ -76,7 +76,7 @@
     </div>
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
-            <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{ $button_link?'':'py-3' }}">
+            <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{ $button_url?'':'py-3' }}">
                 
                 <div
                     class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
