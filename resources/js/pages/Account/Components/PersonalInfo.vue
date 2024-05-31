@@ -208,7 +208,7 @@ onMounted(() => {
                 <div class="flex-1">
                     <Input v-model="profile.email" type="email" placeholder="Enter email address" :disabled="profile.email_verified"/>
                     <ValidationError v-if="validationErrors.email" :errors="validationErrors.email" />
-                    <small v-if="profile.email_verified" class="flex text-green-700 mt-1"><span><checked-svg class="mr-2 h-5"/></span>Email verified</small>
+<!--                    <small v-if="profile.email_verified" class="flex text-green-700 mt-1"><span><checked-svg class="mr-2 h-5"/></span>Email verified</small>-->
                 </div>
             </div>
             <!-- form field -->

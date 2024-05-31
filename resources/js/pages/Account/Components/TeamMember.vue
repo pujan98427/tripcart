@@ -38,13 +38,6 @@ async function init(){
     loading.value = true;
     const response = await store.dispatchGetAgencyUsers(meta.value);
     loading.value = false;
-    if (paginationParams.value.page != 1 && response.data.data.length < 1 && filter.value.length > 0) {
-        loading.value = true;
-        paginationParams.value.page = 1;
-    } else {
-        paginationParams.value.page = response.data.data.meta.current_page;
-        loading.value = false;
-    }
 }
 
 const checkAllUsers = () => {
@@ -61,11 +54,6 @@ const isAllChecked = computed(() => {
     return checkedUsers.value.length === store.users?.length;
 });
 
-const paginationParams = ref({
-    perPage: 3,
-    page: 1,
-});
-
 const confirmDelete = async() => {
     let formData;
     if (checkedUsers.value.length > 0) {
@@ -77,7 +65,7 @@ const confirmDelete = async() => {
     if (response){
         showDeleteModal.value = false;
         toast.success(response.data.message);
-        await store.dispatchGetAgencyUsers(filter.value, 10);
+        await init()
     }
 };
 
@@ -99,7 +87,7 @@ onMounted(async () => {
 });
 
 watch(
-    filter,
+    meta,
     () => {debounceFn();},
     { deep: true, },
 );
@@ -113,7 +101,7 @@ watch(
             </h2>
 
             <div class="flex justify-center items-center gap-3">
-                <SearchField v-model="filter" class="max-w-[320px]"/>
+                <SearchField v-model="meta.filter" class="max-w-[320px]"/>
                 <router-link :to="{name: 'team-management-create',}" class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm">
                     <span class="inline-flex"><AddSvg /></span>Add User
                 </router-link>
