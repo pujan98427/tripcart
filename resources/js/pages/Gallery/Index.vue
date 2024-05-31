@@ -253,26 +253,27 @@ watch(
                             <SearchField class="lg:!w-[320px]" v-model="gallery_search" />
                         </div>
                         <div class="flex items-center gap-3">
-                            <ButtonOutline
+                            <Button
+                            :outline="true"
                                 v-if="mediaLayout.grid"
                                 class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
                                 :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
                                 @click="handleMediaBulk">
                                 Bulk Select
-                            </ButtonOutline>
+                            </Button>
                             <Button :outline="true"
                                 class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
                                 @click="handleListLayout">
                                 <ListSvg />
                             </Button>
-                            <ButtonOutline
+                            <Button
                             :outline="true"
                                 class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
                                 @click="handleGridLayout">
                                 <GridSvg />
-                            </ButtonOutline>
+                            </Button>
                         </div>
                     </div>
                     <div class="mt-8" v-if="loading">
