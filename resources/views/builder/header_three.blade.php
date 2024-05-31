@@ -70,7 +70,7 @@
 @endpush
 
 <header class='site-header' >
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 @if ($contact_email || $contact_phone)
@@ -88,7 +88,7 @@
         <div class="container-1320 mx-auto">
             <div
                   
-                class="flex items-center justify-between py-5"
+                class="hidden lg:flex items-center justify-between py-5"
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />

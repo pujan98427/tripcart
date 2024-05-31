@@ -25,7 +25,7 @@
                     <div class="space-y-2 py-6">
                         <ul class="mobile-menu">
                             @foreach ($mobileNavigations as $navigation)
-                                <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}"
+                                <li class="relative group text-[rgb(var(--header-nav-text-color))] {{ count($navigation['links']) ? 'has-children' : '' }}"
                                     @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
                                     @if (count($navigation['links']) < 1)
                                         <a href="{{ $navigation['link'] }}"
@@ -75,13 +75,24 @@
                     </div>
                 </div>
             </div>
-            @if ($contactEmail || $contactPhone)
-                <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" />
-            @endif
-            @if ($buttonLabel)
-                <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl" />
-            @endif
-            <livewire:header.social-icon :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls"/>
+            <div class="mt-10 space-y-8">
+
+                <div class="">
+                    @if ($contactEmail || $contactPhone)
+                        <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" />
+                    @endif
+    
+                </div>
+                <div class="">
+                @if ($buttonLabel)
+                    <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl" :mobile_button='true'/>
+                @endif
+                </div>
+                <div class="">
+    
+                    <livewire:header.social-icon :mobile_button='true' :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls"/>
+                </div>
+            </div>
         </div>
     </div>
 </div>
