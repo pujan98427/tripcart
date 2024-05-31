@@ -13,6 +13,8 @@ import { computed } from "vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
+import LaravelPagination from "@/components/LaravelPagination.vue";
+import { ListRequestPayload } from "@/services/account/types.ts";
 
 const store = useAccountStore();
 const toast = createToaster();
@@ -22,11 +24,27 @@ const loading = ref(false);
 const filter = ref("");
 const checkedUsers = ref([]);
 const isAllSelected = ref(false);
+const meta = ref<ListRequestPayload>(<ListRequestPayload>{
+    page: 1,
+    filter: "",
+    perPage: 10
+});
 
+async function getUsers(page = 1){
+    meta.value.page = page;
+    await init();
+}
 async function init(){
     loading.value = true;
-    await store.dispatchGetAgencyUsers(filter.value, 10);
+    const response = await store.dispatchGetAgencyUsers(meta.value);
     loading.value = false;
+    if (paginationParams.value.page != 1 && response.data.data.length < 1 && filter.value.length > 0) {
+        loading.value = true;
+        paginationParams.value.page = 1;
+    } else {
+        paginationParams.value.page = response.data.data.meta.current_page;
+        loading.value = false;
+    }
 }
 
 const checkAllUsers = () => {
@@ -43,6 +61,11 @@ const isAllChecked = computed(() => {
     return checkedUsers.value.length === store.users?.length;
 });
 
+const paginationParams = ref({
+    perPage: 3,
+    page: 1,
+});
+
 const confirmDelete = async() => {
     let formData;
     if (checkedUsers.value.length > 0) {
@@ -50,7 +73,7 @@ const confirmDelete = async() => {
     } else {
         formData = { userId: deleteId.value };
     }
-    const response = await store.dispatchDeleteAgencyUser(formData)
+    const response = await store.dispatchDeleteAgencyUser(formData);
     if (response){
         showDeleteModal.value = false;
         toast.success(response.data.message);
@@ -71,8 +94,8 @@ const debounceFn = useDebounceFn(() => {
     init();
 }, 500);
 
-onMounted( () => {
-    init();
+onMounted(async () => {
+    await init();
 });
 
 watch(
@@ -109,12 +132,12 @@ watch(
                         <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
                     <span class="inline-flex items-center">
                          <input
+                             id="checkAllUsers"
+                             v-model="isAllSelected"
                              class="hidden select-all-checkbox"
                              type="checkbox"
-                             id="checkAllUsers"
                              :checked="isAllChecked"
                              @click="checkAllUsers"
-                             v-model="isAllSelected"
                          />
                         <label for="checkAllUsers" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                     </span>
@@ -129,7 +152,7 @@ watch(
                     </tr>
                     </thead>
                     <tbody class="w-full">
-                    <template v-for="(items, index) in store.users" :key="index">
+                    <template v-for="(items, index) in store.users.data" :key="index">
                         <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
                             <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
@@ -165,7 +188,7 @@ watch(
                                 </span>
                             </router-link>
 
-                            <span @click="toggleDeleteModal(items.id)" class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer">
+                            <span class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer" @click="toggleDeleteModal(items.id)">
                                 <DeleteSvg />
                                 <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                     <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
@@ -179,20 +202,20 @@ watch(
                     </tbody>
                     <DeleteModal
                         v-if="showDeleteModal"
-                        @confirmDelete="confirmDelete"
-                        @cancelDelete="showDeleteModal = false; deleteId = null;"
+                        @confirm-delete="confirmDelete"
+                        @cancel-delete="showDeleteModal = false; deleteId = null;"
                     />
 
                     <MultiDelete
                         v-if="checkedUsers.length > 0"
-                        :imageIds="checkedUsers"
-                        @deleteClicked="toggleDeleteModal"
-                        @deleteCancelled="cancelDeleteSelected"
+                        :image-ids="checkedUsers"
+                        @delete-clicked="toggleDeleteModal"
+                        @delete-cancelled="cancelDeleteSelected"
                     ></MultiDelete>
                 </table>
             </div>
             <div class="mt-8">
-                <Pagination :meta="''" :class="'pb-0'" :links="''"></Pagination>
+                <laravel-pagination :data="store.users" @change-page="getUsers"/>
             </div>
         </template>
     </div>

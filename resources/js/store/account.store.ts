@@ -12,7 +12,7 @@ import {
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
-import { Agency, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
+import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
 import { createToaster } from "@/toast";
 const toast = createToaster();
 export const useAccountStore = defineStore("account", {
@@ -62,9 +62,10 @@ export const useAccountStore = defineStore("account", {
             return await deleteAgencyProfile(formData);
         },
 
-        async dispatchGetAgencyUsers(filter:string, perPage:number) {
-             const response = await getAgencyUsers(filter, perPage);
-             this.users = response.data.data.data;
+        async dispatchGetAgencyUsers(payload: ListRequestPayload) {
+             const response = await getAgencyUsers(payload);
+             this.users = response.data.data;
+             return response;
         },
 
         async dispatchAddAgencyUsers(formData) {

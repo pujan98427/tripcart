@@ -1,4 +1,5 @@
 import Api from "../Api";
+import { ListRequestPayload } from "./types";
 
 
 export async function fetchUserData()
@@ -35,11 +36,10 @@ export async function deleteAgencyProfile(formData)
     return await Api().post("/auth/delete-agency-account", formData);
 }
 
-export async function getAgencyUsers(filter, perPage)
+export async function getAgencyUsers(payload: ListRequestPayload)
 {
-    return await Api().get("/auth/list-users?filter="+filter+"&perPage="+perPage);
+    return await Api().get("/auth/list-users?page="+payload.page+"&filter="+payload.filter+"&perPage="+payload.perPage);
 }
-
 export async function addAgencyUsers(formData)
 {
     return await Api().post("/auth/add-user", formData);

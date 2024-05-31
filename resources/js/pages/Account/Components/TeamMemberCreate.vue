@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, PropType, ref } from "vue";
+import { onBeforeMount, onMounted, PropType, ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import UserCheckSvg from "@/svgs/UserCheckSvg.vue";
@@ -17,13 +17,6 @@ const toast = createToaster();
 const store = useAccountStore();
 const route = useRoute();
 const router = useRouter();
-
-defineProps({
-    user: {
-        type: Object as PropType<Profile>,
-        required: false
-    },
-})
 
 const adminAccess = ref(false);
 const userAccess = ref<UserAccess>(<UserAccess>{});
@@ -62,7 +55,7 @@ function setAdminAccess(value: boolean){
     }
 }
 
-onMounted(async () => {
+onBeforeMount(async () => {
     if(route.params.id){
         userResponse.value = await store.getUserById(route.params.id);
         userData.value = userResponse.value.user;
