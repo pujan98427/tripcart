@@ -374,7 +374,7 @@ const dropImagesGallery = ($event)=>{
                                         <div class="mt-2">
                                             <div
                                                 v-if="map.selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
                                             >
                                                 <img
                                                     :src="map.selectedImage.path"
