@@ -49,10 +49,27 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+        .site-header {
+            --siteTitleFontSize:{{ $siteTitleFont }};
+            --siteTaglineFontSize:{{$siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+            --siteTitleColor:{{ $siteTitleColor }};
+            --siteTaglineColor:{{ $siteTaglineColor }};
+            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+            --headerIconTextColor: {{ $topTextColor}};
+            --headerIconColor: {{ $topIconColor}};
+            --headerIconTextColor: {{ $topTextColor}};
+            --socialIconColor: {{ $topSocialColor}};
+            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+            --header-nav-text-color:{{ $navigationMenuColor }};
+            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+            --headerButtonTextColor:{{ $buttonTextColor }};
+        }
     </style>
 @endpush
 
-<header class="relative">
+<header class="relative site-header">
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div
@@ -76,7 +93,7 @@
     </div>
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
-            <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{ $button_link?'':'py-3' }}">
+            <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{ $button_url ? '':'py-3' }}">
                 <div class="flex lg:hidden">
                     <button
                         class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
@@ -137,28 +154,9 @@
                             @endforeach
                         </ul>
                     </div>
-                    <a
-                        class="inline-block group text-white font-medium transition-all bg-gradient-custom py-3.5 px-6"
-                        href=""
-                    >
-                        Departure Calendar
-                        <span
-                            class="inline-block transition-all ease-in-out ml-2.5 group-hover:ml-3"
-                        >
-                            <svg
-                                width="16"
-                                height="9"
-                                viewBox="0 0 16 9"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M12.01 3.5H0V5.5H12.01V8.5L16 4.5L12.01 0.5V3.5Z"
-                                    fill="white"
-                                />
-                            </svg>
-                        </span>
-                    </a>
+                    @if ($button_label)
+                        <livewire:header.button  :button_label="$button_label" :button_url="$button_url" />
+                    @endif
                 </div>
             </div>
             @if ($isOpen)

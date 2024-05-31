@@ -49,12 +49,31 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+
+        .site-header {
+            --siteTitleFontSize:{{ $siteTitleFont }};
+            --siteTaglineFontSize:{{$siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+            --siteTitleColor:{{ $siteTitleColor }};
+            --siteTaglineColor:{{ $siteTaglineColor }};
+            --navigationMenuColor:{{ $navigationMenuColor }};
+            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+            --headerIconTextColor: {{ $topTextColor}};
+            --headerIconColor: {{ $topIconColor}};
+            --headerIconTextColor: {{ $topTextColor}};
+            --socialIconColor: {{ $topSocialColor}};
+            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+            --header-nav-text-color:{{ $navigationMenuColor }};
+            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+            --headerButtonTextColor:{{ $buttonTextColor }};
+        }
     </style>
 @endpush
 @section('meta')
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
 @endsection
-<header class="relative" >
+<header class="relative site-header" >
 
     {{-- {{ $render_page }} --}}
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block {{ $button_url?'':'py-3' }}">

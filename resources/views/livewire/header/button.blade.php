@@ -1,6 +1,6 @@
 @if ($button_url)
     <a
-        class="header_button inline-block group  text-[rgb(var(--headerButtonTextColor))] font-medium transition-all  py-[11px] px-6 {{ $radius?'rounded-lg':'' }}"
+        class="header_button inline-block group bg-[rgb(var(--headerButtonBackgroundColor))] text-[rgb(var(--white-color))] font-medium transition-all   px-6 hover:text-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--headerButtonBackgroundColor))] hover:shadow-lg {{ $radius?'rounded-lg py-[11px]':'py-3.5' }}"
         href="{{ $button_url }}"
         >
         {{ $button_label??'Departure Calendar'}}

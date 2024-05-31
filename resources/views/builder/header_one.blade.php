@@ -49,24 +49,41 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
+        .site-header {
+            --siteTitleFontSize:{{ $siteTitleFont }};
+            --siteTaglineFontSize:{{$siteTaglineFont}};
+            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+            --siteTitleColor:{{ $siteTitleColor }};
+            --siteTaglineColor:{{ $siteTaglineColor }};
+            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+            --headerIconTextColor: {{ $topTextColor}};
+            --headerIconColor: {{ $topIconColor}};
+            --headerIconTextColor: {{ $topTextColor}};
+            --socialIconColor: {{ $topSocialColor}};
+            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+            --header-nav-text-color:{{ $navigationMenuColor }};
+            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+            --headerButtonTextColor:{{ $buttonTextColor }};
+        }
     </style>
 @endpush
 
-<header class="relative">
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
+<header class="relative site-header">
+    <div class="hidden lg:block bg-[rgb(var(--topHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-6">
                 @if ($contact_email || $contact_phone)
                     <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                 @endif
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :centered="true" :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
                 @endif
               
                 <div class="flex items-center gap-8">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                     @if ($button_label)
-                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                        <livewire:header.button :radius="true" :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>
             </div>
@@ -76,9 +93,12 @@
         <div class="container-1320 mx-auto">
             <nav
                 aria-label="Global"
-                class="flex items-center justify-center "
+               class="lg:flex lg:items-center lg:justify-center  "
             >
-                <div class="flex lg:hidden">
+                <div class="flex items-center justify-between lg:hidden">
+                    @if ($siteLogo || $siteTitle || $siteTagline)
+                    <livewire:site-branding :centered="true" :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                @endif
                     <button
                         class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-base-100"
                         type="button"
