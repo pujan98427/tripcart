@@ -64,7 +64,6 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::prefix('auth')->group(function () {
     Route::post('password-change', [AuthController::class, 'changePassword']);
     Route::post('check-username', [AuthController::class, 'checkUsername']);
-    Route::post('upload-avatar', [AuthController::class, 'uploadAvatar']);
     Route::post('update-profile', [AuthController::class, 'updateProfile']);
     Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
     Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
