@@ -50,7 +50,7 @@ const logoutUser = () => {
     <div class="relative">
         <button
             href="javascript:void(0);"
-            class="block w-10 h-10 rounded-full  cursor-pointer"
+            class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
             @click="showDropdown"
