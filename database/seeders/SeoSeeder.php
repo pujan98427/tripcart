@@ -12,13 +12,16 @@ class SeoSeeder extends Seeder
      */
     public function run(): void
     {
-        if ($seo = Seo::first()) {
+        $seos = Seo::all();
+        foreach ($seos as $seo) {
             $seo->update([
+                "trip"          => "tours",
+                "destination"   => "destinations",
+                "activity"      => "activities",
                 "post_category" => "category",
                 "post"          => "blog",
                 "blog_page"     => "page",
             ]);
         }
-
     }
 }
