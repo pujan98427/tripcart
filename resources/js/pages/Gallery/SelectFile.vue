@@ -146,7 +146,7 @@ function selectThisImage(image) {
     imageModal.value = false;
     galleryFormData.value = <Image>{};
 
-    emit("fileSelected", this.selectedImage);
+    emit("fileSelected", selectedImage.value);
 }
 const toggleAttachmentDetail = (image) => {
     galleryFormData.value.id = image.id;
