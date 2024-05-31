@@ -7,10 +7,11 @@ use Livewire\Component;
 class Navigation extends Component
 {
     public $navigations=[];
-    public $isDesktopOpen=false;
+    public $layout;
 
-    public function mount($navigations){
+    public function mount($navigations, $layout){
         $this->navigations = $navigations;
+        $this->layout = $layout;
     }
 
     public function render()

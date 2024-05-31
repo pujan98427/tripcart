@@ -97,13 +97,26 @@
                 <div
                     class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
                 >
-                    <livewire:header.navigation :navigations="$navigations" />
+                    <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
                     @if ($button_label)
                         <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>
             </div>
-            <livewire:header.mobile-navigation :mobileNavigations="$navigations"  />
+            <livewire:header.mobile-navigation
+                :mobileNavigations="$navigations"
+                :site_logo="$siteLogo"
+                :site_title="$siteTitle"
+                :site_tagline="$siteTagline"
+                :show_site_title="$showSiteTitle"
+                :show_site_tagline="$showSiteTagline"
+                :contact_email="$contact_email"
+                :contact_phone="$contact_phone"
+                :button_label="$button_label"
+                :button_url="$button_url"
+                :social_icons="$social_icons"
+                :social_icon_urls="$social_icon_urls"
+            />
         </div>
     </div>
 </header>
