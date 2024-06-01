@@ -34,23 +34,23 @@ class Header extends Component
 
     // Color setting variables
 
-    public $bodyColor = '';
-    public $headingColor = '';
-    public $brandColor = '';
+    public $bodyColor = '0, 0, 0';
+    public $headingColor = '0, 0, 0';
+    public $brandColor = '42, 133, 255';
 
     // Button setting varibales
     
-    public $btnFontSize = '';
-    public $btnBorderRadiusTop = '';
-    public $btnBorderRadiusRight = '';
-    public $btnBorderRadiusBottom = '';
-    public $btnBorderRadiusLeft = '';
-    public $btnFontColor = '';
-    public $btnBgColor = '';
-    public $btnBorderColor = '';
-    public $btnHoverFontColor = '';
-    public $btnHoverBgColor = '';
-    public $btnHoverBorderColor = '';
+    public $btnFontSize = '16px';
+    public $btnBorderRadiusTop = '8px';
+    public $btnBorderRadiusRight = '8px';
+    public $btnBorderRadiusBottom = '8px';
+    public $btnBorderRadiusLeft = '8px';
+    public $btnFontColor = '255, 255, 255';
+    public $btnBgColor = '42, 133, 255';
+    public $btnBorderColor = '42, 133, 255';
+    public $btnHoverFontColor = '42, 133, 255';
+    public $btnHoverBgColor = '255, 255, 255';
+    public $btnHoverBorderColor = '42, 133, 255';
     
     // Typography setting variables
     
@@ -87,9 +87,9 @@ class Header extends Component
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
         $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
 
-        $typographySetting = json_decode($globalSetting->typography_setting);
-        $buttonSetting = json_decode($globalSetting->button_setting);
-        $colorSetting = json_decode($globalSetting->color_setting);
+        $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
+        $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
+        $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
         $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
@@ -131,29 +131,29 @@ class Header extends Component
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
         }
         if ($globalSetting) {
-            $this->bodyTextSize = $globalSetting && $typographySetting ? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : "1rem";
-            $this->bodyFontFamily = $globalSetting && $typographySetting ? $typographySetting->base_font->font_family->value : "Inter, sans-serif";
-            $this->headingFontFamily = $globalSetting && $typographySetting ? $typographySetting->heading_font->font_family->value : "Inter, sans-serif";
-            $this->h1Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : "4.5rem";
-            $this->h2Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : "2.5rem";
-            $this->h3Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : "2rem";
-            $this->h4Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h4->font_size->value . $typographySetting->heading_font->font->unit : "1.5rem";
-            $this->h5Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h5->font_size->value . $typographySetting->heading_font->font->unit : "1.375rem";
-            $this->h6Size = $globalSetting && $typographySetting ? $typographySetting->heading_font->heading_type->h6->font_size->value . $typographySetting->heading_font->font->unit : "1.25rem";
-            $this->btnFontSize = $globalSetting && $buttonSetting ? $buttonSetting->font_size->value . $buttonSetting->font_size->unit : "16px";
-            $this->btnBorderRadiusTop = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->top . $buttonSetting->button_type_settings->normal->border_radius->unit : "";
-            $this->btnBorderRadiusRight = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->right . $buttonSetting->button_type_settings->normal->border_radius->unit : "";
-            $this->btnBorderRadiusBottom = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->bottom . $buttonSetting->button_type_settings->normal->border_radius->unit : "";
-            $this->btnBorderRadiusLeft = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->left . $buttonSetting->button_type_settings->normal->border_radius->unit : "";
-            $this->btnFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->text_color->color) : $this->hexToRgb('#2A85FF');
-            $this->btnBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->bg_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : $this->hexToRgb('#2A85FF'));
-            $this->btnBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->border_color->color) : $this->hexToRgb('#2A85FF');
-            $this->btnHoverFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->text_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : $this->hexToRgb('#2A85FF'));
-            $this->btnHoverBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->bg_color->color) : $this->hexToRgb('#2A85FF');
-            $this->btnHoverBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->border_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : $this->hexToRgb('#2A85FF'));
-            $this->brandColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : $this->hexToRgb("#2A85FF");
-            $this->bodyColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->body_text->color) : $this->hexToRgb("#000");
-            $this->headingColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->heading->color) : $this->hexToRgb("#000");
+            $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '1rem';
+            $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif';
+            $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif';
+            $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '4.5rem';
+            $this->h2Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h2 ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : '2.5rem';
+            $this->h3Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h3 ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : '2rem';
+            $this->h4Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h4 ? $typographySetting->heading_font->heading_type->h4->font_size->value . $typographySetting->heading_font->font->unit : '1.5rem';
+            $this->h5Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h5 ? $typographySetting->heading_font->heading_type->h5->font_size->value . $typographySetting->heading_font->font->unit : '1.375rem';
+            $this->h6Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h6 ? $typographySetting->heading_font->heading_type->h6->font_size->value . $typographySetting->heading_font->font->unit : '1.25rem';
+            $this->btnFontSize = $globalSetting && $buttonSetting && $buttonSetting->font_size ? $buttonSetting->font_size->value . $buttonSetting->font_size->unit : '16px';
+            $this->btnBorderRadiusTop = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->top . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusRight = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->right . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusBottom = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->bottom . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusLeft = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->left . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->text_color->color) : '255, 255, 255';
+            $this->btnBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->bg_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->btnBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->border_color->color) : '42, 133, 255';
+            $this->btnHoverFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->text_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->btnHoverBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->bg_color->color) : '255, 255, 255';
+            $this->btnHoverBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->border_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->brandColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255';
+            $this->bodyColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->body_text->color) : '0, 0, 0';
+            $this->headingColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->heading->color) : '0, 0, 0';
         }
         //convert background color from hex to rgb
         $this->navigations = $navigations;

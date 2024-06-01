@@ -169,7 +169,7 @@
                             @endif
                         </span>
                         <a
-                            class="inline-block group rounded-lg text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all px-6 py-3.5"
+                            class="inline-block group rounded-lg border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all px-6 py-3.5"
                             href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}"
                             >View Details</a
                         >

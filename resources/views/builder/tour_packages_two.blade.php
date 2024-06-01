@@ -169,7 +169,7 @@
                         </div>
                         <div class="border-t border-base-20 my-6"></div>
                         <div class="">
-                            <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}" class="inline-block group rounded-lg  block w-full text-center text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all py-3.5 px-6">
+                            <a href="{{ ' /' . $seoTripSlug . '/' . $trip->slug }}" class="inline-block group rounded-lg  block w-full border-2 text-center text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all py-3.5 px-6">
                                 View Details
                             </a>
                         </div>
