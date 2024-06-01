@@ -51,13 +51,13 @@ button {
     font-size: clamp(0.75rem,45.07vw, var(--button-font-size,var(--text-base,1rem)));
     border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
     color: rgb(var(--button-font-color, (var(--white-color))));
-    background-color: rgb(var(--button-bg-color, (var(--primary-color-70))));
-    border-color: rgb(var(--button-border-color, (var(--primary-color-70))));
+    background-color: rgb(var(--button-bg-color));
+    border-color: rgb(var(--button-border-color));
     @apply font-semibold;
 }
 
 button:hover{
-    color: rgb(var(--button-hover-font-color, (var(--primary-color-70))));
+    color: rgb(var(--button-hover-font-color));
     background-color: rgb(var(--button-hover-bg-color, (var(--white-color))));
     border-color: rgb(var(--button-hover-border-color, (var(--white-color))));
 }

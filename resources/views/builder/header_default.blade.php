@@ -14,20 +14,20 @@
             --text-base: {{$bodyTextSize}};
             --travelSaas-fontFamily: {{$bodyFontFamily}};
             --travelSaas-heading-fontFamily: {{$headingFontFamily}};
-            --button-font-size: {{$btnFontSize}},
-            --button-border-radius-top: {{$btnBorderRadiusTop}},
-            --button-border-radius-right: {{$btnBorderRadiusRight}},
-            --button-border-radius-bottom: {{$btnBorderRadiusBottom}},
-            --button-border-radius-left: {{$btnBorderRadiusLeft}},
-            --button-font-color: {{$btnFontColor}},
-            --button-bg-color: {{$btnBgColor}},
-            --button-border-color: {{$btnBorderColor}},
-            --button-hover-font-color: {{$btnHoverFontColor}},
-            --button-hover-bg-color: {{$btnHoverBgColor}},
-            --button-hover-border-color: {{$btnHoverBorderColor}},
-            --base-color-100: {{$headingColor}},
-            --base-color-70: {{$bodyColor}},
-            --primary-color-100: {{$brandColor}},
+            --button-font-size: {{$btnFontSize}};
+            --button-border-radius-top: {{$btnBorderRadiusTop}};
+            --button-border-radius-right: {{$btnBorderRadiusRight}};
+            --button-border-radius-bottom: {{$btnBorderRadiusBottom}};
+            --button-border-radius-left: {{$btnBorderRadiusLeft}};
+            --button-font-color: {{$btnFontColor}};
+            --button-bg-color: {{$btnBgColor}};
+            --button-border-color: {{$btnBorderColor}};
+            --button-hover-font-color: {{$btnHoverFontColor}};
+            --button-hover-bg-color: {{$btnHoverBgColor}};
+            --button-hover-border-color: {{$btnHoverBorderColor}};
+            --base-color-100: {{$headingColor}};
+            --base-color-70: {{$bodyColor}};
+            --primary-color-100: {{$brandColor}};
         }
         .desktop-menu ul ul {
             left: 100%;
