@@ -25,7 +25,7 @@
             --base-color-70: {{$bodyColor}};
             --primary-color-100: {{$brandColor}};
         }
-        
+
         .has-children:hover>.sub-menu {
             opacity: 1;
             visibility: visible;
@@ -113,20 +113,20 @@
                     </div>
                     <div class="flex items-center gap-8 text-lg">
                         <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100 text-sm"
+                            class="text-[rgb(var(--base-color-90))] hover:text-[rgb(var(--primary-color-100))] text-sm"
                             href=" "
                         >
                         <x-svgs.FacebookSvg />
                         </a>
                         <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100 text-sm"
+                            class="text-[rgb(var(--base-color-90))] hover:text-[rgb(var(--primary-color-100))] text-sm"
                             href=""
                         >
                         <x-svgs.TwitterSvg />
                         </a>
 
                         <a
-                            class="text-[rgb(var(--base-color-90))] hover:text-primary-100"
+                            class="text-[rgb(var(--base-color-90))] hover:text-[rgb(var(--primary-color-100))]"
                             href=""
                         >
                         <x-svgs.InstagramSvg />
