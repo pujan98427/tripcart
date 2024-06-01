@@ -6,12 +6,14 @@ h3,
 h4,
 h5,
 h6 {
+    font-family: var(--travelSaas-heading-fontFamily, "Inter", "sans-serif");
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }
 
 
 body {
+    font-size: clamp(0.75rem,45.07vw, var(--text-base,1rem));
     @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-70))];
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
@@ -46,7 +48,18 @@ textarea:not(.openInput) {
 }
 
 button {
+    font-size: clamp(0.75rem,45.07vw, var(--button-font-size,var(--text-base,1rem)));
+    border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
+    color: rgb(var(--button-font-color, (var(--white-color))));
+    background-color: rgb(var(--button-bg-color, (var(--primary-color-70))));
+    border-color: rgb(var(--button-border-color, (var(--primary-color-70))));
     @apply font-semibold;
+}
+
+button:hover{
+    color: rgb(var(--button-hover-font-color, (var(--primary-color-70))));
+    background-color: rgb(var(--button-hover-bg-color, (var(--white-color))));
+    border-color: rgb(var(--button-hover-border-color, (var(--white-color))));
 }
 
 button,
@@ -210,4 +223,47 @@ blockquote {
 
 .codex-editor .codex-editor__redactor {
     padding-bottom: 0 !important;
+}
+
+.editor-content {
+    word-break: break-word;
+
+    ul {
+        @apply list-disc pl-5 ml-3;
+    }
+
+    ol {
+        @apply list-decimal pl-5 ml-3;
+    }
+    :is(ul, ol) li {
+        @apply pt-2;
+    }
+
+    h1 {
+        font-size: clamp(1.75rem,45.07vw, var(--heading-h1-size,4.5rem));
+        @apply text-7xl;
+    }
+
+    h2 {
+        font-size: clamp(1.375rem,45.07vw, var(--heading-h2-size,2.5rem));
+    }
+
+    h3 {
+        font-size: clamp(1.375rem,45.07vw, var(--heading-h3-size,2rem));
+    }
+
+    h4 {
+        font-size: clamp(1.375rem,45.07vw, var(--heading-h4-size,1.5rem));
+    }
+
+    h5 {
+        font-size: clamp(1.25rem,0.5747rem, var(--heading-h5-size,1.375rem));
+    }
+
+    h6 {
+        font-size: clamp(1.25rem,0.5747rem, var(--heading-h6-size,1.25rem));
+    }
+    .editorjs-content {
+        @apply space-y-6;
+    }
 }

@@ -391,50 +391,6 @@ button[disabled] {
     }
 }
 
-.editor-content {
-    word-break: break-word;
-
-    ul {
-        @apply list-disc pl-5 ml-3;
-    }
-
-    ol {
-        @apply list-decimal pl-5 ml-3;
-    }
-
-    :is(ul, ol) li {
-        @apply pt-2;
-    }
-
-    h1 {
-        @apply text-7xl;
-    }
-
-    h2 {
-        @apply text-6xl;
-    }
-
-    h3 {
-        @apply text-5xl;
-    }
-
-    h4 {
-        @apply text-3xl;
-    }
-
-    h5 {
-        @apply text-2xl;
-    }
-
-    h6 {
-        @apply text-xl;
-    }
-
-    .editorjs-content {
-        @apply space-y-6;
-    }
-}
-
 .svg-full {
     >svg {
         @apply w-full h-full;
