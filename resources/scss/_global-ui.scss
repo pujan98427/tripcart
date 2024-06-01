@@ -1,3 +1,5 @@
+@import "./abstract";
+
 * {
     margin: 0;
     padding: 0;
@@ -17,6 +19,7 @@ html {
 }
 
 .openInput {
+
     &:focus,
     &:focus-visible {
         @apply outline-none;
@@ -29,6 +32,7 @@ select,
 .customFocus,
 // [contenteditable]:not(.cdx-block),
 textarea:not(.openInput) {
+
     &:focus,
     &:focus-visible {
         @apply outline outline-primary-100;
@@ -64,8 +68,10 @@ input {
 input.select-all-checkbox {
     &:checked {
         @apply accent-primary-100;
-        & + label {
+
+        &+label {
             @apply border-primary-100 bg-primary-10 relative;
+
             &:after {
                 @apply content-[''] absolute top-0.5 left-0.5 bg-primary-100 w-full h-full text-sm text-primary-100;
                 -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
@@ -75,6 +81,7 @@ input.select-all-checkbox {
             }
         }
     }
+
     // &:not(.selectedAll){
     //     &:checked {
     //         @apply accent-primary-100;
@@ -96,7 +103,7 @@ input.simple-checkbox {
     &:checked {
         @apply accent-primary-100;
 
-        & + label {
+        &+label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -114,7 +121,7 @@ input.simple-checkbox1 {
     &:checked {
         @apply accent-primary-100;
 
-        & + label {
+        &+label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -132,7 +139,7 @@ input.simple-checkbox2 {
     &:checked {
         @apply accent-primary-100;
 
-        & + label {
+        &+label {
             @apply border-primary-100 bg-primary-10 relative;
 
             &:after {
@@ -196,7 +203,7 @@ input.radioUIBlack {
 
 //check box :toggle check box
 input.toggle-checkbox {
-    & + .switch {
+    &+.switch {
         display: inline-flex;
         align-items: center;
         width: 36px;
@@ -233,7 +240,7 @@ input.toggle-checkbox {
     }
 
     &:checked {
-        & + .switch {
+        &+.switch {
             @apply bg-primary-100;
 
             &::before {
@@ -244,6 +251,7 @@ input.toggle-checkbox {
 }
 
 .hoverElement {
+
     &:hover,
     &:focus {
         .hoveringElement {
@@ -260,7 +268,7 @@ input.toggle-checkbox {
         @apply absolute translate-y-2/4 top-1/2 left-0 w-full border-b h-px z-[-1] content-[''];
     }
 
-    > span {
+    >span {
         @apply bg-white;
     }
 }
@@ -271,14 +279,13 @@ select.sass-ui {
     /* 28px */
     box-shadow: none;
     -webkit-appearance: none;
-    background: #fff
-        url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%237D89AF' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A")
-        no-repeat right 16px top 55%;
+    background: #fff url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%237D89AF' stroke-width='1.67' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A") no-repeat right 16px top 55%;
     background-size: 12px 12px;
     cursor: pointer;
     vertical-align: middle;
 
     option {
+
         &:hover,
         &:checked {
             @apply bg-primary-100 text-white;
@@ -324,25 +331,30 @@ button[disabled] {
 
 .iconList {
     ul {
-        @apply grid  gap-1;
+        @apply grid gap-1;
     }
+
     &.twelve-cols {
         ul {
             @apply grid-cols-12;
         }
     }
+
     &.six-cols {
         ul {
             @apply grid-cols-6;
         }
     }
 }
+
 .iconList ul {
     @extend .small-scroll;
+
     li {
         @apply text-base w-full text-center;
     }
 }
+
 .container-1320 {
     width: min(calc(100% - 32px), 1320px);
 }
@@ -389,6 +401,7 @@ button[disabled] {
     ol {
         @apply list-decimal pl-5 ml-3;
     }
+
     :is(ul, ol) li {
         @apply pt-2;
     }
@@ -416,13 +429,14 @@ button[disabled] {
     h6 {
         @apply text-xl;
     }
+
     .editorjs-content {
         @apply space-y-6;
     }
 }
 
 .svg-full {
-    > svg {
+    >svg {
         @apply w-full h-full;
     }
 }
@@ -476,18 +490,22 @@ option[disabled]:not([value="null"]) {
 }
 
 .color-picker--wrapper {
-    @apply p-2.5 rounded-lg bg-[#fff] shadow-2 z-10 absolute  border border-base-30;
+    @apply p-2.5 rounded-lg bg-[#fff] shadow-2 z-10 absolute border border-base-30;
+
     .hu-color-picker {
         @apply p-0 rounded-none shadow-none;
+
         &.light {
             @apply bg-[#fff];
         }
     }
+
     .colors .item .color,
     .colors .item .alpha {
         @apply rounded-full;
     }
-    > button {
+
+    >button {
         @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-base-30 bg-white cursor-pointer text-base-100 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
     }
 }

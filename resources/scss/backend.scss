@@ -1,8 +1,8 @@
-
 body {
     @apply text-base bg-white font-normal text-base-100;
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
+
 h1,
 h2,
 h3,
@@ -69,7 +69,7 @@ p {
 //dashboard aside
 .d-menu-list-item {
     &.active {
-        > a {
+        >a {
             @apply text-primary-100;
         }
 
@@ -100,10 +100,8 @@ code {
 }
 
 .drop-shadow-9 {
-    filter: drop-shadow(
-        0px 0px 10px rgba(0, 0, 0, 0.1),
-        0px 60px 50px -30px rgba(0, 0, 0, 0.2)
-    );
+    filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.1),
+            0px 60px 50px -30px rgba(0, 0, 0, 0.2));
 }
 
 #app {
@@ -119,6 +117,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .slider-horizontal {
     --slider-height: 8px;
     width: 100%;
+
     .slider-connects,
     .slider-connect,
     .slider-origin {
@@ -137,8 +136,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         box-shadow:
             0px 4px 8px -2px rgba(16, 24, 40, 0.1),
             0px 2px 4px -2px rgba(16, 24, 40, 0.06);
-        --slider-handle-border: 1.5px solid
-            var(--travelSaas-rangecolor, #2a85ff);
+        --slider-handle-border: 1.5px solid var(--travelSaas-rangecolor, #2a85ff);
 
         &:focus {
             box-shadow:
@@ -181,7 +179,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply rounded-full;
     }
 
-    > button {
+    >button {
         @apply rounded-lg w-full py-1.5 mt-4 px-8 text-center border shadow-1 text-sm border-dark bg-white cursor-pointer text-base-40 font-semibold hover:bg-primary-100 hover:border-primary-100 hover:text-white;
     }
 }
@@ -230,6 +228,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     padding: 4px 0 !important;
     box-shadow: none;
 }
+
 .vs__dropdown-toggle .vs__search::placeholder {
     @apply text-sm;
 }
@@ -242,6 +241,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow: none !important;
     font-size: inherit !important;
 }
+
 .vs__search,
 .dp__input {
     min-height: 44px;
@@ -362,6 +362,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .ql-toolbar.ql-snow {
     border-radius: 8px 8px 0 0 !important;
 }
+
 .ql-container.ql-snow {
     border-radius: 0 0 8px 8px !important;
 }

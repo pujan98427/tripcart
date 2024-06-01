@@ -1,15 +1,13 @@
-@import "./abstract";
-body{
+body {}
 
-}
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-    @apply font-semibold ;
-    color:rgb(var(--base-color-100)) ;
+    @apply font-semibold;
+    color: rgb(var(--base-color-100));
 }
 
 
@@ -24,6 +22,7 @@ body {
 }
 
 .openInput {
+
     &:focus,
     &:focus-visible {
         @apply outline-none;
@@ -36,6 +35,7 @@ select,
 .customFocus,
 // [contenteditable]:not(.cdx-block),
 textarea:not(.openInput) {
+
     &:focus,
     &:focus-visible {
         @apply outline-[rgb(var(--primary-color-100))];
@@ -71,22 +71,17 @@ input {
 
 .bg-gradient-custom {
     background: linear-gradient(rgba(0, 0, 0, 0), rgb(var(--primary-color-100))),
-        linear-gradient(
-            rgb(var(--primary-color-100)),
-            rgb(var(--primary-color-100))
-        );
+        linear-gradient(rgb(var(--primary-color-100)),
+            rgb(var(--primary-color-100)));
 }
 
 .bg-gradient-custom:hover {
-    background: linear-gradient(
-            rgba(0, 0, 0, 0.2),
-            rgb(var(--primary-color-100))
-        ),
-        linear-gradient(
-            rgb(var(--primary-color-100)),
-            rgb(var(--primary-color-100))
-        );
+    background: linear-gradient(rgba(0, 0, 0, 0.2),
+            rgb(var(--primary-color-100))),
+        linear-gradient(rgb(var(--primary-color-100)),
+            rgb(var(--primary-color-100)));
 }
+
 //vue transition css fade
 .fency-fade-move,
 .fency-fade-enter-active,
@@ -120,6 +115,7 @@ input {
 .fade-leave-to {
     opacity: 0;
 }
+
 //vue transition css slide
 .slide-fade-enter-active {
     transition: all 0.3s ease-out;
@@ -135,6 +131,7 @@ input {
     transform: translateX(20px);
     opacity: 0;
 }
+
 .bounce-enter-active {
     animation: bounce-in 0.5s;
 }
@@ -172,14 +169,13 @@ input {
 .list-leave-active {
     position: absolute;
 }
+
 .pointed-clip {
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        100% calc(100% - 8px),
-        50% 100%,
-        0 calc(100% - 8px)
-    );
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 8px),
+            50% 100%,
+            0 calc(100% - 8px));
 }
 
 // editor js
@@ -188,6 +184,7 @@ input {
         &:nth-child(even) {
             @apply bg-[rgb(var(--primary-color-10))];
         }
+
         td {
             @apply py-4;
         }
@@ -195,7 +192,7 @@ input {
 }
 
 blockquote {
-    @apply p-6 md:p-12  border-8  relative;
+    @apply p-6 md:p-12 border-8 relative;
     border-left-width: 8px !important;
     border-color: rgb(var(--primary-color-20)) !important;
 
@@ -210,7 +207,7 @@ blockquote {
         background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4' y='4' width='40' height='40' fill='white'/%3E%3Crect x='4' y='4' width='40' height='40' stroke='white' stroke-width='8'/%3E%3Cpath d='M22.5054 13.8729C18.5684 16.3929 16.6004 19.4299 16.6004 22.9799C16.6004 24.0849 16.7934 24.6369 17.1774 24.6369L17.5734 24.5299C17.8854 24.4099 18.1364 24.3499 18.3294 24.3499C19.4564 24.3499 20.3994 24.7599 21.1544 25.5799C21.9104 26.3999 22.2884 27.4099 22.2884 28.6159C22.2884 29.7729 21.8784 30.7559 21.0634 31.5629C20.2474 32.3699 19.2634 32.7729 18.1114 32.7729C16.5034 32.7729 15.1764 32.1129 14.1314 30.7899C13.0884 29.4699 12.5674 27.8099 12.5674 25.8129C12.5674 23.5529 13.0094 21.4859 13.8974 19.6099C14.7874 17.7349 16.1414 16.0399 17.9654 14.5249C19.7894 13.0109 20.9534 12.2529 21.4574 12.2529C21.7934 12.2529 22.0694 12.4149 22.2854 12.7389C22.5014 13.0619 22.6094 13.3439 22.6094 13.5839L22.5024 13.8719L22.5054 13.8729ZM35.4654 13.8729C31.5284 16.3929 29.5614 19.4289 29.5614 22.9809C29.5614 24.0859 29.7544 24.6379 30.1384 24.6379L30.5344 24.5309C30.8464 24.4109 31.0974 24.3509 31.2904 24.3509C32.3934 24.3509 33.3304 24.7609 34.0974 25.5809C34.8674 26.4009 35.2494 27.4109 35.2494 28.6169C35.2494 29.7739 34.8394 30.7569 34.0244 31.5639C33.2084 32.3709 32.2244 32.7739 31.0724 32.7739C29.4644 32.7739 28.1374 32.1139 27.0924 30.7909C26.0494 29.4709 25.5284 27.8109 25.5284 25.8139C25.5284 23.5299 25.9764 21.4439 26.8784 19.5579C27.7784 17.6709 29.1334 15.9809 30.9454 14.4909C32.7604 12.9999 33.9174 12.2539 34.4204 12.2539C34.7574 12.2539 35.0334 12.4159 35.2504 12.7399C35.4654 13.0639 35.5734 13.3459 35.5734 13.5859L35.4654 13.8729Z' fill='%232A85FF'/%3E%3C/svg%3E%0A");
     }
 }
-.codex-editor .codex-editor__redactor{
+
+.codex-editor .codex-editor__redactor {
     padding-bottom: 0 !important;
 }
-

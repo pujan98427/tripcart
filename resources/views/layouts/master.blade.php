@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace("_", "-", app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="csrf-token" content="{{ csrf_token() }}" />
+        @yield("meta")
+        <title>@yield("title") | {{ config("app.name") }}</title>
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    @yield('meta')
-    <title>
-        @yield('title') |
-        {{ config('app.name') }}
-    </title>
-   
-    @livewireStyles
-    @vite('resources/scss/app.scss')
-    @vite('resources/scss/frontend.scss')
-  
-    @stack('styles')
-  
-</head>
+        @livewireStyles
+        @vite("resources/scss/app.scss")
+        @vite("resources/scss/frontend.scss")
 
-<body class="antialiased ">
-    <div class=" min-h-full  relative ">
-        <div id="main ">
-            @yield('content')
+        @stack("styles")
+    </head>
+
+    <body class="antialiased">
+        <div class="min-h-full relative">
+            <div id="main ">
+                @yield("content")
+            </div>
+            @livewire("scroll-to-top")
+            @livewire("footer")
         </div>
-        @livewire('footer')
-    </div>
-    @livewireScripts
-    @stack('scripts')
-
-</body>
+        @livewireScripts
+        @stack("scripts")
+    </body>
 </html>
