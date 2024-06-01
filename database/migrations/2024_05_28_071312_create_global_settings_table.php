@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('global_settings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->longText('color_setting')->nullable();
             $table->longText('typography_setting')->nullable();
             $table->longText('button_setting')->nullable();

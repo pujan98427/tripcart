@@ -11,6 +11,7 @@ class GlobalSetting extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'color_setting',
         'typography_setting',
         'button_setting',

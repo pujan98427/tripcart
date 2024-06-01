@@ -24,16 +24,24 @@ class GlobalSettingController extends Controller
 
     public function store(GlobalSettingRequest $request)
     {
+        $agencyId = auth()->user()->agency()->first()->id;
+
+        if(!$agencyId){
+            return response()->json([
+                'message' => "Agency not found"
+            ], 404);
+        }
         $data = $request->params;
         if(array_key_exists('color_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
-                'user_id' => auth()->id()
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
                 'color_setting' => $data['color_settings'] ? json_encode($data['color_settings']) : null,
             ]);
         }
-        // remaining
         if(array_key_exists('typography_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
@@ -50,7 +58,6 @@ class GlobalSettingController extends Controller
                 'button_setting' => $data['button_settings'] ? json_encode($data['button_settings']) : null,
             ]);
         }
-//        remaining
         if(array_key_exists('scroll_to_top_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
                 'user_id' => auth()->id()
