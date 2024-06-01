@@ -62,9 +62,7 @@
                     $style_settings &&
                     $style_settings[1] &&
                     $style_settings[1]->value &&
-                    $style_settings[1]->value == 'filled'
-                    ? 'text-white bg-gradient-custom'
-                    : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                    $style_settings[1]->value == 'filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]'
                 }}"
             >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "More About Us"}}</a
             >
