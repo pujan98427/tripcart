@@ -24,6 +24,11 @@
             --base-color-100: {{$headingColor}};
             --base-color-70: {{$bodyColor}};
             --primary-color-100: {{$brandColor}};
+            --enable-scroll-to-top: {{$isScrollToTopEnabled}};
+            --scroll-to-top-bg-color: {{$scrollToTopBgColor}};
+            --scroll-to-top-size: {{$scrollToTopSize}};
+            --scroll-to-top-right-offset: {{$scrollToTopRightOffset}};
+            --scroll-to-top-bottom-offset: {{$scrollToTopBottomOffset}};
         }
         
         .has-children:hover > .sub-menu {

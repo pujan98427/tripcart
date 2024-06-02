@@ -63,6 +63,14 @@ class Header extends Component
     public $h4Size = '1.5rem';
     public $h5Size = '1.375rem';
     public $h6Size = '1.25rem';
+
+    // Scroll to top setting variables
+
+    public $isScrollToTopEnabled = 'true';
+    public $scrollToTopBgColor = '42, 133, 255';
+    public $scrollToTopSize = '1.3rem';
+    public $scrollToTopRightOffset = '2.5rem';
+    public $scrollToTopBottomOffset = '2.5rem';
     public $siteTitleColor='rgb(255, 255, 255)';
     public $siteTaglineColor='rgb(255, 255, 255)';
     public $navigationMenuColor='rgb(255, 255, 255)';
@@ -90,6 +98,7 @@ class Header extends Component
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
+        $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
@@ -154,6 +163,11 @@ class Header extends Component
             $this->brandColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255';
             $this->bodyColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->body_text->color) : '0, 0, 0';
             $this->headingColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->heading->color) : '0, 0, 0';
+            $this->isScrollToTopEnabled = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->enable_scroll_to_top ? ($scrollToTopSetting->enable_scroll_to_top ? 'true' : 'false') : 'false';
+            $this->scrollToTopBgColor = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bg_color ? $this->hexToRgb($scrollToTopSetting->bg_color->color) : '255, 255, 255';
+            $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '1.3rem';
+            $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '2.5rem';
+            $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '2.5rem';
         }
         //convert background color from hex to rgb
         $this->navigations = $navigations;
@@ -222,6 +236,11 @@ class Header extends Component
                     'headingColor' => $this->headingColor,
                     'brandColor' => $this->brandColor,
                     'bodyColor' => $this->bodyColor,
+                    'isScrollToTopEnabled' => $this->isScrollToTopEnabled,
+                    'scrollToTopBgColor' => $this->scrollToTopBgColor,
+                    'scrollToTopSize' => $this->scrollToTopSize,
+                    'scrollToTopRightOffset' => $this->scrollToTopRightOffset,
+                    'scrollToTopBottomOffset' => $this->scrollToTopBottomOffset,
                 ]
         );
         // return view('livewire.header');
