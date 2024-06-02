@@ -27,19 +27,19 @@ const emits = defineEmits([
     "updateScrollToTopSettings",
 ]);
 
-const updateColorSettings = (colorSetting) =>{
+const updateColorSettings = (colorSetting) => {
     emits("updateColorSettings", colorSetting);
 };
 
-const updateTypographySettings = (colorSetting) =>{
+const updateTypographySettings = (colorSetting) => {
     emits("updateTypographySettings", colorSetting);
 };
 
-const updateButtonSettings = (colorSetting) =>{
+const updateButtonSettings = (colorSetting) => {
     emits("updateButtonSettings", colorSetting);
 };
 
-const updateScrollToTopSettings = (colorSetting) =>{
+const updateScrollToTopSettings = (colorSetting) => {
     emits("updateScrollToTopSettings", colorSetting);
 };
 
@@ -148,8 +148,8 @@ const changeeGlobalSettingTab = (tab) => {
         </li>
         <div class="border-b border-base-30"></div>
     </ul>
-    <div v-if="showSingleSettingTab">
-        <div v-if="currentSetting === 'ColorSetting'">
+    <template v-if="showSingleSettingTab">
+        <template v-if="currentSetting === 'ColorSetting'">
             <li
                 class="flex justify-between items-center cursor-pointer text-sm font-medium py-3.5 px-6 bg-base-10 hover:bg-[#F1F1F1]"
                 @click="showSingleSetting"
@@ -167,9 +167,9 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <div class="border-b border-base-30"></div>
-            <ColorSetting @updateColorSettings="updateColorSettings"/>
-        </div>
-        <div v-else-if="currentSetting === 'TypographySetting'">
+            <ColorSetting @updateColorSettings="updateColorSettings" />
+        </template>
+        <template v-else-if="currentSetting === 'TypographySetting'">
             <li
                 class="flex justify-between items-center cursor-pointer text-sm font-medium py-3.5 px-6 bg-base-10 hover:bg-[#F1F1F1]"
                 @click="showSingleSetting"
@@ -187,12 +187,13 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <div class="border-b border-base-30"></div>
-            <TypographySetting @updateTypographySettings="updateTypographySettings" />
-        </div>
-        <div v-else-if="currentSetting === 'ButtonSetting'">
-            
+            <TypographySetting
+                @updateTypographySettings="updateTypographySettings"
+            />
+        </template>
+        <template v-else-if="currentSetting === 'ButtonSetting'">
             <li
-                class="flex justify-between items-center  py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
+                class="flex justify-between items-center py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
                 @click="showSingleSetting"
             >
                 <span class="inline-block rotate-180">
@@ -208,9 +209,8 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <ButtonSetting @updateButtonSettings="updateButtonSettings" />
-        </div>
-        <div v-else-if="currentSetting === 'ScrollToTopSetting'">
-           
+        </template>
+        <template v-else-if="currentSetting === 'ScrollToTopSetting'">
             <li
                 class="flex justify-between items-center cursor-pointer py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
                 @click="showSingleSetting"
@@ -227,7 +227,9 @@ const changeeGlobalSettingTab = (tab) => {
                     Scroll To Top Setting</span
                 >
             </li>
-            <ScrollToTopSetting @updateScrollToTopSettings="updateScrollToTopSettings" />
-        </div>
-    </div>
+            <ScrollToTopSetting
+                @updateScrollToTopSettings="updateScrollToTopSettings"
+            />
+        </template>
+    </template>
 </template>

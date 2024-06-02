@@ -1,7 +1,10 @@
 <script lang="ts" setup>
-import {onMounted, ref, watch } from "vue";
-import {ColorPicker} from "vue-color-kit";
-import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
+import { onMounted, ref, watch } from "vue";
+import { ColorPicker } from "vue-color-kit";
+import {
+    fetchGlobalSettings,
+    storeGlobalSettings,
+} from "@/services/global_setting";
 import { createToaster } from "@/toast";
 import Input from "@/components/Input.vue";
 import Slider from "@vueform/slider";
@@ -24,7 +27,7 @@ const dimensionUnits = ref({
     rem: {
         type: "rem",
         text: "REM",
-    }
+    },
 });
 
 const borderRadiusOptions = ref({
@@ -56,7 +59,7 @@ const buttonSettings = ref({
         normal: {
             title: {
                 type: "text",
-                text: "Normal"
+                text: "Normal",
             },
             isActive: {
                 type: "boolean",
@@ -88,12 +91,12 @@ const buttonSettings = ref({
                 right: 8,
                 bottom: 8,
                 left: 8,
-            }
+            },
         },
         hover: {
             title: {
                 type: "text",
-                text: "Hover"
+                text: "Hover",
             },
             isActive: {
                 type: "boolean",
@@ -125,13 +128,14 @@ const buttonSettings = ref({
                 right: 8,
                 bottom: 8,
                 left: 8,
-            }
-        }
-    }
+            },
+        },
+    },
 });
 
 const switchButtonType = (index) => {
-    buttonSettings.value.button_type_settings[index].isActive.value = !buttonSettings.value.button_type_settings[index].isActive.value;
+    buttonSettings.value.button_type_settings[index].isActive.value =
+        !buttonSettings.value.button_type_settings[index].isActive.value;
     currentButtonType.value = index;
 };
 
@@ -140,12 +144,23 @@ function openSucker(isOpen) {
 }
 
 const changeColor = (colorVal) => {
-    buttonSettings.value.button_type_settings[currentButtonType.value][currentColorSetting.value].color = colorVal.hex;
+    buttonSettings.value.button_type_settings[currentButtonType.value][
+        currentColorSetting.value
+    ].color = colorVal.hex;
 };
 
 const showColorPicker = (index) => {
-    buttonSettings.value.button_type_settings[currentButtonType.value][index].showColorPicker = !buttonSettings.value.button_type_settings[currentButtonType.value][index].showColorPicker;
-    if(buttonSettings.value.button_type_settings[currentButtonType.value][index].showColorPicker){
+    buttonSettings.value.button_type_settings[currentButtonType.value][
+        index
+    ].showColorPicker =
+        !buttonSettings.value.button_type_settings[currentButtonType.value][
+            index
+        ].showColorPicker;
+    if (
+        buttonSettings.value.button_type_settings[currentButtonType.value][
+            index
+        ].showColorPicker
+    ) {
         currentColorSetting.value = index;
     }
 };
@@ -173,85 +188,86 @@ onMounted(() => {
     getSetting();
 });
 
-const emits = defineEmits([
-    "updateButtonSettings",
-]);
+const emits = defineEmits(["updateButtonSettings"]);
 
 watch(buttonSettings, (updatedData) => {
-    if(updatedData){
+    if (updatedData) {
         emits("updateButtonSettings", buttonSettings.value);
     }
 });
 
-async function getSetting(){
-    try{
+async function getSetting() {
+    try {
         const response = await fetchGlobalSettings();
-        buttonSettings.value = response.data.button_setting ?? buttonSettings.value;
+        buttonSettings.value =
+            response.data.button_setting ?? buttonSettings.value;
         buttonSettings.value.button_type_settings.normal.isActive.value = true; // making the normal button type setting active in default
-    }catch(error){
-    }
+    } catch (error) {}
 }
 
-async function saveSetting(){
-    try{
-        const response = await storeGlobalSettings({button_settings:buttonSettings.value});
+async function saveSetting() {
+    try {
+        const response = await storeGlobalSettings({
+            button_settings: buttonSettings.value,
+        });
         toast.success("Saved successfully");
-    }catch(error){
+    } catch (error) {
         toast.error("Error while saving button setting");
     }
 }
-
 </script>
 
 <template>
-    <div class="relative">
-        <div class="p-6 ">
-            <label
-                class="text-sm inline-block font-bold mb-4"
-            >Button Properties</label>
-            <div>
+    <div class="pb-24">
+        <div class="p-6">
+            <label class="text-sm inline-block font-bold mb-4"
+                >Button Properties</label
+            >
+
+            <div class="flex justify-between items-center gap">
+                <label class="text-sm font-medium">Font Size</label>
                 <div
+                    class="flex justify-between items-center gap-2 text-sm mt-4"
                 >
-                    <div class="flex justify-between items-center gap">
-                        <label class="text-sm font-medium">Font Size</label>
-                        <div class="flex justify-between items-center gap-2 text-sm mt-4">
-                            <div v-for="(unit, index) in dimensionUnits">
-                                <Input
-                                    :id="'font-size' + unit.type"
-                                    v-model="buttonSettings.font_size.unit"
-                                    type="radio"
-                                    class="text-center hidden"
-                                    :value="unit.type"
-                                    name="border_radius_unit"
-                                />
-                                <label
-                                    :for="'font-size' + unit.type"
-                                    class="rounded text-xs cursor-pointer"
-                                    :class="buttonSettings.font_size.unit === unit.type ? 'text-blue-400' : ''"
-                                >{{ unit.text }}</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div
-                        class="flex-1 flex gap-4 items-center my-4"
-                    >
-                        <Slider
-                            v-model="buttonSettings.font_size.value"
-                            :tooltips="false"
-                            :min="3"
-                            :max="100"
-                            :step="1"
-                        ></Slider>
-                        <div
-                            v-numericOnly
-                            class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="true"
+                    <div v-for="(unit, index) in dimensionUnits">
+                        <Input
+                            :id="'font-size' + unit.type"
+                            v-model="buttonSettings.font_size.unit"
+                            type="radio"
+                            class="text-center hidden"
+                            :value="unit.type"
+                            name="border_radius_unit"
+                        />
+                        <label
+                            :for="'font-size' + unit.type"
+                            class="rounded text-xs cursor-pointer"
+                            :class="
+                                buttonSettings.font_size.unit === unit.type
+                                    ? 'text-blue-400'
+                                    : ''
+                            "
+                            >{{ unit.text }}</label
                         >
-                            {{ buttonSettings.font_size.value }}
-                        </div>
                     </div>
                 </div>
             </div>
+            <div class="flex-1 flex gap-4 items-center my-4">
+                <Slider
+                    v-model="buttonSettings.font_size.value"
+                    :tooltips="false"
+                    :min="3"
+                    :max="100"
+                    :step="1"
+                ></Slider>
+                <div
+                    v-numericOnly
+                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
+                    contenteditable="true"
+                >
+                    {{ buttonSettings.font_size.value }}
+                </div>
+            </div>
+
             <fieldset
                 class="mt-6 p-1 rounded-lg flex items-center bg-base-10 space-x-1"
             >
@@ -268,9 +284,7 @@ async function saveSetting(){
                             :value="type.title.text"
                             class="hidden peer"
                             type="radio"
-                            :checked="
-                                    index === currentButtonType
-                            "
+                            :checked="index === currentButtonType"
                         />
                         <label
                             :for="index"
@@ -283,12 +297,20 @@ async function saveSetting(){
                 </span>
             </fieldset>
 
-            <div v-for="(typeSetting, index) in buttonSettings.button_type_settings[currentButtonType]" class="relative my-6">
-                <div v-if="typeSetting.type === 'color_picker'" class="flex justify-between items-center my-4">
+            <div
+                v-for="(typeSetting, index) in buttonSettings
+                    .button_type_settings[currentButtonType]"
+                class="relative my-6"
+            >
+                <div
+                    v-if="typeSetting.type === 'color_picker'"
+                    class="flex justify-between items-center my-4"
+                >
                     <label
                         for="brand_color"
-                        class="rounded text-sm  cursor-pointer"
-                    >{{  typeSetting.title  }}</label>
+                        class="rounded text-sm cursor-pointer"
+                        >{{ typeSetting.title }}</label
+                    >
 
                     <span
                         :style="`background-color: ${typeSetting.color}`"
@@ -297,34 +319,42 @@ async function saveSetting(){
                     >
                     </span>
                 </div>
-                <div v-if="typeSetting.type === 'color_picker' && typeSetting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute " >
+                <div
+                    v-if="
+                        typeSetting.type === 'color_picker' &&
+                        typeSetting.showColorPicker
+                    "
+                    class="color-picker--wrapper right-0 top-[calc(100%_+_10px)] absolute"
+                >
                     <ColorPicker
                         :color="typeSetting.color"
                         :colors-default="defaultColors"
                         :sucker-area="[]"
                         :sucker-canvas="null"
-                        :sucker-hide="typeSetting.type !== 'color_picker' && !typeSetting.showColorPicker"
+                        :sucker-hide="
+                            typeSetting.type !== 'color_picker' &&
+                            !typeSetting.showColorPicker
+                        "
                         theme="light"
                         @open-sucker="openSucker"
-                        @change-color="
-                                changeColor
-                            "
+                        @change-color="changeColor"
                     />
-                    <button
-                        @click="showColorPicker(index)"
-                    >
+                    <button class="admin" @click="showColorPicker(index)">
                         Close
                     </button>
                 </div>
 
-                <div v-if="typeSetting.type === 'input_radius'" >
+                <div v-if="typeSetting.type === 'input_radius'">
                     <div class="flex justify-between items-center mt-6">
                         <label
                             for="border_radius"
                             class="rounded cursor-pointer text-sm"
-                        >{{  typeSetting.title  }}</label>
+                            >{{ typeSetting.title }}</label
+                        >
 
-                        <div class="flex justify-between items-center gap-2 text-sm">
+                        <div
+                            class="flex justify-between items-center gap-2 text-sm"
+                        >
                             <div v-for="(unit, index) in dimensionUnits">
                                 <Input
                                     :id="'border-radius' + unit.type"
@@ -337,14 +367,22 @@ async function saveSetting(){
                                 <label
                                     :for="'border-radius' + unit.type"
                                     class="rounded text-xs cursor-pointer"
-                                    :class="typeSetting.unit === unit.type ? 'text-blue-400' : ''"
-                                >{{ unit.text }}</label>
+                                    :class="
+                                        typeSetting.unit === unit.type
+                                            ? 'text-blue-400'
+                                            : ''
+                                    "
+                                    >{{ unit.text }}</label
+                                >
                             </div>
                         </div>
                     </div>
 
                     <div class="flex justify-around items-center mt-4 gap-2">
-                        <div class="w-[62px] block text-center gap-1 text-base-300 text-xs" v-for="(option, index1) in borderRadiusOptions">
+                        <div
+                            class="w-[62px] block text-center gap-1 text-base-300 text-xs"
+                            v-for="(option, index1) in borderRadiusOptions"
+                        >
                             <Input
                                 v-model="typeSetting[index1]"
                                 type="text"
@@ -353,19 +391,23 @@ async function saveSetting(){
                             <label
                                 for="border_radius"
                                 class="rounded block mt-1.5 uppercase cursor-pointer"
-                            >{{option.text}}</label>
+                                >{{ option.text }}</label
+                            >
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="mx-6 fixed min-w-[272px] bottom-9">
-            <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
-                <span>
-                    <SaveSettingSvg />
-                </span>
-                Save Settings
-            </Button>
-        </div>
+    </div>
+    <div class="mx-6 pt-3 pb-9 fixed bg-white min-w-[272px] bottom-0 z-[9999]">
+        <Button
+            classes="admin flex  gap-2.5 items-center justify-center w-full"
+            @click="saveSetting"
+        >
+            <span>
+                <SaveSettingSvg />
+            </span>
+            Save Settings
+        </Button>
     </div>
 </template>

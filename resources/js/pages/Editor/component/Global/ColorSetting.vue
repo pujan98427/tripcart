@@ -1,7 +1,10 @@
 <script lang="ts" setup>
 import { ref, onMounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
-import { fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting/index.ts";
+import {
+    fetchGlobalSettings,
+    storeGlobalSettings,
+} from "@/services/global_setting/index.ts";
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
 import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
@@ -27,7 +30,6 @@ const defaultColors = [
     "#c7c7c7",
 ];
 
-
 onMounted(() => {
     getSetting();
 });
@@ -46,12 +48,10 @@ const colorSettings = ref({
         title: "Body Text",
         color: "#000000",
         showColorPicker: false,
-    }
+    },
 });
 
-const emits = defineEmits([
-    "updateColorSettings",
-]);
+const emits = defineEmits(["updateColorSettings"]);
 const changeColor = (colorVal) => {
     colorSettings.value[currentIndex.value].color = colorVal.hex;
     emits("updateColorSettings", colorSettings.value);
@@ -61,70 +61,77 @@ function openSucker(isOpen) {
 }
 
 const showColorPicker = (index) => {
-    colorSettings.value[index].showColorPicker = !colorSettings.value[index].showColorPicker;
-    if(colorSettings.value[index].showColorPicker){
+    colorSettings.value[index].showColorPicker =
+        !colorSettings.value[index].showColorPicker;
+    if (colorSettings.value[index].showColorPicker) {
         currentIndex.value = index;
     }
 };
-async function getSetting(){
-    try{
+async function getSetting() {
+    try {
         const response = await fetchGlobalSettings();
-        colorSettings.value = response.data.color_setting ?? colorSettings.value;
-    }catch(error){
-    }
+        colorSettings.value =
+            response.data.color_setting ?? colorSettings.value;
+    } catch (error) {}
 }
-async function saveSetting(){
-    try{
-        const response = await storeGlobalSettings({color_settings:colorSettings.value});
+async function saveSetting() {
+    try {
+        const response = await storeGlobalSettings({
+            color_settings: colorSettings.value,
+        });
         toast.success("Saved successfully");
-    }catch(error){
+    } catch (error) {
         toast.error("Error while saving color setting");
     }
 }
-
 </script>
 <template>
-    <div class="relative p-6 [&>*:not(:first-child)]:mt-6">
-        <div v-for="(setting, index) in colorSettings" :key="index" class="flex items-center justify-between ">
-            <label
-                    for="brand_color"
-                    class="text-sm inline-block"
-            >{{  setting.title  }}</label>
-            <div class="relative inline-flex ">
-                <span
-                    :style="`background-color: ${setting.color}`"
-                    class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
-                    @click="showColorPicker(index)"
-                >
-                </span>
-                <div v-if="setting.showColorPicker" class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]">
-                    <ColorPicker
-                        :color="setting.color"
-                        :colors-default="defaultColors"
-                        :sucker-area="[]"
-                        :sucker-canvas="null"
-                        :sucker-hide="!setting.showColorPicker"
-                        theme="light"
-                        @open-sucker="openSucker"
-                        @change-color="
-                            changeColor
-                        "
-                    />
-                    <button
+    <div class="pb-24">
+        <div class="relative p-6 [&>*:not(:first-child)]:mt-6">
+            <div
+                v-for="(setting, index) in colorSettings"
+                :key="index"
+                class="flex items-center justify-between"
+            >
+                <label for="brand_color" class="text-sm inline-block">{{
+                    setting.title
+                }}</label>
+                <div class="relative inline-flex">
+                    <span
+                        :style="`background-color: ${setting.color}`"
+                        class="w-[26px] h-[26px] rounded-full inline-flex selected-color cursor-pointer border border-base-30"
                         @click="showColorPicker(index)"
                     >
-                        Close
-                    </button>
+                    </span>
+                    <div
+                        v-if="setting.showColorPicker"
+                        class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]"
+                    >
+                        <ColorPicker
+                            :color="setting.color"
+                            :colors-default="defaultColors"
+                            :sucker-area="[]"
+                            :sucker-canvas="null"
+                            :sucker-hide="!setting.showColorPicker"
+                            theme="light"
+                            @open-sucker="openSucker"
+                            @change-color="changeColor"
+                        />
+                        <button @click="showColorPicker(index)">Close</button>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class=" fixed min-w-[272px] bottom-9">
-            <Button classes="flex  gap-2.5 items-center justify-center w-full" @click="saveSetting">
-                <span>
-                    <SaveSettingSvg />
-                </span>
-                Save Settings
-            </Button>
-        </div>
+    </div>
+    <div class="mx-6 pt-3 pb-9 fixed bg-white min-w-[272px] bottom-0 z-[9999]">
+        <Button
+            classes="admin flex  gap-2.5 items-center justify-center w-full"
+            @click="saveSetting"
+        >
+            <span>
+                <SaveSettingSvg />
+            </span>
+            Save Settings
+        </Button>
     </div>
 </template>

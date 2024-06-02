@@ -11,8 +11,8 @@ export default {
     methods: {
         getSvgIcon(icon) {
             return pascalCase(icon) + "Svg";
-        }
-    }
+        },
+    },
 };
 </script>
 
@@ -55,7 +55,6 @@ function outsideClicked() {
     }
 }
 
-
 watch(selectedPageId, () => {
     if (builderStore.selectedPageId) {
         builderStore.fetchUserPageBlocks(builderStore.selectedPageId);
@@ -74,54 +73,56 @@ function getPreviewUrl() {
         return previewPage.preview_url;
     }
 }
-
 </script>
 
 <template>
     <header
-        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between   z-[9999]"
+        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[9999]"
     >
         <div class="flex items-center gap-4">
             <router-link
                 :to="{ name: 'dashboard' }"
-                class="bg-[#F1F1F1] hover:bg-primary-100 hover:text-white p-3 rounded-xl">
+                class="bg-[#F1F1F1] hover:bg-primary-100 hover:text-white p-3 rounded-xl"
+            >
                 <ArrowLeftSvg />
             </router-link>
-            <h1 class="text-sm font-medium ">Travelsaas</h1>
+            <h1 class="text-sm font-medium">Travelsaas</h1>
             <span
-                class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative  rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green  before:rounded-full">
-            Customer
-        </span>
-
+                class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green before:rounded-full"
+            >
+                Customer
+            </span>
         </div>
         <div class="">
             <v-select
                 v-model="builderStore.selectedPageId"
                 :clearable="false"
                 :options="builderStore.pages"
-                :reduce="option=> option.id"
-                class="w-full no-border min-w-[136px] text-sm"
+                :reduce="(option) => option.id"
+                class="w-full min-w-[136px] text-sm"
                 label="name"
                 placeholder="Select page"
-                select-on-tab>
+                select-on-tab
+            >
                 <template #option="option">
-                    <span class=" flex items-center gap-3" ><component :is="getSvgIcon(option.identifier)" /> {{ option.name }}</span>
+                    <span class="flex items-center gap-3"
+                        ><component :is="getSvgIcon(option.identifier)" />
+                        {{ option.name }}</span
+                    >
                 </template>
             </v-select>
         </div>
         <div class="flex items-center gap-6">
-
             <a
                 target="_blank"
                 :href="getPreviewUrl()"
-                class=" cursor-pointer relative group"
+                class="cursor-pointer relative group"
             >
                 <span class="inline-block mr-3.5 group-hover:text-primary-100">
                     <EyeSvg />
                 </span>
                 <span
                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-
                 >
                     <span
                         class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
@@ -130,12 +131,12 @@ function getPreviewUrl() {
                 </span>
             </a>
             <Button
-                class="py-[7px] px-6 group rounded-lg  text-white  border  font-medium transition-all "
-                @click="builderStore.saveUserBlockLayouts">
+                class="admin py-[7px] px-6 group rounded-lg text-white border font-medium transition-all"
+                @click="builderStore.saveUserBlockLayouts"
+            >
                 Save
             </Button>
         </div>
-
     </header>
 </template>
 <style>
@@ -151,7 +152,6 @@ function getPreviewUrl() {
     display: flex !important;
     gap: 8px !important;
     align-items: center;
-
 }
 
 .no-border ul li svg {

@@ -204,8 +204,8 @@ const testConnection = async () => {
 
             <div class="border-t border-base-30 my-8"></div>
             <div class="flex gap-4">
-                <ButtonOutline class="py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection"> Test Connection </ButtonOutline>
-                <Button classes="py-2.5 px-6 text-sm" type="submit" @click="saveIntegrationData"> Save Settings </Button>
+                <ButtonOutline class="admin py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection"> Test Connection </ButtonOutline>
+                <Button classes="admin py-2.5 px-6 text-sm" type="submit" @click="saveIntegrationData"> Save Settings </Button>
 
             </div>
         </div>
