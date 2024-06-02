@@ -18,8 +18,7 @@ body {
     font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
 }
 
-.codex-editor::selection,
-::selection {
+.codex-editor::selection{
     @apply bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))];
 }
 
