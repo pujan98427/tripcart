@@ -6,7 +6,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--travelSaas-heading-fontFamily, "Inter", "sans-serif");
+    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }
@@ -15,7 +15,7 @@ h6 {
 body {
     font-size: clamp(0.75rem, 45.07vw, var(--text-base, 1rem));
     @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-70))];
-    font-family: var(--travelSaas-fontFamily, "Inter", "sans-serif");
+    font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
 
 .codex-editor::selection{

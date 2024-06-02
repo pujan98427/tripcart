@@ -12,8 +12,8 @@
             --heading-h5-size: {{$h5Size}};
             --heading-h6-size: {{$h6Size}};
             --text-base: {{$bodyTextSize}};
-            --travelSaas-fontFamily: {{$bodyFontFamily}};
-            --travelSaas-heading-fontFamily: {{$headingFontFamily}};
+            --tripCart-fontFamily: {{$bodyFontFamily}};
+            --tripCart-heading-fontFamily: {{$headingFontFamily}};
             --button-font-size: {{$btnFontSize}};
             --button-border-radius-top: {{$btnBorderRadiusTop}};
             --button-border-radius-right: {{$btnBorderRadiusRight}};
@@ -28,7 +28,6 @@
             --base-color-100: {{$headingColor}};
             --base-color-70: {{$bodyColor}};
             --primary-color-100: {{$brandColor}};
-            --enable-scroll-to-top: {{$isScrollToTopEnabled}};
             --scroll-to-top-bg: {{$scrollToTopBgColor}};
             --scroll-to-top-size: {{$scrollToTopSize}};
             --scroll-to-top-right-offset: {{$scrollToTopRightOffset}};

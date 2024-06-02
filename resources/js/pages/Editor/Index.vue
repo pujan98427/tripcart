@@ -835,14 +835,18 @@ watch(globalSettings, (newData) => {
             styles.buttonSetting.button_type_settings.normal.border_radius
                 .left +
             styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --travelSaas-fontFamily:{{
+        }}; 
+        <!-- --tripCart-fontFamily:{{
             styles.typographySetting.base_font.font_family.value
-        }}; --text-base:{{
+        }}; -->
+        --text-base:{{
             styles.typographySetting.base_font.font_size.value +
             styles.typographySetting.base_font.font_size.unit
-        }}; --travelSaas-heading-fontFamily:{{
+        }};
+         <!-- --tripCart-heading-fontFamily:{{
             styles.typographySetting.heading_font.font_family.value
-        }}; --heading-h1-size:{{
+        }}; -->
+         --heading-h1-size:{{
             styles.typographySetting.heading_font.heading_type.h1.font_size
                 .value + styles.typographySetting.heading_font.font.unit
         }}; --heading-h2-size:{{
@@ -874,6 +878,14 @@ watch(globalSettings, (newData) => {
             styles.scrollToTopSetting.bottom_offset.value +
             styles.scrollToTopSetting.bottom_offset.unit
         }}; }
+
+        .builder-frontend{
+            --tripCart-fontFamily: {{styles.typographySetting.base_font.font_family.value}};
+            --tripCart-heading-fontFamily: {{styles.typographySetting.heading_font.font_family.value}};
+            h1,h2,h3,h4,h5,h6{
+                font-family: var(--tripCart-heading-fontFamily);
+            }
+        }
         <!-- add unit of sizes here not in watch() in all -->
     </component>
     <Layout class="root">
@@ -922,7 +934,7 @@ watch(globalSettings, (newData) => {
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
-                class=""
+                class="builder-frontend [font-family:var(--tripCart-fontFamily)]"
             >
                 <div
                     v-if="builderStore.userBlockLayouts"
