@@ -99,7 +99,121 @@ export type globalSetting = {
             }
         }
     };
-    typographySetting: Array<string>;
+    typography_setting: {
+        base_font: {
+            title: {
+                type: "text",
+                value: "Base Font",
+            },
+            font_family: {
+                type: "select",
+                text: "Font Family",
+                value: "Inter, sans-serif",
+            },
+            font_size: {
+                type: "slider",
+                text: "Font Size",
+                unit: "px",
+                value: 18,
+            },
+        },
+        heading_font: {
+            title: {
+                type: "text",
+                value: "Heading Font",
+            },
+            font_family: {
+                type: "select",
+                text: "Font Family",
+                value: "Inter, sans-serif",
+            },
+            font: {
+                type: "text",
+                text: "Font Size",
+                unit: "px",
+            },
+            heading_type: {
+                h1: {
+                    title: {
+                        type: "text",
+                        value: "H1",
+                        isActive: true,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+                h2: {
+                    title: {
+                        type: "text",
+                        value: "H2",
+                        isActive: false,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+                h3: {
+                    title: {
+                        type: "text",
+                        value: "H3",
+                        isActive: false,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+                h4: {
+                    title: {
+                        type: "text",
+                        value: "H4",
+                        isActive: false,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+                h5: {
+                    title: {
+                        type: "text",
+                        value: "H5",
+                        isActive: false,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+                h6: {
+                    title: {
+                        type: "text",
+                        value: "H6",
+                        isActive: false,
+                    },
+                    font_size: {
+                        type: "slider",
+                        text: "Font Size",
+                        unit: "px",
+                        value: 18,
+                    },
+                },
+            },
+        },
+    };
     scroll_to_top_setting: {
         enable_scroll_to_top: {
             type: "toggle",
