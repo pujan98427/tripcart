@@ -91,11 +91,7 @@ onMounted(() => {
 });
 
 const globalSettings = ref<globalSetting>({
-    color_setting: {
-        brand: { title: "", color: "", showColorPicker: false },
-        heading: { title: "", color: "", showColorPicker: false },
-        body_text: { title: "", color: "", showColorPicker: false },
-    },
+    color_setting: [],
     button_setting: [],
     typography_setting: [],
     scroll_to_top_setting: [],
@@ -413,17 +409,17 @@ const styles = reactive<Styles>({
     colorSettings: {
         brand: {
             title: "",
-            color: "#2A85FF",
+            color: '42, 133, 255',
             showColorPicker: false,
         },
         heading: {
             title: "",
-            color: "#000000",
+            color: '0,0,0',
             showColorPicker: false,
         },
         body_text: {
             title: "",
-            color: "#000000",
+            color: '0,0,0',
             showColorPicker: false,
         },
     },
@@ -446,19 +442,19 @@ const styles = reactive<Styles>({
                 text_color: {
                     type: "color_picker",
                     title: "Text Color",
-                    color: "#fff",
+                    color: '255, 255, 255',
                     showColorPicker: false,
                 },
                 bg_color: {
                     type: "color_picker",
                     title: "Background Color",
-                    color: "#2A85FF",
+                    color: '42, 133, 255',
                     showColorPicker: false,
                 },
                 border_color: {
                     type: "color_picker",
                     title: "Border Color",
-                    color: "#2A85FF",
+                    color: '42, 133, 255',
                     showColorPicker: false,
                 },
                 border_radius: {
@@ -483,19 +479,19 @@ const styles = reactive<Styles>({
                 text_color: {
                     type: "color_picker",
                     title: "Text Color",
-                    color: "#2A85FF",
+                    color: '42, 133, 255',
                     showColorPicker: false,
                 },
                 bg_color: {
                     type: "color_picker",
                     title: "Background Color",
-                    color: "#fff",
+                    color: '255, 255, 255',
                     showColorPicker: false,
                 },
                 border_color: {
                     type: "color_picker",
                     title: "Border Color",
-                    color: "#fff",
+                    color: '255, 255, 255',
                     showColorPicker: false,
                 },
                 border_radius: {
@@ -629,46 +625,30 @@ const styles = reactive<Styles>({
         enable_scroll_to_top: {
             type: "",
             text: "",
-            value:
-                globalSettings?.value?.scroll_to_top_setting
-                    ?.enable_scroll_to_top?.value ?? true,
+            value:true,
         },
         bg_color: {
             type: "",
             text: "",
-            color:
-                globalSettings?.value?.scroll_to_top_setting?.bg_color?.color ??
-                "#2A85FF",
-            showColorPicker: false,
+            color:'42, 133, 255',
         },
         size: {
             type: "",
             text: "",
-            value:
-                globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 56,
-            unit:
-                globalSettings?.value?.scroll_to_top_setting?.size?.unit ??
-                "px",
+            value:56,
+            unit:"px",
         },
         right_offset: {
             type: "",
             text: "",
-            value:
-                globalSettings?.value?.scroll_to_top_setting?.right_offset
-                    ?.value ?? 40,
-            unit:
-                globalSettings?.value?.scroll_to_top_setting?.right_offset
-                    ?.unit ?? "px",
+            value: 40,
+            unit: "px",
         },
         bottom_offset: {
             type: "",
             text: "",
-            value:
-                globalSettings?.value?.scroll_to_top_setting?.bottom_offset
-                    ?.value ?? 20,
-            unit:
-                globalSettings?.value?.scroll_to_top_setting?.bottom_offset
-                    ?.unit ?? "px",
+            value: 20,
+            unit: "px",
         },
     },
 });
@@ -676,22 +656,22 @@ const styles = reactive<Styles>({
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
-            globalSettings?.value?.color_setting?.brand?.color ?? "#2A85FF";
+            globalSettings?.value?.color_setting?.brand?.color ?? '42, 133, 255';
         styles.colorSettings.heading.color =
-            globalSettings?.value?.color_setting?.heading?.color ?? "#000000";
+            globalSettings?.value?.color_setting?.heading?.color ?? '0,0,0';
         styles.colorSettings.body_text.color =
-            globalSettings?.value?.color_setting?.body_text?.color ?? "#000000";
+            globalSettings?.value?.color_setting?.body_text?.color ?? '0,0,0';
         styles.buttonSetting.font_size.value =
             globalSettings?.value?.button_setting?.font_size?.value ?? "48";
         styles.buttonSetting.button_type_settings.normal.text_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.text_color.color ?? "#2A85FF";
+                ?.text_color.color ?? '42, 133, 255';
         styles.buttonSetting.button_type_settings.normal.bg_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.bg_color.color ?? "#fff";
+                ?.bg_color.color ?? '255, 255, 255';
         styles.buttonSetting.button_type_settings.normal.border_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.border_color.color ?? "#2A85FF";
+                ?.border_color.color ?? '42, 133, 255';
         styles.buttonSetting.button_type_settings.normal.border_radius.top =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
@@ -706,13 +686,13 @@ watch(globalSettings, (newData) => {
                 ?.border_radius?.left ?? "8";
         styles.buttonSetting.button_type_settings.hover.text_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.text_color.color ?? "#2A85FF";
+                ?.text_color.color ?? '42, 133, 255';
         styles.buttonSetting.button_type_settings.hover.bg_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.bg_color.color ?? "#fff";
+                ?.bg_color.color ?? '255, 255, 255';
         styles.buttonSetting.button_type_settings.hover.border_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.border_color.color ?? "#2A85FF";
+                ?.border_color.color ?? '42, 133, 255';
         styles.buttonSetting.button_type_settings.hover.border_radius.top =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
@@ -730,7 +710,7 @@ watch(globalSettings, (newData) => {
                 ?.value ?? true;
         styles.scrollToTopSetting.bg_color.color =
             globalSettings?.value?.scroll_to_top_setting?.bg_color?.color ??
-            "#2A85FF";
+            '42, 133, 255';
         styles.scrollToTopSetting.size.value =
             globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48;
         styles.scrollToTopSetting.right_offset.value =
@@ -757,45 +737,49 @@ watch(globalSettings, (newData) => {
         :root{ --primary-color-100:{{ styles.colorSettings.brand.color }};
         --base-color-100:{{ styles.colorSettings.heading.color }};
         --base-color-80:{{ styles.colorSettings.body_text.color }};
-        --buttonFontSize: {{ (styles.buttonSetting.font_size.value) + (styles.buttonSetting.font_size.unit) }};
-        --buttonTextColor:
+        --button-font-size: {{ (styles.buttonSetting.font_size.value) + (styles.buttonSetting.font_size.unit) }};
+        --button-font-color:
         {{ styles.buttonSetting.button_type_settings.normal.text_color.color }};
-        --buttonBackgroundColor:{{
+        --button-bg-color:{{
             styles.buttonSetting.button_type_settings.normal.bg_color.color
-        }}; --buttonBorderColor:{{
+        }}; --button-border-color:{{
             styles.buttonSetting.button_type_settings.normal.border_color.color
-        }}; --buttonBorderRadiusTop:{{
+        }}; --button-border-radius-top:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.top) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonBorderRadiusRight:{{
+        }}; --button-border-radius-right:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.right) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonBorderRadiusBottom:{{
+        }}; --button-border-radius-bottom:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.bottom) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonBorderRadiusLeft:{{
+        }}; --button-border-radius-left:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.left) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonTextColor:
+        }}; --button-hover-font-color:
         {{ styles.buttonSetting.button_type_settings.hover.text_color.color }};
-        --buttonHoverBackgroundColor:{{
+        --button-hover-bg-color:{{
             styles.buttonSetting.button_type_settings.hover.bg_color.color
-        }}; --buttonHoverBorderColor:{{
+        }}; --button-hover-border-color:{{
             styles.buttonSetting.button_type_settings.hover.border_color.color
-        }}; --buttonHoverBorderRadiusTop:{{
+        }}; --button-hover-border-radius-top:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.top) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonHoverBorderRadiusRight:{{
+        }}; --button-hover-border-radius-right:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.right) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonHoverBorderRadiusBottom:{{
+        }}; --button-hover-border-radius-bottom:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.bottom) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
-        }}; --buttonHoverBorderRadiusLeft:{{
+        }}; --button-hover-border-radius-left:{{
             (styles.buttonSetting.button_type_settings.normal.border_radius.left) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
         }}; 
-        --baseFontFamily:{{ styles.typographySetting.base_font.font_family.value }};
-        --baseFontSize:{{ (styles.typographySetting.base_font.font_size.value) + (styles.typographySetting.base_font.font_size.unit) }};
-        --headingFontFamily:{{ styles.typographySetting.heading_font.font_family.value }};
-        --h1FontSize:{{ (styles.typographySetting.heading_font.heading_type.h1.font_size.value) + (styles.typographySetting.heading_font.heading_type.h1.font_size.unit) }};
-        --h2FontSize:{{ (styles.typographySetting.heading_font.heading_type.h2.font_size.value) + (styles.typographySetting.heading_font.heading_type.h2.font_size.unit) }};
-        --h3FontSize:{{ (styles.typographySetting.heading_font.heading_type.h3.font_size.value) + (styles.typographySetting.heading_font.heading_type.h3.font_size.unit) }};
-        --h4FontSize:{{ (styles.typographySetting.heading_font.heading_type.h4.font_size.value) + (styles.typographySetting.heading_font.heading_type.h4.font_size.unit) }};
-        --h5FontSize:{{ (styles.typographySetting.heading_font.heading_type.h5.font_size.value) + (styles.typographySetting.heading_font.heading_type.h5.font_size.unit) }};
-        --h6FontSize:{{ (styles.typographySetting.heading_font.heading_type.h6.font_size.value) + (styles.typographySetting.heading_font.heading_type.h6.font_size.unit) }};
+        --travelSaas-fontFamily:{{ styles.typographySetting.base_font.font_family.value }};
+        --text-base:{{ (styles.typographySetting.base_font.font_size.value) + (styles.typographySetting.base_font.font_size.unit) }};
+        --travelSaas-heading-fontFamily:{{ styles.typographySetting.heading_font.font_family.value }};
+        --heading-h1-size:{{ (styles.typographySetting.heading_font.heading_type.h1.font_size.value) + (styles.typographySetting.heading_font.heading_type.h1.font_size.unit) }};
+        --heading-h2-size:{{ (styles.typographySetting.heading_font.heading_type.h2.font_size.value) + (styles.typographySetting.heading_font.heading_type.h2.font_size.unit) }};
+        --heading-h3-size:{{ (styles.typographySetting.heading_font.heading_type.h3.font_size.value) + (styles.typographySetting.heading_font.heading_type.h3.font_size.unit) }};
+        --heading-h4-size:{{ (styles.typographySetting.heading_font.heading_type.h4.font_size.value) + (styles.typographySetting.heading_font.heading_type.h4.font_size.unit) }};
+        --heading-h5-size:{{ (styles.typographySetting.heading_font.heading_type.h5.font_size.value) + (styles.typographySetting.heading_font.heading_type.h5.font_size.unit) }};
+        --heading-h6-size:{{ (styles.typographySetting.heading_font.heading_type.h6.font_size.value) + (styles.typographySetting.heading_font.heading_type.h6.font_size.unit) }};
+        --scroll-to-top-bg: {{styles.scrollToTopSetting.bg_color.color}};
+        --scroll-to-top-size: {{(styles.scrollToTopSetting.size.value) + (styles.scrollToTopSetting.size.unit)}};
+        --scroll-to-top-right-offset: {{(styles.scrollToTopSetting.right_offset.value) + (styles.scrollToTopSetting.right_offset.unit)}};
+        --scroll-to-top-bottom-offset: {{(styles.scrollToTopSetting.bottom_offset.value) + (styles.scrollToTopSetting.bottom_offset.unit)}};
         }
         <!-- add unit of sizes here not in watch() in all -->
     </component>
@@ -904,7 +888,7 @@ watch(globalSettings, (newData) => {
                             </transition>
                         </section>
                     </template>
-                    <ScrollToTop />
+                    <ScrollToTop v-if="styles.scrollToTopSetting.enable_scroll_to_top.value"/>
                 </div>
             </section>
 
