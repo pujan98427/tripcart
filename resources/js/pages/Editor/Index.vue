@@ -714,16 +714,16 @@ watch(globalSettings, (newData) => {
             globalSettings?.value?.button_setting?.button_type_settings?.hover
                 ?.border_color.color ?? "#2A85FF";
         styles.buttonSetting.button_type_settings.hover.border_radius.top =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
+            globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.right =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
+            globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.right ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.bottom =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
+            globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.bottom ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.left =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
+            globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
             globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top
@@ -779,13 +779,13 @@ watch(globalSettings, (newData) => {
         }}; --buttonHoverBorderColor:{{
             styles.buttonSetting.button_type_settings.hover.border_color.color
         }}; --buttonHoverBorderRadiusTop:{{
-            (styles.buttonSetting.button_type_settings.hover.border_radius.top) + (styles.buttonSetting.button_type_settings.hover.border_radius.unit)
+            (styles.buttonSetting.button_type_settings.normal.border_radius.top) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
         }}; --buttonHoverBorderRadiusRight:{{
-            (styles.buttonSetting.button_type_settings.hover.border_radius.right) + (styles.buttonSetting.button_type_settings.hover.border_radius.unit)
+            (styles.buttonSetting.button_type_settings.normal.border_radius.right) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
         }}; --buttonHoverBorderRadiusBottom:{{
-            (styles.buttonSetting.button_type_settings.hover.border_radius.bottom) + (styles.buttonSetting.button_type_settings.hover.border_radius.unit)
+            (styles.buttonSetting.button_type_settings.normal.border_radius.bottom) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
         }}; --buttonHoverBorderRadiusLeft:{{
-            (styles.buttonSetting.button_type_settings.hover.border_radius.left) + (styles.buttonSetting.button_type_settings.hover.border_radius.unit)
+            (styles.buttonSetting.button_type_settings.normal.border_radius.left) + (styles.buttonSetting.button_type_settings.normal.border_radius.unit)
         }}; 
         --baseFontFamily:{{ styles.typographySetting.base_font.font_family.value }};
         --baseFontSize:{{ (styles.typographySetting.base_font.font_size.value) + (styles.typographySetting.base_font.font_size.unit) }};
