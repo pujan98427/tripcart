@@ -20,6 +20,28 @@ const switchGlobalSettingsTab = () => {
     builderStore.openGlobalSettingTab = !builderStore.openGlobalSettingTab;
     builderStore.showPageSettingTab = !builderStore.showPageSettingTab;
 };
+const emits = defineEmits([
+    "updateColorSettings",
+    "updateTypographySettings",
+    "updateButtonSettings",
+    "updateScrollToTopSettings",
+]);
+
+const updateColorSettings = (colorSetting) =>{
+    emits("updateColorSettings", colorSetting);
+};
+
+const updateTypographySettings = (colorSetting) =>{
+    emits("updateTypographySettings", colorSetting);
+};
+
+const updateButtonSettings = (colorSetting) =>{
+    emits("updateButtonSettings", colorSetting);
+};
+
+const updateScrollToTopSettings = (colorSetting) =>{
+    emits("updateScrollToTopSettings", colorSetting);
+};
 
 const showSingleSetting = () => {
     showSingleSettingTab.value = !showSingleSettingTab.value;
@@ -145,7 +167,7 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <div class="border-b border-base-30"></div>
-            <ColorSetting />
+            <ColorSetting @updateColorSettings="updateColorSettings"/>
         </div>
         <div v-else-if="currentSetting === 'TypographySetting'">
             <li
@@ -165,7 +187,7 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <div class="border-b border-base-30"></div>
-            <TypographySetting />
+            <TypographySetting @updateTypographySettings="updateTypographySettings" />
         </div>
         <div v-else-if="currentSetting === 'ButtonSetting'">
             
@@ -185,7 +207,7 @@ const changeeGlobalSettingTab = (tab) => {
                     Button Setting</span
                 >
             </li>
-            <ButtonSetting />
+            <ButtonSetting @updateButtonSettings="updateButtonSettings" />
         </div>
         <div v-else-if="currentSetting === 'ScrollToTopSetting'">
            
@@ -205,7 +227,7 @@ const changeeGlobalSettingTab = (tab) => {
                     Scroll To Top Setting</span
                 >
             </li>
-            <ScrollToTopSetting />
+            <ScrollToTopSetting @updateScrollToTopSettings="updateScrollToTopSettings" />
         </div>
     </div>
 </template>

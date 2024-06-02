@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {onMounted, ref} from "vue";
+import {onMounted, ref, watch } from "vue";
 import {ColorPicker} from "vue-color-kit";
 import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
 import { createToaster } from "@/toast";
@@ -151,6 +151,17 @@ const switchHeadingType = (index) => {
 
 onMounted(() => {
     getSetting();
+});
+
+const emits = defineEmits([
+    "updateTypographySettings",
+]);
+
+watch(typographySettings, (updatedData) => {
+    if(updatedData){
+        console.log("single");
+        emits("updateTypographySettings", typographySettings.value);
+    }
 });
 
 async function getSetting(){

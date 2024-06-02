@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {onMounted, ref} from "vue";
+import {onMounted, ref, watch } from "vue";
 import {ColorPicker} from "vue-color-kit";
 import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
 import { createToaster } from "@/toast";
@@ -62,6 +62,16 @@ const scrollToTopSettings = ref({
 
 onMounted(() => {
     getSetting();
+});
+
+const emits = defineEmits([
+    "updateScrollToTopSettings",
+]);
+
+watch(scrollToTopSettings, (updatedData) => {
+    if(updatedData){
+        emits("updateScrollToTopSettings", scrollToTopSettings.value);
+    }
 });
 
 async function getSetting(){
@@ -131,9 +141,9 @@ const defaultColors = [
                         <div class="flex justify-between items-center gap ">
                             <label class="text-sm ">{{setting.text}}</label>
                             <div class="flex justify-between items-center gap-2 text-sm  ">
-                                <div v-for="(unit, index) in dimensionUnits">
+                                <div v-for="(unit, index1) in dimensionUnits">
                                     <Input
-                                        :id="'size' + unit.type"
+                                        :id="index + unit.type"
                                         v-model="setting.unit"
                                         type="radio"
                                         class="text-center hidden"
@@ -141,7 +151,7 @@ const defaultColors = [
                                         name="border_radius_unit"
                                     />
                                     <label
-                                        :for="'size' + unit.type"
+                                        :for="index + unit.type"
                                         class="rounded text-xs cursor-pointer"
                                         :class="setting.unit === unit.type ? 'text-blue-400' : ''"
                                     >{{ unit.text }}</label>

@@ -49,8 +49,12 @@ const colorSettings = ref({
     }
 });
 
+const emits = defineEmits([
+    "updateColorSettings",
+]);
 const changeColor = (colorVal) => {
     colorSettings.value[currentIndex.value].color = colorVal.hex;
+    emits("updateColorSettings", colorSettings.value);
 };
 function openSucker(isOpen) {
     console.log(isOpen);

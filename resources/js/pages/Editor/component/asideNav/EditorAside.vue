@@ -410,6 +410,33 @@ const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInEditor();
 };
+
+const emits = defineEmits([
+    "updateColorSettings",
+    "updateTypographySettings",
+    "updateButtonSettings",
+    "updateScrollToTopSettings",
+]);
+
+const updateColorSettings = (colorSetting) =>{
+    emits("updateColorSettings", colorSetting);
+};
+
+const updateTypographySettings = (colorSetting) =>{
+    emits("updateTypographySettings", colorSetting);
+};
+
+const updateButtonSettings = (colorSetting) =>{
+    emits("updateButtonSettings", colorSetting);
+};
+
+const updateScrollToTopSettings = (colorSetting) =>{
+    emits("updateScrollToTopSettings", colorSetting);
+};
+
+
+
+
 const uploadInEditor = (): void => {
     uploadInGallery()
         .then((response) => {
@@ -1491,7 +1518,7 @@ function removeImage(block) {
         </div>
         <div v-else class="">
             <div class="">
-                <EditorGlobalSettingAside />
+                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="pt-6">

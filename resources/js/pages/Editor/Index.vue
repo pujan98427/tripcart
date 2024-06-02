@@ -90,7 +90,7 @@ onMounted(() => {
     getSetting();
 });
 
-const globalSettings = ref<globalSetting>({
+const globalSettings = reactive<globalSetting>({
     color_setting: [],
     button_setting: [],
     typography_setting: [],
@@ -631,6 +631,7 @@ const styles = reactive<Styles>({
             type: "",
             text: "",
             color:'42, 133, 255',
+            showColorPicker: false,
         },
         size: {
             type: "",
@@ -653,6 +654,20 @@ const styles = reactive<Styles>({
     },
 });
 
+
+const updateColorSettings = (colorSetting) =>{
+    globalSettings.value.color_setting = colorSetting;
+}
+const updateTypographySettings = (typographySetting) =>{
+    console.log("index");
+    globalSettings.value.typography_setting = typographySetting;
+}
+const updateButtonSettings = (buttonSetting) =>{
+    globalSettings.value.button_setting = buttonSetting;
+}
+const updateScrollToTopSettings = (scrollToTopSetting) =>{
+    globalSettings.value.scroll_to_top_setting = scrollToTopSetting;
+}
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
@@ -663,6 +678,8 @@ watch(globalSettings, (newData) => {
             globalSettings?.value?.color_setting?.body_text?.color ?? '0,0,0';
         styles.buttonSetting.font_size.value =
             globalSettings?.value?.button_setting?.font_size?.value ?? "48";
+        styles.buttonSetting.font_size.unit =
+            globalSettings?.value?.button_setting?.font_size?.unit ?? "px";
         styles.buttonSetting.button_type_settings.normal.text_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.text_color.color ?? '42, 133, 255';
@@ -684,6 +701,9 @@ watch(globalSettings, (newData) => {
         styles.buttonSetting.button_type_settings.normal.border_radius.left =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
+        styles.buttonSetting.button_type_settings.normal.border_radius.unit =
+            globalSettings?.value?.button_setting?.button_type_settings?.normal
+                ?.border_radius?.unit ?? "px";
         styles.buttonSetting.button_type_settings.hover.text_color.color =
             globalSettings?.value?.button_setting?.button_type_settings?.hover
                 ?.text_color.color ?? '42, 133, 255';
@@ -713,15 +733,25 @@ watch(globalSettings, (newData) => {
             '42, 133, 255';
         styles.scrollToTopSetting.size.value =
             globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48;
+        styles.scrollToTopSetting.size.unit =
+            globalSettings?.value?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
             globalSettings?.value?.scroll_to_top_setting?.right_offset
                 ?.value ?? 20;
+        styles.scrollToTopSetting.right_offset.unit =
+            globalSettings?.value?.scroll_to_top_setting?.right_offset
+                ?.unit ?? "px";
         styles.scrollToTopSetting.bottom_offset.value =
             globalSettings?.value?.scroll_to_top_setting?.bottom_offset
                 ?.value ?? 20;
+        styles.scrollToTopSetting.bottom_offset.unit =
+            globalSettings?.value?.scroll_to_top_setting?.bottom_offset
+                ?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value = globalSettings?.value?.typography_setting?.base_font?.font_family?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value = globalSettings?.value?.typography_setting?.base_font?.font_size?.value ?? 18;
+        styles.typographySetting.base_font.font_size.unit = globalSettings?.value?.typography_setting?.base_font?.font_size?.unit ?? "px";
         styles.typographySetting.heading_font.font_family.value = globalSettings?.value?.typography_setting?.heading_font?.font_family?.value ?? "Inter, sans-serif";
+        styles.typographySetting.heading_font.font.unit = globalSettings?.value?.typography_setting?.heading_font?.font?.unit ?? "px";
         styles.typographySetting.heading_font.heading_type.h1.font_size.value = globalSettings?.value?.typography_setting?.heading_font?.heading_type?.h1?.font_size?.value ?? 56;
         styles.typographySetting.heading_font.heading_type.h2.font_size.value = globalSettings?.value?.typography_setting?.heading_font?.heading_type?.h2?.font_size?.value ?? 48;
         styles.typographySetting.heading_font.heading_type.h3.font_size.value = globalSettings?.value?.typography_setting?.heading_font?.heading_type?.h3?.font_size?.value ?? 42;
@@ -770,12 +800,12 @@ watch(globalSettings, (newData) => {
         --travelSaas-fontFamily:{{ styles.typographySetting.base_font.font_family.value }};
         --text-base:{{ (styles.typographySetting.base_font.font_size.value) + (styles.typographySetting.base_font.font_size.unit) }};
         --travelSaas-heading-fontFamily:{{ styles.typographySetting.heading_font.font_family.value }};
-        --heading-h1-size:{{ (styles.typographySetting.heading_font.heading_type.h1.font_size.value) + (styles.typographySetting.heading_font.heading_type.h1.font_size.unit) }};
-        --heading-h2-size:{{ (styles.typographySetting.heading_font.heading_type.h2.font_size.value) + (styles.typographySetting.heading_font.heading_type.h2.font_size.unit) }};
-        --heading-h3-size:{{ (styles.typographySetting.heading_font.heading_type.h3.font_size.value) + (styles.typographySetting.heading_font.heading_type.h3.font_size.unit) }};
-        --heading-h4-size:{{ (styles.typographySetting.heading_font.heading_type.h4.font_size.value) + (styles.typographySetting.heading_font.heading_type.h4.font_size.unit) }};
-        --heading-h5-size:{{ (styles.typographySetting.heading_font.heading_type.h5.font_size.value) + (styles.typographySetting.heading_font.heading_type.h5.font_size.unit) }};
-        --heading-h6-size:{{ (styles.typographySetting.heading_font.heading_type.h6.font_size.value) + (styles.typographySetting.heading_font.heading_type.h6.font_size.unit) }};
+        --heading-h1-size:{{ (styles.typographySetting.heading_font.heading_type.h1.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
+        --heading-h2-size:{{ (styles.typographySetting.heading_font.heading_type.h2.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
+        --heading-h3-size:{{ (styles.typographySetting.heading_font.heading_type.h3.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
+        --heading-h4-size:{{ (styles.typographySetting.heading_font.heading_type.h4.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
+        --heading-h5-size:{{ (styles.typographySetting.heading_font.heading_type.h5.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
+        --heading-h6-size:{{ (styles.typographySetting.heading_font.heading_type.h6.font_size.value) + (styles.typographySetting.heading_font.font.unit) }};
         --scroll-to-top-bg: {{styles.scrollToTopSetting.bg_color.color}};
         --scroll-to-top-size: {{(styles.scrollToTopSetting.size.value) + (styles.scrollToTopSetting.size.unit)}};
         --scroll-to-top-right-offset: {{(styles.scrollToTopSetting.right_offset.value) + (styles.scrollToTopSetting.right_offset.unit)}};
@@ -802,7 +832,7 @@ watch(globalSettings, (newData) => {
                         v-if="toggleCustomizer"
                         class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
                     >
-                        <EditorAside />
+                        <EditorAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
                     </div>
                 </transition>
                 <div

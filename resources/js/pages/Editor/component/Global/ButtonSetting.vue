@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import {onMounted, ref} from "vue";
+import {onMounted, ref, watch } from "vue";
 import {ColorPicker} from "vue-color-kit";
 import {fetchGlobalSettings, storeGlobalSettings} from "@/services/global_setting";
 import { createToaster } from "@/toast";
@@ -171,6 +171,16 @@ const defaultColors = [
 
 onMounted(() => {
     getSetting();
+});
+
+const emits = defineEmits([
+    "updateButtonSettings",
+]);
+
+watch(buttonSettings, (updatedData) => {
+    if(updatedData){
+        emits("updateButtonSettings", buttonSettings.value);
+    }
 });
 
 async function getSetting(){
