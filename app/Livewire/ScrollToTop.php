@@ -22,7 +22,7 @@ class ScrollToTop extends Component
         }
         $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
         $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
-        $this->scrollTopEnabled = $scrollToTopSetting->enable_scroll_to_top->value;
+        $this->scrollTopEnabled = $globalSetting && $scrollToTopSetting ? $scrollToTopSetting->enable_scroll_to_top->value : true;
     }
 
     public function mount(){
