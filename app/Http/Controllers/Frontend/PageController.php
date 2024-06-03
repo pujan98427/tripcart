@@ -104,10 +104,22 @@ class PageController extends Controller
             ->first();
 
         if ($page) {
-            $breadcrumbs = [
-                ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => '#', 'label' => $page->title],
-            ];
+            if ($page->parent){
+//                check if url has parent slug/child slug format
+                if (!\request()->route("trip")){
+                    abort(404);
+                }
+                $breadcrumbs = [
+                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => route("page.show", [$domain, $page->parent->slug]), 'label' => $page->parent->title],
+                    ['url' => '#', 'label' => $page->title],
+                ];
+            } else {
+                $breadcrumbs = [
+                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => '#', 'label' => $page->title],
+                ];
+            }
 
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
