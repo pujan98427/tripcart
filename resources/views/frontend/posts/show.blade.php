@@ -1,4 +1,4 @@
-@extends('layouts.master')
+@extends('layouts.master', ['class' => 'single-post'])
 @section('title')
     Posts
 @endsection
@@ -90,42 +90,45 @@
         {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
         {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
         {{-- pagination --}}
-        <div class="flex mt-8">
-            @if($previous_post)
-                <div class=" flex-1 ">
-                    <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
-                       class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
-                        <x-svgs.ArrowLeftSvg />
-                        Previous
-                    </a>
-                    <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
-                    <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] ">
+        <div class="mt-8">
+            <div class="border-t border-[rgb(var(--base-color-30))] mb-6"></div>
+            <div class="flex ">
+                @if($previous_post)
+                    <div class=" flex-1 ">
+                       
                         <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
-                           class="hover:text-[rgb(var(--primary-color-100))]">
-                            {{ $previous_post->title }}
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
+                            <x-svgs.ArrowLeftSvg />
+                            Previous
                         </a>
-                    </h2>
-                </div>
-            @endif
-            @if($next_post)
-                <div class="text-right flex-1 ">
-                    <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
-                       class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
-                        Next
-                        <span class="rotate-180">
-                    <x-svgs.ArrowLeftSvg />
-                </span>
-                    </a>
-                    <div class="border-t border-[rgb(var(--base-color-30))] my-6"></div>
-                    <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] ml-auto">
+                        <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 ">
+                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                               class="hover:text-[rgb(var(--primary-color-100))]">
+                                {{ $previous_post->title }}
+                            </a>
+                        </h2>
+                    </div>
+                @endif
+                @if($next_post)
+                    <div class="text-right flex-1 ">
                         <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
-                           class="hover:text-[rgb(var(--primary-color-100))]">
-                            {{ $next_post->title}}
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
+                            Next
+                            <span class="rotate-180">
+                                <x-svgs.ArrowLeftSvg />
+                            </span>
                         </a>
-
-                    </h2>
-                </div>
-            @endif
+                      
+                        <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto">
+                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                               class="hover:text-[rgb(var(--primary-color-100))]">
+                                {{ $next_post->title}}
+                            </a>
+    
+                        </h2>
+                    </div>
+                @endif
+            </div>
         </div>
         {{-- author --}}
         @if($post->author)

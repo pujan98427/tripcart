@@ -19,7 +19,7 @@
   
 </head>
 
-<body class="antialiased ">
+<body class="antialiased {{$class??""}}" >
     <div class=" min-h-full  relative ">
         <div id="main ">
             @yield('content')

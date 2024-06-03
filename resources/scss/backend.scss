@@ -302,7 +302,12 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 .vs__actions {
     padding: 4px 11px 0 3px !important;
 }
+.codex-editor{
+    a{
+        @apply text-primary-100 underline  hover:no-underline;
 
+    }
+}
 .codex-editor__redactor {
     padding-bottom: 0 !important;
 }

@@ -1,4 +1,4 @@
-@extends("layouts.master")
+@extends("layouts.master", ['class' => 'category'])
 
 <style>
     :root {

@@ -30,6 +30,8 @@ body {
     @apply bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))];
 }
 
+
+
 .openInput {
     &:focus,
     &:focus-visible {
@@ -200,6 +202,15 @@ input {
         }
     }
 }
+.tc-wrap{
+    height: auto;
+}
+.editor-content {
+    a{
+        @apply text-[rgb(var(--primary-color-100))] underline hover:no-underline;
+
+    }
+}
 
 blockquote {
     @apply p-6 md:p-12  border-8  relative;
@@ -220,4 +231,6 @@ blockquote {
 .codex-editor .codex-editor__redactor{
     padding-bottom: 0 !important;
 }
+
+
 

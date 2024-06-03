@@ -1,4 +1,4 @@
-@extends("layouts.master")
+@extends('layouts.master', ['class' => 'author-page'])
 
 <style>
     :root {
@@ -66,30 +66,35 @@
                         >
                             <a
                                 href="{{$author->facebook_link}}"
+                                target="_blank"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.FacebookSvg />
                             </a>
                             <a
                                 href="{{$author->twitter_link}}"
+                                target="_blank"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.TwitterSvg />
                             </a>
                             <a
                                 href="{{$author->linkedin_link}}"
+                                target="_blank"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.LinkedInSvg />
                             </a>
                             <a
                                 href="{{$author->facebook_link}}"
+                                target="_blank"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.YoutubeSvg />
                             </a>
                             <a
                                 href="{{$author->instagram_link}}"
+                                target="_blank"
                                 class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.InstagramSvg />
