@@ -9,25 +9,50 @@ import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { Image } from "@/services/gallery/types.ts";
-import useGalleryFunctions from "@/composables/useGalleryFunctions";
+import { Image, ImageValidation } from "@/services/gallery/types.ts";
 import {createToaster} from "@/toast";
-import axios from "axios";
 
 const toast = createToaster();
 const store = useGalleryStore();
+
 const imageModal = ref(false);
-
-
 const upload_in_progress = ref(false);
 const fileInput = ref(null);
 const growth = ref(0);
 const filesArray = ref([]);
-
 const imageId = ref(null);
-const props = defineProps(["title", "fullHeight"]);
 const imageUrls = ref([]);
 const selectedImage = ref<Image>(null);
+const validationErrors = ref<ImageValidation>(<ImageValidation>{});
+const clickedImage = ref(null);
+const galleryFormData = ref<Image>(<Image>{});
+const galleryDirective = reactive({
+    attachmentDetail: false,
+    selectedOption: "library",
+});
+const galleryImages = computed(() => {
+    return store.getGalleryImages;
+});
+const props = defineProps(["title", "fullHeight"]);
+const emit = defineEmits(["fileSelected"]);
+defineExpose({ openDialog });
+
+function openDialog() {
+    imageModal.value = true;
+}
+
+function closeModal() {
+    document.body.classList.remove("overflow-hidden");
+    imageModal.value = false;
+}
+
+function handleTabChange(event: Event) {
+    galleryDirective.selectedOption = event.target.value;
+}
+
+function closeFeaturedImageModal(){
+    closeModal();
+}
 
 const previewImages = () => {
     upload_in_progress.value = true;
@@ -44,42 +69,43 @@ const previewImages = () => {
     }
 };
 
-const removeUploadedImage = (index) => {
+const removeUploadedImage = (index: number) => {
     imageUrls.value.splice(index, 1);
     filesArray.value.splice(index, 1);
 };
 
-const removeUploadedImageDestination = (index) => {
+const removeUploadedImageDestination = (index: number) => {
     selectedImage.value = null;
     removeUploadedImage(index);
-    validationErrors.value.images = [];
+    validationErrors.value = <ImageValidation>{};
 };
 
-const uploadInGallery = () => {
-    return new Promise((resolve, reject) => {
-        const imageFormData = new FormData();
-        filesArray.value.forEach((file) => {
-            imageFormData.append("images[]", file);
-        });
+async function updateImageInformation(){
+    try{
+        const response = await store.dispatchUpdateImageInfo(imageId.value, galleryFormData.value);
+        await store.dispatchGetGalleryImages();
+        toggleAttachmentDetail(galleryFormData.value);
+        toast.success("Image Info updated successfully");
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }
+}
 
-        axios({
-            method: "POST",
-            url: "/gallery/upload-image",
-            data: imageFormData,
-            headers: { "Content-Type": "multipart/form-data" },
-        })
-            .then((response) => {
-                imageUrls.value = [];
-                filesArray.value = [];
-                fileInput.value.value = "";
-                upload_in_progress.value = false;
-                resolve(response);
-            })
-            .catch((error) => {
-                reject(error);
-            });
-    });
+const dropImagesGallery = async (event: DragEvent) => {
+    await imageDrop(event);
+    await uploadFilesInGallery();
 };
+
+async function imageDrop(event: DragEvent) {
+    const files = event.dataTransfer.files;
+
+    for (let i = 0; i < files.length; i++) {
+        if (["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)) {
+            imageUrls.value.push(URL.createObjectURL(files[i]));
+            filesArray.value.push(files[i]);
+        }
+    }
+}
 
 const uploadFilesInGallery = async () => {
     try{
@@ -101,58 +127,15 @@ const uploadFilesInGallery = async () => {
     }
 };
 
-
-function openDialog() {
-    imageModal.value = true;
-}
-
-defineExpose({
-    openDialog
-});
-
-const validationErrors = ref({
-    name: [],
-    is_active: [],
-    description: [],
-    slug: [],
-    images: [],
-});
-function closeModal() {
-    document.body.classList.remove("overflow-hidden");
-    imageModal.value = false;
-}
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
-const galleryImages = computed(() => {
-    return store.getGalleryImages;
-});
-function handleTabChange(event) {
-    galleryDirective.selectedOption = event.target.value;
-}
-const clickedImage = ref(null);
-const galleryFormData = ref<Image>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-const emit = defineEmits(["fileSelected"]);
-function selectThisImage(image) {
+function selectThisImage(image: Image) {
     selectedImage.value = image;
     imageModal.value = false;
     galleryFormData.value = <Image>{};
 
     emit("fileSelected", selectedImage.value);
 }
-const toggleAttachmentDetail = (image) => {
+
+const toggleAttachmentDetail = (image: Image) => {
     galleryFormData.value.id = image.id;
     galleryFormData.value.title = image.title;
     galleryFormData.value.caption = image.caption;
@@ -165,13 +148,6 @@ const toggleAttachmentDetail = (image) => {
     galleryDirective.attachmentDetail = true;
     imageId.value = image.id;
 };
-
-onMounted(() => {
-
-});
-function closeFeaturedImageModal(){
-    closeModal();
-}
 </script>
 
 <template>
@@ -216,12 +192,12 @@ function closeFeaturedImageModal(){
                                 <div class="relative rounded-lg" @click="toggleAttachmentDetail(image)">
                                     <div class="absolute top-0 right-0 left-0 bottom-0 z-10">
                                         <input name="destinationImage"
-                                               :id="image.id"
+                                               :id="image.id.toString()"
                                                :value="image"
                                                v-model="clickedImage"
                                                class="peer hidden"
                                                type="radio" />
-                                        <label :for="image.id"
+                                        <label :for="image.id.toString()"
                                                class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
                                                :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ' : ''"></label>
                                     </div>
@@ -274,7 +250,7 @@ function closeFeaturedImageModal(){
                                 </div>
                             </div>
                             <div class="my-6 border-base-30 border-b"></div>
-                            <form @submit.prevent="updateImageInfo">
+                            <form @submit.prevent="updateImageInformation">
                                 <div class="">
                                     <div class="space-y-4">
                                         <div class="">
@@ -283,7 +259,7 @@ function closeFeaturedImageModal(){
                                                    placeholder="Enter Image Alt Text"
                                                    class="w-full mt-1.5"
                                                    v-model="galleryFormData.title" />
-                                            <ValidationError :errors="validationErrors.title" />
+                                            <ValidationError v-if="validationErrors.title" :errors="validationErrors.title" />
                                         </div>
                                         <div class="">
                                             <label for="title" class="text-sm font-medium text-base-100">Alternative Text</label>
@@ -358,7 +334,7 @@ function closeFeaturedImageModal(){
                                         <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img :alt="Preview" v-lazy="{ src: url}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
+                                                    <img alt="Preview" v-lazy="{ src: url}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
                                                 </div>
                                             </div>
                                         </div>

@@ -41,30 +41,35 @@ class GalleryService
         foreach ($request->file('images') as $image) {
 
             $filename = $image->hashName();
-            $originalName = $image->getClientOriginalName();
+            $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $image->getClientOriginalExtension();
 
             $image->storeAs(self::getImageStoragePath(), $filename);
+
+            $fullPath = $fileSize = $imageName = '';
+            $size = [];
             if (in_array($extension, ["jpeg", "jpg", "png"])) {
-                $webp = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename);
+                $fullPath = 'storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename;
+                $webp = public_path($fullPath);
                 $size = getimagesize($image->getRealPath());
-                $file_size = round(filesize($image->getRealPath())/(1024*1024),3);
+                $fileSize = round(filesize($image->getRealPath())/(1024*1024),3);
                 $im = imagecreatefromstring(file_get_contents($webp));
                 imagepalettetotruecolor($im);
                 $new_webp = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $webp);
                 unlink($webp);
                 $info = pathinfo($filename);
-                $image_name = $info['filename'] . '.webp';
+                $imageName = $info['filename'] . '.webp';
                 imagewebp($im, $new_webp, 50);
             }
             Gallery::create([
-                'image' => $image_name,
+                'image' => $imageName,
                 'user_id' => auth()->id(),
                 'title' => $originalName,
                 'alt_text' => $originalName,
                 'width' => $size[0],
                 'height' => $size[1],
-                'size' => $file_size . 'MB',
+                'size' => $fileSize . 'MB',
+                'full_path' => $fullPath,
             ]);
         }
     }

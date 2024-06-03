@@ -107,7 +107,6 @@ const confirmDelete = async () => {
 };
 
 onMounted(() => {
-    console.log(authStore.user.name)
     profile.value = authStore.user;
     if(!profile.value.timezone_id){
         profile.value.timezone_id = 38;
@@ -135,11 +134,9 @@ onMounted(() => {
                                 <CrossSvg />
                             </button>
                         </div>
-                        <div
-                    class="text-[#C53C32] mt-6 border-y font-medium border-[#F17168] py-3.5 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]"
-                >
-                    This action <span class="font-medium">CANNOT</span>  be undone!
-                </div>
+                        <div class="text-[#C53C32] mt-6 border-y font-medium border-[#F17168] py-3.5 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]">
+                            This action <span class="font-medium">CANNOT</span>  be undone!
+                        </div>
                         <p class="mt-6 ">
                             This will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
                         </p>
@@ -215,7 +212,6 @@ onMounted(() => {
                 <div class="flex-1">
                     <Input v-model="profile.email" type="email" placeholder="Enter email address" :disabled="profile.email_verified"/>
                     <ValidationError v-if="validationErrors.email" :errors="validationErrors.email" />
-<!--                    <small v-if="profile.email_verified" class="flex text-green-700 mt-1"><span><checked-svg class="mr-2 h-5"/></span>Email verified</small>-->
                 </div>
             </div>
             <!-- form field -->
@@ -232,7 +228,6 @@ onMounted(() => {
             </div>
             <!-- form field -->
             <div class="flex md:items-center flex-col md:flex-row gap-4">
-<!--                <pre>{{store.timezones}}</pre>-->
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">Timezone</label>
                 </div>
