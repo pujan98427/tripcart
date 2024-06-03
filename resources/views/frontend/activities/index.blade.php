@@ -1,6 +1,6 @@
 @extends('layouts.master')
 @section('title')
-    Trip Details
+    Activities
 @endsection
 @section('styles')
     <style>
