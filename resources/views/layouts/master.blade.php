@@ -7,10 +7,10 @@
         @yield("meta")
         <title>@yield("title") | {{ config("app.name") }}</title>
 
-        @livewire("show-master")
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
+        @livewire("show-master")
 
 <body class="antialiased {{$class??""}}" >
     <div class=" min-h-full  relative ">
